@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import type { StyleId } from "@/lib/icon-types";
 import { STYLES, STYLE_LABELS } from "@/lib/icon-types";
 import { loadKeyframes, playKeyframes, type KeyframeSpec } from "@/lib/motion-keyframes";
+import { specFor } from "@/lib/motion-play";
 import { SegmentedControl } from "@/components/SegmentedControl";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -20,8 +21,8 @@ export function MotionShowcase({ icons }: { icons: { n: string; b: Partial<Recor
     void loadKeyframes().then(setSpecs);
   }, []);
   const play = (svg: SVGSVGElement | null, name: string) => {
-    const spec = specs?.[name];
-    if (svg && spec) playKeyframes(svg, spec);
+    // specFor: đúng spec theo style (trường styles) và hệ số fit, như lưới icon và Animated SVG.
+    if (svg && specs) playKeyframes(svg, specFor(name, "", style));
   };
   const playAll = () => {
     grid.current?.querySelectorAll<SVGSVGElement>("svg[data-name]").forEach((svg, i) => {

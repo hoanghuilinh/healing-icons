@@ -25,7 +25,16 @@ const random = Number(opt("random", "0"));
 
 const kfFile = (f: string) => JSON.parse(readFileSync(path.join(ROOT, "motion/keyframes", f), "utf8")) as Record<string, { kind?: string }>;
 const auto = kfFile("auto.json");
-const kind = (n: string) => (n in kfFile("springs.json") ? "làm tay" : auto[n]?.kind ?? "preset");
+// Nhãn theo nguồn chuyển động đang dùng (thứ tự gộp như icons-build); kiểu nhấn chỉ ở vài style thì ghi rõ style.
+const custom = kfFile("custom.json"), inwardKf = kfFile("inward.json") as Record<string, { styles?: string[] }>;
+const handSet = new Set([...Object.keys(kfFile("springs.json")), ...Object.keys(kfFile("remade.json"))]);
+const kind = (n: string, s: string) => {
+  if (handSet.has(n)) return "làm tay";
+  const inw = inwardKf[n];
+  if (inw && (!inw.styles || inw.styles.includes(s))) return "nhấn vào trong";
+  if (n in custom) return "làm riêng";
+  return auto[n]?.kind ?? "preset";
+};
 let names = (args[0] ?? "").split(",").filter(Boolean);
 if (random) names = Object.keys(auto).sort(() => Math.random() - 0.5).slice(0, random).sort();
 if (!names.length) {
@@ -42,7 +51,7 @@ for (const n of names) {
       continue;
     }
     const svg = readFileSync(f, "utf8").replace('width="24" height="24"', 'width="56" height="56"');
-    rows += `<tr><td>${n}<br><small>${kind(n)} · ${s}</small></td>${times.map((t) => `<td data-t="${t}">${svg}</td>`).join("")}</tr>`;
+    rows += `<tr><td>${n}<br><small>${kind(n, s)} · ${s}</small></td>${times.map((t) => `<td data-t="${t}">${svg}</td>`).join("")}</tr>`;
   }
 }
 

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 };
 
 // Tối đa 12 icon (hiệu năng trên điện thoại, docs/motion-rules.md). Đều có keyframe riêng, lò xo (motion/keyframes/springs.json).
-const SHOWCASE = ["bell", "heart", "trash", "rocket", "circle-check", "wifi", "download", "sliders", "refresh", "gift", "eye", "sun"];
+const SHOWCASE = ["bell", "heart", "trash", "rocket", "circle-check", "wifi", "volume-up", "sliders", "refresh", "gift", "check-double", "sun"];
 
 export default function MotionPage() {
   const icons = SHOWCASE.map((n) => getIcon(n)).filter((i) => i !== null).map((i) => ({ n: i.n, b: i.b }));
@@ -21,7 +21,7 @@ export default function MotionPage() {
       <header className="max-w-2xl space-y-3">
         <h1 className="text-4xl font-semibold tracking-tight">Animated icons</h1>
         <p className="text-lg text-muted-foreground">
-          Each part of an icon moves on its own: the bell swings from its hook, the lid of the trash can pops, the check mark redraws.
+          Each part of an icon moves on its own: the bell swings from its hook, the lid of the trash can pops, the check mark redraws.{" "}
           <span className="hidden pointer-fine:inline">Hover an icon to play it again, or open it to copy the code.</span>
           <span className="pointer-fine:hidden">Tap an icon to play it again, or tap its name to copy the code.</span>
         </p>

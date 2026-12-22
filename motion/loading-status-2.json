@@ -1,0 +1,36 @@
+{
+  "icon": "loading-status-2",
+  "parts": [
+    "body",
+    "arrows"
+  ],
+  "partMap": {
+    "outline": [
+      "body",
+      "body",
+      "body",
+      "arrows",
+      "arrows"
+    ],
+    "outline-duo": [
+      "tint",
+      "body",
+      "body",
+      "body",
+      "arrows",
+      "arrows"
+    ],
+    "fill": [
+      "body",
+      "body",
+      "body"
+    ],
+    "fill-duo": [
+      "tint",
+      "arrows",
+      "arrows"
+    ]
+  },
+  "options": [],
+  "source": "custom"
+}

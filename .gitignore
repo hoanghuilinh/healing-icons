@@ -67,3 +67,4 @@ next-env.d.ts
 /reports/*.png
 /reports/motion-clip.json
 __pycache__/
+/reports/style-audit.json

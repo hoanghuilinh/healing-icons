@@ -36,8 +36,8 @@ export const pauseOf = (spec: KeyframeSpec) => (spec.spin ? 0 : PAUSE);
 
 const steady = new WeakMap<KeyframeSpec, KeyframeSpec>();
 const evenly = (p: PartSpec) =>
-  Object.fromEntries(Object.entries(p).map(([k, tr]) => [k, k === "o" ? tr : (tr as Track).map(([t, v]) => [t, v, null])])) as PartSpec;
-/** Spec dùng khi lặp: loader (spin) bỏ easing để vòng nối vòng không khựng; icon khác giữ nguyên. */
+  Object.fromEntries(Object.entries(p).map(([k, tr]) => [k, k.startsWith("r") ? (tr as Track).map(([t, v]) => [t, v, null]) : tr])) as PartSpec;
+/** Spec dùng khi lặp: loader (spin) bỏ easing của track xoay để vòng nối vòng không khựng; icon khác giữ nguyên. */
 export function loopSpec(spec: KeyframeSpec): KeyframeSpec {
   if (!spec.spin) return spec;
   let s = steady.get(spec);

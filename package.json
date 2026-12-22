@@ -11,6 +11,8 @@
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "icons:import": "node --experimental-strip-types scripts/icons-import.ts",
+    "icons:pending": "node --experimental-strip-types scripts/figma-pending.ts",
+    "icons:style-audit": "node --experimental-strip-types scripts/style-audit.ts",
     "motion:check": "node --experimental-strip-types scripts/motion-check.ts",
     "motion:verify": "node --experimental-strip-types scripts/motion-verify.ts",
     "packages:build": "node --experimental-strip-types scripts/packages-build.ts",
@@ -21,6 +23,7 @@
     "motion:weak": "node --experimental-strip-types scripts/motion-weak.ts",
     "motion:noflip": "node --experimental-strip-types scripts/motion-noflip.ts",
     "motion:remake": "node scripts/motion-remake/extract.cjs && node scripts/motion-remake/remake.cjs",
+    "packages:prepare": "npm run icons && npm run packages:build -- react && npm run packages:drift -- --apply",
     "packages:drift": "node --experimental-strip-types scripts/packages-drift.ts"
   },
   "dependencies": {

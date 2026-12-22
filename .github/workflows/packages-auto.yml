@@ -1,6 +1,6 @@
 # Sau khi icon / chuyển động đổi trên main: nếu gói build từ main khác bản mới nhất trên npm, nâng bản vá cả 3 gói,
 # ghi Changelog (README, data/changelog.json) và data/package-since.json (npm run packages:drift -- --apply),
-# commit lên main (tác giả là Linh để Vercel Hobby deploy) rồi chạy workflow Release. Website và npm luôn khớp.
+# commit lên main nếu PR chưa ghi sẵn (tác giả là Linh để Vercel Hobby deploy) rồi chạy workflow Release. Website và npm luôn khớp.
 name: Packages auto
 
 on:
@@ -47,10 +47,13 @@ jobs:
           git config user.name "hoanghuilinh"
           git config user.email "hoanghuilinh123@gmail.com"
           git add packages/*/package.json packages/*/README.md data/package-since.json data/changelog.json
-          git commit -m "Gói $V: tự phát hành theo thay đổi icon" -m "Sinh bởi workflow Packages auto (npm run packages:drift -- --apply)."
-          git push origin HEAD:main
+          # PR đã nâng bản (npm run packages:prepare) thì không còn gì để commit: website chỉ deploy một lần, ở commit merge.
+          if ! git diff --cached --quiet; then
+            git commit -m "Gói $V: tự phát hành theo thay đổi icon" -m "Sinh bởi workflow Packages auto (npm run packages:drift -- --apply)."
+            git push origin HEAD:main
+          fi
           gh workflow run release.yml --ref main
-          echo "Đã đẩy bản $V lên main và chạy Release." >> "$GITHUB_STEP_SUMMARY"
+          echo "Bản $V đã có trên main, đang chạy Release." >> "$GITHUB_STEP_SUMMARY"
       - name: Báo lỗi bằng issue
         if: failure()
         env:

@@ -1,5 +1,27 @@
 [
   {
+    "date": "2026-12-22",
+    "title": "npm packages 1.0.10",
+    "summary": "Redrawn or new motion: Loader2Icon, Loader3Icon, Loader4Icon, Loader5Icon, LoaderIcon.",
+    "added": [],
+    "redrawn": [],
+    "removed": [],
+    "links": [
+      {
+        "label": "React on npm",
+        "href": "https://www.npmjs.com/package/@healing-icons/react"
+      },
+      {
+        "label": "Vue on npm",
+        "href": "https://www.npmjs.com/package/@healing-icons/vue"
+      },
+      {
+        "label": "Svelte on npm",
+        "href": "https://www.npmjs.com/package/@healing-icons/svelte"
+      }
+    ]
+  },
+  {
     "date": "2026-12-17",
     "title": "Motion that stays inside the frame",
     "summary": "Every animation now stays inside the 18 by 18 frame in all four styles, so nothing gets cut off. Icons drawn right up to the edge, and icons that barely moved, now press inward instead, chosen per style so Outline keeps its line drawing. New hand-made motion for volume-up, check-double, media-record, loader-6, brightness-increase and text-align-justify.",

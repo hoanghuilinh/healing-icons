@@ -59,6 +59,10 @@ icons.
 
 ## Changelog
 
+### 1.0.10
+
+- Redrawn or new motion: `Loader2Icon`, `Loader3Icon`, `Loader4Icon`, `Loader5Icon`, `LoaderIcon`.
+
 ### 1.0.9
 
 - Redrawn or new motion: `AlignTidyUpIcon`, `BoltLightningSlashIcon`, `BroomSparkleIcon`, `Bucket2Icon`, `ButtonCursorIcon`, `ButtonIcon`, `Camera2OffIcon`, `CheckDoubleIcon`, `CircleCheckPlus2Icon`, `CircleCompose3Icon`, `ClipboardLinkIcon`, `ClipboardSlashIcon` and 34 more.

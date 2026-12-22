@@ -1,8 +1,10 @@
 {
+ "fill-duo/arrows-expand-diagonal-2": "4118ea2c534ebfd5",
  "fill-duo/cube-settings": "fa3e96fa5ecf39f6",
  "fill-duo/diagram-venn": "db72e9eeacd79ee9",
  "fill-duo/diet-calendar": "73bfb87a69623954",
  "fill-duo/sack-coins": "2d7b299f9b1370fb",
+ "fill-duo/storage-unit-2": "5ded45586da7fcb7",
  "fill/bicycle-2": "cf2e505eff16f7cf",
  "fill/bus": "f543003da5eb5d47",
  "fill/car": "7f2eb864b4e56aa6",
@@ -43,5 +45,9 @@
  "fill/taxi": "ccc88873ce42de18",
  "fill/train": "20b73fd423e43739",
  "outline-duo/loader-6": "a17cc0908ecf22b3",
- "outline-duo/video-2": null
+ "outline-duo/video-2": null,
+ "outline/face-sad": "f8394555c99e28d4",
+ "outline/face-sad-2": "a24ce7063d1444fd",
+ "outline/face-woozy": "5d7068c223eb7781",
+ "outline/fireworks": "0b4b373234025747"
 }

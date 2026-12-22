@@ -62,6 +62,8 @@ icons.
 
 - `AiLoadingIcon`, `LoadingStatusIcon` and `LoadingStatus2Icon` have new motion and spin without a pause with `animate="loop"` (the last two keep their squash motion in Fill).
 - `Loader6Icon` is redrawn in Outline Duo as a single arc, matching the other styles, and now spins there too.
+- `FireworksIcon`, `FaceSadIcon`, `FaceSad2Icon` and `FaceWoozyIcon` had the drawing of another icon in Outline; they now match their other styles.
+- `ArrowsExpandDiagonal2Icon` points the right way in Fill Duo, and `StorageUnit2Icon` has its boxes back in Fill Duo.
 
 ### 1.0.11
 

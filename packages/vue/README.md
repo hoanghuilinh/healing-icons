@@ -62,6 +62,11 @@ icons.
 
 ## Changelog
 
+### 1.0.13
+
+- Redrawn or new motion: `BorderXIcon`, `BorderYIcon`, `ProgressSegments1Of4Icon`, `ProgressSegments2Of4Icon`, `ProgressSegments3Of4Icon`.
+- Renamed (the old names still work, deprecated): `AirBaloonIcon` is now `AirBalloonIcon`, `Baloon2Icon` is now `Balloon2Icon`, `BaloonHeartIcon` is now `BalloonHeartIcon`, `BaloonIcon` is now `BalloonIcon`, `BaloonsHeartIcon` is now `BalloonsHeartIcon`, `Calculator3Icon` is now `DivisionIcon`, `ChessQueenIcon` is now `ChessKingIcon`, `CircleOpenDownLeftIcon` is now `CircleOpenArrowDownLeftIcon`, `CircleOpenDownRightIcon` is now `CircleOpenArrowDownRightIcon`, `CloudeCodeIcon` is now `CloudCodeIcon`, `HalfDashedCirclePlayIcon` is now `CircleHalfDashedPlayIcon`, `HalfDottedCircleOneIcon` is now `CircleHalfDottedOneIcon`, `HalfDottedCirclePauseIcon` is now `CircleHalfDottedPauseIcon`, `HalfDottedCirclePlayIcon` is now `CircleHalfDottedPlayIcon`, `HalfDottedCircleStopIcon` is now `CircleHalfDottedStopIcon`, `Label2CheckIcon` is now `Label3CheckIcon`, `Label2MinusIcon` is now `Label3MinusIcon`, `Label2PlusIcon` is now `Label3PlusIcon`, `Label2SlashIcon` is now `Label3SlashIcon`, `RollerBladeIcon` is now `PizzaCutterIcon`, `StrokeButCapIcon` is now `StrokeButtCapIcon`, `TableColMergeLeftRightIcon` is now `TableColMergeLeftIcon`, `UserLaptopSparklesIcon` is now `UserLaptopSparkleIcon`.
+
 ### 1.0.12
 
 - `AiLoadingIcon`, `LoadingStatusIcon` and `LoadingStatus2Icon` have new motion and spin without a pause with `animate="loop"` (the last two keep their squash motion in Fill).

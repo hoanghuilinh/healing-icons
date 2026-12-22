@@ -102,7 +102,7 @@ https://healing-icons.vercel.app/svg-animated/<style>/<name>.svg
 
 Example: `https://healing-icons.vercel.app/svg-animated/outline/bell.svg`
 
-- The file loops: the icon moves once, rests for 1.2 seconds, then plays again. Loaders (`loader`, `loader-2` to `loader-6`, `ai-loading`, `loading-status`, `loading-status-2`) spin at a constant speed with no rest (the last two rest in Fill, `loader-6` in Outline Duo), so use them for loading states. It works inline, in `<img>` and as a CSS background.
+- The file loops: the icon moves once, rests for 1.2 seconds, then plays again. Loaders (`loader`, `loader-2` to `loader-6`, `ai-loading`, `loading-status`, `loading-status-2`) spin at a constant speed with no rest (the last two rest in Fill), so use them for loading states. It works inline, in `<img>` and as a CSS background.
 - The motion is plain CSS `@keyframes` inside a `<style>` tag, scoped to the class on the `<svg>` (for example `hi-bell-outline`). Keep that class and the `<style>` when you inline it.
 - It respects `prefers-reduced-motion`: users who turn off motion see a still icon.
 - Use animation sparingly: an empty state, a success message, a hero or feature card. Keep interface controls (toolbars, menus, buttons) on the static SVG.

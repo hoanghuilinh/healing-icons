@@ -17,6 +17,7 @@ import path from "node:path";
 import { unzipSync } from "fflate";
 import { STYLES, STYLE_LABELS as STYLE_LABEL, type StyleId } from "../src/lib/icon-types.ts";
 import { VIEWBOX, bodyHash, normalizeSvg } from "./lib/svg-normalize.ts";
+import { suggestWord, unknownWords } from "./lib/spelling.ts";
 import { GAP_LABEL, GAP_LIMIT, styleGaps, type Gaps } from "./lib/style-gaps.ts";
 import { measureBounds, overflow, shifted, type Box } from "./lib/svg-bounds.ts";
 
@@ -172,6 +173,16 @@ for (const [key, item] of [...incoming]) {
   }
 }
 
+// Danh mục đã sửa trong repo (data/category-fix.json) mà Figma còn để chỗ cũ: giữ danh mục của repo.
+const categoryFix = JSON.parse(readFileSync(path.join(ROOT, "data/category-fix.json"), "utf8")) as Record<string, string>;
+const keptCategory = new Set<string>();
+for (const item of incoming.values()) {
+  const to = categoryFix[item.name];
+  if (!to || item.category === to) continue;
+  keptCategory.add(`\`${item.name}\`: giữ ở \`${to}\`, Figma đang để ở \`${item.category}\``);
+  item.category = to;
+}
+
 // ---- Đọc icons/ hiện tại ----
 type Current = { style: StyleId; category: string; name: string; file: string; body: string };
 const current = new Map<string, Current>();
@@ -313,6 +324,10 @@ for (const name of [...newNames].sort()) {
 
 const tags = JSON.parse(readFileSync(path.join(ROOT, "data/tags.json"), "utf8")) as Record<string, string[]>;
 const noTags = brandNew.filter((n) => !tags[n]?.length);
+const spelling = brandNew.flatMap((n) => unknownWords(n).map((w) => {
+  const hint = suggestWord(w, [...oldNames].flatMap((o) => o.split("-")));
+  return `\`${n}\`: từ lạ "${w}"${hint ? `, có phải "${hint}"?` : ""} (từ đúng thì thêm vào data/spelling-ok.json)`;
+}));
 const categories = JSON.parse(readFileSync(path.join(ROOT, "data/categories.json"), "utf8")) as Record<string, string>;
 const newCategories = [...new Set([...incoming.values()].map((i) => i.category))].filter((c) => !categories[c]).sort();
 
@@ -368,6 +383,8 @@ const section = (title: string, items: string[], limit = 300) => {
 section("Giữ bản sửa trong repo vì Figma chưa sửa theo", keptRepo);
 section("Từng sửa trong repo, nay Figma có hình khác (xem kỹ trước khi --apply)", pendingNew);
 section("Tên cũ trong Figma, đã đổi trong repo", oldNamesInSource);
+section("Danh mục đã sửa trong repo, Figma chưa sửa theo", [...keptCategory]);
+section("Nghi sai chính tả ở tên icon mới (sửa trước khi --apply)", spelling);
 section("Lỗi cần xem", problems);
 section("Hình ra ngoài khung hoặc lệch giữa các style (sửa trong Figma; animation không được vượt khung)", geometry);
 section("Nghi vẽ khác hẳn giữa các style (xem bằng mắt trong import-preview.html: hình nhầm tên, thiếu bộ phận)", styleIssues);

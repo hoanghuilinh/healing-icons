@@ -63,6 +63,7 @@ Sửa file này trước khi đổi quy tắc, rồi mới code.
 | Docs mục `packages` | Huy hiệu version npm (shields.io, đọc thẳng từ npm), lệnh cài, code React / Vue / Svelte, bảng props (khung cuộn `tabIndex={0}`), demo `PackagesDemo`: 4 ô `rounded-2xl bg-muted/60` (bell hover, heart click, circle-check mount có nút Replay ghost `icon-sm`, refresh loop), dùng đúng `createIcon` của gói React |
 | Docs mục `upgrade` | Sau `packages`: bảng 0.x / 1.0 (`UpgradeTable`, `table-fixed` và `[overflow-wrap:anywhere]` để 375px thấy đủ hai cột, không cuộn ngang). README 3 gói link tới `/docs/#upgrade` |
 | Trang `/skill/` | Skill cho AI: khối code có nút copy (`CopyBlock`), nút tải ZIP (outline), danh sách đường dẫn cố định (`/icons.json`, `/svg/`, `/svg-animated/`, `/lottie/`, SKILL.md). Link ở menu đầu trang, footer (AI skill) và mục `skill` trong Docs hai ngôn ngữ |
+| Bộ icon 2D / 2.5D | `IconTypeTabs` trên thanh công cụ của `/icons/` và `/2-5d/`: là link (mỗi bộ một trang), mang theo `?q=`. Icon 2.5D hiện bằng `<img>` từ `/svg-2-5d/`, nền ô `tile-25d`; cỡ 40 / 56 / 72 / 96 (`hi:25d-size`), không có màu, style, Animation. Chi tiết: tải PNG 64 đến 1024 (`hi:25d-png`), code React / HTML / SVG. Icon trùng tên ở hai bộ có link qua lại |
 | Thông báo | `toast` (sonner) |
 | Gợi ý nút icon | `Tooltip` |
 

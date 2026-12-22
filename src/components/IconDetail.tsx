@@ -10,6 +10,8 @@ import { relatedIcons } from "@/lib/related";
 import { track } from "@vercel/analytics";
 // Icon / style có từ bản gói nào (sau 1.0.0), do workflow Packages auto ghi: tab npm nhắc cần bản đó trở lên.
 import PACKAGE_SINCE from "../../data/package-since.json";
+import ALSO_25D from "@/generated/icons-2-5d-flat.json";
+import { svg25dPath } from "@/lib/icons-25d-path";
 import { colorValueOf, tintAttrs, PNG_DEFAULT_COLOR, buildSvg, copyText, downloadBlob, svgDataUri, svgToJsx, svgToPng, packageSnippet, FRAMEWORKS, type Framework } from "@/lib/svg-tools";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -244,6 +246,18 @@ export function IconDetail({
             );
           })}
         </div>
+
+        {(ALSO_25D as string[]).includes(icon.n) && (
+          <Link
+            href={`/2-5d/${icon.n}/`}
+            className="flex items-center gap-3 rounded-xl border border-border px-3 py-2 text-sm outline-none transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={svg25dPath(icon.n)} alt="" width={28} height={28} className="size-7" />
+            <span>Also in 2.5D</span>
+            <UiIcon name="chevron-right" className="ml-auto size-3.5 text-muted-foreground" />
+          </Link>
+        )}
 
         <div className="space-y-2">
           <Button ref={copyRef} size="lg" className="h-11 w-full" disabled={!body} onClick={() => copySvg("detail")}>

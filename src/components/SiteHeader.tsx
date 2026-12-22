@@ -7,7 +7,7 @@ import { CONTAINER } from "@/lib/site";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
 const NAV = [
-  { href: "/icons/", label: "Icons" },
+  { href: "/icons/", label: "Icons", also: "/2-5d" },
   { href: "/docs/", label: "Docs" },
   { href: "/skill/", label: "AI skill" },
 ];
@@ -25,7 +25,7 @@ export function SiteHeader() {
         </Link>
         <nav className="flex items-center gap-1 text-sm">
           {NAV.map((item) => {
-            const active = pathname.startsWith(item.href.slice(0, -1));
+            const active = pathname.startsWith(item.href.slice(0, -1)) || (item.also !== undefined && pathname.startsWith(item.also));
             return (
               <Link
                 key={item.href}

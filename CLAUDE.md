@@ -47,6 +47,8 @@ Next.js 16.5.1 (App Router, Turbopack, `output: "export"`), React 19.3.1, TypeSc
 - `scripts/icons-build.ts`: SVGO (giữ id/class/data-*, không gộp path/group để làm animation), viewBox 0 0 18 18, màu đen thành `currentColor`, lớp `data-color="color-2"` dùng `var(--hi-c2,currentColor)`. Sinh `public/data/`, `public/svg/`, `public/svg-animated/`, `public/lottie/`, `public/icons.json` và `src/generated/` (không commit) và `reports/icons-report.md` (có commit: icon thiếu style, lỗi, thiếu tag).
 - Icon trong giao diện website lấy từ chính bộ này: khai báo ở `scripts/ui-icons.ts`, dùng `<UiIcon name="..." />`. Không dùng Lucide, Heroicons, Font Awesome, Material, emoji. `shadcn add` sinh import `lucide-react`: đổi sang `UiIcon` ngay.
 
+- Bộ 2.5D (nhiều màu, khung 24 x 24, tách riêng bộ 2D): file `icons-2-5d/<tên>.svg`, danh mục và tag ở `data/icons-2-5d.json`; thêm icon thì thêm cả hai, `npm run icons` báo lỗi nếu lệch. Sinh ra `public/svg-2-5d/`, `public/icons-2-5d.json`. Code: `src/lib/icons-25d.ts`, `Icon25dBrowser`, `Icon25dDetail`, trang `/2-5d/`. Chưa có trong gói npm.
+
 ## Quy tắc chung
 - Trả lời Linh bằng tiếng Việt, ngắn gọn; thuật ngữ kỹ thuật giữ tiếng Anh. Không dùng dấu gạch ngang dài (U+2014) trong văn bản và nội dung website.
 - Việc lớn: đề xuất kế hoạch, chờ duyệt. Việc nhỏ cứ làm. Quyết định của Linh ghi vào `docs/HANDOFF.md` kèm ngày và lý do.

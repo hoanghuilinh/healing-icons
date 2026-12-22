@@ -1,5 +1,19 @@
 [
   {
+    "date": "2026-12-23",
+    "title": "666 icons in 2.5D",
+    "summary": "A new full color set with depth and shading: furniture, music gear, shipping, outdoors, devices and interface icons. Copy SVG or React code, or download PNG up to 1024px.",
+    "added": [],
+    "redrawn": [],
+    "removed": [],
+    "links": [
+      {
+        "label": "Browse 2.5D icons",
+        "href": "/2-5d/"
+      }
+    ]
+  },
+  {
     "date": "2026-12-22",
     "title": "npm packages 1.0.10 to 1.0.13",
     "summary": "Redrawn or new motion: Loader2Icon, Loader3Icon, Loader4Icon, Loader5Icon, LoaderIcon. 1.0.11: 7 icons redrawn or with new motion. 1.0.12: 10 icons redrawn or with new motion. 1.0.13: 5 icons redrawn or with new motion. Renamed (the old names still work, deprecated): AirBaloonIcon is now AirBalloonIcon, Baloon2Icon is now Balloon2Icon, BaloonHeartIcon is now BalloonHeartIcon, BaloonIcon is now BalloonIcon, BaloonsHeartIcon is now BalloonsHeartIcon, Calculator3Icon is now DivisionIcon, ChessQueenIcon is now ChessKingIcon, CircleOpenDownLeftIcon is now CircleOpenArrowDownLeftIcon, CircleOpenDownRightIcon is now CircleOpenArrowDownRightIcon, CloudeCodeIcon is now CloudCodeIcon, HalfDashedCirclePlayIcon is now CircleHalfDashedPlayIcon, HalfDottedCircleOneIcon is now CircleHalfDottedOneIcon, HalfDottedCirclePauseIcon is now CircleHalfDottedPauseIcon, HalfDottedCirclePlayIcon is now CircleHalfDottedPlayIcon, HalfDottedCircleStopIcon is now CircleHalfDottedStopIcon, Label2CheckIcon is now Label3CheckIcon, Label2MinusIcon is now Label3MinusIcon, Label2PlusIcon is now Label3PlusIcon, Label2SlashIcon is now Label3SlashIcon, RollerBladeIcon is now PizzaCutterIcon, StrokeButCapIcon is now StrokeButtCapIcon, TableColMergeLeftRightIcon is now TableColMergeLeftIcon, UserLaptopSparklesIcon is now UserLaptopSparkleIcon.",

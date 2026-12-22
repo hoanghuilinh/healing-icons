@@ -2191,6 +2191,89 @@ Object.assign(FORM,{
 1083:c=>({p:[...[[-1.12,.24],[-.72,.98],[-.32,.62],[.08,.34]].map(([X,h],i)=>Q((x,y,z)=>rod(x,y,z,[X,.15-h,-.05],[X,.15+h,-.05],.125,.125),['#4ab8ff','#6a8cff','#8a7cf5','#c08af5'][i],[BLUE,BLUE,PURP,PURP][i],GOLD)),
  Q((x,y,z)=>ball(x,y,z,.66,.02,.15,.4),SK,CREAM,GOLD),Q((x,y,z)=>Math.max(ell(x,y,z,.66,-1.12,.15,.66,.66,.42),-(y+1.12))-.05,'#ffb03a',GOLD,NAVY)],f:[4,.13,.06,0,-.09,.15,.66],L:['#35d6ff',9]}),
 });
+/* f) id 1084 đến 1107: Hands, Signs & Symbols, Love & Romance, Loaders, theo từng hình của bộ 2D */
+const HC='#ffc06a',HF='#ffcf8a',CF='#5a7cff',
+ /* dời hình tới (X,Y,Z), xoay góc a, thu phóng s */
+ put=(f,X,Y,a=0,s=1,Z=0)=>{const q=Math.cos(a),w=Math.sin(a);return(x,y,z)=>{const u=x-X,v=y-Y;return f((u*q+v*w)/s,(v*q-u*w)/s,(z-Z)/s)*s}},
+ /* bàn tay chỉ trỏ: đầu ngón ở (X,Y), ngón hướng lên rồi xoay góc a */
+ point=(X,Y,a=0,s=1,Z=0)=>[
+  Q(put((x,y,z)=>{let d=bxd(x,y,z,[.44,-1.62,0],[.72,.54,.34],.26);d=sm(d,rod(x,y,z,[0,-.23,.04],[0,-1.4,.04],.22,.26),.14);return sm(d,path(x,y,z,[[.12,-1.95,.1,.24],[-.36,-1.58,.14,.21],[-.62,-1.14,.14,.18]],.22,.14),.14)},X,Y,a,s,Z),HC,GOLD,BRN),
+  Q(put((x,y,z)=>{let d=9;for(let k=0;k<3;k++)d=Math.min(d,rod(x,y,z,[.44+k*.32,-1.08-k*.07,.12],[.44+k*.32,-1.44-k*.04,.3],.175,.165));return d},X,Y,a,s,Z),HF,GOLD,BRN),
+  Q(put((x,y,z)=>bxd(x,y,z,[.46,-2.28,0],[.62,.23,.43],.11),X,Y,a,s,Z),CF,BLUE,GOLD)],
+ /* bàn tay ngửa đưa ra, tay áo bên trái, tâm lòng bàn tay ở độ cao Y */
+ offer=Y=>[
+  Q((x,y,z)=>{let d=ell(x,y,z,-.42,Y-.02,0,.68,.33,.44);d=sm(d,rod(x,y,z,[-.95,Y,0],[-.4,Y,0],.3,.32),.12);return sm(d,path(x,y,z,[[-.66,Y+.1,.3,.17],[-.2,Y+.34,.36,.16],[.28,Y+.27,.36,.14]],.16,.1),.08)},HC,GOLD,BRN),
+  Q((x,y,z)=>{let d=9;for(let k=0;k<4;k++){const Z=.34-k*.225;d=Math.min(d,path(x,y,z,[[-.12,Y-.14,Z,.145],[.55,Y-.1,Z,.14],[1.2-Math.abs(k-1.3)*.07,Y+.27,Z,.125]],.14,.1))}return d},HF,GOLD,BRN),
+  Q((x,y,z)=>bxd(x,y,z,[-1.14,Y,0],[.22,.45,.47],.12),CF,BLUE,GOLD)],
+ /* nét thẳng nổi trên mặt, mỗi nét [x1,y1,x2,y2] */
+ segs=(L,z,r,cc,ac)=>Q((x,y,q)=>{let d=9;for(const[a,b,e,g]of L)d=Math.min(d,rod(x,y,q,[a,b,z],[e,g,z],r,r));return d},cc,ac,GOLD),
+ tick=(X,Y,R,Z=0)=>[Q((x,y,z)=>cyZ(x,y,z,X,Y,Z,R,.16,.1),'#4fd67a',GRN,GOLD),segs([[X-.42*R,Y,X-.1*R,Y-.3*R],[X-.1*R,Y-.3*R,X+.44*R,Y+.32*R]],Z+.17,.165*R,'#fffdf8',CREAM)],
+ /* trái tim đúng khoảng cách (HRT ghép từ hai hình tròn nên lộ nếp gấp giữa tim khi vát cạnh sâu); s: nửa bề rộng */
+ hrt=(X,Y,s,Z=0,h=.2)=>(x,y,z)=>{const S=1.491*s,u=Math.abs(x-X)/S,v=(y-Y)/S+.636,m=Math.max(u+v,0)/2;return ext((u+v>1?Math.hypot(u-.25,v-.75)-.35355:Math.min(Math.hypot(u,v-1),Math.hypot(u-m,v-m))*Math.sign(u-v))*S-.1*s,z-Z,h,h*.7)},
+ disc=(cc,ac,rc,ra)=>[Q((x,y,z)=>cyZ(x,y,z,0,0,0,1.28,.17,.12),cc,ac,GOLD),Q((x,y,z)=>torZ(x,y,z,0,0,.1,1.2,.11),rc,ra,GOLD)],
+ ONE=[[-.3,.4,.07,.7],[.07,.7,.07,-.7]],
+ HEX=Array.from({length:6},(_,k)=>[Math.sin(k*TAU/6)*1.12,Math.cos(k*TAU/6)*1.12]),
+ /* ba cột tăng dần, n cột đầu đặc, còn lại rỗng */
+ bars=(n,cc,ac,lc)=>()=>({p:[[-.86,.32],[0,.7],[.86,1.14]].flatMap(([X,h],k)=>{const Y=h-1.14;return k<n?[Q((x,y,z)=>ext(rr(x-X,y-Y,.32,h,.26),z,.25,.14),cc,ac,GOLD)]:[Q((x,y,z)=>ext(Math.abs(rr(x-X,y-Y,.25,h-.07,.2))-.075,z,.25,.07),cc,ac,GOLD),Q((x,y,z)=>ext(rr(x-X,y-Y,.24,h-.08,.19),z,.12,.05),'#fffdf8',CREAM,ac)]}),f:null,L:[lc,9]}),
+ /* vòng tiến độ: n phần tư, tính từ đỉnh theo chiều kim đồng hồ */
+ prog=n=>()=>({p:[Q((x,y,z)=>cyZ(x,y,z,0,0,-.03,1.16,.1,.07),'#fffdf8',CREAM,BLUE),Q((x,y,z)=>torZ(x,y,z,0,0,.02,1.2,.14),'#5a8cff',BLUE,GOLD),
+  Q((x,y,z)=>ext(Math.max(Math.hypot(x,y)-.86,n===1?Math.max(-x,-y):n===2?-x:Math.min(-x,y)),z-.12,.13,.07),'#4a7cff',BLUE,GOLD)],f:null,L:['#35d6ff',9]});
+Object.assign(FORM,{
+/* flick-right */
+1084:()=>({p:[...point(-.3,.42,.35,.74,.1),Q(tube(arc(1.16,2.72,.62,0,-.12,0,14),.13,3),'#8a7cf5',PURP,GOLD),
+ Q(put((x,y,z)=>ext(poly(x,y,[[-.3,0],[.3,0],[0,.42]])-.09,z,.17,.1),.94,.56,-2.52),'#8a7cf5',PURP,GOLD)],f:null,L:['#c77dff',9]}),
+/* hand-2-ban */
+1085:()=>({p:[Q((x,y,z)=>{let d=bxd(x,y,z,[-.12,-.42,0],[.66,.62,.27],.25);return sm(d,path(x,y,z,[[-.5,-.62,.04,.23],[-.94,-.26,.08,.2],[-1.14,.14,.08,.17]],.2,.14),.14)},HC,GOLD,BRN),
+ Q((x,y,z)=>{let d=9;for(const[X,t,T]of[[-.6,.78,-.7],[-.28,1.08,-.29],[.05,1.1,.07],[.37,.86,.44]])d=Math.min(d,rod(x,y,z,[X,-.02,.02],[T,t,.02],.175,.16));return d},HF,GOLD,BRN),
+ Q((x,y,z)=>bxd(x,y,z,[-.14,-1.16,0],[.56,.2,.37],.1),CF,BLUE,GOLD),
+ Q((x,y,z)=>cyZ(x,y,z,.7,-.66,.36,.46,.09,.06),'#fffdf8',CREAM,RED),
+ Q((x,y,z)=>Math.min(torZ(x,y,z,.7,-.66,.42,.46,.115),rod(x,y,z,[.4,-.96,.42],[1.0,-.36,.42],.095,.095)),'#ff4d5a',RED,GOLD)],f:null,L:['#ff5a7a',9]}),
+/* hand-check */
+1086:()=>({p:[...offer(-.72),...tick(.12,.62,.64)],f:null,L:['#7dff5a',9]}),
+/* hand-check-2 */
+1087:()=>({p:[...tick(-.62,.62,.7,-.12),...point(-.12,.1,.5,.8,.22)],f:null,L:['#7dff5a',9]}),
+/* hand-holding-medicine */
+1088:()=>{const q=Math.cos(-.3),w=Math.sin(-.3),X=.16,Y=.56,g=(x,y)=>(x-X)*q+(y-Y)*w,f=r=>(x,y,z)=>rod(x,y,z,[X-q*.4,Y-w*.4,0],[X+q*.4,Y+w*.4,0],r,r),a=f(.36),b=f(.335);
+ return{p:[...offer(-.62),Q((x,y,z)=>Math.max(a(x,y,z),g(x,y)-.04),'#ff5a6a',RED,GOLD),Q((x,y,z)=>Math.max(b(x,y,z),-g(x,y)),'#fffdf8',CREAM,RED)],f:null,L:['#ff5a7a',9]}},
+/* hand-pointer */
+1089:()=>({p:point(0,1.25),f:null,L:['#ffb13d',9]}),
+/* hands-heart */
+1090:()=>({p:[Q(both((X,y,z)=>{const d=path(X,y,z,[[.33,-.95,0,.27],[.56,-.5,0,.31],[.88,-.12,0,.27]],.28,.14);return sm(d,path(X,y,z,[[.56,-.42,.28,.16],[.44,-.1,.36,.15],[.56,.2,.36,.13]],.15,.1),.08)}),HC,GOLD,BRN),
+ Q(both((X,y,z)=>{let d=9;for(let k=0;k<4;k++){const Z=.32-k*.215;d=Math.min(d,path(X,y,z,[[.84,-.2,Z,.145],[1.1,.22,Z,.14],[1.12,.8-Math.abs(k-1.4)*.07,Z,.125]],.14,.1))}return d}),HF,GOLD,BRN),
+ Q(both((X,y,z)=>bxd(X,y,z,[.36,-1.2,0],[.31,.2,.4],.1)),CF,BLUE,GOLD),Q(hrt(0,.62,.68),'#ff4d5a',RED,GOLD)],f:null,L:['#ff5a7a',9]}),
+/* press */
+1091:()=>({p:[Q((x,y,z)=>ext(rr(x+.4,y-.42,.88,.88,.3),z+.26,.17,.1),'#8a7cf5',PURP,GOLD),Q((x,y,z)=>ext(rr(x+.4,y-.42,.66,.66,.2),z+.08,.06,.04),'#c9c0ff',STEEL,PURP),...point(-.4,.5,.55,.76,.22)],f:null,L:['#c77dff',9]}),
+/* shaka-hand */
+1092:()=>({p:[Q((x,y,z)=>{let d=bxd(x,y,z,[.02,-.38,0],[.62,.56,.34],.25);d=sm(d,path(x,y,z,[[-.3,-.5,.05,.25],[-.78,.02,.08,.21],[-1.06,.62,.08,.18]],.2,.16),.14);return sm(d,rod(x,y,z,[.42,-.2,0],[1.16,.72,0],.2,.16),.12)},HC,GOLD,BRN),
+ Q((x,y,z)=>{let d=9;for(let k=0;k<3;k++)d=Math.min(d,rod(x,y,z,[-.32+k*.33,.22-k*.03,.12],[-.3+k*.33,-.16-k*.03,.33],.18,.17));return d},HF,GOLD,BRN),
+ Q((x,y,z)=>bxd(x,y,z,[.02,-1.1,0],[.55,.2,.42],.1),CF,BLUE,GOLD)],f:null,L:['#ffb13d',9]}),
+/* circle-number-one, square-number-one */
+1093:()=>({p:[...disc('#5a8cff',BLUE,'#a8c8ff',STEEL),segs(ONE,.24,.165,'#fffdf8',CREAM)],f:null,L:['#35d6ff',9]}),
+1094:()=>({p:[Q((x,y,z)=>ext(rr(x,y,1.18,1.18,.36),z,.17,.12),'#8a7cf5',PURP,GOLD),Q((x,y,z)=>Math.hypot(rr(x,y,1.1,1.1,.3),z-.1)-.11,'#c9c0ff',STEEL,GOLD),segs(ONE,.24,.165,'#fffdf8',CREAM)],f:null,L:['#c77dff',9]}),
+/* dot-formation */
+1095:()=>({p:[Q((x,y,z)=>ball(x,y,z,0,0,0,.38),'#ffc62e',GOLD,NAVY),...['#ff7a5a','#8a7cf5','#4ab8ff'].map((cc,k)=>Q((x,y,z)=>{const a=k*TAU/6,X=Math.sin(a)*.98,Y=Math.cos(a)*.98;return Math.min(ball(x,y,z,X,Y,0,.36),ball(x,y,z,-X,-Y,0,.36))},cc,[RED,PURP,BLUE][k],GOLD))],f:null,L:['#ffb13d',9]}),
+/* hexagon-sparkle */
+1096:()=>({p:[Q((x,y,z)=>ext(poly(x,y,HEX)-.2,z,.17,.12),'#8a7cf5',PURP,GOLD),Q((x,y,z)=>Math.hypot(poly(x,y,HEX)-.11,z-.1)-.11,'#c9c0ff',STEEL,GOLD),Q((x,y,z)=>star4(x,y,z,0,0,.22,.82),'#ffc62e',GOLD,NAVY)],f:null,L:['#ffb13d',9]}),
+/* peace */
+1097:()=>({p:[Q((x,y,z)=>cyZ(x,y,z,0,0,-.04,1.14,.1,.07),'#fffdf8',CREAM,GRN),Q((x,y,z)=>{const X=Math.abs(x);return Math.min(torZ(x,y,z,0,0,.04,1.17,.17),rod(x,y,z,[0,1.1,.06],[0,-1.1,.06],.145,.145),rod(X,y,z,[0,-.02,.06],[.8,-.82,.06],.145,.145))},'#3fc8a0',GRN,GOLD)],f:null,L:['#7dff5a',9]}),
+/* picnic-table */
+1098:()=>({p:[Q((x,y,z)=>Math.min(...[-.46,0,.46].map(X=>bxd(x,y,z,[X,.66,0],[.215,.09,1.05],.05))),'#ffb066',BRN,GOLD),Q((x,y,z)=>bxd(Math.abs(x),y,z,[1.08,-.02,0],[.25,.09,1.05],.05),'#ff9a4a',BRN,GOLD),
+ Q((x,y,z)=>{const X=Math.abs(x),Z=Math.abs(z);return Math.min(rod(X,y,Z,[.34,.58,.68],[.84,-.92,.68],.1,.1),rod(X,y,Z,[0,-.14,.68],[1.1,-.14,.68],.085,.085))},'#a5683a',NAVY,GOLD)],f:null,L:['#ffb13d',9]}),
+/* priority-high-2, priority-medium-2, priority-low-2 */
+1099:bars(3,'#ff5a6a',RED,'#ff5a7a'),
+1100:bars(2,'#ffb03a',GOLD,'#ffb13d'),
+1101:bars(1,'#4ab8ff',BLUE,'#35d6ff'),
+/* slash-circle */
+1102:()=>({p:[...disc('#4ab8ff',BLUE,'#b8e4ff',STEEL),segs([[-.44,-.44,.44,.44]],.24,.165,'#fffdf8',CREAM)],f:null,L:['#35d6ff',9]}),
+/* love-card */
+1103:()=>({p:[Q((x,y,z)=>ext(rr(x,y,.98,1.24,.2),z,.16,.09),'#ff9ab8',RED,GOLD),Q((x,y,z)=>ext(rr(x,y,.8,1.06,.12),z-.13,.07,.04),'#fffdf8',CREAM,RED),Q(hrt(0,.04,.58,.24,.14),'#ff4d5a',RED,GOLD)],f:null,L:['#ff5a7a',9]}),
+/* love-card-open: bìa mở sang trái quanh gáy thiệp */
+1104:()=>{const H=-.4,q=Math.cos(2.25),w=Math.sin(2.25),cov=f=>(x,y,z)=>{const u=x-H;return f(u*q+z*w,y,z*q-u*w)};
+ return{p:[Q((x,y,z)=>ext(rr(x-H-.8,y,.82,1.14,.14),z,.08,.05),'#fffdf8',CREAM,RED),Q(cov((u,y,v)=>ext(rr(u-.8,y,.82,1.14,.14),v,.08,.05)),'#ff9ab8',RED,GOLD),
+ Q(cov((u,y,v)=>{let d=9;for(const[Y,W]of[[.5,.8],[.2,.8],[-.1,.5]])d=Math.min(d,rod(u,y,v,[.38,Y,-.09],[.38+W,Y,-.09],.055,.055));return d}),'#fffdf8',CREAM,GOLD),Q(hrt(H+.84,.02,.52,.13,.13),'#ff4d5a',RED,GOLD)],f:null,L:['#ff5a7a',9]}},
+/* progress-segments-1-of-4, -2-of-4, -3-of-4 */
+1105:prog(1),1106:prog(2),1107:prog(3),
+});
 }
 }
 /* Góc đặt của từng vật trong hai bộ phong cách */
@@ -2244,6 +2327,8 @@ Object.assign(POSE,{774:[0,0.72,0.12],815:[0,-0.6,0.12],813:[0,0.72,0.12],787:[0
 for(const i of[382,880,883,884,885,886,887,888,889,890,893])POSE[i]=[0,.35,.1];
 /* Nhóm Accessibility: nghiêng nhẹ, góc thẳng có ảnh riêng */
 for(let i=1062;i<1084;i++)POSE[i]=i===1066?[0,.72,.12]:[0,.3,.1];
+/* Hands, Signs & Symbols, Love & Romance, Loaders: như nhóm Accessibility; bàn picnic và thiệp mở có góc riêng */
+for(let i=1084;i<1108;i++)POSE[i]=i===1098?[0,.6,.25]:i===1104?[0,-.35,.1]:[0,.3,.1];
 /* Quầng sáng (đèn, động cơ) của vài hình rộng hơn thân: thu nhỏ để không chạm mép khung */
 const GLOW={1:.89,30:.95,34:.92,36:.92,169:.95};
 return(()=>{const HALF=8.4*Math.tan(11*Math.PI/180),tmpV=new T.Vector3();

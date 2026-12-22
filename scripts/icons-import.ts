@@ -17,6 +17,7 @@ import path from "node:path";
 import { unzipSync } from "fflate";
 import { STYLES, STYLE_LABELS as STYLE_LABEL, type StyleId } from "../src/lib/icon-types.ts";
 import { VIEWBOX, bodyHash, normalizeSvg } from "./lib/svg-normalize.ts";
+import { GAP_LABEL, GAP_LIMIT, styleGaps, type Gaps } from "./lib/style-gaps.ts";
 import { measureBounds, overflow, shifted, type Box } from "./lib/svg-bounds.ts";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
@@ -243,6 +244,18 @@ for (const [key, item] of incoming) {
 }
 const removed = [...current.entries()].filter(([k]) => !incoming.has(k)).map(([, v]) => v);
 
+// ---- Style vẽ khác hẳn các style kia (hình nhầm tên, thiếu bộ phận): chỉ so icon mới hoặc vẽ lại ----
+const styleIssues: string[] = [];
+const touched = [...new Set([...added, ...changed.map((c) => c.item)].map((i) => i.name))].sort();
+for (let i = 0; i < touched.length; i += 32) {
+  const part = touched.slice(i, i + 32);
+  const gaps = await Promise.all(part.map((n) => styleGaps(Object.fromEntries(STYLES.flatMap((s) => (incoming.has(`${s}/${n}`) ? [[s, incoming.get(`${s}/${n}`)!.body]] : []))))));
+  gaps.forEach((g, j) => {
+    const bad = (Object.keys(GAP_LABEL) as (keyof Gaps)[]).filter((k) => g[k] > GAP_LIMIT);
+    if (bad.length) styleIssues.push(`\`${part[j]}\`: ${bad.map((k) => `${GAP_LABEL[k]} (${g[k]})`).join(", ")}`);
+  });
+}
+
 const namesIn = (m: Map<string, { name: string }>) => new Set([...m.values()].map((v) => v.name));
 const newNames = namesIn(incoming);
 const oldNames = namesIn(current);
@@ -327,6 +340,7 @@ const lines: string[] = [
   `| Giữ bản sửa trong repo (Figma chưa sửa) | ${keptRepo.length} |`,
   `| Lỗi cần xem | ${problems.length + splitCategory.length} |`,
   `| Hình ra ngoài khung / lệch style | ${geometry.length} |`,
+  `| Nghi vẽ khác hẳn giữa các style | ${styleIssues.length} |`,
   `| Phân phần animation lệch | ${motionIssues.length} |`,
   "",
 ];
@@ -340,6 +354,7 @@ section("Giữ bản sửa trong repo vì Figma chưa sửa theo", keptRepo);
 section("Từng sửa trong repo, nay Figma có hình khác (xem kỹ trước khi --apply)", pendingNew);
 section("Lỗi cần xem", problems);
 section("Hình ra ngoài khung hoặc lệch giữa các style (sửa trong Figma; animation không được vượt khung)", geometry);
+section("Nghi vẽ khác hẳn giữa các style (xem bằng mắt trong import-preview.html: hình nhầm tên, thiếu bộ phận)", styleIssues);
 section("Phân phần animation lệch (sửa motion/ trước khi --apply)", motionIssues);
 section("Danh mục khác nhau giữa các style (website dùng danh mục của outline)", splitCategory);
 section("Nghi đổi tên (hỏi Linh có cần giữ tên cũ không)", renames);
@@ -437,6 +452,6 @@ if (tempDir) rmSync(tempDir, { recursive: true, force: true });
 console.log(
   `import${apply ? " (ĐÃ GHI)" : " (chạy thử)"}: ${newNames.size} icon, mới ${brandNew.length}, xoá ${gone.length}, ` +
     `vẽ lại ${changed.length} file, chuyển danh mục ${moved.length}, lỗi ${problems.length + splitCategory.length}, ` +
-    `ngoài khung / lệch ${geometry.length}, giữ bản sửa trong repo ${keptRepo.length}. ` +
+    `ngoài khung / lệch ${geometry.length}, nghi khác hình giữa các style ${styleIssues.length}, giữ bản sửa trong repo ${keptRepo.length}. ` +
     `Xem reports/import-report.md và reports/import-preview.html`,
 );

@@ -16,7 +16,7 @@ import os from "node:os";
 import path from "node:path";
 import { unzipSync } from "fflate";
 import { STYLES, STYLE_LABELS as STYLE_LABEL, type StyleId } from "../src/lib/icon-types.ts";
-import { VIEWBOX, normalizeSvg } from "./lib/svg-normalize.ts";
+import { VIEWBOX, bodyHash, normalizeSvg } from "./lib/svg-normalize.ts";
 import { measureBounds, overflow, shifted, type Box } from "./lib/svg-bounds.ts";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
@@ -156,31 +156,6 @@ for (const styleFolder of dirs(styleRoot)) {
   walk(path.join(styleRoot, styleFolder), null);
 }
 
-// ---- Hình ra ngoài khung, style bị dịch lệch (đo trong Chromium; máy không có Playwright thì bỏ qua) ----
-// Lố dưới 0,05 đơn vị là sai số đường cong khi xuất, không báo.
-const geometry: string[] = [];
-const bounds = await measureBounds([...incoming].map(([key, i]) => ({ key, body: i.body })));
-if (!bounds) notes.push("Không có Playwright nên chưa đo hình ra ngoài khung (cài: npm i -g playwright)");
-else {
-  const fmt = (b: Box) => b.map((v) => +v.toFixed(2)).join(", ");
-  for (const [key, item] of incoming) {
-    const b = bounds.get(key);
-    if (b && overflow(b) > 0.05) geometry.push(`Hình ra ngoài khung 18 x 18 (${+overflow(b).toFixed(2)} đơn vị, khung bao ${fmt(b)}): \`${item.from}\``);
-  }
-  for (const name of new Set([...incoming.values()].map((i) => i.name))) {
-    const have = STYLES.filter((s) => bounds.has(`${s}/${name}`));
-    for (const s of have) {
-      const b = bounds.get(`${s}/${name}`)!;
-      const off = have.filter((t) => t !== s).map((t) => [t, shifted(b, bounds.get(`${t}/${name}`)!)] as const).filter(([, d]) => d);
-      // Chỉ báo style lệch khỏi số đông (dời chỗ so với ít nhất 2 style khác, hoặc chỉ có 2 style cùng kích thước).
-      if (off.length >= 2 || (off.length === 1 && have.length === 2)) {
-        const [dx, dy] = off[0][1]!;
-        geometry.push(`\`${name}\` ${STYLE_LABEL[s]} dời chỗ (x ${dx > 0 ? "+" : ""}${dx}, y ${dy > 0 ? "+" : ""}${dy}) so với ${off.map(([t]) => STYLE_LABEL[t]).join(", ")}: cùng hình, kiểm tra vị trí lớp Vector trong Figma`);
-      }
-    }
-  }
-}
-
 // ---- Đọc icons/ hiện tại ----
 type Current = { style: StyleId; category: string; name: string; file: string; body: string };
 const current = new Map<string, Current>();
@@ -204,6 +179,50 @@ for (const style of STYLES) {
         /* file cũ hỏng: coi như khác */
       }
       current.set(`${style}/${name}`, { style, category, name, file, body });
+    }
+  }
+}
+
+// ---- Icon đã sửa trong repo nhưng Figma chưa sửa theo (data/figma-pending.json) ----
+// Figma còn hình cũ (hoặc chưa có icon) thì giữ bản trong repo; hình khác cả hai là bản vẽ mới, vẫn nhập nhưng báo.
+const PENDING_FILE = path.join(ROOT, "data/figma-pending.json");
+const pending = JSON.parse(readFileSync(PENDING_FILE, "utf8")) as Record<string, string | null>;
+const keptRepo: string[] = [];
+const pendingNew: string[] = [];
+const pendingDone: string[] = [];
+for (const [key, oldHash] of Object.entries(pending)) {
+  const old = current.get(key);
+  const item = incoming.get(key);
+  if (!old) pendingDone.push(key);
+  else if (item?.body === old.body) pendingDone.push(key);
+  else if (item ? bodyHash(item.body) === oldHash : oldHash === null) {
+    const file = path.relative(ROOT, old.file);
+    incoming.set(key, { style: old.style, category: item?.category ?? old.category, name: old.name, raw: readFileSync(old.file, "utf8"), body: old.body, from: item?.from ?? file });
+    keptRepo.push(`\`${key}\`: Figma ${item ? "vẫn là hình cũ" : "chưa có icon này"}, giữ bản trong repo (\`${file}\`, chép sang Figma)`);
+  } else pendingNew.push(`\`${key}\`: ${item ? "hình trong Figma khác cả bản cũ lẫn bản sửa trong repo, sẽ thay bản trong repo" : "không còn trong nguồn, sẽ bị xoá"}`);
+}
+
+// ---- Hình ra ngoài khung, style bị dịch lệch (đo trong Chromium; máy không có Playwright thì bỏ qua) ----
+// Lố dưới 0,05 đơn vị là sai số đường cong khi xuất, không báo.
+const geometry: string[] = [];
+const bounds = await measureBounds([...incoming].map(([key, i]) => ({ key, body: i.body })));
+if (!bounds) notes.push("Không có Playwright nên chưa đo hình ra ngoài khung (cài: npm i -g playwright)");
+else {
+  const fmt = (b: Box) => b.map((v) => +v.toFixed(2)).join(", ");
+  for (const [key, item] of incoming) {
+    const b = bounds.get(key);
+    if (b && overflow(b) > 0.05) geometry.push(`Hình ra ngoài khung 18 x 18 (${+overflow(b).toFixed(2)} đơn vị, khung bao ${fmt(b)}): \`${item.from}\``);
+  }
+  for (const name of new Set([...incoming.values()].map((i) => i.name))) {
+    const have = STYLES.filter((s) => bounds.has(`${s}/${name}`));
+    for (const s of have) {
+      const b = bounds.get(`${s}/${name}`)!;
+      const off = have.filter((t) => t !== s).map((t) => [t, shifted(b, bounds.get(`${t}/${name}`)!)] as const).filter(([, d]) => d);
+      // Chỉ báo style lệch khỏi số đông (dời chỗ so với ít nhất 2 style khác, hoặc chỉ có 2 style cùng kích thước).
+      if (off.length >= 2 || (off.length === 1 && have.length === 2)) {
+        const [dx, dy] = off[0][1]!;
+        geometry.push(`\`${name}\` ${STYLE_LABEL[s]} dời chỗ (x ${dx > 0 ? "+" : ""}${dx}, y ${dy > 0 ? "+" : ""}${dy}) so với ${off.map(([t]) => STYLE_LABEL[t]).join(", ")}: cùng hình, kiểm tra vị trí lớp Vector trong Figma`);
+      }
     }
   }
 }
@@ -305,6 +324,7 @@ const lines: string[] = [
   `| File giữ nguyên | ${unchanged} |`,
   `| File chuyển danh mục | ${moved.length} |`,
   `| File bị xoá (theo style) | ${removed.length} |`,
+  `| Giữ bản sửa trong repo (Figma chưa sửa) | ${keptRepo.length} |`,
   `| Lỗi cần xem | ${problems.length + splitCategory.length} |`,
   `| Hình ra ngoài khung / lệch style | ${geometry.length} |`,
   `| Phân phần animation lệch | ${motionIssues.length} |`,
@@ -316,6 +336,8 @@ const section = (title: string, items: string[], limit = 300) => {
   if (items.length > limit) lines.push(`- ... và ${items.length - limit} mục nữa`);
   lines.push("");
 };
+section("Giữ bản sửa trong repo vì Figma chưa sửa theo", keptRepo);
+section("Từng sửa trong repo, nay Figma có hình khác (xem kỹ trước khi --apply)", pendingNew);
 section("Lỗi cần xem", problems);
 section("Hình ra ngoài khung hoặc lệch giữa các style (sửa trong Figma; animation không được vượt khung)", geometry);
 section("Phân phần animation lệch (sửa motion/ trước khi --apply)", motionIssues);
@@ -360,6 +382,8 @@ writeFileSync(path.join(ROOT, "reports/import-preview.html"), html);
 
 // ---- Ghi thật ----
 if (apply) {
+  for (const key of [...pendingDone, ...pendingNew.map((x) => x.split("`")[1])]) delete pending[key];
+  writeFileSync(PENDING_FILE, JSON.stringify(pending, null, 1) + "\n");
   for (const r of removed) rmSync(r.file);
   for (const { old } of moved) rmSync(old.file, { force: true });
   for (const item of [...added, ...changed.map((c) => c.item), ...moved.map((m) => m.item)]) {
@@ -413,6 +437,6 @@ if (tempDir) rmSync(tempDir, { recursive: true, force: true });
 console.log(
   `import${apply ? " (ĐÃ GHI)" : " (chạy thử)"}: ${newNames.size} icon, mới ${brandNew.length}, xoá ${gone.length}, ` +
     `vẽ lại ${changed.length} file, chuyển danh mục ${moved.length}, lỗi ${problems.length + splitCategory.length}, ` +
-    `ngoài khung / lệch ${geometry.length}. ` +
+    `ngoài khung / lệch ${geometry.length}, giữ bản sửa trong repo ${keptRepo.length}. ` +
     `Xem reports/import-report.md và reports/import-preview.html`,
 );

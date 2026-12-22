@@ -1,6 +1,7 @@
 // Chuẩn hoá một file SVG icon (dùng chung cho build và import).
 // Giữ cấu trúc phần cho animation: không gộp path / group, giữ id, class, data-*.
 
+import { createHash } from "node:crypto";
 import { optimize, type CustomPlugin } from "svgo";
 
 export const VIEWBOX = "0 0 18 18";
@@ -240,3 +241,6 @@ export function normalizeSvg(source: string, name: string): Normalized {
   const body = data.replace(/^<svg[^>]*>/, "").replace(/<\/svg>\s*$/, "");
   return { body, viewBox: info.viewBox, colors: [...info.colors], problems: info.problems };
 }
+
+/** Dấu ngắn của hình đã chuẩn hoá, để nhận ra "vẫn là hình cũ" (data/figma-pending.json). */
+export const bodyHash = (body: string) => createHash("sha256").update(body).digest("hex").slice(0, 16);

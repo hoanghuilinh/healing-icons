@@ -11,6 +11,8 @@
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "icons:import": "node --experimental-strip-types scripts/icons-import.ts",
+    "icons:pending": "node --experimental-strip-types scripts/figma-pending.ts",
+    "icons:style-audit": "node --experimental-strip-types scripts/style-audit.ts",
     "motion:check": "node --experimental-strip-types scripts/motion-check.ts",
     "motion:verify": "node --experimental-strip-types scripts/motion-verify.ts",
     "packages:build": "node --experimental-strip-types scripts/packages-build.ts",

@@ -12,6 +12,8 @@
     "typecheck": "next typegen && tsc --noEmit",
     "icons:import": "node --experimental-strip-types scripts/icons-import.ts",
     "icons:pending": "node --experimental-strip-types scripts/figma-pending.ts",
+    "search:check": "node --experimental-strip-types scripts/search-check.ts",
+    "icons:spell": "node --experimental-strip-types scripts/icons-spell.ts",
     "icons:style-audit": "node --experimental-strip-types scripts/style-audit.ts",
     "motion:check": "node --experimental-strip-types scripts/motion-check.ts",
     "motion:verify": "node --experimental-strip-types scripts/motion-verify.ts",
@@ -53,7 +55,8 @@
     "eslint-config-next": "16.5.1",
     "svgo": "^4.1.0",
     "tailwindcss": "4.3.3",
-    "typescript": "^5"
+    "typescript": "^5",
+    "word-list": "^4.1.0"
   },
   "type": "module",
   "engines": {

@@ -39,8 +39,9 @@ const files = (dist: string) => {
     for (const f of readdirSync(dir)) {
       if (!f.endsWith(".js") || f === "index.js") continue;
       const name = f.slice(0, -3);
-      if (renamed[name]) continue;
-      out.set(`${name}/${style}`, readFileSync(path.join(dir, f), "utf8"));
+      const js = readFileSync(path.join(dir, f), "utf8");
+      if (renamed[name] && js.length < 200) continue; // alias một dòng; file đủ hình là icon thật ở bản trước khi đổi tên
+      out.set(`${name}/${style}`, js);
     }
   }
   return out;
@@ -57,7 +58,7 @@ const nameOf = (k: string) => k.split("/")[0];
 const styleLabel: Record<string, string> = { outline: "Outline", "outline-duo": "Outline Duo", fill: "Fill", "fill-duo": "Fill Duo" };
 const remoteNames = new Set([...remote.keys()].map(nameOf));
 const localNames = new Set([...local.keys()].map(nameOf));
-const newIcons = [...new Set(added.map(nameOf))].filter((n) => !remoteNames.has(n));
+const newIcons = [...new Set(added.map(nameOf))].filter((n) => !remoteNames.has(n) && ![...remoteNames].some((o) => renamed[o] === n));
 const newStyles = added.filter((k) => remoteNames.has(nameOf(k)));
 const changedIcons = [...new Set(changed.map(nameOf))];
 const goneIcons = [...new Set(removed.map(nameOf))].filter((n) => !localNames.has(n));
@@ -73,7 +74,7 @@ if (changedIcons.length) lines.push(`- Redrawn or new motion: ${list(changedIcon
 if (goneIcons.length) {
   const aliased = goneIcons.filter((n) => renamed[n]);
   const plain = goneIcons.filter((n) => !renamed[n]);
-  if (aliased.length) lines.push(`- Renamed: ${aliased.map((n) => `\`${comp(n)}\` is now \`${comp(renamed[n])}\` (the old name still works, deprecated)`).join(", ")}.`);
+  if (aliased.length) lines.push(`- Renamed (the old names still work, deprecated): ${aliased.map((n) => `\`${comp(n)}\` is now \`${comp(renamed[n])}\``).join(", ")}.`);
   if (plain.length) lines.push(`- Removed: ${list(plain)}.`);
 }
 if (goneStyles.length) lines.push(`- Removed styles: ${styled(goneStyles)}.`);

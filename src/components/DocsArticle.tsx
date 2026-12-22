@@ -331,7 +331,8 @@ const CONTENT: Record<DocsLang, { title: string; lead: string; onPage: string; s
             <Code>{`<img src="https://healing-icons.vercel.app/img-3d/clay/rocket.webp" width="96" height="96" alt="" />`}</Code>
             <p>
               Files live at <C>/img-3d/&lt;style&gt;/&lt;name&gt;.webp</C> (1024px) and <C>/img-3d/&lt;style&gt;/256/&lt;name&gt;.webp</C>, the full list at{" "}
-              <C>/icons-3d.json</C>. The set is not in the npm packages.
+              <C>/icons-3d.json</C>. Icons marked <C>front</C> in that list (symbols such as arrow, check mark and warning) also have a straight-on view at{" "}
+              <C>/img-3d/&lt;style&gt;/front/&lt;name&gt;.webp</C>. The set is not in the npm packages.
             </p>
           </>
         ),
@@ -517,7 +518,8 @@ const CONTENT: Record<DocsLang, { title: string; lead: string; onPage: string; s
             <Code vi>{`<img src="https://healing-icons.vercel.app/img-3d/clay/rocket.webp" width="96" height="96" alt="" />`}</Code>
             <p>
               File ở <C>/img-3d/&lt;phong cách&gt;/&lt;tên&gt;.webp</C> (1024px) và <C>/img-3d/&lt;phong cách&gt;/256/&lt;tên&gt;.webp</C>, danh sách đầy đủ ở{" "}
-              <C>/icons-3d.json</C>. Bộ này không có trong gói npm.
+              <C>/icons-3d.json</C>. Icon có <C>front</C> trong danh sách đó (các ký hiệu như mũi tên, dấu tích, cảnh báo) có thêm ảnh nhìn thẳng ở{" "}
+              <C>/img-3d/&lt;phong cách&gt;/front/&lt;tên&gt;.webp</C>. Bộ này không có trong gói npm.
             </p>
           </>
         ),

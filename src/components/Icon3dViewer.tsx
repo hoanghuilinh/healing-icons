@@ -18,7 +18,7 @@ type State = "image" | "loading" | "live" | "error";
  * Ảnh dựng sẵn, bấm Rotate mới tải bộ dựng 3D (khoảng 340 KB) và thay bằng khung xoay được.
  * Kéo bằng chuột, ngón tay (kéo ngang; kéo dọc trên cảm ứng vẫn cuộn trang) hoặc phím mũi tên. Chỉ vẽ lại khi góc đổi.
  */
-export function Icon3dViewer({ icon, style, ref }: { icon: Icon3d; style: Style3d; ref: React.Ref<Viewer3d> }) {
+export function Icon3dViewer({ icon, style, front = false, ref }: { icon: Icon3d; style: Style3d; front?: boolean; ref: React.Ref<Viewer3d> }) {
   const [state, setState] = useState<State>("image");
   const [turned, setTurned] = useState(false);
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -60,7 +60,7 @@ export function Icon3dViewer({ icon, style, ref }: { icon: Icon3d; style: Style3
         if (stop || !canvas.current) return;
         engine.current ??= createEngine(canvas.current, { fine: 0.7 });
         engine.current.size(Math.round(canvas.current.clientWidth * Math.min(2, window.devicePixelRatio || 1)));
-        engine.current.load(icon.id, style === "armor" ? "arm" : "clay");
+        engine.current.load(icon.id, style === "armor" ? "arm" : "clay", front);
         Object.assign(v, { yaw: 0, tilt: 0, zoom: 0 });
         engine.current.render();
         setTurned(false);
@@ -75,7 +75,7 @@ export function Icon3dViewer({ icon, style, ref }: { icon: Icon3d; style: Style3
       cancelAnimationFrame(v.frame);
       v.frame = 0;
     };
-  }, [on, icon.id, style]);
+  }, [on, icon.id, style, front]);
 
   useEffect(
     () => () => {
@@ -103,7 +103,7 @@ export function Icon3dViewer({ icon, style, ref }: { icon: Icon3d; style: Style3
         }}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={img3dPath(icon.n, style)} alt={`${icon.n} 3D icon`} width={288} height={288} className={live ? "invisible size-full" : "size-full"} />
+        <img src={img3dPath(icon.n, style, false, front)} alt={`${icon.n} 3D icon`} width={288} height={288} className={live ? "invisible size-full" : "size-full"} />
         {on && (
           <canvas
             ref={canvas}

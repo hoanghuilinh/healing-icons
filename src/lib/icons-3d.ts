@@ -3,7 +3,9 @@ import data from "@/generated/icons-3d.json";
 import { rankRelated } from "@/lib/rank-related";
 
 /** `id` là số hình trong bộ dựng (src/lib/icon-3d/engine.js). */
-export type Icon3d = { n: string; id: number; c: string; t: string[] };
+/** `front`: có thêm ảnh nhìn thẳng (ký hiệu, để đặt cạnh chữ). */
+export type Icon3d = { n: string; id: number; c: string; t: string[]; front?: boolean };
+export type Angle3d = "angled" | "front";
 export type Style3d = "clay" | "armor";
 
 export const STYLES_3D: { value: Style3d; label: string }[] = [
@@ -11,6 +13,12 @@ export const STYLES_3D: { value: Style3d; label: string }[] = [
   { value: "armor", label: "Armor" },
 ];
 export const isStyle3d = (v: unknown): v is Style3d => v === "clay" || v === "armor";
+
+export const ANGLES_3D: { value: Angle3d; label: string }[] = [
+  { value: "angled", label: "Angled" },
+  { value: "front", label: "Front" },
+];
+export const isAngle3d = (v: unknown): v is Angle3d => v === "angled" || v === "front";
 
 export const ICONS_3D = data.icons as Icon3d[];
 export const CATEGORIES_3D = data.categories;
@@ -22,10 +30,10 @@ export const getIcon3d = (name: string) => ICONS_3D.find((i) => i.n === name) ??
 export const related3d = (icon: Icon3d) => rankRelated(ICONS_3D, icon, 2);
 
 /** Ảnh WebP 1024 x 1024 nền trong suốt; `small` là bản 256 cho lưới. */
-export const img3dPath = (name: string, style: Style3d, small = false) => `/img-3d/${style}/${small ? "256/" : ""}${name}.webp`;
+export const img3dPath = (name: string, style: Style3d, small = false, front = false) => `/img-3d/${style}/${front ? "front/" : ""}${small ? "256/" : ""}${name}.webp`;
 
-export async function loadImage3d(name: string, style: Style3d): Promise<Blob> {
-  const r = await fetch(img3dPath(name, style));
+export async function loadImage3d(name: string, style: Style3d, front = false): Promise<Blob> {
+  const r = await fetch(img3dPath(name, style, false, front));
   if (!r.ok) throw new Error(`${name}: ${r.status}`);
   return r.blob();
 }

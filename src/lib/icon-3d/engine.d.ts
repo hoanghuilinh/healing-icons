@@ -1,5 +1,6 @@
 export type Engine3d = {
-  load(id: number, style: "clay" | "arm"): void;
+  /** `front`: nhìn thẳng mặt thay cho góc nghiêng đặt sẵn. */
+  load(id: number, style: "clay" | "arm", front?: boolean): void;
   turn(yaw: number, tilt: number): void;
   ease(t: number): void;
   size(px: number): void;

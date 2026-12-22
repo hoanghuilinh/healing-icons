@@ -115,9 +115,18 @@ if (apply && lines.length) {
   const plain = lines.map((l) => l.replace(/^- /, "").replace(/`/g, "")).join(" ");
   // Release lỗi thì lần merge sau chạy lại với cùng bản: không thêm mục trùng (16/12/2026 từng ghi 1.0.6 hai lần).
   const entry = { date: new Date().toISOString().slice(0, 10), title: `npm packages ${next}`, summary: plain, added: [], redrawn: [], removed: [], links: npmLinks };
+  // Nhiều bản trong cùng một ngày gộp thành một mục "npm packages A to B" (22/12/2026), icon đổi chỉ ghi số lượng cho gọn.
   const at = log.findIndex((e) => e.title === entry.title);
+  const top = log.find((e) => /^npm packages \d/.test(String(e.title)));
   if (at >= 0) log[at] = entry;
-  else log.unshift(entry);
+  else if (top && String(top.title).endsWith(` to ${next}`)) console.log("Changelog web đã có bản này.");
+  else if (top && top.date === entry.date) {
+    const short = lines
+      .map((l) => (l.startsWith("- Redrawn or new motion") ? `${changedIcons.length} ${changedIcons.length === 1 ? "icon" : "icons"} redrawn or with new motion.` : l.replace(/^- /, "").replace(/`/g, "")))
+      .join(" ");
+    top.title = `${String(top.title).replace(/ to .*$/, "")} to ${next}`;
+    top.summary = `${top.summary} ${next}: ${short}`;
+  } else log.unshift(entry);
   writeFileSync(path.join(ROOT, "data/changelog.json"), JSON.stringify(log, null, 2) + "\n");
   console.log(`\nĐã nâng 3 gói lên ${next}, ghi Changelog (README, data/changelog.json) và data/package-since.json.`);
   if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `version=${next}\n`);

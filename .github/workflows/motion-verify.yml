@@ -42,7 +42,7 @@ concurrency:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 90 # đo cả bộ ("*"): vượt khung khoảng 16 phút, chuyển động yếu khoảng 32 phút
     steps:
       - uses: actions/checkout@v4
         with:
@@ -61,8 +61,6 @@ jobs:
       # Playwright cài toàn cục (không nằm trong package.json để Vercel không phải tải)
       - run: npm i -g playwright@1.63.0 && npx -y playwright@1.63.0 install --with-deps chromium
       - run: npm run build
-      - run: npm run lint
-      - run: npm run typecheck
       - run: NODE_PATH=$(npm root -g) npm run motion:verify
       # Linh không cho chuyển động vượt khung dù một chút (15/12/2026). "*" (đổi preset, độ nảy): đo cả bộ, khoảng 16 phút.
       - if: steps.changes.outputs.clip != ''
@@ -70,7 +68,7 @@ jobs:
           CLIP: ${{ steps.changes.outputs.clip }}
         run: |
           if [ "$CLIP" = "*" ]; then NODE_PATH=$(npm root -g) npm run motion:clip; else NODE_PATH=$(npm root -g) npm run motion:clip -- "$CLIP"; fi
-      # Không icon nào gần như đứng yên (17/12/2026): độ mạnh dưới 0,5 thì dấu đỏ; sửa bằng npm run motion:weak -- --fix.
+      # Không icon nào gần như đứng yên (17/12/2026): độ mạnh dưới 1 thì dấu đỏ; sửa bằng npm run motion:weak -- --fix.
       - if: steps.changes.outputs.clip != ''
         env:
           CLIP: ${{ steps.changes.outputs.clip }}

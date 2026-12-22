@@ -577,74 +577,8 @@
   },
   {
     "date": "2026-12-17",
-    "title": "npm packages 1.0.9",
-    "summary": "Redrawn or new motion: AlignTidyUpIcon, BoltLightningSlashIcon, BroomSparkleIcon, Bucket2Icon, ButtonCursorIcon, ButtonIcon, Camera2OffIcon, CheckDoubleIcon, CircleCheckPlus2Icon, CircleCompose3Icon, ClipboardLinkIcon, ClipboardSlashIcon and 34 more.",
-    "added": [],
-    "redrawn": [],
-    "removed": [],
-    "links": [
-      {
-        "label": "React on npm",
-        "href": "https://www.npmjs.com/package/@healing-icons/react"
-      },
-      {
-        "label": "Vue on npm",
-        "href": "https://www.npmjs.com/package/@healing-icons/vue"
-      },
-      {
-        "label": "Svelte on npm",
-        "href": "https://www.npmjs.com/package/@healing-icons/svelte"
-      }
-    ]
-  },
-  {
-    "date": "2026-12-17",
-    "title": "npm packages 1.0.8",
-    "summary": "Redrawn or new motion: AlignTidyUpIcon, BoltLightningSlashIcon, BroomSparkleIcon, Bucket2Icon, ButtonCursorIcon, ButtonIcon, Camera2OffIcon, CheckDoubleIcon, CircleCheckPlus2Icon, CircleCompose3Icon, ClipboardLinkIcon, ClipboardSlashIcon and 36 more.",
-    "added": [],
-    "redrawn": [],
-    "removed": [],
-    "links": [
-      {
-        "label": "React on npm",
-        "href": "https://www.npmjs.com/package/@healing-icons/react"
-      },
-      {
-        "label": "Vue on npm",
-        "href": "https://www.npmjs.com/package/@healing-icons/vue"
-      },
-      {
-        "label": "Svelte on npm",
-        "href": "https://www.npmjs.com/package/@healing-icons/svelte"
-      }
-    ]
-  },
-  {
-    "date": "2026-12-17",
-    "title": "npm packages 1.0.7",
-    "summary": "Redrawn or new motion: AiDeveloperIcon, AlarmCheckIcon, Align3HorizontalIcon, AmbulanceIcon, AsteriskIcon, AxisXIcon, AxisYIcon, AxisZIcon, BalanceOff2Icon, BalanceOffIcon, BallBaseballIcon, BallotRectIcon and 180 more.",
-    "added": [],
-    "redrawn": [],
-    "removed": [],
-    "links": [
-      {
-        "label": "React on npm",
-        "href": "https://www.npmjs.com/package/@healing-icons/react"
-      },
-      {
-        "label": "Vue on npm",
-        "href": "https://www.npmjs.com/package/@healing-icons/vue"
-      },
-      {
-        "label": "Svelte on npm",
-        "href": "https://www.npmjs.com/package/@healing-icons/svelte"
-      }
-    ]
-  },
-  {
-    "date": "2026-12-17",
-    "title": "npm packages 1.0.6",
-    "summary": "Redrawn or new motion: AccessibilityIcon, AddMagicIcon, AddressBookIcon, AdjustContrast2Icon, AdjustContrastIcon, AirplayIcon, AlarmAlertIcon, AlarmCheckIcon, AlarmClockIcon, AlarmMinusIcon, AlarmPlusIcon, Album2Icon and 1784 more.",
+    "title": "npm packages 1.0.6 to 1.0.9",
+    "summary": "Four small releases in one day, all about motion. 1.0.6: 1,553 icons redrawn or with new motion. 1.0.7: 192 icons that barely moved now press inward. 1.0.8: 48 icons, mostly in Fill and Fill Duo. 1.0.9: 46 icons, so Outline keeps its line drawing. Update straight to 1.0.9 to get everything.",
     "added": [],
     "redrawn": [],
     "removed": [],

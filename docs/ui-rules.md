@@ -33,7 +33,7 @@ Sửa file này trước khi đổi quy tắc, rồi mới code.
 | Chọn màu | nút tròn `role="radio"` + `.swatch`; thứ tự Mixed (mặc định), Emerald, Blue, Violet, Pink, Orange, Black (id `default`, `currentColor`; ở nền tối tên là White). `Mixed` (vòng cầu vồng) tô mỗi icon một màu theo vị trí trong lưới (`mixedColor` ở `src/lib/svg-tools.ts`). Cuối hàng là nút `+` (`CustomColorButton`, react-colorful): chọn màu tự do, giá trị hex đi qua biến `--icon-custom` (ngoại lệ duy nhất được set style màu) |
 | Cỡ icon | `SegmentedControl` 16 / 24 / 32 / 48 / 56, cùng hàng với màu, style và nút Select (không dùng slider, không ô nhập số) |
 | Chi tiết icon | `Dialog` (lưới) hoặc trang `/icons/<tên>` |
-| Danh mục | Sidebar sticky, cuộn riêng (`overscroll-contain`). Bấm danh mục: cuộn tới đúng nhóm trong danh sách All (`/icons/#slug`), không sang trang khác; sidebar tự sáng mục đang xem khi cuộn (scroll-spy) và giữ mục đó trong khung nhìn. Trang `/icons/category/*` vẫn giữ cho SEO và link chia sẻ. Mobile: `Sheet` bên trái, mở ra cuộn tới mục đang chọn |
+| Danh mục | Sidebar sticky, cuộn riêng (`overscroll-contain`). Bấm danh mục: cuộn tới đúng nhóm trong danh sách All (`/icons/#slug`), không sang trang khác; sidebar tự sáng mục đang xem khi cuộn (scroll-spy) và giữ mục đó trong khung nhìn. Trang `/icons/category/*` vẫn giữ cho SEO và link chia sẻ. Mobile: `Sheet` bên trái, mở ra cuộn tới mục đang chọn. Trang 2.5D và 3D dưới `lg`: thêm hàng chip dính dưới header, chọn chip (hoặc mục trong `Sheet`) là chỉ hiện danh mục đó, giữ trong URL `?category=<slug>`; gõ tìm kiếm thì bỏ lọc |
 | Thanh công cụ | Dính dưới header khi cuộn (từ `lg`), có bóng khi đang dính; mobile không dính |
 | Lên đầu trang | `BackToTop` góc dưới phải, hiện khi cuộn quá 1200px |
 | Phím tắt | `/` tìm kiếm, ←/→ đổi style, 1 đến 5 đổi cỡ (không chạy khi đang gõ hoặc đang mở hộp thoại) |
@@ -64,6 +64,7 @@ Sửa file này trước khi đổi quy tắc, rồi mới code.
 | Docs mục `upgrade` | Sau `packages`: bảng 0.x / 1.0 (`UpgradeTable`, `table-fixed` và `[overflow-wrap:anywhere]` để 375px thấy đủ hai cột, không cuộn ngang). README 3 gói link tới `/docs/#upgrade` |
 | Trang `/skill/` | Skill cho AI: khối code có nút copy (`CopyBlock`), nút tải ZIP (outline), danh sách đường dẫn cố định (`/icons.json`, `/svg/`, `/svg-animated/`, `/lottie/`, SKILL.md). Link ở menu đầu trang, footer (AI skill) và mục `skill` trong Docs hai ngôn ngữ |
 | Bộ icon 2D / 2.5D | `IconTypeTabs` trên thanh công cụ của `/icons/` và `/2-5d/`: là link (mỗi bộ một trang), mang theo `?q=`. Icon 2.5D hiện bằng `<img>` từ `/svg-2-5d/`, nền ô `tile-25d`; cỡ 40 / 56 / 72 / 96 (`hi:25d-size`), không có màu, style, Animation. Chi tiết: tải PNG 64 đến 1024 (`hi:25d-png`), code React / HTML / SVG. Icon trùng tên ở hai bộ có link qua lại |
+| Bộ icon 3D | Cùng bố cục trang với 2.5D (`ColorIconBrowser`), thêm `SegmentedControl` Clay / Armor (`hi:3d-style`), cỡ mặc định 72. Chi tiết: ảnh dựng sẵn, nút outline "Rotate in 3D" mới tải khung xoay (kéo, phím mũi tên), "Reset angle" khi đã xoay; nút chính Download PNG giữ góc đang xem, Copy PNG, WebP. Vật không bao giờ vượt khung: khi xoay thì thu về cỡ an toàn, giảm chuyển động thì đổi cỡ ngay |
 | Thông báo | `toast` (sonner) |
 | Gợi ý nút icon | `Tooltip` |
 

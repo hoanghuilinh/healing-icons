@@ -2,9 +2,9 @@
 
 import { usePathname } from "next/navigation";
 
-/** Ẩn footer ở trang duyệt icon (/icons/, /icons/category/*, /2-5d/): lưới dài, cuộn tới cuối không nên gặp footer. */
+/** Ẩn footer ở trang duyệt icon (/icons/, /icons/category/*, /2-5d/, /3d/): lưới dài, cuộn tới cuối không nên gặp footer. */
 export function FooterGate({ children }: { children: React.ReactNode }) {
   const path = usePathname();
-  const browsing = path === "/icons" || path === "/icons/" || path.startsWith("/icons/category/") || path === "/2-5d" || path === "/2-5d/";
+  const browsing = path === "/icons" || path === "/icons/" || path.startsWith("/icons/category/") || /^\/(2-5d|3d)\/?$/.test(path);
   return browsing ? null : children;
 }

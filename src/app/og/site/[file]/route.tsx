@@ -5,20 +5,23 @@ import path from "node:path";
 import dataFiles from "@/generated/data-files.json";
 import { getAllIcons, getIcon, type IconFull } from "@/lib/icons.server";
 import { TOTAL_ICONS } from "@/lib/site";
+import sharp from "sharp";
 import { TOTAL_25D } from "@/lib/icons-25d";
+import { TOTAL_3D } from "@/lib/icons-3d";
 import { MIXED_COLORS, ICON_COLORS, buildSvg } from "@/lib/svg-tools";
 
-// Ảnh xem trước khi chia sẻ trang chủ (/og/site/home.png) trang danh mục (/og/site/<slug>.png) và bộ 2.5D (/og/site/2-5d.png):
+// Ảnh xem trước khi chia sẻ trang chủ (/og/site/home.png) trang danh mục (/og/site/<slug>.png) , bộ 2.5D (/og/site/2-5d.png) và 3D (/og/site/3d.png):
 // tiêu đề bên trái, lưới 8 icon nhiều màu bên phải. Sinh lúc build.
 export const dynamic = "force-static";
 export const dynamicParams = false;
 
 const SET_25D = ["rocket", "camera", "backpack", "orange-turntable", "box", "shield-check", "house", "headphones"];
+const SET_3D = ["heart", "rocket", "camera", "gift-box", "whale", "padlock", "burger", "alarm-clock"];
 const HOME = ["heart", "star", "bell", "camera", "folder", "calendar", "gear", "gift"];
 const categories = dataFiles.categories.filter((c) => c.slug !== "no-category");
 
 export function generateStaticParams() {
-  return [{ file: "home.png" }, { file: "2-5d.png" }, ...categories.map((c) => ({ file: `${c.slug}.png` }))];
+  return [{ file: "home.png" }, { file: "2-5d.png" }, { file: "3d.png" }, ...categories.map((c) => ({ file: `${c.slug}.png` }))];
 }
 
 const logo = `data:image/png;base64,${readFileSync(path.join(process.cwd(), "public/logo.png")).toString("base64")}`;
@@ -30,14 +33,25 @@ export async function GET(_req: Request, { params }: { params: Promise<{ file: s
   const slug = (await params).file.replace(/\.png$/, "");
   const cat = categories.find((c) => c.slug === slug);
   const is25d = slug === "2-5d";
+  const is3d = slug === "3d";
   const icons = cat
     ? getAllIcons().filter((i) => i.c === slug).slice(0, 8)
     : HOME.map((n) => getIcon(n)).filter((i): i is IconFull => i !== null);
-  const tiles = is25d
+  // Trình dựng ảnh OG không đọc được WebP nên đổi sang PNG. Hàng trên Clay, hàng dưới Armor.
+  const tiles = is3d
+    ? await Promise.all(
+        SET_3D.map(async (n, k) => {
+          const png = await sharp(path.join(process.cwd(), `public/img-3d/${k < 4 ? "clay" : "armor"}/${n}.webp`)).resize(192).png().toBuffer();
+          return { key: n, src: `data:image/png;base64,${png.toString("base64")}`, size: 96 };
+        }),
+      )
+    : is25d
     ? SET_25D.map((n) => ({ key: n, src: uri(readFileSync(path.join(process.cwd(), `public/svg-2-5d/${n}.svg`), "utf8")), size: 80 }))
     : icons.map((i, k) => ({ key: i.n, src: uri(buildSvg(bodyOf(i), { size: 56, color: hex(MIXED_COLORS[k % MIXED_COLORS.length]) })), size: 56 }));
-  const title = is25d ? "2.5D icons in full color" : cat ? `${cat.label} icons` : "Calm icons for every interface";
-  const sub = is25d
+  const title = is3d ? "3D icons you can rotate" : is25d ? "2.5D icons in full color" : cat ? `${cat.label} icons` : "Calm icons for every interface";
+  const sub = is3d
+    ? `${TOTAL_3D} icons · 2 styles · PNG and WebP`
+    : is25d
     ? `${TOTAL_25D} icons · SVG and PNG · MIT licensed`
     : cat
     ? `${cat.count} icons · 4 styles · Free and open source`

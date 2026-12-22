@@ -1,11 +1,12 @@
 ---
 name: healing-icons
-description: Use Healing Icons (3,500+ MIT icons in Outline, Outline Duo, Fill and Fill Duo) whenever you build or edit a UI, mockup, page, slide or document that needs icons. Find the right icon in the catalog, fetch its SVG and inline it with currentColor. Do not draw icons by hand or mix in other icon libraries.
+description: Use Healing Icons (3,500+ MIT line and fill icons in 4 styles, plus full color 2.5D and 3D sets) whenever you build or edit a UI, mockup, page, slide or document that needs icons. Find the right icon in the catalog, fetch its SVG and inline it with currentColor. Do not draw icons by hand or mix in other icon libraries.
 ---
 
 # Healing Icons
 
 Healing Icons is a hand-drawn icon set on an 18 by 18 grid, released under the MIT license.
+Two full color sets go with it for larger illustrations: 2.5D (SVG) and 3D (transparent images). Sections 1 to 6 cover the main 2D set; section 7 covers 2.5D and 3D.
 Website: https://healing-icons.vercel.app
 
 ## When to use
@@ -144,6 +145,30 @@ import { HeartIcon } from "@healing-icons/react/fill-duo";
 
 Full guide: https://healing-icons.vercel.app/docs/#packages
 
-## 7. Credit
+## 7. Full color sets: 2.5D and 3D
+
+Use these for illustration, not for interface controls: feature cards, empty states, onboarding, category tiles, slides, posts. Keep the 2D set for buttons, menus and toolbars.
+
+| Set | Format | Best at | Catalog | File |
+|---|---|---|---|---|
+| 2.5D | SVG with gradients | 32 px and up | `https://healing-icons.vercel.app/icons-2-5d.json` | `https://healing-icons.vercel.app/svg-2-5d/<name>.svg` |
+| 3D | WebP, 1024 px, transparent | 48 px and up | `https://healing-icons.vercel.app/icons-3d.json` | `https://healing-icons.vercel.app/img-3d/<style>/<name>.webp` |
+
+- Both sets use the categories of the 2D set, plus `more` for subjects the 2D set does not cover. Not every 2D icon has a 2.5D or 3D version yet, and some names differ. Search the catalog of the set you use (`icons[].name`, `icons[].tags`, `icons[].category`), the same way as in section 1.
+- 3D styles: `clay` (soft, pastel, friendly) and `armor` (painted metal, mechanical). Both draw most objects as small characters with a face. Pick one style per page.
+- 3D thumbnails at 256 px: `https://healing-icons.vercel.app/img-3d/<style>/256/<name>.webp`. Use them up to about 128 px on screen, and the 1024 px file above that.
+- The colors are part of the drawing: `currentColor` and CSS `color` have no effect. Do not recolor or put a shadow filter over them.
+- Use `<img>` for both sets. If you inline a 2.5D SVG, keep its `<defs>`: gradient ids start with the icon name, so different icons do not clash.
+- Do not mix 2.5D and 3D in the same group, and do not use either inside a line of text.
+- 3D icons with `"front": true` in the catalog also have a straight-on view at `https://healing-icons.vercel.app/img-3d/<style>/front/<name>.webp`. Prefer it in lists, table cells and next to a heading; use the angled file when the icon stands alone.
+- To save a 3D icon at another angle, rotate it at `https://healing-icons.vercel.app/3d/<name>/` and download the PNG.
+- These sets are not in the npm packages. Download the files into the project for production use.
+
+```html
+<img src="https://healing-icons.vercel.app/svg-2-5d/rocket.svg" width="48" height="48" alt="" />
+<img src="https://healing-icons.vercel.app/img-3d/clay/rocket.webp" width="96" height="96" alt="" />
+```
+
+## 8. Credit
 
 MIT license: free for personal and commercial use. A link back to https://healing-icons.vercel.app is appreciated but not required.

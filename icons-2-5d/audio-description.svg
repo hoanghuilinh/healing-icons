@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+<!-- SVG created with Arrow, by QuiverAI (https://quiver.ai) -->
+  <defs>
+    <linearGradient id="ad-blue" x1="5" y1="3" x2="15.8" y2="20.6" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#47b0fe"/>
+      <stop offset=".35" stop-color="#2788fc"/>
+      <stop offset=".74" stop-color="#2464cb"/>
+      <stop offset="1" stop-color="#153a98"/>
+    </linearGradient>
+    <linearGradient id="ad-rim" x1="12" y1="2.6" x2="12" y2="21.4" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2584dc"/>
+      <stop offset=".55" stop-color="#205fbc"/>
+      <stop offset="1" stop-color="#143686"/>
+    </linearGradient>
+    <linearGradient id="ad-gloss" x1="9" y1="3" x2="10" y2="9.5" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#c5efff" stop-opacity=".69"/>
+      <stop offset="1" stop-color="#70c9ff" stop-opacity="0"/>
+    </linearGradient>
+    <path id="ad-glyphs" fill-rule="evenodd" d="M7.31 7.35h1.94l2.55 6.57H9.94l-.47-1.35H7.05l-.47 1.35H4.76l2.55-6.57Zm.16 3.97h1.59l-.79-2.28-.8 2.28Zm5.03-3.97h2.6c2.24 0 3.64 1.26 3.64 3.28 0 2.03-1.4 3.29-3.64 3.29h-2.6V7.35Zm1.75 1.43v3.71h.78c1.21 0 1.91-.65 1.91-1.86 0-1.2-.7-1.85-1.91-1.85h-.78Z"/>
+  </defs>
+  <path d="M6.52 2.65h10.96c2.68 0 4.37 1.8 4.37 4.37v7.02c0 2.68-1.75 4.43-4.37 4.43H9.44c-1.34 1.45-3.23 2.55-5.16 2.87-.36.06-.57-.23-.39-.55.52-.95.83-1.78.96-2.57-1.65-.6-2.7-2.12-2.7-4.18V7.02c0-2.57 1.7-4.37 4.37-4.37Z" fill="url(#ad-blue)" stroke="url(#ad-rim)" stroke-width=".28"/>
+  <path d="M2.65 9.2V7.03c0-2.35 1.56-3.89 3.87-3.89h10.96c2.32 0 3.87 1.54 3.87 3.89v2.17" stroke="url(#ad-gloss)" stroke-width=".48" stroke-linecap="round"/>
+  <use href="#ad-glyphs" x=".24" y=".32" fill="#153a98" opacity=".46"/>
+  <use href="#ad-glyphs" x=".24" fill="#fff"/>
+</svg>

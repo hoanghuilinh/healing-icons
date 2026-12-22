@@ -1,9 +1,7 @@
 // Component Vue cho gói @healing-icons/vue (scripts/packages-build.ts sinh mỗi icon một module gọi createIcon).
 // Chuyển động dùng đúng playKeyframes của website (src/lib/motion-runtime.ts, biên dịch kèm gói).
 import { computed, defineComponent, h, onBeforeUnmount, onMounted, ref, watch } from "vue";
-import { playKeyframes } from "./motion-runtime.js";
-
-const PAUSE = 1200;
+import { loopKeyframes, playKeyframes } from "./motion-runtime.js";
 
 export function createIcon(name, body, spec, displayName) {
   return defineComponent({
@@ -26,11 +24,8 @@ export function createIcon(name, body, spec, displayName) {
         const svg = el.value, a = props.animate;
         if (!svg || a === "none") return;
         if (a === "mount") play();
-        else if (a === "loop") {
-          play();
-          const id = setInterval(play, spec.dur + PAUSE);
-          off = () => clearInterval(id);
-        } else if (a === "hover" || a === "click") {
+        else if (a === "loop") off = loopKeyframes(svg, spec);
+        else if (a === "hover" || a === "click") {
           const type = a === "hover" ? "pointerenter" : "click";
           svg.addEventListener(type, play);
           off = () => svg.removeEventListener(type, play);

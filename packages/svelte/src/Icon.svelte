@@ -1,7 +1,7 @@
 <!-- Component Svelte 5 cho gói @healing-icons/svelte: mỗi icon (dist/<style>/<tên>.svelte) truyền name, body, spec vào đây.
      Chuyển động dùng đúng playKeyframes của website (src/lib/motion-runtime.ts, biên dịch kèm gói). -->
 <script>
-  import { playKeyframes } from "./motion-runtime.js";
+  import { loopKeyframes, playKeyframes } from "./motion-runtime.js";
 
   let { name, body, spec, size = 24, color, secondaryColor, strokeWidth, title, animate = "none", ...rest } = $props();
   let el = $state();
@@ -15,11 +15,7 @@
       play();
       return;
     }
-    if (a === "loop") {
-      play();
-      const id = setInterval(play, spec.dur + 1200);
-      return () => clearInterval(id);
-    }
+    if (a === "loop") return loopKeyframes(svg, spec);
     const type = a === "hover" ? "pointerenter" : "click";
     svg.addEventListener(type, play);
     return () => svg.removeEventListener(type, play);

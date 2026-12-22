@@ -2,7 +2,7 @@
 // website (motion-keyframes.ts) và gói @healing-icons/react (icon-component.ts) dùng chung.
 // Mỗi phần tử con của <svg> nhận một animation đã gộp gốc (root) rồi bộ phận (part); preset draw vẽ lại từng nét.
 // Chạy lại khi đang chạy dở: không nhảy về đầu, mà nối mượt từ dáng hiện tại vào lượt mới (BLEND ms).
-import { planFor, samplePlan, simplify, transformsOf, num, type KeyframeSpec, type Plan, type Sample } from "./motion-core.ts";
+import { loopSpec, pauseOf, planFor, samplePlan, simplify, transformsOf, num, type KeyframeSpec, type Plan, type Sample } from "./motion-core.ts";
 
 const BLEND = 120;
 const SHAPES = "path,line,polyline,polygon,rect,circle,ellipse";
@@ -51,8 +51,8 @@ function samplesFor(spec: KeyframeSpec, plan: Plan, part: string | null) {
   return s;
 }
 
-/** Chạy chuyển động một lần trên <svg>. Trả về false nếu máy bật giảm chuyển động. */
-export function playKeyframes(svg: SVGSVGElement, spec: KeyframeSpec) {
+/** Chạy chuyển động một lần trên <svg> (iterations: Infinity để lặp liền vòng). Trả về false nếu máy bật giảm chuyển động. */
+export function playKeyframes(svg: SVGSVGElement, spec: KeyframeSpec, iterations = 1) {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
   const prev = running.get(svg) ?? [];
   // Dáng hiện tại của từng phần tử đang chạy dở, để nối mượt.
@@ -73,14 +73,14 @@ export function playKeyframes(svg: SVGSVGElement, spec: KeyframeSpec) {
       el.setAttribute("pathLength", "1");
       el.style.strokeDasharray = "1 2";
     }
-    const from = now.get(el);
+    const from = iterations === 1 ? now.get(el) : undefined; // khung nối mượt chỉ đúng cho một lượt
     if (from) {
       // Bỏ các khung trong BLEND ms đầu, thay bằng dáng hiện tại: trình duyệt nội suy sang lượt mới.
       const rest = frames.filter((f) => (f.offset as number) * spec.dur >= BLEND);
       const keys = Object.keys(frames[0]).filter((k) => k !== "offset");
       frames = [{ offset: 0, ...Object.fromEntries(keys.map((k) => [k, from[k]])) }, ...rest];
     }
-    const a = el.animate(frames, { duration: spec.dur, delay: from ? 0 : lag, easing: "linear", fill: "backwards" });
+    const a = el.animate(frames, { duration: spec.dur, delay: from ? 0 : lag, easing: "linear", fill: "backwards", iterations });
     const clean = () => {
       if (running.get(svg) !== anims) return; // đã có lượt chạy mới thay chỗ
       el.style.removeProperty("transform-box");
@@ -102,4 +102,32 @@ export function playKeyframes(svg: SVGSVGElement, spec: KeyframeSpec) {
   }
   running.set(svg, anims);
   return true;
+}
+
+/**
+ * Chạy lặp, trả về hàm dừng. Icon thường: chạy lại sau mỗi lượt, nghỉ PAUSE giữa hai lượt. Loader (spec.spin): quay đều
+ * liên tục, khi dừng thì đi nốt vòng đang quay để không giật về đầu; bật giảm chuyển động giữa chừng thì cũng dừng.
+ */
+export function loopKeyframes(svg: SVGSVGElement, spec: KeyframeSpec) {
+  if (!spec.spin) {
+    playKeyframes(svg, spec);
+    const id = setInterval(() => playKeyframes(svg, spec), spec.dur + pauseOf(spec));
+    return () => clearInterval(id);
+  }
+  let mine: Animation[] = [];
+  const start = () => {
+    mine = playKeyframes(svg, loopSpec(spec), Infinity) ? (running.get(svg) ?? []) : [];
+  };
+  const finish = () => {
+    for (const a of mine) if (a.playState === "running") a.effect?.updateTiming({ iterations: (a.effect.getComputedTiming().currentIteration ?? 0) + 1 });
+    mine = [];
+  };
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const onReduce = () => (reduce.matches ? finish() : start());
+  start();
+  reduce.addEventListener("change", onReduce);
+  return () => {
+    reduce.removeEventListener("change", onReduce);
+    finish();
+  };
 }

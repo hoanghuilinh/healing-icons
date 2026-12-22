@@ -3,12 +3,11 @@
 // bộ phận và độ mờ (Lottie không truyền opacity qua parent), cùng nằm dưới null layer phóng 400% (khung 18 thành 72 px). Transform của Lottie (vị trí, gốc, xoay,
 // co giãn) trùng đúng cách website ghép transform, nên chuyển động giống hệt. Vẽ nét (d) thành Trim Paths.
 // Khung hình lấy từ lõi (samplePlan, 60 fps), ghép thành đoạn easing bezier của Lottie (xem animated()).
-import { planFor, samplePlan, type KeyframeSpec, type Sample } from "./motion-core.ts";
+import { loopSpec, pauseOf, planFor, samplePlan, type KeyframeSpec, type Sample } from "./motion-core.ts";
 import { attr, bboxOf, parseSvgBody, strokedShapes, type XNode } from "./svg-node.ts";
 
 const FR = 60;
 const SCALE = 4; // 18 đơn vị viewBox thành 72 px
-const PAUSE = 1200;
 
 type Num2 = [number, number];
 const r3 = (n: number) => Math.round(n * 1000) / 1000;
@@ -272,6 +271,19 @@ function trOf(n: XNode) {
   return { ty: "tr", p: st(rp(p)), a: st([0, 0]), s: st(rp(s)), r: st(r3(r)), o: st(100), sk: st(0), sa: st(0) };
 }
 
+// Gradient của file đang xuất (linearGradient, userSpaceOnUse; loader-2): id -> node. Gán lại ở đầu mỗi lần lottieOf.
+let grads = new Map<string, XNode>();
+/** Phần tử tô / nét bằng gradient thành thuộc tính gf / gs của Lottie; null nếu không phải gradient. */
+function gradOf(v: string | null | undefined, color: string) {
+  const n = grads.get(v?.match(/^url\(["']?#([^"')]+)/)?.[1] ?? "");
+  if (!n) return null;
+  const at = (k: string) => parseFloat(attr(n, k) ?? "0");
+  const stops = n.children.filter((c) => c.tag === "stop").map((c) => ({ off: parseFloat(attr(c, "offset") ?? "0"), c: rgb(paint(attr(c, "stop-color"), color) ?? color), a: parseFloat(attr(c, "stop-opacity") ?? "1") }));
+  // k: mỗi mốc màu [vị trí, r, g, b], rồi mỗi mốc độ mờ [vị trí, alpha].
+  const k = [...stops.flatMap((x) => [x.off, ...x.c.slice(0, 3)]), ...stops.flatMap((x) => [x.off, x.a])];
+  return { t: 1, s: st([at("x1"), at("y1")]), e: st([at("x2"), at("y2")]), g: { p: stops.length, k: st(k) } };
+}
+
 /** Một phần tử SVG thành nhóm Lottie. trim: thêm Trim Paths (vẽ nét) vào nhóm có nét. */
 function group(n: XNode, color: string, inh: Paint, trim: ((stroked: boolean) => object | null) | null): object | null {
   const num = (v: string | null | undefined, d: number) => (v == null ? d : parseFloat(v));
@@ -297,8 +309,9 @@ function group(n: XNode, color: string, inh: Paint, trim: ((stroked: boolean) =>
     if (!it.length) return null;
     const t = trim?.(!!pt.stroke);
     if (t) it.push(t);
-    if (pt.stroke) it.push({ ty: "st", c: st(rgb(pt.stroke)), o: st(r3(pt.so * 100)), w: st(pt.w), lc: pt.lc, lj: pt.lj, ml: 4 });
-    if (pt.fill) it.push({ ty: "fl", c: st(rgb(pt.fill)), o: st(r3(pt.fo * 100)), r: pt.rule });
+    const gs = gradOf(prop(n, "stroke"), color), gf = gradOf(prop(n, "fill"), color);
+    if (pt.stroke) it.push({ ...(gs ? { ty: "gs", ...gs } : { ty: "st", c: st(rgb(pt.stroke)) }), o: st(r3(pt.so * 100)), w: st(pt.w), lc: pt.lc, lj: pt.lj, ml: 4 });
+    if (pt.fill) it.push({ ...(gf ? { ty: "gf", ...gf } : { ty: "fl", c: st(rgb(pt.fill)) }), o: st(r3(pt.fo * 100)), r: pt.rule });
   }
   if (!it.length) return null;
   const tr = trOf(n);
@@ -396,13 +409,16 @@ function ks(o: Num2 | null, samples: Sample[], key: "root" | "part", lag: number
 
 /**
  * Tạo Lottie JSON. color: màu thay cho currentColor (Lottie không có currentColor).
- * loop: thêm 1,2 giây nghỉ cuối để chạy lặp nhịp như Animated SVG.
+ * loop: thêm 1,2 giây nghỉ cuối để chạy lặp nhịp như Animated SVG (loader quay đều, không nghỉ).
  */
 export function lottieOf(body: string, spec: KeyframeSpec, opts: { name: string; color: string; loop?: boolean }) {
+  if (opts.loop) spec = loopSpec(spec);
   const kids = parseSvgBody(body);
+  grads = new Map(kids.flatMap((n) => (n.tag === "defs" ? n.children : [])).filter((n) => n.tag === "linearGradient").map((n) => [attr(n, "id") ?? "", n]));
   const color = opts.color;
   const anyLag = kids.some((n) => attr(n, "data-part") === "tint" || attr(n, "data-color") === "color-2");
-  const total = spec.dur + (anyLag ? 50 : 0) + (opts.loop ? PAUSE : 0);
+  // Loader lặp liền vòng: không thêm khung nào sau vòng quay, nếu không sẽ khựng ở chỗ nối.
+  const total = opts.loop && spec.spin ? spec.dur : spec.dur + (anyLag ? 50 : 0) + (opts.loop ? pauseOf(spec) : 0);
   const op = Math.ceil(toFrame(total));
   const base = { ddd: 0, sr: 1, st: 0, ip: 0, op, ao: 0 };
   const layers: object[] = [];

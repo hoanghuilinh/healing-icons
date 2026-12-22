@@ -1,0 +1,72 @@
+# Bản xem trước trên GitHub Pages (Linh yêu cầu 22/12/2026, để xem bản mới khi Vercel hết lượt deploy):
+# https://hoanghuilinh.github.io/healing-icons/
+# Tự chạy khi CI của một PR trong repo này xanh; bản mới nhất thay bản cũ. Chạy tay: chọn nhánh ở ô "ref".
+# workflow_run luôn dùng file này ở main, nên mọi nhánh đều xem trước được mà không cần sửa gì.
+name: Pages preview
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Nhánh muốn xem trước
+        default: main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-preview
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # Không build mã từ fork.
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: tool
+          sparse-checkout: scripts/pages-preview.mjs
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: site
+          ref: ${{ inputs.ref || github.event.workflow_run.head_sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - run: npm ci
+        working-directory: site
+      - run: node tool/scripts/pages-preview.mjs site
+      - run: npm run build
+        working-directory: site
+      - run: touch site/out/.nojekyll && du -sh site/out
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site/out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

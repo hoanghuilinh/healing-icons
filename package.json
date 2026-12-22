@@ -5,6 +5,7 @@
   "scripts": {
     "icons": "node --experimental-strip-types scripts/icons-build.ts && node --experimental-strip-types scripts/icons-2-5d-build.ts && node --experimental-strip-types scripts/icons-3d-build.ts",
     "icons:3d": "node scripts/icons-3d-render.mjs",
+    "icons:2-5d": "node scripts/icons-2-5d-draw.mjs",
     "predev": "npm run icons",
     "dev": "next dev",
     "prebuild": "npm run icons",

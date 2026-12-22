@@ -12,6 +12,7 @@
     "typecheck": "next typegen && tsc --noEmit",
     "icons:import": "node --experimental-strip-types scripts/icons-import.ts",
     "icons:pending": "node --experimental-strip-types scripts/figma-pending.ts",
+    "search:check": "node --experimental-strip-types scripts/search-check.ts",
     "icons:spell": "node --experimental-strip-types scripts/icons-spell.ts",
     "icons:style-audit": "node --experimental-strip-types scripts/style-audit.ts",
     "motion:check": "node --experimental-strip-types scripts/motion-check.ts",

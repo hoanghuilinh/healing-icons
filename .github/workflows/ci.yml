@@ -26,5 +26,6 @@ jobs:
       - run: npm ci
       - run: npm run icons:spell
       - run: npm run build
+      - run: npm run search:check
       - run: npm run lint
       - run: npm run typecheck

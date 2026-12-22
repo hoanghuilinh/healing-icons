@@ -20,6 +20,7 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/co
 import { UiIcon } from "@/components/UiIcon";
 import { IconGlyph } from "@/components/IconGlyph";
 import { IconToolbar, SIZE_PRESETS, type ColorId } from "@/components/IconToolbar";
+import { IconTypeTabs } from "@/components/IconTypeTabs";
 import { IconDialog } from "@/components/IconDialog";
 import { BackToTop } from "@/components/BackToTop";
 
@@ -407,6 +408,7 @@ export function IconBrowser({ category = "all" }: { category?: string }) {
       </aside>
 
       <div className="min-w-0 flex-1 space-y-5">
+        <IconTypeTabs current="2d" query={query} />
         {/* Thanh công cụ dính dưới header khi cuộn (từ lg; mobile thanh quá cao nên không dính). */}
         <div ref={toolbarRef} data-stuck={stuck || undefined} className="group/toolbar z-30 bg-background lg:sticky lg:top-14 lg:-mx-2 lg:px-2 lg:pt-2 lg:pb-3">
         <IconToolbar

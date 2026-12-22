@@ -4,6 +4,9 @@
 
 import type { IconMeta } from "@/lib/icon-types";
 
+/** Phần của icon cần cho tìm kiếm: dùng chung cho bộ 2D và 2.5D. */
+export type Searchable = Pick<IconMeta, "n" | "c" | "t">;
+
 const norm = (s: string) => s.toLowerCase().trim();
 const singular = (w: string) => (w.length > 3 && w.endsWith("s") && !w.endsWith("ss") ? w.slice(0, -1) : w);
 
@@ -214,7 +217,7 @@ const BEST: Record<string, string[]> = {
   pill: ["medicine"],
 };
 
-function scoreWord(icon: IconMeta, word: string, categoryLabel: string): number {
+function scoreWord(icon: Searchable, word: string, categoryLabel: string): number {
   const name = icon.n;
   const parts = name.split("-");
   const w = singular(word);
@@ -231,13 +234,13 @@ function scoreWord(icon: IconMeta, word: string, categoryLabel: string): number 
   return 0;
 }
 
-export function searchIcons(icons: IconMeta[], query: string, labelOf: (slug: string) => string): IconMeta[] {
+export function searchIcons<T extends Searchable>(icons: T[], query: string, labelOf: (slug: string) => string): T[] {
   const typed = norm(query).replace(/[-_]/g, " ").split(/\s+/).filter(Boolean);
   // "sign out", "log in": từ ghép viết rời thì tìm như viết liền.
   const words = typed.length === 2 && Object.hasOwn(BEST, typed.join("")) ? [typed.join("")] : typed;
   if (!words.length) return icons;
   const joined = words.join("-");
-  const scored: { icon: IconMeta; score: number }[] = [];
+  const scored: { icon: T; score: number }[] = [];
   for (const icon of icons) {
     let total = 0;
     let all = true;
@@ -317,8 +320,8 @@ function editDistance(a: string, b: string, max: number): number {
 }
 
 // Từ vựng của bộ icon kèm số lần xuất hiện (từ dùng nhiều được gợi ý trước, tránh gợi ý từ gõ sai trong tag).
-let vocabCache: { icons: IconMeta[]; words: Map<string, number> } | null = null;
-const vocabulary = (icons: IconMeta[]) => {
+let vocabCache: { icons: Searchable[]; words: Map<string, number> } | null = null;
+const vocabulary = (icons: Searchable[]) => {
   if (vocabCache?.icons === icons) return vocabCache.words;
   const words = new Map<string, number>();
   const add = (w: string, n: number) => words.set(w, (words.get(w) ?? 0) + n);
@@ -331,7 +334,7 @@ const vocabulary = (icons: IconMeta[]) => {
 };
 
 /** Gợi ý từ khoá thay thế khi tìm không ra: từ đồng nghĩa, rồi từ gần đúng chính tả. Chỉ trả từ có kết quả. */
-export function suggestQueries(icons: IconMeta[], query: string, labelOf: (slug: string) => string, limit = 4): string[] {
+export function suggestQueries(icons: Searchable[], query: string, labelOf: (slug: string) => string, limit = 4): string[] {
   const words = norm(query).replace(/[-_]/g, " ").split(/\s+/).filter(Boolean);
   if (!words.length) return [];
   const out: string[] = [];
@@ -357,7 +360,7 @@ export function suggestQueries(icons: IconMeta[], query: string, labelOf: (slug:
 }
 
 /** Sửa chính tả từng từ theo từ vựng của bộ icon ("arow up rigth" thành "arrow up right"). Từ đã có trong từ vựng giữ nguyên. */
-export function correctQuery(icons: IconMeta[], query: string): string {
+export function correctQuery(icons: Searchable[], query: string): string {
   const vocab = vocabulary(icons);
   return norm(query)
     .replace(/[-_]/g, " ")

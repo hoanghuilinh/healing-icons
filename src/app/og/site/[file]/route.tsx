@@ -5,18 +5,20 @@ import path from "node:path";
 import dataFiles from "@/generated/data-files.json";
 import { getAllIcons, getIcon, type IconFull } from "@/lib/icons.server";
 import { TOTAL_ICONS } from "@/lib/site";
+import { TOTAL_25D } from "@/lib/icons-25d";
 import { MIXED_COLORS, ICON_COLORS, buildSvg } from "@/lib/svg-tools";
 
-// Ảnh xem trước khi chia sẻ trang chủ (/og/site/home.png) và trang danh mục (/og/site/<slug>.png):
+// Ảnh xem trước khi chia sẻ trang chủ (/og/site/home.png) trang danh mục (/og/site/<slug>.png) và bộ 2.5D (/og/site/2-5d.png):
 // tiêu đề bên trái, lưới 8 icon nhiều màu bên phải. Sinh lúc build.
 export const dynamic = "force-static";
 export const dynamicParams = false;
 
+const SET_25D = ["rocket", "camera", "backpack", "orange-turntable", "box", "shield-check", "house", "headphones"];
 const HOME = ["heart", "star", "bell", "camera", "folder", "calendar", "gear", "gift"];
 const categories = dataFiles.categories.filter((c) => c.slug !== "no-category");
 
 export function generateStaticParams() {
-  return [{ file: "home.png" }, ...categories.map((c) => ({ file: `${c.slug}.png` }))];
+  return [{ file: "home.png" }, { file: "2-5d.png" }, ...categories.map((c) => ({ file: `${c.slug}.png` }))];
 }
 
 const logo = `data:image/png;base64,${readFileSync(path.join(process.cwd(), "public/logo.png")).toString("base64")}`;
@@ -27,11 +29,17 @@ const bodyOf = (i: IconFull) => i.b["outline-duo"] ?? i.b.outline ?? Object.valu
 export async function GET(_req: Request, { params }: { params: Promise<{ file: string }> }) {
   const slug = (await params).file.replace(/\.png$/, "");
   const cat = categories.find((c) => c.slug === slug);
+  const is25d = slug === "2-5d";
   const icons = cat
     ? getAllIcons().filter((i) => i.c === slug).slice(0, 8)
     : HOME.map((n) => getIcon(n)).filter((i): i is IconFull => i !== null);
-  const title = cat ? `${cat.label} icons` : "Calm icons for every interface";
-  const sub = cat
+  const tiles = is25d
+    ? SET_25D.map((n) => ({ key: n, src: uri(readFileSync(path.join(process.cwd(), `public/svg-2-5d/${n}.svg`), "utf8")), size: 80 }))
+    : icons.map((i, k) => ({ key: i.n, src: uri(buildSvg(bodyOf(i), { size: 56, color: hex(MIXED_COLORS[k % MIXED_COLORS.length]) })), size: 56 }));
+  const title = is25d ? "2.5D icons in full color" : cat ? `${cat.label} icons` : "Calm icons for every interface";
+  const sub = is25d
+    ? `${TOTAL_25D} icons · SVG and PNG · MIT licensed`
+    : cat
     ? `${cat.count} icons · 4 styles · Free and open source`
     : `${TOTAL_ICONS.toLocaleString("en-US")} icons · 4 styles · MIT licensed`;
 
@@ -50,10 +58,10 @@ export async function GET(_req: Request, { params }: { params: Promise<{ file: s
           </div>
         </div>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 16, width: 496, alignContent: "center" }}>
-          {icons.map((i, k) => (
-            <div key={i.n} style={{ display: "flex", alignItems: "center", justifyContent: "center", width: 112, height: 112, borderRadius: 28, background: "#F5F5F5" }}>
+          {tiles.map((t) => (
+            <div key={t.key} style={{ display: "flex", alignItems: "center", justifyContent: "center", width: 112, height: 112, borderRadius: 28, background: "#F5F5F5" }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={uri(buildSvg(bodyOf(i), { size: 56, color: hex(MIXED_COLORS[k % MIXED_COLORS.length]) }))} width={56} height={56} alt="" />
+              <img src={t.src} width={t.size} height={t.size} alt="" />
             </div>
           ))}
         </div>

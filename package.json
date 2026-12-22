@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "icons": "node --experimental-strip-types scripts/icons-build.ts",
+    "icons": "node --experimental-strip-types scripts/icons-build.ts && node --experimental-strip-types scripts/icons-2-5d-build.ts",
     "predev": "npm run icons",
     "dev": "next dev",
     "prebuild": "npm run icons",

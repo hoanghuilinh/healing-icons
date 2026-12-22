@@ -302,6 +302,24 @@ const CONTENT: Record<DocsLang, { title: string; lead: string; onPage: string; s
         ),
       },
       {
+        id: "2-5d",
+        title: "2.5D icons",
+        body: (
+          <>
+            <p>
+              The <Link href="/2-5d/" className="text-foreground underline underline-offset-4">2.5D set</Link> is a separate collection in full color, drawn in a 24 × 24 box. Colors are part of the
+              drawing, so <C>currentColor</C>, styles and motion do not apply. Use it at 32px and up, for empty states, feature cards and
+              onboarding.
+            </p>
+            <Code>{`<img src="https://healing-icons.vercel.app/svg-2-5d/rocket.svg" width="48" height="48" alt="" />`}</Code>
+            <p>
+              Every file lives at <C>/svg-2-5d/&lt;name&gt;.svg</C> and the full list at <C>/icons-2-5d.json</C>. Gradient ids start with the icon
+              name, so several icons can be inlined on one page. The set is not in the npm packages yet.
+            </p>
+          </>
+        ),
+      },
+      {
         id: "skill",
         title: "AI skill",
         body: (
@@ -449,6 +467,23 @@ const CONTENT: Record<DocsLang, { title: string; lead: string; onPage: string; s
             <p>
               Icon trong sprite vẫn dùng <C>currentColor</C> và <C>--hi-c2</C> nên cách đổi màu ở trên vẫn đúng. Muốn đổi màu bằng CSS
               thì chọn màu Black trước khi copy.
+            </p>
+          </>
+        ),
+      },
+      {
+        id: "2-5d",
+        title: "Icon 2.5D",
+        body: (
+          <>
+            <p>
+              <Link href="/2-5d/" className="text-foreground underline underline-offset-4">Bộ 2.5D</Link> là bộ riêng, nhiều màu, vẽ trong khung 24 × 24. Màu nằm sẵn trong hình nên không dùng{" "}
+              <C>currentColor</C>, không có 4 style và chuyển động. Hợp với cỡ từ 32px trở lên: màn hình trống, thẻ tính năng, onboarding.
+            </p>
+            <Code vi>{`<img src="https://healing-icons.vercel.app/svg-2-5d/rocket.svg" width="48" height="48" alt="" />`}</Code>
+            <p>
+              Mỗi file ở <C>/svg-2-5d/&lt;tên&gt;.svg</C>, danh sách đầy đủ ở <C>/icons-2-5d.json</C>. Id của gradient có tên icon ở đầu, nên
+              chèn nhiều icon vào cùng một trang không bị lẫn màu. Bộ này chưa có trong gói npm.
             </p>
           </>
         ),

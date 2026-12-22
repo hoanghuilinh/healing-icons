@@ -70,3 +70,5 @@ next-env.d.ts
 /reports/motion-clip.json
 __pycache__/
 /reports/style-audit.json
+/public/img-3d/
+/public/icons-3d.json

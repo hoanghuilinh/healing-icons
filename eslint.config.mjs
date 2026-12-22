@@ -16,6 +16,8 @@ const eslintConfig = defineConfig([
     "packages/*/dist/**",
     "packages/*/.build/**",
     "packages/*/src/**",
+    // Bộ dựng 3D giữ nguyên mã gốc từ xưởng 3D (công thức hình, đã rút gọn)
+    "src/lib/icon-3d/engine.js",
   ]),
 ]);
 

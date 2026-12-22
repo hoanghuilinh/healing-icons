@@ -1,6 +1,7 @@
 // Bộ icon 2.5D (nhiều màu, khung 24 x 24). Dữ liệu sinh bởi scripts/icons-2-5d-build.ts, dùng được ở server và client.
 import data from "@/generated/icons-2-5d.json";
 import { svg25dPath } from "@/lib/icons-25d-path";
+import { rankRelated } from "@/lib/rank-related";
 import { svgToJsx } from "@/lib/svg-tools";
 
 /** `f` là 1 khi bộ 2D có icon cùng tên. */
@@ -36,16 +37,4 @@ export function jsx25d(name: string, svg: string, size: number) {
   return svgToJsx(name, body, { size, root });
 }
 
-export function related25d(icon: Icon25d, limit = 12): Icon25d[] {
-  const parts = new Set(icon.n.split("-"));
-  const tags = new Set(icon.t);
-  return ICONS_25D.filter((i) => i.n !== icon.n)
-    .map((i) => ({
-      i,
-      score: i.n.split("-").filter((p) => parts.has(p)).length * 5 + i.t.filter((t) => tags.has(t)).length * 2 + (i.c === icon.c ? 2 : 0),
-    }))
-    .filter((x) => x.score > 2)
-    .sort((a, b) => b.score - a.score || a.i.n.localeCompare(b.i.n))
-    .slice(0, limit)
-    .map((x) => x.i);
-}
+export const related25d = (icon: Icon25d) => rankRelated(ICONS_25D, icon);

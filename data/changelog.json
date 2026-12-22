@@ -1,6 +1,20 @@
 [
   {
     "date": "2026-12-23",
+    "title": "99 icons in 3D",
+    "summary": "Friendly 3D characters in two styles, Clay and Armor. Rotate any icon in the browser and download a transparent PNG at the angle you picked, up to 1024px.",
+    "added": [],
+    "redrawn": [],
+    "removed": [],
+    "links": [
+      {
+        "label": "Browse 3D icons",
+        "href": "/3d/"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-23",
     "title": "717 icons in 2.5D",
     "summary": "A new full color set with depth and shading: furniture, music gear, shipping, outdoors, devices and interface icons. Copy SVG or React code, or download PNG up to 1024px.",
     "added": [],

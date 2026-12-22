@@ -38,6 +38,8 @@ export const UI_ICONS: Record<string, { name: string; style: StyleId }> = {
   code: o("code"),
   "eye-dropper": o("eye-dropper"),
   shapes: o("shapes"),
+  rotate: o("rotate-obj-clockwise"),
+  reset: o("arrow-rotate-anticlockwise"),
   keyboard: o("keyboard"),
   pause: o("media-pause"),
   play: o("media-play"),

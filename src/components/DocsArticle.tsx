@@ -320,6 +320,23 @@ const CONTENT: Record<DocsLang, { title: string; lead: string; onPage: string; s
         ),
       },
       {
+        id: "3d",
+        title: "3D icons",
+        body: (
+          <>
+            <p>
+              The <Link href="/3d/" className="text-foreground underline underline-offset-4">3D set</Link> comes as images in two styles, Clay and Armor, with a transparent background. Open an icon to
+              rotate it: the PNG you download keeps the angle on screen. Use it at 48px and up.
+            </p>
+            <Code>{`<img src="https://healing-icons.vercel.app/img-3d/clay/rocket.webp" width="96" height="96" alt="" />`}</Code>
+            <p>
+              Files live at <C>/img-3d/&lt;style&gt;/&lt;name&gt;.webp</C> (1024px) and <C>/img-3d/&lt;style&gt;/256/&lt;name&gt;.webp</C>, the full list at{" "}
+              <C>/icons-3d.json</C>. The set is not in the npm packages.
+            </p>
+          </>
+        ),
+      },
+      {
         id: "skill",
         title: "AI skill",
         body: (
@@ -484,6 +501,23 @@ const CONTENT: Record<DocsLang, { title: string; lead: string; onPage: string; s
             <p>
               Mỗi file ở <C>/svg-2-5d/&lt;tên&gt;.svg</C>, danh sách đầy đủ ở <C>/icons-2-5d.json</C>. Id của gradient có tên icon ở đầu, nên
               chèn nhiều icon vào cùng một trang không bị lẫn màu. Bộ này chưa có trong gói npm.
+            </p>
+          </>
+        ),
+      },
+      {
+        id: "3d",
+        title: "Icon 3D",
+        body: (
+          <>
+            <p>
+              <Link href="/3d/" className="text-foreground underline underline-offset-4">Bộ 3D</Link> là ảnh nền trong suốt, có hai phong cách Clay (đất sét) và Armor (giáp máy). Mở một icon để xoay: file PNG
+              tải về giữ đúng góc đang xem. Hợp với cỡ từ 48px trở lên.
+            </p>
+            <Code vi>{`<img src="https://healing-icons.vercel.app/img-3d/clay/rocket.webp" width="96" height="96" alt="" />`}</Code>
+            <p>
+              File ở <C>/img-3d/&lt;phong cách&gt;/&lt;tên&gt;.webp</C> (1024px) và <C>/img-3d/&lt;phong cách&gt;/256/&lt;tên&gt;.webp</C>, danh sách đầy đủ ở{" "}
+              <C>/icons-3d.json</C>. Bộ này không có trong gói npm.
             </p>
           </>
         ),

@@ -1,15 +1,18 @@
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { TOTAL_ICONS } from "@/lib/site";
-import count from "@/generated/icons-2-5d-total.json";
+import count25d from "@/generated/icons-2-5d-total.json";
+import count3d from "@/generated/icons-3d-total.json";
 
 const TYPES = [
   { id: "2d", href: "/icons/", label: "2D", count: TOTAL_ICONS },
-  { id: "2.5d", href: "/2-5d/", label: "2.5D", count: count.total },
+  { id: "2.5d", href: "/2-5d/", label: "2.5D", count: count25d.total },
+  { id: "3d", href: "/3d/", label: "3D", count: count3d.total },
 ] as const;
+export type IconType = (typeof TYPES)[number]["id"];
 
-/** Chuyển giữa các bộ icon (2D, 2.5D). Là link, mỗi bộ một trang; từ đang tìm được mang theo. */
-export function IconTypeTabs({ current, query = "" }: { current: (typeof TYPES)[number]["id"]; query?: string }) {
+/** Chuyển giữa các bộ icon (2D, 2.5D, 3D). Là link, mỗi bộ một trang; từ đang tìm được mang theo. */
+export function IconTypeTabs({ current, query = "" }: { current: IconType; query?: string }) {
   const qs = query.trim() ? `?q=${encodeURIComponent(query.trim())}` : "";
   return (
     <nav aria-label="Icon type" className="inline-flex gap-1 rounded-xl bg-muted p-1">

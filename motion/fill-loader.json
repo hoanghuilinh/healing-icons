@@ -1,0 +1,35 @@
+{
+  "icon": "fill-loader",
+  "parts": [
+    "body",
+    "t1",
+    "t2",
+    "t3"
+  ],
+  "partMap": {
+    "outline": [
+      "body",
+      "t1",
+      "t2",
+      "t3"
+    ],
+    "outline-duo": [
+      "tint",
+      "body",
+      "t1",
+      "t2",
+      "t3"
+    ],
+    "fill": [
+      "body"
+    ],
+    "fill-duo": [
+      "tint",
+      "t1",
+      "t2",
+      "t3"
+    ]
+  },
+  "options": [],
+  "source": "custom"
+}

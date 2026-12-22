@@ -3,9 +3,9 @@
 // prefers-reduced-motion. Không JSX để tsc biên dịch thẳng ra ESM.
 import { createElement, forwardRef, useCallback, useEffect, useMemo, useRef, type CSSProperties, type ForwardRefExoticComponent, type RefAttributes, type SVGProps } from "react";
 import type { KeyframeSpec } from "./motion-core.ts";
-import { playKeyframes } from "./motion-runtime.ts";
+import { loopKeyframes, playKeyframes } from "./motion-runtime.ts";
 
-/** hover: chạy khi rê chuột; click: khi bấm; mount: một lần khi hiện; loop: lặp, nghỉ 1,2 giây giữa hai lượt. */
+/** hover: chạy khi rê chuột; click: khi bấm; mount: một lần khi hiện; loop: lặp, nghỉ 1,2 giây giữa hai lượt (loader quay đều, không nghỉ). */
 export type IconAnimation = "hover" | "click" | "mount" | "loop" | "none";
 
 export type IconProps = Omit<SVGProps<SVGSVGElement>, "ref" | "color"> & {
@@ -23,8 +23,6 @@ export type IconProps = Omit<SVGProps<SVGSVGElement>, "ref" | "color"> & {
   animate?: IconAnimation;
 };
 export type HealingIcon = ForwardRefExoticComponent<IconProps & RefAttributes<SVGSVGElement>>;
-
-const PAUSE = 1200;
 
 export function createIcon(name: string, body: string, spec: KeyframeSpec, displayName: string): HealingIcon {
   const Icon = forwardRef<SVGSVGElement, IconProps>(function Icon(
@@ -53,11 +51,7 @@ export function createIcon(name: string, body: string, spec: KeyframeSpec, displ
         play();
         return;
       }
-      if (animate === "loop") {
-        play();
-        const id = setInterval(play, spec.dur + PAUSE);
-        return () => clearInterval(id);
-      }
+      if (animate === "loop") return loopKeyframes(svg, spec);
       const type = animate === "hover" ? "pointerenter" : "click";
       svg.addEventListener(type, play);
       return () => svg.removeEventListener(type, play);

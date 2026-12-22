@@ -31,7 +31,7 @@ const DEPS: Record<string, string[]> = {
 const APP: Record<string, Record<string, string>> = {
   react: {
     "app.tsx": `import { createRoot } from "react-dom/client";
-import { BellIcon, HeartIcon } from "@healing-icons/react";
+import { BellIcon, HeartIcon, LoaderIcon } from "@healing-icons/react";
 import { BellIcon as BellFillDuo } from "@healing-icons/react/glyph-duo";
 import TrashIcon from "@healing-icons/react/outline/trash";
 createRoot(document.getElementById("r")!).render(
@@ -39,6 +39,7 @@ createRoot(document.getElementById("r")!).render(
     <BellIcon id="hover" animate="hover" size={64} />
     <HeartIcon id="mount" animate="mount" size={64} color="tomato" title="Favorite" />
     <BellFillDuo id="loop" animate="loop" size={64} color="#047857" secondaryColor="#6ee7b7" />
+    <LoaderIcon id="spin" animate="loop" size={64} />
     <TrashIcon id="click" animate="click" size={64} strokeWidth={2} className="x" />
   </div>,
 );
@@ -47,13 +48,14 @@ createRoot(document.getElementById("r")!).render(
   },
   vue: {
     "app.ts": `import { createApp, h } from "vue";
-import { BellIcon, HeartIcon } from "@healing-icons/vue";
+import { BellIcon, HeartIcon, LoaderIcon } from "@healing-icons/vue";
 import { BellIcon as BellFillDuo } from "@healing-icons/vue/glyph-duo";
 import TrashIcon from "@healing-icons/vue/outline/trash";
 createApp({ render: () => h("div", [
   h(BellIcon, { id: "hover", animate: "hover", size: 64 }),
   h(HeartIcon, { id: "mount", animate: "mount", size: 64, color: "tomato", title: "Favorite" }),
   h(BellFillDuo, { id: "loop", animate: "loop", size: 64, color: "#047857", secondaryColor: "#6ee7b7" }),
+  h(LoaderIcon, { id: "spin", animate: "loop", size: 64 }),
   h(TrashIcon, { id: "click", animate: "click", size: 64, strokeWidth: 2, class: "x" }),
 ]) }).mount("#r");
 import Docs from "./Docs.vue";
@@ -74,7 +76,7 @@ import Tab from "./Tab.svelte";
 mount(Tab, { target: document.getElementById("n") });
 `,
     "App.svelte": `<script>
-  import { BellIcon, HeartIcon } from "@healing-icons/svelte";
+  import { BellIcon, HeartIcon, LoaderIcon } from "@healing-icons/svelte";
   import { BellIcon as BellFillDuo } from "@healing-icons/svelte/glyph-duo";
   import TrashIcon from "@healing-icons/svelte/outline/trash";
 </script>
@@ -82,6 +84,7 @@ mount(Tab, { target: document.getElementById("n") });
   <BellIcon id="hover" animate="hover" size={64} />
   <HeartIcon id="mount" animate="mount" size={64} color="tomato" title="Favorite" />
   <BellFillDuo id="loop" animate="loop" size={64} color="#047857" secondaryColor="#6ee7b7" />
+  <LoaderIcon id="spin" animate="loop" size={64} />
   <TrashIcon id="click" animate="click" size={64} strokeWidth={2} class="x" />
 </div>
 `,
@@ -213,7 +216,7 @@ try {
     type Meta = { outputs: Record<string, { inputs: Record<string, { bytesInOutput: number }> }> };
     const used = Object.entries(Object.values((r.metafile as Meta).outputs)[0].inputs).filter(([, v]) => v.bytesInOutput > 0).map(([k]) => k);
     const iconModules = used.filter((k) => k.includes(`${name}/dist/`) && /\/dist\/(outline|outline-duo|fill|fill-duo)\/[^/]+\.(js|svelte)$/.test(k) && !k.endsWith("/index.js"));
-    const want = kind === "react" ? 4 : 5; // Vue / Svelte thêm video-2 của tab npm
+    const want = kind === "react" ? 5 : 6; // Vue / Svelte thêm video-2 của tab npm
     check(kind, iconModules.length === want, `tree-shaking: ${iconModules.length} icon trong bundle (cần ${want}), ${(r.outputFiles[0].contents.length / 1024).toFixed(0)} KB`);
 
     const page = await browser.newPage();
@@ -225,6 +228,7 @@ try {
     const attr = (id: string, js: string) => page.evaluate(([i, f]: string[]) => new Function("el", `return ${f}`)(document.getElementById(i)), [id, js]);
     check(kind, (await anims("mount")) > 0, "mount: chạy khi hiện");
     check(kind, (await anims("loop")) > 0, "loop: chạy lượt đầu");
+    check(kind, (await attr("spin", "el.getAnimations({ subtree: true }).every((a) => a.effect.getTiming().iterations === Infinity) && el.getAnimations({ subtree: true }).length > 0")) === true, "loop: loader quay liên tục, không nghỉ");
     check(kind, (await anims("hover")) === 0, "hover: đứng yên khi chưa rê chuột");
     await page.hover("#hover");
     check(kind, (await anims("hover")) > 0, "hover: chạy khi rê chuột");

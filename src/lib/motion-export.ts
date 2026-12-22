@@ -18,7 +18,7 @@ export async function exportSpecFor(name: string, category: string, style: IconS
 
 /**
  * Tạo SVG tự chạy chuyển động (trình duyệt: đo hộp bộ phận bằng getBBox).
- * loop: lặp, nghỉ 1,2 giây giữa hai lượt; once: một lượt khi tải; hover: khi rê chuột (chỉ khi SVG nhúng trực tiếp).
+ * loop: lặp, nghỉ 1,2 giây giữa hai lượt (loader quay đều, không nghỉ); once: một lượt khi tải; hover: khi rê chuột (chỉ khi SVG nhúng trực tiếp).
  */
 export function animatedSvg(body: string, spec: KeyframeSpec, opts: { id: string; size?: number; color?: string | null; trigger: Trigger }) {
   const size = opts.size ?? 24;

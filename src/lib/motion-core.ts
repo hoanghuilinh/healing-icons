@@ -26,7 +26,29 @@ export type KeyframeSpec = {
   /** Chỉ dùng spec này ở các style này (kiểu nhấn chỉ ở style bị yếu, 17/12/2026); style khác dùng `else` (keyframe thấp hơn lúc gộp) hoặc preset, kèm hệ số fit của icon. */
   styles?: string[];
   else?: KeyframeSpec;
+  /** Icon xoay trọn vòng để báo đang tải (loader): khi lặp thì quay đều, không nghỉ giữa hai lượt (22/12/2026). Một lượt (hover, click) vẫn theo easing của track. */
+  spin?: boolean;
 };
+
+/** Nghỉ giữa hai lượt khi chạy lặp (ms). */
+export const PAUSE = 1200;
+export const pauseOf = (spec: KeyframeSpec) => (spec.spin ? 0 : PAUSE);
+
+const steady = new WeakMap<KeyframeSpec, KeyframeSpec>();
+const evenly = (p: PartSpec) =>
+  Object.fromEntries(Object.entries(p).map(([k, tr]) => [k, k === "o" ? tr : (tr as Track).map(([t, v]) => [t, v, null])])) as PartSpec;
+/** Spec dùng khi lặp: loader (spin) bỏ easing để vòng nối vòng không khựng; icon khác giữ nguyên. */
+export function loopSpec(spec: KeyframeSpec): KeyframeSpec {
+  if (!spec.spin) return spec;
+  let s = steady.get(spec);
+  if (!s) {
+    s = { ...spec };
+    if (spec.root) s.root = evenly(spec.root);
+    if (spec.parts) s.parts = Object.fromEntries(Object.entries(spec.parts).map(([k, p]) => [k, evenly(p)]));
+    steady.set(spec, s);
+  }
+  return s;
+}
 
 const fitted = new WeakMap<KeyframeSpec, Map<number, KeyframeSpec>>();
 /** Spec có hệ số thu biên độ (giữ cùng một object cho cùng spec và hệ số, để bộ nhớ đệm khung hình còn dùng được). */

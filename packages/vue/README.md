@@ -42,7 +42,7 @@ Other attributes (`class`, `style`, `@click`, `aria-*`) are passed to the `<svg>
 | `secondary-color` | `color` | Color of the secondary layer of duo icons |
 | `stroke-width` | icon's own | Stroke width of stroked icons, in viewBox units (18-unit grid) |
 | `title` |  | Accessible label; without it the icon is `aria-hidden` |
-| `animate` | `"none"` | `"hover"`, `"click"`, `"mount"` (once when shown) or `"loop"` (rests 1.2 s between runs) |
+| `animate` | `"none"` | `"hover"`, `"click"`, `"mount"` (once when shown) or `"loop"` (rests 1.2 s between runs; `loader` icons spin without a pause) |
 
 To play on your own trigger, take a template ref and call `play()`.
 
@@ -61,6 +61,11 @@ Use animation sparingly: an empty state, a success message, a feature card. Keep
 icons.
 
 ## Changelog
+
+### 1.0.11
+
+- `animate="loop"` on `LoaderIcon` and `Loader2Icon` to `Loader6Icon` now spins at a constant speed with no pause between turns (`Loader6Icon` in Outline Duo keeps its press motion).
+- `FillLoaderIcon` fills its bars one by one in Outline, Outline Duo and Fill Duo.
 
 ### 1.0.10
 

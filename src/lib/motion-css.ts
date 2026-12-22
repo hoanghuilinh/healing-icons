@@ -1,25 +1,26 @@
 // CSS chuyển động cho Animated SVG, không cần DOM: trình duyệt (motion-export.ts, tab Animated) và build
 // (scripts/icons-build.ts, file cố định /svg-animated/) dùng chung, nên hai bản giống hệt nhau.
 // Phần tử có cùng chuỗi khung (ví dụ chuyển động cả khối) dùng chung một @keyframes; lớp trễ dùng animation-delay.
-import { planFor, samplePlan, simplify, transformsOf, num, type ElInfo, type KeyframeSpec } from "./motion-core.ts";
+import { loopSpec, pauseOf, planFor, samplePlan, simplify, transformsOf, num, type ElInfo, type KeyframeSpec } from "./motion-core.ts";
 
 export type Trigger = "loop" | "once" | "hover";
-const PAUSE = 1200; // nghỉ giữa hai lượt khi chạy lặp
 
 /** Phần tử con của <svg> khi xuất: thông tin cho lõi, cộng hai thao tác gắn pathLength. */
 export type ExportEl = ElInfo & { dashSelf: () => void; dashShapes: () => number };
 
 /** CSS chuyển động cho các phần tử con (theo thứ tự) của một <svg class="cls">. */
 export function animationCss(els: ExportEl[], spec: KeyframeSpec, cls: string, trigger: Trigger) {
+  if (trigger === "loop") spec = loopSpec(spec);
   const dur = spec.dur;
-  const cycle = trigger === "loop" ? dur + PAUSE : dur;
+  const pause = trigger === "loop" ? pauseOf(spec) : 0;
+  const cycle = dur + pause;
   const pct = (t: number) => `${+((t / cycle) * 100).toFixed(2)}%`;
   // Không giữ khung cuối (giống web): track nào cũng kết thúc ở dáng nghỉ hoặc quay trọn vòng đối xứng.
   const run = (name: string) =>
     trigger === "loop" ? `${name} ${cycle}ms linear infinite backwards` : `${name} ${dur}ms linear backwards`;
   const hov = trigger === "hover" ? ":hover" : "";
   const child = (k: number) => `.${cls}${hov}>:nth-child(${k + 1})`;
-  const body = (rules: string[]) => (trigger === "loop" ? [...rules, `100%${rules[rules.length - 1].replace(/^[^{]+/, "")}`] : rules).join("");
+  const body = (rules: string[]) => (pause ? [...rules, `100%${rules[rules.length - 1].replace(/^[^{]+/, "")}`] : rules).join("");
 
   const groups = new Map<string, number[]>();
   const lagged: number[] = [];

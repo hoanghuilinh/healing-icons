@@ -103,6 +103,9 @@ function duoProblems(raw: string, style: StyleId): string[] {
   return [...out];
 }
 
+// Icon Linh cố ý để trống trong Figma (data/figma-empty.json): luôn giữ bản trong repo, không đọc file trong nguồn.
+const emptyInFigma = new Set(JSON.parse(readFileSync(path.join(ROOT, "data/figma-empty.json"), "utf8")) as string[]);
+
 type Item = { style: StyleId; category: string; name: string; raw: string; body: string; from: string };
 const notes: string[] = [];
 const problems: string[] = [];
@@ -136,6 +139,7 @@ for (const styleFolder of dirs(styleRoot)) {
         problems.push(`Tên file không hợp lệ: \`${relFrom}\``);
         continue;
       }
+      if (emptyInFigma.has(name)) continue;
       if (name !== entry.slice(0, -4)) notes.push(`Đổi tên theo kebab-case: \`${relFrom}\` thành \`${name}\``);
       const key = `${style}/${name}`;
       if (incoming.has(key)) {
@@ -208,6 +212,13 @@ for (const style of STYLES) {
       current.set(`${style}/${name}`, { style, category, name, file, body });
     }
   }
+}
+
+const keptEmpty = new Set<string>();
+for (const [key, old] of current) {
+  if (!emptyInFigma.has(old.name)) continue;
+  incoming.set(key, { style: old.style, category: old.category, name: old.name, raw: readFileSync(old.file, "utf8"), body: old.body, from: path.relative(ROOT, old.file) });
+  keptEmpty.add(`\`${old.name}\``);
 }
 
 // ---- Icon đã sửa trong repo nhưng Figma chưa sửa theo (data/figma-pending.json) ----
@@ -381,6 +392,7 @@ const section = (title: string, items: string[], limit = 300) => {
   lines.push("");
 };
 section("Giữ bản sửa trong repo vì Figma chưa sửa theo", keptRepo);
+section("Để trống trong Figma theo ý Linh, giữ bản trong repo (data/figma-empty.json)", [...keptEmpty]);
 section("Từng sửa trong repo, nay Figma có hình khác (xem kỹ trước khi --apply)", pendingNew);
 section("Tên cũ trong Figma, đã đổi trong repo", oldNamesInSource);
 section("Danh mục đã sửa trong repo, Figma chưa sửa theo", [...keptCategory]);

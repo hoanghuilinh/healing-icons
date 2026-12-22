@@ -71,7 +71,7 @@ Trạng thái hiện tại và việc tiếp theo. Cập nhật cuối mỗi phi
 Chi tiết, lý do và lịch sử từng việc ở `docs/history.md` (mục "10/12/2026: Việc Linh cần làm, bản đầy đủ").
 
 ### Nên làm sớm
-- Duyệt animation từng icon: https://claude.ai/artifact/LciZpr1TYCtomwkRHF1QmS (gồm cả 60 icon lò xo, lọc "Chỉ 60 icon làm tay"). Lời nhắc điện thoại tối thứ Hai 20:13 (tác vụ `trig_01JSC1mWqfvW6KqkWLY5UQV5`).
+- Duyệt animation từng icon: https://claude.ai/artifact/LciZpr1TYCtomwkRHF1QmS (gồm cả 60 icon lò xo, lọc "Chỉ 60 icon làm tay"). Không gấp, làm khi rảnh. Lời nhắc tối thứ Hai (tác vụ `trig_01JSC1mWqfvW6KqkWLY5UQV5`) đã tắt 22/12/2026, không xoá: bật lại khi trang duyệt có bản chuyển động mới.
 - Bật tự xoá nhánh sau merge (proxy không cho Claude đổi): https://github.com/hoanghuilinh/Healing-Icons/settings, mục Pull Requests, tick "Automatically delete head branches". Rồi xoá nhánh tạm `claude/test-weekly-fail` ở https://github.com/hoanghuilinh/Healing-Icons/branches
 - Đánh dấu bản 0.x lỗi thời trên npm (máy có Node, `npm login`, hỏi 2FA): `npm deprecate @healing-icons/react@"<1.0.0 || 0.0.0-stage" "Upgrade to 1.x: new API, see https://healing-icons.vercel.app/docs/#upgrade"`, làm tương tự cho `vue`, `svelte`.
 - Bật Web Analytics: https://vercel.com/hoanghuilinhs-projects/healing-icons/analytics (Hobby chỉ có lượt xem trang).

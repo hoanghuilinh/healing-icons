@@ -9,23 +9,23 @@
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { optimize } from "svgo";
+import { checkCategories, countCategories, flat, order } from "./lib/core-categories.ts";
 import { unknownWords } from "./lib/spelling.ts";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const SRC = path.join(ROOT, "icons-2-5d");
 const OUT = path.join(ROOT, "public/svg-2-5d");
 const data = JSON.parse(readFileSync(path.join(ROOT, "data/icons-2-5d.json"), "utf8")) as {
-  categories: Record<string, string>;
+  differs: Record<string, string>;
   icons: Record<string, { c: string; t: string[] }>;
 };
 
-const errors: string[] = [];
+const errors = checkCategories(data.icons, data.differs);
 const files = readdirSync(SRC).filter((f) => f.endsWith(".svg")).map((f) => f.slice(0, -4)).sort();
 const known = new Set(files);
 for (const n of files) if (!data.icons[n]) errors.push(`${n}: có file, chưa có trong data/icons-2-5d.json`);
 for (const [n, i] of Object.entries(data.icons)) {
   if (!known.has(n)) errors.push(`${n}: có trong data/icons-2-5d.json, thiếu file`);
-  if (!data.categories[i.c]) errors.push(`${n}: danh mục "${i.c}" chưa khai báo`);
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(n)) errors.push(`${n}: tên phải là kebab-case`);
   const bad = [n, ...i.t].flatMap((t) => unknownWords(t));
   if (bad.length) errors.push(`${n}: từ lạ ${bad.join(", ")} (đúng thì thêm vào data/spelling-ok.json)`);
@@ -59,16 +59,10 @@ if (errors.length) {
 }
 
 // Icon có bản 2D cùng tên thì hai trang nối qua lại.
-const flat = new Set(
-  readdirSync(path.join(ROOT, "icons/outline"), { recursive: true, encoding: "utf8" })
-    .filter((f) => f.endsWith(".svg"))
-    .map((f) => path.basename(f, ".svg")),
-);
-const order = Object.keys(data.categories);
 const icons = files
   .map((n) => ({ n, c: data.icons[n].c, t: data.icons[n].t, ...(flat.has(n) ? { f: 1 } : {}) }))
   .sort((a, b) => order.indexOf(a.c) - order.indexOf(b.c) || a.n.localeCompare(b.n));
-const categories = order.map((slug) => ({ slug, label: data.categories[slug], count: icons.filter((i) => i.c === slug).length }));
+const categories = countCategories(icons);
 writeFileSync(path.join(ROOT, "src/generated/icons-2-5d.json"), JSON.stringify({ total: icons.length, categories, icons }));
 writeFileSync(path.join(ROOT, "src/generated/icons-2-5d-total.json"), JSON.stringify({ total: icons.length }));
 writeFileSync(path.join(ROOT, "src/generated/icons-2-5d-flat.json"), JSON.stringify(files.filter((n) => flat.has(n))));

@@ -359,7 +359,7 @@ export function ColorIconBrowser<T extends Searchable>({
         </div>
 
         <p className="text-sm text-muted-foreground" aria-live="polite">
-          {!deferred && cat ? `${list.length} icons in ${categoryLabel(cat)}` : deferred ? `${list.length} results for “${deferred}”` : set.summary}
+          {!deferred && cat ? `${list.length} ${list.length === 1 ? "icon" : "icons"} in ${categoryLabel(cat)}` : deferred ? `${list.length} ${list.length === 1 ? "result" : "results"} for “${deferred}”` : set.summary}
         </p>
 
         {!list.length && (

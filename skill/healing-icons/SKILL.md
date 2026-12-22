@@ -154,13 +154,13 @@ Use these for illustration, not for interface controls: feature cards, empty sta
 | 2.5D | SVG with gradients | 32 px and up | `https://healing-icons.vercel.app/icons-2-5d.json` | `https://healing-icons.vercel.app/svg-2-5d/<name>.svg` |
 | 3D | WebP, 1024 px, transparent | 48 px and up | `https://healing-icons.vercel.app/icons-3d.json` | `https://healing-icons.vercel.app/img-3d/<style>/<name>.webp` |
 
-- Names and tags differ from the 2D set. Search the catalog of the set you use (`icons[].name`, `icons[].tags`, `icons[].category`), the same way as in section 1.
+- Both sets use the categories of the 2D set, plus `more` for subjects the 2D set does not cover. Not every 2D icon has a 2.5D or 3D version yet, and some names differ. Search the catalog of the set you use (`icons[].name`, `icons[].tags`, `icons[].category`), the same way as in section 1.
 - 3D styles: `clay` (soft, pastel, friendly) and `armor` (painted metal, mechanical). Both draw most objects as small characters with a face. Pick one style per page.
 - 3D thumbnails at 256 px: `https://healing-icons.vercel.app/img-3d/<style>/256/<name>.webp`. Use them up to about 128 px on screen, and the 1024 px file above that.
 - The colors are part of the drawing: `currentColor` and CSS `color` have no effect. Do not recolor or put a shadow filter over them.
 - Use `<img>` for both sets. If you inline a 2.5D SVG, keep its `<defs>`: gradient ids start with the icon name, so different icons do not clash.
 - Do not mix 2.5D and 3D in the same group, and do not use either inside a line of text.
-- 3D symbols with `"front": true` in the catalog also have a straight-on view at `https://healing-icons.vercel.app/img-3d/<style>/front/<name>.webp`. Prefer it in lists, table cells and next to a heading; use the angled file when the icon stands alone.
+- 3D icons with `"front": true` in the catalog also have a straight-on view at `https://healing-icons.vercel.app/img-3d/<style>/front/<name>.webp`. Prefer it in lists, table cells and next to a heading; use the angled file when the icon stands alone.
 - To save a 3D icon at another angle, rotate it at `https://healing-icons.vercel.app/3d/<name>/` and download the PNG.
 - These sets are not in the npm packages. Download the files into the project for production use.
 

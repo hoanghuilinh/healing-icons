@@ -7,13 +7,14 @@
 import { copyFileSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import sharp from "sharp";
+import { checkCategories, countCategories, order } from "./lib/core-categories.ts";
 import { unknownWords } from "./lib/spelling.ts";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const OUT = path.join(ROOT, "public/img-3d");
 const data = JSON.parse(readFileSync(path.join(ROOT, "data/icons-3d.json"), "utf8")) as {
   styles: Record<string, string>;
-  categories: Record<string, string>;
+  differs: Record<string, string>;
   icons: Record<string, { id: number; c: string; t: string[]; front?: boolean }>;
 };
 const styles = Object.keys(data.styles);
@@ -24,10 +25,9 @@ const sets = styles.flatMap((s) => [
   { dir: `${s}/front`, names: fronts },
 ]);
 
-const errors: string[] = [];
+const errors = checkCategories(data.icons, data.differs);
 const ids = new Map<number, string>();
 for (const [n, i] of Object.entries(data.icons)) {
-  if (!data.categories[i.c]) errors.push(`${n}: danh mục "${i.c}" chưa khai báo`);
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(n)) errors.push(`${n}: tên phải là kebab-case`);
   if (ids.has(i.id)) errors.push(`${n}: trùng id ${i.id} với ${ids.get(i.id)}`);
   ids.set(i.id, n);
@@ -58,11 +58,10 @@ for (const { dir: s, names } of sets) {
   );
 }
 
-const order = Object.keys(data.categories);
 const icons = names
   .map((n) => ({ n, ...data.icons[n] }))
   .sort((a, b) => order.indexOf(a.c) - order.indexOf(b.c) || a.n.localeCompare(b.n));
-const categories = order.map((slug) => ({ slug, label: data.categories[slug], count: icons.filter((i) => i.c === slug).length }));
+const categories = countCategories(icons);
 mkdirSync(path.join(ROOT, "src/generated"), { recursive: true });
 writeFileSync(path.join(ROOT, "src/generated/icons-3d.json"), JSON.stringify({ total: icons.length, categories, icons }));
 writeFileSync(path.join(ROOT, "src/generated/icons-3d-total.json"), JSON.stringify({ total: icons.length }));

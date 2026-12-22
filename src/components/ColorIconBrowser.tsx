@@ -59,6 +59,9 @@ export function ColorIconBrowser<T extends Searchable>({
   const params = useSearchParams();
   const [query, setQuery] = useState(() => params.get("q") ?? "");
   const deferred = useDeferredValue(query).trim();
+  // Lọc theo danh mục (hàng chip và bảng Categories trên màn hình nhỏ); giữ trong URL để chia sẻ được.
+  const [picked, setPicked] = useState(() => params.get("category") ?? "");
+  const cat = categories.some((c) => c.slug === picked) ? picked : "";
   const [size, setSize] = useStoredState<number>(set.sizeKey, set.defaultSize, (v): v is number => (SIZES as readonly unknown[]).includes(v));
   const [selecting, setSelecting] = useState(false);
   const [selected, setSelected] = useState<Set<string>>(new Set());
@@ -68,13 +71,13 @@ export function ColorIconBrowser<T extends Searchable>({
   const searchRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
 
-  const list = useMemo(() => (deferred ? searchIcons(icons, deferred, categoryLabel) : icons), [icons, deferred, categoryLabel]);
+  const list = useMemo(() => (deferred ? searchIcons(icons, deferred, categoryLabel) : cat ? icons.filter((i) => i.c === cat) : icons), [icons, deferred, categoryLabel, cat]);
   const groups = useMemo(
     () =>
       deferred
         ? [{ slug: "", label: "", icons: list }]
-        : categories.map((c) => ({ slug: c.slug, label: c.label, icons: list.filter((i) => i.c === c.slug) })),
-    [deferred, list, categories],
+        : categories.filter((c) => !cat || c.slug === cat).map((c) => ({ slug: c.slug, label: c.label, icons: list.filter((i) => i.c === c.slug) })),
+    [deferred, list, categories, cat],
   );
   const suggestions = useMemo(() => (list.length ? [] : suggestQueries(icons, deferred, categoryLabel)), [icons, list.length, deferred, categoryLabel]);
 
@@ -89,7 +92,21 @@ export function ColorIconBrowser<T extends Searchable>({
   }, []);
   const search = (q: string) => {
     setQuery(q);
-    setUrl({ q: q || null });
+    // Tìm luôn quét cả bộ, nên gõ tìm kiếm thì bỏ lọc danh mục.
+    if (q) setPicked("");
+    setUrl(q ? { q, category: null } : { q: null });
+  };
+  const filter = (slug: string) => {
+    if (query) setQuery("");
+    setPicked(slug);
+    setUrl({ q: null, category: slug || null });
+    if (window.location.hash) window.history.replaceState(null, "", window.location.pathname + window.location.search);
+    if (pending.current) return; // sidebar tự cuộn tới danh mục
+    // Đang cuộn sâu: đưa đầu danh sách mới về ngay dưới hàng chip.
+    requestAnimationFrame(() => {
+      const el = listRef.current;
+      if (el && el.getBoundingClientRect().top < parseFloat(getComputedStyle(el).scrollMarginTop)) el.scrollIntoView({ block: "start", behavior: "instant" });
+    });
   };
 
   useEffect(() => {
@@ -146,7 +163,7 @@ export function ColorIconBrowser<T extends Searchable>({
       window.removeEventListener("scroll", onScroll);
       cancelAnimationFrame(frame);
     };
-  }, [deferred]);
+  }, [deferred, cat]);
   const active = deferred ? null : spy;
   const sidebarRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -158,7 +175,15 @@ export function ColorIconBrowser<T extends Searchable>({
     else if (top + el.offsetHeight > box.scrollTop + box.clientHeight) box.scrollTop = top + el.offsetHeight - box.clientHeight + 8;
   }, [active]);
 
-  // Đang tìm mà bấm danh mục: xoá ô tìm, chờ lưới dựng lại rồi mới cuộn tới.
+  // Chip đang chọn luôn nằm trong khung nhìn của hàng chip.
+  const chipsRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const box = chipsRef.current;
+    const el = box?.querySelector<HTMLElement>('[aria-pressed="true"]');
+    if (box && el) box.scrollLeft = el.offsetLeft - (box.clientWidth - el.offsetWidth) / 2;
+  }, [cat, deferred]);
+
+  // Đang tìm hoặc đang lọc mà bấm danh mục ở sidebar: xoá ô tìm, chờ lưới dựng lại rồi mới cuộn tới.
   const pending = useRef<string | null>(null);
   const jump = (slug: string) => {
     document.getElementById(slug)?.scrollIntoView({ block: "start", behavior: "instant" });
@@ -173,7 +198,7 @@ export function ColorIconBrowser<T extends Searchable>({
     if (deferred || !pending.current) return;
     jump(pending.current);
     pending.current = null;
-  }, [deferred]);
+  }, [deferred, cat]);
 
   const onCell = (icon: T) => {
     if (!selecting) return setUrl({ icon: icon.n });
@@ -219,7 +244,7 @@ export function ColorIconBrowser<T extends Searchable>({
   const nav = (onPick?: () => void) => (
     <nav aria-label="Categories" className="space-y-0.5 text-sm">
       {[{ slug: "", label: "All", count: total }, ...categories].map((c) => {
-        const on = (active ?? "") === c.slug && !deferred;
+        const on = (cat || (onPick ? "" : (active ?? ""))) === c.slug && !deferred;
         return (
           <a
             key={c.slug}
@@ -228,10 +253,13 @@ export function ColorIconBrowser<T extends Searchable>({
             aria-current={on ? "location" : undefined}
             onClick={(e) => {
               e.preventDefault();
-              onPick?.();
-              if (query) {
+              if (onPick) {
+                onPick();
+                return filter(c.slug);
+              }
+              if (query || cat) {
                 pending.current = c.slug || null;
-                search("");
+                filter("");
               } else if (c.slug) jump(c.slug);
               if (!c.slug) {
                 window.scrollTo({ top: 0, behavior: "instant" });
@@ -313,8 +341,25 @@ export function ColorIconBrowser<T extends Searchable>({
           </div>
         </div>
 
+        <div
+          ref={chipsRef}
+          role="group"
+          aria-label="Filter by category"
+          className="sticky top-14 z-20 -mx-4 flex [scrollbar-width:none] gap-2 overflow-x-auto overscroll-x-contain bg-background px-4 py-2 sm:-mx-6 sm:px-6 lg:hidden [&::-webkit-scrollbar]:hidden"
+        >
+          {[{ slug: "", label: "All", count: total }, ...categories].map((c) => {
+            const on = !deferred && cat === c.slug;
+            return (
+              <Button key={c.slug} variant={on ? "default" : "outline"} aria-pressed={on} onClick={() => filter(c.slug)} className="h-10 shrink-0 rounded-xl px-3.5">
+                {c.label}
+                <span className="text-xs tabular-nums opacity-80">{c.count}</span>
+              </Button>
+            );
+          })}
+        </div>
+
         <p className="text-sm text-muted-foreground" aria-live="polite">
-          {deferred ? `${list.length} results for “${deferred}”` : set.summary}
+          {!deferred && cat ? `${list.length} icons in ${categoryLabel(cat)}` : deferred ? `${list.length} results for “${deferred}”` : set.summary}
         </p>
 
         {!list.length && (
@@ -334,9 +379,9 @@ export function ColorIconBrowser<T extends Searchable>({
           </div>
         )}
 
-        <div ref={listRef} className={cn("space-y-8", selecting && "pb-20")}>
+        <div ref={listRef} className={cn("scroll-mt-32 space-y-8 lg:scroll-mt-44", selecting && "pb-20")}>
           {groups.map((g) => (
-            <section key={g.slug} id={g.slug || undefined} aria-label={g.label || undefined} className="scroll-mt-20 lg:scroll-mt-44 xl:scroll-mt-40">
+            <section key={g.slug} id={g.slug || undefined} aria-label={g.label || undefined} className="scroll-mt-32 lg:scroll-mt-44 xl:scroll-mt-40">
               {g.label && (
                 <h2 className="flex items-end gap-2 pb-3 text-sm font-medium">
                   {g.label}

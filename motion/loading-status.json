@@ -1,0 +1,48 @@
+{
+  "icon": "loading-status",
+  "parts": [
+    "body",
+    "spokes"
+  ],
+  "partMap": {
+    "outline": [
+      "body",
+      "body",
+      "body",
+      "spokes",
+      "spokes",
+      "spokes",
+      "spokes",
+      "spokes",
+      "spokes"
+    ],
+    "outline-duo": [
+      "tint",
+      "body",
+      "body",
+      "body",
+      "spokes",
+      "spokes",
+      "spokes",
+      "spokes",
+      "spokes",
+      "spokes"
+    ],
+    "fill": [
+      "body",
+      "body",
+      "body"
+    ],
+    "fill-duo": [
+      "tint",
+      "spokes",
+      "spokes",
+      "spokes",
+      "spokes",
+      "spokes",
+      "spokes"
+    ]
+  },
+  "options": [],
+  "source": "custom"
+}

@@ -21,6 +21,7 @@
     "motion:weak": "node --experimental-strip-types scripts/motion-weak.ts",
     "motion:noflip": "node --experimental-strip-types scripts/motion-noflip.ts",
     "motion:remake": "node scripts/motion-remake/extract.cjs && node scripts/motion-remake/remake.cjs",
+    "packages:prepare": "npm run icons && npm run packages:build -- react && npm run packages:drift -- --apply",
     "packages:drift": "node --experimental-strip-types scripts/packages-drift.ts"
   },
   "dependencies": {

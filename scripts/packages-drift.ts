@@ -88,8 +88,10 @@ const next = cmp(repoV, published) > 0 ? repoV : bump(published);
 const summary = lines.length
   ? `Gói trên npm (${published}) khác repo: ${added.length} file mới, ${changed.length} file đổi, ${removed.length} file bị xoá. Sau khi merge vào main, workflow Packages auto tự phát hành bản ${next} (React, Vue, Svelte) với Changelog:\n\n${lines.join("\n")}`
   : `Gói trên npm (${published}) khớp với repo.`;
+// PR chưa nâng bản: sau merge workflow phải commit thêm lên main, website deploy hai lần (Vercel Hobby giới hạn lượt, 22/12/2026).
+const hint = lines.length && !apply && cmp(repoV, published) <= 0 ? "\n\nPR chưa nâng bản: chạy `npm run packages:prepare` rồi commit vào PR để website chỉ deploy một lần. Không chạy cũng được, workflow tự nâng sau khi merge." : "";
 const warn = breaking.length ? `\n\nLưu ý: ${[...new Set(breaking)].join(", ")} bị gỡ khỏi gói, code đang import sẽ lỗi. Nếu có icon thay thế, ghi vào data/renamed.json để giữ tên cũ.` : "";
-console.log(summary + warn);
+console.log(summary + warn + hint);
 if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `## Packages drift\n\n${summary}${warn}\n`);
 if (process.env.GITHUB_ACTIONS) console.log(`::notice title=Packages drift::${(summary + warn).replace(/\n+/g, " ")}`);
 if (process.env.GITHUB_ACTIONS && breaking.length) console.log(`::warning title=Packages drift::${warn.trim()}`);
@@ -118,7 +120,7 @@ if (apply && lines.length) {
   // Nhiều bản trong cùng một ngày gộp thành một mục "npm packages A to B" (22/12/2026), icon đổi chỉ ghi số lượng cho gọn.
   const at = log.findIndex((e) => e.title === entry.title);
   const top = log.find((e) => /^npm packages \d/.test(String(e.title)));
-  if (at >= 0) log[at] = entry;
+  if (at >= 0) log[at] = { ...entry, date: log[at].date }; // giữ ngày cũ: PR đã ghi sẵn thì sau merge không sinh thêm commit
   else if (top && String(top.title).endsWith(` to ${next}`)) console.log("Changelog web đã có bản này.");
   else if (top && top.date === entry.date) {
     const short = lines

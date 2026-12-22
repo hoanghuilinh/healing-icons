@@ -58,6 +58,10 @@ icons.
 
 ## Changelog
 
+### 1.0.12
+
+- `AiLoadingIcon`, `LoadingStatusIcon` and `LoadingStatus2Icon` have new motion and spin without a pause with `animate="loop"` (the last two keep their squash motion in Fill).
+
 ### 1.0.11
 
 - `animate="loop"` on `LoaderIcon` and `Loader2Icon` to `Loader6Icon` now spins at a constant speed with no pause between turns (`Loader6Icon` in Outline Duo keeps its press motion).

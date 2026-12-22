@@ -1,3 +1,26 @@
 {
-  "image-plus-2": "image-plus"
+  "air-baloon": "air-balloon",
+  "baloon": "balloon",
+  "baloon-2": "balloon-2",
+  "baloon-heart": "balloon-heart",
+  "baloons-heart": "balloons-heart",
+  "calculator-3": "division",
+  "chess-queen": "chess-king",
+  "circle-open-down-left": "circle-open-arrow-down-left",
+  "circle-open-down-right": "circle-open-arrow-down-right",
+  "cloude-code": "cloud-code",
+  "half-dashed-circle-play": "circle-half-dashed-play",
+  "half-dotted-circle-one": "circle-half-dotted-one",
+  "half-dotted-circle-pause": "circle-half-dotted-pause",
+  "half-dotted-circle-play": "circle-half-dotted-play",
+  "half-dotted-circle-stop": "circle-half-dotted-stop",
+  "image-plus-2": "image-plus",
+  "label-2-check": "label-3-check",
+  "label-2-minus": "label-3-minus",
+  "label-2-plus": "label-3-plus",
+  "label-2-slash": "label-3-slash",
+  "roller-blade": "pizza-cutter",
+  "stroke-but-cap": "stroke-butt-cap",
+  "table-col-merge-left-right": "table-col-merge-left",
+  "user-laptop-sparkles": "user-laptop-sparkle"
 }

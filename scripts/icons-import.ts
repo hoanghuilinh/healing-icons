@@ -157,6 +157,21 @@ for (const styleFolder of dirs(styleRoot)) {
   walk(path.join(styleRoot, styleFolder), null);
 }
 
+// ---- Icon đã đổi tên trong repo (data/renamed.json) mà Figma còn tên cũ: nhập vào tên mới ----
+const renamedIcons = JSON.parse(readFileSync(path.join(ROOT, "data/renamed.json"), "utf8")) as Record<string, string>;
+const oldNamesInSource: string[] = [];
+for (const [key, item] of [...incoming]) {
+  const to = renamedIcons[item.name];
+  if (!to) continue;
+  incoming.delete(key);
+  const target = `${item.style}/${to}`;
+  if (incoming.has(target)) oldNamesInSource.push(`\`${item.from}\`: bỏ qua, nguồn đã có \`${to}\``);
+  else {
+    incoming.set(target, { ...item, name: to, body: normalizeSvg(item.raw, to).body });
+    oldNamesInSource.push(`\`${item.from}\`: nhập thành \`${to}\` (đổi tên component trong Figma cho khớp)`);
+  }
+}
+
 // ---- Đọc icons/ hiện tại ----
 type Current = { style: StyleId; category: string; name: string; file: string; body: string };
 const current = new Map<string, Current>();
@@ -352,6 +367,7 @@ const section = (title: string, items: string[], limit = 300) => {
 };
 section("Giữ bản sửa trong repo vì Figma chưa sửa theo", keptRepo);
 section("Từng sửa trong repo, nay Figma có hình khác (xem kỹ trước khi --apply)", pendingNew);
+section("Tên cũ trong Figma, đã đổi trong repo", oldNamesInSource);
 section("Lỗi cần xem", problems);
 section("Hình ra ngoài khung hoặc lệch giữa các style (sửa trong Figma; animation không được vượt khung)", geometry);
 section("Nghi vẽ khác hẳn giữa các style (xem bằng mắt trong import-preview.html: hình nhầm tên, thiếu bộ phận)", styleIssues);

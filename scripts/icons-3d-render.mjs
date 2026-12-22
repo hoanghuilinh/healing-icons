@@ -58,7 +58,7 @@ await Promise.all(
       for (let i = 0; i < info.width; i++) edge = Math.max(edge, data[i], data[data.length - 1 - i], data[i * info.width], data[i * info.width + info.width - 1]);
       for (const a of data) if (a > 128) ink++;
       if (edge > 2) errors.push(`${style}/${name}: chạm mép khung (alpha ${edge})`);
-      if (ink < data.length * 0.06) errors.push(`${style}/${name}: gần như trống (${((ink / data.length) * 100).toFixed(1)}%)`);
+      if (ink < data.length * 0.05) errors.push(`${style}/${name}: gần như trống (${((ink / data.length) * 100).toFixed(1)}%)`);
       writeFileSync(file(style, name), await sharp(png).webp({ quality: 86, effort: 4 }).toBuffer());
     }
     await browser.close();

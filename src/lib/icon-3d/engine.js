@@ -315,7 +315,7 @@ const ledM=c=>new T.MeshBasicMaterial({color:c,toneMapped:false}),aura=(w,h,c)=>
 /* Bắn từ ngoài về phía điểm cho trước để gắn chi tiết lên vỏ */
 function hug(f,to,dir){const l=Math.hypot(...dir),d=dir.map(v=>v/l);let t=3.2;for(let i=0;i<120&&t>-1;i++){const v=f(to[0]+d[0]*t,to[1]+d[1]*t,to[2]+d[2]*t);if(v<.0015)break;t-=v*.8}const p=[0,1,2].map(i=>to[i]+d[i]*t);return{p:new T.Vector3(...p),n:new T.Vector3(...grad3(f,...p,.03))}}
 /* Thanh LED bo tròn trong khay đen */
-function led(g,f,to,dir,w,h,c,core='#ffffff',roll=0){const{p,n}=hug(f,to,dir),e=new T.Group();e.position.copy(p);e.lookAt(p.clone().add(n));e.userData.mk=st=>st==='arm'?e:h>.06?eyeAt(p,n,.08,.11):null;const i=new T.Group();i.rotation.z=roll;e.add(i);i.add(mesh(slab(rrect(w+.06,h+.06,(h+.06)/2),.05,.016),mat('#101216',.45,{clearcoat:.4}),false));const l=new T.Mesh(slab(rrect(w,h,h/2),.03,.012),ledM(core));l.position.z=.022;i.add(l);const a=aura(w*1.5+.2,h*2+.24,c);a.position.z=.05;i.add(a);g.add(e)}
+function led(g,f,to,dir,w,h,c,core='#ffffff',roll=0){const{p,n}=hug(f,to,dir);/* Tia bắn trượt khỏi thân (đèn bàn, chổi, kéo...): bỏ, không để đèn lơ lửng */if(f(p.x,p.y,p.z)>.03)return;const e=new T.Group();e.position.copy(p);e.lookAt(p.clone().add(n));e.userData.mk=st=>st==='arm'?e:h>.06?eyeAt(p,n,.08,.11):null;const i=new T.Group();i.rotation.z=roll;e.add(i);i.add(mesh(slab(rrect(w+.06,h+.06,(h+.06)/2),.05,.016),mat('#101216',.45,{clearcoat:.4}),false));const l=new T.Mesh(slab(rrect(w,h,h/2),.03,.012),ledM(core));l.position.z=.022;i.add(l);const a=aura(w*1.5+.2,h*2+.24,c);a.position.z=.05;i.add(a);g.add(e)}
 const gunM=()=>mat('#3a3f47',.36,{metalness:.85}),goldM=()=>mat('#d9a441',.3,{metalness:.95}),darkGlass=()=>mat('#07131c',.04,{clearcoat:1,clearcoatRoughness:.02,specularIntensity:1});
 
 function ship(){const hull=(x,y,z)=>sm(rod(x,y,z,[0,0,-.75],[0,-.06,1.15],.5,.17),ell(x,y,z,0,-.12,-.2,.62,.3,1.05),.2),
@@ -2003,6 +2003,11 @@ objs.forEach(o=>{if(o){o.frame.visible=false;o.shadow.visible=false}});
 /* Trong một khối riêng để tên hàm không trùng với phần dựng hình */
 /* Góc riêng cho icon, thay góc mặc định của xưởng: [nghiêng, xoay ngang, cúi] */
 Object.assign(POSE,{302:[0,1.15,.05],139:[0,.5,.55],463:[0,0,.75],479:[-.35,.5,0],505:[0,.95,0],490:[-.05,.3,.25],87:[0,.5,.1],84:[0,.5,.12],85:[0,.5,.1],75:[-.06,.3,.05],518:[0,.55,.08],401:[0,0,.3],157:[.25,0,.15]});
+/* Vật nhìn thẳng mặt khó nhận ra (xe, máy bay, cá, côn trùng...): xoay sẵn một góc */
+Object.assign(POSE,{283:[0,0.6,0.1],284:[0,0.6,0.1],285:[0,0.6,0.1],286:[0,0.6,0.1],280:[0,0.6,0.1],281:[0,0.6,0.1],282:[0,0.6,0.1],288:[0,0.6,0.1],289:[0,0.6,0.1],293:[0,0.6,0.1],294:[0,0.6,0.1],295:[0,0.6,0.1],317:[0,0.6,0.1],318:[0,0.6,0.1],319:[0,0.6,0.1],320:[0,0.6,0.1],321:[0,0.6,0.1],287:[0,0.65,0.12],290:[0,0.65,0.12],291:[0,0.65,0.12],292:[0,0.65,0.12],336:[0,0.65,0.12],339:[0,0.65,0.12],322:[0,0.65,0.12],316:[0,0.55,0.06],296:[0,1.05,0.08],297:[0,1.05,0.08],298:[0,1.05,0.08],299:[0,1.05,0.08],300:[0,1.05,0.08],301:[0,1.05,0.08],303:[0,0.9,0.1],305:[0,0.9,0.1],307:[0,0.9,0.1],306:[0,0.6,0.35],16:[0.12,0.7,0.35],86:[0.12,0.7,0.35],308:[0.12,0.7,0.35],310:[0.12,0.7,0.35],311:[0.12,0.7,0.35],739:[0.12,0.7,0.35],309:[0.1,0.7,0.4],800:[0.05,0.4,0.5],186:[0,0.35,0.9],95:[0,0.95,0.15],187:[0,0.8,0.05],119:[0,0.8,0.05],370:[0,0.8,0.05],740:[0,0.8,0.05],741:[0,0.8,0.05],364:[0,0.8,0.05],253:[0,0.75,0.12],262:[0,0.75,0.12],480:[0,0.75,0.12],362:[0,0.75,0.12],485:[0,0.75,0.12],726:[0,0.75,0.12],376:[0,0.75,0.12],735:[0,1.1,0.05],266:[0,0.6,0.25],267:[0,0.6,0.25],237:[0,0.5,0.2],239:[0,0.5,0.2],238:[0,0.5,0.2],396:[0,0.9,0.15],397:[0,0.9,0.15],542:[0,0.9,0.15],365:[0,0.6,0.35],423:[0,0.6,0.35],583:[0,0.95,0.05],584:[0,0.95,0.05],586:[0,0.95,0.05],588:[0,0.95,0.05],590:[0,0.95,0.05],592:[0,0.95,0.05],596:[0,0.95,0.05],597:[0,0.95,0.05],686:[0,0.95,0.05],600:[0,0.65,0.25],601:[0,0.65,0.25],602:[0,0.65,0.25],603:[0,0.65,0.25],604:[0,0.65,0.25],606:[0,0.65,0.25],608:[0,0.65,0.25],610:[0,0.65,0.25],613:[0,0.65,0.25],616:[0,0.65,0.25],618:[0,0.65,0.25],674:[0,0.65,0.25],619:[0,0.7,0.1],799:[0,0.7,0.1],45:[0,0.7,0.1],343:[0,1.0,0.05],920:[0,1.0,0.05],395:[0.15,0.4,0.1],88:[0,0.7,0.12]});
+Object.assign(POSE,{882:[0,.7,.38]});
+/* Quầng sáng (đèn, động cơ) của vài hình rộng hơn thân: thu nhỏ để không chạm mép khung */
+const GLOW={1:.89,30:.95,34:.92,36:.92,169:.95};
 return(()=>{const HALF=8.4*Math.tan(11*Math.PI/180),tmpV=new T.Vector3();
 cam.position.set(0,.5,8.4);cam.lookAt(0,0,0);cam.updateMatrixWorld();
 const solid=m=>m.isMesh&&!(m.material.transparent&&!m.material.isMeshPhysicalMaterial);
@@ -2015,7 +2020,7 @@ function load(id,style){clear();const[b,x]=styledV(id*VN,style),g=new T.Group(),
  /* Luồng sáng lớn (đèn pin) tràn khỏi khung icon nên bỏ; quầng nhỏ quanh đèn LED thì giữ */
  const big=[];g.updateMatrixWorld(true);g.traverse(m=>{if(m.isMesh&&!solid(m)){const s=new T.Box3().setFromObject(m).getSize(tmpV);if(Math.max(s.x,s.y)>.62)big.push(m)}});big.forEach(m=>m.removeFromParent());
  const box=new T.Box3().setFromObject(g),C=box.getCenter(new T.Vector3()),D=box.getSize(new T.Vector3()),k=1/Math.max(D.x,D.y,D.z);
- g.position.copy(C).multiplyScalar(-k);g.scale.setScalar(k);sp.add(g);w.add(sp);scene.add(w);const P=POSE[id]||[0,0,0];cur3={w,sp,P,yaw:0,tilt:0,max:style==='arm'?1.72:1.8};
+ g.position.copy(C).multiplyScalar(-k);g.scale.setScalar(k);sp.add(g);w.add(sp);scene.add(w);const P=POSE[id]||[0,0,0];cur3={w,sp,P,yaw:0,tilt:0,max:(style==='arm'?1.72:1.8)*(GLOW[id]||1)};
  let r=0;w.updateMatrixWorld(true);w.traverse(m=>{if(!solid(m))return;const p=m.geometry.attributes.position;for(let i=0;i<p.count;i+=2)r=Math.max(r,tmpV.fromBufferAttribute(p,i).applyMatrix4(m.matrixWorld).lengthSq())});cur3.safe=HALF*.88/Math.sqrt(r);
  turn(0,0);fit();cur3.home={s:w.scale.x,x:w.position.x,y:w.position.y}}
 /** Xoay thêm so với góc gốc (radian): yaw quanh trục đứng, tilt cúi hoặc ngửa. */

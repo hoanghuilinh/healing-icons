@@ -205,7 +205,8 @@ export function ColorIconBrowser<T extends Searchable>({
             files[name] = bytes;
           }),
         );
-      downloadBlob(new Blob([zipSync(files) as BlobPart], { type: "application/zip" }), set.zipName);
+      // PNG đã nén sẵn: ép tiếp chỉ tốn thời gian (bộ 3D gần 200 MB).
+      downloadBlob(new Blob([zipSync(files, { level: set.type === "3d" ? 0 : 6 }) as BlobPart], { type: "application/zip" }), set.zipName);
       track("download_zip", { count: names.length, style: set.style });
       toast.success(`Downloaded ${names.length} icons`);
     } catch {

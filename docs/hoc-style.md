@@ -48,5 +48,8 @@ Dùng khi Linh gửi zip mẫu (mỗi zip một style). Mẫu chỉ để học 
 - Mở và đo 717 SVG: 25 giây. Xuất 6 khối 3D: 4 giây.
 - Blender 1024 px: nhựa, kim loại khoảng 35 giây một hình, kính trong hơn 2 phút. Cả bộ 988 hình thì chia ra nhiều máy GitHub Actions, đừng chạy trên một máy.
 - `gear` lấy từ bộ 3D còn răng cưa nhẹ ở cạnh gắt: chất bóng thì phải làm mịn lưới trước.
+- Nhồi bông: 50 đến 120 giây một hình 432 px, chậm nhất trong 10 chất.
+- Khối lấy từ bộ 3D: nhựa bóng, kim loại, đất sét, nhồi bông ra đúng chất ngay. Kính mờ chưa ra chất kính (trông gần giống nhựa), phải tách vỏ và ruột rồi chỉnh thêm.
+- 42 hình 2.5D tự vẽ so với bộ 2.5D: khớp 17 trên 18 mục, lệch ở phần mảnh nhất (4,4 so với 3,7 trên khung 24).
 
 Cần: `pip install pillow numpy scipy bpy` (thêm `pillow-heif`, `psd-tools` nếu mẫu có HEIC, PSD), Node với Playwright. Không đọc được `.fig`: xin link Figma.

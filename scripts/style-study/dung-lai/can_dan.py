@@ -6,6 +6,7 @@ import sys, os, json, math, time, subprocess
 G=(__import__('os').environ.get('HOC', './') + 'goc/')
 def dan_den(q):
     r=math.radians; h=lambda lo,la: [math.sin(r(lo))*math.cos(r(la)),math.sin(r(la)),math.cos(r(lo))*math.cos(r(la))]; e=math.exp
+    if 'trai_lon' in q: return {k:dict(h=h(q[k+'_lon'],q[k+'_lat']),co=[e(q[k+'_a']),e(q[k+'_b'])],xoay=q.get(k+'_xoay',0.),w=e(q[k+'_w'])) for k in [a[:-4] for a in q if a.endswith('_lon') and a!='ben_lon']}   # mỗi đèn một hướng riêng
     return {'trai':dict(h=h(-90+q['ben_lon'],q['ben_lat']),co=[e(q['ben_a']),e(q['ben_b'])],xoay=0,w=e(q['trai_w'])),'phai':dict(h=h(90-q['ben_lon'],q['ben_lat']),co=[e(q['ben_a']),e(q['ben_b'])],xoay=0,w=e(q['phai_w'])),'tren':dict(h=h(0,q['tren_lat']),co=[e(q['tren_a']),e(q['tren_b'])],xoay=0,w=e(q['tren_w'])),'duoi':dict(h=h(0,q['duoi_lat']),co=[e(q['duoi_a']),e(q['duoi_b'])],xoay=0,w=e(q['duoi_w']))}
 Q0=dict(ben_lon=1.,ben_lat=-8.,ben_a=math.log(23),ben_b=math.log(18),trai_w=math.log(22),phai_w=math.log(22),tren_lat=89.,tren_a=math.log(36),tren_b=math.log(33),tren_w=math.log(64),duoi_lat=-89.,duoi_a=math.log(19),duoi_b=math.log(17),duoi_w=math.log(5))
 BUOC=dict(lon=4.,lat=4.,a=.18,b=.18,w=.15)
@@ -34,7 +35,7 @@ if sys.argv[1]=='--tho':
         A=np.asarray(L.a.im.resize((co,co),Image.BOX)).astype(np.float32)/255; T=np.minimum(ve_tuyen(A[...,:3]),60); al=L.lop_.al; l=ve_tuyen(np.clip(r[...,:3],0,.9995)); l=np.minimum(l,60); f=lambda x: np.sqrt(x/(1+x)); e=(f(l)-f(T))*np.where((T>50)&(l>T),0,1); m_=(al>.98)&(A[...,3]>.98); ra.append(np.where(m_[...,None],e,0).astype(np.float32))
     np.save(f'{G}lop/_{ten}.npy',np.stack(ra)); print(ten,'xong',len(uv)); sys.exit()
 import numpy as np; from concurrent.futures import ThreadPoolExecutor
-bo,vong,T=sys.argv[1],int(sys.argv[2]),sys.argv[3:]; f_=f'{G}den/{bo}.q.json'; q=dict(Q0); q.update(json.load(open(f_)) if os.path.exists(f_) else {})
+bo,vong,T=sys.argv[1],int(sys.argv[2]),sys.argv[3:]; f_=f'{G}den/{bo}.q.json'; q=json.load(open(f_)) if os.path.exists(f_) else {}; q=q if 'trai_lon' in q else {**Q0,**q}
 for a in os.environ.get('THEM','').split():   # THEM="nham_crom=.2 phu_go=.35"
     k,v=a.split('='); q.setdefault(k,math.log(float(v)))
 K=[k for k in q if k not in os.environ.get('KHOA','').split()]
@@ -45,7 +46,7 @@ def chay(uv):
         return np.load(f'{G}lop/_{t}.npy')
     with ThreadPoolExecutor(2) as ex: return [e for e in ex.map(mot2,T) if e is not None]
 def diem(E): return [float(np.sqrt((e**2).sum()/max((np.abs(e).sum(-1)>0).sum(),1)/3)) for e in E]
-bc=lambda k: BUOC.get(k.split('_')[1] if k.split('_')[0] in('ben','tren','duoi','trai','phai') else 'a',.18); best=None; mu=.03
+bc=lambda k: BUOC.get(k.split('_')[1] if k.split('_')[0] in('ben','tren','duoi','trai','phai','sau') else 'a',.18); best=None; mu=.03
 for v in range(vong):
     t=time.time(); uv=[q]+[dict(q,**{k:q[k]+bc(k)}) for k in K]; E=chay(uv); d0=[np.sqrt((e[0]**2).mean(-1)) for e in E]; J=0; g=0; tong=0
     for e,d in zip(E,d0):

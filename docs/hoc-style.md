@@ -5,15 +5,16 @@ Dùng khi Linh gửi zip mẫu (mỗi zip một style). Mẫu chỉ để học 
 ## Các bước
 1. **Mở và đo.** `python -I scripts/style-study/hoc.py hoc <file.zip> <thư mục ngoài repo>`: mở zip an toàn, kiểm kê, xếp bảng xem nền sáng và tối, đo hướng sáng, chuyển sắc, mép, đốm bóng, bóng đổ, độ trong, hạt, bo góc, độ dày, bảng màu; với SVG thì đọc cả cấu trúc lớp. File 3D (.blend .glb .fbx .obj .stl .usdz): `python scripts/style-study/ba-chieu.py <file> <thư mục ra>`, lấy đúng thông số vật liệu, đèn, máy quay.
 2. **Nhìn.** Xem hết bảng xem, mở to ít nhất 10 hình khác loại, nhất là hình trong thư mục `thich-nhat`.
-3. **Viết phiếu style** (mẫu ở dưới). Mỗi mục kèm số đo hoặc tên hình làm chứng.
-4. **Chọn máy dựng.**
+3. **Dựng lại mẫu gốc, giống nhất có thể** (Linh yêu cầu cho mọi style): bộ công cụ `scripts/style-study/dung-lai/`, cách làm ở mục "Dựng lại mẫu gốc" bên dưới. Bản dựng lại **không đưa lên web, không đưa vào repo**, chỉ gửi Linh qua artifact riêng để đối chiếu.
+4. **Viết phiếu style** (mẫu ở dưới). Mỗi mục kèm số đo hoặc tên hình làm chứng.
+5. **Chọn máy dựng.**
    - Vector nhiều lớp chuyển sắc: bộ vẽ 2.5D (`scripts/icon-2-5d/`).
    - Vật liệu thật (kính, kim loại, lông, đất sét): Blender, bắt đầu từ chất gần nhất trong `vat-lieu.py`.
    - Hình đã có trong bộ 3D: lấy khối bằng `xuat-khoi.mjs` rồi thay chất liệu, không dựng lại. Khối `clay` có mắt và miệng, khối `armor` thì không.
-5. **Dựng 12 hình mẫu**, đúng danh sách dưới, để mọi style so được với nhau.
-6. **So.** Đo hình mình bằng cùng công cụ rồi `hoc.py so <mẫu> <mình>`; mục nào LỆCH thì sửa, hoặc ghi lý do. Sau đó đặt cạnh mẫu ở 256, 48 và 24 px, nền sáng và tối. Hai vòng sửa rồi mới gửi.
-7. **Gửi Linh** một trang riêng: mỗi style một cột, 12 hàng, kèm phiếu style, có chỗ đánh dấu hình chưa ưng.
-8. **Linh chọn rồi mới nhân rộng:** 48 hình, sau đó từng danh mục theo bộ 2D. Chưa chọn thì không đụng tới bộ 2.5D và 3D đang có.
+6. **Dựng 12 hình mẫu**, đúng danh sách dưới, để mọi style so được với nhau.
+7. **So.** Đo hình mình bằng cùng công cụ rồi `hoc.py so <mẫu> <mình>`; mục nào LỆCH thì sửa, hoặc ghi lý do. Sau đó đặt cạnh mẫu ở 256, 48 và 24 px, nền sáng và tối. Hai vòng sửa rồi mới gửi.
+8. **Gửi Linh** một trang riêng: mỗi style một cột, 12 hàng, kèm phiếu style, có chỗ đánh dấu hình chưa ưng.
+9. **Linh chọn rồi mới nhân rộng:** 48 hình, sau đó từng danh mục theo bộ 2D. Chưa chọn thì không đụng tới bộ 2.5D và 3D đang có.
 
 ## 12 hình mẫu
 | Icon | Thử cái gì |
@@ -82,6 +83,34 @@ Ba mục lệch:
 - Mặt cong lớn (thấu kính, quả cầu) cần nhiều điểm trên biên dạng, thiếu là vệt đèn thành hình gãy khúc.
 - Canh khung theo ảnh thật (`canh_anh`), không theo lưới: phần trong suốt quanh sticker cũng tính là lưới nên bánh răng từng nhỏ hơn hình khác 8%.
 - Bóng sàn: kết xuất lượt riêng ở nửa cỡ rồi ghép dưới vật; tắt dần trước khi tới mép khung.
+
+## Dựng lại mẫu gốc
+Mục đích: chứng minh đã hiểu đúng hình khối, vật liệu và ánh sáng, bằng cách dựng lại từng hình từ con số 0 rồi đặt cạnh mẫu.
+
+**Thứ tự Linh chọn:** kiểu Real trước; trong đó Audio và Christmas đi đầu, các bộ khác nối sau.
+
+**Cách làm mỗi vật**
+1. Đọc mốc trên ảnh (góc, cạnh, elip, viền ngoài) rồi giải tư thế. Mỗi vật của bộ mới có hai hình là hai góc nhìn của cùng một khối: giải chung hai góc, dựng một lần phải khớp cả hai.
+2. Dựng khối, đọc vị trí và kích thước ngay trên ảnh, không đoán.
+3. Máy tự giải độ mạnh đèn, màu gốc và độ bóng của từng vật liệu. Giải hai vòng: vòng hai dựng lại với màu vừa giải, nên ánh sáng hắt qua lại giữa các mặt mới đúng.
+4. Số đo chưa chắc (bo mép, bề dày, vị trí chi tiết) đưa vào bảng `THAM`, `toi_uu.py` tự thử và chọn số khớp nhất trên cả hai góc.
+5. Chấm điểm: `vien` (trùng viền, đạt từ 98,5%), `lech` (lệch màu trung bình, đạt từ 8 trở xuống với Audio, 6 với Christmas), `net` (chi tiết nhỏ). Sau đó nhìn bằng mắt ở cỡ lớn.
+
+**Số đo của bộ Real, Clay, Dark, Family (23/12/2026)**
+- Bốn kiểu dùng chung khối và máy ảnh: ống kính khoảng 11,2 độ, gần như không méo.
+- Ảnh qua đường cong nén sáng `ra = 1,004 · x / (1 + x)` rồi sang sRGB: chỗ rất sáng ngả dần về trắng, không cháy.
+- Đèn Audio: trên đỉnh lớn và mạnh nhất (nửa cỡ 36 x 29 độ), hai bên (25 x 23 độ, thấp hơn vật 8 độ, ngả về trước 6 độ), dưới rất yếu; xung quanh đen. Kim loại vì thế có lõi tối, mép sáng.
+- Đèn Christmas (hình có hai góc): trái, phải và một đèn chếch phía trên bên trái, mạnh gần bằng nhau.
+- Christmas chỉ có một góc: nguồn khác, ánh sáng có màu nhẹ, phải giải đèn riêng từng hình.
+- Vàng: kim loại, màu gốc tuyến tính 1 : 0,305 : 0,03, nhám 0,39. Lòng loa, lòng chuông vàng tươi hơn vì ánh sáng dội nhiều lần, phải có thành trong thật và mép cuộn tròn.
+- Crôm: kim loại trung tính, nhám khoảng 0,235. Sơn kim loại (quả cầu, sọc): nhám 0,42.
+- Gỗ: vân là đường đồng mức uốn lượn với nét sẫm mảnh, cộng thớ rất nhỏ; nhám 0,42 đến 0,46, không phủ bóng; ánh bóng ngả ấm (1,37 : 0,86 : 0,77), để trắng thì gỗ sẫm bị xám.
+- Nhung: nền rất nhám, sáng lên ở mép nghiêng, lông ngắn theo hướng chải, đốm trắng li ti.
+- Bóng đổ theo hướng đèn đỉnh, gần như thẳng xuống trong ảnh, không theo trục của vật.
+
+**Giới hạn, nói rõ khi gửi:** dựng lại chứ không trùng từng điểm ảnh. Vân gỗ, thớ vải tự sinh nên cùng kiểu, cùng hướng, nhưng từng đường không nằm đúng chỗ như mẫu. Chữ và hình in được vẽ lại bằng màu phẳng.
+
+**Tốc độ:** nháp 10 đến 20 giây, bản cuối 1024 px khoảng 30 đến 60 giây một hình. Phần tốn nhất là viết công thức cho từng vật; một vật Real thường kéo theo Clay, Dark, Family của chính vật đó gần như chỉ phải đổi vật liệu.
 
 ## Thời gian đo được (23/12/2026, máy 4 nhân)
 - Mở và đo 717 SVG: 25 giây; 101 PNG 2048 px: 21 giây. Xuất 6 khối 3D: 4 giây.

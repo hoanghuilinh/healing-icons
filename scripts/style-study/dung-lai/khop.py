@@ -52,7 +52,7 @@ class Cung:
     """các điểm ảnh phải nằm trên đường cong chiếu của vật (điểm vật cho theo thứ tự, càng dày càng tốt)"""
     def __init__(s, P): s.P = np.array(P, float)
     def lech(s, uv):
-        a, b = uv[:-1], uv[1:]; ab = b - a; L2 = (ab ** 2).sum(1) + 1e-9; x = np.clip(((s.P[:, None] - a) * ab).sum(-1) / L2, 0, 1); q = a + x[..., None] * ab; d = np.linalg.norm(s.P[:, None] - q, axis=-1); i = d.argmin(1); r = np.arange(len(s.P)); n = np.c_[-ab[i, 1], ab[i, 0]] / np.sqrt(L2[i])[:, None]; e = ((s.P - q[r, i]) * n).sum(1); return np.where(np.abs(np.abs(e) - d[r, i]) < 1e-6, e, d[r, i])
+        a, b = uv[:-1], uv[1:]; ab = b - a; L2 = (ab ** 2).sum(1) + 1e-9; x = np.clip(((s.P[:, None] - a) * ab).sum(-1) / L2, 0, 1); q = a + x[..., None] * ab; d = np.linalg.norm(s.P[:, None] - q, axis=-1); i = d.argmin(1); r = np.arange(len(s.P)); n = np.c_[-ab[i, 1], ab[i, 0]] / np.sqrt(L2[i])[:, None]; e = ((s.P - q[r, i]) * n).sum(1); doc = np.sqrt(np.maximum(d[r, i] ** 2 - e ** 2, 0)); return np.copysign(np.hypot(e, .15 * doc), e)   # đích dài hơn đường cong của vật: chỉ phạt nhẹ phần thừa ở hai đầu
     def __repr__(s): return f'cung {len(s.P)} điểm'
 class Duong:
     def __init__(s, a, b, tin=1.): s.a, s.b, s.tin = np.array(a, float), np.array(b, float), tin; t = (s.b - s.a) / np.linalg.norm(s.b - s.a); s.n = np.array([-t[1], t[0]])
@@ -117,6 +117,7 @@ def giai_doi(moc, kt, gan, may, giu=(), do_kt=.35, ten='', co_gan=None, noi=True
     def bo_k(x): n = NS(**kt); [setattr(n, a, float(b * math.exp(c))) for a, b, c in zip(td, k0, x)]; return n
     def mot(g, k_, x0, tu_co=True):   # một góc, kích thước cố định
         mq = (may[g][0], math.radians(may[g][1])); f = lambda x: np.nan_to_num(np.concatenate([*chi(moc[g], R.from_rotvec(x[:3]), np.array([x[3], 0, x[4]]), math.exp(x[5]), k_, mq), [x[5] * (3 if tu_co else 300)]]), nan=1e4, posinf=1e4, neginf=-1e4)
+        y0 = least_squares(lambda y: f(np.r_[x0[:3], y]), x0[3:], loss='soft_l1', f_scale=30, max_nfev=12, ftol=1e-3, xtol=1e-3).x; x0 = np.r_[x0[:3], y0]   # tìm chỗ và cỡ trước, rồi mới xoay
         return least_squares(f, x0, loss='soft_l1', f_scale=12, max_nfev=30, ftol=1e-3, xtol=1e-4)
     X = []; kk = bo_k(np.zeros(nk))
     for i, g in enumerate(G):

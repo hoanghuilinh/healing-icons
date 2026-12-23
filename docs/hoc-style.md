@@ -44,12 +44,52 @@ Dùng khi Linh gửi zip mẫu (mỗi zip một style). Mẫu chỉ để học 
 - **Nền và lề:** trong suốt hay có đĩa nền; lề quanh hình.
 - **Không bao giờ làm:** 3 đến 5 điều chưa thấy trong mẫu nào.
 
+## Style 1: đồ chơi nhựa dán sticker (23/12/2026)
+Mẫu: 101 PNG 2048 px, nền trong. Trạng thái: đã làm thử 12 hình, chờ Linh chọn.
+
+- **Một câu:** đồ chơi nhựa to bè, chụp như ảnh sản phẩm, dán đầy sticker. Bỏ một trong ba thứ này là mất chất: sticker nhiều màu chồng nhau; thân trắng ngà hoặc thép cạnh màu rực; đèn studio lớn từ trên trái.
+- **Hình khối:** bo góc khoảng 0,4 và dày khoảng 2,7 trên khung 24. Vật to bè, ít phần mảnh (mảnh nhất 0,9).
+- **Góc nhìn:** nghiêng 3/4, xoay 15 đến 40 độ, cúi 6 đến 23 độ, nghiêng thêm vài độ. Ống kính 25 độ nên ít méo.
+- **Vật liệu:** nhựa mờ (nhám 0,4, hạt rất mịn, gần như nhẵn), nhựa phủ bóng, thép có vệt sáng tối, cao su đen, kính, thạch, giấy, bìa kraft có sọc, vải có chỉ khâu, da, lông. Màn hình đen có vạch quét kín, mặt cười phát sáng xanh.
+- **Ánh sáng:** đèn chính cao và lớn ở trên trái, đèn phụ bên phải yếu bằng một phần ba, còn lại gần như tối. Chỗ sáng nhất dừng ở khoảng 236 đến 245, không cháy trắng. Màu rực thì kênh nhỏ nhất gần bằng 0, không có lớp mờ trắng.
+- **Bóng:** chỉ vật đứng mới có bóng dưới sàn (22% số hình), đậm ở chân, ngả sang phải.
+- **Màu:** trắng ngà và xám chiếm khoảng nửa hình, thêm 2 đến 3 màu rực: xanh dương, cam, hồng, xanh lá, vàng, đỏ, tím, chanh.
+- **Sticker:** hình dán nhiều có khoảng 10 cái, hình đơn giản không có cái nào; 12 hình thử dán 2 đến 8 cái. To, chồng nhau, có hoặc không có viền trắng, nhăn nhẹ, bong mép, mòn, có cái lòi ra ngoài cạnh vật. Hình trên sticker của mình lấy từ bộ 2D.
+- **Chi tiết nhỏ:** ốc vít, khe thoáng khí, khoen, dây bi, chỉ khâu, nút bấm.
+- **Lề:** mẫu cắt sát mép khung; mình chừa 3%, theo quy tắc không chạm mép.
+- **Không bao giờ làm:** viền đen, nhựa sần thô, sticker nhỏ lẻ loi, kim loại đen kịt, mặt người thật.
+
+### Kết quả 12 hình thử
+Khớp 15 trên 18 mục của `hoc.py so`. Hướng sáng lệch 14 độ, chênh sáng tối trong một mảng 0,21 so với 0,22, cùng 3 sắc màu mỗi hình. Quả cầu đỏ dựng lại lệch mẫu trung bình khoảng 5%.
+Ba mục lệch:
+- `dam_mau` 0,12 so với 0,06: hình của mình rực hơn, vì mẫu có nhiều vật toàn trắng hoặc toàn thép.
+- `sang_manh` 0,08 so với 0,15: mặt phẳng của mẫu tối dần từ trên trái xuống rõ hơn. Đưa đèn chính lại gần (`den(chinh=(*DEN['chinh'], 2.5))`) thì vật phẳng giống hơn khoảng 50%, nhưng vật tròn lại gắt quá. Muốn đúng cả hai thì tăng đèn phụ cùng lúc; để dành khi Linh chọn style này.
+- `dom_cung` 0,12 so với 0,09: đốm sáng của mình hơi gắt hơn, chủ yếu do cúp vàng và kính lúp.
+
+Đánh đổi: style này ra ảnh (WebP 1024 px khoảng 70 KB một hình), không xoay và không đổi màu được trên web như bộ 3D hiện tại.
+
+### Công cụ
+- `kit3d.py`: bộ dụng cụ dùng chung cho mọi style (đèn, vật liệu, khối, sticker, canh khung, kết xuất, chỉnh màu cuối).
+- `style-1/sticker.mjs` vẽ sticker từ bộ 2D, `style-1/hinh.py` là 12 hình, `style-1/chat-lieu.py` là bảng chất liệu, `style-1/chay.sh` chạy nhiều hình một lúc. Kết quả ra ở `style-1/ra/` (không commit).
+- `do-den.py`: đo ngược dàn đèn từ một quả cầu nhựa màu rực trong ảnh mẫu.
+- Sửa một icon: sửa hàm cùng tên trong `hinh.py`, chạy thử cỡ 256 mẫu 8 (3 đến 5 giây), ưng rồi mới chạy cỡ 1024.
+
+### Bài học
+- Tìm một quả cầu trong ảnh mẫu trước tiên: đo được đèn, độ nhám và trần sáng, khỏi đoán.
+- Số đo "hạt" của `hoc.py` (đo ở cỡ 320 px) bắt chi tiết nhỏ như chữ, nút, vân vải, không phải độ sần: hình nhựa trơn của mẫu 0,004 đến 0,006, hình nhiều chi tiết 0,03 đến 0,05. Muốn biết độ sần thì soi bề mặt ở cỡ 1:1.
+- Kim loại cần một môi trường xám có dải sáng tối chỉ dành cho tia phản chiếu, nếu không sẽ đen kịt.
+- Sticker phải cứng như giấy: bắc cầu qua khe, không lún theo khe. Cho 1 đến 2 nếp gấp chạy từ mép vào giữa.
+- Mặt cong lớn (thấu kính, quả cầu) cần nhiều điểm trên biên dạng, thiếu là vệt đèn thành hình gãy khúc.
+- Canh khung theo ảnh thật (`canh_anh`), không theo lưới: phần trong suốt quanh sticker cũng tính là lưới nên bánh răng từng nhỏ hơn hình khác 8%.
+- Bóng sàn: kết xuất lượt riêng ở nửa cỡ rồi ghép dưới vật; tắt dần trước khi tới mép khung.
+
 ## Thời gian đo được (23/12/2026, máy 4 nhân)
-- Mở và đo 717 SVG: 25 giây. Xuất 6 khối 3D: 4 giây.
+- Mở và đo 717 SVG: 25 giây; 101 PNG 2048 px: 21 giây. Xuất 6 khối 3D: 4 giây.
+- Style 1: 60 đến 175 giây một hình 1024 px khi chạy 2 hình một lúc. Từ lúc nhận zip tới lúc xong 12 hình, cả bộ công cụ: khoảng 1 giờ 10 phút.
 - Blender 1024 px: nhựa, kim loại khoảng 35 giây một hình, kính trong hơn 2 phút. Cả bộ 988 hình thì chia ra nhiều máy GitHub Actions, đừng chạy trên một máy.
 - `gear` lấy từ bộ 3D còn răng cưa nhẹ ở cạnh gắt: chất bóng thì phải làm mịn lưới trước.
 - Nhồi bông: 50 đến 120 giây một hình 432 px, chậm nhất trong 10 chất.
 - Khối lấy từ bộ 3D: nhựa bóng, kim loại, đất sét, nhồi bông ra đúng chất ngay. Kính mờ chưa ra chất kính (trông gần giống nhựa), phải tách vỏ và ruột rồi chỉnh thêm.
 - 42 hình 2.5D tự vẽ so với bộ 2.5D: khớp 17 trên 18 mục, lệch ở phần mảnh nhất (4,4 so với 3,7 trên khung 24).
 
-Cần: `pip install pillow numpy scipy bpy` (thêm `pillow-heif`, `psd-tools` nếu mẫu có HEIC, PSD), Node với Playwright. Không đọc được `.fig`: xin link Figma.
+Cần: `pip install pillow numpy scipy bpy shapely scikit-image` (thêm `pillow-heif`, `psd-tools` nếu mẫu có HEIC, PSD), Node với Playwright. Không đọc được `.fig`: xin link Figma.

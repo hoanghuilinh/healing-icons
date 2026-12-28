@@ -26,13 +26,15 @@ def doc_dan():
     if 'DAN' in os.environ: return json.loads(os.environ['DAN'])
     for f in (f'{D}goc/den/{BO_DEN[0]}.{BO_DEN[1]}.dan.json', f'{D}goc/den/dan.{BO_DEN[1]}.json', f'{D}goc/den/dan.real.json'):
         if os.path.exists(f): return json.load(open(f))
+KHONG_BONG = set()   # đèn không soi hình lên mặt bóng (den_sat)
+DEN_HOP = {}   # hộp đèn có cạnh rõ, thêm vào bầu ánh sáng tự do (đo từ vệt phản chiếu trên một vật tròn của bộ): tên -> h, co (nửa góc), xoay, w
 def dat_o(n):
     """chia bầu ánh sáng thành n ô (nhiều ô: phản chiếu nét hơn, giải lâu hơn)"""
     global N_O, HUONG; N_O = n
     if n == 4:   # dàn đèn thật của bộ mới: 4 hộp đèn, nền đen
         KHO_DEN.clear(); xa = 5.; q = doc_dan(); KHO_DEN.update({'d_' + k: (tuple(v['h']), tuple(2 * xa * math.tan(math.radians(a)) for a in v['co']), v['xoay'], v['w'], xa) for k, v in q.items() if isinstance(v, dict)}); return
     i = np.arange(n) + .5; ph, th = np.arccos(1 - 2 * i / n), math.pi * (1 + 5 ** .5) * i; HUONG = np.c_[np.cos(th) * np.sin(ph), np.cos(ph), np.sin(th) * np.sin(ph)]   # (phải, lên, về máy ảnh)
-    s = 2 * 8 * math.tan(math.sqrt(4 / n) * .98); KHO_DEN.clear(); KHO_DEN.update({f'o{k:03d}': (tuple(h), (s, s), 0, .25 * 64 / n, 8.) for k, h in enumerate(HUONG)}); KHO_DEN.update({k: (h, (1.5, 1.5), 0, .06, 2.4) for k, h in GAN.items()})
+    s = 2 * 8 * math.tan(math.sqrt(4 / n) * .98); KHO_DEN.clear(); KHO_DEN.update({f'o{k:03d}': (tuple(h), (s, s), 0, .25 * 64 / n, 8.) for k, h in enumerate(HUONG)}); KHO_DEN.update({k: (h, (1.5, 1.5), 0, .06, 2.4) for k, h in GAN.items()}); KHO_DEN.update({'h_' + k: (tuple(v['h']), tuple(v['canh_']) if 'canh_' in v else tuple(2 * 7. * math.tan(math.radians(a)) for a in v['co']), v.get('xoay', 0), v.get('w', 1.), v.get('xa', 7.)) for k, v in DEN_HOP.items()})
 dat_o(int(os.environ.get('SO_O', '64')))
 def bau_anh(w, d=8., co=(512, 256), nhon=.55):
     """độ sáng từng ô -> ảnh bầu trời trải phẳng, loang mềm giữa các ô (giữ nguyên tổng ánh sáng)"""
@@ -42,20 +44,30 @@ YL = np.array([.2126, .7152, .0722])
 EP = ['goc']   # cách ép sáng: 'goc' (bộ mẫu số 1) hoặc 'phim' (các bộ mới: từng kênh x/(1+x), đo từ đường màu của vàng)
 W2 = float(os.environ.get('W2', '0')) or 1e9   # điểm trắng (bình phương) của đường cong nén sáng; 1e9: không có điểm trắng
 TR = 1.004 if W2 > 1e8 else .9937
-def _cong(l): return np.minimum(TR * l * (1 + l / W2) / (1 + l), 1)
+BANG = [None]   # đường ép sáng đo được của riêng một bộ: (ánh sáng thật, độ sáng hiện) tăng dần; None: dùng x/(1+x)
+BANG_Q = [None]   # bậc q của họ đường y = x / (1 + x^q)^(1/q): q = 1 là x/(1+x), q lớn dần thành cắt thẳng ở trần
+def dat_ep(ten='goc', q=None):
+    """chọn đường ép sáng: 'goc', 'cat', hoặc 'phim' với bậc q (None: x/(1+x) hay bảng đang có)"""
+    EP[0] = ten; BANG_Q[0] = q; BANG[0] = None
+    if q and ten == 'phim': x = np.r_[0, np.geomspace(1e-5, 3e2, 5000)]; y = np.minimum(1.004 * x / (1 + x ** q) ** (1 / q), 1); y = np.maximum.accumulate(y + np.arange(len(y)) * 1e-12); BANG[0] = np.c_[x, y]
+def _cong(l): return np.minimum(TR * l * (1 + l / W2) / (1 + l), 1) if BANG[0] is None else np.interp(l, BANG[0][:, 0], BANG[0][:, 1])
 def len_anh(l):
     """tuyến tính -> sRGB, ép êm phần quá sáng (đảo ngược được)"""
     if EP[0] == 'phim': return _gam(_cong(np.maximum(l, 0)))
+    if EP[0] == 'cat': return _gam(np.clip(l, 0, 1))   # cắt thẳng ở trần: kênh nào quá sáng thì cháy 255
     k = TRAN - GOI; l = np.maximum(l, 0); y_ = (l * YL).sum(-1, keepdims=True); l = np.maximum(y_ + (l - y_) * DAM, 0); m = l.max(-1, keepdims=True); e = np.where(m > GOI, GOI + k * (1 - np.exp(-(m - GOI) / k)), m); l = l * e / np.maximum(m, 1e-6); return np.where(l <= .0031308, l * 12.92, 1.055 * np.clip(l, 0, 1) ** (1 / 2.4) - .055)
 def tuyen(s): s = np.asarray(s, float); return np.where(s <= .04045, s / 12.92, ((s + .055) / 1.055) ** 2.4)
 def ve_tuyen(s):
     """sRGB của mẫu -> ánh sáng tuyến tính trước khi ép"""
     if EP[0] == 'phim':
+        if BANG[0] is not None: return np.interp(np.minimum(tuyen(s), .988 if BANG_Q[0] else 1.), BANG[0][:, 1], BANG[0][:, 0])
         if W2 > 1e8: s = np.minimum(tuyen(s), .988); return s / (TR - s)
         s = np.minimum(tuyen(s), .9995); b = TR - s; return (-b + np.sqrt(b * b + 4 * TR * s / W2)) / (2 * TR / W2)
+    if EP[0] == 'cat': return tuyen(s)
     k = TRAN - GOI; l = tuyen(s); m = l.max(-1, keepdims=True); g = np.where(m > GOI, GOI - k * np.log(np.maximum(1 - (np.minimum(m, TRAN) - GOI) / k, .03)), m); l = l * g / np.maximum(m, 1e-6); y_ = (l * YL).sum(-1, keepdims=True); return np.maximum(y_ + (l - y_) / DAM, 0)
 def _nhay(T):
     """độ nhạy của màn hình theo ánh sáng tuyến tính (trọng số khi giải)"""
+    if EP[0] == 'phim' and BANG[0] is not None: h = .01 * T + 1e-3; return (_cong(T + h) - _cong(np.maximum(T - h, 0))) / (T + h - np.maximum(T - h, 0)) / (.03 + np.sqrt(_cong(T)))
     if EP[0] == 'phim': return (1 + 2 * T / W2 + T * T / W2) / (1 + T) ** 2 / (.03 + np.sqrt(_cong(T)))
     return np.repeat(1 / (.03 + np.sqrt(T.mean(-1, keepdims=True))), 3, -1)
 def _doc(p, T):
@@ -72,6 +84,7 @@ class Vat:
     def __init__(s, L, kq):
         s.L, s.kq, s.k = L, kq, kq.k; s.s = float(getattr(kq, 's', 1.)); e = bpy.data.objects.new('vat', None); S.collection.objects.link(e); e.matrix_world = Matrix.Translation(kq.t) @ Matrix(kq.R.as_matrix().tolist()).to_4x4() @ Matrix.Scale(s.s, 4); s.o = e; K.GOC = e; s.M = np.array(kq.R.as_matrix()); s.t = np.array(kq.t); L.vats.append(s)
     def dung(s): K.GOC = s.o; return s
+    def anh_the_gioi(s, P): return np.asarray(P) * s.s @ s.M.T + s.t
     def _tia(s, g, uv):
         q = s.nhin[g]; uv = np.array(uv, float); h = math.tan(math.radians(q.fov) / 2); d = np.array([(uv[0] - 512) / 512 * h, 1, -(uv[1] - 512) / 512 * h]); M = q.R.as_matrix(); d = d @ M; return M.T @ (np.array([0, -q.d, 0]) - q.t) / q.s, d / np.linalg.norm(d)
     def p3(s, noi=True, **uv):
@@ -116,7 +129,7 @@ class Vat:
         """đường viền của vùng ảnh, đưa về mặt phẳng của vật; trả danh sách vòng 2D (hai trục còn lại)"""
         (tr, _), = mp.items(); i = 'xyz'.index(tr); return [np.delete(s.tren(q, **mp), i, 1) for q in vien_anh(mat_na)]
 
-GOC_NHIN = ('-basic', '-alt', '-1', '-2')
+GOC_NHIN = ('-basic', '-alt', '-angle-1', '-angle-2', '-angle-3', '-1', '-2', '-3')
 TEN_LA = {('piano', 'basic'): 'quadcopter-basic'}   # mẫu bị đặt nhầm tên
 def tach_ten(q):
     """tên mẫu -> (tên vật, góc nhìn)"""
@@ -174,13 +187,14 @@ def _doan_vien(c0, p, q, n=40, qua=None):
     c = b[1]; L_ = np.r_[0, np.cumsum(np.linalg.norm(np.diff(np.vstack([c, c[:1]]), axis=0), axis=1))]; T = L_[-1]; m = int(T * 2); u = np.arange(m) / m * T; cc = np.vstack([c, c[:1]]); C2 = np.c_[np.interp(u, L_, cc[:, 0]), np.interp(u, L_, cc[:, 1])]; i, j = (int(np.linalg.norm(C2 - np.array(x), axis=1).argmin()) for x in (p, q)); A = C2[np.arange(i, i + (j - i) % m + 1) % m]; B = C2[np.arange(i, i - (i - j) % m - 1, -1) % m]
     r = (A if len(A) <= len(B) else B) if qua is None else (A if np.linalg.norm(A - np.array(qua), axis=1).min() < np.linalg.norm(B - np.array(qua), axis=1).min() else B); return r[np.linspace(0, len(r) - 1, n).round().astype(int)]
 Anh.vien = lambda s, p, q, n=40, qua=None: Cung(_doan_vien(_vien_mau(s), p, q, n, qua))   # đoạn viền ngoài của mẫu từ gần p tới gần q
-MAU_BONG = int(os.environ.get('MAU_BONG', '1')); SAC_GO = (1.37, .86, .77)
+MAU_BONG = int(os.environ.get('MAU_BONG', '1')); SAC_TU = int(os.environ.get('SAC_TU', '1')); SAC_GO = (1.37, .86, .77)
 class Lo:
     def __init__(s, ten):
         s.ten, s.a = ten, Anh(ten); s.kieu, s.goc, s.vat_ = 'goc', '', ten
         EP[0] = 'goc'
         if ten.count('.') == 2: s.bo_, s.kieu, q = ten.split('.'); s.vat_, s.goc = tach_ten(q); EP[0] = 'phim'; s.dam = 1.; BO_DEN[:] = [s.bo_, s.kieu]; s.so_o = 4
-        s.d, s.fov, s.vats, s.decal, s.bong, s.kinh, s.khong_can, s.den_giu = 5.2, 25., [], [], None, False, [], {}; the_gioi(0); s.alpha = s.a.m[..., 3]; s.trong_suot = False; s.nguong = .5; s.san = None; s.den_mau = float(os.environ.get('DEN_MAU', '.01')); s.so_o = 4 if s.kieu != 'goc' else 0; s.loang = {}; s.tron = .0006
+        s.d, s.fov, s.vats, s.decal, s.bong, s.kinh, s.khong_can, s.den_giu = 5.2, 25., [], [], None, False, [], {}; the_gioi(0); s.alpha = s.a.m[..., 3]; s.trong_suot = False; s.nguong = .5; s.san = None; s.den_mau = float(os.environ.get('DEN_MAU', '.01')); s.ben = float(os.environ.get('BEN', '.09'));   # ben: sai lệch (sRGB) từ đâu thì coi là nhiễu, không cố khớp
+        s.so_o = 4 if s.kieu != 'goc' else 0; s.loang = {}; s.tron = .0006
     canh = lambda s, *a, **k: s.a.canh(*a, **k); elip = lambda s, *a, **k: s.a.elip(*a, **k)
     def khop(s, *a, **k):
         k.setdefault('ten', s.ten)
@@ -196,9 +210,25 @@ class Lo:
         """khớp tư thế khi máy ảnh đã cố định (chỉ cần 3 mốc trở lên, hoặc một elip)"""
         if not getattr(s, '_may', 0) and not s.vats: s.may()
         return s.khop(diem, kt, may=(s.d, s.fov), **k)
-    def hinh_le(s, o=64, mau_den=.3, ep='goc'):
-        """hình lẻ (một góc nhìn, không dùng dàn đèn chung của bộ): bầu sáng tự do nhiều ô, đèn có màu. Gọi ở dòng đầu của dung(L)"""
-        global GOI, TRAN; GOI, TRAN = .72, .998; s.le_ = True; s.so_o = o; s.den_mau = mau_den; EP[0] = ep; return s
+    def _chay(s):
+        """mẫu có để cháy trần không: nhiều điểm đúng 255 hơn hẳn các mức ngay dưới"""
+        a = np.asarray(s.a.im.resize((512, 512), 0)); m = a[..., 3] > 250; h = np.bincount(a[..., :3][m].max(-1).ravel(), minlength=256) / max(m.sum(), 1); return h[255] > .015 and h[255] > 2.5 * h[249:254].mean()
+    def hinh_le(s, o=64, mau_den=.3, ep=None, bang=None, hop=None):
+        """hình lẻ (một góc nhìn, không dùng dàn đèn chung của bộ): bầu sáng tự do nhiều ô, đèn có màu; bang: tên đường ép sáng đo riêng của bộ (den/cong_<tên>.npy); hop: tên bộ hộp đèn cạnh rõ (den/<tên>.hop.json). Gọi ở dòng đầu của dung(L)"""
+        global GOI, TRAN; GOI, TRAN = .72, .998; s.le_ = True; s.bong_rieng = 1; s.ben = float(os.environ.get('BEN', '.2')); s.so_o = o; s.den_mau = mau_den; ep_ = os.environ.get('EP_THU') or ep; ep = ep_ or 'goc'; print('đường sáng', 'phim' if bang else ep, flush=True); s.tu_ep = not bang and not ep_; dat_ep('phim' if bang else ep); BANG[0] = np.load(f'{D}goc/den/cong_{bang}.npy') if bang else None; DEN_HOP.clear(); DEN_HOP.update(json.load(open(f'{D}goc/den/{hop}.hop.json')) if hop else {}); return s
+    def hop(s, v, vat, ds):
+        """đo hộp đèn từ vệt phản chiếu trên chính vật đang dựng: ds {tên: [bốn góc của vệt, theo vòng, khung 1024]}; vat: các khối bóng. Gọi sau khi dựng khối (trước hay sau nắn viền đều được)"""
+        import hop_cau
+        for ten, goc in ds.items():
+            H_ = []
+            for uv, q in zip(goc, v.cham(goc, *vat)):
+                if q is None: print('  hộp', ten, 'trượt ngoài vật tại', uv, flush=True); continue
+                P = np.asarray(v.anh_the_gioi(q[0])); n = np.asarray(v.M) @ q[1]; e = P - np.array([0, -s.d, 0]); e /= np.linalg.norm(e); r_ = e - 2 * (e @ n) * n; H_.append(np.array([r_[0], r_[2], -r_[1]]))
+            if len(H_) == 4: DEN_HOP[ten] = hop_cau.hop_huong(np.array(H_)); print('  hộp', ten, DEN_HOP[ten], flush=True)
+        return s
+    def den_sat(s, ten, vi, canh=(.3, .3), w=.05, bong=False):
+        """thêm một đèn nhỏ đặt sát vật (vd. quầng sáng của tia sét hắt lên mây): vi = (phải, lên, về phía máy) theo đơn vị vật, luôn chiếu về giữa khung; canh: cỡ đèn. Độ sáng và màu do bộ giải tìm; bong=False: chỉ chiếu khuếch tán, không soi hình đèn lên mặt bóng"""
+        d = float(np.linalg.norm(vi)); DEN_HOP[ten] = dict(h=[float(a) / d for a in vi], canh_=list(canh), xoay=0, w=w, xa=d); bong or KHONG_BONG.add('h_' + ten); return s
     def nam(s, quay=0, ngua=0, nghieng=0, vi=(0, 0, 0), **kt):
         """vật với tư thế cho sẵn, không cần giải (vd. nam() = nhìn thẳng mặt trước)"""
         if not getattr(s, '_may', 0) and not s.vats: s.may()
@@ -238,7 +268,7 @@ class Lo:
         rs = np.random.RandomState(1); c = p[rs.choice(len(p), k)]; p = p[rs.choice(len(p), min(len(p), 4000))]
         for _ in range(12): d = ((p[:, None] - c) ** 2).sum(-1).argmin(1); c = np.array([np.median(p[d == i], 0) if (d == i).any() else c[i] for i in range(k)])
         return [rgbhex(a) for a in c]
-    def nan_vien(s, ds, diem=(), xa=18, luoi_=10, lan=4, cung=.6, giu=.004, noi=True):
+    def nan_vien(s, ds, diem=(), xa=18, luoi_=10, lan=4, cung=.6, giu=.004, noi=True, tron=False):
         """nắn nhẹ các khối theo mặt phẳng ảnh để đường viền trùng viền mẫu (giữ nguyên độ sâu); diem: [(điểm ảnh của mình, điểm ảnh mẫu)] cho mốc bên trong"""
         if os.environ.get('KHONG_NAN'): return
         ds = ds if isinstance(ds, (list, tuple)) else [ds]; bpy.context.view_layer.update(); k = 1 / math.tan(math.radians(s.fov) / 2); VS = []; am = gaussian_filter(s.a.m[..., 3][::2, ::2] > s.nguong, .1) if False else (s.a.m[..., 3][::2, ::2] > s.nguong)
@@ -249,7 +279,14 @@ class Lo:
         for o in ds:
             me = o.data; a = np.empty(len(me.vertices) * 3); me.vertices.foreach_get('co', a); M = np.array(o.matrix_world); a = a.reshape(-1, 3) @ M[:3, :3].T + M[:3, 3]; me.calc_loop_triangles(); q = np.empty(len(me.loop_triangles) * 3, int); me.loop_triangles.foreach_get('vertices', q); VS.append([o, a, q.reshape(-1, 3), np.linalg.inv(M)])
         g = np.linspace(-60, 1084, luoi_); n = luoi_
-        def co_so(uv): x, y = [np.clip((uv[:, i] + 60) / 1144 * (n - 1), 0, n - 1 - 1e-6) for i in (0, 1)]; i, j = x.astype(int), y.astype(int); fx, fy = x - i, y - j; fx, fy = fx * fx * (3 - 2 * fx), fy * fy * (3 - 2 * fy); B = np.zeros((len(uv), n * n)); r = np.arange(len(uv)); B[r, j * n + i] = (1 - fx) * (1 - fy); B[r, j * n + i + 1] = fx * (1 - fy); B[r, (j + 1) * n + i] = (1 - fx) * fy; B[r, (j + 1) * n + i + 1] = fx * fy; return B
+        def co_so(uv):
+            x, y = [np.clip((uv[:, i] + 60) / 1144 * (n - 1), 0, n - 1 - 1e-6) for i in (0, 1)]; i, j = x.astype(int), y.astype(int); fx, fy = x - i, y - j
+            if tron:   # lưới B-spline bậc ba: đường viền nắn ra trơn, không gợn theo ô lưới
+                w = lambda t: ((1 - t) ** 3 / 6, (3 * t ** 3 - 6 * t ** 2 + 4) / 6, (-3 * t ** 3 + 3 * t ** 2 + 3 * t + 1) / 6, t ** 3 / 6); wx, wy = w(fx), w(fy); B = np.zeros((len(uv), n * n)); r = np.arange(len(uv))
+                for a in range(4):
+                    for b in range(4): np.add.at(B, (r, np.clip(j + b - 1, 0, n - 1) * n + np.clip(i + a - 1, 0, n - 1)), wy[b] * wx[a])
+                return B
+            fx, fy = fx * fx * (3 - 2 * fx), fy * fy * (3 - 2 * fy); B = np.zeros((len(uv), n * n)); r = np.arange(len(uv)); B[r, j * n + i] = (1 - fx) * (1 - fy); B[r, j * n + i + 1] = fx * (1 - fy); B[r, (j + 1) * n + i] = (1 - fx) * fy; B[r, (j + 1) * n + i + 1] = fx * fy; return B
         Lp = []
         for j in range(n):
             for i in range(n):
@@ -335,7 +372,7 @@ class Lo:
     def _den(s):
         s.den = {}
         for ten, (h, co, xo, e, *xa) in KHO_DEN.items():
-            xa = xa[0] if xa else 6.; l = bpy.data.lights.new(ten, 'AREA'); l.shape = 'RECTANGLE'; l.size, l.size_y = co; l.energy = l['g'] = math.pi * xa * xa; o = bpy.data.objects.new(ten, l); S.collection.objects.link(o); w = V((h[0], -h[2], h[1])).normalized(); o.location = w * xa; o.rotation_euler = (w.to_track_quat('Z', 'Y') @ Quaternion((0, 0, 1), math.radians(xo))).to_euler(); o.visible_camera = False; s.den[ten] = o
+            xa = xa[0] if xa else 6.; l = bpy.data.lights.new(ten, 'AREA'); l.shape = 'RECTANGLE'; l.size, l.size_y = co; l.energy = l['g'] = math.pi * xa * xa; o = bpy.data.objects.new(ten, l); S.collection.objects.link(o); w = V((h[0], -h[2], h[1])).normalized(); o.location = w * xa; o.rotation_euler = (w.to_track_quat('Z', 'Y') @ Quaternion((0, 0, 1), math.radians(xo))).to_euler(); o.visible_glossy = ten not in KHONG_BONG; o.visible_camera = False; s.den[ten] = o
         s.w0 = {k: v[3] for k, v in KHO_DEN.items()}; f = f'{D}goc/den_tb.json'
         if os.path.exists(f) and N_O == 64: s.w0.update(json.load(open(f)))
         for k, e in s.den_giu.items(): s.w0[k] = e
@@ -351,6 +388,11 @@ class Lo:
     def nhap(s, co=208, mau_=48, luong=4):
         """hai lượt dựng nháp tách từng đèn (lượt hai: chỉ ánh bóng) -> tự giải độ sáng đèn, màu gốc, độ bóng -> ảnh nháp đã cân"""
         dat_o(int(os.environ['SO_O']) if 'SO_O' in os.environ else s.so_o or N_O); s._den(); vl = s._vl(); [beck(m) for m in vl if s.kieu != 'goc' and doc_dan().get('beck')]; vy = S.view_layers[0]; ten = [*s.den]; b = S.world.node_tree.nodes['Background']; [S.world.node_tree.links.remove(x) for x in list(b.inputs[1].links)]; b.inputs[1].default_value = 0
+        if os.environ.get('TU_LOP'):   # thử bộ giải trên các lớp đã dựng (không dựng lại): TU_LOP='lam,tron,ben;...'
+            q = np.load(f'{D}goc/lop/{s.ten}.npz'); s.co_bong = {m.pass_index: bool(c) for m, c in zip(vl, q['cb'])}; s.lop_ = NS(G=q['G'].astype(np.float32), B=q['B'].astype(np.float32), E=q['E'].astype(np.float32) if 'E' in q else np.zeros(q['G'].shape, np.float32), M=q['M'].astype(np.float32) if 'M' in q else np.zeros(q['G'].shape, np.float32), phat=q['phat'], al=q['al'], mi=q['mi'], nm=None, ten=[str(x) for x in q['ten']], vl=vl); s.dam = 1.; global DAM; DAM = 1.; b0 = s.ben
+            for x in os.environ['TU_LOP'].split(';'):
+                l_, t_, b_ = [float(y) if y else None for y in (x.split(',') + ['', ''])[:3]]; s.ben = b_ or b0; e4 = (x.split(',') + [''] * 3)[3]; e4 and dat_ep(e4.split(':')[0], float(e4.split(':')[1]) if ':' in e4 else None); t9 = time.time(); r = s.giai_mau(lam=l_ or None, tron_=t_ if t_ is not None else None); d_ = s.so(r, f'{D}goc/thu/{s.ten}.png' if x == os.environ['TU_LOP'].split(';')[-1] else None, 208); print('THỬ', x, d_, 'bóng', {k: round(v, 2) for k, v in s.kq.b.items()}, 'sắc', {k: [round(a, 2) for a in v] for k, v in s.kq.bm.items()}, 'đèn', round(sum(max(v) for v in s.kq.w.values()), 2), round(time.time() - t9, 1), 'giây', flush=True)
+            os._exit(0)
         for n in ten: g = vy.lightgroups.add(); g.name = n
         for n, o in s.den.items(): o.lightgroup = n
         vy.use_pass_material_index = vy.use_pass_normal = True; vy.pass_alpha_threshold = .4
@@ -368,16 +410,31 @@ class Lo:
             if co_: i = b.inputs['Base Color']; l = i.links[0].from_socket if i.is_linked else None; nho.append((m, i, l, tuple(i.default_value), b.inputs['Subsurface Weight'].default_value)); [m.node_tree.links.remove(x) for x in list(i.links)]; i.default_value = (0, 0, 0, 1); b.inputs['Subsurface Weight'].default_value = 0
         _, lay = dung_(max(16, mau_ // 2)); B = np.stack([lay('Combined_' + n) for n in ten])
         for m, i, l, c, ss in nho: i.default_value = c; m.node_tree.nodes['Principled BSDF'].inputs['Subsurface Weight'].default_value = ss; l and m.node_tree.links.new(l, i)
-        cb = np.isin(mi, [k for k, v in s.co_bong.items() if v]); B = np.where(cb[None, ..., None], np.minimum(B, G), 0)
-        s.lop_ = NS(G=G - B, B=B, phat=phat, al=al, mi=mi, nm=nm, ten=ten, vl=vl); os.makedirs(D + 'goc/lop', exist_ok=True); np.savez(f'{D}goc/lop/{s.ten}.npz', G=(G - B).astype(np.float16), B=B.astype(np.float16), phat=phat, al=al, mi=mi, ten=np.array(ten), vl=np.array([m.name for m in vl]), goc=np.array([s._goc_mau(i + 1, vl) for i in range(len(vl))]), cb=np.array([bool(s.co_bong.get(m.pass_index)) for m in vl]), so_o=N_O)
+        cb = np.isin(mi, [k for k, v in s.co_bong.items() if v]); kep_ = (lambda x, y: x) if os.environ.get('LOP_THANG', '1') == '1' else np.minimum; Mk = np.where((~cb & (mi > 0))[None, ..., None], kep_(B, G), 0); B = np.where(cb[None, ..., None], kep_(B, G), 0)   # Mk: kim loại, kính soi thẳng ra đèn (tia bóng), phần còn lại là soi vật bên cạnh
+        G = G - B; E = np.zeros(G.shape, np.float32)   # E: ánh bóng soi vật bên cạnh, không nhân với màu gốc của mặt này
+        for i_, m in enumerate(vl):   # màu rất đậm: kênh yếu gần như chỉ còn nhiễu của ánh bóng, làm màu gốc giải về 0 -> lấy theo kênh mạnh nhất nhân tỉ lệ màu gốc
+            b = m.node_tree.nodes.get('Principled BSDF')
+            if not s.co_bong.get(m.pass_index) or not b or b.inputs['Base Color'].is_linked: continue
+            g_ = s._goc_mau(i_ + 1, vl); c_ = int(np.argmax(g_)); k_ = mi == m.pass_index
+            for c in range(3):
+                if g_[c] < .15 * g_[c_]: x_ = G[:, k_, c_] * (g_[c] / g_[c_]); E[:, k_, c] = G[:, k_, c] - x_; G[:, k_, c] = x_
+        s.lop_ = NS(G=G, B=B, E=E, M=Mk, phat=phat, al=al, mi=mi, nm=nm, ten=ten, vl=vl); os.makedirs(D + 'goc/lop', exist_ok=True); np.savez(f'{D}goc/lop/{s.ten}.npz', G=G.astype(np.float16), B=B.astype(np.float16), E=E.astype(np.float16), M=Mk.astype(np.float16), phat=phat, al=al, mi=mi, ten=np.array(ten), vl=np.array([m.name for m in vl]), goc=np.array([s._goc_mau(i + 1, vl) for i in range(len(vl))]), cb=np.array([bool(s.co_bong.get(m.pass_index)) for m in vl]), so_o=N_O)
         if os.environ.get('CHI_LOP'): print('LOP', s.ten, 'xong', flush=True); os._exit(0)
         print(f'dựng nháp {co}px {time.time() - t:.0f} giây, {len(vl)} vật liệu', flush=True); 
-        t = time.time(); tot = None; global DAM
+        t = time.time(); tot = None
+        if getattr(s, 'tu_ep', False):   # thử nhiều đường ép sáng, giữ đường khớp mẫu nhất
+            ghi = []; hang_ep = []
+            for e_, q_, d_ in getattr(s, 'ep_nhat', None) or (('phim', .75, 1.), ('phim', 1., 1.), ('phim', 1.4, 1.), ('phim', 2.2, 1.), ('phim', 4., 1.), ('cat', None, 1.), ('goc', None, 1.), ('goc', None, 1.15)):
+                dat_ep(e_, q_); DAM = d_; k_ = s.so(s.giai_mau(4), None, 208); f = k_['lech'] - .02 * k_['net']; ghi.append(f"{e_}{q_ or ''}{'' if d_ == 1 else '*'} {k_['lech']}/{k_['net']:.0f}")
+                hang_ep.append((f, e_, q_, d_)); tot = tot if tot is not None and f >= tot[0] - 1e-6 else (f, e_, q_, d_)
+            s.ep_nhat = [x[1:] for x in sorted(hang_ep, key=lambda x: x[0])[:3]]   # vòng dựng sau chỉ thử lại ba đường tốt nhất
+            dat_ep(*tot[1:3]); DAM = s.dam = tot[3]; print('ĐƯỜNG SÁNG', s.ten, tot[1], tot[2], tot[3], '|', ', '.join(ghi), flush=True); open(f'{D}goc/nk/duong_sang.txt', 'a').write(f'{s.ten} {tot[1]} {tot[2]} {tot[3]} | ' + ', '.join(ghi) + '\n'); print(f'giải sáng màu {time.time() - t:.0f} giây', flush=True); return s.giai_mau()
         for d_ in ((s.dam,) if getattr(s, 'dam', None) else (1., 1.12, 1.26)):
             DAM = d_; r = s.giai_mau(int(os.environ.get('V1', '4'))); q = s.so(r, None, 208); f = q['lech'] - .02 * q['net']
             if tot is None or f < tot[0]: tot = (f, d_)
         DAM = s.dam = tot[1]; print(f'giải sáng màu {time.time() - t:.0f} giây, độ rực {DAM}', flush=True); return s.giai_mau()
-    def giai_mau(s, vong=int(os.environ.get('V2', '10')), lam=.0006, tron_=None):
+    def giai_mau(s, vong=int(os.environ.get('V2', '10')), lam=None, tron_=None):
+        lam = getattr(s, 'lam', .0006) if lam is None else lam   # L.lam: mức kéo đèn về đều (vật một màu: .1 tới .3 khớp hơn)
         tron_ = s.tron if tron_ is None else tron_; L = s.lop_; co = L.al.shape[0]; im = np.asarray(s.a.im.resize((co, co), Image.BOX)).astype(np.float32) / 255; T = ve_tuyen(im[..., :3]); ta = im[..., 3]; nh = L.mi.copy(); s.nh_dk = {}; k0 = 1000
         for q, dk in enumerate(s.decal):
             m = L.mi == dk.vl.pass_index
@@ -400,7 +457,7 @@ class Lo:
                 yy, xx = np.where(m); k = int(3 * van_) + 1; o_ = (slice(max(yy.min() - k, 0), yy.max() + k + 1), slice(max(xx.min() - k, 0), xx.max() + k + 1)); m_ = m[o_]; tr_ = gaussian_filter(m_.astype(np.float32), van_)[m_][:, None] + 1e-6
                 def mo(A): return np.stack([gaussian_filter(np.where(m_, A[..., c], 0).astype(np.float32), van_)[m_] for c in range(3)], -1) / tr_
                 for A in [LT, *LG, *LB]: q_ = A[o_]; q_[m_] = mo(q_)
-        ids, inv = np.unique(nh[ok], return_inverse=True); G, B = LG[:, ok], LB[:, ok]; Tm = LT[ok]; n = len(L.ten); w0 = np.array([s.w0[t] for t in L.ten]); w0 = w0 * (np.median(Tm.mean(-1)) / max(float(np.median(np.tensordot(w0, G, 1).mean(-1))), 1e-4) if EP[0] == 'phim' and N_O != 4 else 1); w = w0.copy(); r = np.ones((len(ids), 3)); sb = np.ones(len(ids)); s3 = np.ones((len(ids), 3))
+        ids, inv = np.unique(nh[ok], return_inverse=True); G, B, E = LG[:, ok], LB[:, ok], L.E[:, ok] if getattr(L, 'E', None) is not None else np.zeros((len(L.ten), int(ok.sum()), 3), np.float32); Tm = LT[ok]; n = len(L.ten); w0 = np.array([s.w0[t] for t in L.ten]); w0 = w0 * (np.median(Tm.mean(-1)) / max(float(np.median(np.tensordot(w0, G, 1).mean(-1))), 1e-4) if EP[0] == 'phim' and N_O != 4 else 1); w = w0.copy(); r = np.ones((len(ids), 3)); sb = np.ones(len(ids)); s3 = np.ones((len(ids), 3))
         for j, i in enumerate(ids):   # ánh bóng của gỗ ngả ấm (đo trên cán chuông và hông đàn): nhuộm lớp bóng trước khi giải; vòng sau cảnh đã mang sắc này rồi thì thôi
             if i < 1000 and MAU_BONG and L.vl[int(i) - 1].name.startswith('go') and _co_van(L.vl[int(i) - 1]) and not L.vl[int(i) - 1].get('sac'): s3[j] = SAC_GO; B[:, inv == j] *= np.asarray(SAC_GO, B.dtype)
         P = ok.sum(); goc = np.array([s._goc_mau(i, L.vl) for i in ids]); from scipy.optimize import nnls; Tr = np.zeros((n, n)); io = [i for i, x in enumerate(L.ten) if x[0] == 'o']; gan_ = (HUONG @ HUONG.T > math.cos(1.35 * math.sqrt(4 * math.pi / N_O))) & ~np.eye(N_O, dtype=bool) if N_O > 4 else None
@@ -412,35 +469,83 @@ class Lo:
             q_ = json.load(open(f_))
             if q_['so_o'] == N_O: den_c = np.array([q_['w'].get(x, 0.) for x in L.ten]); s.den_chung = True; w = den_c.copy()
         cb = np.array([s.co_bong.get(int(i if i < 1000 else s.nh_dk[i].vl.pass_index), False) for i in ids])
+        T0_ = Tm; chay = Tm > .985 if EP[0] == 'cat' else None   # kênh cháy trần: sáng hơn nữa cũng không tính là sai
+        EB_ = E + B
         for v in range(vong):
-            rp = r[inv] if rp is None else rp; A = G * rp[None] + B * sb[inv][None, :, None]; pr = np.tensordot(w, A, 1); e = np.sqrt(((_hien(pr) - _hien(Tm)) ** 2).mean(-1)); hb = _doc(pr, Tm) / (1 + (e / (max(.09, .5 * .66 ** v) if EP[0] == 'phim' else .09)) ** 2)[:, None]
-            Aw = (A * hb[None]).reshape(n, -1); bw = (Tm * hb).ravel(); M_ = Aw @ Aw.T / P; q = Aw @ bw / P; sc = np.trace(M_) / n; dgl = lam * sc * (.3 / (w0 + .15)) if N_O > 4 else GIU_DEN * np.trace(M_ * np.outer(w0, w0)) / n / w0 ** 2; Lc = np.linalg.cholesky(M_ + np.diag(dgl) + tron_ * sc * Tr + 1e-9 * np.eye(n)); w = nnls(Lc.T, np.linalg.solve(Lc, q + dgl * w0))[0] if den_c is None and (N_O > 4 or v > 2) else den_c if den_c is not None else w; d0, b0 = np.tensordot(w, G, 1), np.tensordot(w, B, 1)
+            rp = (r[inv] if rp is None else rp).astype(np.float32); A = G * rp[None] + EB_ * sb[inv].astype(np.float32)[None, :, None]; pr = np.tensordot(w.astype(np.float32), A, 1).astype(np.float64); Tm = T0_ if chay is None else np.where(chay, np.clip(pr, T0_, 3.), T0_); e = np.sqrt(((_hien(pr) - _hien(Tm)) ** 2).mean(-1)); hb = _doc(pr, Tm) / (1 + (e / (max(s.ben, .5 * .66 ** v) if EP[0] == 'phim' or getattr(s, 'le_', 0) else .09)) ** 2)[:, None]
+            A *= hb.astype(np.float32)[None]; Aw = A.reshape(n, -1); bw = (Tm * hb).ravel().astype(np.float32); M_ = (Aw @ Aw.T).astype(np.float64) / P; q = (Aw @ bw).astype(np.float64) / P; sc = np.trace(M_) / n; dgl = lam * sc * (.3 / (w0 + .15)) if N_O > 4 else GIU_DEN * np.trace(M_ * np.outer(w0, w0)) / n / w0 ** 2; Lc = np.linalg.cholesky(M_ + np.diag(dgl) + tron_ * sc * Tr + 1e-9 * np.eye(n)); w = nnls(Lc.T, np.linalg.solve(Lc, q + dgl * w0))[0] if den_c is None and (N_O > 4 or v > 2) else den_c if den_c is not None else w; w4_ = w.astype(np.float32); d0, b0, T1 = np.tensordot(w4_, G, 1).astype(np.float64), np.tensordot(w4_, EB_, 1).astype(np.float64), Tm
             for j in range(len(ids)):
-                m = inv == j; h = hb[m] ** 2; x, y, t_ = d0[m], b0[m], Tm[m]
+                m = inv == j; h = hb[m] ** 2; x, y, t_ = d0[m], b0[m], T1[m]
                 if cb[j] and m.sum() > 60 and v > 1:   # giải cùng lúc màu gốc và độ bóng
                     yy = (y * y * h).sum(); num, den = (y * t_ * h).sum(), yy + 1e-6 * h.sum()
                     for c in range(3): xx = (x[:, c] ** 2 * h[:, c]).sum() + 1e-9; xy = (x[:, c] * y[:, c] * h[:, c]).sum(); num -= xy * (x[:, c] * t_[:, c] * h[:, c]).sum() / xx; den -= xy * xy / xx
-                    k_ = (.08 if N_O > 4 else .01) * yy; sb[j] = np.clip((num + k_) / max(den + k_, 1e-9), .25 if N_O > 4 else .03, 5)
+                    k_ = (.08 if N_O > 4 else .01) * yy; sb[j] = np.clip((num + k_) / max(den + k_, 1e-9), .25 if N_O > 4 else .03, 5); tr_b = L.vl[int(ids[j]) - 1].get('bong_tran') if ids[j] < 1000 else None; sb[j] = sb[j] if tr_b is None else min(sb[j], tr_b)   # bong_tran: trần độ bóng ghi trên chất liệu (gỗ sẫm: vân lệch nét làm bộ giải bù nhầm bằng bóng)
                 u = np.maximum(t_ - y * sb[j], 0); a = (x * u * h).sum(0) / np.maximum((x * x * h).sum(0), 1e-9)
                 kl = KIM.get(L.vl[int(ids[j]) - 1].name.split('.')[0].split('_')[0]) if ids[j] < 1000 and s.kieu != 'goc' and not getattr(s, 'le_', 0) else None
                 if kl is not None: k_ = np.array(kl[:3]) / np.maximum(goc[j], 1e-4); r[j] = k_ * np.clip((x * k_ * t_ * h).sum() / max(((x * k_) ** 2 * h).sum(), 1e-9), kl[4] if len(kl) > 4 else .05, kl[3]); continue
                 if ids[j] >= 1000: a = np.repeat((x * u * h).sum() / max((x * x * h).sum(), 1e-9), 3)
                 elif m.sum() < 12: a = np.clip(a, .6, 1.6)
+                elif s.kieu != 'goc' and ids[j] < 1000 and _co_van(L.vl[int(ids[j]) - 1]) and not getattr(s, 'le_', 0): a[1] = max(a[1], .42 * a[0]); a[2] = max(a[2], .24 * a[0])   # gỗ sẫm bóng: kênh lục, lam yếu chỉ còn nhiễu của lớp bóng, giữ tỉ lệ đo được ở các mẫu gỗ khác
                 if j in lo_:   # trường màu mềm: bình phương tối thiểu có ràng buộc trơn
                     o_ = lo_[j]; Cb = CS[j]; F = np.zeros((o_ * o_, 3)); Tl = _tron_luoi(o_); a0 = np.clip(a, .01, 3)
                     for c in range(3): hh = h[:, c]; X_ = Cb * (x[:, c] * np.sqrt(hh))[:, None]; M2 = X_.T @ X_; sc2 = np.trace(M2) / o_ ** 2 + 1e-12; F[:, c] = np.linalg.solve(M2 + sc2 * (.06 * Tl + .004 * np.eye(o_ * o_)), X_.T @ (u[:, c] * np.sqrt(hh)) + sc2 * .004 * a0[c])
                     F = np.clip(F, .004 / np.maximum(goc[j], 1e-4), .93 / np.maximum(goc[j], 1e-4)); luoi_[j] = F.reshape(o_, o_, 3)
                 r[j] = np.clip(a, .003 / np.maximum(goc[j], 1e-4), .93 / np.maximum(goc[j], 1e-4)) if ids[j] < 1000 else np.clip(a, .3, 1.1)
+            if v in (3, 5, 7) and SAC_TU and getattr(s, 'le_', 0):   # hình lẻ: vệt sáng của mẫu hay ngả theo màu vật (cà chua, nấm): tìm sắc riêng cho lớp bóng
+                for j in range(len(ids)):
+                    vj = L.vl[int(ids[j]) - 1] if ids[j] < 1000 else None; m = inv == j
+                    if vj is None or not cb[j] or vj.get('sac') or vj.name.startswith('go') or m.sum() < 150 or sb[j] < .1: continue
+                    h = hb[m] ** 2; x, y, t_ = d0[m], b0[m] * sb[j], T1[m]; q3 = np.ones(3)
+                    for c in range(3): X_ = np.stack([x[:, c], y[:, c]], 1) * np.sqrt(h[:, c])[:, None]; M2 = X_.T @ X_; l2 = .06 * M2[1, 1]; q3[c] = np.linalg.solve(M2 + np.diag([1e-9, l2 + 1e-12]), X_.T @ (t_[:, c] * np.sqrt(h[:, c])) + np.array([0, l2]))[1]
+                    q3 = np.clip(q3, .05, 6) * s3[j]; bn = goc[j] * r[j]; bn = np.clip(bn / bn.mean(), .05, 2.6); bn /= bn.mean(); d3 = bn - 1; k3 = float(np.clip((q3 / q3.mean() - 1) @ d3 / max(d3 @ d3, .05), 0, .7)); s3n = np.maximum(1 + k3 * d3, .2); B[:, m] *= (s3n / s3[j]).astype(B.dtype); E[:, m] *= (s3n / s3[j]).astype(E.dtype); EB_[:, m] = E[:, m] + B[:, m]; s3[j] = s3n   # chỉ pha giữa trắng và màu vật
             rp = r[inv].copy()
             for j, F in luoi_.items(): rp[inv == j] = CS[j] @ F.reshape(-1, 3)
+        wb = None
+        if (getattr(s, 'bong_rieng', None) if 'BONG_RIENG' not in os.environ else float(os.environ['BONG_RIENG'])) and N_O > 4 and den_c is None and cb.any():   # ánh bóng dùng bầu sáng riêng (tia bóng thấy bầu sáng khác tia khuếch tán): mẫu do AI vẽ hay có vệt bóng rõ mà nền vẫn đậm màu
+            ks_ = float(os.environ.get('KS_', '.25')); Mk = L.M[:, ok] if getattr(L, 'M', None) is not None else np.zeros_like(G); G1 = G - Mk; lb_ = float(os.environ.get('LB', '1')); tb_ = float(os.environ.get('TB', '1')); ia = np.array(io); wb = w[ia].copy(); s1 = np.clip(sb, .2, 2.5); nb = len(ia)
+            nv = 10 if vong > 4 else 4
+            ny_ = None
+            for v in range(nv):
+                if ny_: s1 = np.where(cb, np.clip(s1 / ny_, .06, 2.5), s1)   # độ bóng và độ sáng bầu bóng nhân với nhau: phần chung dồn về bầu sáng, nếu không mặt trắng trôi thành gương và tối đi
+                rp = (r[inv] if not luoi_ else rp).astype(np.float32); s4_ = s1[inv].astype(np.float32)[None, :, None]; w4_, wb4_ = w.astype(np.float32), wb.astype(np.float32); X_ = np.empty((n + nb, *G1.shape[1:]), np.float32); GR = X_[:n]; np.multiply(G1, rp[None], out=GR); GR += E * s4_; BS = B * s4_; BS += Mk * rp[None]; pr = (np.tensordot(w4_, GR, 1) + np.tensordot(wb4_, BS[ia], 1)).astype(np.float64); kx = [i for i in range(n) if i not in set(io)]
+                if kx: pr = pr + np.tensordot(w4_[kx], BS[kx], 1)
+                Tm = T0_ if chay is None else np.where(chay, np.clip(pr, T0_, 3.), T0_); e = np.sqrt(((_hien(pr) - _hien(Tm)) ** 2).mean(-1)); hb = _doc(pr, Tm) / (1 + (e / max(s.ben * .7, .06)) ** 2)[:, None]
+                X_[n:] = BS[ia]
+                if kx: X_[kx] += BS[kx]
+                X_ *= hb.astype(np.float32)[None]; Aw = X_.reshape(n + nb, -1); bw = (Tm * hb).ravel().astype(np.float32); M_ = (Aw @ Aw.T).astype(np.float64) / P; q = (Aw @ bw).astype(np.float64) / P; sG = np.trace(M_[:n, :n]) / n; sB = np.trace(M_[n:, n:]) / nb
+                R2 = np.zeros((n + nb, n + nb)); R2[:n, :n] = np.diag(lam * sG * .3 / (w0 + .15)) + tron_ * sG * Tr; R2[n:, n:] = lb_ * lam * 6 * sB * np.eye(nb) + tb_ * tron_ * sB * Tr[np.ix_(ia, ia)]; Lc = np.linalg.cholesky(M_ + R2 + 1e-9 * np.eye(n + nb)); z = nnls(Lc.T, np.linalg.solve(Lc, q + np.r_[lam * sG * .3 / (w0 + .15) * w0, np.zeros(nb)]))[0]; w, wb = z[:n], z[n:]
+                w4_, wb4_ = w.astype(np.float32), wb.astype(np.float32); d0 = (np.tensordot(w4_, G1, 1) + np.tensordot(wb4_, Mk[ia], 1) + (np.tensordot(w4_[kx], Mk[kx], 1) if kx else 0)).astype(np.float64); e0 = np.tensordot(w4_, E, 1).astype(np.float64); b0 = (np.tensordot(wb4_, B[ia], 1) + (np.tensordot(w4_[kx], B[kx], 1) if kx else 0)).astype(np.float64) + e0; T1 = Tm
+                for j in range(len(ids)):
+                    m = inv == j; h = hb[m] ** 2; x, y, t_ = d0[m], b0[m], T1[m]
+                    if j in lo_ or m.sum() < 40: continue
+                    z_ = e0[m]; zz = (z_ * z_ * h).sum()
+                    if cb[j] and v < nv - 2 and zz > 1e-5 * h.sum():   # mặt màu đậm: độ bóng đọc từ phần soi vật bên cạnh (phần đèn soi thì bầu bóng tự bù)
+                        s1[j] = np.clip(((z_ * (t_ - x * r[j] - (y - z_) * s1[j]) * h).sum() + ks_ * zz) / (zz * (1 + ks_)), .06, 2.5)
+                    elif cb[j]:
+                        yy = (y * y * h).sum(); num, den = (y * t_ * h).sum(), yy + 1e-6 * h.sum()
+                        for c in range(3): xx = (x[:, c] ** 2 * h[:, c]).sum() + 1e-9; xy = (x[:, c] * y[:, c] * h[:, c]).sum(); num -= xy * (x[:, c] * t_[:, c] * h[:, c]).sum() / xx; den -= xy * xy / xx
+                        s1[j] = np.clip((num + .08 * yy * s1[j]) / max(den + .08 * yy, 1e-9), .06, 2.5)
+                    u = np.maximum(t_ - y * s1[j], 0); a = (x * u * h).sum(0) / np.maximum((x * x * h).sum(0), 1e-9); a = np.repeat((x * u * h).sum() / max((x * x * h).sum(), 1e-9), 3) if ids[j] >= 1000 else a; r[j] = np.clip(a, .003 / np.maximum(goc[j], 1e-4), .93 / np.maximum(goc[j], 1e-4)) if ids[j] < 1000 else np.clip(a, .3, 1.1)
+                yj = np.array([(b0[inv == j] ** 2 * hb[inv == j] ** 2).sum() if cb[j] else 0. for j in range(len(ids))]); zj = sum(float((e0[inv == j] ** 2 * hb[inv == j] ** 2).sum()) for j in range(len(ids)) if cb[j]); ny_ = float(np.exp((yj * np.log(np.maximum(s1, 1e-3))).sum() / yj.sum())) if yj.sum() > 1e-9 and zj < .02 * yj.sum() else None
+                rp = r[inv].copy()
+                for j, F in luoi_.items(): rp[inv == j] = CS[j] @ F.reshape(-1, 3)
+            sb = s1
         # đèn có màu: giải riêng từng kênh quanh nghiệm trung tính
-        A = G * rp[None] + B * sb[inv][None, :, None]; W3 = np.repeat(w[:, None], 3, 1)
-        if s.den_mau and den_c is None and (s.kieu == 'goc' or getattr(s, 'le_', 0)):
+        rp = rp.astype(np.float32); s4_ = sb[inv].astype(np.float32)[None, :, None]; A = G * rp[None] + (E + B) * s4_; W3 = np.repeat(w[:, None], 3, 1); WB = W3.copy()
+        if wb is not None:
+            WB[ia] = wb[:, None]
+            if s.den_mau:
+                BS = B * s4_ + Mk * rp[None]; A = np.concatenate([G1 * rp[None] + E * s4_, BS[ia]], 0); kx = [i for i in range(n) if i not in set(io)]
+                if kx: A[kx] += BS[kx]
+                z0 = np.r_[w, wb]
+                for c in range(3):
+                    Aw = A[..., c] * hb[:, c].astype(np.float32); bw = (Tm[:, c] * hb[:, c]).astype(np.float32); M_ = (Aw @ Aw.T).astype(np.float64) / P; q = (Aw @ bw).astype(np.float64) / P; sG = np.trace(M_[:n, :n]) / n; sB = np.trace(M_[n:, n:]) / nb; dgl = s.den_mau * np.r_[sG * np.ones(n), sB * np.ones(nb)]; R2 = np.diag(dgl); R2[:n, :n] += 3 * tron_ * sG * Tr; R2[n:, n:] += 3 * tb_ * tron_ * sB * Tr[np.ix_(ia, ia)]; Lc = np.linalg.cholesky(M_ + R2 + 1e-9 * np.eye(n + nb)); z = nnls(Lc.T, np.linalg.solve(Lc, q + dgl * z0))[0]; W3[:, c] = z[:n]; WB[:, c] = z[:n]; WB[ia, c] = z[n:]
+        elif s.den_mau and den_c is None and (s.kieu == 'goc' or getattr(s, 'le_', 0)):
             for c in range(3):
-                Aw = A[..., c] * hb[:, c]; bw = Tm[:, c] * hb[:, c]; M_ = Aw @ Aw.T / P; q = Aw @ bw / P; sc = np.trace(M_) / n; dgl = s.den_mau * sc * np.ones(n); Lc = np.linalg.cholesky(M_ + np.diag(dgl) + 3 * tron_ * sc * Tr + 1e-9 * np.eye(n)); W3[:, c], _ = nnls(Lc.T, np.linalg.solve(Lc, q + dgl * w))
-        s.kq = NS(w=dict(zip(L.ten, W3.tolist())), r={int(i): r[j].tolist() for j, i in enumerate(ids)}, b={int(i): float(sb[j]) for j, i in enumerate(ids)}, bm={L.vl[int(i) - 1].name: s3[j].tolist() for j, i in enumerate(ids) if i < 1000 and np.ptp(s3[j]) > 0}, vl={m.pass_index: m.name for m in L.vl}, luoi={int(ids[j]): F for j, F in luoi_.items()}); R_ = np.ones((*nh.shape, 3), np.float32); Sb = np.ones((*nh.shape, 3), np.float32)
+                Aw = A[..., c] * hb[:, c].astype(np.float32); bw = (Tm[:, c] * hb[:, c]).astype(np.float32); M_ = (Aw @ Aw.T).astype(np.float64) / P; q = (Aw @ bw).astype(np.float64) / P; sc = np.trace(M_) / n; dgl = s.den_mau * sc * np.ones(n); Lc = np.linalg.cholesky(M_ + np.diag(dgl) + 3 * tron_ * sc * Tr + 1e-9 * np.eye(n)); W3[:, c], _ = nnls(Lc.T, np.linalg.solve(Lc, q + dgl * w))
+        s.kq = NS(wb=dict(zip(L.ten, WB.tolist())) if wb is not None else None, w=dict(zip(L.ten, W3.tolist())), r={int(i): r[j].tolist() for j, i in enumerate(ids)}, b={int(i): float(sb[j]) for j, i in enumerate(ids)}, bm={L.vl[int(i) - 1].name: s3[j].tolist() for j, i in enumerate(ids) if i < 1000 and np.ptp(s3[j]) > 0}, vl={m.pass_index: m.name for m in L.vl}, luoi={int(ids[j]): F for j, F in luoi_.items()}); R_ = np.ones((*nh.shape, 3), np.float32); Sb = np.ones((*nh.shape, 3), np.float32)
         for j, i in enumerate(ids): R_[nh == i] = r[j] if j not in luoi_ else _co_so((np.argwhere(nh == i)[:, ::-1] + .5) / co, lo_[j]) @ luoi_[j].reshape(-1, 3); Sb[nh == i] = sb[j] * s3[j]
-        l = np.einsum('nc,nyxc->yxc', W3, L.G) * R_ + np.einsum('nc,nyxc->yxc', W3, L.B) * Sb + L.phat; a = L.al[..., None]; ra = np.concatenate([len_anh(l / np.maximum(a, 1e-4)), a], -1); s.kq_nhap = ra; s.nh = nh; return ra
+        l = (np.einsum('nc,nyxc->yxc', W3, L.G) if wb is None or getattr(L, 'M', None) is None else np.einsum('nc,nyxc->yxc', W3, L.G - L.M) + np.einsum('nc,nyxc->yxc', WB, L.M)) * R_ + (np.einsum('nc,nyxc->yxc', W3, L.E) * Sb if getattr(L, 'E', None) is not None else 0) + np.einsum('nc,nyxc->yxc', WB, L.B) * Sb + L.phat; a = L.al[..., None]; ra = np.concatenate([len_anh(l / np.maximum(a, 1e-4)), a], -1); s.kq_nhap = ra; s.nh = nh; return ra
     def don_den(s):
         """bỏ đèn từng ô và nhóm đèn (sau khi đã giải) để dựng ảnh xem nhanh"""
         vy = S.view_layers[0]
@@ -453,14 +558,14 @@ class Lo:
         if 'goc' in m: return np.array(list(m['goc']))
         b = m.node_tree.nodes.get('Principled BSDF'); return np.array(b.inputs['Base Color'].default_value[:3]) if b and not b.inputs['Base Color'].is_linked else np.array([.5, .5, .5])
     def luu_can(s):
-        q = dict(so_o=N_O, loang={s.kq.vl[i]: g.tolist() for i, g in s.kq.luoi.items()}, dam=s.dam, w=s.kq.w, vl={s.kq.vl[i]: r for i, r in s.kq.r.items() if i < 1000}, bong={s.kq.vl[i if i < 1000 else s.nh_dk[i].vl.pass_index]: b for i, b in s.kq.b.items()}, dk={}, bong_mau=getattr(s.kq, 'bm', {})); 
+        q = dict(so_o=N_O, **(dict(ep=[EP[0], BANG_Q[0]]) if getattr(s, 'tu_ep', False) else {}), loang={s.kq.vl[i]: g.tolist() for i, g in s.kq.luoi.items()}, dam=s.dam, w=s.kq.w, **(dict(wb=s.kq.wb) if getattr(s.kq, 'wb', None) else {}), vl={s.kq.vl[i]: r for i, r in s.kq.r.items() if i < 1000}, bong={s.kq.vl[i if i < 1000 else s.nh_dk[i].vl.pass_index]: b for i, b in s.kq.b.items()}, dk={}, bong_mau=getattr(s.kq, 'bm', {})); 
         for i, r in s.kq.r.items():
             if i >= 1000: q['dk'][str(i - 1000)] = r[0]
         os.makedirs(D + 'goc/can', exist_ok=True); f = f'{D}goc/can/{s.ten}.json'; json.dump(q, open(f, 'w')); return q
     def nhap_lap(s, lap=2, *a):
         """nháp nhiều vòng: vòng sau dựng lại với màu đã giải ở vòng trước, nên ánh sáng hắt qua lại giữa các mặt được tính đúng"""
         r = s.nhap(*a); q = s.can_cuoi_ = s.luu_can()
-        for _ in range(lap - 1):
+        for _ in range(lap - 1):   # đường ép sáng: vòng sau chọn lại
             s.ap_can(q, den=False); s.don_den()
             for m in s._vl():
                 if 'goc' in m and m.name in q['vl']: m['goc'] = [float(x * y) for x, y in zip(m['goc'], q['vl'][m.name])]
@@ -473,7 +578,7 @@ class Lo:
     def ap_can(s, q=None, den=True):
         """áp kết quả cân vào cảnh thật; gọi nhiều lần thì nhân dồn"""
         q = q or json.load(open(f'{D}goc/can/{s.ten}.json'))
-        global DAM; DAM = q.get('dam', 1.); dat_o(q.get('so_o', 64))
+        global DAM; DAM = q.get('dam', 1.); dat_o(q.get('so_o', 64)); q.get('ep') and dat_ep(*q['ep'])
         for m in s._vl():
             if s.kieu != 'goc' and doc_dan().get('beck'): beck(m)
             r = q['vl'].get(m.name)
@@ -486,16 +591,20 @@ class Lo:
         for i, d in q['dk'].items():
             dk = s.decal[int(i)]; dk.bang = [_gam(np.clip(tuyen(c) * d, .002, .95)) for c in dk.bang]
             s._to(dk)
-        if den: s.w_ = q['w']
+        if den: s.w_ = q['w']; s.wb_ = q.get('wb')
     def cuoi(s, ra, co=1024, mau_=64, luong=2, nguong=.05):
         """dựng thật: đèn và màu đã cân, có khử hạt, thêm lượt bóng nếu có sàn"""
         w = {k: np.array(x if isinstance(x, list) else [x] * 3, float) for k, x in s.w_.items()}
         if N_O == 4:   # dàn 4 hộp đèn, nền đen
-            for n_, (h_, co_, xo_, _, xa_) in KHO_DEN.items(): l = bpy.data.lights.new(n_, 'AREA'); l.shape = 'RECTANGLE'; l.size, l.size_y = co_; m_ = float(np.max(w[n_])); l.energy = math.pi * xa_ ** 2 * m_; l.color = tuple(np.array(w[n_]) / max(m_, 1e-9)); o = bpy.data.objects.new(n_, l); S.collection.objects.link(o); q_ = V((h_[0], -h_[2], h_[1])).normalized(); o.location = q_ * xa_; o.rotation_euler = (q_.to_track_quat('Z', 'Y') @ Quaternion((0, 0, 1), math.radians(xo_))).to_euler(); o.visible_camera = False
+            for n_, (h_, co_, xo_, _, xa_) in KHO_DEN.items(): l = bpy.data.lights.new(n_, 'AREA'); l.shape = 'RECTANGLE'; l.size, l.size_y = co_; m_ = float(np.max(w[n_])); l.energy = math.pi * xa_ ** 2 * m_; l.color = tuple(np.array(w[n_]) / max(m_, 1e-9)); o = bpy.data.objects.new(n_, l); S.collection.objects.link(o); q_ = V((h_[0], -h_[2], h_[1])).normalized(); o.location = q_ * xa_; o.rotation_euler = (q_.to_track_quat('Z', 'Y') @ Quaternion((0, 0, 1), math.radians(xo_))).to_euler(); o.visible_glossy = n_ not in KHONG_BONG; o.visible_camera = False
             b = S.world.node_tree.nodes['Background']; [S.world.node_tree.links.remove(x) for i_ in b.inputs for x in list(i_.links)]; b.inputs[1].default_value = 0
         else:
             e_ = np.stack([bau_anh([w.get(f'o{k:03d}', np.zeros(3))[c] for k in range(N_O)]) for c in range(3)], -1); im_ = bpy.data.images.new('bau', 512, 256, float_buffer=True, is_data=True); im_.pixels.foreach_set(np.concatenate([e_, np.ones((256, 512, 1))], -1).astype(np.float32).ravel()); im_.update()
             g = S.world.node_tree; b = g.nodes['Background']; tx = g.nodes.new('ShaderNodeTexEnvironment'); tx.image = im_; [g.links.remove(x) for i_ in b.inputs for x in list(i_.links)]; g.links.new(tx.outputs[0], b.inputs[0]); b.inputs[1].default_value = 1; S.world.cycles.sampling_method = 'MANUAL'; S.world.cycles.sample_map_resolution = 512
+            if getattr(s, 'wb_', None):
+                e2 = np.stack([bau_anh([np.array(s.wb_.get(f'o{k:03d}', [0] * 3), float)[c] for k in range(N_O)]) for c in range(3)], -1); im2 = bpy.data.images.new('bau_bong', 512, 256, float_buffer=True, is_data=True); im2.pixels.foreach_set(np.concatenate([e2, np.ones((256, 512, 1))], -1).astype(np.float32).ravel()); im2.update(); t2 = g.nodes.new('ShaderNodeTexEnvironment'); t2.image = im2; lp = g.nodes.new('ShaderNodeLightPath'); mx = g.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; m1 = g.nodes.new('ShaderNodeMath'); m1.operation = 'LESS_THAN'; m1.inputs[1].default_value = .5; g.links.new(lp.outputs['Diffuse Depth'], m1.inputs[0]); m2 = g.nodes.new('ShaderNodeMath'); m2.operation = 'MULTIPLY'; g.links.new(m1.outputs[0], m2.inputs[0]); g.links.new(lp.outputs['Is Glossy Ray'], m2.inputs[1]); g.links.new(m2.outputs[0], mx.inputs[0]); g.links.new(tx.outputs[0], mx.inputs[6]); g.links.new(t2.outputs[0], mx.inputs[7]); [g.links.remove(x) for x in list(b.inputs[0].links)]; g.links.new(mx.outputs[2], b.inputs[0]); S.world.cycles.sampling_method = 'NONE'; mau_ = int(mau_ * 2)
+        for n_, (h_, co_, xo_, _, xa_) in [(a_, b_) for a_, b_ in KHO_DEN.items() if a_.startswith('h_')]:
+            if w[n_].max() > 1e-4: l = bpy.data.lights.new(n_, 'AREA'); l.shape = 'RECTANGLE'; l.size, l.size_y = co_; m_ = float(w[n_].max()); l.energy = math.pi * xa_ ** 2 * m_; l.color = tuple(w[n_] / m_); o = bpy.data.objects.new(n_, l); S.collection.objects.link(o); q_ = V((h_[0], -h_[2], h_[1])).normalized(); o.location = q_ * xa_; o.rotation_euler = (q_.to_track_quat('Z', 'Y') @ Quaternion((0, 0, 1), math.radians(xo_))).to_euler(); o.visible_glossy = n_ not in KHONG_BONG; o.visible_camera = False
         for n_, h_ in GAN.items():
             if n_ in w and w[n_].max() > .004: l = bpy.data.lights.new(n_, 'AREA'); l.shape = 'RECTANGLE'; l.size = l.size_y = 1.5; l.energy = math.pi * 2.4 ** 2 * w[n_].max(); l.color = tuple(w[n_] / w[n_].max()); o = bpy.data.objects.new(n_, l); S.collection.objects.link(o); q_ = V((h_[0], -h_[2], h_[1])).normalized(); o.location = q_ * 2.4; o.rotation_euler = q_.to_track_quat('Z', 'Y').to_euler(); o.visible_camera = False
         I = S.render.image_settings; I.media_type = 'IMAGE'; I.file_format = 'OPEN_EXR'; I.color_depth = '16'; I.color_mode = 'RGBA'; C.use_denoising = True; S.render.threads = luong; tam_ = ra[:-4] + '.exr'; t = time.time()

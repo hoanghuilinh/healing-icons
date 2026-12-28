@@ -35,9 +35,13 @@ import re, ast
 src = open(f'{G}ct/{bo}.{vat}.py').read(); ns = {}; exec(re.search(r'^THAM = .*?(?=^\S)', src + '\nx', re.S | re.M).group(0), {'dict': dict}, ns); T = ns['THAM']; f_ = f'{G}tham/{bo}.{vat}.json'; q = {k: float(v[0]) for k, v in T.items()}; q.update({k: v for k, v in (json.load(open(f_)) if os.path.exists(f_) else {}).items() if k in q}); K_ = o['chi'].split(',') if 'chi' in o else list(T); st = {k: float(T[k][1]) for k in K_}
 sys.path.insert(0, G); hinh = sorted({os.path.basename(x)[:-5] for x in glob.glob(f'{G}can/{bo}.{kieu}.{vat}*.json') if re.fullmatch(re.escape(f'{bo}.{kieu}.{vat}') + r'(-basic|-alt|-1|-2)?', os.path.basename(x)[:-5])}); vg = {a.split(':')[0]: list(map(float, a.split(':')[1].split(','))) for a in o['vung'].split(';')} if 'vung' in o else {}
 if vg: hinh = [h for h in hinh if h.split('-')[-1] in vg or h.split('.')[-1] in vg]
-import fcntl; KHOA = open(G + 'toiuu.lock', 'w'); fcntl.flock(KHOA, fcntl.LOCK_EX); cho_ = G + f'hang/{os.getpid()}'; open(cho_, 'w').close(); KHE = []   # mỗi lúc chỉ một bộ tinh chỉnh chạy, và nó giữ cả hai chỗ dựng của máy
-for i_ in range(2): KHE.append(open(G + f'khe{i_}.lock', 'w')); fcntl.flock(KHE[-1], fcntl.LOCK_EX)
-os.path.exists(cho_) and os.remove(cho_)
+import fcntl; KHOA = open(G + 'toiuu.lock', 'w'); fcntl.flock(KHOA, fcntl.LOCK_EX); DOT = 4   # mỗi lúc chỉ một bộ tinh chỉnh chạy; mỗi hình dùng một chỗ dựng, cứ 4 ứng viên thì trả chỗ cho bản nháp đang chờ
+class Cho:
+    def __init__(s, i): s.i, s.f = i, None
+    def lay(s): s.f = open(G + f'khe{s.i}.lock', 'w'); fcntl.flock(s.f, fcntl.LOCK_EX)
+    def tra(s): s.f and s.f.close(); s.f = None
+    def nhuong(s):
+        if any(os.path.exists('/proc/' + os.path.basename(f)) for f in glob.glob(G + 'hang/*')): s.tra(); time.sleep(.9); s.lay()
 moi = lambda h: subprocess.Popen([py, G + 'toi_uu.py', '--tho', h, co, spp], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, cwd=G); tho = {h: [moi(h) for _ in range(max(1, 2 // len(hinh)))] for h in hinh}
 def doc(p, dau):
     while True:
@@ -48,9 +52,10 @@ for h in hinh:
     for p in tho[h]: doc(p, 'SAN')
 from concurrent.futures import ThreadPoolExecutor
 def chay(uv):
-    def mot(h, j):
-        ra = {}
-        for i in range(j, len(uv), len(tho[h])):
+    def mot(h, j, c):
+        ra = {}; c = Cho(c % 2); c.lay()
+        for n_, i in enumerate(range(j, len(uv), len(tho[h]))):
+            if n_ and n_ % DOT == 0: c.nhuong()
             f = f'{G}lop/_tu.{h}.{i}.npy'; k = ''
             for lan in range(2):
                 p = tho[h][j]; p.stdin.write(json.dumps(dict(p=uv[i], ra=f, vung=vg.get(h.split('-')[-1]))) + '\n'); p.stdin.flush(); k = doc(p, 'OK')
@@ -58,8 +63,8 @@ def chay(uv):
                 tho[h][j] = moi(h); doc(tho[h][j], 'SAN')
             ra[i] = np.load(f) if k == 'OK' else None
             if k != 'OK': print(h, k, uv[i], flush=True)
-        return h, ra
-    with ThreadPoolExecutor(8) as ex: E = {h: {} for h in hinh}; [E[h].update(r) for h, r in ex.map(lambda a: mot(*a), [(h, j) for h in hinh for j in range(len(tho[h]))])]
+        c.tra(); return h, ra
+    with ThreadPoolExecutor(8) as ex: E = {h: {} for h in hinh}; [E[h].update(r) for h, r in ex.map(lambda a: mot(*a), [(h, j, c) for c, (h, j) in enumerate((h, j) for h in hinh for j in range(len(tho[h])))])]
     return [[E[h][i] for h in hinh] for i in range(len(uv))]
 def gia(e): return sum(float((.15 ** 2 * np.log1p((x ** 2).mean(-1) / .15 ** 2)).sum()) for x in e) if all(x is not None for x in e) else 1e9
 t0 = time.time(); co_ = 1.

@@ -108,6 +108,25 @@ Mục đích: chứng minh đã hiểu đúng hình khối, vật liệu và án
 - Nhung: nền rất nhám, sáng lên ở mép nghiêng, lông ngắn theo hướng chải, đốm trắng li ti.
 - Bóng đổ theo hướng đèn đỉnh, gần như thẳng xuống trong ảnh, không theo trục của vật.
 
+**Rút ra sau 167 hình Real của 34 bộ (28/12/2026)**
+- Mỗi bộ nén sáng một kiểu: có bộ ngả trắng êm, có bộ gần như cắt cứng ở vùng sáng. Cho máy thử nhiều đường cong rồi giữ đường khớp nhất, đừng dùng chung một đường cho mọi bộ.
+- Mỗi bộ cũng có ống kính riêng. Bốn cạnh của một tấm chữ nhật cho biết cả góc đặt lẫn tiêu cự.
+- Nhựa màu đậm chỉ có một kênh màu mạnh: phải khóa tỉ lệ ba kênh của màu gốc, nếu không màu ngả tím hoặc xám.
+- Vệt bóng trên nhựa màu không trắng hẳn, có pha màu của vật. Có hai kiểu tắt bóng khác nhau: tắt gọn (bóng bowling) và có quầng dài (nhựa mờ); chỉnh độ nhám không đổi được kiểu này sang kiểu kia.
+- Mặt phẳng mà màu loang dần là vì đèn đặt gần. Đèn ở xa chỉ cho một màu đều.
+- Khối phồng (tim, giọt nước, mặt trời) không bao giờ có chóp nhọn. Khối phẳng có bề dày chỉ bo cạnh khoảng 3% bề rộng; vệt sáng mảnh dọc cạnh chính là phần bo này.
+- Vải, nơ mềm là khối gối mỏng: dày ở giữa, mỏng dần về mép và đầu nhọn.
+- Chi tiết in và chữ là khối nổi rất mỏng, sơn mờ.
+
+**Lỗi dựng hay gặp, đừng lặp lại**
+- Bo mép lớn hơn bán kính góc: lưới tự gập, lộ vệt đen hoặc mẻ ở góc. Mỗi điểm chỉ được lùi vào tới trục giữa của tiết diện.
+- Mép bo nhỏ hơn bước lưới: mặt phẳng sát vành bị răng cưa sáng. Thêm một vòng điểm đúng chỗ hết bo.
+- Đường bao có điểm quá sát nhau: phần bo chồng lên nhau. Chia lại điểm cho đều rồi mới dựng.
+- Ống, dây đi qua ít điểm đo: bị gãy khúc. Nội suy cong theo chiều dài rồi chia đều.
+- Nét sơn phủ lên vật: chỉ cho bám đúng vật cần sơn; mặt trong có pháp tuyến ngược thì phải nhấc nét về phía máy ảnh.
+- Nét tự sáng cũng đi qua đường nén sáng của hình: màu đọc trên mẫu phải tính ngược đường cong đó trước khi sơn, nếu không màu vàng sẽ ngả xám.
+- Ở cỡ thường không nhìn ra các lỗi này. Phải cho máy dò chỗ lệch nhất của từng hình rồi xem cạnh mẫu ở cỡ phóng to 3 đến 8 lần.
+
 **Giới hạn, nói rõ khi gửi:** dựng lại chứ không trùng từng điểm ảnh. Vân gỗ, thớ vải tự sinh nên cùng kiểu, cùng hướng, nhưng từng đường không nằm đúng chỗ như mẫu. Chữ và hình in được vẽ lại bằng màu phẳng.
 
 **Tốc độ:** nháp 10 đến 20 giây, bản cuối 1024 px khoảng 30 đến 60 giây một hình. Phần tốn nhất là viết công thức cho từng vật; một vật Real thường kéo theo Clay, Dark, Family của chính vật đó gần như chỉ phải đổi vật liệu.

@@ -123,7 +123,7 @@ def giai_doi(moc, kt, gan, may, giu=(), do_kt=.35, ten='', co_gan=None, noi=True
     for i, g in enumerate(G):
         tot = None
         for a in ((0, 0, 0), (20, 0, 0), (-20, 0, 0), (0, 15, 0), (0, -15, 0), (0, 0, 14), (0, 0, -14)):
-            y = mot(g, kk, np.r_[goc_xoay(*[p + q for p, q in zip(gan[g], a)]).as_rotvec(), 0, 0, 0], True)
+            y = mot(g, kk, np.r_[goc_xoay(*[p + q for p, q in zip(gan[g], a)]).as_rotvec(), *(gan[g][3:5] if len(gan[g]) > 3 else (0, 0)), 0], True)   # gan có thể kèm chỗ xuất phát (x, z)
             if tot is None or y.cost < tot.cost * .98: tot = y
             if tot.cost < 250 * len(moc[g]) and a == (0, 0, 0): break
         X.append(tot.x)

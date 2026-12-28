@@ -4,6 +4,11 @@ from PIL import Image, ImageDraw, ImageFont
 D=(__import__('os').environ.get('HOC', './') + '')
 ten, ra = sys.argv[1:3]; v=[float(a) for a in sys.argv[3:]]; x0,y0,x1,y1=v[:4] if len(v)>=4 else (0,0,1024,1024); b=int(v[4]) if len(v)>4 else (100 if x1-x0>700 else 50 if x1-x0>260 else 20); C=int(v[5]) if len(v)>5 else 1000
 sys.path.insert(0,D+'goc'); from khop import tai_mau; q,_=tai_mau(ten); n=q.width; s=n/1024
+import os, numpy as _np
+if os.environ.get('TP'):   # TP=1: tăng tương phản để thấy ranh giới các mặt
+    from PIL import Image as _I; _a=_np.asarray(q.convert('RGBA')).astype(_np.float32).copy(); _m=_a[...,3]>200
+    for _c in range(3): _l,_h=_np.percentile(_a[...,_c][_m],[1,99]); _a[...,_c]=_np.clip((_a[...,_c]-_l)/max(_h-_l,1),0,1)*255
+    q=_I.fromarray(_a.astype('uint8'),'RGBA')
 k=C/(x1-x0); H=round((y1-y0)*k); q=q.crop((round(x0*s),round(y0*s),round(x1*s),round(y1*s))).resize((C,H),Image.LANCZOS); W=Image.new('RGB',(C,H),'white'); W.paste(q,(0,0),q)
 L=Image.new('RGBA',(C,H),(0,0,0,0)); d=ImageDraw.Draw(L); f=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',13)
 for i in range(int(x0//b)*b,int(x1)+1,b):

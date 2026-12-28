@@ -1,3 +1,5 @@
+"use client"; // Để payload RSC của từng trang tĩnh không chép lại cả footer (nhẹ hơn vài KB mỗi trang).
+
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { CONTAINER } from "@/lib/site";

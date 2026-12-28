@@ -58,6 +58,8 @@ next-env.d.ts
 /public/svg-animated/
 /public/lottie/
 /public/icons.json
+/public/svg-2-5d/
+/public/icons-2-5d.json
 /public/skill/
 /scripts/motion-ref-v1/motion20.css
 /scripts/motion-ref-v1/meta20.json
@@ -68,3 +70,5 @@ next-env.d.ts
 /reports/motion-clip.json
 __pycache__/
 /reports/style-audit.json
+/public/img-3d/
+/public/icons-3d.json

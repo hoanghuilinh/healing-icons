@@ -77,7 +77,8 @@ export const componentName = (name: string) => {
 };
 
 /** Component React chép-dán được. */
-export function svgToJsx(name: string, body: string, opts: { size?: number; color?: string | null } = {}) {
+export function svgToJsx(name: string, body: string, opts: { size?: number; color?: string | null; root?: string } = {}) {
+  const root = opts.root ?? 'viewBox="0 0 18 18"';
   const jsxBody = body
     .replace(/\s([a-zA-Z:-]+)="([^"]*)"/g, (_, attr: string, value: string) =>
       attr === "style" ? ` style=${styleToObject(value)}` : ` ${camel(attr)}="${value}"`,
@@ -86,7 +87,7 @@ export function svgToJsx(name: string, body: string, opts: { size?: number; colo
   const color = opts.color ? ` color="${opts.color}"` : "";
   return `export function ${componentName(name)}(props: React.SVGProps<SVGSVGElement>) {
   return (
-    <svg xmlns="http://www.w3.org/2000/svg" width={${opts.size ?? 18}} height={${opts.size ?? 18}} viewBox="0 0 18 18"${color} {...props}>
+    <svg xmlns="http://www.w3.org/2000/svg" width={${opts.size ?? 18}} height={${opts.size ?? 18}} ${root}${color} {...props}>
       ${jsxBody}
     </svg>
   );
@@ -104,9 +105,8 @@ export function downloadBlob(blob: Blob, fileName: string) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-/** PNG nét ở cỡ size (vẽ gấp 2 cho màn hình độ phân giải cao khi size nhỏ). */
-export async function svgToPng(svg: string, size: number): Promise<Blob> {
-  const scale = size < 256 ? 2 : 1;
+/** PNG nét ở cỡ size (mặc định vẽ gấp 2 cho màn hình độ phân giải cao khi size nhỏ; `scale` 1 là đúng cỡ đã chọn). */
+export async function svgToPng(svg: string, size: number, scale = size < 256 ? 2 : 1): Promise<Blob> {
   const img = new Image();
   img.src = svgDataUri(svg.replace(/width="\d+" height="\d+"/, `width="${size * scale}" height="${size * scale}"`));
   await img.decode();

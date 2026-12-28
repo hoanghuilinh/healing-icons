@@ -302,6 +302,42 @@ const CONTENT: Record<DocsLang, { title: string; lead: string; onPage: string; s
         ),
       },
       {
+        id: "2-5d",
+        title: "2.5D icons",
+        body: (
+          <>
+            <p>
+              The <Link href="/2-5d/" className="text-foreground underline underline-offset-4">2.5D set</Link> is a separate collection in full color, drawn in a 24 × 24 box. Colors are part of the
+              drawing, so <C>currentColor</C>, styles and motion do not apply. Use it at 32px and up, for empty states, feature cards and
+              onboarding.
+            </p>
+            <Code>{`<img src="https://healing-icons.vercel.app/svg-2-5d/rocket.svg" width="48" height="48" alt="" />`}</Code>
+            <p>
+              Every file lives at <C>/svg-2-5d/&lt;name&gt;.svg</C> and the full list at <C>/icons-2-5d.json</C>. Gradient ids start with the icon
+              name, so several icons can be inlined on one page. The set is not in the npm packages yet.
+            </p>
+          </>
+        ),
+      },
+      {
+        id: "3d",
+        title: "3D icons",
+        body: (
+          <>
+            <p>
+              The <Link href="/3d/" className="text-foreground underline underline-offset-4">3D set</Link> comes as images in two styles, Clay and Armor, with a transparent background. Open an icon to
+              rotate it: the PNG you download keeps the angle on screen. Use it at 48px and up.
+            </p>
+            <Code>{`<img src="https://healing-icons.vercel.app/img-3d/clay/rocket.webp" width="96" height="96" alt="" />`}</Code>
+            <p>
+              Files live at <C>/img-3d/&lt;style&gt;/&lt;name&gt;.webp</C> (1024px) and <C>/img-3d/&lt;style&gt;/256/&lt;name&gt;.webp</C>, the full list at{" "}
+              <C>/icons-3d.json</C>. Icons marked <C>front</C> in that list (symbols such as arrow, check mark and warning) also have a straight-on view at{" "}
+              <C>/img-3d/&lt;style&gt;/front/&lt;name&gt;.webp</C>. The set is not in the npm packages.
+            </p>
+          </>
+        ),
+      },
+      {
         id: "skill",
         title: "AI skill",
         body: (
@@ -449,6 +485,41 @@ const CONTENT: Record<DocsLang, { title: string; lead: string; onPage: string; s
             <p>
               Icon trong sprite vẫn dùng <C>currentColor</C> và <C>--hi-c2</C> nên cách đổi màu ở trên vẫn đúng. Muốn đổi màu bằng CSS
               thì chọn màu Black trước khi copy.
+            </p>
+          </>
+        ),
+      },
+      {
+        id: "2-5d",
+        title: "Icon 2.5D",
+        body: (
+          <>
+            <p>
+              <Link href="/2-5d/" className="text-foreground underline underline-offset-4">Bộ 2.5D</Link> là bộ riêng, nhiều màu, vẽ trong khung 24 × 24. Màu nằm sẵn trong hình nên không dùng{" "}
+              <C>currentColor</C>, không có 4 style và chuyển động. Hợp với cỡ từ 32px trở lên: màn hình trống, thẻ tính năng, onboarding.
+            </p>
+            <Code vi>{`<img src="https://healing-icons.vercel.app/svg-2-5d/rocket.svg" width="48" height="48" alt="" />`}</Code>
+            <p>
+              Mỗi file ở <C>/svg-2-5d/&lt;tên&gt;.svg</C>, danh sách đầy đủ ở <C>/icons-2-5d.json</C>. Id của gradient có tên icon ở đầu, nên
+              chèn nhiều icon vào cùng một trang không bị lẫn màu. Bộ này chưa có trong gói npm.
+            </p>
+          </>
+        ),
+      },
+      {
+        id: "3d",
+        title: "Icon 3D",
+        body: (
+          <>
+            <p>
+              <Link href="/3d/" className="text-foreground underline underline-offset-4">Bộ 3D</Link> là ảnh nền trong suốt, có hai phong cách Clay (đất sét) và Armor (giáp máy). Mở một icon để xoay: file PNG
+              tải về giữ đúng góc đang xem. Hợp với cỡ từ 48px trở lên.
+            </p>
+            <Code vi>{`<img src="https://healing-icons.vercel.app/img-3d/clay/rocket.webp" width="96" height="96" alt="" />`}</Code>
+            <p>
+              File ở <C>/img-3d/&lt;phong cách&gt;/&lt;tên&gt;.webp</C> (1024px) và <C>/img-3d/&lt;phong cách&gt;/256/&lt;tên&gt;.webp</C>, danh sách đầy đủ ở{" "}
+              <C>/icons-3d.json</C>. Icon có <C>front</C> trong danh sách đó (các ký hiệu như mũi tên, dấu tích, cảnh báo) có thêm ảnh nhìn thẳng ở{" "}
+              <C>/img-3d/&lt;phong cách&gt;/front/&lt;tên&gt;.webp</C>. Bộ này không có trong gói npm.
             </p>
           </>
         ),

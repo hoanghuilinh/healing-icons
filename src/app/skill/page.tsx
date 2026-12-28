@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
+import count25d from "@/generated/icons-2-5d-total.json";
+import count3d from "@/generated/icons-3d-total.json";
 import { CONTAINER, TOTAL_ICONS } from "@/lib/site";
 import { Button } from "@/components/ui/button";
 import { UiIcon } from "@/components/UiIcon";
@@ -25,6 +27,8 @@ const ENDPOINTS = [
   { url: `${SITE}/svg/<style>/<name>.svg`, text: "One icon as a ready SVG, for example /svg/outline/heart.svg." },
   { url: `${SITE}/svg-animated/<style>/<name>.svg`, text: "The same icon, animated with CSS (loops, no JavaScript), for example /svg-animated/outline/bell.svg." },
   { url: `${SITE}/lottie/<style>/<name>.json`, text: "The same motion as Lottie JSON (72 px, 60 fps, loops, black) for native apps and After Effects." },
+  { url: `${SITE}/icons-2-5d.json`, text: "The 2.5D catalog. Files are at /svg-2-5d/<name>.svg." },
+  { url: `${SITE}/icons-3d.json`, text: "The 3D catalog. Files are at /img-3d/<clay or armor>/<name>.webp, with 256 px thumbnails in /256/." },
   { url: `${SITE}/skill/SKILL.md`, text: "The skill itself, as plain text." },
 ];
 
@@ -48,6 +52,7 @@ export default function SkillPage() {
         <p className="text-lg text-muted-foreground">
           A skill file that teaches Claude and other coding agents to pick icons from the {total} Healing Icons, fetch the SVG and use it the right way:
           inline, <code className="font-mono text-base text-foreground">currentColor</code>, sized on the 18px grid, with accessible labels.
+          It also covers the {count25d.total} icons in 2.5D and {count3d.total} in 3D for illustrations.
         </p>
       </header>
 

@@ -2,6 +2,9 @@ import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { CATEGORY_COUNT, CONTAINER, TOTAL_ICONS } from "@/lib/site";
 import { getIcon, getRecentlyAdded } from "@/lib/icons.server";
+import { TOTAL_25D } from "@/lib/icons-25d";
+import { TOTAL_3D, img3dPath, type Style3d } from "@/lib/icons-3d";
+import { svg25dPath } from "@/lib/icons-25d-path";
 import { HomeMotion } from "@/components/HomeMotion";
 import { buildSvg, svgToJsx } from "@/lib/svg-tools";
 import { Button } from "@/components/ui/button";
@@ -16,6 +19,16 @@ const SAMPLE = [
   "book", "compass", "download", "upload", "gift",
   "box", "heart", "star", "key", "mobile",
 ];
+
+const SHOW_3D: [string, Style3d][] = [
+  ["heart", "clay"],
+  ["rocket", "armor"],
+  ["whale", "clay"],
+  ["camera", "armor"],
+  ["gift-box", "clay"],
+  ["kitten", "armor"],
+];
+const SHOW_25D = ["rocket", "camera", "backpack", "orange-turntable", "armchair", "campfire", "robot", "electric-guitar", "house", "shield-check", "alarm-clock", "sun-cloud"];
 
 const FEATURES: { icon: UiIconName; title: string; text: string }[] = [
   { icon: "layers", title: "Four styles", text: "Outline, Outline Duo, Fill and Fill Duo share the same names, so switching style is one word." },
@@ -124,6 +137,66 @@ export default function HomePage() {
           </ul>
         </section>
       )}
+
+      <section className={cn(CONTAINER, "py-12")}>
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-3">
+          <div className="space-y-1">
+            <h2 className="text-2xl font-semibold tracking-tight">2.5D, in full color</h2>
+            <p className="text-sm text-muted-foreground">{TOTAL_25D} icons with depth and shading, ready as SVG or PNG.</p>
+          </div>
+          <Button asChild variant="outline">
+            <Link href="/2-5d/">
+              2.5D icons
+              <UiIcon name="chevron-right" data-icon="inline-end" />
+            </Link>
+          </Button>
+        </div>
+        <ul className="grid grid-cols-3 gap-3 sm:grid-cols-6">
+          {SHOW_25D.map((n) => (
+            <li key={n}>
+              <Link
+                href={`/2-5d/${n}/`}
+                title={n}
+                className="tile-25d flex aspect-square items-center justify-center rounded-3xl outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={svg25dPath(n)} alt="" width={80} height={80} loading="lazy" className="size-16 lg:size-20" />
+                <span className="sr-only">{n}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className={cn(CONTAINER, "py-12")}>
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-3">
+          <div className="space-y-1">
+            <h2 className="text-2xl font-semibold tracking-tight">3D, ready to rotate</h2>
+            <p className="text-sm text-muted-foreground">{TOTAL_3D} characters in Clay and Armor. Turn them around, then save the angle you like as a PNG.</p>
+          </div>
+          <Button asChild variant="outline">
+            <Link href="/3d/">
+              3D icons
+              <UiIcon name="chevron-right" data-icon="inline-end" />
+            </Link>
+          </Button>
+        </div>
+        <ul className="grid grid-cols-3 gap-3 sm:grid-cols-6">
+          {SHOW_3D.map(([n, style]) => (
+            <li key={n}>
+              <Link
+                href={`/3d/${n}/`}
+                title={n}
+                className="tile-25d flex aspect-square items-center justify-center rounded-3xl outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={img3dPath(n, style, true)} alt="" width={128} height={128} loading="lazy" className="size-20 lg:size-28" />
+                <span className="sr-only">{n}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <section className={cn(CONTAINER, "py-12")}>
         <div className="mb-8 flex flex-wrap items-end justify-between gap-3">

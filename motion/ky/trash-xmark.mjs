@@ -5,13 +5,13 @@ const THUNGT = "M3.40771 5L3.90251 14.3892C3.97871 15.8531 5.18471 17 6.64861 17
 const cheo = (c) => net("x", X1, c) + net("x", X2, c), nap = (c) => net("lid", THANH, c) + net("lid", QUAI, c);
 const DUR = 900, A = 520, B = 550;
 // Nắp ngồi trên miệng thùng: miệng ở y 4,75, thùng nén quanh y 17, nên nắp hạ 12,25 x phần nén.
-const NEN = [[150, "O", 0.8], [175, "L", 0.8], [330, "O", 0.88], [A, "L", 0.88], [B + 45, "O", 0.8], [735, "G", 1.02], [860, "G", 1]], theo = (f) => NEN.map(([t, e, v]) => `${t}${e} ${f(v).toFixed(4)}`).join(", ");
+const NEN = [[150, "O", 0.86], [175, "L", 0.86], [330, "O", 0.88], [A, "L", 0.88], [B + 45, "O", 0.8], [735, "G", 1.02], [860, "G", 1]], theo = (f) => NEN.map(([t, e, v]) => `${t}${e} ${f(v).toFixed(4)}`).join(", ");
 export default {
-  y: "Thùng nén xuống rồi bật lên hất dấu nhân lộn nửa vòng, nắp bị hích mở ra, dấu nhân rơi lại xuống đáy, nắp sập theo và thùng lún",
+  y: "Thùng nén xuống rồi bật lên hất dấu nhân xoay một phần tư vòng, nắp bị hích mở ra, dấu nhân rơi lại xuống đáy, nắp sập theo và thùng lún",
   spec: spec(DUR, {
     can: { o: "9 17", sy: theo((v) => v), sx: "150O 1.05, 175L 1.05, 330O .99, 520L .99, 595O 1.06, 735G .995, 860G 1" },
     lid: { o: "15.25 4.75", ty: theo((v) => 12.25 * (1 - v)), r: `185L 0, 345O 18, 425G 17, ${B}F 0, 640O 1.8, 760G 0` },
-    x: { o: "9 10.5", ty: `150O 1.25, 175L 1.25, 340O -.6, 365L -.6, ${A}F 1.1, 600L 1.1, 750G -.15, 860G 0`, r: `150O -14, 175L -14, 340S 90, 385L 98, ${A}S 180, 600O 189, 750G 180`, s: `150O .9, 175L .9, 300G .87, ${A}L .9, 700G 1`, deu: 180 },
+    x: { o: "9 10.5", ty: `150O 1, 175L 1, 340O -.6, 365L -.6, ${A}F 1.1, 600L 1.1, 750G -.15, 860G 0`, r: `150O -20, 175L -20, 335S 97, 380G 99, ${A}G 82, 610O 94, 750G 90`, s: `150O .9, 175L .9, 300G .87, ${A}L .9, 700G 1`, deu: 90 },
   }, { tron: true }),
   ve: {
     outline: nap(2) + cheo(2) + net("can", "M13.6977 7.75L13.35 14.35C13.294 15.4201 12.416 16.25 11.353 16.25H6.64805C5.58405 16.25 4.70705 15.42 4.65105 14.35L4.30334 7.75"),

@@ -32,4 +32,4 @@
 - `presentation-screen-play`: tam giác lao tới, bảng đung đưa. `presentation-screen-link`: xích giật căng kéo góc bảng.
 
 ## Tiến độ
-- Nhóm 1, 2 đã viết, đang soát (ảnh `ky100/soat-d4-12`). Nhóm 3, 4: đang viết. Tiếp theo: nhóm 5.
+- Nhóm 1, 2: xong (sau soát sửa `trash-xmark`: dấu nhân xoay một phần tư vòng thay vì nửa vòng để không hai lần thành dấu cộng). Biết mà để: `table-rows-plus` Fill có vệt mảnh ở mép phải hàng dưới một khung hình (305 và 535 ms); thân bốn icon table còn lại phản ứng gần giống nhau, khác nhau nhờ dấu. Nhóm 3, 4: đang viết. Tiếp theo: nhóm 5.

@@ -27,15 +27,15 @@ Trạng thái: giao (agent đang làm) > viết > soát > sửa > xong. Quy trì
 | 3/15 | circle-check-plus, circle-copy-plus, circle-dashed-check, circle-dashed-xmark, circle-info-sparkle | xong | circle-copy-plus dấu cộng tới đích ở 66%; vòng đứt chung (`vongDut`, `DUT`, bước 45 độ) ở circle-dashed-check.mjs |
 | 3/13 | arrow-rotate-clockwise-slash, cloud-refresh, refresh-anticlockwise-slash, refresh-clockwise-slash, reuse-plus | xong | reuse-plus mũi tên chạy nửa vòng khung vì hình đối xứng, dữ liệu dài; cloud-refresh mũi tên thu 0,88 lúc quay vì sát đáy |
 | 3/9 | msg-lock, msg-pen, msg-plus, msg-sparkle, msg-star | xong | dùng bản thử của người soát, khe từ 1,01; msg-pen vết mực ngắn, ở một màu dính ngòi |
-| 3/10 | msg-user, paper-plane-4-clock, paper-plane-4-link, paperclip-minus, paperclip-plus | viết, điều phối đã xem, đang soát | paper-plane-4-clock 1.120 ms, phóng xong ở 69% vì chờ kim; paperclip-* dùng chung `kepGiay`, `nayKep` ở paperclip-minus.mjs |
-| 3/17 | gear-3-sparkle, grid-check, grid-circle-plus, grid-dots, grid-plus | viết, điều phối đã xem, chờ soát (cùng nhóm 19) | ba ô chung (`veBaO`, `datO`) ở grid-plus.mjs |
+| 3/10 | msg-user, paper-plane-4-clock, paper-plane-4-link, paperclip-minus, paperclip-plus | xong | paper-plane-4-clock 1.120 ms, phóng xong ở 69% vì chờ kim; khe hai mắt xích lúc chùng 0,75 (nếp chung họ link) |
+| 3/17 | gear-3-sparkle, grid-check, grid-circle-plus, grid-dots, grid-plus | viết, điều phối đã xem, đang soát | ba ô chung (`veBaO`, `datO`) ở grid-plus.mjs |
 | 3/18 | grid-search, grid-sparkle, hexagon-check, square-dashed-minus, square-dashed-plus | giao | |
 | 3/14 | shuffle-sparkle, square-dashed-download, square-dashed-upload, window-download, window-refresh | xong | khung bốn góc chung (`khungBon`) ở square-dashed-download.mjs, cửa sổ chung (`cuaSo`) ở window-download.mjs |
-| 3/16 | clone-plus, clone-xmark, copies-plus, duplicate-plus, eye-2-slash | viết, điều phối đã xem, đang soát | eye-2-slash rút vạch 0,74 vì 0,5 trông như "@"; copies-plus khe giữa các tờ 0,41 (gốc 0,54) |
-| 3/19 | square-grid-dots, stack-2-plus, stack-3-plus, stack-x-plus, stack-y-plus | viết, điều phối đã xem, chờ soát | stack-x, stack-y vạch dạt dưới 1,5 vì sát mép; họ stack dùng chung ở stack-2-plus.mjs |
+| 3/16 | clone-plus, clone-xmark, copies-plus, duplicate-plus, eye-2-slash | xong | eye-2-slash rút vạch 0,3 để không thành mắt mở; eye-slash lùi mí cho đồng nhịp; copies-plus khe giữa các tờ 0,41 (gốc 0,54) |
+| 3/19 | square-grid-dots, stack-2-plus, stack-3-plus, stack-x-plus, stack-y-plus | viết, điều phối đã xem, đang soát | stack-x, stack-y vạch dạt dưới 1,5 vì sát mép; họ stack dùng chung ở stack-2-plus.mjs |
 | 3/20 | table-cols-minus, table-cols-plus, table-download, table-lock, table-rows-minus | giao | |
 
-Đợt 3 đã giao hết. Ý đợt 5 ở `y-dot-5.md`. md`). Sau đó đợt 5, 7...
+Đợt 3 đã giao hết. Ý đợt 5 ở `y-dot-5.md`, giao tiếp ngay khi có chỗ trống.
 
 ## Báo phiên 1
 - `user-minus` ghép dấu trừ từ hai nửa nét chồng nhau như lỗi vừa sửa ở `magnifier-minus` (giữa nét đậm hơn hai đầu ngay lúc nghỉ ở 16 px). Chưa đo, phiên 1 nên kiểm.

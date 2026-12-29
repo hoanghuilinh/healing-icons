@@ -114,7 +114,7 @@ export function playKeyframes(svg: SVGSVGElement, spec: KeyframeSpec, iterations
     const el = (a.effect as KeyframeEffect | null)?.target;
     if (!el) continue;
     const cs = getComputedStyle(el);
-    now.set(el, { transform: cs.transform, opacity: cs.opacity, strokeDashoffset: cs.strokeDashoffset });
+    now.set(el, { transform: cs.transform, opacity: cs.opacity, strokeDashoffset: String(parseFloat(cs.strokeDashoffset) || 0) }); // trình duyệt trả về "0.5px"
   }
   prev.forEach((a) => a.cancel());
   const anims: Animation[] = [];

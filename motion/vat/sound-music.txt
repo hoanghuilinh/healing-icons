@@ -73,7 +73,7 @@ media-eject 1000 tam=0 vach=1 | Tam giác nén xuống vạch rồi bật vọt 
 media-fast-backwards 980 sau=0 truoc=1 | Hai tam giác dồn sang phải rồi lần lượt vút sang trái, cái sau húc cái trước
   sau r: sx .8@16G 1.08@36F .95@48S 1@64S; tx 0@16 -1@36F 0@60G
   truoc 9.3,9: tx .8@18G .4@34 -.7@44F 0@68G; sx .78@18G .86@36 1.05@44F .96@58S 1@72S
-  all r: sx .72@18G 1.02@38F .92@52S 1@70S
+  all 17.5,9: sx .72@18G 1@38F .92@52S 1@74S
 media-fast-forward 900 sau=0 truoc=1 | Hai tam giác chớp tắt đuổi nhau về phía trước như tua hai nhịp
   sau l: sx .55@14F 1.1@28O .8@44F 1.05@56O 1@74S; tx 0@14 .7@28O 0@44F .5@56O 0@74S
   truoc l: sx .55@22F 1@36O .75@52F 1@64O 1@80S; tx 0@8 -.8@22F 0@36O -.4@52F 0@64O

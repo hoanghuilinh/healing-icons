@@ -10,7 +10,7 @@ const ve = (f, r, k) => [[9, 9], ...HUONG.map(([x, y]) => [9 + k * x, 9 + k * y]
 export default {
   y: "Bốn chấm ngoài co cụm về chấm giữa, khung nén theo, rồi xoáy một phần tư vòng toả ra lần lượt, đẩy khung nở và yên",
   spec: spec(840, {
-    khung: { o: "9 9", s: "190G .94, 235L .94, 430O 1.06, 620G .99, 770G 1" },
+    khung: { o: "9 9", s: "190G .94, 212L .94, 440S 1.06, 480L 1.06, 640G .99, 780G 1" },
     cum: { o: "9 9", deu: 90, r: "170G -14, 200L -14, 460G 95, 640G 89, 790G 90" },
     giua: { o: "9 9", s: "170G .7, 290L .7, 440S 1.15, 600G 1" },
     ...Object.fromEntries(HUONG.map((h, i) => [`c${i + 1}`, cham(h, i)])),

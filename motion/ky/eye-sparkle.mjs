@@ -11,7 +11,7 @@ const DUR = MAT.spec.dur, { mat: _, ...MI } = MAT.spec.parts, { ve } = MAT;
 export default {
   y: "Mí trên sụp xuống gặp mí dưới, đốm sáng trong mắt thu nhỏ và chìm theo mí, mắt bật mở to thì đốm bùng lên xoay một phần tư vòng rồi dịu lại",
   spec: { ...MAT.spec, parts: { ...MI, ...spec(DUR, {
-    dom: { o: "9 9", deu: 90, s: "110O 1.06, 150G 1.06, 270G .5, 405L .5, 575S 1.2, 605G 1.2, 730G .95, 810G 1", r: "150G 0, 270G -20, 405L -20, 600S 96, 730G 89, 810G 90", ty: "110O -.4, 150G -.4, 270G 1.8, 400L 1.8, 545G -.3, 740G 0" },
+    dom: { o: "9 9", deu: 90, s: "110O 1.06, 150G 1.06, 270G .5, 405L .5, 575S 1.13, 605G 1.13, 730G .95, 810G 1", r: "150G 0, 270G -20, 405L -20, 600S 96, 730G 89, 810G 90", ty: "110O -.4, 150G -.4, 270G 1.8, 400L 1.8, 545G -.3, 740G 0" },
   }).parts } },
   ve: {
     outline: thay(ve.outline, [net("mat", NGUOI, 2), mang("dom", DOM, 2)]),

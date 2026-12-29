@@ -35,6 +35,6 @@
 - Nhóm 1 (archive): xong (soát độc lập, đạt cả 5; chỉnh nhẹ `archive-download`, `archive-minus`). Khay dùng chung nằm trong `archive-bookmark.mjs`.
 - Nhóm 2, 3: xong (soát độc lập; điều phối sửa `box-archive-2-download`, chỉnh nhẹ `clipboard-user`). Bảng dùng chung nằm trong `clipboard-user.mjs`; mẫu dấu `alert` ở `file-alert.mjs`. `clipboard-link` yếu nhất ở 16 px vì khung hết chỗ.
 - Nhóm 4 (file-*): xong. Mẫu dấu: `ban` ở `file-ban.mjs`, `bookmark` (`dai`) ở `file-bookmark.mjs`, `cloud` (`troi`) ở `file-cloud.mjs`. `ban` quay nửa vòng, không phải một phần tư, vì vạch chéo phải trùng hướng cũ. Dải đánh dấu ở `file-*` chỉ dài thêm được 0,7 vì chạm đáy khung; họ nào còn chỗ thì kéo dài 2 như `archive-bookmark`.
-- Nhóm 6 (file-*): đã viết, chờ soát cùng nhóm 5. Mẫu dấu: `refresh` ở `file-refresh.mjs`, `shield` ở `file-shield.mjs`, `star` ở `file-star.mjs`.
-- Nhóm 5, 7, 8: đang viết. Tiếp theo: nhóm 9.
+- Nhóm 5, 6 (file-*): đã viết, đang soát. Mẫu dấu: `key` ở `file-key.mjs`, `play` ở `file-play.mjs`, `refresh` ở `file-refresh.mjs`, `shield` ở `file-shield.mjs`, `star` ở `file-star.mjs`.
+- Nhóm 7, 8 (file-*, folder-*): đang viết. Tiếp theo: nhóm 9.
 - Bài học: đổi hình bằng `op` phải cách mốc trước ít nhất 1 ms (`0L 0, 1L 1`). Mốc cách dưới 0,5 ms bị bỏ khi lấy mẫu, nên hai hình mờ chồng nhau tới 16 ms.

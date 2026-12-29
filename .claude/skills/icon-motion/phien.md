@@ -1,0 +1,28 @@
+# Bản làm việc của một phiên điều phối
+
+Linh muốn mọi icon được làm liên tục, chất lượng như 35 icon đã duyệt, theo trọn `pixilui/drawing.md`. Phiên điều phối chia việc cho agent, tự xem hình, giao người khác soát, lưu. Phần được giao: bảng trong `ke-hoach.md`.
+
+## Chuẩn bị
+- `npm ci`. Trình duyệt và Playwright có sẵn, không cài lại.
+- Đọc hết: `SKILL.md`, `pixilui/drawing.md`, `doi-chieu.md`, `dieu-phoi.md`, `dot-100.md` (luật họ hình và ý), `nhat-ky.md`, `ke-hoach.md`. Xem vài file trong `motion/ky/`.
+- Ảnh kiểm để ngoài repo (thư mục nháp), đường dẫn tuyệt đối.
+
+## Vòng làm cho mỗi nhóm 5 icon
+1. **Ý:** đọc hình thật, viết một dòng ý cho mỗi icon. Họ có dấu phụ dùng động từ chung trong `dot-100.md`; dấu chưa có động từ thì đặt một lần, ghi vào nhật ký, dùng cho mọi họ. Icon không phải dấu phụ: động tác từ chính vật, không lặp nhau.
+2. **Làm:** một agent mới mỗi nhóm, giao theo `dieu-phoi.md`, nêu ý, 2 đến 4 icon đã duyệt gần nhất để làm mốc, thư mục ảnh, và các lỗi hay gặp bên dưới.
+3. **Tự xem:** điều phối mở dải khung hình cả 4 style của từng icon (`gop.cjs` ghép nhiều dải), lưu nhóm bằng một commit rồi push.
+4. **Soát độc lập:** một agent khác, chỉ đọc, 5 đến 10 icon mỗi lượt, đọc `drawing.md` và `doi-chieu.md`, không đọc nhật ký hay lịch sử git. Báo lỗi chắc chắn, chỗ nghi, giá trị đo, thấy được ở 24 px không, và kết luận: sẵn sàng, sửa nhỏ, làm lại. So cả anh em cùng họ.
+5. **Sửa:** gửi lại đúng agent đã làm (SendMessage). Icon có sửa động tác thì soát lại lần hai; sửa số nhỏ thì điều phối tự xem ảnh phóng to.
+6. Chỉ ghi "xong" khi: `motion:ky` in "đạt", `khung.cjs` trong khung cả 4 style, đã soát độc lập, mọi lỗi chắc chắn đã sửa, điều phối đã nhìn. Còn chỗ không theo trọn luật thì ghi rõ.
+
+Tối đa 3 agent mở trình duyệt cùng lúc mỗi máy, 5 icon mỗi lệnh kiểm. Chạy liền các nhóm, không chờ người duyệt giữa chừng.
+
+## Lỗi hay gặp
+Lấy đà mạnh hơn động tác chính; động tác chính xong sau 60 đến 65%; bộ phận biến mất làm vật khó nhận (dấu tích trống trơn cũng tính); vật phản ứng trước khi bị chạm; bóng nhoè khi rê lại; nét mỏng đi vì mặt nạ hay co giãn; hai phần dính thành khối ở một màu; một style yếu hẳn. Dấu phụ chạm x = 18 hay y = 18: trình duyệt vẽ rộng thêm 0,1 lúc chạy, giữ dấu vào trong 0,1 đến sát cuối như `folder-check.mjs`.
+
+## Giới hạn
+- Chỉ sửa `motion/ky/<icon được giao>.mjs` và file ghi riêng của phiên. Không sửa `icons/`, bộ máy, công cụ, web, gói npm. Thấy cần thì báo phiên 1.
+- Chỉ push nhánh của mình. Không merge, không mở PR, không deploy.
+- Không dùng dấu gạch ngang dài ở bất kỳ đâu.
+- Trước mỗi nhóm mới, xem `get_session` (không tham số): `rate_limit_info.isUsingOverage` là true thì không giao thêm việc, vì phần đó có thể tính tiền ngoài gói; ghi tiến độ và chờ lần đặt lại. Hết hạn mức giữa chừng: khi được đánh thức thì đọc file tiến độ và `git log`, làm tiếp chỗ dở.
+- Ghi tiến độ sau từng nhóm để phiên khác hoặc lần sau tiếp được.

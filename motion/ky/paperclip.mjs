@@ -9,10 +9,10 @@ const khoi = (c) => mang("tren", TRENT, c) + mang("trong", TRONGT, c) + mang("ng
 export default {
   y: "Kẹp ngả ra co lại lấy đà rồi xỏ mạnh xuống giấy, vòng trên dồn theo, lưỡi trong tới trễ hơn, dây nẩy lại như lò xo rồi yên",
   spec: spec(900, {
-    root: { o: "9 9", r: "170G -14, 340F 6, 560G -1.5, 740G 0" },
-    ngoai: { o: "9 9", ty: "170G -1.6, 340F .9, 420L .9, 600G -.35, 780G 0" },
-    tren: { o: "9 9", ty: "170G 0, 350F 1.5, 440L 1.5, 600G -.1, 760G 0" },
-    trong: { o: "9 9", ty: "170G -1.1, 340F .6, 425O 1.4, 600G -.8, 800G 0" },
+    root: { o: "9 9", r: "160G -7, 330F 10, 420L 10, 600G -2, 780G 0", tx: "160G .6, 330F -1.1, 420L -1.1, 600G .2, 780G 0" },
+    ngoai: { o: "9 9", ty: "160G -.8, 330F .9, 420L .9, 600G -.35, 780G 0" },
+    tren: { o: "9 9", ty: "160G 0, 345F 2.1, 430L 2.1, 600G -.1, 760G 0" },
+    trong: { o: "9 9", ty: "160G -.6, 340F 1.05, 425O 1.5, 600G -.8, 800G 0" },
   }, { tron: true }),
   ve: { outline: day, "outline-duo": day, fill: khoi(1), "fill-duo": mo(0.4, khoi(2)) },
 };

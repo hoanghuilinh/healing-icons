@@ -12,8 +12,8 @@ export default {
   y: "Khay rướn lên đón, vật rơi vào làm miệng khay võng sâu, cả khay lún xuống, lưng thụt theo rồi bật lên và nằm yên",
   spec: spec(860, {
     khay: { o: "9 16", ty: "190G -.9, 330F 1.6, 400L 1.6, 570G -.45, 760G 0", sx: "190G .98, 330F 1.05, 400L 1.05, 570G .99, 760G 1" },
-    mieng: { o: "9 11", up: "khay", ty: "200L 0, 345F 1.3, 410L 1.3, 540G 0" },
-    lung: { o: "9 9.75", up: "khay", ty: "190G -.15, 230L -.15, 380F 1.7, 430L 1.7, 610G -.3, 790G 0" },
+    mieng: { o: "9 11", up: "khay", ty: "200L 0, 345F .95, 410L .95, 540G 0" },
+    lung: { o: "9 9.75", up: "khay", ty: "190G -.15, 230L -.15, 380F 1.3, 430L 1.3, 610G -.3, 790G 0" },
   }, { tron: true }),
   ve: {
     outline: lung(2) + mieng + net("khay", KHAY),

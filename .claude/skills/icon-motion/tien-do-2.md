@@ -6,7 +6,11 @@ Trạng thái: giao (agent đang làm) > viết > soát > sửa > xong. Quy trì
 |---|---|---|---|
 | 100/11 | envelope-open, envelope-check, envelope-plus, paperclip, inbox | viết, điều phối đã xem, đang soát | envelope-check giữ mẩu tích ngắn thay vì trống trơn |
 | 100/12 | msg, msgs, chat-bubble, msg-writing, phone | xong | msg: đuôi trượt 0,75 vì hết khung; chat-bubble: quá đích hơn một lần (nhịp nói); phone: hồi hai kéo tới 75%. Sửa số nhỏ msgs, msg-writing sau soát, điều phối xem ảnh phóng to |
-| 100/13 | magnifier-plus, magnifier-minus, eye-slash, filter, sliders | đã soát, đang sửa eye-slash, magnifier-minus, filter | sliders: chặng về dài ngang chặng đi |
+| 100/13 | magnifier-plus, magnifier-minus, eye-slash, filter, sliders | đã soát, đã sửa eye-slash, magnifier-minus, filter; chờ soát lại 3 icon này | sliders: chặng về dài ngang chặng đi |
 | 100/14 | cart-shopping, bag-shopping, credit-card, wallet, gift | viết, chờ soát | credit-card: quãng ngắt trên dải từ trông như hình vỡ, điều phối muốn bỏ |
 | 100/15 | circle-check, circle-xmark, circle-plus, circle-info, triangle-warning | viết, điều phối đã xem, đang soát | |
 | 100/16 | check, xmark, plus, upload, refresh | giao | |
+| 100/17 | arrow-right, arrow-left, arrow-up, arrow-down, share-right | giao | |
+
+## Báo phiên 1
+- `user-minus` ghép dấu trừ từ hai nửa nét chồng nhau như lỗi vừa sửa ở `magnifier-minus` (giữa nét đậm hơn hai đầu ngay lúc nghỉ ở 16 px). Chưa đo, phiên 1 nên kiểm.

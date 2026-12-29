@@ -6,7 +6,7 @@ const doc = (s) => { const m = [[0, 0, "S"], ...s.split(",").map((x) => { const 
 // Độ nở ra ngoài (x) và xuống dưới (y) của từng khớp. Một chỗ phình đi từ miệng, qua cổ, ra đáy vòi.
 const AX = doc("130O -.8, 280O 1.6, 340S 1.6, 510S -.35, 660S .1, 760S 0"), AY = doc("130O -.5, 280O .9, 330S .9, 470S -.2, 640S 0");
 const BX = doc("130O 0, 260S -.2, 400S .8, 540S -.15, 700S 0"), BY = doc("260S 0, 400S .6, 560S -.2, 720S 0");
-const CX = doc("400S -.1, 520S .9, 670S -.15, 800S 0"), CY = doc("400S 0, 520S .6, 670S -.15, 800S 0");
+const CX = doc("400S -.1, 520S .6, 670S -.1, 800S 0"), CY = doc("400S 0, 520S .45, 670S -.1, 800S 0");
 const so = (n) => +n.toFixed(3), khung = Array.from({ length: 106 }, (_, i) => (DUR * i) / 105), ghi = (f) => khung.map((t) => `${so(t)}L ${so(f(t))}`).join(", ");
 // Outline và Fill khác nhau chút ít ở cổ và vòi, nên mỗi bên một bộ khớp.
 const KHOP = { n: { A: [2.75, 2.75], B: [7.5, 9], C: [7.5, 16.25], Cp: [10.5, 14.75] }, f: { A: [2.75, 2.75], B: [7.75, 9.35], C: [7.75, 16.25], Cp: [10.25, 14.875] } };
@@ -22,20 +22,21 @@ for (const [k, { A, B, C, Cp }] of Object.entries(KHOP)) {
     C: (t) => [(h < 0 ? C[0] : Cp[0]) + h * CX(t), (h < 0 ? C[1] : Cp[1]) + CY(t)],
   })[p];
   // Nét gắn ở khớp P, luôn hướng về khớp Q.
-  const canh = (P, Q, dai) => {
-    const g = (t) => { const p = P(t), q = Q(t); return [Math.atan2(q[1] - p[1], q[0] - p[0]), Math.hypot(q[0] - p[0], q[1] - p[1])]; }, [g0, l0] = g(0), p0 = P(0);
-    return { op: HIEN, o: p0.map(so).join(" "), tx: ghi((t) => P(t)[0] - p0[0]), ty: ghi((t) => P(t)[1] - p0[1]), r: ghi((t) => ((g(t)[0] - g0) * 180) / Math.PI), ...(dai ? { s: ghi((t) => g(t)[1] / l0) } : {}) };
+  const canh = (P, Q) => {
+    const g = (t) => { const p = P(t), q = Q(t); return Math.atan2(q[1] - p[1], q[0] - p[0]); }, g0 = g(0), p0 = P(0);
+    return { op: HIEN, o: p0.map(so).join(" "), tx: ghi((t) => P(t)[0] - p0[0]), ty: ghi((t) => P(t)[1] - p0[1]), r: ghi((t) => ((g(t) - g0) * 180) / Math.PI) };
   };
   const net2 = [], day = [];
   for (const h of [-1, 1]) {
     const [a, b, c] = ["A", "B", "C"].map((p) => ben(p, h)), id = k + (h < 0 ? "t" : "p"), [a2, c2] = ["A", "C"].map((p) => ben(p, -h)), s = (p) => p.map(so).join(" ");
     const nua = (P, Q, l) => { const p = P(0), q = Q(0), d = Math.hypot(q[0] - p[0], q[1] - p[1]); return `M${s(p)}L${s(p.map((v, i) => v + ((q[i] - v) * l) / d))}`; };
-    // Miệng và đáy vòi: hai nét chồng nhau ở giữa, tách ra khi phễu nở mà không bị kéo dày.
-    bp[id + "m"] = canh(a, a2); bp[id + "v"] = canh(a, b, 1); bp[id + "o"] = canh(b, c, 1); bp[id + "d"] = canh(c, c2);
-    net2.push((m) => net(id + "m", nua(a, a2, 8.5), m) + net(id + "v", `M${s(a(0))}L${s(b(0))}`, m) + net(id + "o", `M${s(b(0))}L${s(c(0))}`, m) + net(id + "d", nua(c, c2, 2.4), m));
+    const noi = (p, q, P, Q, m) => { const l = 0.58 * Math.hypot(Q(0)[0] - P(0)[0], Q(0)[1] - P(0)[1]); return net(p, nua(P, Q, l), m) + net(q, nua(Q, P, l), m); };
+    // Mỗi cạnh là hai nét gắn ở hai đầu, chồng nhau một ít ở giữa: phễu nở thì chúng tách ra, nét không bị kéo dày.
+    bp[id + "m"] = canh(a, a2); bp[id + "v"] = canh(a, b); bp[id + "o"] = canh(b, c); bp[id + "w"] = canh(b, a); bp[id + "q"] = canh(c, b); bp[id + "d"] = canh(c, c2);
+    net2.push((m) => net(id + "m", nua(a, a2, 8), m) + noi(id + "v", id + "w", a, b, m) + noi(id + "o", id + "q", b, c, m) + net(id + "d", nua(c, c2, 2.5), m));
     // Phần ruột dính vào thành phễu, mép giấu dưới nét.
     const x = (v) => (h < 0 ? v : 18 - v);
-    day.push((m) => mang(id + "v", `M${s(a(0))}L${s(b(0))}L${x(10.2)} ${B[1]}L${x(10.2)} 4L${x(5)} 3.6Z`, m) + mang(id + "o", `M${s(b(0))}L${s(c(0))}L${x(10.2)} ${c(0)[1] - (h < 0 ? 1 : -.4)}L${x(10.2)} ${B[1] - 1}Z`, m));
+    day.push((m) => mang(id + "v", `M${s(a(0))}L${s(b(0))}L${x(10.2)} ${B[1]}L${x(10.2)} 4L${x(5)} 3.6Z`, m) + mang(id + "o", `M${s(b(0))}L${s(c(0))}L${x(10.2)} ${c(0)[1] - (h < 0 ? 1 : -.4)}L${x(10.2)} ${B[1] - 2.2}Z`, m));
   }
   bp[k + "r"] = { op: HIEN, o: "9 9", ty: ghi(AY), sx: ghi((t) => 1 + AX(t) / 6.25) };
   ve[k] = { net: (m) => net2.map((f) => f(m)).join(""), day: (m) => mang(k + "r", "M2.75 2.75H15.25L12.3 6.6H5.7Z", m) + day.map((f) => f(m)).join("") };

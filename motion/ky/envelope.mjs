@@ -1,19 +1,19 @@
 import { spec, net, mang, mo } from "./_dung.mjs";
 const THAN = "M1.75 5.75v7a2 2 0 0 0 2 2h10.5a2 2 0 0 0 2-2v-7", MEP = "M1.75 5.75v-.5a2 2 0 0 1 2-2h10.5a2 2 0 0 1 2 2v.5", NAP = "m1.75 5.75 6.767 3.733a1 1 0 0 0 .966 0L16.25 5.75";
-const than = { o: "9 15.5", sy: "150O .82, 400G .88, 550G .87, 720F .76, 1020P 1", sx: "150O 1.04, 400G .98, 550G .98, 720F 1.06, 1020P 1" };
+const than = { o: "9 15.5", sy: "150O .84, 400G .88, 500G .88, 690F .8, 1020P 1", sx: "150O 1.04, 400G .98, 500G .98, 690F 1.05, 1020P 1" };
 export default {
   y: "Nắp thư lật ngược mở toang, ngả ra một chút rồi sập xuống, phong bì bẹp xuống rồi bật lại",
   spec: spec(1060, {
     than,
     // Bản tô: nắp lật lên thì phần trên của nó thành lớp lót lấp kín miệng thư.
-    napt: { o: "9 5.75", up: "than", sy: "150O .9, 400O -1.42, 550G -1.36, 720S 1, 780O 1.06, 900S 1" },
+    napt: { o: "9 5.75", up: "than", sy: "150O .9, 400O -1.42, 500G -1.36, 690F 1, 760O 1.06, 900S 1" },
     // Fill Duo: nắp rộng nhất ở y 5,25 nên lật quanh đúng chỗ đó, không lòi góc thân.
-    napd: { o: "9 5.25", up: "than", sy: "150O .9, 400O -1.12, 550G -1, 720S 1, 780O 1.06, 900S 1" },
+    napd: { o: "9 5.25", up: "than", sy: "150O .9, 400O -1.12, 500G -1, 690F 1, 760O 1.06, 900S 1" },
     // Nắp lật quanh nếp gấp; mép trên của phong bì hạ xuống nếp gấp để lộ miệng thư.
-    nap: { o: "9 5.75", up: "than", sy: "150O .9, 400O -1.25, 550G -1.1, 720S 1, 780O 1.06, 900S 1" },
-    mep: { o: "9 5.75", up: "than", ty: "150G 0, 330O 2.5, 600G 2.5, 720S 0" },
-    gap: { o: "9 5.75", up: "than", sy: "150G 1, 290O 0, 640G 0, 720S 1" },
-    gapd: { o: "9 5.25", up: "than", sy: "150G 1, 290O 0, 640G 0, 720S 1" },
+    nap: { o: "9 5.75", up: "than", sy: "150O .9, 400O -1.25, 500G -1.1, 690F 1, 760O 1.06, 900S 1" },
+    mep: { o: "9 5.75", up: "than", ty: "150G 0, 330O 2.5, 590G 2.5, 690F 0" },
+    gap: { o: "9 5.75", up: "than", sy: "150G 1, 290O 0, 630G 0, 690F 1" },
+    gapd: { o: "9 5.25", up: "than", sy: "150G 1, 290O 0, 630G 0, 690F 1" },
   }),
   ve: {
     outline: net("nap", NAP, 2) + net("mep", MEP) + net("than", THAN),

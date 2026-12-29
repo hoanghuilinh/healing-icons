@@ -28,7 +28,7 @@ Làm hàng loạt cả bộ đã thử và Linh thấy không đạt. Lớp `mot
 
 7. `npm run motion:ky -- <tên,tên> <thư mục ảnh>`: phải in "đạt". Lệnh đo ở cả 4 style: hình nghỉ, vượt khung, nhảy hình, rê chuột lại giữa chừng, chạy xong, giảm chuyển động.
 8. Mở **từng ảnh** và nhìn từng khung, cả 4 style: `<tên>.png` (24 khung), `<tên>-24.png` (24 px), `<tên>-nho.png` (16 và 20 px, nền sáng và tối). Tìm: khung như hình vỡ, sợi hở ở chỗ nối, nét dày mỏng bất thường, mảnh lòi ra, động tác không nhận ra ở cỡ nhỏ. Số đo "đạt" không thay được bước này.
-9. Đặt cạnh ảnh của 5 icon chuẩn (trash, bell, lock, folder, download). Nói ra chỗ yếu nhất của **mỗi** icon, sửa, chạy lại bước 7 và 8. Ít nhất hai lượt; sửa một style thì xem lại cả 4.
+9. Đối chiếu từng dòng [doi-chieu.md](doi-chieu.md) (luật của PixilUI) với số của từng icon. Đặt cạnh ảnh của 5 icon chuẩn (trash, bell, lock, folder, download). Nói ra chỗ yếu nhất của **mỗi** icon, sửa, chạy lại bước 7 và 8. Ít nhất hai lượt; sửa một style thì xem lại cả 4.
 10. Đưa lên trang so sánh (`scripts/motion-compare/README.md`), nhãn "Lượt N, chờ duyệt". Ghi `nhat-ky.md`, `docs/HANDOFF.md`, commit, push.
 
 **Báo Linh:** bảng icon và động tác, nói rõ đã kiểm gì ở style nào và chưa kiểm gì. Không nói "đã rà soát" hay "đạt" cho mục chưa làm. Chờ Linh duyệt rồi mới sang lượt sau.

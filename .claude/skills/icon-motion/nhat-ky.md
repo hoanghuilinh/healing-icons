@@ -12,7 +12,7 @@
 | `folder` | Chuẩn, Linh duyệt | Mặt trước ngả ra (nghiêng xiên) rồi gập lại | |
 | `download` | Chuẩn, Linh duyệt | Mũi tên co lấy đà rồi rơi, khay lún đỡ | |
 | `house` | Lượt 1, chờ duyệt | Nhún, nhảy khỏi mặt đất, nền chạm trước, mái sụp theo, tường đẩy mái về | Mái bật nghiêng: trùng ý `trash`, giữa chừng như nhà vỡ đôi |
-| `gear` | Lượt 1, chờ duyệt | Vặn ngược một nấc, quay phắt nửa vòng, quá một chút rồi khớp lại, trục siết rồi nhả | Cả bánh co nhỏ: vật cứng không co. Quay bằng đường G: răng rung tại chỗ |
+| `gear` | Lượt 1, chờ duyệt | Vặn ngược một nấc, quay trọn một vòng, quá một chút rồi khớp lại, trục siết rồi nhả | Cả bánh co nhỏ: vật cứng không co. Quay bằng đường G: răng rung tại chỗ. Quay nửa vòng: trái luật "trọn vòng" |
 | `heart` | Lượt 1, chờ duyệt | Bóp vặn lại, một nhịp mạnh, một nhịp nhẹ | Vòng sóng từ giữa ra: chi tiết thừa, mất nhịp đập, ăn mất mép ở bản tô |
 | `envelope` | Lượt 1, chờ duyệt | Nắp lật mở toang rồi sập, phong bì bẹp rồi bật lại | |
 | `magnifier` | Lượt 1, chờ duyệt | Đảo một vòng nhỏ để tìm, dừng gấp, phóng vào nhìn | Lia hai bên: như gạt nước. Vệt sáng trên kính: thừa |
@@ -31,8 +31,8 @@
 - Chỗ nối hai mảng tô chồng nhau có thể lệch 1 đến 2 mức xám trên 255: do làm tròn, không phải lỗi.
 
 **Nhịp**
-- Vật lặp đều (răng, nan, cánh): mỗi khung quay dưới một phần ba bước lặp. Bánh 8 răng: tối đa khoảng 13 độ mỗi khung, tức nửa vòng trong 450 ms bằng đường S.
-- Đoạn lật hay sập kéo ít nhất 5 đến 6 khung hình (khoảng 100 ms), nắp phong bì hiện là 170 ms.
+- Vật lặp đều (răng, nan, cánh): mỗi khung quay dưới một phần ba bước lặp. Bánh 8 răng: tối đa 15 độ mỗi khung, tức trọn vòng trong 680 ms bằng đường S.
+- Đoạn lật hay sập kéo ít nhất 5 đến 6 khung hình (khoảng 100 ms), nắp phong bì hiện là 190 ms bằng đường FALL.
 - Hai vật chạm nhau: vật bị chạm phản ứng đúng lúc chạm.
 
 **Rà soát** (các lần mình đã bỏ sót, Linh phải hỏi lại 4 lần)
@@ -40,3 +40,4 @@
 - Chỉ xem một lượt rồi để nguyên.
 - Xem dày Outline và Fill, xem thưa Duo: lỗi còn sót nằm đúng ở Fill Duo.
 - 12 khung là thưa: nhảy hình và răng rung chỉ lộ khi đo từng khung 60 fps.
+- Chưa đối chiếu từng con số với `pixilui/drawing.md` nên lệch 4 chỗ (co quá 0,8, quay nửa vòng, đường cong, mốc 60%). Từ nay làm theo `doi-chieu.md`.

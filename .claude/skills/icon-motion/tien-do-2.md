@@ -21,8 +21,8 @@ Trạng thái: giao (agent đang làm) > viết > soát > sửa > xong. Quy trì
 | 3/5 | envelope-minus, envelope-open-check, envelope-open-heart, envelope-pen, envelope-sparkle | xong | envelope-pen quãng viết ngắn, khe bút với thân 0,90 (nghỉ 1,5); envelope-open-check gật quanh góc dưới phải; envelope-open-heart đỉnh chỉ cao hơn chỗ nghỉ 0,4 |
 | 3/6 | feather-2-plus, feather-2-sparkle, feather-plus, message-check, message-clock | giao | |
 | 3/11 | pen-draw-sparkle, pen-plus, pen-sparkle, task-search, hexagon-sparkle | xong | pen-draw-sparkle bút xoay 42 độ; pen-sparkle đốm nhỏ phóng 1,25 đến 1,45 |
-| 3/12 | arrow-bold-right-sparkle, arrow-rotate-anticlockwise-check, arrow-rotate-anticlockwise-slash, arrow-rotate-anticlockwise-xmark, arrow-rotate-clockwise-plus | giao | |
-| 3/7 | message-heart, message-lock, message-pen, message-plus, message-sparkle | viết, điều phối đã xem, chờ soát | thân nhập `lacThan`, `bongBong` từ message-check.mjs (nhóm 6, đang làm); message-pen viết số thân riêng |
+| 3/12 | arrow-bold-right-sparkle, arrow-rotate-anticlockwise-check, arrow-rotate-anticlockwise-slash, arrow-rotate-anticlockwise-xmark, arrow-rotate-clockwise-plus | viết, điều phối đã xem, đang soát | vòng quay dùng chung (`quayVong`, `veVong`) ở arrow-rotate-anticlockwise-check.mjs; quay xong ở 65%; cánh mũi tên ngắn lại 24% lúc quay để không ra khung |
+| 3/7 | message-heart, message-lock, message-pen, message-plus, message-sparkle | viết, điều phối đã xem, đang soát | thân nhập `lacThan`, `bongBong` từ message-check.mjs (nhóm 6, đang làm); message-pen viết số thân riêng |
 | 3/8 | message-star, message-user, msg-check, msg-clock, msg-heart | giao | |
 
 ## Báo phiên 1

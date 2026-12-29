@@ -73,3 +73,6 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Họ `envelope-*`: nhập `phongBi`, `biHich`, `HO_TRON` từ `envelope-ban.mjs`: ngả 4 độ quanh góc dưới trái, nắp hé trễ 40 ms. Mẫu dấu ban: vạch mở như thanh chắn rồi sập, vòng giật.
 - Bản tô có phần tĩnh nằm dưới một bộ phận co giãn (nắp thư): phần tĩnh phải thu gọn hẳn vào trong, nếu không lòi gờ khi nắp hé (`envelope-check` Fill).
 - Đo khe bằng `khe.cjs` trong thư mục nháp không tính mặt nạ, nên dấu người và vai báo sai; tính tay theo lỗ khoét.
+- Họ mũi tên vòng (`arrow-rotate-*`): nhập `quayVong`, `veVong`, `canh`, `doi` từ `arrow-rotate-anticlockwise-check.mjs`. Dấu slash trên vòng: vạch rút 0,4 cho vòng liền lại, vòng chạy thì vạch chém xuống trước mũi tên, vòng giật ngược.
+- Hình nghỉ so với SVG đã qua `normalizeSvg`: path thô trong `icons/` có khi lệch vài điểm ảnh ở hình ghép; `motion:ky` báo lệch thì lấy path đã chuẩn hoá.
+- Họ `message-*`: lắc quanh mũi đuôi, nhập `lacThan`, `bongBong` từ `message-check.mjs`.

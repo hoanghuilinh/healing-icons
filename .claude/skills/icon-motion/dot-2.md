@@ -33,4 +33,5 @@
 
 ## Tiến độ
 - Nhóm 1 (archive): đã viết, đang soát cùng nhóm 10 đợt 100. Khay dùng chung nằm trong `archive-bookmark.mjs`.
-- Nhóm 3 (clipboard-*, file-alert), nhóm 4 (file-*): đang viết. Tiếp theo: nhóm 2 (archive còn lại).
+- Nhóm 3 (clipboard-*, file-alert): đã viết, chờ soát cùng nhóm 4. Bảng dùng chung nằm trong `clipboard-user.mjs`; mẫu dấu `alert` ở `file-alert.mjs`.
+- Nhóm 2 (archive còn lại), nhóm 4 (file-*): đang viết. Tiếp theo: nhóm 5.

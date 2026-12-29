@@ -28,7 +28,7 @@ export default {
     but: { o: "11 17", tx: `${moc((v) => v.x - 11)}, 545L 2.15, 720G -.15, 850G 0`, ty: `${moc((v) => v.y - 17)}, 545L -.37, 620G -.47, 760G .08, 850G 0`, r: `${moc((v) => v.r)}, 550G -24, 720G 1, 850G 0` },
     muc: { o: "13.8 17", d: `0L 1, ${moc((_, i) => 1 - Math.max(0, dai[i] - lui) / dai[N])}, 525L ${n2(1 - Math.max(0, dai[N] - lui) / dai[N])}, 592G ${n2(-het)}`, op: `${T0 - 1}L 0, ${T0}L 1, 591L 1, 592L 0` },
     // Nhường chỗ cho đuôi bút đang dựng lên: lăn và nhấc nhẹ để đầu nét trên không chạm bút, đầu nét dưới không chạm vết mực.
-    than: { o: "9 9", r: "185G 0, 400S -8, 580G -8, 740G 4, 870G 0", tx: "185G 0, 400S -.4, 580G -.4, 740G .15, 870G 0", ty: "185G 0, 400S -.6, 580G -.6, 740G 0" },
+    than: { o: "9 9", r: "175G 0, 370S -8, 580G -8, 740G 4, 870G 0", tx: "175G 0, 370S -.5, 580G -.5, 740G .15, 870G 0", ty: "175G 0, 340S -.75, 580G -.75, 740G 0" },
   }, { tron: true }),
   ve: Object.fromEntries(Object.entries(ve).map(([k, v]) => [k, MUC + v])),
 };

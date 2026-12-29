@@ -19,7 +19,7 @@ export default {
     khoa: { o: "14.25 18", tx: "2L -.15, 60G -.3, 440L -.3, 525O -.4, 565L -.4, 700G -.3, 800G -.15, 878L -.15, 879L 0", ty: "2L -.15, 60G -.3, 150L -.3, 300O -.77, 380G -.77, 455F -.3, 700L -.3, 800G -.15, 878L -.15, 879L 0", sy: "120O .87, 370G 1, 455L 1, 525O .85, 565G .87, 720G 1" },
     cang: { o: "15.75 13.75", up: "khoa", r: "120G 0, 327P 27, 380G 25, 455F 0" },
     // Lăn sang trái xa hơn mẫu chung để đầu nét dưới không chạm cạnh trái ổ khoá.
-    than: { ...lanThan(175), tx: "175G 0, 325O -.65, 375G -.65, 555G .15, 715G 0" },
+    than: { ...lanThan(175), r: "175G 0, 325O -8, 410G -8, 590G 4, 740G 0", tx: "175G 0, 325O -.8, 410G -.8, 590G .15, 740G 0", ty: "175G 0, 325O -.35, 410G -.35, 590G 0" },
   }, { tron: true }),
   ve: { ...bongTron(B), "outline-duo": khoet(B.ho, mang("than", NEN, 2, 'opacity=".3"')) + net("than", B.khung) + B.phu(1) },
 };

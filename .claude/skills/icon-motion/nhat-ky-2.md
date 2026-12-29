@@ -80,3 +80,6 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Họ `circle-dashed-*`: nhập `vongDut` hoặc `DUT` từ `circle-dashed-check.mjs`, quay đúng bội số 45 độ, khai `deu: 45`, dưới 15 độ mỗi khung.
 - Họ `msg-*`: thân tròn lăn quanh tâm, nhập `lanThan`, `bongTron` từ `msg-check.mjs`; dấu phải nhấc khoảng 1,2 cùng lúc để đầu nét không chạm.
 - `up` chỉ đi một cấp: bộ phận cháu không theo ông, phải tự ghi số.
+- Vật bị hích khởi động đúng lúc vẫn có thể chạy vượt dấu giữa chừng: so phần trăm quãng đi của hai bên ở vài mốc, vật không được đi trước dấu (`msg-plus`, `msg-sparkle`).
+- Outline Duo: có sẵn mảng nền đã khoét trong SVG gốc thì dùng nó, đi theo thân; khoét lại bằng mặt nạ dễ lòi vệt xám ở đầu nét ngay lúc nghỉ (`msg-heart`).
+- Track `d` trên path nhiều đoạn làm mất đầu nét tròn khi d = 0: tách đoạn cần rút thành nét riêng (`paper-plane-4-link`).

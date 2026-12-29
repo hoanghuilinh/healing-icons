@@ -19,7 +19,7 @@ export default {
   spec: spec(860, {
     dom: { o: "14.25 14.25", deu: 90, s: "160O .5, 190G .5, 364S 1.06, 440G 1.04, 590G .95, 720G 1", r: XOAY, tx: DX, ty: DY },
     khe: { o: "14.25 14.25", deu: 90, s: "160O .72, 190G .72, 364S 1.06, 440G 1.04, 590G .95, 720G 1", r: XOAY, tx: DX, ty: DY },
-    than: { ...lanThan(240), tx: "240G 0, 390O -.6, 440G -.6, 620G .15, 780G 0" },
+    than: { ...lanThan(270), tx: "270G 0, 420O -.6, 470G -.6, 650G .15, 810G 0" },
   }, { tron: true }),
   ve: { ...bongTron(B), "outline-duo": khoet(B.ho, mang("than", NEN, 2, 'opacity=".3"')) + net("than", B.khung) + B.phu(1), fill: khoet(HO, mang("than", KHOI)) + mang("dom", DOM, 2) },
 };

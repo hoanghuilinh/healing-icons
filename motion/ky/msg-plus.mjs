@@ -15,7 +15,7 @@ export default {
   y: "Dấu cộng vặn ngược lấy đà, xoay bật một phần tư vòng hích bong bóng tròn lăn quanh tâm, đuôi quất theo, lăn trả một lần rồi cả hai yên",
   spec: spec(860, {
     cong: { o: "14.75 14.75", deu: 90, r: "140O -24, 170G -24, 360S 95, 440G 97, 550G 88.5, 690G 90", s: "140O .86, 170G .86, 365S 1.06, 440G 1.06, 570G .97, 710G 1", tx: "2L -.1, 170G -.1, 330G -.25, 440G -.25, 570G -.12, 858L -.12, 859L 0", ty: "2L -.1, 140O .15, 170G .15, 330S -1.11, 440G -1.11, 570G -.03, 710G -.12, 858L -.12, 859L 0" },
-    than: { ...lanThan(230), tx: "230G 0, 380O -.6, 430G -.6, 610G .15, 770G 0" },
+    than: { ...lanThan(255), tx: "255G 0, 405O -.6, 455G -.6, 635G .15, 795G 0" },
   }, { tron: true }),
   ve: { ...bongTron(B), "outline-duo": khoet(B.ho, mang("than", NEN, 2, 'opacity=".3"')) + net("than", B.khung) + B.phu(1) },
 };

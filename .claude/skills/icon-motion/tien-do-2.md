@@ -41,7 +41,8 @@ Trạng thái: giao (agent đang làm) > viết > soát > sửa > xong. Quy trì
 | 5/19 | volume-plus, volume-xmark, bolt-lightning-slash, camera-sparkle, circle-plus-minus | xong | thân loa chung `loa`, `mieng` ở volume-plus.mjs; circle-plus-minus dấu trừ co gần thành chấm ở 16 px khoảng 50 ms |
 | 5/9 | credit-card-heart, credit-card-lock, credit-card-minus, credit-card-pen, credit-card-plus | giao | |
 | 5/18 | music-note-2-sparkle, music-note-slash, music-note-sparkle, music-plus, volume-minus | viết, điều phối đã xem, đang soát | music-plus khe 0,73 (gốc 0,74); nốt chung `dongNot`, `notCo` ở music-note-2-sparkle.mjs |
-| 5/17 | plug-3-sparkle, plug-sparkle, microphone-2-slash, microphone-slash, music-note-2-plus | giao | |
+| 5/17 | plug-3-sparkle, plug-sparkle, microphone-2-slash, microphone-slash, music-note-2-plus | viết, điều phối đã xem, chờ soát | dấu `sparkle` ở hai icon plug thật ra là tia sét, dùng động từ `bolt` |
+| 5/16 | monitor-settings, phone-check, phone-dots, phone-plus, phone-slash | giao | |
 
 Đợt 3 đã xong đủ 100 icon. Ý đợt 5 ở `y-dot-5.md`, giao tiếp ngay khi có chỗ trống.
 

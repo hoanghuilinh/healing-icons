@@ -12,8 +12,9 @@ export type Track = [number, number, string | null][];
 /** up: tên bộ phận mang bộ phận này (lỗ khoá trên thân, nhãn trên chai): đi theo mọi biến đổi của nó rồi mới tới động tác riêng. Một cấp.
  * o: gốc biến đổi, "vb x y" (toạ độ viewBox) hoặc "fb x% y%" (hộp của chính phần tử). */
 export type PartSpec = { o: string; [track: string]: Track | string };
+/** PartSpec.deu: hình đều, quay thêm chừng ấy độ (quanh o) thì trùng hình cũ, ví dụ "72" cho sao 5 cánh; rê chuột lại sẽ nối theo góc gần nhất. */
 /** lag2: lớp color-2 chạy trễ (preset); draw: vẽ lại mọi nét bằng track d của root (preset). */
-const META = (k: string) => k === "o" || k === "up";
+const META = (k: string) => k === "o" || k === "up" || k === "deu";
 export type KeyframeSpec = {
   dur: number;
   src?: string;
@@ -229,7 +230,7 @@ export function planFor(spec: KeyframeSpec, el: ElInfo): Plan | null {
     partO: part ? originOf(partOrigin!, el) : null,
     upO: up ? originOf(up.o, el) : null,
     rootTf:
-      !!root && Object.keys(root).some((k) => !["o", "op", "d"].includes(k)),
+      !!root && Object.keys(root).some((k) => !["o", "op", "d", "deu"].includes(k)),
     dSelf: !!part && "d" in part && !reveal,
     dShapes: !!spec.draw && !!root && "d" in root,
     op: (!!root && "op" in root) || (!!part && "op" in part) || (!!up && "op" in up) || reveal,

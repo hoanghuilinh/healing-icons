@@ -45,7 +45,7 @@
 - Hai vật chạm nhau: vật bị chạm phản ứng đúng lúc chạm.
 
 - Lấy đà phải nhỏ hơn động tác chính (`user`). Trước khi viết, so ý với mọi icon đã làm: "nhún rồi nhảy" rất dễ lặp.
-- Hình đều (sao 5 cánh) được kết thúc ở một bước lặp, khai `deu`; không nhảy góc giữa chừng.
+- Hình đều (sao 5 cánh) được kết thúc ở một bước lặp, khai `deu: 72` ở bộ phận để rê chuột lại nối theo góc gần nhất; không nhảy góc giữa chừng.
 
 **Rà soát** (các lần mình đã bỏ sót, Linh phải hỏi lại 4 lần)
 - Bỏ bước tra công thức nên 4 trên 5 ý phải làm lại.
@@ -55,3 +55,4 @@
 - Chưa đối chiếu từng con số với `pixilui/drawing.md` nên lệch 4 chỗ (co quá 0,8, quay nửa vòng, đường cong, mốc 60%). Từ nay làm theo `doi-chieu.md`.
 - Soát độc lập lượt 1 tìm ra 2 lỗi nặng mà mình không thấy: bánh răng văng khỏi trục khi rê chuột lại (lỗi bộ máy, đã sửa bằng `mixPose`), phong bì Fill thành khối đen.
 - Soát lần hai thấy mái `house` lệch tường khi rê chuột lại (0,79 đơn vị): các bộ phận nối dáng xong khác thời điểm. Đã cho dùng chung một mốc (`blendEnd`) và chung tâm khi cả khối nghiêng.
+- Soát độc lập lượt 2 (3 lần): `calendar` nét mảnh, `star` văng 0,5 đơn vị khi rê chuột lại ở nửa sau. Lệnh kiểm cũ chỉ thử 9 thời điểm ở 24 px nên sót; nay 19 thời điểm ở 40 px. Sửa nhịp sau khi soát thì phải soát lại.

@@ -2,7 +2,7 @@
 // website (motion-keyframes.ts) và gói @healing-icons/react (icon-component.ts) dùng chung.
 // Mỗi phần tử con của <svg> nhận một animation đã gộp gốc (root) rồi bộ phận (part); preset draw vẽ lại từng nét.
 // Chạy lại khi đang chạy dở: không nhảy về đầu, mà nối mượt từ dáng hiện tại vào lượt mới (BLEND ms).
-import { loopSpec, pauseOf, planFor, samplePlan, simplify, transformsOf, num, type KeyframeSpec, type Plan, type Sample } from "./motion-core.ts";
+import { loopSpec, pauseOf, planFor, samplePlan, simplify, transformsOf, num, type KeyframeSpec, type PartSpec, type Plan, type Sample } from "./motion-core.ts";
 
 const BLEND = 120;
 /** Mốc nối xong chung cho mọi bộ phận: khung 60 hình/giây đầu tiên từ BLEND trở đi. */
@@ -40,6 +40,14 @@ export function mixPose(from: string, to: string, w: number, [cx, cy]: [number, 
   }
   const x = mix(A.a * cx + A.c * cy + A.e, B.a * cx + B.c * cy + B.e), y = mix(A.b * cx + A.d * cy + A.f, B.b * cx + B.d * cy + B.f);
   return `matrix(${[...l, x - l[0] * cx - l[2] * cy, y - l[1] * cx - l[3] * cy].map((v) => +v.toFixed(5)).join()})`;
+}
+/** Hình đều (PartSpec.deu): lùi dáng cũ về bước lặp gần dáng mới nhất, mắt không thấy khác, để không quay ngược cả một bước. */
+function nearest(from: string, to: string, p: PartSpec | undefined) {
+  const deu = +((p?.deu as string) ?? 0), m = /^vb (-?[\d.]+) (-?[\d.]+)$/.exec(p?.o ?? "");
+  if (!deu || !m) return from;
+  const A = new DOMMatrix(from), B = new DOMMatrix(to), goc = (x: DOMMatrix) => (Math.atan2(x.b - x.c, x.a + x.d) * 180) / Math.PI;
+  const M = A.translate(+m[1], +m[2]).rotate(deu * Math.round((goc(B) - goc(A)) / deu)).translate(-m[1], -m[2]);
+  return `matrix(${[M.a, M.b, M.c, M.d, M.e, M.f].map((v) => +v.toFixed(5)).join()})`;
 }
 /** Tâm để nối dáng: gốc của thứ quay nhiều hơn, bộ phận hay cả icon (các nét rời cùng quay theo icon thì chung một tâm), cuối cùng là tâm hình. */
 function pivotOf(el: SVGElement, spec: KeyframeSpec): [number, number] {
@@ -122,6 +130,7 @@ export function playKeyframes(svg: SVGSVGElement, spec: KeyframeSpec, iterations
       const T = blendEnd(spec.dur), rest = frames.filter((f) => (f.offset as number) * spec.dur > T + 0.6);
       if (moc) rest.unshift(moc);
       const keys = Object.keys(frames[0]).filter((k) => k !== "offset");
+      if (rest[0]?.transform) from.transform = nearest(from.transform as string, rest[0].transform as string, spec.parts?.[el.getAttribute("data-part") ?? ""]);
       const dau: Keyframe[] = [{ offset: 0, ...Object.fromEntries(keys.map((k) => [k, from[k]])) }];
       const toi = rest[0];
       if (toi?.transform && from.transform !== toi.transform) {

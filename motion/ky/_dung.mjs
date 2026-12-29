@@ -10,7 +10,7 @@ export const track = (key, s, dur) => {
 };
 /** bp: { tên: { o: "x y", up?: "tên", r: "...", sy: "..." } }; root viết như một bộ phận. */
 export const spec = (dur, { root, ...bp }) => {
-  const f = ({ o, up, ...k }) => ({ o: `vb ${o}`, ...(up ? { up } : {}), ...Object.fromEntries(Object.entries(k).map(([a, s]) => [a, track(a, s, dur)])) });
+  const f = ({ o, up, deu, ...k }) => ({ o: `vb ${o}`, ...(deu ? { deu: `${deu}` } : {}), ...(up ? { up } : {}), ...Object.fromEntries(Object.entries(k).map(([a, s]) => [a, track(a, s, dur)])) });
   return { dur, kind: "ky", ...(root ? { root: f(root) } : {}), parts: Object.fromEntries(Object.entries(bp).map(([n, p]) => [n, f(p)])) };
 };
 const NET = 'fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"';

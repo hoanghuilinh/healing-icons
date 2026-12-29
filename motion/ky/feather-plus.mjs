@@ -32,14 +32,14 @@ const khoi = (c, khe, goc = `${lien(doan(TUA, Q, 1))}L4.803 12.506`, phai = lien
 const GOCT = `${lien(doan(TUA, Q, 0.8))}L8.508 14.17C7.9 14.15 7.2 14.05 6.865 13.987C6.818 13.979 6.016 13.819 5.206 13.456L4.541 13.126`, PHAIT = "L16.9 4.123C16.611 4.628 16.484 5.478 16.349 6.379C16.264 6.951 16.194 7.548 16.036 8.155L15.304 7.989";
 const KHE = lien(doan(TUA, 0, Q)), KHET = "L15.1 9.838L14.92 9.986C13.875 10.812 10.578 10.563 10.578 10.563C10.578 10.563 11.943 11.526 14.082 11.847C13.698 12.561 13.171 12.999 12.882 13.211", KHED = "L15.1 9.838L14.92 9.986C13.983 10.713 11.823 10.459 11.823 10.459C11.823 10.459 12.549 11.124 14.272 11.473C13.853 12.398 13.253 12.94 12.882 13.211";
 // Mảnh hơn nét thật 0,1 để mép mảng lúc nghỉ không bị vẽ chồng mà đậm lên.
-const che = (c) => mau("d0", doan(TUA, Q, 1), c) + mau("d1", doan(TUA, 0.32, Q), c, 1.4) + mau("d2", doan(TUA2, 0, R), c, 1.4) + mau("ngon", doan(MEP, 0.65, 1), c, 1.4) + cham("d2", tai(doi[1]), c, 0.72) + cham("d1", tai(doi[0]), c, 0.69) + cham("ngon", tai(doi[2]), c, 0.69);
+const che = (c) => mau("d0", doan(TUA, Q, 1), c) + mau("d1", doan(TUA, 0.32, Q), c) + mau("d2", doan(TUA2, 0, R), c) + mau("ngon", doan(MEP, 0.65, 1), c) + cham("d2", tai(doi[1]), c, 0.72) + cham("d1", tai(doi[0]), c, 0.69) + cham("ngon", tai(doi[2]), c, 0.69);
 const NGON = cham("ngon", tai(SONG[3]), 1, 0.75);
 const CONG = "M4.25 1.75V6.75M6.75 4.25H1.75";
 const { doan: [goc, g1, g2, ngon], mep } = uon(900, [
-  [3.75, 16.25, "235G 0, 420O .5, 480G .5, 660G -.3, 820G 0"],
-  [...KHOP[0], "255G 0, 440O 5.5, 490G 5.5, 680G -1.8, 840G 0", "255G 0, 440O .5, 490G .5, 680G 0"],
-  [...KHOP[1], "280G 0, 460O 6, 505G 6, 705G -2.2, 855G 0", "280G 0, 460O .4, 505G .4, 705G 0"],
-  [...KHOP[2], "305G 0, 485O 5, 525G 5, 730G -2.8, 870G 0", "305G 0, 485O .3, 525G .3, 730G 0"],
+  [3.75, 16.25, "235G 0, 420O 3.2, 480G 3.2, 660G -.8, 820G 0"],
+  [...KHOP[0], "255G 0, 440O 4, 490G 4, 680G -1.4, 840G 0", "255G 0, 440O .5, 490G .5, 680G 0"],
+  [...KHOP[1], "280G 0, 460O 4.4, 505G 4.4, 705G -1.7, 855G 0", "280G 0, 460O .4, 505G .4, 705G 0"],
+  [...KHOP[2], "305G 0, 485O 4, 525G 4, 730G -2.1, 870G 0", "305G 0, 485O .3, 525G .3, 730G 0"],
 ]);
 export default {
   y: "Dấu cộng vặn ngược lấy đà rồi xoay bật vào trong, chiếc lông mảnh bị thổi oằn xuống, ngọn quật theo trễ và cong sâu hơn rồi vút lại, đầu bút đứng yên",

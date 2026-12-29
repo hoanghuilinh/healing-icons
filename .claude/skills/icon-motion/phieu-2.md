@@ -6,7 +6,7 @@ Người điều phối chỉ gửi nhóm, thư mục ảnh và điều riêng; 
 1. Đọc `dieu-phoi.md` rồi đọc hết những gì nó yêu cầu (`pixilui/drawing.md`, `doi-chieu.md`, `nhat-ky.md`, `_dung.mjs` và icon mẫu); thêm `nhat-ky-2.md`, luật họ hình ở đầu `dot-100.md`, "Lỗi hay gặp" ở `phien.md`, ý của nhóm trong file `y-dot-*.md`.
 2. Mở file của anh em cùng thân và cùng dấu đã có trong `motion/ky/` (chỉ đọc). Cùng dấu thì cùng động từ và nhịp; cùng thân thì cùng cách phản ứng. Vẫn viết số theo hình thật của từng icon.
 3. Ảnh và script nháp chỉ ghi trong thư mục riêng được giao. Có agent khác đang mở trình duyệt: một lệnh trình duyệt mỗi lúc, chỉ dừng tiến trình do mình mở.
-4. Đo khe hở giữa các phần ở mọi lúc, kể cả lấy đà: dưới 1 đơn vị là dính ở 16 px (trừ khi hình gốc vốn hẹp hơn). Lấy đà nhỏ hơn động tác chính. Dấu tích luôn còn khuỷu, dấu nhân luôn còn chữ X.
+4. Đo khe hở giữa các phần (`NODE_PATH=$(npm root -g) node .claude/skills/icon-motion/khe.cjs <tên,tên>`, Outline, mỗi 10 ms, không tính mặt nạ) ở mọi lúc, kể cả lấy đà: dưới 1 đơn vị là dính ở 16 px (trừ khi hình gốc vốn hẹp hơn). Lấy đà nhỏ hơn động tác chính. Dấu tích luôn còn khuỷu, dấu nhân luôn còn chữ X.
 5. Mỗi icon ít nhất hai lượt sửa. Sau lần sửa cuối, chạy lại `motion:ky` và `khung.cjs`, mở lại ảnh 4 style, `-nho`, `-mau`, `-lai`.
 6. Chỉ tạo hoặc sửa file icon được giao trong `motion/ky/`. Không commit. Không dùng dấu gạch ngang dài. Báo về theo mẫu cuối `dieu-phoi.md`, dưới 350 chữ.
 

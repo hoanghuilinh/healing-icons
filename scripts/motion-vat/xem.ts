@@ -90,7 +90,7 @@ await Promise.all(names.split(",").map(async (n) => {
     if (ink > 1.5) { bad++; console.log(`${n} ${s}: vượt khung ở ${Math.round((k / N) * K.spec.dur)} ms (mực ${ink.toFixed(1)})`); }
   });
   // Rê chuột lại ở 9 thời điểm (cột nhóm 9), xem 8 khung trong 140 ms nối dáng: không khung nào ra ngoài
-  const LAI = Array.from({ length: 19 }, (_, i) => (i + 1) / 20), SAU = [0, 20, 40, 60, 80, 100, 120, 140, 180], OL = 56, LE = 8;
+  const LAI = Array.from({ length: 39 }, (_, i) => (i + 1) / 40), SAU = [20, 45, 70, 90, 110, 140, 180], OL = 56, LE = 8;
   await p.setViewportSize({ width: LAI.length * SAU.length * OL, height: 4 * OL });
   await p.evaluate(async ({ K, STYLES, LAI, SAU, OL, LE }: { K: { spec: KeyframeSpec; ve: Record<string, string> }; STYLES: string[]; LAI: number[]; SAU: number[]; OL: number; LE: number }) => {
     const { playKeyframes } = await import("/motion-runtime.js" as string) as typeof import("../../src/lib/motion-runtime.ts");

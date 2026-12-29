@@ -12,9 +12,9 @@ export default {
   spec: spec(800, {
     root: { o: "1 9", tx: "180O .7, 210L .7, 360O -.74, 430L -.74, 640G 0", r: "180O 1.5, 210L 1.5, 360O -3, 430L -3, 640G .6, 760G 0" },
     than: { o: "7 9", s: "0L 1" },
-    // Ống kính sát mép 18: lắng ở chỗ lùi vào 0,17 (Fill 0,3 rồi 0,2) tới khung cuối, để nét làm tròn của trình duyệt không lem ra ngoài khung.
+    // Ống kính sát mép 18: lắng ở chỗ lùi vào 0,17 (Fill 0,3) tới khung cuối, để nét làm tròn của trình duyệt không lem ra ngoài khung.
     kinh: { o: "12 9", tx: `${kinh} -.17, 798L -.17, 799L 0` },
-    kinhf: { o: "12 9", tx: `${kinh} -.3, 797S -.2, 798L -.2, 799L 0` },
+    kinhf: { o: "12 9", tx: `${kinh} -.3, 798L -.3, 799L 0` },
     den: { o: "4.75 6.75", s: den1 },
     denf: { o: "5 7", s: den1 },
   }, { tron: true }),

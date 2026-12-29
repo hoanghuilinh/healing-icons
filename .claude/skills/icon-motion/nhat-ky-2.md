@@ -89,3 +89,6 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Họ `stack-*`: nhập từ `stack-2-plus.mjs`. Họ `grid-*` ba ô: `veBaO`, `datO` ở `grid-plus.mjs`. Khung đứt bốn góc: `khungBon` ở `square-dashed-download.mjs`. Cửa sổ: `cuaSo`, `chamNhay` ở `window-download.mjs`.
 - Vạch slash trên vật tròn nhỏ (đầu nốt, con ngươi): rút 0,3 đến 0,5 thì đầu vạch dừng trong lòng tròn, đọc ra "@". Rút tối đa mức vạch vẫn cắt trọn, hoặc không rút mà trượt cả vạch dọc thân rồi chém (`music-note-slash`).
 - Gốc đợt 5: vali `suitcase-refresh.mjs`, ví `wallet-check.mjs` và `wallet-2-check.mjs`, túi `bag-user.mjs`, hộp chéo `box-2-check.mjs`, loa `volume-plus.mjs`, nốt `music-note-2-sparkle.mjs`.
+- Vật tụt vào giá (mic) thì nghiêng ra xa nhánh giá bên kia vạch, đừng nghiêng vào: khe nhìn thấy 0,71 thành 1,44 (`microphone-slash`).
+- Mẩu nét ngắn bị vạch chặn thành lỗ tam giác nhỏ thì tách riêng, chỉ dịch 0,3 để lỗ không khép (`microphone-2-slash`).
+- Gốc: thẻ `credit-card-heart.mjs` (`batThe`, `the`), ống nghe `phone-check.mjs` (`veNghe`, `hichNghe`).

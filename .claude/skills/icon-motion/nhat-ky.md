@@ -59,3 +59,5 @@
 - Linh trả lượt 2 lần đầu: "vẫn cần sửa, đã dùng 100% drawing.md chưa?". Lý do thật: tự nghĩ ý khác PixilUI, chậm hơn họ 100 đến 300 ms, thu nhỏ vật để lấy chỗ. Lấy chỗ bằng cách dời vật về phía còn trống trước (`calendar` hạ 1,1), đừng thu nhỏ. Thời lượng hợp là 700 đến 900 ms.
 - Đừng khoét nét viền (outline) bằng hình khác: nét mỏng thành sợi rồi đứt, hai đầu nhọn. Khoét chỉ dùng cho mảng đặc.
 - Lệnh kiểm "đạt" không bắt được: nét bị cắt mỏng, hai mảng dính thành khối dày, vệt mờ khi rê chuột lại. Phải phóng to từng khung ở cả 4 style.
+- `camera` nghiêng 8 độ cần dời ngang .5 để vai máy không chạm mép trái.
+- `khung.cjs` báo `envelope` fill mực 24 đến 49/255 lúc 632 ms: vệt kết xuất khi nắp gần dẹt, hình thật còn cách khung 0,9 đơn vị. Có báo thì phóng to xem trước khi sửa.

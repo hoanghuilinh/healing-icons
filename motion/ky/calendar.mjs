@@ -11,9 +11,9 @@ const ngay = Object.fromEntries(NGAY.map(([x, y], i) => { const a = 200 + i * 60
 export default {
   y: "Hai vòng treo nhấc lên rồi sập xuống, các ngày lần lượt bật ra trên tờ lịch, rồi thu lại theo thứ tự",
   spec: spec(960, {
-    root: { o: "9 16.5", ty: "120G 1.1, 300G 1.1, 420O -.15, 540G 0", sy: "310G 1, 390O .97, 540G 1" },
+    root: { o: "9 16.5", ty: "120G 1.1, 320G 1.1, 430O -.15, 540G 0", sy: "320G 1, 400O .97, 540G 1" },
     v1: { o: "5.75 3.25", ty: "60G 0, 180O -1.35, 210G -1.35, 300F .1, 390G 0" },
-    v2: { o: "12.25 3.25", ty: "120G 0, 240O -1.35, 270G -1.35, 360F .1, 450G 0" },
+    v2: { o: "12.25 3.25", ty: "120G 0, 240O -1.3, 270G -1.3, 350F .1, 450G 0" },
     ...ngay,
   }),
   ve: {

@@ -1,0 +1,25 @@
+# Năm icon Linh duyệt làm chuẩn (29/12/2026). Không sửa số khi chưa hỏi.
+trash 980 can=0 lid=1,2 | Nắp thùng rác bật mở rồi sập xuống, thùng nhún và lún theo
+  can 9,17: sy .8@15.3O .84@33.7G .84@57G .76@70.4F 1@100P; sx 1.05@15.3O .98@33.7G 1@57G 1.08@70.4F 1@100P
+  lid 15.25,4.75: ty 2.45@15.3O 1.96@33.7G 1.96@57G 2.94@70.4F 0@100P; r -1@11.2O 20@36.7O 18@57G 0@70.4F 1.5@80.6P 0@92G
+bell 1100 body=0 clapper=1 | Chuông bị giật lệch, đung đưa tắt dần, quả lắc gõ trễ sang bên kia
+  root 9,1: s .84@12.7O .86@56G 1@95G
+  body 9,1.6: r -8@13.6O 14@31G -11@49G 6@66G -2.5@82G 0@98G
+  clapper 9,1.6: r -3@18O 3@30G 25@39G -20@58G 11@75G -4@89G 0@100G
+lock 960 body=2 shackle=0 keyhole=1 | Lỗ khoá vặn 90 độ, càng bật mở rồi sập lại, thân lún theo
+  root 9,17: sy .88@14.6O .95@34.4G .95@58G .86@69.8F 1@100P; sx 1.05@14.6O .95@34.4G .95@58G 1.07@69.8F 1@100P
+  body c: r 0@50
+  shackle 12.25,8.25: r 0@20 27@44.8P 25@58G 0@69.8F
+  keyhole 9,12.25: r 0@6 90@28G 90@58G 0@79G
+folder 980 front=1 back=0 | Mặt trước ngả ra, tấm lưng nhô lên, đóng sập rồi cả thư mục nén và bật
+  root 9,16.5: sy 1@66.3 .9@73.5F 1@100P; sx 1@66.3 1.05@73.5F 1@100P
+  @fill-duo mat=0 lung=1
+  mat 9,16: sy 1.04@13.3O .84@40.8O .86@59G 1.02@71.4F 1@86.7G; k 2@13.3O -5@40.8O -4@59G 0@71.4F
+  lung 9,2: ty 0@13.3 -.8@40.8O -.7@59G 0@71.4F; sy 1@13.3 1.62@40.8O 1.56@59G 1@71.4F
+  front 9,16: sy 1.05@13.3O .7@40.8O .73@59G 1.03@71.4F 1@86.7G; k 2@13.3O -9@40.8O -7.5@59G 0@71.4F
+  back 9,2: ty 0@13.3 -.9@40.8O -.8@59G 0@71.4F; sy 1@13.3 1.16@40.8O 1.13@59G 1@71.4F
+download 980 base=0 arrow=1,2 | Mũi tên co lại lấy đà, lao xuống khay rồi dừng gấp, khay lún
+  @fill all=0,1
+  all 9,16.5: sy .84@18.4O 1.03@33.7F .8@43.9O 1@77.6P; sx 1.03@18.4O .98@33.7F 1.05@43.9O 1@77.6P
+  arrow 9,.5: sy .74@18.4O 1.02@33.7F .98@43.9O .92@65G 1@87.8G; ty 0@18.4 1.9@33.7F 2.1@43.9O 0@67.3O
+  base 9,16.5: sy 1.04@18.4O 1@32.7F .8@43.9O 1@77.6P; sx .97@18.4O 1@32.7F 1.05@43.9O 1@77.6P

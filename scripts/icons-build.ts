@@ -26,6 +26,7 @@ import { attr, bboxOf, parseSvgBody, serialize, setAttr, strokedShapes } from ".
 import { lottieOf } from "../src/lib/motion-lottie.ts";
 import { animationCss, type ExportEl } from "../src/lib/motion-css.ts";
 import { resolveSpec } from "../src/lib/motion-presets.ts";
+import { tagAtoms } from "./lib/atoms.ts";
 import type { KeyframeSpec } from "../src/lib/motion-core.ts";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
@@ -78,6 +79,18 @@ function tagParts(source: string, style: string, name: string, file: string) {
   return source.replace(SHAPE_RE, (m) => `${m} data-part="${parts[i++]}"`);
 }
 
+// Icon viết theo "vật tự làm việc của nó" (motion/vat/*.txt, npm run motion:vat): gán bộ phận theo từng mảng của hình đã
+// tối ưu, tách mảng rời khi cần (scripts/lib/atoms.ts). Thay cho partMap ở trên.
+const vatMaps = readJson<Record<string, Record<string, (string | null)[]>>>("motion/vat-map.json", {});
+function tagVat(body: string, style: string, name: string, file: string) {
+  const parts = vatMaps[name]?.[style];
+  if (!parts) return body;
+  const kids = tagAtoms(parseSvgBody(body), parts);
+  if (kids) return serialize(kids);
+  issues.push({ level: "error", file: rel(file), message: "Hình đã đổi, số mảng không khớp motion/vat-map.json: chạy lại npm run motion:vat" });
+  return body;
+}
+
 const listDirs = (dir: string) =>
   readdirSync(dir).filter((d) => !d.startsWith(".") && statSync(path.join(dir, d)).isDirectory());
 
@@ -118,7 +131,8 @@ for (const style of STYLES) {
       seen.set(name, category);
       let body: string;
       try {
-        body = optimizeSvg(tagParts(readFileSync(file, "utf8"), style, name, file), name, file);
+        const raw = readFileSync(file, "utf8");
+        body = vatMaps[name] ? tagVat(optimizeSvg(raw, name, file), style, name, file) : optimizeSvg(tagParts(raw, style, name, file), name, file);
       } catch (err) {
         issues.push({ level: "error", file: rel(file), message: `Không đọc được SVG: ${(err as Error).message}` });
         continue;
@@ -190,7 +204,7 @@ const kfDir = path.join(ROOT, "motion/keyframes");
 const readKf = (f: string) => (existsSync(path.join(kfDir, f)) ? JSON.parse(readFileSync(path.join(kfDir, f), "utf8")) : {});
 // inward.json: icon vẽ chạm mép khung (rộng đủ 18), chỉ được chuyển động vào trong (nhấn xuống), ghi bởi tay sau motion:clip --fit.
 const keyframes: Record<string, unknown> = {};
-for (const f of ["auto.json", "custom.json", "inward.json", "springs.json", "remade.json"]) {
+for (const f of ["auto.json", "custom.json", "inward.json", "springs.json", "remade.json", "vat.json"]) {
   for (const [n, v] of Object.entries(readKf(f) as Record<string, KeyframeSpec>)) {
     // Spec chỉ cho vài style (trường styles): style còn lại dùng keyframe thấp hơn (nếu có) hoặc preset.
     const lower = keyframes[n] as KeyframeSpec | undefined;
@@ -200,7 +214,7 @@ for (const f of ["auto.json", "custom.json", "inward.json", "springs.json", "rem
 for (const n of Object.keys(keyframes)) if (!icons.has(n)) delete keyframes[n];
 // Hệ số thu biên độ để chuyển động không ra khỏi khung (npm run motion:clip -- --fit ghi motion/fit.json), đi kèm dữ liệu dưới khoá "__fit".
 const fits: Record<string, number> = existsSync(path.join(ROOT, "motion/fit.json")) ? JSON.parse(readFileSync(path.join(ROOT, "motion/fit.json"), "utf8")) : {};
-for (const n of Object.keys(fits)) if (!icons.has(n)) delete fits[n];
+for (const n of Object.keys(fits)) if (!icons.has(n) || vatMaps[n]) delete fits[n]; // vat.json đã tự nằm trong khung
 keyframes.__fit = fits;
 // Easing lò xo viết "spring:<tên>" trong nguồn, đổi thành "s<bounce>" theo motion/springs.json.
 const springs: Record<string, number> = JSON.parse(readFileSync(path.join(ROOT, "motion/springs.json"), "utf8"));

@@ -1,0 +1,192 @@
+apple 980 body=0 leaf=1 | Táo rơi xuống đất, nảy khẽ, lá quật theo trễ hơn
+  body b: hop 1.6 16 50
+  leaf bl: ty 0@16 -1.6@33O 0@50F; r 14@16G -26@36O 22@56S -10@74S 4@88S
+  all b: hop 1.6 16 50
+bike-delivery 1050 back=1 front=0 frame=3,6 box=2,4,5 | Xe giao hàng lùi lấy đà, vọt lên, thùng hàng xóc nảy phía sau
+  back c: tx .7@16G -1@40F -.8@52 0@84G
+  front c: tx .7@16G -1@40F -.8@52 0@84G; ty 0@34 -.8@46O 0@58F
+  frame bl: tx .7@16G -1@40F -.8@52 0@84G; r 2@16 -5@44O 0@60F
+  box br: tx .5@18G -1@42F -.8@54 0@86G; ty .3@16 -1.8@48O 0@62F .3@70 0@82; r -8@48O 0@62F
+  all c: dash 1.4 0 42; r 3@18G -7@44O 0@62F
+bottle 1000 body=2 label=0 neck=1 | Chai nghiêng rót một hơi rồi dựng lại, nhãn trượt trễ
+  body b: r -5@14G 22@40G 19@56 -4@76G 0@92S
+  label body>c: tx .4@28G -.4@52 .2@72 0@90S
+  neck body>c: theo
+  all b: r -5@14G 22@40G 19@56 -4@76G 0@92S
+bottle-champagne 1100 bottle=0,1,2 glass=3,4,5 | Chai chúi sang mời rượu, ly giật mình nảy lên đón
+  bottle bl: r -4@14G 13@36F 9@50 -2@72G 0@88S
+  glass b: ty 0@34 -1.4@46O 0@60F; r 0@34 9@44O -6@60S 3@76S; sy 1@60 .92@66O 1@84G
+bottle-water 1020 bottle=0,1,2,3 glass=4,5 | Chai nước ghé sang rót, cốc lún xuống khi nước đầy
+  bottle bl: r -4@16G 9@40G 7@56 0@78G
+  glass b: sy 1@36 .9@46O 1.05@64G 1@82S; sx 1@36 1.05@46O .98@64G 1@82S
+bottle-wine 1080 bottle=0,1,2 glass=3,4,5 | Ly vang nghiêng cụng vào chai, chai rung nhẹ
+  bottle b: r 0@38 -5@46O 3@60S -1.5@74S
+  glass b: tx .5@18G -1.1@38F 0@66G; r 10@18G -14@38F 5@60S -2@78S
+bowl-food 1000 bowl=1 left=0 right=2 | Bát bị xốc lên, thức ăn tung khỏi miệng bát rồi rơi lại
+  bowl b: ty .5@14G -1.4@30O 0@46F; sy 1@46 .88@54O 1@74G
+  left b: ty .5@14 -2.6@40O 0@64F .4@72 0@86; r -30@42O 0@64F
+  right b: ty .5@14 -2@36O 0@58F .4@66 0@82; r 14@38O 0@58F
+  all b: hop 1.8 14 48
+burger 980 bun=3,1,2 patty=0 base=4 | Bánh kẹp tách lớp, nhân bay giữa rồi ập xuống nén chặt
+  bun b: ty .8@14G -1.6@34O -1.5@46 .9@62F 0@82S; r -5@40 0@60F
+  patty c: ty .3@14 -.3@34O .5@62F 0@82S; sx 1.05@34 .94@62F 1@84S
+  base t: sy .9@14G 1@34 .8@66F 1@86S; sx 1.05@66F 1@86S
+burger-2 1020 bun=2,0,1 mid=5,4 base=3 | Nắp bánh nhấc nghiêng cho xem nhân rồi đậy phịch xuống
+  bun br: ty .5@14G -1.2@36O -1@50 0@64F .4@72 0@86; r -3@14 13@36O 10@50 0@64F
+  mid c: ty 0@30 -.5@42O .5@66F 0@84G; sx 1@62 1.04@69O 1@86G
+  base b: sy 1@62 .82@70O 1@90G; sx 1@62 1.05@70O 1@90G
+burger-slash 1000 bun=4,2 filling=0,1 base=3,5 slash=6 | Vạch cấm chém xuống, hai nửa bánh dạt ra rồi khép lại
+  slash c: draw 18 46
+  bun br: tx 0@36 -.7@50O 0@76G; ty 0@36 -.7@50O 0@76G; r 0@36 -6@50O 0@76G
+  filling c: tx 0@38 -.3@52O 0@76G; sx 1@38 .94@50O 1@76G
+  base tl: tx 0@36 .7@50O 0@76G; ty 0@36 .7@50O 0@76G
+cake 1050 cake=2,3 candle=0 flame=1 | Bánh nhún, ngọn nến bị thổi rạp rồi bùng lại
+  cake b: sy .9@14G 1.04@32O .98@50S 1@66S; sx 1.03@14G .98@32O 1@50S
+  candle b: ty 1@14G -.3@32O .1@50 0@66S
+  flame candle>b: k 0@22 22@40O 18@50 -14@66S 6@82S; sy .9@14 .72@40O .75@50 1.15@66O 1@84S
+candy 980 wing=0 tail=1 ball=2,3,4 | Viên kẹo bị xoắn hai đầu, giấy gói bung lại
+  ball c: r -10@18G 34@44O -10@64S 4@80S; s .94@18G 1@44O
+  wing bl: r 22@20G -26@44O 9@64S -3@80S; s .8@20G 1.06@44O 1@64S
+  tail tr: r 22@20G -26@44O 9@64S -3@80S; s .8@20G 1.06@44O 1@64S
+  all c: turn 360 16 62
+champagne-glasses 1100 left=0,1,2 right=3,4,5 sparks*=7,6,8 | Hai ly ngả ra lấy đà, cụng vào nhau, tia bắn lên
+  left bl: r -9@18G 9@38F -4@54O 2@70S; tx -.2@18G .5@38F -.2@54O 0@74S
+  right br: r 9@18G -9@38F 4@54O -2@70S; tx .2@18G -.5@38F .2@54O 0@74S
+  sparks b: s 1@8 0@22F 0@38 1.25@54O 1@74S; step 4
+chef-hat 980 hat=2,3 band=0,1 | Mũ đầu bếp bị ấn xẹp rồi phồng căng trở lại
+  hat 9,16: sy .8@22G 1.09@44O .97@62S 1.01@78S; sx 1.05@22G .96@44O 1.02@62S 1@78S
+  band 9,16: sy .8@22G 1.09@44O .97@62S 1.01@78S; sx 1.05@22G .96@44O 1.02@62S 1@78S; ty .2@22 0@44
+  all b: sy .8@22G 1.09@44O .97@62S 1.01@78S; sx 1.05@22G .96@44O 1.02@62S 1@78S
+coffee 1100 cup=0 handle=2 steam*=3,4 saucer=1 | Tách nhấc lên nhấp một ngụm rồi đặt xuống đĩa, khói uốn lên
+  cup b: ty -1@24O -1@40 0@54F; r -9@28O -7@40 0@54F; sy 1@54 .92@60O 1@78G
+  handle cup>l: theo
+  saucer c: ty 0@54 .5@60O 0@76G; sx 1@54 1.05@60O 1@76G
+  steam b: s 0@20F 0@54 1.1@80O 1@94S; k 0@54 14@70 -8@84S; step 5
+cookie 1000 bite=0 chips*=1,2,3,4,5 | Bánh quy bị cắn, giật mình, vụn socola nảy lần lượt
+  bite c: r -8@14G 12@36O -5@56S 2@74S; s .95@14G 1.02@36O 1@56S
+  chips c: s 1@14 .3@28F 1.4@50O 1@74S; r 0@14 40@50O 0@74S; step 5
+  all c: r -14@16G 24@40O -9@60S 4@78S
+cup-togo 980 lid=0,1 cup=2,3,4 | Nắp cốc bật hé cho hơi thoát rồi ấn chặt xuống
+  lid br: ty .4@14G -1@34O -.9@48 .2@62F 0@78S; r -2@14 11@34O 8@48 0@62F
+  cup b: sy .95@14G 1@34 1@60 .9@68O 1@88G; sx 1.02@14G 1@34 1@60 1.04@68O 1@88G
+  all b: hop 1.4 16 56
+cutlery-slash 1000 knife=0,5 fork=1,2,3,4 slash=6 | Dao dĩa bị vạch cấm chém, ngả sang hai bên
+  slash c: draw 18 46
+  knife b: r 4@18G 0@34 -8@48O 0@78G
+  fork b: r -4@18G 0@34 8@48O 0@78G
+diet 1080 page=0 bullets*=1,3,5 lines*=2,4 apple=6,7 | Từng mục được viết ra, quả táo rơi vào góc
+  page tl: r -1.5@14G 1@50 0@70S
+  bullets c: s 1@6 0@16F 1.2@44O 1@60S; step 8
+  lines l: sx 1@6 0@16F 1@56O; step 10
+  apple b: hop 2 30 66
+diet-calendar 1060 cal=0,3 rings*=1,2 apple=4,5 | Vòng lịch nhấc lên, quả táo nhảy vào ngày hôm nay
+  cal t: r -2@16G 1@36 0@54S; sy 1@60 .97@68O 1@84G
+  rings b: ty -.8@28O 0@50F; sy 1.15@28O 1@50F; step 8
+  apple b: hop 2.2 28 62
+drink-slash 1000 bottle=0,1,2 slash=3 | Chai lảo đảo rồi bị gạch chéo, đứng im
+  bottle b: r -10@16G 8@32S -5@50O 2@66S
+  slash c: draw 26 58
+egg 980 shell=0 shine=1 | Trứng lắc lư như con lật đật rồi đứng yên
+  shell b: swing 15
+  shine b: swing 15; tx .3@30 -.3@50 0@80
+  all b: swing 15
+eggs 1020 front=0,1 back=2 | Quả trước lăn lắc, quả sau bị huých nghiêng ra
+  front b: r 9@16G -13@36F 7@56S -3@74S
+  back bl: r 0@34 12@48O -5@66S 2@82S
+food-delivery-bag 1000 bag=4 handle=3 fork=0,1,2 | Túi được nhấc bằng quai, đu nhẹ, dĩa bên trong lắc trễ
+  handle b: sy 1.35@26O 1.2@46 .9@66F 1@84S
+  bag t: ty -.5@28O -.4@46 0@62F; r 4@30G -4@48S 0@62F; sy 1@62 .93@70O 1@88G
+  fork 9,5: ty -.5@30O -.4@48 0@64F; r 11@36G -9@54S 5@70S
+  all t: ty -.7@28O -.5@46 0@62F; r 5@30G -5@48S 0@62F
+food-delivery-box 1040 box=0,4 lid=1 steam*=2,3 | Hộp cơm hé nắp, hơi nóng bốc lên cuộn cuộn
+  lid br: r -2@14G 9@36O 7@54 0@68F; ty -.5@36 0@68F
+  box b: sy 1@66 .9@74O 1@92G; sx 1@66 1.03@74O 1@92G
+  steam b: s 1@8 0@22F 1.15@56O 1@78S; k 0@22 16@42 -12@64S 4@82S; step 6
+food-delivery-time 1080 clock=1 hands=2 cutlery=0,3,4,5 | Kim giờ quay vùn vụt, dao dĩa nhấp nhổm chờ ăn
+  clock c: r -6@16G 4@60 0@76S
+  hands 7.25,7.25: turn 360 16 60
+  cutlery b: hop 1.6 44 74
+food-order 1000 bag=2 handle=0 cup=1,3 | Túi đồ ăn được đặt phịch xuống, ly nước bên cạnh nảy lên
+  bag b: ty -1.6@28O 0@46F; sy 1@46 .88@53O 1@74G; sx 1@46 1.04@53O 1@74G
+  handle b: ty -2@28O 0@48F .7@56 0@76G; sy 1.2@30O .8@54F 1@76G
+  cup b: ty 0@46 -1.5@58O 0@74F; r 0@46 8@60O 0@74F -2@84
+food-scale 1000 pan=0,2 body=1 needle=3 | Đĩa cân bị ấn xuống, kim quay rồi rung về mức
+  pan c: ty 1.5@24F -.5@44S .3@60S 0@78S
+  body b: sy .95@28F 1.01@46S 1@64S
+  needle 9,12.5: r 95@34O -25@52S 14@68S -6@82S
+  all b: sy .86@24F 1.05@44S .98@60S 1@78S
+fork 960 handle=0 mid=1 head=2 | Dĩa xiên phập xuống miếng ăn rồi nhấc lên
+  root 9,17: ty -1.4@20G .6@40F -.4@58O 0@80S; r -8@20G 3@40F 0@62S
+  mid b: sy 1@38 .8@46O 1@66S
+glass 980 cup=1 water=0 | Mực nước trong ly sóng sánh khi ly lắc nhẹ
+  cup b: r -6@18G 6@40S -3@60S 1@78S
+  water c: r 13@20G -15@43S 9@62S -4@80S; ty -.5@30 .4@50 0@80
+  all b: r -9@18G 9@40S -5@60S 2@78S
+glass-juice 1020 glass=1 straw=2 fruit=3 leaf=0 | Ống hút khuấy trong ly, quả cam bên cạnh nhún theo
+  glass b: sy .96@16G 1@34; r 0@16 -2@34 2@54S 0@74S
+  straw 6.5,15: r -7@20G 7@42S -4@62S 2@80S
+  fruit b: sy 1@28 .9@40G 1.05@56O 1@74S
+  leaf bl: r 0@28 -20@44O 14@62S -5@80S
+hot-drink 1100 cup=2,4 saucer=3 steam*=0,1 | Khói lượn lên khỏi tách, tách khẽ xoay trên đĩa
+  cup b: r 0@6 -5@24G 5@46S -2@64S
+  saucer c: r 0@8 2@28 -2@50S 0@70S; sx 1@20 1.03@40 1@66S
+  steam b: s 1@4 0@18F 1.15@56O 1@78S; k 0@18 18@38 -14@62S 5@82S; step 7
+knife-fork 1000 knife=0,1 fork=2,3,4 | Dao dĩa bắt chéo gõ vào nhau rồi đứng thẳng lại
+  knife b: r -5@18G 13@40F -4@58O 0@78S; tx 0@18 .5@40F 0@60
+  fork b: r 5@18G -13@40F 4@58O 0@78S; tx 0@18 -.5@40F 0@60
+knife-spoon 1000 knife=0,3 spoon=1,2 | Dao nhún xuống cắt, thìa múc lên nối nhịp
+  knife b: ty -1.2@18G .4@34F 0@52S; r -5@18G 2@34F 0@52S
+  spoon b: r 0@30 -10@46G 14@64O -3@82S; ty 0@46 -.8@60O 0@78F
+mortar-pestle 1020 bowl=1 pestle=0 | Chày nhấc lên giã mạnh hai nhát, cối lún theo
+  pestle 7.5,9.5: ty -1.5@18G .9@32F -.9@48O .7@62F 0@82S; tx .8@18G -.4@32F .5@48O -.3@62F 0@82S
+  bowl b: sy 1@32 .9@38O 1@50G 1@62 .92@68O 1@88G; sx 1@32 1.04@38O 1@50G 1@62 1.03@68O 1@88G
+mug 960 body=1 handle=0 | Cốc giơ lên cụng cạn, quai kéo cả cốc nghiêng
+  body br: r -6@16G 15@40F 11@52 -3@72G 0@88S; ty -.8@40 0@72G
+  handle body>c: theo
+  all br: r -6@16G 15@40F 11@52 -3@72G 0@88S; ty -.8@40 0@72G
+mug-2 1040 cup=1,4 handle=0 steam*=2,3 | Hai làn khói phụt lên đuổi nhau, cốc phồng nhẹ vì nóng
+  cup b: sy .94@18G 1.03@42O 1@62S; sx 1.03@18G .98@42O 1@62S
+  handle l: sx .9@20G 1.12@44O 1@64S
+  steam b: ty 0@8 -1.2@22O 1.2@23L -.3@54O 0@74S; s 1@8 0@22F 0@26 1.2@54O 1@74S; step 8
+orange 1000 fruit=4 dots=1,2,3 leaf=0 | Quả cam lăn một vòng tại chỗ, lá phất theo
+  fruit b: sy .93@16G 1.03@40O 1@60S
+  dots 9.8,11: turn 360 16 66
+  leaf bl: r 24@20G -30@44O 14@62S -5@80S; ty .6@16G -.2@40O 0@60S
+person-delivery 1060 head=2,5 body=0,1 bag=3,4 | Người giao hàng chúi tới trao túi, túi đu đưa
+  head 5,8: r -6@18G 12@40O 8@54 0@74G; tx -.3@18 .5@40O 0@74G
+  body b: k 4@18G -8@40O -5@54 0@74G
+  bag t: tx 0@22 .5@44O 0@70G; ty 0@22 -.9@42O 0@64F; r 0@22 -14@44O 10@62S -4@80S
+pizza 1020 whole=0,1,2,3,4 slice=5,6 | Miếng pizza được kéo ra, phô mai kéo sợi, rồi khớp lại
+  slice bl: tx -.3@14G .7@36O .6@52 0@68F; ty .3@14G -.7@36O -.6@52 0@68F; r 7@38O 0@68F
+  whole c: r 0@14 -7@36O -5@52 2@72F 0@90S
+  all c: r -10@16G 28@46O -6@68S 0@86S
+pizza-cutter 960 wheel=0 handle=3,1 guard=2 | Dao lăn tới cắt bánh, bánh xe quay tít
+  @fill handle=0,1
+  handle bl: r -7@18G 12@42F 8@54 0@74G
+  guard handle>c: theo
+  wheel 5,12.8: turn 360 18 60
+pizza-slice 1020 slice=3 crust=2 olive=1 dot=0 | Miếng pizza đung đưa như được cầm, nhân trượt nhẹ
+  slice t: r -7@16G 14@36S -9@55S 5@72S -2@88S
+  crust slice>c: theo
+  olive slice>c: tx .3@20 -.6@42S .4@60S 0@84S
+  dot slice>c: tx .3@24 -.6@46S .4@64S 0@88S
+pizza-slice-2 1040 slice=3 crust=2 olive=1 dot=0 | Phô mai chảy kéo dài xuống rồi co phắt lại
+  slice t: sy .95@16G 1.12@46O 1.1@54 .96@66F 1.02@80S; sx 1.02@16 .96@46O 1.02@66F 1@80S
+  crust slice>c: theo
+  olive slice>c: ty 0@30 .4@52 -.2@68F 0@84S
+  dot slice>c: ty 0@26 .3@48 -.3@64F 0@82S
+restaurant-menu 1040 cover=1,0,3,4 spine=2 | Bìa thực đơn mở ra rồi khép lại
+  cover l: sx 1.03@14G .55@40O .6@52 1.04@74G 1@90S; k 0@14 0@52
+  spine c: tx .2@14 -.5@40O -.4@52 0@74G; sy 1@66 .92@74O 1@90G
+scooter-delivery 1050 wheels*=1,0 frame=2 box=3,4 lamp=5 | Xe máy lùi, bốc đầu vọt lên, thùng hàng nảy phía sau
+  frame bl: tx .8@16G -.7@42F -.5@54 0@80G; r 2@16 -7@42O 0@60F
+  lamp frame>c: s 1@36 1.15@44O 1@60G
+  box frame>br: ty 0@46 -.9@56O 0@70F; r 0@46 -6@56O 0@70F
+  wheels c: tx .8@16G -.7@42F -.5@54 0@80G; sy 1@56 .92@63O 1@80G
+spoon 960 bowl=1 handle=0 | Thìa cúi múc một muỗng rồi hất lên
+  root b: r -10@20G 20@44O 16@54 -4@74G 0@90S; ty 0@20 .5@38 -.4@54 0@74
+wine-glass 1040 glass=1 wine=0 stem=2,3 | Rượu sóng sánh khi ly được lắc tròn
+  glass 9,17: r -8@18G 9@38S -6@57S 3@75S
+  stem glass>c: theo
+  wine glass>c: r 14@22G -18@43S 11@62S -4@80S; sx .92@22 .9@43 1@80
+  all b: r -9@18G 10@38S -7@57S 3@75S

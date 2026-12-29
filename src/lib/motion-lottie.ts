@@ -30,7 +30,7 @@ const styleProp = (n: XNode, k: string) => new RegExp(`(?:^|;)\\s*${k}\\s*:\\s*(
 const prop = (n: XNode, k: string) => styleProp(n, k) ?? attr(n, k);
 
 // ---------- hình ----------
-type Bez = { v: Num2[]; i: Num2[]; o: Num2[]; c: boolean };
+export type Bez = { v: Num2[]; i: Num2[]; o: Num2[]; c: boolean };
 const nums = (s: string) => (s.match(/-?(?:\d*\.\d+|\d+\.?)(?:e[-+]?\d+)?/gi) ?? []).map(Number);
 
 function arcToCubics(x1: number, y1: number, rx: number, ry: number, phi: number, fa: number, fs: number, x2: number, y2: number): number[][] {
@@ -71,7 +71,7 @@ function arcToCubics(x1: number, y1: number, rx: number, ry: number, phi: number
 }
 
 /** d của SVG thành các đường bezier của Lottie (mỗi đường con một đường). */
-function pathBeziers(d: string): Bez[] {
+export function pathBeziers(d: string): Bez[] {
   const out: Bez[] = [];
   let cur: Bez | null = null;
   let x = 0, y = 0, sx = 0, sy = 0, lcx = 0, lcy = 0, lqx = 0, lqy = 0, prev = "";
@@ -250,7 +250,7 @@ function trOf(n: XNode) {
   const t = attr(n, "transform");
   let p: Num2 = [0, 0], r = 0, s: Num2 = [100, 100];
   if (t) {
-    // ghép ma trận rồi tách ra vị trí, xoay, co giãn (bộ icon không có skew)
+    // ghép ma trận rồi tách ra vị trí, xoay, co giãn (hình tĩnh của bộ icon không có skew)
     let m = [1, 0, 0, 1, 0, 0];
     const mul = (a: number[], b: number[]) => [a[0] * b[0] + a[2] * b[1], a[1] * b[0] + a[3] * b[1], a[0] * b[2] + a[2] * b[3], a[1] * b[2] + a[3] * b[3], a[0] * b[4] + a[2] * b[5] + a[4], a[1] * b[4] + a[3] * b[5] + a[5]];
     for (const [, fn, args] of t.matchAll(/(\w+)\s*\(([^)]*)\)/g)) {
@@ -393,7 +393,7 @@ function animated(times: number[], vals: number[][], tol: number) {
 const TOL = { p: 0.005, s: 0.15, r: 0.15, o: 0.5, trim: 0.2 };
 const toFrame = (ms: number) => (ms / 1000) * FR;
 
-function ks(o: Num2 | null, samples: Sample[], key: "root" | "part", lag: number, opacity: boolean) {
+function ks(o: Num2 | null, samples: Sample[], key: "root" | "up" | "part", lag: number, opacity: boolean) {
   const times = samples.map((s) => toFrame(s.t + lag));
   const vs = samples.map((s) => s[key]);
   const has = o && vs[0]?.length;
@@ -403,6 +403,8 @@ function ks(o: Num2 | null, samples: Sample[], key: "root" | "part", lag: number
     p: has ? animated(times, vs.map((v) => [ox + v[1], oy + v[2], 0]), TOL.p) : st([ox, oy, 0]),
     s: has ? animated(times, vs.map((v) => [v[3] * 100, v[4] * 100, 100]), TOL.s) : st([100, 100, 100]),
     r: has ? animated(times, vs.map((v) => [v[0]]), TOL.r) : st(0),
+    // Nghiêng xiên: lottie-web áp skewFromAxis(-sk, sa) giữa co giãn và xoay, trùng thứ tự rotate, skewX, scale của web.
+    ...(has && vs.some((v) => Math.abs(v[5]) > 1e-4) ? { sk: animated(times, vs.map((v) => [-v[5]]), TOL.r), sa: st(0) } : {}),
     o: opacity ? animated(times, samples.map((s) => [(s.op ?? 1) * 100]), TOL.o) : st(100),
   };
 }
@@ -459,6 +461,18 @@ export function lottieOf(body: string, spec: KeyframeSpec, opts: { name: string;
         roots.set(rootKey, parent);
         nulls.push({ ...base, ty: 3, ind: parent, parent: 1, nm: `motion ${roots.size}`, ks: rootKs });
       }
+    }
+    // Bộ phận mang (up): thêm một null layer dưới null gốc.
+    const upKs = plan?.upO ? ks(plan.upO, samples, "up", lag, false) : null;
+    const upKey = upKs ? `${parent}|${JSON.stringify(upKs)}` : "";
+    if (upKs && upKey.includes('"a":1')) {
+      let ind = roots.get(upKey) ?? 0;
+      if (!ind) {
+        ind = next++;
+        nulls.push({ ...base, ty: 3, ind, parent, nm: `carrier ${roots.size + 1}`, ks: upKs });
+        roots.set(upKey, ind);
+      }
+      parent = ind;
     }
     layers.push({ ...base, ty: 4, ind: next++, parent, nm: attr(n, "data-part") ?? `layer ${k + 1}`, ks: plan ? ks(plan.partO, samples, "part", lag, plan.op) : ks(null, [], "part", 0, false), shapes: [g], bm: 0 });
   });

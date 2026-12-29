@@ -9,9 +9,11 @@
 //                  khoảng cách hai mốc quyết định. Nguồn viết "spring:<tên>", build đổi theo motion/springs.json.
 
 export type Track = [number, number, string | null][];
-/** o: gốc biến đổi, "vb x y" (toạ độ viewBox) hoặc "fb x% y%" (hộp của chính phần tử). */
+/** up: tên bộ phận mang bộ phận này (lỗ khoá trên thân, nhãn trên chai): đi theo mọi biến đổi của nó rồi mới tới động tác riêng. Một cấp.
+ * o: gốc biến đổi, "vb x y" (toạ độ viewBox) hoặc "fb x% y%" (hộp của chính phần tử). */
 export type PartSpec = { o: string; [track: string]: Track | string };
 /** lag2: lớp color-2 chạy trễ (preset); draw: vẽ lại mọi nét bằng track d của root (preset). */
+const META = (k: string) => k === "o" || k === "up";
 export type KeyframeSpec = {
   dur: number;
   src?: string;
@@ -129,15 +131,18 @@ export type State = {
   sy: number;
   d: number | null;
   op: number | null;
+  /** nghiêng xiên theo trục x (độ), như skewX */
+  k: number;
 };
-/** Cộng dồn các track: r*, tx*, ty* cộng; s, s2* nhân hai trục; sx*, sy* nhân một trục; d, op lấy thẳng. */
+/** Cộng dồn các track: r*, tx*, ty*, k* cộng; s, s2* nhân hai trục; sx*, sy* nhân một trục; d, op lấy thẳng. */
 export function stateAt(spec: PartSpec, t: number): State {
-  const s: State = { r: 0, tx: 0, ty: 0, sx: 1, sy: 1, d: null, op: null };
+  const s: State = { r: 0, tx: 0, ty: 0, sx: 1, sy: 1, d: null, op: null, k: 0 };
   for (const [key, tr] of Object.entries(spec)) {
-    if (key === "o") continue;
+    if (META(key)) continue;
     const v = value(tr as Track, t);
     if (key === "op") s.op = v;
     else if (key === "d") s.d = v;
+    else if (key.startsWith("k")) s.k += v;
     else if (key.startsWith("r")) s.r += v;
     else if (key.startsWith("tx")) s.tx += v;
     else if (key.startsWith("ty")) s.ty += v;
@@ -165,9 +170,11 @@ export type ElInfo = {
 export type Plan = {
   root?: PartSpec;
   part?: PartSpec;
+  up?: PartSpec;
   lag: number;
   rootO: [number, number] | null;
   partO: [number, number] | null;
+  upO: [number, number] | null;
   /** root có track biến đổi hình (không chỉ d / op) */
   rootTf: boolean;
   /** d của chính phần tử (bộ phận) hay của mọi nét bên trong (preset draw) */
@@ -205,24 +212,27 @@ export function planFor(spec: KeyframeSpec, el: ElInfo): Plan | null {
         : undefined;
   const root = spec.root;
   if (!root && !part) return null;
+  const up = typeof part?.up === "string" ? spec.parts?.[part.up] : undefined;
   const lag = (isTint && part) || (spec.lag2 && el.color2) ? LAG : 0;
   const reveal = !!part && "d" in part && el.stroked === false;
   // Hiện dần quanh tâm của chính phần tử nếu bộ phận không có biến đổi nào khác.
   const partOrigin =
-    reveal && Object.keys(part!).every((k) => k === "o" || k === "d")
+    reveal && Object.keys(part!).every((k) => META(k) || k === "d")
       ? "fb 50 50"
       : part?.o;
   return {
     root,
     part,
+    up,
     lag,
     rootO: root ? originOf(root.o, el) : null,
     partO: part ? originOf(partOrigin!, el) : null,
+    upO: up ? originOf(up.o, el) : null,
     rootTf:
       !!root && Object.keys(root).some((k) => !["o", "op", "d"].includes(k)),
     dSelf: !!part && "d" in part && !reveal,
     dShapes: !!spec.draw && !!root && "d" in root,
-    op: (!!root && "op" in root) || reveal,
+    op: (!!root && "op" in root) || (!!part && "op" in part) || (!!up && "op" in up) || reveal,
     baseOp: el.opacity ?? 1,
     reveal,
     fit: spec.fit ?? 1,
@@ -232,6 +242,7 @@ export function planFor(spec: KeyframeSpec, el: ElInfo): Plan | null {
 export type Sample = {
   t: number;
   root: number[];
+  up: number[];
   part: number[];
   d: number | null;
   op: number | null;
@@ -256,9 +267,9 @@ const vec = (sp: PartSpec | undefined, t: number, k = 1, fit = 1) => {
     // (góc của hình vuông ra ngoài vòng tròn khung). Nhỏ nhất 0,5 + 0,5 x fit, ở 45° trở lên.
     const d = Math.abs((((s.r % 360) + 540) % 360) - 180);
     const shrink = 1 - 0.5 * (1 - fit) * Math.sin((Math.min(d, 45) * Math.PI) / 90);
-    return [s.r, s.tx * fit, s.ty * fit, (1 + (s.sx - 1) * fit) * k * shrink, (1 + (s.sy - 1) * fit) * k * shrink];
+    return [s.r, s.tx * fit, s.ty * fit, (1 + (s.sx - 1) * fit) * k * shrink, (1 + (s.sy - 1) * fit) * k * shrink, s.k * fit];
   }
-  return [s.r * fit, s.tx * fit, s.ty * fit, (1 + (s.sx - 1) * fit) * k, (1 + (s.sy - 1) * fit) * k];
+  return [s.r * fit, s.tx * fit, s.ty * fit, (1 + (s.sx - 1) * fit) * k, (1 + (s.sy - 1) * fit) * k, s.k * fit];
 };
 /** Phần còn hiện của nét theo d (d > 0 ẩn từ cuối, d < 0 ẩn từ đầu). */
 const shown = (d: number) => Math.max(0, 1 - Math.abs(d));
@@ -266,10 +277,10 @@ const shown = (d: number) => Math.max(0, 1 - Math.abs(d));
 /** Lấy mẫu 60 khung/giây cộng đúng các mốc keyframe, trong [0, dur] (chưa tính trễ). */
 export function samplePlan(plan: Plan, dur: number): Sample[] {
   const n = Math.max(2, Math.round((dur / 1000) * FPS));
-  const keys = [plan.root, plan.part].flatMap((sp) =>
+  const keys = [plan.root, plan.up, plan.part].flatMap((sp) =>
     sp
       ? Object.entries(sp).flatMap(([k, tr]) =>
-          k === "o" ? [] : (tr as Track).map(([ms]) => ms),
+          META(k) ? [] : (tr as Track).map(([ms]) => ms),
         )
       : [],
   );
@@ -286,6 +297,7 @@ export function samplePlan(plan: Plan, dur: number): Sample[] {
     return {
       t,
       root: plan.rootTf ? vec(plan.root, t, 1, plan.fit) : [],
+      up: vec(plan.up, t, 1, plan.fit),
       part: vec(plan.part, t, plan.reveal ? 0.6 + 0.4 * f : 1, plan.fit),
       // d nhân 1,01: lúc ẩn hẳn, đoạn nét nằm trọn trước điểm đầu nên đầu nét bo tròn không hiện thành chấm.
       d: plan.dSelf
@@ -294,14 +306,14 @@ export function samplePlan(plan: Plan, dur: number): Sample[] {
           ? (stateAt(plan.root!, t).d ?? 0) * 1.01
           : null,
       op: plan.op
-        ? (plan.root ? (stateAt(plan.root, t).op ?? 1) : 1) * f * plan.baseOp
+        ? (plan.root ? (stateAt(plan.root, t).op ?? 1) : 1) * (plan.part ? (stateAt(plan.part, t).op ?? 1) : 1) * (plan.up ? (stateAt(plan.up, t).op ?? 1) : 1) * f * plan.baseOp
         : null,
     };
   });
 }
 
 const TOL = { t: 0.01, r: 0.3, s: 0.003, d: 0.004, op: 0.01 };
-const tolOf = [TOL.r, TOL.t, TOL.t, TOL.s, TOL.s];
+const tolOf = [TOL.r, TOL.t, TOL.t, TOL.s, TOL.s, TOL.r];
 function straight(fr: Sample[], i: number, j: number) {
   const a = fr[i],
     b = fr[j];
@@ -312,6 +324,8 @@ function straight(fr: Sample[], i: number, j: number) {
       Math.abs(x + (y - x) * u - z) > tol;
     for (let n = 0; n < a.root.length; n++)
       if (off(a.root[n], b.root[n], c.root[n], tolOf[n])) return false;
+    for (let n = 0; n < a.up.length; n++)
+      if (off(a.up[n], b.up[n], c.up[n], tolOf[n])) return false;
     for (let n = 0; n < a.part.length; n++)
       if (off(a.part[n], b.part[n], c.part[n], tolOf[n])) return false;
     if (a.d !== null && off(a.d, b.d!, c.d!, TOL.d)) return false;
@@ -333,43 +347,47 @@ export function simplify(fr: Sample[]) {
 }
 
 export const num = (n: number) => String(+n.toFixed(3));
-/** Hàm nào thay đổi trong cả lượt: [r, tx/ty, sx, sy] của root và của bộ phận. Hàm đứng yên ở giá trị gốc thì bỏ. */
-type Mask = { r: boolean; t: boolean; s: boolean; sxy: boolean };
+/** Hàm nào thay đổi trong cả lượt: [r, tx, ty, sx, sy, k] của root và của bộ phận. Hàm đứng yên ở giá trị gốc thì bỏ. */
+type Mask = { r: boolean; t: boolean; s: boolean; sxy: boolean; k: boolean };
 function maskOf(vs: number[][]): Mask {
-  const m: Mask = { r: false, t: false, s: false, sxy: false };
+  const m: Mask = { r: false, t: false, s: false, sxy: false, k: false };
   for (const v of vs) {
     if (!v.length) continue;
     if (Math.abs(v[0]) > 1e-4) m.r = true;
     if (Math.abs(v[1]) > 1e-4 || Math.abs(v[2]) > 1e-4) m.t = true;
     if (Math.abs(v[3] - 1) > 1e-4 || Math.abs(v[4] - 1) > 1e-4) m.s = true;
     if (Math.abs(v[3] - v[4]) > 1e-4) m.sxy = true;
+    if (Math.abs(v[5]) > 1e-4) m.k = true;
   }
   return m;
 }
 const fnList = (v: number[], [ox, oy]: [number, number], m: Mask) => {
-  if (!m.r && !m.t && !m.s) return "";
+  if (!m.r && !m.t && !m.s && !m.k) return "";
   const f: string[] = [];
-  const pivot = m.r || m.s;
+  const pivot = m.r || m.s || m.k;
   if (pivot || m.t)
     f.push(
       `translate(${num((pivot ? ox : 0) + v[1])}px,${num((pivot ? oy : 0) + v[2])}px)`,
     );
   if (m.r) f.push(`rotate(${num(v[0])}deg)`);
+  if (m.k) f.push(`skewX(${num(v[5])}deg)`);
   if (m.s)
     f.push(m.sxy ? `scale(${num(v[3])},${num(v[4])})` : `scale(${num(v[3])})`);
   if (pivot) f.push(`translate(${num(-ox)}px,${num(-oy)}px)`);
   return f.join(" ");
 };
 /**
- * Transform của từng khung: root rồi bộ phận. Mọi khung cùng một danh sách hàm (trình duyệt nội suy từng hàm,
+ * Transform của từng khung: root, bộ phận mang (up), rồi bộ phận. Mọi khung cùng một danh sách hàm (trình duyệt nội suy từng hàm,
  * không qua ma trận), chỉ giữ hàm có thay đổi để file gọn.
  */
 export function transformsOf(plan: Plan, samples: Sample[]) {
   const mr = maskOf(samples.map((s) => s.root)),
+    mu = maskOf(samples.map((s) => s.up)),
     mp = maskOf(samples.map((s) => s.part));
   return samples.map((s) =>
     [
       s.root.length && plan.rootO ? fnList(s.root, plan.rootO, mr) : "",
+      s.up.length && plan.upO ? fnList(s.up, plan.upO, mu) : "",
       s.part.length && plan.partO ? fnList(s.part, plan.partO, mp) : "",
     ]
       .filter(Boolean)

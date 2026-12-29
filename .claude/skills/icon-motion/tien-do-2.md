@@ -37,7 +37,8 @@ Trạng thái: giao (agent đang làm) > viết > soát > sửa > xong. Quy trì
 | 5/1 | suitcase-refresh, suitcase-search, suitcase-settings, suitcase-shield, suitcase-sparkle | viết, điều phối đã xem, đang soát | thân chung `vali`, `chao` ở suitcase-refresh.mjs; khe refresh 0,98 lúc 650 ms |
 | 5/2 | suitcase-star, suitcase-user, wallet-2-check, wallet-2-key, wallet-check | giao | |
 | 5/20 | clapperboard-play, cloud-play, dark-mode-sparkle, eye-sparkle, film-play | viết, điều phối đã xem, đang soát | film-play yếu ở 16 px; eye-sparkle nhập mí từ eye.mjs |
-| 5/19 | volume-plus, volume-xmark, bolt-lightning-slash, camera-sparkle, circle-plus-minus | giao | |
+| 5/19 | volume-plus, volume-xmark, bolt-lightning-slash, camera-sparkle, circle-plus-minus | viết, điều phối đã xem, chờ soát | thân loa chung `loa`, `mieng` ở volume-plus.mjs |
+| 5/18 | music-note-2-sparkle, music-note-slash, music-note-sparkle, music-plus, volume-minus | giao | |
 
 Đợt 3 đã xong đủ 100 icon. Ý đợt 5 ở `y-dot-5.md`, giao tiếp ngay khi có chỗ trống.
 

@@ -23,6 +23,7 @@ Mỗi agent nhận 5 icon kèm ý (đợt đang làm: `dot-100.md`, đọc cả 
 1. Đọc 4 SVG, tách bộ phận thật của vật, viết `motion/ky/<tên>.mjs` (có dòng `y` một câu tiếng Việt).
 2. `npm run -s motion:ky -- <tên,tên> <thư mục ảnh, đường dẫn tuyệt đối>`: phải in "đạt". Tối đa 5 icon mỗi lần.
 3. `NODE_PATH=$(npm root -g) node --no-warnings scripts/motion-vat/khung.cjs <tên,tên>`: mọi style "trong khung".
+   Rồi `giat.cjs <tên,tên>` (cùng cách gọi): in cú giật ở 3 ms đầu và 3 ms cuối so với hình nghỉ. Cột "cuối" từ 0,25 đơn vị trở lên là phải sửa; 0,2 trở xuống là mức giữ mép đã chấp nhận. Cột "đầu" lớn là do cử động thật khởi hành nhanh thì được. Nguyên nhân hay gặp: nét vẽ bằng `d` trên cung dài bị Chromium vẽ hụt, chữa bằng cách chẻ cung thành khúc 10 độ trở xuống.
 4. Mở ảnh và nhìn từng khung: `<tên>.png`, `-nho`, `-mau`, `-lai`. Phóng to lúc nghi ngờ bằng `NODE_PATH=$(npm root -g) node --no-warnings scripts/motion-vat/phong.cjs <tên> <ms,ms,...> <ảnh.png>`.
 5. Nói ra chỗ yếu nhất của icon, sửa, chạy lại 2 đến 4. Ít nhất hai lượt cho mỗi icon.
 

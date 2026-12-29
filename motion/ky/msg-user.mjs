@@ -14,7 +14,7 @@ export default {
   y: "Người nhỏ cúi đầu xẹp vai rồi ngẩng phắt lên, vai vươn theo, hích bong bóng tròn lăn quanh tâm, đuôi quất theo, lăn trả một lần rồi cùng yên",
   spec: spec(880, {
     dau: { o: "14.5 11.5", ty: "160G 1.15, 210G 1.15, 390G -1.35, 450G -1.35, 620O .1, 760G 0", tx: "160G -.4, 210G -.4, 390G 0" },
-    vai: { o: "14.5 18", tx: "2L -.12, 878L -.12, 879L 0", ty: "2L -.2, 210L -.2, 340G -.5, 490L -.5, 660G -.2, 878L -.2, 879L 0", sy: "160G .88, 210G .88, 390G 1.07, 450G 1.07, 620O .98, 760G 1", sx: "210G 1, 360G .86, 490G .86, 660G 1" },
+    vai: { o: "14.5 18", tx: "2L -.12, 878L -.12, 879L 0", ty: "2L -.2, 210L -.2, 340G -.5, 490L -.5, 660G -.2, 770L -.2, 860G -.12, 878L -.12, 879L 0", sy: "160G .88, 210G .88, 390G 1.07, 450G 1.07, 620O .98, 760G 1", sx: "210G 1, 360G .86, 490G .86, 660G 1" },
     // Đuôi lúc quất xuống sát đáy khung, nhấc thêm 0,1 so với mẫu.
     than: { ...lanThan(265), ty: "265G 0, 415O -.25, 465G -.25, 645G 0" },
   }, { tron: true }),

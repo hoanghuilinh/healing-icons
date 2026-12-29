@@ -12,9 +12,9 @@ export default {
   y: "Khiên thu lùi ngả ra sau rồi giơ phắt lên chắn và dừng gấp, bàn tay phía sau bị thúc bật ngửa quanh cổ tay, các ngón quật theo trễ hơn, rồi khiên hạ về, bàn tay dựng thẳng lại",
   spec: spec(DUR, {
     khien: { ...gioKhien(DUR, 14, 10.75, T, { to: 1.04 }), tx: `190L 0, ${T}F -.3, 510L -.3, 690G 0`, ty: `2L -.13, 150O .5, 190L .5, ${T}F -.45, ${T + 95}O -1, 510L -1, 690G -.13, 780L -.13, ${DUR - 4}G -.11, ${DUR - 1}L 0` },
-    ho: { o: "14 14", s: `190L 1, ${T}F .92, ${T + 95}O .9, 510L .9, 690G 1`, tx: `190L 0, ${T}F -.3, 510L -.3, 690G 0`, ty: `190L 0, ${T}F -.45, ${T + 95}O -1, 510L -1, 690G 0` },
+    ho: { o: "14 14", s: `190L 1, ${T}F .92, ${T + 95}O .9, 510L .9, 690G .95, 790G .96, 860G 1`, tx: `190L 0, ${T}F -.3, 510L -.3, 690G 0`, ty: `190L 0, ${T}F -.45, ${T + 95}O -1, 510L -1, 690G 0` },
     // Ngón tay mềm: lúc bàn tay vừa bật thì đầu ngón còn ở lại (k âm), rồi quật qua (k dương).
-    tay: { o: "8.5 17", r: `${T}L 0, ${T + 100}O -7.5, 515L -7.5, 700G 1.6, 820G 0`, k: `${T}L 0, ${T + 45}O -2.4, ${T + 150}S 2.4, 515S 0, 610S 2, 740S -1, 850S 0`, tx: `${T}L 0, ${T + 100}O .45, 515L .45, 700G 0` },
+    tay: { o: "8.5 17", r: `${T}L 0, ${T + 100}O -7.5, 515L -7.5, 700G .8, 820G 0`, k: `${T}L 0, ${T + 45}O -2, ${T + 160}S 1.6, 560S 1.6, 790S 0`, tx: `${T}L 0, ${T + 100}O .45, 515L .45, 700G 0` },
   }, { tron: true }),
   ve: {
     outline: tay(1) + veKhien(14, 10.75, 2),

@@ -10,7 +10,8 @@ export default {
   y: "Hai chấm nảy lần lượt như đang gõ, con dấu tích nhấc lên rồi đóng mạnh xuống, nét tích vẽ dài ra, ô mật khẩu gật xuống một cái như nói đúng rồi, hai chấm rơi theo sau",
   spec: spec(DUR, {
     khung: { o: "1.75 13.25", r: `${T}L 0, ${T + 100}O 4.5, ${T + 125}L 4.5, ${T + 280}G -.9, ${T + 420}G 0`, ty: `${T}L 0, ${T + 100}O .45, ${T + 125}L .45, ${T + 280}G 0` },
-    ...goCham([5.5, 9], { tu: 5, tre: 90, them: roi }),
+    // Hai bản Duo: chấm phải ngồi sát khoảng hở, nên hai chấm né sang trái từ lúc con dấu nhấc tới khi ô về chỗ.
+    ...goCham([5.5, 9], { tu: 5, tre: 90, them: (i) => ({ ...roi(i), tx: `120L 0, 275G ${i ? -0.5 : -0.2}, 560L ${i ? -0.5 : -0.2}, 760G 0` }) }),
     // Mép phải mặt dấu chạm đúng 18: lúc động giữ lùi vào 0,12.
     dau: { o: "14 13", s: `120O .94, 270G .9, 295L .9, ${T}F .97, ${T + 55}O .92, ${T + 210}G 1`, tx: `3L -.12, 780L -.12, 875G -.1, 879L 0`, ty: `120O .1, 270G -1.1, 295L -1.1, ${T}F .5, ${T + 100}O .95, ${T + 125}L .95, ${T + 280}G -.1, ${T + 420}G 0`, r: `120O 6, 270G -20, 295L -20, ${T}F 0` },
     tich: { o: "13.6 13.2", up: "dau", d: `285L 0, 365G .16, ${T + 5}L .16, ${T + 140}O 0`, s: `${T}L 1, ${T + 140}O 1.18, ${T + 300}G 1` },

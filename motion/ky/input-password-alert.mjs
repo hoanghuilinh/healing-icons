@@ -33,11 +33,12 @@ export default {
     ...goCham([5.5, 9], { tu: 5, tre: 90, them: xo }),
     ...goCham([4.5, 8], { tu: 5, tre: 90, them: (i) => xo(i, 0.35), ten: "d" }),
     dau: bien,
-    than2: { o: "13 17", up: "dau", ty: `150O -1, 225L -1, ${T}F 0`, s: `150O .84, 225L .84, ${T}F 1` },
+    // Thân dấu than rút cao hơn chấm, để khe giữa hai phần không hẹp lại lúc lấy đà.
+    ...Object.fromEntries([["than2", -0.72], ["cham2", -0.5]].map(([n, y]) => [n, { o: "13 17", up: "dau", ty: `150O ${y}, 225L ${y}, ${T}F 0`, s: `150O .88, 225L .88, ${T}F 1` }])),
   }, { tron: true }),
   ve: (() => {
     const o = oNhap({ y: Y, x: X, chamD: [4.5, 8], nen: den("dau", TAM + "Z"), ho: den("dau", TAMT, 'stroke="#000" stroke-width="3" stroke-linejoin="round"') });
-    const net3 = (c) => net("dau", TAM, c) + net("than2", THAN, c) + mang("than2", CHAM, c), dac = (c) => khoet(netDen("than2", THANT) + den("than2", CHAMT), mang("dau", TAMT, c), "t");
+    const net3 = (c) => net("dau", TAM, c) + net("than2", THAN, c) + mang("cham2", CHAM, c), dac = (c) => khoet(netDen("than2", THANT) + den("cham2", CHAMT), mang("dau", TAMT, c), "t");
     return { outline: o.outline + net3(2), "outline-duo": o["outline-duo"] + net3(1), fill: o.fill + dac(2), "fill-duo": o["fill-duo"] + dac(1) };
   })(),
 };

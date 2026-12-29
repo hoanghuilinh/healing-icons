@@ -10,9 +10,9 @@ const DIA = "M13.5 10a4 4 0 1 0 0 8a4 4 0 1 0 0-8", LO = den("dau", "M13.5 8.62a
 const dia = (c) => khoet(netDen("gio", "M13.5 14l1.6191 .665") + netDen("phut", "M13.5 14V12.25"), mang("dau", DIA, c), "k");
 const DUR = 960, T = 565, CHAN = 5.25;
 // Đồng hồ cát chòng chành trên hai góc đế: ngả bên nào thì đứng trên góc bên đó, cả vật nhấc lên đúng bằng phần góc kia hụt xuống.
-const NGA = track("r", `${T}L 0, 662O -8, 684L -8, 815G 1.8, 915G 0`, DUR);
+const NGA = track("r", `95L 0, 420G 2, ${T}L 2, 662O -8, 684L -8, 815G 1.2, 915G 0`, DUR);
 export default {
-  y: "Kim đồng hồ vặn ngược lấy đà rồi quét trọn một vòng, kim giờ nhích theo, đúng lúc hết giờ thì mặt đồng hồ giật, đồng hồ cát chồm lên một góc đế như sắp bị lật, rồi ngả về đứng yên",
+  y: "Kim đồng hồ vặn ngược lấy đà rồi quét trọn một vòng, kim giờ nhích theo, đúng lúc hết giờ thì mặt đồng hồ giật, đồng hồ cát ngả dần theo kim rồi chồm lên một góc đế như sắp bị lật, rồi ngả về đứng yên",
   // Hình thiếu một góc nên lật nửa vòng không trùng lại: chỉ chồm lên một góc đế.
   spec: spec(DUR, {
     than: khung(DUR, "8.5 16.5", undefined, (t) => { const r = tai(NGA, t); return { r, ty: -CHAN * Math.abs(Math.sin((r * Math.PI) / 180)) }; }),

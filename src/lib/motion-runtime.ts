@@ -5,6 +5,11 @@
 import { loopSpec, pauseOf, planFor, samplePlan, simplify, transformsOf, num, type KeyframeSpec, type Plan, type Sample } from "./motion-core.ts";
 
 const BLEND = 120;
+/** Mốc nối xong chung cho mọi bộ phận: khung 60 hình/giây đầu tiên từ BLEND trở đi. */
+const blendEnd = (dur: number) => {
+  const n = Math.max(2, Math.round((dur / 1000) * 60));
+  return Math.min(dur, (dur * Math.ceil((BLEND * n) / dur)) / n);
+};
 const SHAPES = "path,line,polyline,polygon,rect,circle,ellipse";
 
 /** data-an: chi tiết chỉ hiện trong lúc động (vệt sáng, sóng đập), hình tĩnh để opacity="0"; track op quyết định lúc hiện. */
@@ -36,10 +41,11 @@ export function mixPose(from: string, to: string, w: number, [cx, cy]: [number, 
   const x = mix(A.a * cx + A.c * cy + A.e, B.a * cx + B.c * cy + B.e), y = mix(A.b * cx + A.d * cy + A.f, B.b * cx + B.d * cy + B.f);
   return `matrix(${[...l, x - l[0] * cx - l[2] * cy, y - l[1] * cx - l[3] * cy].map((v) => +v.toFixed(5)).join()})`;
 }
-/** Tâm để nối dáng: gốc xoay của bộ phận, không có thì gốc của cả icon (các nét rời quay chung một tâm), cuối cùng là tâm hình. */
+/** Tâm để nối dáng: gốc của thứ quay nhiều hơn, bộ phận hay cả icon (các nét rời cùng quay theo icon thì chung một tâm), cuối cùng là tâm hình. */
 function pivotOf(el: SVGElement, spec: KeyframeSpec): [number, number] {
   const p = spec.parts?.[el.getAttribute("data-part") ?? ""];
-  const m = /^vb (-?[\d.]+) (-?[\d.]+)$/.exec((p ?? spec.root)?.o ?? "");
+  const quay = (q?: typeof spec.root) => { const r = ((q?.r ?? []) as [number, number, unknown][]).map((x) => x[1]); return r.length ? Math.max(...r) - Math.min(...r) : 0; };
+  const m = /^vb (-?[\d.]+) (-?[\d.]+)$/.exec((p && quay(p) >= quay(spec.root) && (quay(p) || !spec.root) ? p : (spec.root ?? p))?.o ?? "");
   if (m) return [+m[1], +m[2]];
   const b = (el as SVGGraphicsElement).getBBox();
   return [b.x + b.width / 2, b.y + b.height / 2];
@@ -80,7 +86,13 @@ function samplesFor(spec: KeyframeSpec, plan: Plan, part: string | null) {
   if (!m) sampled.set(spec, (m = new Map()));
   const key = `${part ?? ""}|${plan.dShapes}|${plan.baseOp}|${plan.reveal}`;
   let s = m.get(key);
-  if (!s) m.set(key, (s = simplify(samplePlan(plan, spec.dur))));
+  if (!s) {
+    // Giữ thêm khung ở mốc BLEND: khi rê chuột lại, mọi bộ phận nối xong cùng lúc nên không lệch nhau (mái và tường).
+    const all = samplePlan(plan, spec.dur), T = blendEnd(spec.dur), moc = all.find((x) => Math.abs(x.t - T) <= 0.5);
+    s = simplify(all);
+    if (moc && !s.includes(moc)) s = [...s, moc].sort((a, b) => a.t - b.t);
+    m.set(key, s);
+  }
   return s;
 }
 
@@ -109,7 +121,7 @@ export function playKeyframes(svg: SVGSVGElement, spec: KeyframeSpec, iterations
     const from = iterations === 1 ? now.get(el) : undefined; // khung nối mượt chỉ đúng cho một lượt
     if (from) {
       // Bỏ các khung trong BLEND ms đầu, thay bằng dáng hiện tại: trình duyệt nội suy sang lượt mới.
-      const rest = frames.filter((f) => (f.offset as number) * spec.dur >= BLEND);
+      const rest = frames.filter((f) => (f.offset as number) * spec.dur >= blendEnd(spec.dur) - 0.6);
       const keys = Object.keys(frames[0]).filter((k) => k !== "offset");
       const dau: Keyframe[] = [{ offset: 0, ...Object.fromEntries(keys.map((k) => [k, from[k]])) }];
       const toi = rest[0];

@@ -6,8 +6,8 @@ export default {
   spec: spec(1060, {
     than,
     // Fill một màu: nắp là tam giác lật quanh nếp gấp, hạ xuống chạm vai thân, để lộ miệng thư trống. Không lót miệng: một màu sẽ thành khối đặc.
-    napt: { o: "9 4.54", up: "than", sy: "150O .9, 400O -1.4, 500G -1.32, 690F 1, 760O 1.06, 900S 1", ty: "150G 0, 330O 1.95, 590G 1.95, 690F 0" },
-    gapt: { o: "9 4.54", up: "than", sy: "150G 1, 290O 0, 630G 0, 690F 1", ty: "150G 0, 330O 1.95, 590G 1.95, 690F 0" },
+    napt: { o: "9 4.54", up: "than", sy: "150O .9, 400O -1.4, 500G -1.32, 690F 1, 760O 1.06, 900S 1", sx: "150G 1, 330O 1.015, 590G 1.015, 690F 1", ty: "150G 0, 330O 1.66, 590G 1.66, 690F 0" },
+    gapt: { o: "9 4.54", up: "than", sy: "150G 1, 290O 0, 630G 0, 690F 1", ty: "150G 0, 330O 1.66, 590G 1.66, 690F 0" },
     // Fill Duo: nắp rộng nhất ở y 5,25 nên lật quanh đúng chỗ đó, không lòi góc thân.
     napd: { o: "9 5.25", up: "than", sy: "150O .9, 400O -1.12, 500G -1, 690F 1, 760O 1.06, 900S 1" },
     // Nắp lật quanh nếp gấp; mép trên của phong bì hạ xuống nếp gấp để lộ miệng thư.

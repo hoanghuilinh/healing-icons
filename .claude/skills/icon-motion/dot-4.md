@@ -32,4 +32,4 @@
 - `presentation-screen-play`: tam giác lao tới, bảng đung đưa. `presentation-screen-link`: xích giật căng kéo góc bảng.
 
 ## Tiến độ
-- Nhóm 1, 2: đang viết. Tiếp theo: nhóm 3.
+- Nhóm 1 đã viết, chờ soát cùng nhóm 2. Nhóm 2, 3: đang viết. Tiếp theo: nhóm 4.

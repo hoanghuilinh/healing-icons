@@ -92,3 +92,6 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Vật tụt vào giá (mic) thì nghiêng ra xa nhánh giá bên kia vạch, đừng nghiêng vào: khe nhìn thấy 0,71 thành 1,44 (`microphone-slash`).
 - Mẩu nét ngắn bị vạch chặn thành lỗ tam giác nhỏ thì tách riêng, chỉ dịch 0,3 để lỗ không khép (`microphone-2-slash`).
 - Gốc: thẻ `credit-card-heart.mjs` (`batThe`, `the`), ống nghe `phone-check.mjs` (`veNghe`, `hichNghe`).
+- Dấu rời động tác chính lúc vật đang ở đỉnh: giữ dấu nhỏ và cao thêm 20 đến 60 ms cho vật xuống trước, khe khỏi tụt dưới 1 (`box-2-plus`, `box-2-search`).
+- Vạch chém xong rồi hai nửa mới rơi (nửa trên cùng lúc chém xong, nửa dưới trễ 35 ms), không rơi trước (`phone-slash`).
+- Gốc hộp thẳng: `box-check.mjs` (`hopThang`, `batNap`, `TRON`, `DIA`); dấu tròn đừng nhấc quá 0,3 lúc hộp lún.

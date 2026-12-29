@@ -38,13 +38,14 @@ Trạng thái: giao (agent đang làm) > viết > soát > sửa > xong. Quy trì
 | 5/2 | suitcase-star, suitcase-user, wallet-2-check, wallet-2-key, wallet-check | xong | ví chung ở wallet-check.mjs (`vi`, `haMieng`, `dongDau`), wallet-2-check.mjs (`vi2`, `batKhuy`) |
 | 5/20 | clapperboard-play, cloud-play, dark-mode-sparkle, eye-sparkle, film-play | xong | film-play lỗ phim chạy hai bước, ở 16 px chủ yếu đọc nút phát; dark-mode-sparkle có khoảng 117 ms nửa tối ở bên kia; phản ứng phụ xong sau 60% |
 | 5/5 | bag-user, bag-xmark, box-2-check, box-2-clock, box-2-minus | xong | túi chung `tuiXach`, `duTui` ở bag-user.mjs; hộp chéo chung `hopCheo`, `xoHop` ở box-2-check.mjs (nghiêng 4,6 độ, dấu chỉ lên cỡ 0,955 lúc hích); box-2-minus khe 0,93 |
-| 5/6 | box-2-plus, box-2-search, box-alert, box-check, box-clock | viết, điều phối đã xem, chờ soát | hộp thẳng chung `hopThang`, `batNap` ở box-check.mjs; khe 0,87 đến 0,95; box-clock dài 1.180 ms vì chờ kim |
+| 5/6 | box-2-plus, box-2-search, box-alert, box-check, box-clock | xong | hộp thẳng chung `hopThang`, `batNap` ở box-check.mjs (dấu tròn đừng nhấc quá 0,3 lúc hộp lún); box-clock dài 1.180 ms vì chờ kim |
+| 5/7 | box-heart, box-lock, box-minus, box-pin, box-plus | giao | |
 | 5/19 | volume-plus, volume-xmark, bolt-lightning-slash, camera-sparkle, circle-plus-minus | xong | thân loa chung `loa`, `mieng` ở volume-plus.mjs; circle-plus-minus dấu trừ co gần thành chấm ở 16 px khoảng 50 ms |
 | 5/9 | credit-card-heart, credit-card-lock, credit-card-minus, credit-card-pen, credit-card-plus | xong | thẻ chung `batThe`, `the`, `HO_TRON` ở credit-card-heart.mjs (bật 8 độ quanh góc dưới trái); khe 0,97 đến 0,99 ở lock, pen, plus |
 | 5/15 | house-user, office-user, battery-alert, brain-sparkle, connect-plus | viết, điều phối đã xem, chờ soát | battery-alert duo vẽ mảng đầy, lỗ đi theo biển (không dùng nền khoét sẵn), về mép phải ở 2 ms cuối; khe 0,91 |
 | 5/18 | music-note-2-sparkle, music-note-slash, music-note-sparkle, music-plus, volume-minus | xong | music-note-slash: vạch trượt dọc thân rồi chém, không rút ngắn; music-plus khe 0,73 (gốc 0,74) |
 | 5/17 | plug-3-sparkle, plug-sparkle, microphone-2-slash, microphone-slash, music-note-2-plus | xong | dấu `sparkle` ở hai icon plug thật ra là tia sét, dùng động từ `bolt`; hai mic: vạch rút sâu khoảng 200 ms, nửa trên vẫn bị cắt (như bell-slash) |
-| 5/16 | monitor-settings, phone-check, phone-dots, phone-plus, phone-slash | viết, điều phối đã xem, chờ soát | ống nghe chung `veNghe`, `hichNghe` ở phone-check.mjs; phone-dots khe 0,94 tới chấm 1 (nghỉ 1,35) |
+| 5/16 | monitor-settings, phone-check, phone-dots, phone-plus, phone-slash | xong | ống nghe chung `veNghe`, `hichNghe` ở phone-check.mjs; phone-dots khe 0,94 tới chấm 1 (nghỉ 1,35) |
 | 5/3 | wallet-key, bag-alert, bag-check, bag-clock, bag-link | viết, điều phối đã xem, chờ soát | bag-clock 1.140 ms vì chờ kim, motion:ky lúc báo hở sọc lúc không ở Outline Duo 24 px (kết xuất); bag-link khe hai mắt lúc dồn 0,78 |
 | 5/4 | bag-minus, bag-pen, bag-plus, bag-refresh, bag-search | giao | |
 

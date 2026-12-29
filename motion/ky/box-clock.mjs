@@ -5,7 +5,7 @@ import { hopThang, batNap, TRON, DIA } from "./box-check.mjs";
 export default {
   y: "Kim đồng hồ vặn ngược lấy đà rồi quét trọn một vòng, đúng lúc điểm giờ thì mặt đồng hồ giật lên hích thùng lún xuống, hai cánh nắp bật hé rồi sập lại, băng dính vỗ xuống trễ",
   spec: spec(1180, {
-    dau: { o: "14 14", s: "110O .9, 310G .93, 595L .93, 700O .955, 900G .955, 1040G 1", tx: "2L -.14, 1178.6L -.14, 1179.3L 0", ty: "2L -.12, 110O .22, 310G -.1, 595L -.1, 700O -.45, 740G -.45, 870G -.12, 1178.6L -.12, 1179.3L 0" },
+    dau: { o: "14 14", s: "110O .9, 310G .91, 595L .91, 700O .955, 900G .955, 1040G 1", tx: "2L -.14, 1178.6L -.14, 1179.3L 0", ty: "2L -.12, 110O .22, 595L .22, 700O -.28, 740G -.28, 870G -.12, 1178.6L -.12, 1179.3L 0" },
     phut: { o: "14 14", up: "dau", r: "110O -22, 610S 366, 790G 360" },
     gio: { o: "14 14", up: "dau", r: "110G -35, 610S 4, 790G 0" },
     ...batNap(645),

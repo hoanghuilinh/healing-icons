@@ -14,7 +14,7 @@ const chung = { ho: den("kinh", "M13.41 9.11a4.3 4.3 0 1 0 0 8.6a4.3 4.3 0 1 0 0
 export default {
   y: "Kính lúp lượn nửa vòng luồn lên cạnh hộp để tìm, hộp nghiêng nhấc một bên lên cho soi, kính hạ về thì hộp rơi phịch xuống, băng dính trên nắp trượt trễ theo đà",
   spec: spec(920, {
-    kinh: { o: "13.41 13.41", tx: `${moc((v) => v.x)}, 690G -.1, 820G 0`, ty: `${moc((v) => v.y)}, 690O .2, 820G 0`, r: `${moc((v) => v.r)}, 700G -2, 820G 0`, s: "130O .9, 300G .96, 480G .96, 590G 1, 700G .97, 820G 1" },
+    kinh: { o: "13.41 13.41", tx: `${moc((v) => v.x)}, 690G -.1, 820G 0`, ty: `${moc((v) => v.y)}, 690O .2, 820G 0`, r: `${moc((v) => v.r)}, 700G -2, 820G 0`, s: "130O .9, 300G .96, 480G .96, 540L .96, 650G .985, 820G 1" },
     ...XO,
   }, { tron: true }),
   ve: {

@@ -38,7 +38,7 @@ Trạng thái: giao (agent đang làm) > viết > soát > sửa > xong. Quy trì
 | 5/2 | suitcase-star, suitcase-user, wallet-2-check, wallet-2-key, wallet-check | xong | ví chung ở wallet-check.mjs (`vi`, `haMieng`, `dongDau`), wallet-2-check.mjs (`vi2`, `batKhuy`) |
 | 5/20 | clapperboard-play, cloud-play, dark-mode-sparkle, eye-sparkle, film-play | xong | film-play lỗ phim chạy hai bước, ở 16 px chủ yếu đọc nút phát; dark-mode-sparkle có khoảng 117 ms nửa tối ở bên kia; phản ứng phụ xong sau 60% |
 | 5/5 | bag-user, bag-xmark, box-2-check, box-2-clock, box-2-minus | xong | túi chung `tuiXach`, `duTui` ở bag-user.mjs; hộp chéo chung `hopCheo`, `xoHop` ở box-2-check.mjs (nghiêng 4,6 độ, dấu chỉ lên cỡ 0,955 lúc hích); box-2-minus khe 0,93 |
-| 5/6 | box-2-plus, box-2-search, box-alert, box-check, box-clock | giao | |
+| 5/6 | box-2-plus, box-2-search, box-alert, box-check, box-clock | viết, điều phối đã xem, chờ soát | hộp thẳng chung `hopThang`, `batNap` ở box-check.mjs; khe 0,87 đến 0,95; box-clock dài 1.180 ms vì chờ kim |
 | 5/19 | volume-plus, volume-xmark, bolt-lightning-slash, camera-sparkle, circle-plus-minus | xong | thân loa chung `loa`, `mieng` ở volume-plus.mjs; circle-plus-minus dấu trừ co gần thành chấm ở 16 px khoảng 50 ms |
 | 5/9 | credit-card-heart, credit-card-lock, credit-card-minus, credit-card-pen, credit-card-plus | xong | thẻ chung `batThe`, `the`, `HO_TRON` ở credit-card-heart.mjs (bật 8 độ quanh góc dưới trái); khe 0,97 đến 0,99 ở lock, pen, plus |
 | 5/15 | house-user, office-user, battery-alert, brain-sparkle, connect-plus | giao | |

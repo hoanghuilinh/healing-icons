@@ -9,8 +9,8 @@ const theo = (f) => MOC.map(([t, e, a, b]) => `${t}${e} ${f(a, b).toFixed(4)}`).
 export default {
   y: "Dấu trừ co ngắn về giữa rồi kéo dài bật ra, hích nắp hộp hé mở, khay lún xuống rồi bật lại",
   spec: spec(860, {
-    tru: { o: "13.75 4.25", tx: theo((a, b) => b - 16.25), d: theo((a, b) => 1 - (b - a) / DAI), op: "0L 0, .5L 1, 858.8L 1, 859.4L 0" },
-    yen: { o: "13.75 4.25", op: "0L 1, .5L 0, 858.8L 0, 859.4L 1" },
+    tru: { o: "13.75 4.25", tx: theo((a, b) => b - 16.25), d: theo((a, b) => 1 - (b - a) / DAI), op: "0L 0, 1L 1, 858.8L 1, 859.4L 0" },
+    yen: { o: "13.75 4.25", op: "0L 1, 1L 0, 858.8L 0, 859.4L 1" },
     ...hop(340, { lun: 1, nghieng: -11 }),
   }, { tron: true }),
   ve: ghep(than(nap(8.65302), h("yen", YEN) + h("tru", DONG, AN), "M15.25 10.25V7.25"), tru),

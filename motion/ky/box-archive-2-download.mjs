@@ -17,7 +17,7 @@ const net4 = hopD(16.5, 11.25, 0.95, 0.07), duo = hopD(17, 13, 0.8, 0.07);
 const mo4 = (g, tre) => `${T + tre}L 0, ${S + 35 + tre}O ${g}, ${V + 10 + tre}G ${g}, ${V + 150 + tre}F 0`;
 // Lúc mở, mép giữa mỗi cánh ngắn bớt ở đầu dưới, để miệng chữ V thông thoáng chứ không dính thành cục.
 const canh = (o, g, tre) => ({ o, ty: net4.le, r: mo4(g, tre), d: mo4(0.16, tre) }), canhd = (o, g, tre) => ({ o, ty: duo.le, r: mo4(g, tre), ...HIEN });
-const HIEN = { op: "0L 0, .5L 1, 898.8L 1, 899.4L 0" };
+const HIEN = { op: "0L 0, 1L 1, 898.8L 1, 899.4L 0" };
 // Mũi tên rụt đuôi (thân ngắn lại) để nhấc cao hơn trong lòng hộp mà nét không mỏng đi.
 const ten2 = (o, cham, sau, dai) => { const ty = `170O -2, 215G -2, ${T}F ${cham}, ${S}O ${sau}, ${V + 65}G ${sau}, ${V + 205}G -.2, ${V + 310}G 0`; return [{ o, ty }, { o, ty, d: `170O ${1.2 / dai}, 215G ${1.2 / dai}, ${T}F 0` }].map((k) => ({ ...k, ...(k.d ? { d: k.d.replace(/\.(\d{4})\d+/g, ".$1") } : {}) })); };
 const [mui, can] = ten2("9 12.75", 0.85, 1.75, 4.5), [muid, cand] = ten2("9 13", 1, 1.6, 5);
@@ -25,9 +25,9 @@ export default {
   y: "Mũi tên trong hộp rụt lên rồi rơi dộng xuống đáy, hộp lún nặng, hai cánh nắp bật mở ra hai bên rồi đậy sập lại",
   spec: spec(900, {
     mui, can, muid, cand,
-    than: net4.than, trai: canh("2.75 5.25", -22, 0), phai: canh("15.25 5.25", 22, 15),
-    thand: duo.than, traid: canhd("2.5 4", -15.5, 0), phaid: canhd("15.5 4", 15.5, 15),
-    yend: { o: "9 4", op: "0L 1, .5L 0, 898.8L 0, 899.4L 1" },
+    than: net4.than, trai: canh("2.75 5.25", -22, 0), phai: canh("15.25 5.25", 22, 0),
+    thand: duo.than, traid: canhd("2.5 4", -15.5, 0), phaid: canhd("15.5 4", 15.5, 0),
+    yend: { o: "9 4", op: "0L 1, 1L 0, 898.8L 0, 899.4L 1" },
   }, { tron: true }),
   ve: {
     outline: net("trai", TRAI) + net("phai", PHAI) + net("than", THAN) + ten(2),

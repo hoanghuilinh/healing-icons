@@ -33,6 +33,7 @@
 
 ## Tiến độ
 - Nhóm 1 (archive): xong (soát độc lập, đạt cả 5; chỉnh nhẹ `archive-download`, `archive-minus`). Khay dùng chung nằm trong `archive-bookmark.mjs`.
-- Nhóm 3 (clipboard-*, file-alert): đã viết, chờ soát cùng nhóm 4. Bảng dùng chung nằm trong `clipboard-user.mjs`; mẫu dấu `alert` ở `file-alert.mjs`.
-- Nhóm 2 (archive còn lại): đã viết, đang soát cùng nhóm 3.
-- Nhóm 4, 5 (file-*): đang viết. Tiếp theo: nhóm 6.
+- Nhóm 2, 3: xong (soát độc lập; điều phối sửa `box-archive-2-download`, chỉnh nhẹ `clipboard-user`). Bảng dùng chung nằm trong `clipboard-user.mjs`; mẫu dấu `alert` ở `file-alert.mjs`. `clipboard-link` yếu nhất ở 16 px vì khung hết chỗ.
+- Nhóm 4 (file-*): đã viết, đang soát cùng `star-half`, `heart-broken`. Mẫu dấu: `ban` ở `file-ban.mjs`, `bookmark` ở `file-bookmark.mjs`, `cloud` ở `file-cloud.mjs`. `ban` quay nửa vòng, không phải một phần tư, vì vạch chéo phải trùng hướng cũ.
+- Nhóm 5, 6 (file-*): đang viết. Tiếp theo: nhóm 7.
+- Bài học: đổi hình bằng `op` phải cách mốc trước ít nhất 1 ms (`0L 0, 1L 1`). Mốc cách dưới 0,5 ms bị bỏ khi lấy mẫu, nên hai hình mờ chồng nhau tới 16 ms.

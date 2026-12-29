@@ -22,7 +22,7 @@ export const bangDuo = (lo = "", tren = "") => { const h = mang("bang", KHOI, 2,
 
 const DAU = "M9 9a1.5 1.5 0 1 0 0-3a1.5 1.5 0 0 0 0 3Z", VAI = "M11.1011 14H6.899C6.4923 14 6.10852 13.8013 5.87172 13.4683C5.63932 13.1407 5.57871 12.7207 5.70961 12.3453C6.19791 10.943 7.5201 10.0001 9.0001 10.0001C10.4801 10.0001 11.8023 10.943 12.2911 12.3458C12.4215 12.7208 12.3609 13.1407 12.1285 13.4684C11.8917 13.8014 11.5078 14 11.1011 14Z";
 // Khe 0,9 đi theo đầu: lúc cúi, vai khuyết ra theo đầu nên hai mảng không dính thành khối. Lúc nghỉ khe không chạm vai.
-const QUANH = "M6.6 7.5a2.4 2.4 0 0 0 4.8 0z";
+const QUANH = "M6.8 7.5a2.2 2.2 0 0 0 4.4 0z";
 const nguoi = (c) => khoet(den("dau", QUANH), mang("vai", VAI, c), "v") + mang("dau", DAU, c);
 export default {
   y: "Người trong bảng rụt vai cúi đầu rồi ngẩng phắt lên, đầu hất kẹp nảy lên và cả tấm bảng ngả theo",

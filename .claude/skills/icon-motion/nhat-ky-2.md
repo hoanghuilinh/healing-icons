@@ -18,5 +18,19 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - `upload`: ngược của `download`: nén xuống rồi phóng lên, vật giật theo.
 
 ## Ý đã dùng
+| Icon | Động tác |
+|---|---|
+| `msg` | Bong bóng thu về mũi đuôi, bật lên quanh đuôi như vừa gửi |
+| `msgs` | Bong bóng sau rướn lên nói, bong bóng trước thu mình rồi bật nghiêng đáp |
+| `chat-bubble` | Thân há cao, bành thấp theo nhịp nói, đuôi đứng yên; góc và cạnh tách riêng nên nét không đổi độ dày |
+| `msg-writing` | Ba chấm chùng rồi nảy lần lượt, bong bóng chao theo |
+| `phone` | Ống nghe reo hai hồi, có quãng nằm yên ở giữa |
+| `magnifier-plus` / `-minus` | Kính áp vào, dấu cộng xoay bật / kính lùi xa, dấu trừ co rồi kéo |
+| `eye-slash` | Vạch rút lên, chém xuống, mắt sụp rồi mở |
+| `filter` | Miệng phễu há, chỗ phình chạy xuống vòi |
+| `sliders` | Hai núm trượt qua mặt nhau rồi về, thanh giật theo |
 
 ## Bài học
+- Đo cả khe hở giữa hai phần lúc lấy đà, không chỉ lúc đỉnh: khe dưới 1 đơn vị là dính ở 16 px (`msgs`, `msg-writing`).
+- Nét ghép hai nửa chồng nhau làm giữa nét đậm hơn ngay lúc nghỉ (`magnifier-minus`): lúc nghỉ phải là một nét liền.
+- Hai lớp cùng bị khoét quanh một vạch phải khoét cùng độ rộng, nếu không lòi mảnh lưỡi liềm (`eye-slash` Fill Duo).

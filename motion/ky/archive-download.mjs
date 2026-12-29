@@ -9,7 +9,7 @@ const ten = (o, c, s) => ({ o, ty: `180O -1.5, 225G -1.5, ${T}F ${c}, ${T + 90}O
 export default {
   y: "Mũi tên co mình nhấc lên rồi rơi tuột vào khe hộp, khay lún nặng xuống, hai cánh nắp bật hé ra hai bên rồi khép lại",
   spec: spec(900, {
-    ten: ten("9 8.25", 1.25, 2.6), tend: ten("9 9.25", 1.7, 3),
+    ten: ten("9 8.25", 1.25, 2.4), tend: ten("9 9.25", 1.7, 2.8),
     khay, trai: nap, phai: { o: "15.25 10.25", ty: nap.ty, tx: nguoc(nap.tx), r: nguoc(nap.r) },
     traid: napd, phaid: { o: "15.25 11", ty: napd.ty, tx: nguoc(napd.tx), k: nap.r },
   }, { tron: true }),

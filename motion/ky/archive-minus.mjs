@@ -4,7 +4,7 @@ import { nap, hop, than, ghep } from "./archive-bookmark.mjs";
 const DAI = 8, YEN = "M16.25 4.25H11.25", DONG = `M16.25 4.25H${16.25 - DAI}`, tru = (c) => net("yen", YEN, c) + net("tru", DONG, c, AN);
 const h = (p, d, them = "") => `<path data-part="${p}" fill="none" stroke="#000" stroke-width="4.5" stroke-linecap="round" d="${d}" ${them}/>`;
 // [lúc, đường cong, đầu trái, đầu phải]
-const MOC = [[0, "L", 11.25, 16.25], [170, "O", 13.1, 14.4], [215, "G", 13.1, 14.4], [340, "F", 10.12, 16.45], [430, "O", 8.8, 16.85], [475, "G", 8.8, 16.85], [635, "G", 11.6, 16.1], [765, "G", 11.25, 16.25]];
+const MOC = [[0, "L", 11.25, 16.25], [170, "O", 13.1, 14.4], [215, "G", 13.1, 14.4], [340, "F", 10.5, 16.45], [430, "O", 8.8, 16.85], [475, "G", 8.8, 16.85], [635, "G", 11.6, 16.1], [765, "G", 11.25, 16.25]];
 const theo = (f) => MOC.map(([t, e, a, b]) => `${t}${e} ${f(a, b).toFixed(4)}`).join(", ");
 export default {
   y: "Dấu trừ co ngắn về giữa rồi kéo dài bật ra, hích nắp hộp hé mở, khay lún xuống rồi bật lại",

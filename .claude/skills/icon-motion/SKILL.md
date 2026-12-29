@@ -13,13 +13,17 @@ Linh chốt 29/12/2026: áp dụng cách làm này cho toàn bộ icon. Chỗ n�
 
 Làm hàng loạt cho cả bộ đã thử và không đạt: Linh thấy kém 5 icon đầu. Toàn bộ `motion/vat/` là **bản nháp**. Bản chính nằm ở `motion/ky/<tên>.mjs`, tự tay làm từng icon, không giao agent làm hàng loạt, không chép số từ icon khác.
 
-1. Đọc SVG cả 4 style, viết một câu tả vật làm việc của nó.
+1. **Tra trước khi viết**: `y-tuong.json` (theo tên), `ho-vat.md` (theo họ vật), file gốc PixilUI của mẫu gần nhất. Rồi đọc SVG cả 4 style, viết một câu tả vật làm việc của nó. Thử thay vật: nếu câu đó cũng đúng với một icon đã làm thì đổi ý (nhà bật mái giống thùng rác bật nắp: đã bị bỏ).
 2. Tách hình theo bộ phận thật của vật. **Hình lúc nghỉ phải trùng hình gốc**, nhưng cách dựng bên trong được đổi: nhà tách mái và tường; phong bì tách nắp, mép, thân. Bản tô cho hai mảng chồng mép nhau 0,5 đến 1 đơn vị để không hở chỉ.
 3. Dụng cụ ở `motion/ky/_dung.mjs`: `khoet` (mặt nạ, cho lỗ khoá, trục bánh răng, mũi tên khoét), `mo` (nhiều mảng mờ chung một lớp), `AN` (chi tiết chỉ hiện lúc động: vệt sáng, sóng đập), `spec` (mốc theo ms).
-4. `node --experimental-strip-types scripts/motion-vat/xem.ts <tên,tên> <thư mục>`: dải 12 khung x 4 style, kèm đo hình nghỉ và đo vượt khung. Xem từng khung, nói ra chỗ yếu nhất, sửa, xem lại.
+4. `node --experimental-strip-types scripts/motion-vat/xem.ts <tên,tên> <thư mục>`: dải 12 khung x 4 style, kèm đo hình nghỉ và đo vượt khung. Có thêm ảnh `-24` ở cỡ 24 px. Xem từng khung cạnh dải của 5 icon chuẩn, nói ra chỗ yếu nhất, sửa, xem lại: ít nhất hai lượt cho **mỗi** icon.
 5. Đặt cạnh 5 icon chuẩn (trash, bell, lock, folder, download) trên trang so sánh, cỡ lớn và 24 px. Chưa ngang thì làm lại. Chờ Linh duyệt rồi mới sang lượt sau.
 
-Đã rút ra: hai bộ phận chạm nhau thì vật bị chạm phải phản ứng đúng lúc chạm (sóng tới thành tim là tim phồng); chi tiết mờ dần trông bẩn, nên cho nó nhập vào nét rồi tắt; lỗ khoét đi qua mép làm hình như bị teo, nên cho qua thật nhanh.
+Đã rút ra từ lượt 1 (làm hai lần):
+- Không thêm chi tiết để cho sinh động (sóng trong tim, vệt sáng trên kính): vật tự động là đủ.
+- Vật cứng không co cả khối (bánh răng). Muốn nén thì chỉ co đoạn giữa, giữ nguyên mái, nền, góc bo để nét không dày mỏng (nhà: mái, tường, nền).
+- Bánh răng 8 răng: chỉ quay nửa vòng trong khoảng 450 ms; nhanh hơn thì mắt thấy răng đứng yên hoặc chạy ngược.
+- Vật liền khối thì lúc nào cũng liền khối; tách đôi ở giữa động tác trông như hình vỡ.
 
 Chưa làm: đưa `motion/ky/` vào web, gói npm, Animated SVG và Lottie (mỗi hình cần tên mặt nạ riêng).
 

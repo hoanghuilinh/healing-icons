@@ -47,6 +47,10 @@ await Promise.all(names.split(",").map(async (n) => {
   }, { K: { spec: K.spec, ve: K.ve }, goc, STYLES });
   await p.evaluate("ve({px:95,pad:3,at:[0,.08,.16,.25,.34,.42,.5,.58,.65,.72,.82,1]})");
   await p.screenshot({ path: `${out}/${n}.png` });
+  // Cỡ thật 24 px, phóng to 2 lần để đọc: động tác phải nhận ra được ở cỡ này
+  await p.setViewportSize({ width: 12 * 30, height: 4 * 30 });
+  await p.evaluate("ve({px:24,pad:3,at:[0,.08,.16,.25,.34,.42,.5,.58,.65,.72,.82,1]})");
+  await sharp(await p.screenshot()).resize({ width: 720, kernel: "nearest" }).png().toFile(`${out}/${n}-24.png`);
   const px = 54, pad = 18, w = px + 2 * pad;
   await p.setViewportSize({ width: w * (N + 2), height: w * 4 });
   await p.evaluate(`ve({px:${px},pad:${pad},goc:true,at:Array.from({length:${N + 1}},(_,i)=>i/${N})})`);

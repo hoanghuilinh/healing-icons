@@ -27,7 +27,7 @@ await Promise.all(names.split(",").map(async (n) => {
   for (const [ten, bp] of Object.entries({ root: K.spec.root, ...K.spec.parts } as NonNullable<KeyframeSpec["parts"]>)) {
     if (!bp) continue;
     let r = 0, sc = 0;
-    for (let t = 0; t < K.spec.dur; t += 1000 / 60) { const x = stateAt(bp, t), y = stateAt(bp, t + 1000 / 60); r = Math.max(r, Math.abs(y.r - x.r)); sc = Math.max(sc, Math.abs(y.sy - x.sy), Math.abs(y.sx - x.sx)); }
+    for (let t = 0; t < K.spec.dur; t += 1000 / 60) { const x = stateAt(bp, t), y = stateAt(bp, t + 1000 / 60); if (bp.op && x.op < 0.02) continue; /* đang ẩn */ r = Math.max(r, Math.abs(y.r - x.r)); sc = Math.max(sc, Math.abs(y.sy - x.sy), Math.abs(y.sx - x.sx)); }
     if (r > 21 || sc > 0.7) { bad++; console.log(`${n} ${ten}: nhảy hình, mỗi khung quay ${r.toFixed(1)} độ, co giãn ${sc.toFixed(2)}`); }
   }
   const p = await b.newPage({ viewport: { width: 1212, height: 420 } });

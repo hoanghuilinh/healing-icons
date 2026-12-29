@@ -16,11 +16,11 @@
 | `heart` | Lượt 1, Linh duyệt | Bóp vặn lại, một nhịp mạnh, một nhịp nhẹ | Vòng sóng từ giữa ra: chi tiết thừa, mất nhịp đập, ăn mất mép ở bản tô |
 | `envelope` | Lượt 1, Linh duyệt | Nắp lật mở toang rồi sập, phong bì bẹp rồi bật lại | |
 | `magnifier` | Lượt 1, Linh duyệt | Đảo một vòng nhỏ để tìm, dừng gấp, phóng vào nhìn | Lia hai bên: như gạt nước. Vệt sáng trên kính: thừa |
-| `user` | Lượt 2, chờ duyệt | Hơi rụt cổ rồi vươn thẳng, ngẩng đầu ngó sang một bên, vai ngả theo | Lấy đà to hơn động tác chính: sai luật "wind up nhỏ" |
-| `calendar` | Lượt 2, chờ duyệt | Tờ trên cùng bị bóc từ một góc rồi kéo lên khuất sau đầu lịch, vòng treo nhấc lần lượt | Lật bằng co chiều dọc: nét đáy mảnh thành sợi, viền dày đôi |
-| `camera` | Lượt 2, chờ duyệt | Ấn xuống, màn trập khép và đèn tắt, đèn loé, máy giật lên, ống kính bật mở | Đèn to 1,7 lần: dính vào viền ở 16 px |
-| `cloud` | Lượt 2, chờ duyệt | Lùi lại gom gió, trôi vút sang phải, ngọn đi trễ rồi ngả theo | Nhún rồi nhảy: trùng `house`, `star` |
-| `star` | Lượt 2, chờ duyệt | Nhún, nhảy lên xoay đúng một cánh (72 độ) rồi đáp | Nhảy góc giữa chừng: có khung sai góc. Xoay trọn vòng: trùng `gear`, lấp lánh ở 16 px |
+| `user` | Lượt 2, chờ duyệt | Nhún vai rụt cổ rồi ngẩng đầu, vai hạ; nét cằm trùng nét vai (như PixilUI), bản fill khoét vai theo đầu | Cả người cùng vươn, đầu lệch sang bên: mất nhịp ngược chiều của PixilUI |
+| `calendar` | Lượt 2, chờ duyệt | Vòng treo nhấc rồi sập, 5 chấm ngày bật ra lần lượt rồi thu lại (ý của PixilUI; chấm chỉ có lúc chạy) | Bóc tờ lịch: mép tờ dính viền thành mảng dày, ở 16 px chỉ là một vạch chéo |
+| `camera` | Lượt 2, chờ duyệt | Ấn xuống, màn trập khép và đèn tắt, đèn loé, máy giật lên | Thu nhỏ máy 0,94: yếu đi. Đèn to 1,7 lần: dính viền ở 16 px. Đèn 1,2 lần: không ra loé (nay 1,4) |
+| `cloud` | Lượt 2, chờ duyệt | Bẹp xuống đáy, phồng lên, nổi lên, trôi về (đúng ví dụ của PixilUI) | Gió đẩy nghiêng qua lại: rối |
+| `star` | Lượt 2, chờ duyệt | Nhún, nhảy lên xoay đúng một cánh (72 độ), đáp (đúng nhịp PixilUI) | Thu nhỏ 0,86 suốt động tác: yếu. Xoay trọn vòng: trùng `gear` |
 
 ## Bài học
 
@@ -56,3 +56,6 @@
 - Soát độc lập lượt 1 tìm ra 2 lỗi nặng mà mình không thấy: bánh răng văng khỏi trục khi rê chuột lại (lỗi bộ máy, đã sửa bằng `mixPose`), phong bì Fill thành khối đen.
 - Soát lần hai thấy mái `house` lệch tường khi rê chuột lại (0,79 đơn vị): các bộ phận nối dáng xong khác thời điểm. Đã cho dùng chung một mốc (`blendEnd`) và chung tâm khi cả khối nghiêng.
 - Soát độc lập lượt 2 (3 lần): `calendar` nét mảnh, `star` văng 0,5 đơn vị khi rê chuột lại ở nửa sau. Lệnh kiểm cũ chỉ thử 9 thời điểm ở 24 px nên sót; nay 19 thời điểm ở 40 px. Sửa nhịp sau khi soát thì phải soát lại.
+- Linh trả lượt 2 lần đầu: "vẫn cần sửa, đã dùng 100% drawing.md chưa?". Lý do thật: tự nghĩ ý khác PixilUI, chậm hơn họ 100 đến 300 ms, thu nhỏ vật để lấy chỗ. Lấy chỗ bằng cách dời vật về phía còn trống trước (`calendar` hạ 1,1), đừng thu nhỏ. Thời lượng hợp là 700 đến 900 ms.
+- Đừng khoét nét viền (outline) bằng hình khác: nét mỏng thành sợi rồi đứt, hai đầu nhọn. Khoét chỉ dùng cho mảng đặc.
+- Lệnh kiểm "đạt" không bắt được: nét bị cắt mỏng, hai mảng dính thành khối dày, vệt mờ khi rê chuột lại. Phải phóng to từng khung ở cả 4 style.

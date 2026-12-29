@@ -39,7 +39,8 @@ Trạng thái: giao (agent đang làm) > viết > soát > sửa > xong. Quy trì
 | 5/20 | clapperboard-play, cloud-play, dark-mode-sparkle, eye-sparkle, film-play | xong | film-play lỗ phim chạy hai bước, ở 16 px chủ yếu đọc nút phát; dark-mode-sparkle có khoảng 117 ms nửa tối ở bên kia; phản ứng phụ xong sau 60% |
 | 5/5 | bag-user, bag-xmark, box-2-check, box-2-clock, box-2-minus | giao | |
 | 5/19 | volume-plus, volume-xmark, bolt-lightning-slash, camera-sparkle, circle-plus-minus | viết, điều phối đã xem, đang soát | thân loa chung `loa`, `mieng` ở volume-plus.mjs |
-| 5/18 | music-note-2-sparkle, music-note-slash, music-note-sparkle, music-plus, volume-minus | giao | |
+| 5/18 | music-note-2-sparkle, music-note-slash, music-note-sparkle, music-plus, volume-minus | viết, điều phối đã xem, chờ soát | music-plus khe 0,73 (gốc 0,74); nốt chung `dongNot`, `notCo` ở music-note-2-sparkle.mjs |
+| 5/17 | plug-3-sparkle, plug-sparkle, microphone-2-slash, microphone-slash, music-note-2-plus | giao | |
 
 Đợt 3 đã xong đủ 100 icon. Ý đợt 5 ở `y-dot-5.md`, giao tiếp ngay khi có chỗ trống.
 

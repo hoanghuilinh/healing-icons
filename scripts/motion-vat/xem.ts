@@ -15,6 +15,7 @@ import { normalizeSvg } from "../lib/svg-normalize.ts";
 const { stripTypeScriptTypes } = nodeModule as unknown as { stripTypeScriptTypes: (s: string) => string };
 const require = createRequire(import.meta.url), { chromium } = require("playwright"), sharp = require("sharp");
 const ROOT = path.resolve(import.meta.dirname, "../.."), [names, out] = process.argv.slice(2);
+if (!names || !out || !path.isAbsolute(out)) { console.error("Dùng: npm run motion:ky -- <tên,tên> <thư mục ảnh, đường dẫn tuyệt đối>"); process.exit(1); }
 const STYLES = ["outline", "outline-duo", "fill", "fill-duo"];
 const js = (f: string) => stripTypeScriptTypes(readFileSync(path.join(ROOT, "src/lib", f + ".ts"), "utf8")).replace(/from "\.\/([a-z-]+)(\.ts)?"/g, 'from "./$1.js"').replace(/import SPRINGS from .*;/, "const SPRINGS={};");
 const srv = http.createServer((q, r) => { const m = /\/(motion-[a-z]+)\.js/.exec(q.url!); r.setHeader("content-type", m ? "text/javascript" : "text/html"); r.end(m ? js(m[1]) : "<!doctype html><body style='margin:0'>"); });

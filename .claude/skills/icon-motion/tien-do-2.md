@@ -27,10 +27,10 @@ Trạng thái: giao (agent đang làm) > viết > soát > sửa > xong. Quy trì
 | 3/15 | circle-check-plus, circle-copy-plus, circle-dashed-check, circle-dashed-xmark, circle-info-sparkle | xong | circle-copy-plus dấu cộng tới đích ở 66%; vòng đứt chung (`vongDut`, `DUT`, bước 45 độ) ở circle-dashed-check.mjs |
 | 3/13 | arrow-rotate-clockwise-slash, cloud-refresh, refresh-anticlockwise-slash, refresh-clockwise-slash, reuse-plus | xong | reuse-plus mũi tên chạy nửa vòng khung vì hình đối xứng, dữ liệu dài; cloud-refresh mũi tên thu 0,88 lúc quay vì sát đáy |
 | 3/9 | msg-lock, msg-pen, msg-plus, msg-sparkle, msg-star | xong | dùng bản thử của người soát, khe từ 1,01; msg-pen vết mực ngắn, ở một màu dính ngòi |
-| 3/10 | msg-user, paper-plane-4-clock, paper-plane-4-link, paperclip-minus, paperclip-plus | viết, điều phối đã xem, chờ soát | paper-plane-4-clock 1.120 ms, phóng xong ở 69% vì chờ kim; paperclip-* dùng chung `kepGiay`, `nayKep` ở paperclip-minus.mjs |
+| 3/10 | msg-user, paper-plane-4-clock, paper-plane-4-link, paperclip-minus, paperclip-plus | viết, điều phối đã xem, đang soát | paper-plane-4-clock 1.120 ms, phóng xong ở 69% vì chờ kim; paperclip-* dùng chung `kepGiay`, `nayKep` ở paperclip-minus.mjs |
 | 3/17 | gear-3-sparkle, grid-check, grid-circle-plus, grid-dots, grid-plus | giao | |
 | 3/14 | shuffle-sparkle, square-dashed-download, square-dashed-upload, window-download, window-refresh | xong | khung bốn góc chung (`khungBon`) ở square-dashed-download.mjs, cửa sổ chung (`cuaSo`) ở window-download.mjs |
-| 3/16 | clone-plus, clone-xmark, copies-plus, duplicate-plus, eye-2-slash | giao | |
+| 3/16 | clone-plus, clone-xmark, copies-plus, duplicate-plus, eye-2-slash | viết, điều phối đã xem, đang soát | eye-2-slash rút vạch 0,74 vì 0,5 trông như "@"; copies-plus khe giữa các tờ 0,41 (gốc 0,54) |
 | 3/19 | square-grid-dots, stack-2-plus, stack-3-plus, stack-x-plus, stack-y-plus | giao | |
 
 Còn lại của đợt 3 chưa giao: 18, 20 (ý ở `y-dot-3.md`). Sau đó đợt 5, 7...

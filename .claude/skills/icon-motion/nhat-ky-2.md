@@ -59,3 +59,6 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Họ `chat-bubble-*`: thân bật ngửa 6 độ quanh đỉnh đuôi, nhập `batThan`, `bongBong` từ `chat-bubble-check.mjs`; ngả chiều kia thì đầu nét phải chạm dấu.
 - Ở bản tô, lỗ khoét chỉ đi theo dấu thì mép thân lòi mũi nhọn khi dấu nhỏ hay nhảy: thêm một lỗ đi theo thân, hẹp hơn 0,3 (`chat-bubble-plus`, `-sparkle`, `-star`).
 - Dấu xoay bật to: cho to nhất lúc đang chéo góc, về góc thẳng còn khoảng 1,08, để không dính hai đầu nét của thân.
+- Nét tích chỉ rút khoảng 0,2: rút 0,36 trở lên thì hai nhánh bằng nhau, trông như trái tim (`chat-bubble-check`, `envelope-check`).
+- Dấu đồng hồ: thân chỉ phản ứng sau khi kim về đích và mặt đồng hồ giật, không trước.
+- Icon `users-*` sau này: để người phản ứng đúng với vật như `users-shield`, đừng dùng mãi "ngả 5 độ, dịch 0,8".

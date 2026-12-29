@@ -8,7 +8,7 @@ const lo = (d) => den("dau", d, 'stroke="#000" stroke-width="3" stroke-linejoin=
 export default {
   y: "Tim bóp lại rồi đập thình một nhịp thật mạnh, hích bong bóng bật ngửa quanh đỉnh đuôi, tim xẹp thì bong bóng rơi về",
   spec: spec(880, {
-    dau: { o: "14 13.35", sx: "150O .86, 180L .86, 330O 1.09, 390G 1.09, 550G .95, 700G 1", sy: "150O .8, 180L .8, 330O 1.2, 390G 1.2, 550G .94, 700G 1", r: "150O -9, 180L -9, 330O 5, 390G 5, 550G -1, 700G 0", tx: "150O -.1, 180L -.1, 330O -.62, 390G -.62, 550G -.15, 874L -.1, 879L 0", ty: "150O .3, 180L .3, 330O -.3, 390G -.3, 550G .1, 700G 0" },
+    dau: { o: "14 13.35", sx: "150O .86, 180L .86, 330O 1.06, 390G 1.06, 550G .95, 700G 1", sy: "150O .8, 180L .8, 330O 1.2, 390G 1.2, 550G .94, 700G 1", r: "150O -9, 180L -9, 330O 5, 390G 5, 550G -1, 700G 0", tx: "150O -.1, 180L -.1, 330O -.5, 390G -.5, 550G -.15, 874L -.1, 879L 0", ty: "150O .3, 180L .3, 330O -.3, 390G -.3, 550G .1, 700G 0" },
     than: batThan(205),
   }, { tron: true }),
   ve: bongBong({

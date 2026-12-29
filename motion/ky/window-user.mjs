@@ -7,15 +7,15 @@ const VAI = "M16.101 18H11.8989C11.4922 18 11.1084 17.8013 10.8716 17.4683C10.63
 const VAID = "M16.601 18H12.3989C11.9922 18 11.6084 17.8013 11.3716 17.4683C11.1392 17.1407 11.0786 16.7207 11.2095 16.3453C11.6978 14.943 13.02 14.0001 14.5 14.0001C15.98 14.0001 17.3022 14.943 17.791 16.3458C17.9214 16.7208 17.8608 17.1407 17.6284 17.4684C17.3916 17.8014 17.0077 18 16.601 18Z";
 // Vai luôn bị khoét cách đầu 1 đơn vị (đúng khe lúc nghỉ) nên cúi sâu vẫn thấy rõ đầu và vai.
 const nguoi = (c, x = 14, vai = VAI) => khoet(den("dau", tron(x, 11.5, 2.42)), mang("vai", vai, c), "v") + mang("dau", tron(x, 11.5, 1.5), c);
-const NHAY = (t) => `${t}G 1, ${t + 80}O .5, ${t + 190}G 1.25, ${t + 300}G 1`;
-const c1 = NHAY(420), c2 = NHAY(520);
+const NHAY = (t) => `${t}G 1, ${t + 80}O .5, ${t + 190}G 1.18, ${t + 300}G 1`;
+const c1 = NHAY(330), c2 = NHAY(430);
 const lo = (p, y) => den(`${p}1`, tron(p === "t" ? 4 : 3.5, y, 1)) + den(`${p}2`, tron(p === "t" ? 7 : 6.5, y, 1));
 const cham = mang("c1", tron(4.25, 5.25, 0.75)) + mang("c2", tron(6.75, 5.25, 0.75));
 const chamO = (x, y, s) => ({ o: `${x} ${y}`, up: "khung", s });
 export default {
   y: "Người nhỏ cúi đầu rụt vai rồi ngẩng lên, vai hạ xuống, cửa sổ lún theo rồi nhổm lên, hai chấm trên thanh tiêu đề nháy lần lượt",
   spec: spec(880, {
-    dau: { o: "14 11.5", ty: "170G 1.3, 230G 1.3, 440G -1, 500G -1, 660O -.05, 790G -.18, 874L -.18, 879L 0", tx: "170G -.5, 230G -.5, 440G 0" },
+    dau: { o: "14 11.5", ty: "170G .85, 230G .85, 440G -1, 500G -1, 660O -.05, 790G -.18, 874L -.18, 879L 0", tx: "170G -.5, 230G -.5, 440G 0" },
     vai: { o: "14 18", ty: "1L -.28, 660L -.28, 790G -.18, 874L -.18, 879L 0", sy: "180G 1.12, 240G 1.12, 450G .84, 510G .84, 670O 1.015, 790G 1" },
     khung: { o: "9 15", ty: "60G 0, 200G .5, 250G .5, 440G -.8, 510G -.8, 680G .12, 820G 0" },
     c1: chamO(4.25, 5.25, c1), c2: chamO(6.75, 5.25, c2), t1: chamO(4, 5, c1), t2: chamO(7, 5, c2), d1: chamO(3.5, 4.5, c1), d2: chamO(6.5, 4.5, c2),

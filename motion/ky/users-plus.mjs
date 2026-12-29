@@ -13,10 +13,10 @@ export const haiNguoi = ({ vai, nen2, khe, phu, phut = phu }) => ({
 });
 const CONG = "M12.25 12.7505H17.25M14.75 10.2505V15.2505";
 export default {
-  y: "Dấu cộng vặn ngược lấy đà, xoay một phần tư vòng bật lên, người trước nghiêng nhường chỗ, người sau né theo trễ hơn rồi cả hai đứng thẳng lại",
+  y: "Dấu cộng vặn ngược lấy đà, xoay một phần tư vòng bung to ra, người trước nghiêng nhường chỗ, người sau né theo trễ hơn rồi cả hai đứng thẳng lại",
   spec: spec(880, {
-    cong: { o: "14.75 12.75", deu: 90, r: "140O -22, 170G -22, 440G 97, 620G 88.5, 740G 90", s: "140O .9, 170G .9, 300S .94, 450O 1.18, 620G .97, 760G 1", tx: "140O -.1, 170G -.1, 300S -.1, 450O -.7, 620G -.2, 780G 0", ty: "170G 0, 440G .35, 620G .05, 760G 0" },
-    truoc: { o: "7 16", tx: "200G 0, 410O -.8, 480G -.8, 660G .15, 800G 0", r: "200G 0, 410O -5, 480G -5, 660G .8, 800G 0" },
+    cong: { o: "14.75 12.75", deu: 90, r: "140O -22, 170G -22, 440G 97, 620G 88.5, 740G 90", s: "140O .9, 170G .9, 330S .92, 450O 1.18, 620G .97, 760G 1", tx: "140O -.1, 170G -.1, 300S .05, 450O -.7, 620G -.2, 780G 0", ty: "170G 0, 440G .35, 620G .05, 760G 0" },
+    truoc: { o: "7 16", tx: "185G 0, 390O -.8, 480G -.8, 660G .15, 800G 0", r: "185G 0, 390O -5, 480G -5, 660G .8, 800G 0" },
     vai: { o: "7 16", up: "truoc", sy: "200G 1, 410O .95, 480G .95, 660G 1.01, 800G 1" },
     dau1: { o: "7 4.75", up: "truoc", ty: "200G 0, 410O .3, 480G .3, 660G -.05, 800G 0" },
     dau2: { o: "12 4.75", tx: "270G 0, 480O -.9, 500G -.9, 680G .12, 850G 0", ty: "270G 0, 480O .4, 530G .4, 720G -.1, 860G 0" },

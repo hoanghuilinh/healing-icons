@@ -17,7 +17,7 @@ export const TRON = {
 const DIA = "M14 9a4 4 0 1 0 0 8a4 4 0 1 0 0-8", TICH = "M12.25 13L13.5 14.25L15.75 11.75", DIAD = "M13.5 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8", TICHD = "M11.75 12L13 13.25L15.25 10.75";
 const ranh = (p, d) => `<path data-part="${p}" fill="none" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="${d}"/>`;
 const DAU = { s: "150O .88, 190G .88, 400O 1.08, 460G 1.08, 640G .97, 780G 1", r: "150O -18, 190G -18, 400O 8, 460G 8, 640G -1, 780G 0", tx: "150O -.1, 190G -.1, 400O -.42, 460G -.42, 640G -.1, 894L -.1, 899L 0", ty: "150O .55, 190G .55, 400O -.6, 460G -.6, 640G .12, 780G 0" };
-const NETT = "150O .36, 190G .36, 420G 0";
+const NETT = "150O .2, 190G .2, 400G 0";
 // Dấu ở Fill Duo nằm lệch lên trái nên có tâm riêng. Mép phải dấu chạm 18: Chromium vẽ hình đang chạy nhoè thêm 0,1 nên giữ lùi vào 0,1 tới sát lúc hết.
 export default {
   y: "Dấu thụt xuống rút ngắn nét tích, bật lên vẽ vụt nét tích ra, hích bong bóng bật ngửa quanh đỉnh đuôi rồi rơi về",

@@ -25,7 +25,7 @@ Trạng thái: giao (agent đang làm) > viết > soát > sửa > xong. Quy trì
 | 3/7 | message-heart, message-lock, message-pen, message-plus, message-sparkle | xong | thân nhập `lacThan`, `bongBong` từ message-check.mjs; message-heart nét ngang dày hơn nét dọc chút lúc đập |
 | 3/8 | message-star, message-user, msg-check, msg-clock, msg-heart | xong | msg-heart khe 0,97; sáu icon msg sau: dấu không phải đĩa r 4 thì truyền `giu` riêng (hình dấu thêm viền 2,9) cho `bongTron` |
 | 3/15 | circle-check-plus, circle-copy-plus, circle-dashed-check, circle-dashed-xmark, circle-info-sparkle | viết, chờ soát | circle-copy-plus dấu cộng tới đích ở 66%; vòng đứt chung (`vongDut`, `DUT`, bước 45 độ) ở circle-dashed-check.mjs |
-| 3/13 | arrow-rotate-clockwise-slash, cloud-refresh, refresh-anticlockwise-slash, refresh-clockwise-slash, reuse-plus | giao | |
+| 3/13 | arrow-rotate-clockwise-slash, cloud-refresh, refresh-anticlockwise-slash, refresh-clockwise-slash, reuse-plus | viết, chờ soát (cùng nhóm 15) | reuse-plus mũi tên chạy nửa vòng khung vì hình đối xứng, dữ liệu dài; cloud-refresh mũi tên thu 0,88 lúc quay vì sát đáy |
 
 Còn lại của đợt 3 chưa giao: 9, 10, 14, 16, 17, 18, 19, 20 (ý ở `y-dot-3.md`). Sau đó đợt 5, 7...
 Hạn mức: 19:27 UTC 29/12 có cảnh báo gần hết (chưa vượt), đặt lại lúc 20:30 UTC. Không giao nhóm mới tới lúc đó, chỉ để việc đang chạy làm nốt.

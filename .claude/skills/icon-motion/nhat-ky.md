@@ -88,3 +88,4 @@
 - Khung chật thì đừng cố dời xa thêm: đổi chỗ lấy sức. `rocket` cho lửa co gần tắt rồi bùng ra, rõ hơn hẳn dời thân.
 - Thử rê chuột lại thưa (mỗi 42 ms) để lọt `hourglass`; nay 39 thời điểm.
 - Mỗi lúc chỉ chạy tối đa 3 agent có trình duyệt; chạy thêm lệnh kiểm hàng loạt cùng lúc thì hết giờ chụp ảnh (không phải lỗi icon).
+- `motion:ky` chạy tối đa 5 icon mỗi lần, nhiều hơn thì trình duyệt sập vì hết bộ nhớ.

@@ -20,25 +20,28 @@ const O = cong(0.23, 1, 0.32, 1), S = cong(0.37, 0, 0.63, 1), DUR = 900;
 // Sóng: lùi vào cột, chạy trọn một bước ra mép ngoài, quá một chút rồi về.
 const MOC = [[0, 0], [150, -1.6, O], [640, 11.2, S], [810, B, S], [DUR, B, S]];
 const chay = (t) => { const i = MOC.findIndex((m, j) => j && t <= m[0]), [a, u] = MOC[i - 1], [b, v, e] = MOC[i]; return u + (v - u) * e((t - a) / (b - a)); };
-const khung = Array.from({ length: 55 }, (_, i) => (DUR * i) / 54);
+const khung = Array.from({ length: 109 }, (_, i) => (DUR * i) / 108);
 const ghi = (f) => khung.map((t) => `${so(t)}L ${so(f(t))}`).join(", ");
+// Bộ máy lược bớt khung lệch dưới 0,3 độ, riêng cho từng mảnh, nên sóng và mép có thể lệch nhau 0,05 đơn vị thành cục ở góc.
+// Rung 0,012 đơn vị (mắt không thấy) buộc mọi mảnh giữ đủ 60 khung/giây như nhau.
+const GIU = Array.from({ length: 55 }, (_, i) => `${so((DUR * i) / 54)}L ${i % 2 ? 0.012 : 0}`).join(", ");
 // Quay và nghiêng xiên cùng một góc = kéo mép ngoài lên xuống, mép ở cột đứng yên.
-const PHAT = "160O 9, 250G 8, 580G -9, 750G 2, 880G 0";
+const PHAT = "160O 9, 230G 8, 470G -9, 560G -8, 740G 2, 880G 0";
 // Cắt nét ở mép ngoài theo đúng hướng của sóng (cat1, cat2), để đầu nét nằm gọn trong góc bo của mép. Đầu trong chui dưới cột.
 // Lúc nghỉ sóng tới mép ngoài dốc lên GOC0 độ: nửa mặt phẳng cắt nghiêng sẵn chừng ấy.
 const goc = (t) => { const x = X + B - chay(t); return Math.atan2(cao(x + 0.02) - cao(x - 0.02), 0.04); };
 const nuaNghieng = (y, tu, den) => { const a = goc(0), q = (u, v) => `${so(14.25 + u * Math.cos(a) - v * Math.sin(a))} ${so(y + u * Math.sin(a) + v * Math.cos(a))}`; return `M${q(0, tu)}L${q(40, tu)}L${q(40, den)}L${q(0, den)}Z`; };
 const doGoc = (t) => ((goc(t) - goc(0)) * 180) / Math.PI;
-const NEN = '<path data-part="vai" fill="#000" d="M-40-40H3.75V58H-40zM14.25 4.2H14.9V-40H58V58H14.9V8.9H14.25z"/>' + den("cat1", nuaNghieng(3.24, -40, 1.1)) + den("cat2", nuaNghieng(9.804, -1.1, 40));
+const NEN = '<path data-part="vai" fill="#000" d="M-40-40H3.75V58H-40zM14.25 3.9H14.9V-40H58V58H14.9V9.15H14.25z"/>' + den("cat1", nuaNghieng(3.24, -40, .8)) + den("cat2", nuaNghieng(9.804, -.8, 40));
 const vai = (...k) => khoet(NEN, k.join("")), day = (c) => net("song", TREN + DUOI, c), nen = (c) => mang("song", VAI, c), mep = (c) => net("vai", MEP, c);
 export default {
   y: "Vải chùng xuống, gió thổi một làn sóng chạy từ cột ra mép ngoài, mép ngoài hất lên sau cùng rồi phẳng lại, cột đứng yên",
   spec: spec(DUR, {
-    vai: { o: "3.75 6.5", r: PHAT, k: PHAT, sx: "160O .94, 250G .95, 580G 1.07, 750G .985, 880G 1" },
+    vai: { o: "3.75 6.5", tx: GIU, ty: "150O .5, 420G .75, 720G 0", r: PHAT, k: PHAT, sx: "160O .94, 240G .95, 545G 1.07, 730G .985, 880G 1" },
     song: { o: "3.75 6.5", up: "vai", tx: ghi(chay), ty: ghi((t) => cao(X) - cao(X - chay(t))) },
     cat1: { o: "14.25 3.24", up: "vai", r: ghi(doGoc) },
     cat2: { o: "14.25 9.804", up: "vai", r: ghi(doGoc) },
-  }),
+  }, { tron: true }),
   ve: {
     outline: vai(day()) + mep() + net("cot", COT, 2),
     "outline-duo": vai(mo(0.3, nen(2)), day()) + mep() + net("cot", COT),

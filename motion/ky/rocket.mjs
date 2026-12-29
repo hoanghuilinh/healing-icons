@@ -9,18 +9,19 @@ const THAN2 = "M7.42376 4.28638C11.3448 0.549344 15.9148 0.998682 16.2994 1.0444
 const DUR = 960, so = (n) => +n.toFixed(3), DO = 180 / Math.PI;
 const cong = (e, x) => { const [x1, y1, x2, y2] = e.split(",").map(Number); let a = 0, b = 1; for (let i = 0; i < 30; i++) { const m = (a + b) / 2; if (3 * (1 - m) ** 2 * m * x1 + 3 * (1 - m) * m * m * x2 + m ** 3 < x) a = m; else b = m; } return 3 * (1 - a) ** 2 * a * y1 + 3 * (1 - a) * a * a * y2 + a ** 3; };
 const doc = (key, moc) => { const T = track(key, moc, DUR); return (x) => { const t = Math.min(DUR, x); if (t <= 0) return T[0][1]; const i = T.findIndex((m) => t <= m[0]), [a, u, e] = T[i - 1], [b, v] = T[i]; return u + (v - u) * (e ? cong(e, (t - a) / (b - a)) : 1); }; };
-// Mọi thứ tính dọc trục 45 độ của tên lửa: tien là quãng bay tới (âm là ghì xuống), rung là lắc ngang trục.
-const tien = doc("t", "190G -1.2, 360S -.82, 600S 1.33, 660S 1.26, 830G -.14, 930G 0"), rungMuc = doc("u", "110G 0, 240S 1, 400L 1, 570S 0");
-const rung = (t) => rungMuc(t) * Math.sin(((t - 110) / 70) * 2 * Math.PI);
-// Lửa: quãng đi của miệng lửa, độ dài dọc trục (không vượt góc khung), bề ngang.
-const luaTien = doc("t", "190G -.8, 360S -.62, 600S 1.19, 660S 1.13, 830G -.12, 930G 0"), dai = doc("s", "190G .8, 350S .9, 440S 1.7, 640L 1.7, 830G .92, 930G 1"), ngang = doc("s", "190G 1.07, 350S 1.04, 480S .92, 640L .92, 830G 1.02, 930G 1");
-const keo = (t) => { const s = Math.min(dai(t) + 0.12 * rung(t + 18), (5.34 + luaTien(t)) / 4.2), w = ngang(t), m = [(s + w) / 2, (w - s) / 2, (w - s) / 2, (s + w) / 2], sx = Math.hypot(m[0], m[1]), sy = (m[0] * m[3] - m[1] * m[2]) / sx; return { r: Math.atan2(m[1], m[0]) * DO, k: Math.atan2(m[0] * m[2] + m[1] * m[3], sx * sy) * DO, sx, sy }; };
+// Mọi thứ tính dọc trục 45 độ của tên lửa. tien là quãng bay tới (âm là ghì xuống), dai là độ dài dọc trục: thân nén lại quanh đuôi rồi vươn ra khi phụt.
+const tien = doc("t", "210G -1.3, 270L -1.3, 520G 1.25, 640S 1.2, 830G -.16, 930G 0"), nen = doc("s", "210G .88, 270L .88, 420S 1.05, 580S 1, 930L 1");
+// Mũi cách đuôi 15,1 nên phần vươn chỉ được dùng chỗ trống còn lại trước góc khung.
+// Lửa đi theo đuôi: co gần hết lúc ghì rồi bùng ra, dài tối đa 1,27 và không vượt góc khung.
+const luaTien = doc("t", "210G -1.1, 270L -1.1, 520G 1.05, 640S 1, 830G -.14, 930G 0"), luaDai = doc("s", "190G .4, 250L .4, 400S 1.27, 640L 1.27, 830G .94, 930G 1"), ngang = doc("s", "190G .5, 250L .5, 390S 1, 520L .95, 640L .95, 830G 1.01, 930G 1");
+const keo = (s, w) => { const m = [(s + w) / 2, (w - s) / 2, (w - s) / 2, (s + w) / 2], sx = Math.hypot(m[0], m[1]), sy = (m[0] * m[3] - m[1] * m[2]) / sx; return { r: Math.atan2(m[1], m[0]) * DO, k: Math.atan2(m[0] * m[2] + m[1] * m[3], sx * sy) * DO, sx, sy }; };
 const LUC = Array.from({ length: 59 }, (_, i) => (DUR * i) / 58), ghi = (f) => LUC.map((t) => `${so(t)}L ${so(f(t))}`).join(", "), C = Math.SQRT1_2;
+const doan = (o, di, k) => ({ o, tx: ghi((t) => C * di(t)), ty: ghi((t) => -C * di(t)), ...Object.fromEntries(["r", "k", "sx", "sy"].map((x) => [x, ghi((t) => k(t)[x])])) });
 export default {
-  y: "Tên lửa ghì xuống bệ rung bần bật, lửa bị nén lại, rồi phụt dài đẩy cả khối nặng vọt lên theo trục, hơi quá đà và lơ lửng về chỗ",
+  y: "Tên lửa ghì nặng xuống bệ, lửa tắt gần hết, rồi bùng ra đẩy cả khối vọt lên theo trục, hơi quá đà và về chỗ",
   spec: spec(DUR, {
-    than: { o: "10.5 7.5", tx: ghi((t) => C * (tien(t) + 0.26 * rung(t))), ty: ghi((t) => C * (-tien(t) + 0.26 * rung(t))), r: ghi((t) => 0.8 * rung(t + 25)) },
-    lua: { o: "4.19 13.81", tx: ghi((t) => C * luaTien(t)), ty: ghi((t) => -C * luaTien(t)), ...Object.fromEntries(["r", "k", "sx", "sy"].map((k) => [k, ghi((t) => keo(t)[k])])) },
+    than: doan("6.3 11.7", tien, (t) => keo(Math.min(nen(t), 1 + Math.max(0, 1.25 - tien(t)) / 15.1), 1)),
+    lua: doan("4.19 13.81", luaTien, (t) => keo(Math.min(luaDai(t), (5.34 + luaTien(t)) / 4.2), ngang(t))),
   }),
   ve: {
     outline: net("lua", LUA, 2) + net("than", CANH) + net("than", THAN) + mang("than", CUA, 2),

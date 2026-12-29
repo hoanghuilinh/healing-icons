@@ -5,7 +5,7 @@ const M1 = "M12 16.75H11.5C10.5335 16.75 9.75 15.9665 9.75 15V14C9.75 13.0335 10
 // Thanh giữa là hai nét gối lên nhau, tách về hai đầu khi dây căng: thanh dài ra mà nét vẫn đủ dày.
 const G1 = "M12.25 14.5H13.9", G2 = "M13.1 14.5H14.75", xich = (c) => net("m1", M1, c) + net("m2", M2, c) + net("t1", G1, c) + net("t2", G2, c);
 // N1 nhỏ hơn góc khuyết đứng yên 0,12 để hai mép không chồng khít.
-const N1 = "M12 10.12H11.5C9.36 10.12 7.62 11.86 7.62 14V15C7.62 17.14 9.36 18.88 11.5 18.88H14V10.65z", N2 = "M12.9 8.6H15.5C17.7 8.6 19.5 11.79 19.5 14V15C19.5 17.2 17.7 19 15.5 19H12.9z";
+const N1 = "M12 10.12H11.5C9.36 10.12 7.62 11.86 7.62 14V15C7.62 17.14 9.36 18.88 11.5 18.88H14V10.65z", N2 = "M13.7 8.6H15.5C17.7 8.6 19.5 11.79 19.5 14V15C19.5 17.2 17.7 19 15.5 19H12.5V10.4z";
 const DUR = 880, T = 325;
 export default {
   y: "Hai mắt xích dồn vào nhau cho chùng rồi giật căng ra hai đầu, cú giật kéo người chúi về phía dây, đầu văng theo rồi bật ngửa về thẳng",

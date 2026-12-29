@@ -1,0 +1,661 @@
+archive 980 top=0 tray=1 | Ngăn trên gập xẹp vào khay rồi bật thẳng lên, khay lún theo
+  top 9,10: sy 1.06@14G .3@38F .36@50 1.08@66O 1@82S; ty 0@30 .7@42O 0@66S
+  tray 9,16: sy 1@32 .84@42O .9@52 1.04@66O 1@82S; sx 1@32 1.05@42O 1@66
+  all 9,16: sy 1.03@14G .74@38F .78@50 1.04@66O 1@82S; sx 1.05@38F 1.04@50 .98@66O 1@82S
+archive-bookmark 1000 tray=0,1 mark=2 | Dải đánh dấu tuột xuống như được kẹp vào hồ sơ, đuôi vải dài ra rồi co lại
+  mark t: sy .5@18G 1.35@44F .88@60O 1.05@76S 1@90S; sx 1.1@18G .92@44F 1.05@60O 1@76S
+  tray b: hit 46 .88
+archive-check 960 tray=0,1 mark=2 | Con dấu tích nhấc lên rồi đóng cộp xuống góc khay
+  mark c: s 1.22@24O 1.22@32 .82@46F 1.06@62O 1@80S; r -24@24O -24@32 0@46F
+  tray 2,16: sy 1@44 .87@52O 1.02@70S 1@84; r 0@44 -3@52O 0@72S
+archive-clock 1100 tray=0,1 mark=2 | Đồng hồ quay ngược một vòng về quá khứ, khay hồ sơ nghiêng theo
+  mark c: r 26@14G -360@68G; s .92@14G 1@68
+  tray 9,16: r 0@20 -4@44G 2@72S 0@88S; sy .95@14G 1@44
+archive-content 1040 top=0 tray=1 lines*=2,3 | Hai dòng chữ tụt vào khay lần lượt rồi trồi lên lại như hồ sơ được rút ra
+  lines t: ty 0@8 3.2@28F 3.2@40 -.5@62O 0@78S; sx 1@8 .55@28F .55@40 1@62O; step 8
+  top 9,10: sy 1@40 1.06@62O 1@80S
+  tray 9,16: sy 1@24 .84@36O .9@46 1.05@64O 1@82S; sx 1@24 1.05@36O 1@64O
+archive-content-2 980 top=1 tray=2 slip=0 | Tấm phiếu chìm vào khay như bỏ phiếu, khay ợ nhẹ
+  top 9,9: sy .93@30G 1.05@54O 1@72S
+  slip c: r -14@16G 0@34F; ty -.6@16G 4@36F 4@48 0@70P
+  tray 9,16: sy 1@32 .8@42O 1.06@58O 1@78S; sx 1@32 1.05@42O .98@58O 1@78S
+archive-download 1000 box=2 arrow=0,1 tray=3 | Mũi tên lùi lên rồi cắm phập xuống khay, lòng khay võng xuống
+  arrow t: sy .72@18O 1.08@36F .95@50O 1@70S; ty 0@18 1.9@36F 1.6@50 0@74G
+  tray c: ty 0@33 1.2@42O -.3@60S 0@76S
+  box b: hit 36 .9
+archive-export 1000 box=2 arrow=0,1 tray=3 | Khay nhún lấy đà, mũi tên phóng vọt khỏi lòng khay
+  arrow b: sy .6@22O 1.16@40F .96@56S 1@72S; ty 1@22O -.9@40F 0@62S
+  tray c: ty 1@22O -.7@40O .2@58S 0@74S
+  box b: sy .88@22O 1.04@42O 1@62S; sx 1.04@22O .98@42O 1@62S
+archive-export-2 980 box=0,4,3 arrow=1,2 | Mũi tên thu vào lòng khay rồi bắn chéo ra góc, khay giật lùi
+  arrow 11,7: tx -1.8@22G .3@40F 0@58S; ty 1.8@22G -.3@40F 0@58S; s .8@22G 1.08@40F 1@58S
+  box 2,16: s 1@34 .92@46O 1.01@66S 1@80; r 0@34 -4@46O 0@68S
+archive-minus 960 box=0,1,2 mark=3 | Dấu trừ rút ngắn rồi bật dài, khay bớt đồ nhẹ người nhổm lên
+  mark r: sx 1.08@12G .25@32F .25@42 1.12@58O 1@74S
+  box 9,16: sy .92@32G 1.05@52O 1@72S; sx 1.03@32 .98@52O 1@72S
+archive-pencil 1080 box=0,1,2 pen=3 | Bút chì chúi ngòi viết hai nét ngoáy lên nhãn khay
+  pen bl: r 5@14G -6@28G 5@42S -5@56S 0@76S; tx .6@14G -1.8@28G .1@42S -1.5@56S 0@78S; ty -.4@14 1.3@28 .3@42 1.6@56 0@78
+  box b: sy 1@18 .95@30O 1@44 .95@58O 1@76S
+archive-plus 1000 box=0,2 plus=3,1 | Dấu cộng xoay một góc vuông như vặn vào chỗ, khay phồng thêm
+  plus c: r -20@16G 180@52O; s .7@16G 1.14@48O 1@68S
+  box 2,16: s 1@38 1.03@54O .98@70S 1@84S; sy .94@20G 1@44O
+archive-search 1080 box=0,2 lens=1,3 | Kính lúp lượn một vòng soi khay rồi khựng lại
+  lens c: tx -.9@18G -1.6@34S -.6@50S .3@64S 0@80S; ty .2@18 1.3@34S 1.7@50S .3@64S 0@80S; r -8@18G -14@34 6@56S 0@80S
+  box b: sy 1@20 .93@42G 1.03@62S 1@80S
+archive-sparkle 1000 tray=0,1 star=2 | Ngôi sao co tắt rồi bùng sáng xoay một góc, khay giật mình
+  star c: s 1.08@12G .1@32F 1.22@54O .95@70S 1@84S; r 0@12 -45@32F 0@54O
+  tray 9,16: sy 1@36 .88@50O 1.03@68S 1@84S; sx 1@36 1.03@50O 1@68S
+archive-sync 1080 box=0,2 sync=1,3 | Mũi tên vòng quay tròn một lượt đồng bộ, khay nhịp theo
+  sync 13.55,4.45: r -30@16G 360@66G; s .9@16G 1@66
+  box 9,16: sy .95@16G 1.02@40G .92@68O 1@86S
+box-archive 980 lid=1 box=0 slot=2 | Nắp thùng bật nghiêng rồi đậy sập xuống, tay cầm nảy khẽ
+  lid 1.8,5: r 1@12G -13@34O -11@48 0@62F; ty .4@12 -.6@34O 0@62F
+  box 9,16: sy 1@60 .86@68O 1@88G; sx 1@60 1.05@68O 1@88G
+  slot box>c: ty 0@62 .7@70O -.2@82 0@92S
+  all b: hop 1.6 16 52
+box-archive-2-download 1020 flap=0,4 box=3 arrow=1,2 | Mũi tên lao vào thùng, nắp bè ra vì bị nhồi thêm hàng
+  @fill arrow=1 box=0
+  arrow 9,8: ty -.9@20G 1.9@38F 1.4@50 0@72G; sy .8@20G 1.1@38F 1@50
+  box 9,16: sy 1.03@20G .85@46O 1.02@66S 1@82S; sx 1@34 1.05@46O 1@66S
+  flap b: sy 1.12@20G 1@36 .55@48O 1.08@66S 1@82S; ty 0@34 1.4@46O 0@66S
+box-archive-download 1000 lid=2 box=0,1 arrow=3,4 | Mũi tên rơi xuống bên thùng, nắp hộp nhấp nhổm mở đón
+  arrow b: ty -2.2@22O .4@42F 0@58S; sy .9@22O 1.08@36 .84@46O 1@66S
+  lid 1.8,4: r -9@22O -8@36 0@50F
+  box 9,16: sy 1@44 .9@54O 1@74S
+brochure 1060 back=2 flap=1 front=0 lines*=4,3 | Tờ gấp mở hé trang trước như lật quyển quảng cáo, chữ hiện lần lượt
+  front l: sx 1.04@14G .45@36O .5@48 1.04@66G 1@82S; k 0@14 -7@36O -6@48 0@66G
+  flap b: r 0@14 -8@36O 0@66G; sx 1@14 .7@36O 1@66G
+  back r: sx .96@14 1.04@36O 1@66S
+  lines front>l: sx 1@20 0@36F 0@50 1@70O; step 6
+clipboard 980 board=0 clip=1 | Kẹp bóp mở nhấc lên rồi ngoạm phập, tấm bảng giật xuống
+  clip b: sy 1.12@16G .6@34O .62@48 1.12@60F .95@72S 1@86S; sx .96@16 1.12@34O 1.1@48 .95@60F 1@74S
+  board t: sy .97@34G 1@52 1@58 .92@68O 1@84S; ty 0@34 .9@50G -.2@64F 0@80S
+  all 9,1: r 5@18G -8@40S 5@60S -2@78S
+clipboard-arrow-in 980 board=1,2 clip=4 arrow=0,3 | Mũi tên kéo ra lấy đà rồi đâm vào bảng, bảng dạt sang trái
+  arrow r: sx .62@20O 1.12@38F 1@54S; tx 0@20 -1.5@38F -1.2@50 0@72G
+  board b: tx 0@34 -.9@44O .2@62S 0@78S; r 0@34 -4@44O 1@62S 0@78S
+  clip 9,16: r 0@36 -5@47O 2@64S 0@80S; tx 0@34 -.9@44O .2@62S 0@78S
+clipboard-arrow-out 980 board=0,1 clip=4 arrow=2,3 | Mũi tên lùi sâu vào bảng rồi vọt ra ngoài, bảng giật ngược
+  arrow l: sx .55@22O 1.1@40F .97@56S 1@70S; tx -1.6@22O .6@40F 0@60S
+  board 3,16: r 2@22O -4@42O 0@64S; sx .97@22O 1@42O
+  clip board>c: tx 0@36 -.6@48O .2@62S 0@76S
+clipboard-check 1040 board=0 clip=1 check=2 | Bảng đung đưa dưới kẹp, dấu tích quệt một nét cho nó dừng lại
+  board 9,2.5: r -6@14G 6@32S -3@50S 1.5@66S 0@80S
+  clip c: sy .8@14G 1.05@32O 1@50S
+  check board>c: draw 24 58; s 1@50 1.12@62O 1@80S
+  all 9,2.5: r -8@14G 8@34S -5@54S 2@74S
+clipboard-clock 1100 board=1,0 clip=2 lines*=4,3 clock=5 | Kim đồng hồ quay vội hai vòng, các dòng việc bị xoá rồi viết lại kịp giờ
+  clock c: r -16@12G 720@70G
+  lines l: sx 1@8 0@24F 0@30 1@60O; step 12
+  board 9,2: r 0@14 -2@40G 1@66S 0@82S
+  clip c: sy 1@62 .85@70O 1@86S
+clipboard-content 1000 board=0 clip=1 lines*=3,2 | Kẹp nhả ra bóp lại, hai dòng chữ được viết lần lượt
+  lines l: sx 1@10 0@26F 1.06@58O 1@72S; step 14
+  clip b: sy .7@18O .74@30 1.12@42F 1@58S; sx 1.08@18O 1.06@30 .97@42F 1@58S
+  board t: ty 0@18 .7@30G 0@42F; sy 1@42 .95@50O 1@68S
+  all t: sy .9@20G 1.04@42F .97@58S 1@74S; sx 1.03@20G .98@42F 1@58S
+clipboard-document 1020 board=1,0 clip=2 doc=3,4,5 | Tờ giấy nhấc nghiêng khỏi bảng rồi vỗ xuống như vừa xé ra
+  doc br: r 9@28O 7@42 0@56F; tx .3@28 0@56; ty -.9@28O -.7@42 0@56F; s 1@54 .94@64O 1@82S
+  board 9,1: r 0@18 -4@38O 0@58S 1.5@70S 0@84S
+  clip c: sy 1@12 .75@28O .8@42 1.06@58O 1@74S
+clipboard-link 1040 board=1,0 clip=2 up=3 pin=4 down=5 | Hai mắt xích tách nhau rồi móc cạch lại, bảng rung theo
+  @fill clip=0 pin=1 up=2 down=3
+  up b: ty -1.1@26O -1@38 .5@54F 0@70S
+  down t: ty 1@26O .9@38 -.5@54F 0@70S
+  pin c: sy .5@26O .5@38 1.3@54F 1@72S
+  board 3,16: r 0@50 -3@60O 1@74S 0@88S
+  clip board>c: sy 1@50 .85@60O 1@78S
+clipboard-list 1080 board=0 clip=1 long*=2,3 dots*=4,5 | Từng dòng rơi xuống xếp hàng, chấm cuối dòng bật ra chốt sổ
+  long t: ty 0@6 -1.8@20O 0@42F; sx 1@6 .3@20O 1@42F; step 12
+  dots c: s 1@6 0@20F 0@36 1.35@54O 1@70S; step 12
+  clip c: ty 0@38 .4@46O 0@58S; sx 1@38 1.06@46O 1@60S
+  all t: sy .88@22G 1.04@44F .97@60O 1@76S; sx 1.04@22G .98@44F 1@60S
+clipboard-slash 1000 board=0,1,2 clip=3 slash=4 | Vạch chéo chém đứt tấm bảng, bảng co người, kẹp giật lên
+  slash c: draw 20 50
+  board c: s 1@30 .9@50O 1.02@68S 1@82S; r 0@30 -4@50O 0@70S
+  clip board>c: ty 0@34 -.5@50O 0@68F
+clipboard-user 1040 board=0 clip=1 head=2 body=3 | Người trong thẻ nhún xuống rồi ngẩng đầu chào, bảng đung đưa
+  board 9,2: r 0@16 -3@38S 2@60S 0@80S
+  clip c: sx 1@16 1.05@38S 1@60S
+  head board>b: ty 1.3@22G -.9@44O 0@64S; r -10@22G 14@44O 0@66S
+  body board>b: sy .75@24G 1.12@46O 1@66S; sx 1.06@24G .96@46O 1@66S
+  all 9,2: r 4@16G -7@40S 4@62S 0@82S
+copy-delete 1060 lid=0,3 can=1,2 page=4,5,6 | Bản sao bị hất nghiêng vào thùng, nắp rác bật mở rồi sập
+  lid 15,4: r 0@12 13@32O 11@48 0@62F
+  can b: sy 1@60 .9@68O 1@86G
+  page br: r 5@16G -11@38O -8@50 0@66G; tx .2@16 -.9@38O 0@66G; s 1@16 .9@38O 1@66G
+desktop-arrow-down 1000 screen=4 arrow=0,1 stand=3 base=2 | Mũi tên thả vào màn hình, màn hình thụt xuống chân đế
+  arrow t: sy .7@18O 1.1@36F .96@50S 1@66S; ty 0@18 1.5@36F 1.2@50 0@72G
+  screen b: ty 0@34 .9@43O -.2@60S 0@76S
+  stand b: sy 1@34 .4@43O 1.08@60S 1@76S
+  base c: sx 1@34 1.12@44O .98@62S 1@78S
+  all 9,16: sy 1.02@18G 1@34 .86@44O 1.03@62S 1@78S; sx 1@34 1.04@44O 1@62S
+desktop-arrow-up 1000 screen=4 arrow=2,3 stand=1 base=0 | Màn hình ngồi xuống lấy đà rồi mũi tên phụt lên, cổ đế vươn dài
+  arrow b: sy .64@22O 1.12@42F .97@58S 1@72S; ty .8@22O -.6@42F 0@62S
+  screen b: ty 1@22O -.5@44O 0@64S
+  stand b: sy .4@22O 1.25@44O 1@64S
+  base c: sx 1.14@22O .92@44O 1@64S
+  all 9,16: sy .85@22O 1.05@44O .98@60S 1@76S; sx 1.05@22O .97@44O 1@60S
+file 980 page=1 fold=0 | Góc giấy bật phẳng rồi gập xuống, cả trang uốn mình theo
+  fold page>bl: s .92@14G .3@34O .35@46 1@62F
+  page 3,17: r 0@14 -4@34O -3@46 1@62F 0@78S; sy 1@60 .94@70O 1@86S
+  all 9,17: k 3@14G -9@36O -7@48 3@64F 0@82S; sy 1.02@14 .92@36O .93@48 1.02@64 1@82S
+file-alert 1040 page=3,2,0,1 tri=4 bang=5 dot=6 | Biển cảnh báo giật nảy, chấm than nện xuống, trang giấy co lại sợ
+  tri b: s 1@10 .84@20G 1.12@36O 1@52S; r 0@28 -8@40S 7@50S -4@60S 0@74S
+  bang tri>b: sy .4@20G 1.3@38O 1@56S
+  dot tri>c: ty 0@22 .4@28 -.7@44O 0@58F
+  page 2.5,17: r 0@26 -3@40O 0@64S; s 1@26 .95@40O 1@66S
+file-arrow-in 980 page=2 fold=0 arrow=1,3 | Mũi tên lùi ra mép rồi phóng vào trang, trang phình lưng phải
+  arrow l: sx .6@20O 1.1@38F .96@54S 1@70S; tx 0@20 .9@38F .7@50 0@70G
+  page 16,17: sx 1@34 .9@44O 1.02@62S 1@78S; r 0@34 3@44O -1@62S 0@78S
+  fold page>bl: s 1@36 .6@46O 1@66S
+file-ban 1020 page=5,4,2,3 ring=0 bar=1 | Vòng cấm sập xuống, vạch chéo chém ngang, trang giấy lắc đầu
+  ring c: s 1.12@16O .88@32F 1.03@46O 1@62S
+  bar ring>c: draw 30 58
+  @fill ring=0 page=1
+  @fill-duo ring=1 page=0,2,3,4
+  page 8,17: r 0@30 -4@40S 4@52S -3@64S 1@76S 0@86S
+file-bookmark 1000 page=3,2,0,1 mark=4 | Dải đánh dấu rơi từ trong trang ra, đuôi phất rồi thẳng lại
+  mark t: ty -2@22O .2@42F 0@56S; sy .7@22O 1.14@42F .94@58O 1@74S; r 0@42 7@54S -4@68S 0@82S
+  page 2.5,17: sy 1@22 1@40 .95@50O 1@70S; r -2@22G 0@42F
+file-check 960 page=3,2,0,1 mark=4 | Dấu duyệt xoay người rồi đóng cộp, trang giấy lún bẹp một bên
+  mark c: r 40@24O 34@32 0@46F; s .8@14G 1.18@30O .86@46F 1.05@62O 1@78S
+  page 2.5,17: sy 1@44 .93@52O 1.01@68S 1@80; k 0@44 -3@52O 0@70S
+file-clip 1020 page=4,2,0,1 clip=3 | Kẹp giấy kéo tụt xuống rồi luồn ngược lên ngậm chặt mép trang
+  clip c: ty -1.8@20G .3@44G 0@60S; r 14@20G -12@44G 5@60S 0@76S
+  page 2.5,17: r 0@30 -3.5@46O 1@62S 0@78S
+file-clock 1060 page=3,2,0,1 clock=4 | Kim giờ nhích từng khấc tích tắc, trang giấy giật theo mỗi nhịp
+  clock c: r -10@8G 90@20O 90@28 180@40O 180@48 270@60O 270@68 360@82O
+  page 2.5,17: k 0@14 -2@22O 0@28 -2@42O 0@48 -2@62O 0@68 -1.5@83O
+file-cloud 1060 page=3,2,0,1 cloud=4 | Mây bẹp xuống rồi phồng căng, nổi lên khỏi góc trang
+  cloud b: sy .72@20G 1.14@42O .95@60S 1.02@76S 1@88S; sx 1.1@20G .94@42O 1.03@60S 1@76S; ty 0@22 -1@44O 0@66S
+  page 2.5,17: r 0@26 -3@44G 1@64S 0@80S; s 1@20 .97@44O 1@64S
+file-content 1040 page=3 fold=4 lines*=0,1,2 | Trang nhấc nghiêng lên, ba dòng chữ được viết lần lượt rồi đáp xuống
+  page b: ty .3@12G -.8@28O -.7@56 0@70F; r 5@28O 4@56 0@70F; sy 1@69 .95@77O 1@92S
+  fold page>c: theo
+  lines page>l: sx 1@6 0@20F 0@24 1.05@46O 1@56S; step 10
+  all b: ty -.8@30O -.6@52 0@66F; r 6@30O 5@52 0@66F; sy 1@66 .93@74O 1@90S
+file-download 1000 page=4,2,0,1 arrow=5,3 | Mũi tên tụt từ trong trang xuống đáy, trang bị kéo trĩu theo
+  arrow b: ty -3@22O .3@42F 0@58S; sy .7@22O 1.1@36 .82@46O 1@66S
+  page 2.5,17: ty -.4@20O 0@42F; sy 1.02@22 1@42 .92@50O 1.01@68S 1@80; k 0@42 2@50O 0@68S
+file-feather 1080 page=3,2 lines*=0,1 quill=4 | Lông vũ lướt cong viết nốt câu cuối, hai dòng chữ hiện theo
+  quill bl: r -8@14G 14@32S -10@50S 10@66S 0@84S; tx .4@14 -1@32S .4@50S -.6@66S 0@84S
+  lines l: sx 1@6 0@18F 0@28 1@56O; step 14
+  page 2.5,17: r 0@20 -1.5@40S 1@60S 0@80S
+file-heart 1000 page=3,2,0,1 heart=4 | Trái tim đập hai nhịp, trang giấy phập phồng trễ theo
+  heart c: s .88@12G 1.18@26O .96@40S 1.12@54O .98@72S 1@86S
+  page 2.5,17: s 1@20 .95@30O 1@42S .97@58O 1@76S
+file-image 1060 page=2 fold=1 sun=3 hill=0 | Mặt trời lặn khuất sau núi rồi mọc lên, núi nhô cao
+  sun c: ty 0@10 4@32F 4@38 -.7@60O 0@76S; s 1@10 .4@32F .4@38 1.15@60O 1@76S
+  hill b: sy .8@34G 1.12@56O .97@72S 1@86S
+  page b: sy 1@16 .97@34G 1.01@56O 1@74S
+  fold page>c: theo
+  all b: sy .9@30G 1.04@54O .98@70S 1@84S; sx 1.03@30G .98@54O 1@70S
+file-key 1040 page=3,2,0,1 key=4,5,6 | Chìa khoá đâm vào trang, vặn một góc rồi rút ra
+  key c: tx .5@14G -1.3@32F -1.3@56 .3@74G 0@88S; sy 1@32 .25@42G 1@52O; r 0@32 -10@42O 0@54S
+  page 2.5,17: tx 0@32 -.3@38O 0@52 0@56; r 0@32 -3@42O -2@52 1@68S 0@82S
+file-link 1020 page=3,2,0,1 left=4 right=5 pin=6 | Hai mắt xích giãn ra kéo căng rồi giật khít vào nhau
+  left r: tx -.7@28O -.7@40 .4@54F 0@70S; sx .9@28 1.06@54F 1@70S
+  right l: tx .5@28O .5@40 -.5@54F 0@70S; sx .9@28 1.06@54F 1@70S
+  pin c: sx 1.4@28O 1.4@40 .5@54F 1@72S
+  page 2.5,17: r 0@14 2@30G 2@42 -2@58O 0@76S
+file-lock 1020 page=4,2,0,1 body=3 shackle=5 | Càng khoá bật nhấc nghiêng rồi sập chặt, giữ trang giấy đứng im
+  body b: sy .9@14G 1.03@30O 1@44 1@54 .84@62O 1.03@76S 1@88S; sx 1.04@14G 1@44 1@54 1.05@62O 1@80S
+  shackle br: ty .4@14G -1.1@32O -1@46 .3@56F 0@70S; r 0@14 18@34O 15@46 0@56F
+  page 2.5,17: r 0@14 -2@32G -2@46 1@60O 0@76S; s 1@54 .97@62O 1@80S
+file-minus 960 page=3,2,0 line=1 minus=4 | Dấu trừ gạt ngang, một dòng chữ trong trang bị rút mất rồi viết lại
+  minus r: tx .5@16G -1.6@34F -1.2@44 0@64S; sx 1@16 1.2@30 .7@38O 1@62S
+  line l: sx 1@30 0@44O 0@54 1@74O
+  page 2.5,17: k 0@30 3@40O -1@60S 0@76S
+file-music 1080 page=4,2,0,1 note=3,5 | Nốt nhạc nhún nhảy hai phách, trang giấy lắc theo điệu
+  note b: r -12@16G 12@34S -9@52S 7@68S 0@84S; ty 0@8 -1@25O 0@34F -.8@43O 0@52F; sy .9@16 1.05@25 .9@34F 1.04@43 .94@52F 1@68S
+  page 2.5,17: r 2@20G -2.5@38S 2@56S -1@72S 0@86S
+file-pen 1080 page=3,2 lines*=0,1 pen=4 | Bút ngoáy một chữ ký ở góc, mực dòng chữ chạy ra theo
+  pen bl: tx .4@12G -1.4@26G -.2@38S -1@50S .3@62S 0@78S; ty -.4@12G .2@26 -.8@38S .1@50S -.4@62S 0@78S; r 6@12 -7@26G 5@38S -5@50S 0@74S
+  lines l: sx 1@10 .15@22F .15@28 1@62O; step 10
+  page 2.5,17: sy 1@14 .97@26O 1@40S .98@52O 1@70S
+file-play 980 page=4,2,0,1 play=3 | Nút phát bị bấm lõm rồi bật mũi về phía trước, trang nhường chỗ
+  play l: sx .7@20G 1.2@40O .94@56S 1@72S; sy 1.08@20G .92@40O 1.02@56S 1@72S; tx -.5@20G .1@40O 0@56
+  page 2.5,17: k 0@16 2@26G -4@44O 1@62S 0@78S
+file-plus 1000 page=5,2,0,1 plus=3,4 | Dấu cộng rơi xoay vào góc trang, trang nảy lên đón
+  plus c: r -90@30F 0@50O; s 1@8 .5@30F 1.2@50O .96@64S 1@80S
+  page 2.5,17: s 1@30 .94@42G 1.02@58O 1@76S; r 0@34 -2@46O 0@66S
+file-pointer 980 page=3,2,0,1 ptr=4 | Con trỏ trườn chéo vào trang rồi nhấp một cái, trang lún
+  ptr tl: tx .6@18G -1.6@38G -1.6@54 0@74G; ty .3@18G -1.6@38G -1.6@54 0@74G; s 1@40 .78@47F 1.06@57O 1@70S
+  page 2.5,17: s 1@44 .93@50O 1.02@64S 1@78S
+file-refresh 1080 page=4,2,0,1 ring=3,5 | Mũi tên vòng xoay ngược lấy đà rồi quay phắt hai vòng, trang mới lật thẳng
+  ring 14.25,14.45: r -50@20G 734@64G 720@78S; s .88@20G 1@50G
+  page 2.5,17: sx 1@20 .8@40G 1.02@62O 1@78S
+file-replace 1080 a=0,1 b=2,3 up=5 down=4 | Hai trang đổi chỗ nhau theo hai mũi vòng rồi trượt về
+  a c: tx .5@28G .5@44 -.2@66S 0@80S; ty -.2@12G 2.6@28G 2.6@44 -.2@66S 0@80S; r 8@28 8@44 -3@66S 0@80S
+  b c: tx -.5@28G -.5@44 .2@66S 0@80S; ty .2@12G -2.6@28G -2.6@44 .2@66S 0@80S; r -8@28 -8@44 3@66S 0@80S
+  up c: draw 20 60
+  down c: draw 26 66
+file-search 1100 page=4,2 lines*=0,1 lens=3,5 | Kính lúp đảo lên dò từng dòng chữ, dòng nào soi thì phồng lên
+  lens c: tx -1.6@24G -1.2@42S -3@56S 0@80G; ty -1.6@24G -3.4@42S -1.8@56S 0@80G; r -10@24G 6@50S 0@80
+  lines l: sy 1@24 1.7@38O 1@56S; sx 1@24 1.15@38O 1@56S; step 10
+  page 2.5,17: r 0@20 -2@44S 0@74S
+  @fill page=0 kinh=1
+  @fill-duo page=0,1,2,3 kinh=4
+  kinh 14.5,14.5: tx .2@12G -1.6@30S -.4@48S .3@62S 0@80S; ty .2@12 -.5@30S -1.6@48S .2@64S 0@80S; r -10@30G 6@50S 0@80
+file-send 960 page=4,2,0,1 arrow=3,5 | Mũi tên lùi vào lòng trang rồi phóng đi, trang giật ngã ra sau
+  arrow r: tx -1.8@22G .1@38F 0@54S; sx .7@22G 1.2@36F .9@44O 1@60S
+  page 2.5,17: r 1.5@22G -5@42O 1@62S 0@78S; tx .3@22 0@42
+file-settings 1080 page=3,2,0,1 gear=4-12 | Bánh răng nhích từng nấc như chỉnh thông số, trang rung theo
+  gear c: r -12@12G 45@26O 45@36 90@50O 90@60 135@76P
+  page 2.5,17: r 0@14 -1.8@24O 0@36S -1.8@48O 0@60S -1.8@72O 0@86S; s 1@14 .97@26 1@40S
+file-shield 1020 page=3,2,0,1 shield=4,5 | Tấm khiên lật mặt rồi dựng chắn trước trang, trang nép vào
+  shield c: flip 14 60; s .92@14G 1.1@40 1@66F
+  page 2.5,17: s 1@54 .94@66O 1@84S
+file-sparkle 1040 page=3,2 lines*=0,1 star=4 | Ánh sao xoay loé hai lần, chữ trên trang hiện ra như phép màu
+  star c: s .3@18F 1.18@36O .7@50S 1.1@64O 1@80S; r -60@18F 0@36O 20@50S 0@66S
+  lines l: sx 1@8 0@20F 0@34 1.08@58O 1@72S; step 9
+  page 2.5,17: sy 1@24 .96@36O 1@54S
+file-star 1040 page=3,2,0,1 star=4 | Ngôi sao nhún, nhảy lên lộn một góc cánh rồi đậu xuống, trang lún góc
+  star 14,14.485: r -10@16G 72@50O; ty .4@16G -1.8@34O 0@52F .3@60 0@72; s .9@16G 1.06@34O 1@52 .92@59O 1@76S
+  page 2.5,17: k 0@50 -3@59O 1@74S 0@86S; sy 1@50 .95@59O 1@76S
+file-tree 1060 one=0,1 two=2,3 trunk=5 branch=4 | Cành cây thư mục vẽ ra, từng trang con bật ra cuối nhánh
+  trunk t: draw 16 52
+  branch l: draw 20 44
+  one l: s 1@6 .3@20F .3@28 1.1@50O 1@66S; r 0@6 -14@20 -14@28 0@50O
+  two l: s 1@10 .3@24F .3@40 1.1@62O 1@78S; r 0@10 14@24 14@40 0@62O
+file-user 1020 page=3,2,0,1 head=4 body=5 | Người ló đầu lên khỏi góc trang ngó quanh rồi hạ xuống
+  head b: ty 1@16G -1.1@36O -.9@56 0@72G; tx 0@30 -.7@42S .5@56S 0@72S
+  body b: sy .8@16G 1.12@36O 1.08@56 .95@74S 1@88S; sx 1.05@16G .96@36O .97@56 1@74S
+  page 2.5,17: r 0@20 -2.5@38O -2@56 0@74S
+file-xmark 1000 page=4,2,0,1 slasha=3 slashb=5 | Hai nét chém bắt chéo lần lượt, trang giật lùi mỗi nhát
+  slasha c: draw 14 36
+  slashb c: draw 22 56
+  page 2.5,17: r 0@26 -3@34O -.5@44S -4@54O 1@70S 0@84S
+  @fill page=1 mark=0
+  @fill-duo page=0,1,2,3 mark=4
+  mark 15.25,15.25: r -14@18G 14@34F -5@46O 0@60S; s .7@18G 1.15@42O 1@60S
+file-zip 1080 page=0 fold=1 teeth*=2,3,4,5 puller=6 | Đầu khoá kéo tuốt lên hết răng rồi kéo xuống khép lại
+  puller page>c: ty .3@12G -3@34G -3@46 .4@66F 0@80S; r 0@34 10@42S -8@54 0@70S
+  teeth page>c: tx 0@16 .5@30O .5@46 0@62F; s 1@16 .75@30O .75@46 1@62F; step 4
+  page b: sy 1@64 .94@72O 1@88S
+  fold page>c: theo
+  all b: sy 1.02@20 1.04@36G .88@62F 1.02@78S 1@90; sx .97@36G 1.04@62F 1@78S
+file-zip-2 1000 page=0 fold=1 teeth*=2,3,4,5 | Răng khoá bung lệch từng chiếc rồi cài khít lại từ trên xuống
+  teeth page>c: ty 0@8 -.9@24O 0@44F; s 1@8 .3@24O 1.25@46O 1@62S; step 10
+  fold bl: s 1@20 .5@36O 1@60F
+  page b: sx .95@24G 1.02@50O 1@70S; sy 1.02@24G .97@74O 1@90S
+  all c: sx .84@26G 1.05@52O .98@68S 1@82S; sy 1.03@26G .97@52O 1@68S
+files 980 back=0 front=1 fold=2 | Trang trước nhấc lên trượt chéo, trang sau ló ra rồi hai trang vỗ khớp
+  front br: r 0@12 9@34O 7@48 0@62F; ty -.6@34O 0@62F
+  fold front>c: theo
+  back br: r 0@14 -9@36O -7@48 0@64F; sy 1@62 .96@70O 1@86S
+files-2 1000 one=0,1 two=2,3 | Trang này được bấm chép ra trang kia, bản sao trồi ra từ bản gốc
+  two tl: tx 0@10 -3@30G -3@38 .3@60O 0@76S; ty 0@10 -2.4@30G -2.4@38 .3@60O 0@76S; s 1@10 .8@30G .8@38 1.03@60O 1@76S
+  one tl: s 1@22 .92@34O 1.04@52S 1@70S
+files-content 1060 back=0 front=1,2 lines*=5,3,4 | Xấp giấy được dỗ xuống bàn cho bằng mép, chữ rung theo
+  front b: ty 0@8 -1.3@22O 0@34F -.8@46O 0@56F; r 0@8 4@22O 0@34F -3@46O 0@56F; sy 1@34 .93@38O 1@46 1@56 .95@61O 1@78S
+  back b: ty 0@8 -.9@24O 0@36F -.5@48O 0@58F; r 0@8 -5@24O 0@36F 3@48O 0@58F
+  lines front>l: sx 1@30 .6@42O 1@62S; step 6
+find-edit 1080 page=2 lens=0 handle=1 | Kính lúp lia vòng tròn trên trang rồi dí sát xem chữ
+  lens c: tx -1.8@28S -1@46S 0@66S; ty -.6@28S -2.4@46S 0@66S; s 1@50 1.05@64O 1@82S
+  handle lens>c: theo
+  page 3,17: r 0@14 -3@34G 2@56S 0@76S
+  @fill all=0,1
+  all c: r -7@20G 6@40S -3@56S 0@72S; s .93@20G 1@40 1.05@66O 1@84S
+finder 1060 face=4 nose=0 mouth=1 eyel=2 eyer=3 | Mặt Finder chớp mắt, miệng cười kéo rộng, mặt nghiêng nhẹ
+  face c: r 0@10 -4@36G 3@62S 0@82S; s .97@16G 1@36
+  nose face>9,9: tx .3@24 -.3@44G 0@70S
+  mouth face>t: sx .7@20G 1.2@44O 1.12@58 1@78S; sy .7@20G 1.35@44O 1.2@58 1@78S
+  eyel face>c: blink 26
+  eyer face>c: blink 26
+  all c: r -5@18G 7@42O 5@56 -2@74S 0@88S; s .95@18G 1.02@42O 1@60S
+floppy-disk 980 body=2 shutter=0 label=1 | Tấm chắn kim loại trượt xoạch sang bên, đĩa rung rồi chắn bật về
+  shutter t: tx -.4@14G 2.8@32F 2.6@50 -.4@64F 0@78S
+  body b: r 0@30 3@38O 0@50S -2.5@66O 0@82S
+  label body>b: sy 1@30 .86@40O 1@60S
+  all b: r -3@16G 5@36F 2@50 -4@66F 0@84S; sy .94@16 1@36
+folder-2 960 folder=0 | Bìa thư mục hé nghiêng ra sau rồi gập phập lại
+  folder 9,16: k 3@14G -11@36O -9@52 3@66F 0@82S; sy 1.03@14G .84@36O .86@52 .92@70F 1@86S; sx 1@52 1.04@70F 1@86S
+folder-2-open 1000 back=0 front=1 | Mặt trước ngửa rạp xuống khoe ruột rồi khép lên tựa vào lưng
+  front 8.5,16: sy 1.06@14G .55@38O .6@54 1.08@72G 1@88S; k 2@14 -8@38O -6@54 2@72G 0@88S
+  back 9,16: sy .96@14G 1.05@38O 1.03@54 .96@74O 1@90S
+folder-3 980 back=0 front=1 | Ngăn trước rút trượt sang phải như ngăn kéo rồi đẩy trả về
+  front r: sx 1.05@14G .55@36G .6@50 1.05@66F 1@82S
+  back 2,16: sx 1@62 .95@70O 1@86S; r 0@14 -2@36G -2@50 1@70O 0@86S
+  all l: sx 1.02@14 .82@36G .85@50 1.04@66F 1@82S; k -4@36G -3@50 2@66F 0@82S
+folder-4 1000 back=0 front=1 | Lưng thư mục nhô lên khoe giấy, mặt trước nở miệng rồi nuốt lại
+  back b: ty .6@16G -1.8@38O -1.5@54 .8@68F 0@82S
+  front b: sy .94@16G .82@38O .85@54 1.05@70F 1@86S; sx 1@16 1.04@38O 1.03@54 .97@70F 1@86S
+folder-5 1000 back=0 front=1 | Tấm lưng giật nhô lên hai lần như lôi hồ sơ kẹt, lần sau mới bung ra
+  back 9,8: ty .5@12G -.8@24O .4@34F -1.9@50O -1.7@60 .4@74F 0@88S
+  front 9,16: sy 1@12 .92@24O 1@34F .8@50O .82@60 1.04@75F 1@90S; sx 1@24 1.04@50O 1.03@60 1@75F
+folder-5-open 1000 back=0 front=1 | Bìa trước đớp lên đớp xuống như miệng há, lưng ngả ra sau
+  front 10,16: sy .92@12G 1.12@28O .62@48G .66@58 1.06@74F 1@88S; k -2@12 5@28O -7@48G -6@58 1@74F 0@88S
+  back 3,16: r 1@14G -3@48O -2.5@58 .5@76F 0@90S
+folder-alert 1040 back=0 front=1 tri=2 bang=3 dot=4 | Biển báo lắc nghiêng hai bên trên góc thư mục, chấm than gõ dồn
+  tri b: r -10@14G 13@30S -10@46S 6@62S 0@80S
+  bang tri>b: sy .6@14G 1.15@30S .7@46S 1.1@62S 1@80S
+  dot tri>c: s 1@14 1.35@30S .8@46S 1.2@62S 1@80S
+  front 9,16: k 0@16 3@32S -2.5@48S 1@66S 0@82S
+  back 9,9: ty 0@20 .5@34S 0@50S .3@64S 0@80S
+folder-ban 1020 back=0 front=1 ring=2 bar=3 | Biển cấm xoay nửa vòng như chốt van, thư mục bị khoá sập
+  ring c: r -24@16G 192@48O 180@62S; s .9@16G 1.05@46 1@62S
+  bar ring>c: theo
+  front 9,16: sy .8@22O .82@36 1.05@50F 1@66S; k -5@22O -4@36 0@50F
+  back 9,9: ty -.6@22O -.5@36 .4@50F 0@66S
+  @fill-duo ring=0 mat=1 lung=2
+  mat 9,16: sy 0.89@22O 0.901@36 1.028@50F 1@66S; k -3@22O -2.4@36 0@50F
+  lung 9,2: ty -.6@22O -.5@36 .4@50F 0@66S; sy 1.39@22O 1.37@36 1.00@50F 1.00@66S
+folder-bolt 960 back=0 front=1 bolt=2 | Tia sét giáng từ trên xuống, nháy hai lần, thư mục giật nảy
+  bolt t: ty -1.8@20O 0@32F; sy .8@20O 1.12@32F .92@42 1.08@50S 1@66S; k -10@20O 6@32F -5@42 4@50S 0@64S
+  front 9,16: sy 1@31 .86@38O 1.04@52S .97@64 1@80S; sx 1@31 1.05@38O 1@52S
+  back 9,9: ty 0@31 -.9@42O .2@58F 0@74S
+  @fill-duo mat=0 lung=1 bolt=2
+  mat 9,16: sy 1@31 0.923@38O 1.022@52S 0.984@64 1@80S
+  lung 9,2: ty 0@31 -.9@42O .2@58F 0@74S; sy 1.00@31 1.31@38O 1.00@52S 1.17@64 1.00@80S
+folder-bookmark 1000 back=0 front=1 mark=2 | Dải đánh dấu cuộn hết lên mép rồi xổ dài xuống, đuôi bật
+  mark t: sy 1.08@12G .15@30F .15@38 1.18@56O .94@70S 1@84S; sx 1@12 1.1@30 1@56O
+  front 9,16: k 0@30 -3@56O 1@72S 0@86S
+  back 9,9: r 0@36 1.5@56O 0@76S
+folder-check 1020 back=0 front=1 mark=2 | Dấu duyệt nhảy vào miệng thư mục đang há, thư mục khép lại nuốt gọn
+  mark b: ty .4@14G -2@30O 0@48F .4@55 0@68; s 1@14 1.05@30 1@48 .92@55O 1@72S; r -14@30O 0@48F
+  front 9,16: sy 1@10 .74@30O .78@44 1.06@56F 1@72S; k 0@10 -6@30O -5@44 1@56F 0@72S
+  back 9,9: ty 0@10 -.5@30O 0@54F
+  @fill-duo lung=0 mark=1 mat=2
+  mat 9,16: sy 1@10 0.857@30O 0.879@44 1.033@56F 1@72S; k 0@10 -3.6@30O -3@44 0.6@56F 0@72S
+  lung 9,2: ty 0@10 -.5@30O 0@54F; sy 1.00@10 1.47@30O 1.42@44 1.00@56F 1.00@72S
+folder-clip 1020 back=0 front=1 clip=2 | Kẹp giấy đung đưa treo trên mép rồi bấm chặt lại
+  clip 14.2,10.5: r 16@18G -16@36S 10@52S -4@68S 0@82S; sy 1@50 .86@72O 1@88S
+  front 2.5,16: r 0@18 -2@36S 1@54S 0@72S
+  back 2.5,16: r 0@22 -2.5@40S 1.2@58S 0@76S
+folder-clock 1080 back=0 front=1 clock=2 | Kim nhảy nửa vòng, khựng, nhảy nốt nửa vòng, thư mục há ra rồi khép
+  clock c: r -16@12G 180@34O 180@46 360@68O; s 1@46 1.1@58O 1@74S
+  front 9,16: sy .8@34O .8@46 1.04@66O 1@82S; k -5@34O -5@46 1@66O 0@82S
+  back 9,9: ty -.6@34O -.6@46 0@64F
+  @fill-duo clock=0 lung=1 mat=2
+  mat 9,16: sy 0.89@34O 0.89@46 1.022@66O 1@82S; k -3@34O -3@46 0.6@66O 0@82S
+  lung 9,2: ty -.6@34O -.6@46 0@64F; sy 1.39@34O 1.39@46 1.00@66O 1.00@82S
+folder-cloud 1080 back=0 front=1 cloud=2 | Mây lững lờ trôi sang trái phủ thư mục rồi dạt về
+  cloud c: tx .3@12G -2.6@40S -2.2@52 .3@74S 0@88S; ty 0@12 -.7@40S 0@74S; sx .96@12G 1.06@40S 1@74S
+  front 2.5,16: s 1@20 .95@42S 1.01@70S 1@84S
+  back 9,16: s 1@20 .95@42S 1.01@70S 1@84S
+folder-content 1000 sheet=0 folder=1 | Tờ giấy trồi lên khỏi thư mục rồi nhét tụt xuống mất hút, bật lại
+  sheet b: ty -.7@16O 2.6@36F 2.6@46 -.4@62O 0@78S; tx 0@16 -.6@36F -.6@46 0@62O
+  folder 8,16: sy 1.02@16G 1@32 .86@42O .92@50 1.04@64O 1@80S; sx 1@32 1.04@42O .98@64O 1@80S
+folder-content-2 1000 back=0 front=1 | Bìa trước hé sang trái, lưng và giấy phía sau ló ra rồi khép kín
+  front 3,16: r 1.5@14G -9@36O -7.5@50 1@64F 0@80S; sy 1@62 .95@70O 1@86S
+  back 9,16: r 0@14 4@38O 3@50 0@64F; ty 0@14 -.6@38O 0@64F
+  all 3,16: r 2@14G -8@36O -6@50 1@64F 0@80S; sy 1@62 .93@70O 1@86S
+folder-dots 1040 back=0 front=3 dots*=2,1,4 | Ba chấm nhún lên đuổi nhau như đang chờ, thư mục thở nhẹ
+  dots c: ty .4@8 -1.9@24O 0@40F .3@46 0@56S; sy 1@8 1.15@24 .8@42F 1@56S; step 12
+  front 9,16: sy .95@20G 1.02@46S .98@68S 1@84S
+  back 9,9: ty .3@20G -.4@46S 0@72S
+  @fill-duo lung=0 dots1=1 dots0=2 dots2=3 mat=4
+  mat 9,16: sy 0.972@20G 1.011@46S 0.989@68S 1@84S
+  lung 9,2: ty .3@20G -.4@46S 0@72S; sy 1.20@20G 1.00@46S 1.00@68S 1.00@84S
+folder-download 1000 back=0 front=2 arrow=1,3 | Mũi tên gõ hai nhát xuống đáy như đóng cọc, thư mục giật mỗi nhát
+  arrow b: ty -1.6@16O .2@28F -2@44O .3@58F 0@72S; sy 1@16 .88@31O 1@44 .84@61O 1@78S
+  front 9,16: sy 1@27 .94@33O 1.01@44S 1@57 .89@63O 1@82S
+  back 9,9: ty 0@28 .4@34O 0@46S 0@58 .8@64O 0@82S
+  @fill-duo lung=0 arrow=1 mat=2
+  mat 9,16: sy 1@27 0.967@33O 1.006@44S 1@57 0.94@63O 1@82S
+  lung 9,2: ty 0@28 .4@34O 0@46S 0@58 .8@64O 0@82S; sy 1.00@27 1.21@33O 1.00@44S 1.00@57 1.27@63O 1.00@82S
+folder-feather 1100 back=0 front=1 quill=2 | Lông vũ rơi chao qua chao lại rồi đậu nhẹ vào góc
+  quill c: ty -2.4@18O -1.2@38S -.4@56S .2@72S 0@86S; tx -.4@18O -1.6@38S .5@56S -.3@72S 0@86S; r 16@18O -22@38S 14@56S -6@72S 0@88S
+  front 9,16: sy 1@66 .96@74O 1@90S; k 0@18 -1.5@40S 0@64S
+folder-heart 1000 back=0 front=1 heart=2 | Trái tim lớn dần, đập bung, hất tấm lưng thư mục nhô lên theo nhịp
+  heart b: s .82@16G 1.2@32O 1.02@46S 1.1@56O .97@70S 1@84S; r 0@16 -8@32O 5@52S 0@70S
+  front 9,16: sx 1@20 1.03@34O 1@52S; sy 1@20 .95@34O 1@52S
+  back 9,9: ty .3@16G -1@36O 0@50F -.5@60O 0@76S
+  @fill-duo mat=0 lung=1 heart=2
+  mat 9,16: sy 1@20 0.972@34O 1@52S
+  lung 9,2: ty .3@16G -1@36O 0@50F -.5@60O 0@76S; sy 1.00@20 1.20@34O 1.00@52S
+folder-key 1040 back=0 front=1 key=2,3,4 | Chìa khoá lắc hai cái trong ổ, thư mục bật hé rồi khép
+  key 12.2,14.8: r -10@14G 14@26O -10@38S 0@50S; tx 0@50 .4@62O 0@78S
+  front 9,16: k 0@38 -7@52O -5@62 1@76F 0@90S; sy 1@38 .8@52O .83@62 1.04@76F 1@90S
+  back 9,9: ty 0@38 -.6@52O 0@74F
+  @fill-duo lung=0 key=1 mat=2
+  mat 9,16: sy 1@38 0.89@52O 0.906@62 1.022@76F 1@90S; k 0@38 -4.2@52O -3@62 0.6@76F 0@90S
+  lung 9,2: ty 0@38 -.6@52O 0@74F; sy 1.00@38 1.39@52O 1.35@62 1.00@76F 1.00@90S
+folder-link 1020 back=0 front=1 left=2 right=3 pin=4 | Hai mắt xích vặn ngược chiều nhau rồi khoá thẳng hàng
+  left c: r -26@24O -22@36 5@52G 0@68S; tx -.4@24O -.4@36 .2@52F 0@68S
+  right c: r 26@24O 22@36 -5@52G 0@68S; tx .3@24O .3@36 -.2@52F 0@68S
+  pin c: sx .4@24O .4@36 1.25@54O 1@70S
+  front 9,16: sy 1@48 .93@56O 1.01@72S 1@84
+folder-lock 1040 back=0 front=2 body=1 shackle=3 | Thư mục đang hé bị đóng lại, ổ khoá nhảy vào sập càng
+  body b: ty -.9@24O -.9@34 .2@48F 0@60S; sy 1@46 .82@54O 1.04@68S 1@82S; sx 1@46 1.05@54O 1@72S
+  shackle br: ty -1.8@24O -1.8@44 .3@56F 0@68S; r 14@24O 12@44 0@56F
+  front 9,16: sy .78@24O .8@34 1.05@46F .96@56O 1@74S; k -6@24O -5@34 0@46F
+  back 9,9: ty -.4@24O -.4@34 0@46F
+  @fill-duo lung=0 body=1 mat=2
+  mat 9,16: sy 0.879@24O 0.89@34 1.028@46F 0.978@56O 1@74S; k -3.6@24O -3@34 0@46F
+  lung 9,2: ty -.4@24O -.4@34 0@46F; sy 1.42@24O 1.39@34 1.00@46F 1.18@56O 1.00@74S
+folder-minus 960 back=0 front=1 minus=2 | Dấu trừ lật ngang đập phẳng, thư mục xẹp mỏng rồi phồng lại
+  minus c: r -30@18G 180@44O; sx .75@18G 1.12@44O 1@62S
+  front 9,16: sy 1@24 .84@44O .88@54 1.02@72S 1@86S; sx 1@24 1.03@44O 1@72S
+  back 9,9: ty 0@24 1@44O .8@54 0@72S
+  @fill-duo lung=0 minus=1 mat=2
+  mat 9,16: sy 1@24 0.912@44O 0.934@54 1.011@72S 1@86S
+  lung 9,2: ty 0@24 1@44O .8@54 0@72S; sy 1.00@24 1.34@44O 1.29@54 1.00@72S 1.00@86S
+folder-music 1080 back=0 front=2 note=1,3 | Nốt nhạc bật nảy từ thư mục, thư mục mấp máy như loa
+  note b: ty .3@10 -1.6@28O 0@42F -.9@54O 0@66F; r 12@28O -4@42F -10@54O 0@68S; sy .92@10G 1.05@28 .9@43O 1@54
+  front 9,16: sy .85@16O 1.02@30F .88@46O 1.02@60F 1@74S; k -4@16O 0@30F -3@46O 0@60F
+  back 9,9: ty -.5@16O 0@30F -.4@46O 0@60F
+  @fill-duo mat=0 lung=1 note=2
+  mat 9,16: sy 0.917@16O 1.011@30F 0.934@46O 1.011@60F 1@74S; k -2.4@16O 0@30F -1.8@46O 0@60F
+  lung 9,2: ty -.5@16O 0@30F -.4@46O 0@60F; sy 1.33@16O 1.00@30F 1.29@46O 1.00@60F 1.00@74S
+folder-open 1020 back=0 front=1 | Miệng thư mục mở rộng, lưng vươn cao lấy hơi rồi cụp xuống, nén cả thân
+  front 9,16: sy 1.05@12G .66@34O .7@50 1.06@66F .96@76O 1@90S; sx 1@12 1.03@34O 1.02@50 .97@66F 1@80S
+  back 9,16: sy .95@12G 1.06@34O 1.05@50 .94@68F 1@86S
+  @fill-duo mat=0 lung=1
+  mat 9,16: sy 1.028@12G 0.813@34O 0.835@50 1.033@66F 0.978@76O 1@90S
+  lung 9,2: sy 1.00@12G 1.57@34O 1.52@50 1.00@66F 1.18@76O 1.00@90S
+folder-pen 1080 back=0 front=1 pen=2 | Bút đảo đầu gạch một đường dài dưới thư mục rồi chấm hết câu
+  pen bl: tx -2.6@20G .3@48G .3@54 0@72S; ty -.3@20 .2@48 -.7@56O .2@64F 0@76S; r 8@20G -4@48G 0@66S
+  front 2.5,16: sy 1@20 .97@46 1@62S; k 0@20 -2@48G 0@66S
+folder-play 960 back=0 front=1 play=2 | Nút phát lên cót ngược rồi bung xoay húc tới, thư mục bật nắp
+  play 13.6,14: r -60@16G 10@40O 0@54S; s .9@16G 1.12@40O 1@56S
+  front 9,16: sy 1@28 .8@44O 1.04@60F 1@76S; k 0@28 -5@44O 1@60F 0@76S
+  back 9,9: ty 0@28 -.6@46O 0@60F
+  @fill-duo mat=0 lung=1 play=2
+  mat 9,16: sy 1@28 .93@44O 1.02@60F 1@76S; k 0@28 -3@44O 1@60F 0@76S
+  lung 9,9: ty 0@28 -.2@46O 0@60F
+folder-plus 1000 back=0 front=2 plus=1,3 | Dấu cộng bung từ một chấm nhỏ, xoay nửa vòng, đẩy thư mục phồng
+  plus c: s 1@8 .12@26F .12@32 1.2@50O .96@66S 1@80S; r 0@8 -90@30 0@52O
+  front 9,16: sy .94@28G 1.05@50O 1@68S; sx 1@34 1.02@50O 1@68S
+  back 9,9: ty .5@28G -.8@50O 0@68S
+  @fill-duo lung=0 plus=1 mat=2
+  mat 9,16: sy 0.967@28G 1.028@50O 1@68S
+  lung 9,2: ty .5@28G -.8@50O 0@68S; sy 1.21@28G 1.00@50O 1.00@68S
+folder-pointer 1000 back=0 front=1 ptr=2 | Con trỏ nhấp đúp hai nhịp nhanh, thư mục bật mở rồi khép
+  ptr tl: s .8@14F 1.05@22O .8@31F 1.04@42O 1@56S
+  front 9,16: sy .97@14F 1@22 .97@31F .76@50O .8@62 1.04@76F 1@90S; k 0@31 -7@50O -5@62 1@76F 0@90S
+  back 9,9: ty 0@31 -.7@50O -.6@62 0@76F
+  @fill-duo lung=0 ptr=1 mat=2
+  mat 9,16: sy 0.984@14F 1@22 0.984@31F 0.868@50O 0.89@62 1.022@76F 1@90S; k 0@31 -4.2@50O -3@62 0.6@76F 0@90S
+  lung 9,2: ty 0@31 -.7@50O -.6@62 0@76F; sy 1.17@14F 1.00@22 1.17@31F 1.44@50O 1.39@62 1.00@76F 1.00@90S
+folder-refresh 1080 back=0 front=2 ring=1,3 | Mũi tên vòng quay một vòng nhanh dần, nửa đường thư mục lật mình
+  ring 14.5,14.45: r 370@52F 360@64S; s .92@20 1.06@52 1@66S
+  front 9,16: k 0@20 6@42G -3@58O 0@74S; sy 1@20 .9@42G 1.03@58O 1@74S
+  back 9,16: k 0@24 6@46G -3@62O 0@78S
+  @fill-duo lung=0 ring=1 mat=2
+  mat 9,16: sy 1@20 0.945@42G 1.016@58O 1@74S; k 0@20 3.6@42G -1.8@58O 0@74S
+  lung 9,2: sy 1.00@20 1.26@42G 1.00@58O 1.00@74S
+folder-replace 1080 one=1 two=0 up=3 down=2 | Thư mục này lùi vào sau, thư mục kia tiến lên thế chỗ
+  one c: tx .3@12G 1.6@32G 1.6@44 -.2@64S 0@78S; ty 0@12 1.4@32G 1.4@44 -.2@64S 0@78S; s 1@12 .75@32G .75@44 1.04@64S 1@78S
+  two c: tx -1.2@32G -1.2@44 0@64S; ty -1.2@32G -1.2@44 0@64S; s 1.1@32G 1.1@44 1@64S
+  up c: r 0@10 26@34G -6@62S 0@78S
+  down c: r 0@10 26@34G -6@62S 0@78S
+folder-search 1080 back=0 front=1 lens=2 handle=3 | Kính lúp áp vào miệng thư mục ngó nghiêng, thư mục hé cho xem
+  lens c: tx -2.4@26G -2@40 -.6@56S 0@74S; ty -1.6@26G -2.4@40S -.4@58S 0@74S; r -12@26G 8@44S 0@66S
+  handle lens>c: theo
+  front 9,16: sy 1@14 .82@30O .82@44 1.02@64G 1@80S; k 0@14 -5@30O -5@44 0@64G
+  back 9,9: ty 0@14 -.5@30O -.5@44 0@64G
+  @fill-duo lung=0 lens=1 mat=2
+  mat 9,16: sy 1@14 0.901@30O 0.901@44 1.011@64G 1@80S; k 0@14 -3@30O -3@44 0@64G
+  lung 9,2: ty 0@14 -.5@30O -.5@44 0@64G; sy 1.00@14 1.37@30O 1.37@44 1.00@64G 1.00@80S
+folder-send 980 back=0 front=2 arrow=1,3 | Mũi tên bật khỏi miệng thư mục, kéo cả thư mục nhoài theo rồi giật về
+  arrow l: tx -2.6@20G .3@40F 0@56S; sx .8@20G 1.12@38F .95@48 1@62S
+  front 2.5,16: k 2@20G -7@42F 2@60S 0@76S; sx .97@20G 1@40
+  back 2.5,16: k 2@20G -5@44F 1.5@62S 0@78S
+folder-settings 1080 back=0 front=1 gear=2-10 | Bánh răng quay ngược nửa vòng, khựng rồi quay xuôi, thư mục bị nghiến rung
+  gear c: r 8@10G -90@34G -90@42 6@66G 0@80S; s 1@10 1.05@34 1@42
+  front 2.5,16: r 0@10 1@18S -1.5@26S 1@34S 0@42 -1.5@50S 1@58S 0@70S
+  back 9,9: ty 0@10 .4@20 -.3@30S 0@42 .4@52S 0@66S
+folder-shield 1020 back=0 front=1 shield=2,3 | Khiên trượt lên che kín thư mục, đỡ một cú va rồi hạ về
+  shield c: tx .4@12G -2.2@30G -2.2@36 -1.6@42O -2.2@52S 0@74G; ty 0@12 -2@30G -2@52 0@74G; s 1@12 1.12@30G 1.12@36 1@42F 1.12@52S 1@74G
+  front 9,16: s 1@30 .94@42O 1.01@58S 1@72S
+  back 9,16: s 1@30 .94@42O 1.01@58S 1@72S
+folder-sparkle 1040 back=0 front=1 star=2 | Ánh sao phụt lên từ thư mục há miệng, xoay tít rồi đậu lại
+  star c: ty 0@12 .6@22G -2@42O 0@62S; s 1@12 .3@22F 1.15@42O .9@58S 1@74S; r 0@22 180@62O
+  front 9,16: sy 1@12 .76@28O .8@42 1.04@58F 1@74S; k 0@12 -6@28O -5@42 0@58F
+  back 9,9: ty 0@12 -.6@28O 0@56F
+  @fill-duo lung=0 star=1 mat=2
+  mat 9,16: sy 1@12 0.868@28O 0.89@42 1.022@58F 1@74S; k 0@12 -3.6@28O -3@42 0@58F
+  lung 9,2: ty 0@12 -.6@28O 0@56F; sy 1.00@12 1.44@28O 1.39@42 1.00@58F 1.00@74S
+folder-star 1020 back=0 front=1 star=2 | Ngôi sao quay chậm hai cánh như bánh lái rồi chớp phồng
+  star 14,14.485: r 12@14G -144@52G; s .9@14G .92@50 1.15@62O 1@78S
+  front 9,16: sy 1@52 .93@62O 1@80S; k 0@14 2@40G -1.5@60S 0@76S
+  back 9,9: r 0@14 -2@40G 1@60S 0@76S
+  @fill-duo lung=0 star=1 mat=2
+  mat 9,16: sy 1@52 0.962@62O 1@80S; k 0@14 1.2@40G -0.9@60S 0@76S
+  lung 9,2: sy 1.00@52 1.22@62O 1.00@80S
+folder-tree 1060 one=0 two=1 trunk=3 branch=2 | Thân cây kéo dài xuống, hai thư mục con trượt ra đầu cành
+  trunk t: draw 18 46
+  branch l: sx 1@6 .3@22G 1.1@42O 1@58S
+  one l: tx 0@6 -1.8@22G .3@44O 0@60S; sx 1@6 .75@22G 1.04@44O 1@60S
+  two l: tx 0@6 -1.8@22G -1.8@34 .3@56O 0@72S; ty 0@6 -2@22G -2@34 .2@56O 0@72S; sx 1@6 .75@22G .75@34 1.04@56O 1@72S
+folder-user 1040 back=0 front=1 head=2 body=3 | Người chủ thư mục gật đầu nhận hồ sơ, thư mục nghiêng về phía họ
+  head b: ty 0@12 .9@30G .7@42 -.5@58O 0@74S; tx 0@12 -.4@30G .2@58O 0@74S
+  body b: sx 1@14 1.06@32G .97@58O 1@74S; sy 1@14 .86@32G 1.06@58O 1@74S
+  front 2.5,16: r 0@24 2.5@42O -1@62S 0@78S
+  back 2.5,16: r 0@26 3@44O -1@64S 0@80S
+folder-xmark 1000 back=0 front=2 cross=1,3 | Dấu X quay ngang phóng to đóng sầm, thư mục co rúm
+  cross c: r -90@34O 0@52F; s .7@34O .9@46 .8@54F 1.1@66O 1@80S
+  front 9,16: sy 1@50 .86@58O 1.02@74S 1@88S; sx 1@50 1.04@58O 1@74S
+  back 9,9: ty 0@50 .9@58O 0@76S
+  @fill-duo mat=0 lung=1 cross=2
+  mat 9,16: sy 1@50 0.923@58O 1.011@74S 1@88S
+  lung 9,2: ty 0@50 .9@58O 0@76S; sy 1.00@50 1.31@58O 1.00@74S 1.00@88S
+folders 1020 back=1 front=0 | Hai thư mục xoè ra như quạt bài rồi chập khít lại
+  front br: r 0@12 7@34O 6@48 -1@62F 0@76S
+  back bl: r 0@12 -10@34O -8@48 1@62F 0@76S; tx 0@12 -.4@34O 0@62F
+gif 1080 letterg=0 letteri=1 letterf=2,3 | Từng chữ nhảy lên rồi rơi về nối đuôi nhau như ảnh lặp vòng
+  letterg b: ty .3@8G -2.4@22O 0@36F 0@44 -1@56O 0@68F; sy .92@8G 1.05@22 1@36F .9@41O 1@52S
+  letteri b: ty 0@10 .3@18G -2.4@32O 0@46F 0@54 -1@66O 0@78F; sy 1@10 .92@18G 1.05@32 1@46F .9@51O 1@62S
+  letterf b: ty 0@20 .3@28G -2.4@42O 0@56F 0@64 -1@75O 0@87F; sy 1@20 .92@28G 1.05@42 1@56F .9@61O 1@72S
+inbox 980 top=0 tray=1 | Hộp thư nhảy lên rồi rơi phịch, thành hộp bẹp trễ hơn khay
+  top b: ty .5@14G -1.8@32O 0@50F; sy .9@14G 1.06@32O 1@50F .72@58O 1.05@72S 1@86S
+  tray b: ty 0@14 -1.8@32O 0@48F; sy .92@14G 1@28 1@48F .86@55O 1.02@70S 1@84S; sx 1@48 1.05@55O 1@74S
+  all b: hop 1.8 14 50
+inbox-arrow-down 1000 box=3 lip=2 arrow=1,0 | Mũi tên rơi vào lòng hộp, lưỡi khay võng, thành hộp phình ra
+  arrow t: sy .75@16O 1.1@34F .92@48O 1@66S; ty 0@16 2.2@34F 1.8@48 0@72G
+  lip t: sy 1@32 1.35@42O .95@60S 1@76S
+  box 9,16: sx 1@32 1.05@42O .98@60S 1@76S; sy 1@32 .88@42O 1.03@60S 1@76S
+  @outline-duo box=0,4 arrow=1,2 lip=3
+inbox-arrow-up 1000 box=3 lip=2 arrow=1,0 | Hộp bẹp xuống nén hơi rồi thổi mũi tên bay vút lên
+  arrow b: ty 1.6@24O -.7@42F -.4@54 0@70S; sy .7@24O 1.18@42F 1@58S
+  lip t: sy 1.3@24O .75@42O 1.08@60S 1@74S
+  box 9,16: sy .8@24O 1.06@42O .98@60S 1@74S; sx 1.05@24O .97@42O 1@60S
+  @outline-duo box=0,4 arrow=1,2 lip=3
+inbox-stack 1040 sheets*=1,0 tray=2 | Hai tờ giấy lần lượt rơi vào khay, khay nhún hai lần rồi chúng bật lên
+  sheets c: ty -.5@10O 3.4@28F 3.2@44 -.4@62O 0@76S; sx 1@10 .9@28F .9@44 1@62O; step 8
+  tray b: sy 1@20 .86@30O .95@36 .84@44O 1.05@62O 1@80S; sx 1@20 1.05@30O 1@62O
+license 1040 page=2 lines*=1,0 seal=3 | Con dấu tròn bay lên rồi nện vào giấy phép, chữ giật theo
+  seal c: ty -1@24O -1@34 .2@46F 0@60S; s 1.5@24O 1.5@34 .8@46F 1.1@60O 1@74S
+  page b: sy 1@44 .92@52O 1.01@68S 1@82; r 0@44 1.5@52O 0@68S
+  lines page>l: sx 1@6 0@20F 0@48 1.05@70O 1@84S; step 6
+  all 9,17: sy 1.03@24O 1.03@36 .88@46F 1.02@64S 1@80S; r -2@24O -2@36 3@46F 0@66S
+list-tree 1040 one=0 two=1 trunk=3 branch=2 | Cành trên vẽ ra bật ô thứ nhất, thân vẽ tiếp xuống bật ô thứ hai
+  trunk t: draw 14 58
+  branch l: draw 14 36
+  one c: r 0@8 -90@24F 0@48O; s 1@8 .2@24F 1.18@48O 1@64S
+  two c: r 0@12 90@30F 90@42 0@66O; s 1@12 .2@30F .2@42 1.18@66O 1@80S
+newspaper 1040 main=0 side=1 photo=2 line=3 | Tờ báo cuộn hẹp lại rồi giũ phẳng, ảnh và tít hiện sau
+  main r: sx 1.02@12G .5@32F .54@42 1.03@58O 1@74S; k 0@12 4@32 -3@58O 0@74S
+  side r: tx 0@12 6@32F 5.6@42 -.2@58O 0@74S; sy 1@12 .9@32 1@58O
+  photo main>c: s 1@8 .2@28F .2@52 1.12@70O 1@84S
+  line main>l: sx 1@8 0@28F 0@56 1@76O
+note 1000 frame=0 lines*=1,3,2 | Ba dòng lần lượt được gạch vào, khung lắc nhẹ theo tay viết
+  frame c: r -2@20G 1.5@38S -1.5@56S .8@72S 0@86S
+  lines l: draw 22 56; step 12
+  all c: r -4@18G 5@36S -4@54S 2@72S 0@86S
+note-2 1080 frame=1 scribble=0 | Chữ ký ngoằn ngoèo được phóng một nét liền, tấm bảng nảy khi dứt nét
+  scribble c: draw 20 66; sy 1@60 1.15@70O 1@84S
+  frame c: r 0@20 1.5@46G -2@68O 0@84S; sy 1@62 .96@70O 1@84S
+  all c: k 5@18G -7@38S 6@56S -2@74S 0@88S
+note-3 1020 page=3 curl=4 lines=0,1,2 | Góc giấy nhớ bóc lật lên cao rồi được vuốt phẳng xuống
+  curl br: s .85@14G 1.24@36O 1.2@50 .8@66F 1@80S
+  page tl: k 0@14 -4@36O -3@50 0@66F; sy 1@14 .96@36O .97@50 1.01@66F 1@80S
+  lines page>c: ty 0@14 -.3@36O 0@66F
+  all tl: k 2@14G -8@36O -7@50 1@66F 0@80S; sy 1@14 .94@36O 1@66F
+note-4 960 frame=0 lines*=1,2 | Tờ ghi chú bị miết xẹp rồi phồng lên, hai dòng trượt vào từ mép
+  frame c: sy .84@18G 1.05@38O .98@54S 1@70S; sx 1.05@18G .97@38O 1@54S
+  lines l: sx 1@6 .1@22F 1.1@50O 1@66S; tx 0@22 .5@50O 0@66S; step 14
+notes 1000 back=3 front=0 lines*=2,1 | Tờ trên được nhấc lên, tờ dưới trồi ra thay rồi chồng ngay ngắn
+  front b: ty 1@12G 1.8@28O 1.6@42 0@58G; sy 1@12 .86@28O .88@42 1.03@58G 1@74S
+  back c: ty 0@12 -.6@30O 1.4@48G 0@66S; sx 1@12 .85@30O 1.08@48G 1@66S
+  lines front>l: sx 1@20 .7@32O 1@62S; step 8
+page 1060 frame=3 block=4 lines*=0,1,2 | Khối ảnh rơi vào đầu trang rồi các dòng chữ đổ xuống theo
+  block c: s 1@8 .1@22F 1.2@42O 1@58S; r 0@8 -90@22F 0@42O
+  lines t: ty 0@8 -1@24F .2@50O 0@64S; sx 1@8 .1@24F 1@50O; step 9
+  frame b: sy 1@20 1.02@30 .96@50O 1@68S
+  all b: sy .9@20G 1.04@44O .97@60S 1@76S; sx 1.03@20G .98@44O 1@60S
+page-2 1020 frame=3 lines*=2,1,0 | Dòng chữ dồn từ dưới lên như cuộn trang, chạm mép trên thì trang nảy
+  lines c: ty .3@10G -1.4@30F 1.6@31L .3@44 -.2@56O 0@70S; sx 1@10 .3@30F .3@31 1@50O; step 7
+  frame c: ty 0@24 -.5@36O .2@54S 0@70S; sy 1@26 1.02@38 1@54S
+  all c: ty .3@14G -.9@34F .5@52O 0@70S; sy 1@14 1.03@34 .95@44O 1@64S
+report-file 1040 frame=1 biga=2,3 underline=0 | Điểm A phóng ra đóng vào bài, nét gạch chân quệt ngang
+  biga c: s 1@8 1.3@24O 1.3@32 .88@44F 1.04@58O 1@72S; r 0@8 -12@24O -12@32 0@44F
+  underline l: sx 1@8 0@22F 0@46 1.08@64O 1@78S
+  frame b: sy 1@42 .94@50O 1.01@66S 1@80S
+  @fill all=0,1
+  all 9,17: sy 1.03@28O 1.03@36 .86@48F 1.03@64S 1@80S; k 5@24O 5@34 -3@48F 0@66S
+square-dashed-text 1000 tl=5 tr=2 bl=3 br=4 lines*=0,1 | Bốn góc khung chụm vào ôm lấy chữ rồi bung ra
+  tl c: tx -.3@14G 2@34F 1.7@46 -.2@62O 0@76S; ty -.3@14G 1.8@34F 1.5@46 -.2@62O 0@76S
+  tr c: tx .3@14G -2@34F -1.7@46 .2@62O 0@76S; ty -.3@14G 1.8@34F 1.5@46 -.2@62O 0@76S
+  bl c: tx -.3@14G 2@34F 1.7@46 -.2@62O 0@76S; ty .3@14G -1.8@34F -1.5@46 .2@62O 0@76S
+  br c: tx .3@14G -2@34F -1.7@46 .2@62O 0@76S; ty .3@14G -1.8@34F -1.5@46 .2@62O 0@76S
+  lines c: sx 1@32 .84@42O 1.06@60O 1@76S
+  @outline-duo nen=0 lines0=1 lines1=2 tr=3 bl=4 br=5 tl=6
+  nen 9,9: s 1.03@14G .68@34F .74@46 1.03@62O 1@76S
+square-dashed-text-minus 1000 corners=3,4,5 lines*=1,2 badge=0 | Dấu trừ lăn vào tròn vành, hai dòng chữ rụt ngắn rồi trả lại
+  badge c: r -20@14G 180@44G; s .92@14G 1.06@44 1@60S
+  lines l: sx 1@20 .15@40F .15@50 1.05@68O 1@82S; step 5
+  corners 8,9: s 1@24 .93@44G 1.02@66O 1@82S
+  @outline-duo badge=1 lines0=2 lines1=3 corners=0,4,5,6
+square-dashed-text-plus 1040 tl=5 tr=3 bl=4 lines*=0,1 badge=2 | Dấu cộng xoay một góc vuông, chữ dài thêm, ba góc khung nới ra
+  badge c: r -18@16G 90@44O; s .86@16G 1.1@42O 1@60S
+  lines l: sx .8@18G 1.14@48O 1@66S; step 8
+  tl br: s .8@18G 1.06@46O 1@64S
+  tr bl: s .8@22G 1.06@50O 1@68S
+  bl tr: s .8@26G 1.06@54O 1@72S
+  @outline-duo nen=0 lines0=1 lines1=2 badge=3 tr=4 bl=5 tl=6
+  nen 9,9: s .92@20G 1.03@50O 1@68S
+square-dashed-text-xmark 1000 corners=3,4,5 lines*=1,2 badge=0 | Dấu X lắc đầu từ chối, hai dòng chữ bị gạt văng sang trái rồi về
+  badge c: r 20@14G -30@30O 22@44S -10@58S 0@74S
+  lines c: tx 0@20 -1.4@34O .5@52S 0@70S; sx 1@20 .6@34O 1@52S; step 6
+  corners 8,9: r 0@24 -5@36O 3@52S 0@70S
+  @outline-duo badge=1 lines0=2 lines1=3 corners=0,4,5,6
+tabs 980 body=2 tab=0 divider=1 | Tab phía sau thụt xuống rồi bật lên, vách ngăn đẩy sang
+  tab b: sy 1.05@12G .2@30F .25@40 1.12@56O 1@72S
+  divider b: sy 1@12 .2@30F .25@40 1.1@56O 1@72S; tx 0@40 .8@52O 0@70S
+  body b: sy 1@28 .93@36O 1.01@56S 1@70S
+tabs-minus 980 body=2 tab=0 divider=1 minus=3 | Dấu trừ gạt sang trái kéo tab sau đóng sập vào thân rồi mở lại
+  minus r: tx .4@14G -1.8@34F -1.4@46 0@66S; sx 1@14 .8@34 1@50
+  tab r: sx 1@20 .55@38F .6@50 1.04@68O 1@84S; ty 0@20 .9@38F .8@50 0@66O
+  divider b: tx 0@20 1.6@38F 1.4@50 0@68O; ty 0@20 .6@38F .6@50 0@66O
+  body 2.5,16: r 0@34 -2@42O .5@60S 0@76S
+tabs-plus 1020 body=3 tab=0 divider=1 plus=2,4 | Dấu cộng xoay bấm vào, một tab mới lớn dần từ trái sang phải
+  plus c: r -16@12G 90@34O; s .8@12G 1.15@34O 1@50S
+  tab l: sx 1@10 .3@28G .3@34 1.05@58O 1@74S
+  divider c: tx 0@10 -1.6@28G -1.6@34 .4@58O 0@74S
+  body b: sy 1@32 .95@42O 1@60S
+text-minus 980 page=2 lines*=0,1 badge=3 | Dòng cuối rồi dòng đầu bị rút ngắn dần, dấu trừ nện xuống mỗi lần
+  badge c: s 1.1@14O .86@26F 1.05@36O .86@48F 1.06@62O 1@76S
+  lines l: sx 1@24 .3@40O .3@50 1.06@70O 1@84S; step 6
+  page 2.5,16: r 0@24 1.5@32O 0@44 1.5@54O 0@72S
+text-plus 1000 page=2 lines*=0,1 badge=3 | Dấu cộng nhảy lên bấm xuống, hai dòng chữ gõ thêm từng đợt
+  badge c: ty .3@12G -1.4@28O 0@42F; s 1@42 .88@49O 1@64S; r 0@12 90@42O
+  lines l: sx 1@10 .2@28F .2@40 .7@50O .7@56 1.05@68O 1@80S; step 6
+  page 2.5,16: s 1@42 .95@50O 1.01@66S 1@80S
+text-xmark 1000 page=2 lines*=0,1 badge=3 | Dấu X quay phắt nửa vòng, chữ bị xoá trắng từ phải rồi viết lại
+  badge c: r 16@14G -180@42O; s .9@14G 1.08@38 1@56S
+  lines l: sx 1@20 0@38F 0@50 1@72O; step 8
+  page 2.5,16: k 0@16 2.5@36O -1@54S 0@70S

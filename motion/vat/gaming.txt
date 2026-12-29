@@ -1,0 +1,232 @@
+ball-eating-dots 1000 gan=0 mat=1 xa=2 bong=3 | Miệng ngoạm hai nhịp, nuốt lần lượt từng chấm rồi chấm mới hiện ra
+  bong 4,9: sy .82@14G 1@26O .78@36F 1@48O .8@58F 1@76S; sx 1.03@14 .98@26 1.05@36F .98@48 1.05@58F 1@76S
+  gan c: tx 0@14 -3.4@36F -3.4@72 0@73L; s 1@30 0@38F 0@73 1.25@86O
+  xa c: tx 0@30 -6.8@58F -6.8@78 0@79L; s 1@50 0@60F 0@80 1@92O
+  mat bong>c: ty 0@20 -.3@36 0@48 -.3@58 0@74
+bomb 1080 ngoi=0 tia*=1,2,3 bom=4 | Ngòi cháy xèo, tia lửa loé lên rồi quả bom phình căng run lên
+  tia 13.2,4.8: s .2@10F 1@20O .3@30F 1@40O .3@50F 1.08@62O 1@78S; step 4
+  bom 6.8,11.2: s .92@16G .9@34 1.06@58O .98@74S 1@88S; r 0@36 -3@42S 3@48S -3@54S 3@60S 0@68S
+  ngoi 12,6: s .8@16G .75@46 1.1@62O 1@80S; r 0@16 8@24S -8@34S 8@44S -6@54S 0@66S
+bomb-2 1040 ngoi=0 bom=1 | Bom lăn lắc như con lật đật, ngòi văng trễ theo sau
+  bom 7.4,16: r -13@18G 12@38S -8@56S 4@73S 0@90S
+  ngoi bom>12.5,4.6: r 14@22G -24@43S 16@61S -8@78S 0@94S
+bomb-sparkle 1060 ngoi=0 saonho=1 bom=2 saolon=3 cham=4 | Bom nén lại rồi nổ ra ánh sao thay vì khói
+  bom 7,11: s .84@20G 1.03@36F .97@52S 1@68S
+  ngoi bom>12.5,4.6: r -10@20G 22@38O -8@56S 0@74S
+  saolon c: s .15@20F 1.2@44O 1@66S; r -80@20G 14@46O 0@66S
+  saonho c: s .1@24F 1.25@50O 1@72S; r 60@24G -12@52O 0@72S
+  cham c: s 0@26F 1.5@54O 1@76S
+chess 1100 vua=1,2,3,4,5 tot=0,6,7 | Quân vua nhấc lên lao sang gõ, quân tốt ngả ngửa rồi đứng lại
+  vua 5.7,16.3: ty -1.4@20O -1@32 0@44F; r 0@8 -8@22G 9@40F -2@56S 0@70S; tx 0@20 .5@40F 0@62S
+  tot 15.6,16: r 0@38 15@50O 12@58 -4@74G 0@88S
+  @fill vua=0,1 tot=2,3
+  @fill-duo vua=0,1 tot=2,3,4
+chess-king 1000 thap=0,1 than=2 de=3 | Quân vua được nhấc bổng rồi đặt cộp xuống ô, thánh giá rung
+  root b: ty .3@12G -2.2@34O -2@46 0@58F; r 0@12 -7@34O -4@46 0@58F; sy 1@58 .87@64O 1.02@78G 1@90S; sx 1@58 1.05@64O 1@80G
+  thap 9,7.8: r 0@58 13@65O -8@75S 4@86S 0@95S
+chess-knight 1060 ngua=0,2 vet=1 de=3 | Mã chồm lên hí rồi nhảy phóc xuống, đế dằn mạnh
+  ngua 14,12.8: r -5@16G 17@36O 14@48 -3@60F 0@74S
+  vet 14,12.8: r -5@16G 17@36O 14@48 -3@60F 0@74S
+  de b: sy 1@58 .7@64O 1.05@78G 1@90S; sx 1@58 1.06@64O 1@80G
+  root b: ty 0@16 -.8@36O -.6@48 0@60F
+crown-2 1000 mu=0 | Vương miện nghiêng rơi xuống, chạm đầu xoay thẳng lại oai vệ
+  mu 9,15.2: ty -2.4@24O -2.2@36 0@50F; r 0@8 -16@26O -14@36 5@52F -2@66S 0@80S; sy .92@10G 1@24 1@50 .84@57O 1.03@72G 1@86S; sx 1@50 1.05@57O 1@76G
+diamond-sparkle 1080 da=0 sao=1 | Kim cương lật nửa vòng bắt sáng, ánh sao loé bùng ở giữa
+  da c: flip 14 60
+  sao c: s .3@16F .1@46 1.35@64O 1@82S; r -90@16 -45@46 14@64O 0@82S
+  all c: flip 14 60
+dice 1060 cham*=0,1,2 truoc=3 sau=4 | Hai xúc xắc va nhau, con trước lộn nhào một phần tư vòng, chấm nảy
+  truoc 7.3,10.3: r 12@18G -14@40F 5@58S 0@74S; tx .5@18G -.5@40F 0@62S
+  sau 10.5,14: r -6@18G 9@40F -5@58S 0@76S
+  cham truoc>c: s .6@20G .5@34 1.45@50O 1@72S; step 6
+dice-1 980 hop=0 cham=1 | Tung lên lộn một góc, đáp xuống, chấm duy nhất phồng lên
+  root 9,9: s .8@16G .8@50 1@66O; r 0@14 104@50G 90@66S; ty .8@16G -1.8@34O .6@52F 0@66O
+  cham c: s 1@48 .3@54F 1.9@68O 1@86S
+dice-2 1040 hop=0 cham*=1,2 | Lăn lộc cộc nửa vòng sang bên rồi về, hai chấm đổi chỗ
+  root 9,9: s .84@16G .84@60 1@78G; r -14@16G 194@60G 180@76S; tx -.9@16G 1@44S 0@68S
+  cham c: s 1@56 .5@62 1.5@74O 1@90S; step 5
+dice-3 1000 hop=0 cham*=3,2,1 | Xúc xắc bị lắc trong tay, ba chấm bật ra một, hai, ba
+  root 9,9: r -8@8S 8@16S -8@24S 7@32S -3@42S 0@50S; s .92@8 .92@34 1@50P
+  cham c: s 1@6 0@20F 0@42 1.45@56O 1@72S; step 8
+dice-4 1060 hop=0 cham*=1,2,4,3 | Bốn chấm chụm vào tâm rồi bung ra bốn góc, hộp xoay đứng
+  cham 9,9: s .35@26G .35@40 1.3@58O 1@76S; r 0@8 90@58G 90@100
+  hop 9,9: s .86@26G .84@40 1.02@58O 1@76S; r 0@8 90@58G 90@100
+  all 9,9: s .8@24G .8@40 1@60O; r -8@16G 96@58G 90@76S
+dice-5 1080 hop=0 giua=2 goc*=1,3,5,4 | Xoay như con quay trên một điểm, năm chấm dồn giữa rồi văng ra góc
+  root 9,9: r -12@14G 366@62G 360@78S; s .9@14 .9@60 1@78P
+  goc 9,9: s .5@30G .5@46 1.15@64O 1@80S
+  giua c: s 1@14 1.7@32G 1.7@46 .6@62F 1.3@74O 1@90S
+dice-6 1040 hop=0 trai*=3,2,1 phai*=6,5,4 | Lật mặt một cái như rơi trên bàn, hai cột chấm chạy từ trên xuống
+  root 9,15.5: sy .84@16G 1.02@30O 1@46 .86@54F 1@74G; ty 0@16 -1.8@32O 0@48F; r 0@16 -10@32O 0@48F
+  trai c: s 1@10 0@22F 0@42 1.4@56O 1@74S; step 6
+  phai c: s 1@16 0@28F 0@48 1.4@62O 1@80S; step 6
+game-console-handheld 1000 may=0 man=1 nuta=2 nutb=3 pad=4,5 | Bấm nút A rồi B, màn hình nhấp sáng, máy nghiêng theo tay
+  nutb c: s 1@10 .4@18F 1.5@30O 1@44S
+  nuta c: s 1@32 .4@40F 1.5@52O 1@66S
+  man c: s 1@16 .82@22F 1.08@34O .9@42F 1.08@56O 1@72S
+  pad c: r 0@10 -14@18F 0@32 14@40F 0@54S
+  may 9,16: r 0@10 4@20O 0@32 -4@42O 0@60S
+  all 9,16: r -9@18O 7@42S -3@62S 0@80S; sy .94@18O 1@34 .95@44O 1@62S
+gamepad 1020 nuta=0 nutb=1 pad=2,3 than=4 | Tay cầm nghiêng lái sang trái, sang phải, phím hướng đè theo
+  root 9,9: r -14@22G 13@46G -5@66S 0@84S; s .92@20G .92@60 1@80G
+  pad c: r 0@10 -16@24G 16@48G 0@70S; s 1@10 1.15@24 1.15@48 1@70S
+  nuta c: s 1@40 .4@46F 1.6@58O 1@76S
+  nutb c: s 1@16 .4@22F 1.6@34O 1@52S
+gamepad-2 1060 day=0 nuta=1 nutb=2 pad=3,4 than=5 | Tay cầm rung giật vì trúng đòn, sợi dây quật mạnh phía trên
+  than 9,14: tx 0@10 -.7@16S .7@22S -.7@28S .7@34S -.5@40S .4@47S 0@55S; r 0@10 -4@16 4@28S -3@40S 0@55S
+  day than>9,4.8: r 0@10 20@20S -18@34S 14@50S -8@66S 3@80S 0@92S; sy .8@12 1.05@30 1@60
+  nuta than>c: s 1@8 1.7@20O 1.5@40 1@62S
+  nutb than>c: s 1@12 1.7@24O 1.5@44 1@66S
+  pad than>c: s .75@14G 1.2@30O 1@60S
+gamepad-3 1100 mat*=2,0,3,1 pad=4,5 cau=6 trai=7 phai=8 than=9 | Hai cần gạt xoay vòng, bốn nút mặt sáng nối đuôi nhau
+  trai c: tx 0@8 .9@22S 0@36S -.9@50S 0@64S; ty -.9@8 0@22S .9@36S 0@50S -.3@64S 0@74S
+  phai c: tx 0@8 -.9@22S 0@36S .9@50S 0@64S; ty .9@8 0@22S -.9@36S 0@50S .3@64S 0@74S
+  mat c: s 1@16 .4@24F 1.6@38O 1@56S; step 9
+  pad c: r -12@22G 12@50S 0@72S
+  than 9,8.5: r -4@22G 4@50S -1@70S 0@84S
+  all 9,8.5: r -11@22G 11@48S -4@68S 0@84S; s .88@18G .88@56 1@82G
+gamepad-4 1060 cant=0 trai=1 nutt*=2,3 canp=4 phai=5 nutp*=6,7 | Hai nửa tay cầm tách khỏi nhau rồi sập khớp cái cạch
+  trai c: tx .3@10 -1@28O -1@42 .4@54F 0@68S; ty 0@12 .7@28O .7@42 0@54F
+  cant trai>c: ty 0@52 -.6@60O .5@70S 0@82S
+  nutt trai>c: s 1@52 .5@57 1.5@68O 1@84S
+  phai c: tx -.3@10 1@28O 1@42 -.4@54F 0@68S; ty 0@12 -.7@28O -.7@42 0@54F
+  canp phai>c: ty 0@52 .6@60O -.5@70S 0@82S
+  nutp phai>c: s 1@52 .5@57 1.5@68O 1@84S
+  @fill all=0,1,2,3
+  all c: sx 1.04@26O 1.04@42 .84@54F 1.02@72O 1@86S; sy .94@26O .94@42 1.02@54F 1@74S
+gamepad-5 1000 nut=0,1,2,3 can=4 than=5 | Cụm bốn nút xoay một vòng như mặt số, cần gạt miết ngược lại, tay cầm vặn theo
+  nut 11.8,7.5: r -20@20G 368@52G 360@70S; s .7@20G 1.3@44O 1@70S
+  can c: tx -1@20G 1.1@46O 0@70S; s 1.25@30O 1.15@50 1@72G
+  than 9,9: r 4@20G -5@46O 2@64S 0@80S
+  all 9,14: r 6@20G -8@46O 3@64S 0@80S; s .9@18G .92@50 1@72G
+gamepad-6 1040 nuta=0 nutb=1 pad=2,3 than=4 day=5 | Tay cầm cổ điển nhún nhảy qua hố, dây điện uốn theo
+  than 9,13.5: sy .84@16G 1.03@28O 1@38 .88@56O 1@76G; ty 0@16 -.7@34O 0@50F
+  day than>9.4,5.7: r 12@16G -20@36O 16@56S -6@72S 0@88S
+  nuta than>c: s 1@8 .3@16F 1.6@30O 1@50S
+  nutb than>c: s 1@44 .3@52F 1.6@64O 1@82S
+  pad than>c: tx 0@8 .5@18O 0@44S
+  all 9,14: sy .82@16G 1.03@28O 1@38 .86@56O 1@76G; ty 0@16 -.8@34O 0@50F
+gamepad-buttons 1000 tren=0 phai=1 duoi=2 trai=3 | Bốn phím hướng lần lượt bấm lún vào tâm rồi bật ra theo vòng
+  tren c: ty 0@6 1.5@15F -.3@28O 0@42S; sy 1@6 .72@15F 1.05@28O 1@42S
+  phai c: tx 0@20 -1.5@29F .3@42O 0@56S; sx 1@20 .72@29F 1.05@42O 1@56S
+  duoi c: ty 0@34 -1.5@43F .3@56O 0@70S; sy 1@34 .72@43F 1.05@56O 1@70S
+  trai c: tx 0@48 1.5@57F -.3@70O 0@84S; sx 1@48 .72@57F 1.05@70O 1@84S
+gaming-blocks 1080 k=0,1,2,3 | Khối gạch xoay lách cách hai nấc giữa không trung rồi rơi khớp xuống đáy
+  k 9,9: r -10@12G 180@30O 180@36 360@54O 360@100; s .84@14G .84@56 1@74P; ty .3@14 -1@40O -1@54 1.3@64F 0@80O
+gaming-buttons 1080 vuong=0 tron=1 cheo=2,3 tam=4 | Mỗi nút một kiểu: vuông xoay, tam giác nhảy, tròn đập, chéo quay
+  vuong c: r -10@8 98@30G 90@42S; s .85@8 1@30
+  tam 13,7: ty 0@20 .3@26 -1.2@36O 0@46F; sy 1@20 .75@27G 1.05@36O 1@45 .8@50O 1@64G
+  tron c: s 1@36 .55@44F 1.15@56O .95@66S 1@78S
+  cheo c: r 0@52 -12@58G 98@76G 90@90S; s 1@52 .8@58 1.05@76O 1@90S
+gem 1000 ngang=0 trai=1 phai=2 da=3 | Ánh sáng chạy dọc các cạnh cắt, viên đá nghiêng đón sáng
+  ngang c: draw 14 40
+  trai c: draw 20 56
+  phai c: draw 26 68
+  da 9,15.7: r -9@20G 8@48G -3@68S 0@84S
+  all 9,15.7: r -13@20G 11@46G -4@66S 0@84S
+gem-sparkle 1080 da=0,1,2,3 cham=4 sao=5 | Đá quý nhún xuống nảy lên, sao và chấm sáng bật ra theo
+  da 9,16: sy .86@18G 1.03@32O .97@46S 1@60S; sx 1.05@18G .97@32O 1@50S; r 0@18 -6@34O 3@50S 0@66S
+  sao c: s .1@18F 1.2@42O .85@58S 1@74S; r -90@18 12@44O 0@66S; ty 2.4@18G 0@42O
+  cham c: s 0@18F 0@28 1.5@50O 1@70S; ty 2.2@18 2.2@28 0@50O
+gold-bars 1100 tren=2 trai=0 phai=1 gach=3 sao=4 lon=5 nho=6 | Thỏi vàng thứ ba rơi chồng lên, hai thỏi dưới lún xê ra, vàng loé sáng
+  tren 9,9.2: ty .2@8 -1.6@24O -1.5@34 .4@46F 0@60O; r 0@8 -9@24O -8@34 0@46F
+  trai 1.5,14.8: sy 1@44 .86@51O 1@68G; tx 0@44 -.35@51O 0@68G
+  phai 16.5,14.8: sy 1@44 .86@51O 1@68G; tx 0@44 .35@51O 0@68G
+  sao c: s 1@20 0@36F 0@48 1.15@64O 1@82S; r -60@48 0@66O
+  lon c: s 1@20 0@36F 0@52 1.1@70O 1@86S; r -60@52 0@72O
+  nho c: s 1@20 0@36F 0@58 1.2@74O 1@90S
+  @fill nho=0,5 sao=1,3 lon=2,4 tren=6 phai=7 trai=8
+helmet 980 mu=0 | Mũ giáp cúi xuống húc tới trước một cú rồi ngẩng lên
+  mu 9,16.3: r -8@20G 14@40F 10@52 -3@70G 0@86S; ty 0@20 .3@40; sy .9@20G 1@40F .92@46O 1@66G
+jewel 1100 tia*=1,2,3,4,5,6,7,0 loi=8 vo=9 | Viên đá xoay một phần tư bắt sáng, mặt giữa chìm rồi phồng, cạnh loé lần lượt
+  root c: r -10@14G 97@52G 90@70S; s .92@14G .9@40 1@66O
+  loi c: s .72@30G .8@44 1.12@60O 1@78S
+  tia c: draw 16 56; step 4
+  vo c: s .97@30G 1@56O
+joystick 1040 bi=0 can=1 mat=2 de=3 | Cần gạt đánh mạnh sang trái, sang phải rồi tự về giữa
+  can 9,11: r 6@12G -26@28O -22@38 24@54G -9@70S 0@86S
+  bi can>c: s 1@10 1.08@28O 1@54 1.08@56O 1@76S
+  mat b: r 0@16 -3@30O 3@56O 0@76S
+  de b: r 0@16 -3@30O 3@56O 0@76S
+joystick-2 1020 bi=0 can=1 de=2 nut=3 | Cần đẩy ngả sang trái, nút bắn bấm liền hai phát, đế giật
+  can 9,12.5: r 7@14G -24@32F -20@66 6@80G 0@92S
+  bi can>c: theo
+  nut b: sy 1@32 .2@38F 1.15@45O .2@53F 1.15@61O 1@74S
+  de b: sy 1@34 .84@40O 1@47 .84@55O 1@70G
+military-medal 1100 ruy=0,1 sao=2 | Huy chương đung đưa dưới ruy băng, ngôi sao xoay trễ rồi treo yên
+  ruy 9,1.7: r -6@14G 11@34S -7@53S 4@70S 0@88S
+  sao ruy>9,6.5: r 0@8 -6@18G 10@40S -8@58S 4@75S 0@92S; s .92@20 1.03@44O 1@66S
+pinwheel 1100 a=0 b=1 c=2 d=3 | Gió thổi phù, chong chóng lấy đà rồi quay tít một vòng rưỡi hãm dần
+  root 9,9: r -16@14G 540@84G 540@100; s .9@14G .92@60 1@84G
+potion 1100 bot=0 nuoc=1 mieng=2 binh=3 | Lắc bình cho thuốc sóng sánh, bọt sủi lên vỡ trên mặt nước
+  binh 9,16.2: r -8@16G 9@34S -6@52S 3@70S 0@86S
+  mieng binh>c: theo
+  nuoc binh>c: r 0@6 14@20S -15@38S 10@56S -5@74S 0@90S
+  bot binh>c: ty 0@14 -1.6@34O -1.6@37 2.4@38L 2.4@44 -.3@72O 0@86S; s .7@8 1.5@34O 0@37F 0@44 1.1@72O 1@86S
+puzzle-piece 1000 manh=0 | Mảnh ghép nhấc nghiêng dò chỗ, xoay khớp rồi bị ấn tách một cái
+  manh 9,9: s .9@14G .96@34 .86@50F 1.02@64O 1@80S; r 0@8 -16@26O -13@36 4@48F 0@60S; ty 0@8 -.6@30O 0@48F; tx 0@8 .6@30O 0@48F
+rocket 1020 cua=0 lua=1 than=2 canh=3,4 | Tên lửa lùi rung nạp lực, phụt lửa phóng chéo lên rồi hãm
+  root 9,9: tx -.4@20G .2@26S -.3@32S 1.5@46F 1.3@58 0@80G; ty .4@20G .5@26S .2@32S -1.5@46F -1.3@58 0@80G; s .86@20G .88@60 1@82G
+  lua 5.5,12.5: s .4@20G .6@32 1.5@46F 1.1@54S 1.4@62S 1@82S
+  cua c: s 1@20 .6@32G 1.3@48O 1@68S
+sack 1000 bao=0 mieng=1 day=2 | Bao thắt chặt miệng, phình bụng ra rồi xẹp nhún xuống
+  bao b: sy 1.03@16G .86@36F 1.03@54O .98@70S 1@84S; sx .94@16G 1.05@36F .98@54O 1@72S
+  mieng 9,5.3: ty -.3@16G 1.6@36F -.3@54O 0@72S; sx .8@16G 1.12@36F 1@58S
+  day c: ty -.3@16G 1.6@36F -.3@54O 0@72S; sy .7@16 1.4@38O 1@60S
+sack-coins 1080 mieng=0 day=1 noi=2 bao=3 xu*=6,5,4 | Bao rùng mình nhả tiền, ba đồng rơi chồng lên nhau từng đồng
+  bao 5,16.6: sy .92@16G 1.02@30O 1@44S; sx 1.04@16G .98@30O 1@44S
+  mieng 7.8,6: ty .8@16G -.1@30O 0@44S; r -8@16G 9@32O 0@50S
+  day c: ty .8@16G -.1@30O 0@44S
+  noi c: ty .8@16G -.1@30O 0@44S
+  xu b: s 1@6 0@16F 0@20 1@32O; ty 0@17 -2.8@20 0@44F; sy 1@44 .75@50O 1@68G; step 14
+sack-dollar 1040 mieng=0 day=1 bao=2 dau=3,4,5 | Bao tiền bị xách miệng lên lắc hai cái, ký hiệu đô la nảy trong bụng
+  bao 9,1.5: r -5@14G 9@30S -8@46S 5@62S -2@78S 0@92S; s .93@14 .94@70 1@92G
+  mieng bao>9,5: theo
+  day bao>c: theo
+  dau bao>c: ty 0@10 .5@22 -.9@34O .6@48S -.5@62S 0@78S; s 1@10 1.15@34O 1@62S
+spaceship 1040 trai=0 phai=1 than=2 vach=3 cua=4 | Phi thuyền nén xuống bệ, phóng vọt thẳng lên, cánh quặp vào
+  root b: sy .82@22G 1.04@38F 1@52 1@66; ty 0@22 -.9@40F -.7@54 0@76G; sx 1.05@22G .95@38F 1@58
+  trai 6,13: r 9@22G -8@40F 3@60S 0@76S
+  phai 12,13: r -9@22G 8@40F -3@60S 0@76S
+  vach t: sy .5@22G 1.08@40F .8@50S 1@66S
+  cua c: s .6@22G 1.3@40O 1@62S
+suit-clubs 1040 cuong=0 la=1 | Lá chuồn lắc lư trên cuống như cây trong gió
+  la 9,12.8: r -8@16G 14@34S -10@52S 5@70S 0@88S; s .92@16G .94@70 1@90G
+  cuong b: sx 1.06@16G .95@34S 1.04@52S 1@74S
+suit-diamonds 1000 ro=0 | Con rô xoay lật như lá bài chia ra, dừng lại sắc nét
+  ro c: flip 16 66; r 0@16 9@40S 0@66S
+suit-hearts 980 co=0 | Trái tim cơ đập thình thịch hai nhịp, nhịp đầu dồn mạnh
+  co 9,10: s .86@14G 1.06@28F .92@42S 1.03@54O .98@70S 1@84S
+suit-spades 980 cuong=0 la=1 | Mũi bích thụt xuống cuống rồi đâm vút lên, cuống bẹt ra
+  la 9,12.3: ty .3@20G -.1@36F 0@56S; sy .66@20G 1.04@36F .96@52S 1@68S; sx 1.05@20G .9@36F 1.02@54S 1@70S
+  cuong b: sy .8@20G 1.12@36F 1@58S; sx 1.05@20G .9@36F 1@58S
+sword 1000 luoi=0 chan=1 can=2,3 chuoi=4 | Kiếm giơ ra sau rồi chém bổ một đường dứt khoát, khựng lại
+  root 4.8,13.3: r -24@24G 34@42F 28@54 -4@74G 0@88S; s .96@20G .92@42 .92@56 1@78G
+theatre-mask 1080 matt=0 miengt=1 matp=2 miengp=3 trai=4 phai=5 | Hai nửa mặt nạ rời nhau, khẽ ngả ra rồi khép lại thành một
+  trai 8.8,15: r 0@8 -9@28O -7@44 1.5@58F 0@72S; tx 0@8 -.4@28O -.3@44 0@58F
+  matt trai>c: sy .4@28O .4@44 1.2@62O 1@78S
+  miengt trai>c: s 1.25@30O 1.2@44 1@66G
+  phai 9.4,15: r 0@8 9@28O 7@44 -1.5@58F 0@72S; tx 0@8 .4@28O .3@44 0@58F
+  matp phai>c: sy .4@28O .4@44 1.2@62O 1@78S
+  miengp phai>c: s .7@30O .7@44 1@66G
+theatre-mask-2 1040 mieng=0 mat*=1,2 matna=3 sau=4 | Mặt cười lắc lư khoái chí, mặt nạ sau ló ra trêu rồi nép vào
+  matna 8,14: r 4@16G -11@36O 5@56S -2@72S 0@88S
+  mieng matna>c: sy .6@16G 1.5@38O 1.2@56 1@80S; sx .9@16 1.08@38O 1@80S
+  mat matna>c: sy .6@16G 1.4@38O 1@66S
+  sau 8.5,16: r 0@8 -8@22G 7@46O -3@64S 0@82S
+treasure-chest 1080 ngang=0 khoa=1 ruong=2 dai=3 | Rương rục rịch như có gì bên trong, khoá bật nẩy, nắp hé rồi sập
+  ruong 9,14.8: sy .9@14G 1.03@26O .92@36F 1.05@50O 1@66 .9@73F 1@90G; r 0@14 -3@26 3@38S -2@50 0@62S
+  dai ruong>9,14.8: sx 1@14 1.05@26 .97@38 1.06@50 1@70
+  ngang ruong>c: ty 0@30 -.5@50O 0@70F
+  khoa ruong>t: r 0@28 -30@42O 24@54S 0@70F; sy 1@28 1.35@44O 1@70F
+  @fill nap=1,2,3 day=0,4,5
+  nap 9,7.6: ty .3@14G -.5@26O .2@36F -1.7@50O -1.5@60 0@72F; r 0@36 -8@50O -6@60 0@72F; s 1@36 .92@50O .92@60 1@72F
+  day b: sy .94@14G 1@26 .92@38F 1@52O 1@70 .86@77O 1@92G
+ufo 1120 sao=1 cham=0 buong=2 dia=3 tiat=4 tiap=5 mieng=6 | Đĩa bay tròng trành, bật chùm sáng quét xuống đất rồi thu về
+  dia 9.2,6.6: r 7@16G -8@36S 6@56S -3@74S 0@90S; ty -.3@16S .3@36S 0@60S
+  buong dia>c: theo
+  mieng dia>c: s 1@12 1.3@32O 1@60S
+  tiat dia>7,7.7: sy 1@6 .1@18F 1@40O; r 0@18 8@28 -5@52S 0@72S
+  tiap dia>11,7: sy 1@6 .1@18F 1@40O; r 0@18 -8@28 5@52S 0@72S
+  sao c: s 1@10 .4@26G 1.2@46O 1@70S; r 45@46O 0@74S
+  cham c: s 1@24 .3@38G 1.7@58O 1@80S

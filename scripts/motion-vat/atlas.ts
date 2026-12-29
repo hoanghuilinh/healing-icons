@@ -9,6 +9,7 @@ export const COLORS = ["#e11d1d", "#1d4ed8", "#15963f", "#f08c00", "#9333ea", "#
 let names = [...categoryOf].filter(([, c]) => c === what).map(([n]) => n).sort();
 if (!names.length) names = what.split(",");
 const total = Math.ceil(names.length / +per);
+if (+page > total) { console.error(`chỉ có ${total} trang`); process.exit(1); }
 names = names.slice((+page - 1) * +per, +page * +per);
 const COLS = 8, W = 150, H = 178;
 const cells = names.map((n, i) => {

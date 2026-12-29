@@ -1,0 +1,487 @@
+# Bản đồ, ghim, la bàn, lộ trình.
+car 1020 body=0 glass=3 lamps=1,2 | Xe lạng sang trái rồi sang phải, kính và đèn trượt theo quán tính trễ hơn
+  body b: tx .5@14G -1@34G .9@56G -.2@74S 0@88S; k 0@14 -9@34G 8@56G -2@74S 0@88S
+  glass body>b: tx 0@18 .7@40G -.7@62G 0@84S
+  lamps body>c: s 1@30 1.3@44O 1@60G
+  all b: k 3@14G -10@34G 8@56G -2@74S 0@88S; tx .4@14G -.9@34G .8@56G 0@80S
+compass 1080 needle=0 dial=1 | Kim la bàn bị hút lệch xa, quét ngược lại rồi rung về đúng hướng
+  needle c: r -14@12G 118@38O -42@60S 16@77S -5@90S
+  dial c: s .95@16G 1.02@38O 1@56S
+  all c: r -14@12G 95@38O -36@60S 14@77S -4@90S
+compass-2 1120 needle=0 ring=5 ticks*=1,2,3,4 | Kim quay trọn một vòng, quét tới đâu vạch phương hướng nảy lên tới đó
+  needle c: turn 360 12 70
+  ticks 9,9: s 1@8 .84@16G 1@30O; step 13
+  ring c: s 1@60 .95@68O 1@86G
+  all c: turn 360 12 70
+compass-3 1080 star=5 rays=1,2,3,4 dot=0 | Hoa gió mở ra: bốn cánh lớn xoay một phần tư, bốn cánh nhỏ rút vào rồi xoè sau
+  star 9,9: r -9@16G 95@50G 90@70S
+  rays 9,9: s .55@26F .6@36 1@62O; r 0@26 10@36 -3@62O 0@80S
+  dot c: s .4@26 1.4@52O 1@72S
+compass-4 1060 needle=0 ticks*=1,2,3,4 | Bốn vạch phương hướng chụm lại bắt lấy kim, kim quay nửa vòng rồi khựng
+  ticks 9,9: s .72@22G 1.05@44O 1@60S; step 5
+  needle c: r -16@18G 188@52G 180@68S; s .86@20G 1.05@48O 1@66S
+compass-5 1080 arcs=1,2 needle=0,3 | Vành và kim cùng quay một vòng, kim co lại lấy đà rồi chĩa phăng ra
+  arcs 9,9: turn 360 14 64
+  needle c: turn 360 14 64; s .7@22G .78@36 1.04@60O 1@78S
+construction-sign 1060 board=6-9 legs=0,3 feet=2,5 nubs=1,4 | Biển rào bị nhấc khỏi chân rồi thả sập xuống, hai chân dạng ra chịu lực
+  board b: ty .5@12G -1.3@32O -1.1@42 .5@56F 0@72S; r 0@12 -4@32O -3@42 0@56F
+  nubs c: ty .5@12G -1.3@32O -1.1@42 .5@56F -.5@66O 0@80F; r 0@12 -4@32O -3@42 0@56F
+  legs t: sy .92@12G 1@32 1@56 .82@62O 1@82G
+  feet c: sx 1@56 1.16@63O 1@84G
+  all b: sy .88@14G 1.02@34O 1@44 .84@58F 1@80G; sx 1.05@14G .98@34O 1@44 1.05@58F 1@80G
+crosshairs 1040 ring=0 dot=1 ticks=2,3,4,5 | Ống ngắm vặn một phần tư vòng khoá mục tiêu, tâm ngắm siết lại rồi bung
+  ring c: s .9@20G 1.02@46O 1@64S
+  ticks 9,9: r -10@18G 96@46G 90@64S
+  dot c: s 1.12@18G .45@44F 1.18@58O 1@76S
+  all c: r -10@18G 96@46G 90@64S; s .92@18 1@46
+crosshairs-2 1000 up=0 right=1 down=2 left=3 ring=4 | Bốn vạch cùng đâm vào tâm ngắm rồi giật bật ra, vành siết theo
+  up c: ty -.3@14G 2.6@36F 2.2@46 -.3@60O 0@76S
+  down c: ty .3@14G -2.6@36F -2.2@46 .3@60O 0@76S
+  left c: tx -.3@14G 2.6@36F 2.2@46 -.3@60O 0@76S
+  right c: tx .3@14G -2.6@36F -2.2@46 .3@60O 0@76S
+  ring c: s 1.02@14G .93@38F .94@46 1.03@60O 1@76S
+  all c: s 1.03@14G .8@38F .82@46 1.04@60O 1@78S
+crosshairs-2-slash 1020 scope=0-4,6 slash=5 | Vạch cấm chém dọc ống ngắm, vành ngắm lệch hẳn đi rồi gượng về
+  slash c: undraw 18 44
+  scope c: r 0@28 -24@46O 9@64S -3@80S; s .97@18G 1@34 .92@46O 1@66S
+crosshairs-3 1040 ring=0 marks=1,2,3,4 | Dấu cộng trong vành xoay vặn như núm rồi bung to khoá mục tiêu
+  marks 9,9: r -16@18G 98@48G 90@66S; s .72@20G 1.14@50O 1@68S
+  ring c: s 1@40 .94@52O 1.02@66 1@82S
+  all c: r -16@18G 98@48G 90@66S; s .9@20G 1@50O
+crosshairs-4 1100 ring=0,3,4,5,6 cross=1,2 | Ống ngắm rà quét trái phải trên dưới, chữ thập đuổi theo rồi khoá vào tâm
+  ring 9,9: tx -1.3@18G 1.2@38G .3@56G 0@72S; ty .6@18G -.5@38G 1@56G 0@72S; s 1@72 1.03@80O 1@94S
+  cross c: tx -1.9@22G 2@42G .2@60G 0@76S; ty 1@22G -1@42G 1.6@60G 0@76S; s 1@70 .6@78O 1@94P
+  all c: tx -1.3@18G 1.2@38G .3@56G 0@72S; ty .6@18G -.5@38G 1@56G 0@72S; s .9@18 .9@56 1.02@76O 1@92S
+crosshairs-5 960 dot=0 up=1 right=2 down=3 left=4 | Tâm ngắm nã đạn: chấm giữa nén rồi nở phồng, bốn vạch lần lượt giật lùi
+  dot c: s .5@18G 1.3@32F .85@48O 1.08@62S 1@78S
+  up c: ty 1.2@18G -.6@36O 0@56S
+  right c: tx -1.2@22G .6@40O 0@60S
+  down c: ty -1.2@26G .6@44O 0@64S
+  left c: tx 1.2@30G -.6@48O 0@68S
+crosshairs-slash 1060 ring=0,2-5,7 dot=1 slash=6 | Mục tiêu đang bị khoá thì vạch cấm kéo qua, tâm ngắm teo lại, vành xoay hụt
+  slash c: undraw 24 50
+  ring 9,9: r 14@20G 0@36 -13@52O 5@68S 0@84S
+  dot c: s 1.18@20G .55@48F .6@56 1.1@70O 1@86S
+diamond-turn-left 1020 arrow=0,1 sign=2 | Mũi tên lùi sang phải rồi ngoặt gấp sang trái, biển báo quay nửa cánh theo
+  arrow c: tx 1.2@20G -1.7@42F -1.4@54 0@76G; sx .9@20G 1.12@42F 1@56O; r 0@20 -10@42O 0@70G
+  sign c: r 3@20G -11@46O 4@64S -1@80S
+  all c: r 4@20G -14@44F 5@62S -1.5@78S; tx .4@20G -.8@44F 0@64S
+diamond-turn-right 1020 arrow=0,1 sign=2 | Biển nhún trên góc nhọn, mũi tên cuộn từ dưới lên rồi phóng sang phải
+  arrow 6.3,11.3: r -26@20G 14@42F 4@56O 0@74S; s .8@20G 1.1@42F 1@58O
+  sign 9,17: r -4@20G 9@44F -4@60S 1@76S; sy .93@20G 1.02@44 1@60
+  all 9,17: r -5@20G 11@44F -4@60S 1@76S; sy .92@20G 1.02@44 1@60
+directions 1060 post=0 base=1 left=2 right=3 | Hai tấm biển chỉ đường xoay quanh cột như bị gió đẩy, tấm sau theo tấm trước
+  left 9,6: sx 1.06@12G .15@32G 1.08@54G .94@68S 1@82S
+  right 9,9: sx 1.06@20G .15@42G 1.08@64G .95@78S 1@92S
+  post b: k 0@20 -2@36 2@54S 0@74S
+  base c: sx .9@34G 1.04@56 1@74S
+directions-all 1060 mid=0,1 left=2,3 right=4,5 | Ba ngả đường nén xuống gốc rồi phóng ra: thẳng trước, rẽ trái, rẽ phải theo sau
+  mid 9,17: sy .74@18G 1.02@36F .98@50O 1@66S
+  left 7,17: s .7@24G 1.02@46F .97@60O 1@76S; r 8@24G 0@46F
+  right 11,17: s .7@32G 1.02@56F .97@70O 1@86S; r -8@32G 0@56F
+earth 1120 ring=3 land=0,1,2 | Trái Đất quay quanh trục, lục địa trôi khuất sang mặt kia rồi trở lại
+  land 9,9: sx 1.02@12G 0@30F -1@44S 0@58S 1.02@74O 1@88S; r 0@12 -6@44 0@74
+  ring c: s .96@14G 1.01@44 1@80S
+  @fill-duo ring=0 land=1
+earth-alert 1040 land=0,1,2 ring=3 tri=4 bar=5 dot=6 | Tam giác cảnh báo bật dậy, dấu than giật nảy, trái đất run lên
+  tri b: sy .7@16G 1.12@32O .96@48S 1@62S; sx 1.1@16G .95@32O 1@48S
+  bar tri>b: ty 0@22 -.7@38O 0@52F
+  dot tri>c: ty 0@26 -1.5@44O 0@58F; s 1@30 1.2@44O 1@60
+  ring 9,9: shake .5 30
+  land 9,9: shake .8 34
+  @fill tri=0 ring=1
+  @fill-duo tri=0 ring=1 land=2
+earth-check 1000 land=0,1,2 check=3 ring=4 | Dấu tích quẹt một phát gọn, trái đất lún xuống góc rồi nảy về
+  check bl: draw 18 42; s 1@36 1.15@46O 1@62S
+  ring 1,9: s 1@32 .94@44O 1.01@62S 1@78S; r 0@32 -7@46O 2@66S 0@82S
+  land ring>c: theo
+  @fill check=0 ring=1
+  @fill-duo check=0 ring=1 land=2
+earth-cursor 1000 land=0,1,2 ring=3 pointer=4 | Con trỏ lùi ra rồi bấm phập vào trái đất, địa cầu xoay trôi theo cú bấm
+  pointer br: tx .7@20G -1.8@40F -1.4@52 0@72G; ty .7@20G -1.8@40F -1.4@52 0@72G; s 1@38 .82@44O 1@60S
+  ring c: s 1@40 .95@47O 1@64S
+  land 9,9: r 0@40 -9@56O 4@74S -1@88S; s 1@40 .92@48 1@66
+  @fill pointer=0 ring=1
+  @fill-duo pointer=0 ring=1 land=2
+earth-leaf 1100 land=0,3,4 leaf=1,2 ring=5 | Chiếc lá mọc vụt lên từ cuống, đung đưa trong gió, trái đất thở nhẹ
+  leaf 11,17: s 0@16F 0@20 1.1@46O 1@60S; r 0@16 -30@20 12@46O -9@64S 4@80S
+  ring c: s .95@18G 1.02@50O 1@74S
+  land ring>9,9: r 0@20 8@50 0@78S
+  @fill leaf=0 ring=1
+  @fill-duo leaf=0 ring=1 land=2
+earth-lock 1040 body=1 shackle=2 land=0,3,4 ring=5 | Càng khoá nhấc lên rồi sập xuống, trái đất đang quay thì đứng khựng
+  shackle 15.6,11: ty .3@14G -1.3@30O -1.1@44 0@56F; r 0@14 16@30O 12@44 0@56F
+  body b: hit 56 .8
+  land 9,9: r -8@16G 16@46G 14@56 -3@68O 0@84S
+  ring c: s 1@56 .95@63O 1@82S
+  @fill body=0 ring=1
+  @fill-duo body=1 ring=0 land=2
+earth-pin 1020 pin=1,2 land=0,3,4 ring=5 | Ghim nhấc cao, xoay mặt rồi cắm phập xuống góc địa cầu
+  pin 14.3,17: ty .4@14G -2.4@34O -2.2@42 .3@54F 0@68S; sx 1@14 .1@27S 1@36S; sy .88@14G 1.04@30 1@54 .84@60O 1@78G
+  ring 9,1: r 0@54 5@62O -2@78S 0@92S; s 1@54 .97@62 1@80
+  land ring>9,9: tx 0@54 -.8@64O 0@84S
+  @fill pin=0 ring=1
+  @fill-duo pin=1 ring=0 land=2
+earth-position 1040 pin=3,5 land=0,1,2 ring=4 | Cây ghim tròn rung bần bật quanh mũi cắm, mặt đất loang chấn động
+  pin 12.3,8: r -20@16G 26@34O -16@52S 8@68S -3@82S
+  ring c: s 1@28 .95@38O 1.02@56S 1@74S
+  land 12,8: s 1@28 .86@40O 1.04@60S 1@80S
+  @fill pin=0 ring=1
+  @fill-duo pin=1 ring=0 land=2
+earth-search 1120 lens=0,1 land=2,3,4 ring=5 | Kính lúp lượn một vòng trên địa cầu, lục địa trôi ngược chiều dưới kính
+  lens c: tx .3@14G -2.4@34G -1.9@54S .4@74S 0@90S; ty .3@14G -.5@34G -2.4@54S -.6@74S 0@90S
+  land 9,9: tx 0@14 1@38G .7@56S 0@82S; sx 1@14 .8@38G .85@56 1@82S
+  ring c: s 1@14 .97@40 1@80
+  @fill lens=1 ring=0
+  @fill-duo lens=1 ring=0 land=2
+earth-shield 1060 half=0 shield=1 land=2,3,4 ring=5 | Tấm khiên xoay mặt chắn ra trước, dựng sừng sững, trái đất nép vào
+  shield c: sx 1@12 .08@28F 1.18@44O .97@60S 1@74S; sy .94@14G 1.1@44O 1@62S
+  half shield>r: theo
+  ring c: tx 0@34 -.5@50O 0@74S; s 1@34 .95@50O 1@74S
+  land ring>9,9: r 0@34 -7@52O 0@78S
+  @fill shield=0 ring=1
+  @fill-duo shield=0 ring=1 land=2
+flag-2 1080 cloth=0 pole=1 | Lá cờ được kéo từ chân cột lên đỉnh, tới nơi thì giật nhẹ
+  cloth l: ty 5.4@20G 5@28 -.4@62G .2@74S 0@86S; sy .75@20G .8@28 1.05@62O 1@78S; r 8@44 -7@62 3@78S 0@92S; k 8@44 -7@62 3@78S 0@92S
+  pole b: sy .94@20G 1@30 1@62 1.03@68O 1@84S
+flag-3 1060 cloth=0 pole=1 | Cờ đuôi nheo phần phật: đuôi cờ hất lên rồi quật xuống, vải co giãn theo gió
+  cloth l: r 9@16G -17@34S 13@52S -8@69S 3@85S; k 9@16G -17@34S 13@52S -8@69S 3@85S; sx .92@16 1.04@34S .9@52S 1.02@69S 1@85S
+  pole b: k 1.5@16G -3@36S 2@54S -1@72S
+flag-4 1000 cloth=0 pole=1 | Cờ tam giác quất như roi quanh cột, mũi nhọn vút lên rồi rơi
+  cloth l: r 20@18G -28@36F 10@50O -5@66S 0@80S; k 20@18G -28@36F 10@50O -5@66S 0@80S; sx .8@18G 1.06@36F .96@50O 1@66S
+  pole b: k 0@20 3@38O -2@56S 0@76S
+flag-5 1080 cloth=0 pole=1 | Gió dồn làm lá cờ bị ép ngắn lại rồi giãn căng ra
+  cloth l: sx .62@24G 1.12@46O .9@62S 1.03@78S 1@90S; sy 1.12@24G .96@46O 1.03@62S 1@80S
+  pole b: k 0@20 -5@46O 3@64S -1@80S
+flag-6 1100 cloth=0 pole=1 | Hết gió lá cờ rủ xuống dọc cột, gió nổi lại hất cờ bay ngang
+  cloth 4,5: sx .4@26G .44@38 1.06@58O .97@74S 1@88S; r 42@26G 38@38 -14@58O 7@74S -2@88S; k 42@26G 38@38 -14@58O 7@74S -2@88S
+  pole b: k 0@38 -3@58O 1@76S
+flag-7 1040 front=0 tail=1,2 pole=3 | Cột cờ cắm phập xuống đất, hai lớp cờ gập phất nối nhau
+  pole b: ty -1.1@22O .3@36F 0@50S
+  front pole>l: r 0@30 9@46O -6@64S 2@82S; k 0@30 9@46O -6@64S 2@82S
+  tail pole>9,9: ty 0@30 .6@46O -.5@64S .2@82S; r 0@32 -8@52O 5@70S -2@86S
+  @fill front=0 pole=1
+flag-menu 1080 cloth=0,1 pole=2 dots*=3,4,5 | Cờ phất một cái, ba chấm menu bên dưới nảy nối nhau theo làn gió
+  cloth l: r 5@14G -9@30O 5@48S -2@66S; k 5@14G -9@30O 5@48S -2@66S; sx .92@14 1.02@30O 1@50S
+  pole b: k 0@14 -1.5@32O 1@50S 0@70S
+  dots c: ty 0@18 .5@24G -1.7@38O 0@52F .3@58 0@68; s 1@24 1.15@38O 1@54; step 9
+hand-holding-globe 1080 globe=0,1 mer=2 hand=3,4 cuff=5 | Bàn tay nâng địa cầu lên, kinh tuyến xoay một vòng, tay đỡ lún xuống
+  globe b: ty .5@14G -.6@36O -.4@54 0@70F
+  mer globe>c: sx 1@14 0@30F -1@42S 0@54S 1.06@66O 1@80S
+  hand bl: r 2@14G -5@36O -4@54 1@72F 0@86S; ty .3@14 -.4@36O 0@70F
+  cuff c: tx -.2@14G .4@36O 0@66G
+  @fill hand=0 globe=1
+  @fill-duo globe=0 hand=1 cuff=2
+intersection 1120 corners=9-12 across=0,1,2,3 down*=4,5,6,7,8 | Đèn chuyển: dòng xe dọc nối đuôi chạy qua ngã tư, dòng ngang đứng nhường
+  down c: s 1@4 .2@16F 1.35@36O 1@54S; step 9
+  across c: tx 0@20 -.9@34O -.7@60 .4@78G 0@92S; sx 1@20 .92@34 1@78
+  corners c: s 1@10 1.05@30G 1.05@60 1@80G
+  all c: s .9@16G 1.05@40O .98@60S 1@78S
+itinerary 1060 from=0 to=1 way=2 | Con đường vẽ dần từ điểm đi, chạm đích thì ô đích xoay một phần tư
+  from c: s .75@16G 1.12@30O 1@46S
+  way c: draw 18 58
+  to c: r 0@46 98@66G 90@82S; s 1@44 .8@52G 1.12@68O 1@84S
+itinerary-2 1100 from=1 to=2 way=0 | Điểm đi nhún bật, con đường trườn như rắn, đích phồng lên hai nhịp
+  from c: ty .7@12G -.5@24O 0@38F; s .85@12G 1.06@24O 1@40
+  way c: sx .84@22G 1.08@42O .96@58S 1@74S; k 0@14 14@30G -12@48S 5@64S 0@80S
+  to c: s 1@42 .8@50G 1.18@62O .96@74S 1.06@84S 1@94S
+itinerary-3 1080 from=1 to=0 way=2 | Đường vòng kéo từ trên xuống, ô đích giật mình nhảy lên đón
+  way c: draw 20 56
+  from c: tx 0@8 -.4@16G .9@30O 0@50S
+  to b: ty 0@44 .3@48G -1.8@62O 0@76F; sy 1@44 .84@50G 1.04@62O 1@76 .88@82O 1@96G
+itinerary-4 1000 from=1 to=0 way=2 | Hai điểm bị sợi dây hút lại gần nhau rồi bật ra như lò xo
+  from c: tx -.3@14G 1.5@36F 1.2@46 -.3@60O 0@76S; ty -.3@14G 1.5@36F 1.2@46 -.3@60O 0@76S
+  to c: tx .3@14G -1.5@36F -1.2@46 .3@60O 0@76S; ty .3@14G -1.5@36F -1.2@46 .3@60O 0@76S
+  way c: s 1.06@14G .4@36F .5@46 1.1@60O 1@76S
+itinerary-5 1060 from=1 to=0 way=2 | Điểm đi rơi xuống đẩy khúc đường, đích bị huých văng sang phải rồi về
+  from c: ty -.5@16G 1.9@34F 1.5@44 -.2@62O 0@78S
+  way tr: ty 0@30 .5@36O 0@56S; sy 1@28 .7@37O 1.04@56O 1@72S; sx 1@34 1.08@44O 1@62S
+  to c: tx 0@38 .7@48O -.2@66S 0@82S; r 0@38 24@48O -8@66S 0@84S
+kick-scooter 1060 rear=0 front=3 deck=1 bar=2 | Chân đạp một phát, xe trượt vọt tới, tay lái ngả sau vì gia tốc
+  deck c: tx -.8@18G .9@38F .7@52 0@78G
+  bar deck>12.5,9: r 5@18G -15@38O -8@54 3@72S 0@88S
+  rear c: tx -.8@18G .9@38F .7@52 0@78G; s 1@20 .86@30G 1.05@44O 1@60
+  front c: tx -.8@18G .9@38F .7@52 0@78G; ty 0@34 -.7@44O 0@56F
+kick-scooter-electric 1040 rear=1 front=4 deck=2 bar=3 bolt=0 | Tia điện nạp xuống sàn xe, xe rung lên rồi giãn dài phóng đi
+  bolt c: ty -.3@12G 2.2@28F 0@48O; s 1@12 1.2@28F .8@34 1.05@52O 1@68S; r 0@12 12@28 0@48
+  deck c: tx 0@28 -.4@34S .4@38S -.9@48G 1.1@62F .7@72 0@92G; sx 1@48 1.05@62 1@80
+  bar deck>12.5,9: r 0@48 -12@64O 4@80S 0@94S
+  rear c: tx 0@28 -.4@34S .4@38S -.9@48G .8@62F .5@72 0@92G; sy 1@28 .85@33O 1@44
+  front c: tx 0@28 -.4@34S .4@38S -.9@48G 1.2@62F .8@72 0@92G; sy 1@28 .85@33O 1@44
+location 1060 pin=0 dot=1 ground=2 | Ghim rơi cắm xuống, vòng sóng trên mặt đất loang rộng
+  pin b: ty .5@12G -1.3@30O -1.2@38 .4@52F 0@66S; sy .9@12G 1.03@30 1@52 .86@58O 1@76G; sx 1.04@12 1@30 1@52 1.05@58O 1@76G
+  dot pin>c: s 1@50 .7@58O 1.12@72O 1@86S
+  ground c: s 1@50 .5@54F 1.06@74O 1@90S
+location-2 1080 head=0 stem=1 ground=2 | Que ghim cắm nghiêng, quả đầu chao qua chao lại quanh mũi rồi đứng thẳng
+  stem 9,13.5: r -12@16G 20@34O -14@52S 8@69S -3@84S
+  head stem>c: tx 0@20 .3@38 -.3@56 0@74
+  ground c: sx .92@16G 1.04@38O .97@56S 1@74S; tx -.3@20 .4@40S -.2@60S 0@80
+  @fill stem=0 ground=1
+location-3 1020 pin=0 dot=1 line=2 | Ghim nảy trên mặt đất phẳng, xoay mặt một vòng giữa không trung
+  pin b: ty 0@16 -1.4@36O 0@56F; sx 1.05@16G 0@27F -1@36S 0@45S 1@55O 1@56 1.06@63O 1@82G; sy .86@16G 1.03@28O 1@56 .88@63O 1@82G
+  dot pin>c: theo
+  line c: ty 0@56 .5@62O 0@80G; sx 1@56 .84@62O 1@82G
+location-4 1040 head=0 stem=1 line=2 | Cây ghim bị đóng lún xuống đất hai nhát, rồi trồi thẳng dậy
+  head c: ty -.6@12G 1.8@26F 1.4@36O 3@50F 2.8@60 -.4@76O 0@90S; s 1@24 .94@30 1@38
+  stem b: sy 1.05@12G .8@26F .84@36O .58@50F .6@60 1.05@76O 1@90S
+  line c: ty 0@26 .4@31O 0@44 0@50 .6@55O 0@72G; sx 1@50 .85@56O 1@76G
+  @fill head=0 line=1
+location-5 1060 tray=0 pin=1 dot=2 | Ghim nhấc khỏi khay, chần chừ một nhịp rồi đóng khít vào lòng khay
+  pin 9,14: ty .4@12G -.9@32O -1@50 .5@62F 0@76S; r 0@12 -9@32O 8@50S 0@62F
+  dot pin>c: s 1@30 1.2@46 .85@66O 1@82S
+  tray b: sy .92@12G 1@30 1@62 .78@68O 1@88G; sx 1@62 1.04@68O 1@88G
+location-6 1060 head=0 stem=1 base=2 | Cần điều khiển gạt mạnh sang trái, sang phải rồi tự bật về giữa
+  stem 9,12.5: r -26@22G -24@30 25@50G 23@58 -8@72O 3@84S
+  head stem>c: s 1@20 1.08@50 1@72
+  base c: k 0@8 5@24G 5@30 -5@50G -5@58 0@74S; tx .3@24 -.3@52 0@74
+  @fill stem=0 base=1
+map 1060 folds=0,1 sheet=2 | Bản đồ gập lại như đàn xếp rồi mở phăng ra, nếp gấp giãn theo
+  sheet c: sx 1.03@12G .42@34G .46@44 1.05@64O .99@78S 1@90S; sy 1@12 1.03@36 1@64
+  folds sheet>c: sx 1@12 .8@34 1@60
+  all c: sx 1.03@12G .42@34G .46@44 1.05@64O .99@78S 1@90S; sy 1@12 1.03@36 1@64
+map-alert 1020 map=0 tri=1 bar=2 dot=3 | Tam giác cảnh báo lắc hai bên quanh đáy, chấm than nảy, bản đồ co lại
+  tri b: r -14@16G 16@32O -10@48S 5@62S -1.5@76S; s 1.04@20 1@60
+  bar tri>c: theo
+  dot tri>c: ty 0@28 -1.3@42O 0@56F
+  map tl: s 1@14 .95@32O 1.01@56S 1@74S
+  @fill tri=0 map=1
+map-check 1020 map=0 badge=1 | Con dấu tích giáng từ trên xuống, đóng cộp lên góc bản đồ
+  badge c: s 1.05@12G 1.22@28O .84@42F 1.05@58O 1@74S; r 0@12 -20@28O 0@42F
+  map 1,3: r 0@42 3.5@50O -1.5@66S 0@82S; ty 0@42 .4@50O 0@70G
+map-clock 1100 map=0 badge=1 | Mặt đồng hồ quay vèo một vòng, bản đồ cuốn theo thời gian
+  badge c: turn 360 16 62; s .88@16G 1.04@50 1@74
+  map l: sx 1@20 .92@44G 1.02@64O 1@80S; k 0@20 -4@44G 1@66S 0@82S
+map-cursor 980 map=0 pointer=1 | Con trỏ kéo bản đồ đi một đoạn rồi thả cho nó trượt về
+  pointer c: tx .3@14G -1.9@40G -2@52 .3@70G 0@86S; ty .3@14G -1.1@40G -1.2@52 .2@70G 0@86S; s 1@10 .86@18G .86@52 1.06@62O 1@78S
+  map c: tx 0@16 -1@42G -1@52 .2@68O 0@84S; ty 0@16 -.6@42G -.6@52 0@70O
+map-download 1020 map=1 arrow=0,2 | Mũi tên co lên rồi cắm xuống tải về, bản đồ bị kéo trễ xuống theo
+  arrow t: sy .7@18G 1.08@38F .96@50O 1@68S; ty -.8@18G .4@38F 0@58O
+  map t: sy .97@18G 1@32 1.05@42O .98@60S 1@78S
+map-heart 1060 map=0 heart=1 | Trái tim đập hai nhịp, bản đồ phập phồng theo sau nửa nhịp
+  heart c: s .84@12G 1.2@26O .94@40S 1.13@52O .98@68S 1@82S
+  map tl: s 1@22 .96@32O 1@44S .975@58O 1@78S
+map-link 1040 left=0 right=1 map=2 bar=3 | Hai mắt xích tách nhau ra rồi móc khớp vào thanh nối, bản đồ giật nhẹ
+  left c: tx -1.1@24G -1@32 .5@48F 0@64S
+  right c: tx .6@24G .6@32 -.5@48F 0@64S
+  bar c: sx .4@24G .4@32 1.25@52O 1@68S
+  map tl: r 0@46 2@55O -.8@70S 0@86S; s 1@24 .98@32 1@60
+map-lock 1020 body=0 shackle=2 map=1 | Càng khoá quay bật ra rồi bập lại, bản đồ khép chặt theo
+  shackle 15.6,11: r -3@12G 34@30O 30@44 0@56F; ty 0@12 -.4@30O -.4@44 0@56F
+  body b: sy .92@12G 1@30 1@56 .8@62O 1@80G; sx 1@56 1.06@62O 1@80G
+  map l: sx 1.02@30O 1.02@50 .94@62O 1@82S
+  @fill map=0 body=1
+  @fill-duo body=0 map=1,2,3
+map-minus 960 map=0 minus=1 | Dấu trừ thụt lại rồi gạt dài sang trái, bản đồ hụt đi một chút
+  minus r: sx .3@20G 1.3@40F .94@56O 1@72S
+  map l: sx 1.01@24 .93@44O 1.01@62S 1@78S
+map-pen 1080 map=0 pen=1 | Bút chì cúi xuống nguệch ngoạc vài nét trên bản đồ rồi dựng dậy
+  pen bl: r -9@12G 14@28G 5@38S 16@48S 6@58S 0@78G; tx 0@12 -.9@28G .4@38S -.6@48S .5@58S 0@78G; ty 0@12 -.5@28 0@58
+  map c: k 0@24 1.5@36 -1@52 0@72
+map-pin 1040 dot=0 map=1 pin=2 | Ghim rơi xuống bản đồ, mặt giấy võng xuống rồi căng lại
+  pin b: ty .3@12G -2.4@32O -2.3@40 .3@53F 0@66S; sy 1@53 .82@59O 1.03@72 1@84S
+  dot pin>c: theo
+  map t: sy 1@53 .93@60O 1.02@74S 1@88S; k 0@53 -2@60O 1@76S 0@90S
+  @fill map=0 pin=1
+  @fill-duo pin=0 map=1,2,3
+map-plus 1000 plus=0,2 map=1 | Dấu cộng xoáy một phần tư vòng rồi khoá vào góc, bản đồ nở ra đón
+  plus c: r -18@18G 100@46G 90@64S; s .8@18G 1.12@46O 1@64S
+  map tl: s .97@18G 1.02@50O 1@72S
+map-position 1040 pin=0,2 map=1 | Ghim tròn ngả nghiêng như con lắc ngược rồi đứng vững trên bản đồ
+  pin 15.2,18: r 14@16G -22@34O 13@52S -7@68S 2@83S
+  map br: r 0@24 1.6@38O -1@56S 0@76S; s .98@24 1@60
+map-refresh 1060 ring=0,2 map=1 | Mũi tên vòng quay trọn một vòng, bản đồ lật qua như trang mới
+  ring c: turn 360 16 62
+  map c: sx 1.02@14G .7@38G 1.03@62O 1@78S; k 0@14 4@38 0@62
+map-search 1120 lens=0,2 map=1 | Kính lúp trượt dọc mép bản đồ xuống rồi vòng về, tờ giấy nghiêng cho soi
+  lens c: tx .2@12G -3@36G -2@56S 0@80S; ty 0@12 .3@36G -1.8@56S 0@80S; r 0@12 -10@36 6@60S 0@80
+  map tl: r 0@12 -1.6@36G 1@60S 0@84S; s .98@20 .98@60 1@84
+map-settings 1100 teeth=0-7,9 map=8 | Bánh răng xoay từng nấc, bản đồ nhích theo mỗi nấc
+  teeth c: r -14@12G 45@32P 45@42 90@64P; s .92@12 .92@64 1@84S
+  map l: sx 1@12 .96@30O 1@42 .96@62O 1@80S
+map-star 1040 map=0 star=1 | Ngôi sao tung lên xoay một cánh rồi đậy xuống góc bản đồ
+  star sao: ty .4@14G -1.8@36O .2@54F 0@66S; r -12@14G 76@54G 72@68S; s .86@14G 1.05@36 1@54 .9@60O 1@78S
+  map b: sy 1@54 .95@60O 1@78G; sx 1@54 1.02@60 1@78
+map-xmark 1000 one=0 two=2 map=1 | Hai nhát gạch chéo nối nhau xoá đi, bản đồ lắc đầu từ chối
+  one c: draw 14 34
+  two c: draw 24 50
+  map c: tx 0@26 -.5@36S .5@48S -.3@60S .1@72S 0@84S; r 0@26 1@36 -1@48 0@66
+  @fill-duo one=0 map=1,2,3
+navigation 1100 arrow=0 ring=1 | Mũi tên định vị xoay dò hướng, vành xoay ngược lại rồi cả hai cùng chốt
+  arrow 9,12: r 12@14G -52@36G 34@56S -10@74S 0@88S
+  ring 9,9: r -6@14G 30@36G -20@56S 5@74S 0@88S
+parking-sign 1000 plate=0 letter=1,2 | Chữ P nảy lên trong ô rồi rơi phịch, tấm biển lún và lắc
+  letter b: ty .4@14G -1.6@34O .4@50F 0@64S
+  plate b: sy .95@14G 1@34 1@50 .92@56O 1@74G; r 0@50 2.5@58O -1.5@72S 0@86S
+  all b: sy .9@14G 1.02@34O 1@50 .9@56O 1@76G; r 0@34 3@50 -2@66S 0@82S
+path 1060 goal=0 way=1 | Đường đi vẽ ngoằn ngoèo tới đích, ô đích bị đẩy sang phải rồi khép về
+  way c: draw 16 56
+  goal c: tx 0@46 .9@58O 0@76G; sx 1@46 .85@56O 1.04@70 1@84S
+path-2 1080 way=0 goal=1 | Con đường co rúm lại như lò xo rồi duỗi ra, điểm đích lăn một vòng
+  way tr: sy .76@22G 1.05@44O .98@60S 1@76S; k 0@10 -8@24G 6@46O 0@66S
+  goal c: tx .5@20G -.9@42O .3@60S 0@76S; ty -.8@22G .2@42O 0@60S
+pin 1040 dot=0 body=1 | Ghim được nhấc lên nghiêng ngó tìm chỗ, rồi cắm thẳng xuống
+  body b: ty .4@12G -.9@28O -.9@50 .4@62F 0@76S; r 0@12 -14@30O 11@48G 0@62F; sy 1@62 .88@68O 1@88G; sx 1@62 1.05@68O 1@88G
+  dot body>c: tx 0@20 -.6@34 .6@50 0@62; s 1@62 .8@70O 1@88S
+pin-a 1060 letter=0,1 body=2 | Ghim A xoay mặt như đồng xu rồi đứng lại đúng chữ
+  body c: flip 14 62; ty .3@14 -.5@38O 0@62F
+  letter body>c: s 1@56 1.12@68O 1@84S
+  all c: flip 14 62; ty .3@14 -.5@38O 0@62F
+  @fill body=1 letter=0
+pin-b 1020 letter=0 body=1 | Ghim B nhún lấy đà nhảy tưng, chữ B bên trong nảy trễ hơn vỏ
+  body b: hop 1.7 16 52
+  letter body>b: ty 0@30 .8@44 -.8@60O .3@72F 0@84S
+  @fill body=0 letter=1,2
+pin-check 1000 check=0 body=1 | Dấu tích quẹt vào lòng ghim, ghim gật xuống xác nhận
+  check c: draw 18 44
+  body b: sy 1@34 .87@46O 1.03@62S 1@78S; sx 1@34 1.05@46O .99@62S 1@78S
+  all b: sy .95@16G 1.03@30 .84@44F 1.03@62O 1@78S; sx 1.02@16 1@30 1.06@44F .99@62O 1@78S
+pin-clock 1100 dot=0 body=1 badge=2 | Đồng hồ quay một vòng đếm giờ, chiếc ghim đung đưa sốt ruột
+  badge c: turn 360 14 66
+  body 7.5,17: r -5@18G 6@36S -5@54S 3@70S 0@84S
+  dot body>c: s 1@14 .8@36 1@70
+pin-heart 1060 dot=0 body=1 heart=2 | Trái tim bật nở từ dưới góc rồi đập thêm nhịp, ghim ngả sang nhường chỗ
+  heart b: s .55@18F 1.2@34O .95@48S 1.1@60O 1@76S
+  body 7.5,17: r 0@24 -7@38O 2@56S -2@66 0@82S
+  dot body>c: s 1@24 1.2@40O 1@58S
+pin-link 1040 dot=0 left=1 body=2 right=3 bar=4 | Mắt xích xoắn nhau vài độ rồi khoá lại, sợi nối kéo ghim giật xuống
+  left r: r -22@22G -20@30 6@48F 0@64S
+  right l: r 22@22G 20@30 -6@48F 0@64S
+  bar c: sx 1@14 .3@26G 1.2@50O 1@66S
+  body b: ty -.4@24O 0@44F; sy 1@44 .92@52O 1@72G
+  dot body>c: theo
+pin-lock 1040 dot=0 body=2 lock=1 shackle=3 | Ổ khoá nhấc càng, bấm xuống, chiếc ghim bị giữ chặt đứng yên
+  shackle b: ty 0@8 -1.1@26O -1@40 .2@52F 0@64S; sy .9@10G 1.12@26O 1.1@40 .9@52F 1@66S
+  lock b: hit 52 .78
+  body 7.5,17: r 0@8 -8@26G -6@40 2@56F 0@72S
+  dot body>c: theo
+  @fill lock=0 body=1
+  @fill-duo body=0 lock=1 dot=2
+pin-minus 980 minus=0 body=1 | Dấu trừ co lại thành chấm rồi quét ngang, ghim xẹp bớt
+  minus c: sx .2@20F 1.2@38O .95@54S 1@70S
+  body b: s 1@22 1.02@30 .92@42O 1.01@62S 1@78S
+  all b: s 1.02@18G .84@38F .86@46 1.03@62O 1@80S
+pin-pen 1080 dot=0 body=1 pen=2 | Bút viết phác một nét cong quanh chân ghim, ghim nghiêng xem
+  pen bl: r 8@14G -12@30G 4@44S -10@56S 0@76G; tx .2@14G -.6@30G .5@44S -.3@56S 0@76G; ty 0@30 -.5@44 0@56
+  body 7.5,17: r 0@20 5@40G 5@54 0@78G
+  dot body>c: tx 0@20 .5@40 .5@54 0@78
+pin-plus 1000 plus=0,1 body=2 | Dấu cộng vặn vào lòng ghim, ghim phồng lên rồi thở ra
+  plus c: r -16@16G 98@44G 90@62S; s .7@16G 1.14@46O 1@64S
+  body b: s .94@16G 1.03@46O 1@66S
+  all b: sy .88@16G 1.05@40O .98@56S 1@72S; sx .94@16G 1.04@40O 1@60S
+pin-refresh 1080 dot=0 ring=1,3 body=2 | Vòng làm mới quay tít, kéo ghim xoay mặt sang bên rồi trả lại
+  ring c: r 14@14G -368@60G -360@76S
+  body c: sx 1@14 .55@36G 1.05@60O 1@76S; ty 0@14 -.3@36 0@60
+  dot body>c: theo
+pin-route 1100 path=0 pin=1 dot=2 | Con đường vẽ ngược từ cuối về tới chân ghim, ghim nảy lên báo đã đến
+  path c: undraw 16 54
+  pin b: ty 0@44 .3@49G -.9@62O 0@76F; sy 1@44 .84@50G 1.04@62O 1@76 .9@82O 1@96G; r 0@49 -8@62O 0@76
+  dot pin>c: theo
+pin-search 1120 dot=0 lens=1,3 body=2 | Kính lúp soi vào tâm ghim, chấm giữa phóng to lúc kính đi qua
+  lens c: tx .2@12G -2.8@36G -2.6@50 0@76G; ty .2@12G -2.6@36G -2.6@50 0@76G; s 1@12 1.1@40 1@76
+  dot c: s 1@20 1.45@40O 1.4@50 1@70G
+  body b: sy 1@20 .97@40 1@72
+pin-settings 1100 gear=1-8,10 dot=0 body=9 | Bánh răng lùi một nấc rồi quay một vòng, ghim ngả theo lực vặn
+  gear c: r 16@18G -368@56G -360@72S; s .92@18 .92@54 1@72S
+  body 7.5,17: r 0@14 3@22G -5@46G 2@64S 0@80S
+  dot body>c: s 1@20 .8@44G 1@66S
+  @fill-duo body=0 geard=1 dot=2
+  geard 13.8,13.3: r 16@18G -368@56G -360@72S; s .92@18 .92@54 1@72S
+pin-slash 1020 dot=0 body=1,2 slash=3 | Ghim nhấc lên định cắm thì bị vạch chém ngang, đổ nghiêng
+  slash c: undraw 20 46
+  body b: ty -.5@24O 0@44F; r 0@34 -10@48O 5@66S -1.5@80S
+  dot body>c: s 1@36 .7@50O 1@72S
+pin-star 1040 dot=0 body=1 star=2 | Ngôi sao quay lộn vào góc như phi tiêu, ghim rung lên khi trúng
+  star c: s 1@8 .3@20F 1.18@42O 1@60S; r 0@8 -110@20 -6@42O 0@60S
+  body 7.5,17: r 0@34 -6@46O 4@60S -1.5@74S 0@88S
+  dot body>c: theo
+pin-tack 1020 needle=0 body=1 | Đinh ghim được rút lên lộ kim rồi ấn ngập xuống bảng
+  body b: ty .3@12G -.6@30O -.5@42 1.9@56F 1.6@64 0@80G; sy .97@12 1@42 .88@58O 1.02@74 1@88S; sx 1.02@12 1@42 1.06@58O 1@76
+  needle b: sy 1@12 1.06@30O 1.05@42 .55@56F .6@64 1@80G
+pin-tack-2 1020 needle=0 body=1 | Đinh ghim xiên lùi ra rồi phóng chéo cắm vào, đuôi rung bần bật
+  body 2.8,15.2: tx .7@20G -.4@38F 0@52O; ty -.7@20G .4@38F 0@52O; r 0@38 9@48S -7@60S 4@72S -1.5@84S
+  needle body>c: theo
+pin-tack-slash 1040 needle=0 body=1,2 slash=3 | Đinh ghim lắc lư muốn bật khỏi bảng thì vạch chém giữ lại
+  slash c: undraw 28 54
+  needle b: r 9@14G -10@30S 5@44S 0@56F; sy 1@48 .85@58O 1@76G
+  body needle>c: ty 0@30 -.5@42 .4@56F 0@72S
+  @fill body=0,1 slash=2
+pins 1040 behind=1 pin=2 dot=0 | Ghim trước nhún xuống, ghim sau lưng ló hẳn đầu lên nhìn
+  pin b: sy .88@24G .9@36 1.03@54O 1@70S; sx 1.02@24G 1.02@36 .99@54O 1@70S
+  dot pin>c: theo
+  behind c: ty 0@14 -.6@34O -.5@46 0@66G; tx 0@14 .3@34O 0@66G; r 0@14 8@34O 6@46 0@66G
+pins-2 1060 dot=0 pin=1 right=2 left=3 | Hai ghim phụ thò ra hai bên rồi nép lại sau ghim chính, ghim chính nhảy lên
+  left br: r -4@14 10@24G -8@48O 0@72S; tx 1.2@24G -.2@48O 0@66
+  right bl: r 4@14 -10@30G 8@54O 0@78S; tx -1.2@30G .2@54O 0@72
+  pin b: ty 0@16 .3@22G -1.4@40O 0@56F; sy 1@16 .88@24G 1.03@40 1@56 .9@63O 1@82G
+  dot pin>c: theo
+pointer 960 arrow=0 | Con trỏ lùi chéo xuống rồi lao tới bấm một phát, co lại vì cú bấm
+  arrow tl: tx 1.6@22G -.2@40F 0@54S; ty 1.6@22G -.2@40F 0@54S; s .9@22G 1@40 .82@48O 1.03@64O 1@80S
+pointer-circle 1060 ring=0 arrow=1 | Con trỏ liệng một vòng dò chỗ trong vành rồi bấm, vành dội ra
+  arrow c: tx -.9@18G 1@34S .4@48S 0@58S; ty .8@18G .3@34S -.9@48S 0@58S; s 1@56 .72@64O 1.06@78O 1@92S
+  ring c: s 1@56 .93@65O 1.02@80O 1@94S
+  all c: r -12@20G 14@40S -5@58S 0@72; s 1@54 .86@64O 1.03@78O 1@92S
+radar 1140 outer=0 up=1 right=2 down=3 left=4 inner=5 sweep=6 | Tia quét quay trọn một vòng, qua vạch nào vạch đó nháy sáng
+  sweep 9,9: r -10@10G 360@72G; s .9@12 .9@66 1@86S
+  inner 9,9: r -6@14G 40@44 -6@70S 0@86S
+  outer c: s .97@14G .97@66 1@86
+  right c: s 1@22 1.4@30O 1@46S
+  down c: s 1@34 1.4@42O 1@58S
+  left c: s 1@46 1.4@54O 1@70S
+  up c: s 1@58 1.4@66O 1@82S
+  all c: turn 360 12 72
+  @fill inner=1 outer=0 sweep=2
+radar-2 1100 outer=0 inner=1 sweep=2 | Ăng ten quét lia tới lia lui như gạt nước, sóng trong ngoài giật theo
+  sweep 9,9: r -12@14G 86@38G -34@62S 9@79S 0@92S
+  inner 9,9: r 0@14 34@42G -16@66S 0@86S; s 1@14 .92@38 1@66
+  outer 9,9: r 0@14 -14@44G 8@68S 0@88S
+rerouting 1100 back=0 front=1 start=2 goal=3 | Đường cũ xoá đi vẽ lại, hai đầu nút đổi hướng nảy sang đường mới
+  back c: draw 14 44
+  front c: undraw 26 60
+  start c: tx -.5@12G .9@32O 0@52S; s .8@12G 1.2@32O 1@52S
+  goal c: tx 0@28 .5@36G -.9@56O 0@76S; s 1@28 .8@36G 1.2@56O 1@76S
+road 1080 right=0 left=1 dash*=2,3,4 | Vạch kẻ đường lao dần về phía người lái, mép đường dãn ra theo tốc độ
+  dash c: ty 0@6 -.9@16G 1.2@40F -.2@56O 0@70S; sy 1@16 1.35@40F .95@56O 1@70; step 8
+  left t: r 0@10 -2@24G 4@50G 0@80G
+  right t: r 0@10 2@24G -4@50G 0@80G
+  @outline-duo dash=2,3,4 left=0 right=1
+route 1120 tail=0 lane=1 head=2 dot=3 stop=4 | Chuyến đi khởi hành từ chấm nhỏ, qua trạm giữa, mũi tên lao tới cuối
+  dot c: s .4@14F 1.4@26O 1@40S
+  lane c: draw 12 40
+  stop c: s 1@30 .7@38G 1.2@52O 1@68S
+  tail c: undraw 40 68
+  head r: tx 0@32 -2@44G .3@68F 0@82S; s 1@32 .75@44 1.05@68 1@82
+route-alert 1040 ring=0 right=1 left=2 bar=3 dot=4 | Dấu than bật nảy giữa nút đường, hai đoạn đường giật lùi ra
+  bar b: ty .3@14G -.7@32O 0@46F; sy .75@14G 1.12@32O 1@46 .88@52O 1@68S
+  dot c: ty 0@24 -1.6@40O 0@56F; s 1@24 1.25@40O 1@58
+  ring c: r -5@30S 5@42S -3@54S 0@68S; s 1@14 .95@24G 1.03@44O 1@64S
+  left c: tx 0@24 .9@36G -.1@52O 0@66S
+  right c: tx 0@24 -.9@36G .1@52O 0@66S
+route-closed 1040 right=0 left=1 one=2 two=3 ring=4 | Hai nhát chéo chặn nút đường, hai đầu đường va vào rồi dội ra
+  one c: draw 12 32
+  two c: draw 22 46
+  left c: tx .2@20 1@44F -.2@58O 0@72S; sx 1@30 .8@46 1@62
+  right c: tx -.2@20 -1@44F .2@58O 0@72S; sx 1@30 .8@46 1@62
+  ring c: r 0@22 -10@42O 7@58S -3@72S 0@86S; s 1@40 .95@48O 1@66S
+route-open 1040 right=0 left=1 check=2 ring=3 | Nút đường xoay mở như van, dấu tích hiện ra, lối thông suốt hai bên
+  check c: draw 24 52
+  ring c: sx 1@12 .3@28G 1.05@48O 1@64S; sy 1@12 1.02@28 1@48
+  left r: sx .5@26G 1.15@52O 1@70S
+  right l: sx .5@26G 1.15@52O 1@70S
+taxi 1060 body=0 lampl=1 lampr=2 glass=3 sign=4 | Biển taxi bật nảy trên nóc, xi nhan nháy trái phải, xe dừng đón khách
+  sign b: ty 0@34 -.2@38 .7@48O 0@62S; sx 1@8 .7@16G 1.25@30O 1@48S
+  body b: sy 1@8 .96@16 1@30 .86@44F 1.04@60O 1@76S; sx 1@30 1.04@44F .99@60O 1@76S
+  glass body>c: theo
+  lampl body>c: s 1@8 .3@16F 1.5@28O 1@42 1@50 .3@56F 1.4@66O 1@80
+  lampr body>c: s 1@26 .3@34F 1.5@46O 1@60
+train 1100 body=3 rails=0,1,2 lampl=4 lampr=5 glass=6 | Đoàn tàu lao tới gần, xốc trái phải trên ray, đèn pha loá lên
+  body 9,14: s .76@20G 1.04@46F .98@60O 1@76S; r 0@28 -2.5@38S 2.5@50S -1.5@62S 0@76S
+  glass body>c: theo
+  lampl body>c: s 1@30 1.45@50O 1@70S
+  lampr body>c: s 1@30 1.45@50O 1@70S
+  rails t: sy .7@20G 1.05@48F 1@64O; sx .8@20G 1.04@48F 1@64O
+treasure-map 1120 sheet=0 one=1 two=2 steps*=4,3 | Dấu chân đi từng bước tới kho báu rồi hai nhát X khắc xuống
+  steps l: sx 1@6 0@14F 1.2@34O 1@48S; step 14
+  one c: s 1@6 0@14F 0@44 1.25@58P 1@72S
+  two c: s 1@6 0@14F 0@52 1.25@66P 1@80S
+  sheet c: r -2@14G 1@40 0@52 -2.5@66O 1@80S 0@92S; sx .97@14G 1@40
+  all c: sx .9@16G 1.03@38O 1@52; r 0@16 4@38S -4@58S 2@74S 0@88S

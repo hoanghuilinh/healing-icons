@@ -6,6 +6,13 @@ trạng thái `approved` mới được đưa lên website chính.
 
 Quy tắc layer, preset, easing, thời lượng: xem `.claude/skills/icon-motion/SKILL.md` (tạo khi bắt đầu Đợt 2).
 
+## Animation theo vật (29/12/2026, lớp đang dùng)
+
+- Nguồn viết tay: `vat/<nhóm>.txt`. Cú pháp: `.claude/skills/icon-motion/cu-phap.md`.
+- `npm run motion:vat` sinh `keyframes/vat.json` và `vat-map.json` cho mọi nhóm (chạy 4 nhóm song song). Không sửa tay hai file này.
+- `scripts/motion-vat/cuoi.ts` kiểm khung cuối trùng hình tĩnh, `thieu.ts` kiểm thiếu và trùng động tác, `sheet.ts` xuất dải khung hình để xem.
+- Lớp này đè mọi lớp bên dưới. Các lớp cũ giữ lại để so sánh, chưa xoá.
+
 ## Phân phần (08/12/2026)
 20 icon thử nghiệm đã có `motion/<tên>.json` với `parts` và `partMap` (chưa có `options`): heart, bell, gear, download, upload, magnifier, trash, star, circle-check, lock, eye, refresh, calendar, user, envelope, paper-plane, house, map-pin, sun, thumbs-up.
 - `partMap[style][i]` là phần của phần tử SVG thứ i trong file gốc; file icon gốc không bị sửa.

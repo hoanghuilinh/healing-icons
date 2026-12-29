@@ -1,0 +1,709 @@
+address-book 1040 cover=2 head=0 body=1 tabs*=5,7,6,3,4 | Bìa sổ danh bạ mở lật rồi đập khép, các nhãn bên gáy giật theo
+  cover l: sx 1.03@12G .55@34O .6@48 1.03@64F 1@80S; k 0@12 -6@34O -5@48 0@64F
+  head cover>c: ty 0@60 .5@68O -.3@80S 0@92S
+  body cover>c: sy 1@60 .82@68O 1.04@80S 1@92S
+  tabs c: sx 1@56 .6@64O 1.2@76O 1@88S; step 3
+  all l: sx 1.02@12G .7@34O .74@48 1.02@64F 1@80S; k 0@12 -6@34O -5@48 0@64F
+child 1080 head=0 torso=1,3,5 arml=2 armr=4 legl=6 legr=7 | Em bé nhảy cẫng, hai tay vung cao, chân đạp ra hai bên
+  torso 9,9: ty .8@16G -1.3@36O 0@56F .5@62O 0@78S
+  head torso>c: ty .3@16 -.4@38O 0@56F .6@64O 0@82S; r -8@38O 6@56S 0@74S
+  arml torso>br: r -26@16G 24@36O -10@58S 0@76S
+  armr torso>bl: r 26@16G -24@36O 10@58S 0@76S
+  legl torso>tr: r 0@16 24@36O -10@56F 0@74S
+  legr torso>tl: r 0@16 -24@36O 10@56F 0@74S
+  @fill all=0,1
+  @fill-duo all=0,1
+  all b: ty 0@16 -1.6@36O 0@56F; sy .82@16G 1.05@32O 1@56 .86@63O 1@82S; sx 1.05@16G .97@32O 1@56 1.05@63O 1@82S; r 0@16 -7@34O 0@56F
+child-head 1060 face=1 hair=0 eyel=2 eyer=3 mouth=4 | Em bé nghiêng đầu cười phá, mắt nhắm tít, lọn tóc nảy
+  face c: r -6@14G 11@34O 8@50 -4@68S 0@84S
+  hair face>t: sy .8@16G 1.25@38O .9@54S 1@70S; k 0@16 12@38O -8@54S 0@72S
+  eyel face>c: sy 1@20 .15@30F .15@50 1@60O
+  eyer face>c: sy 1@20 .15@30F .15@50 1@60O
+  mouth face>t: s .7@16G 1.35@34O 1.25@50 1@68S
+  all c: r -7@14G 13@34O 9@50 -5@68S 0@84S; s .95@14G 1@34
+circle-dotted-user 1100 head=0 body=1 dots*=7,8,9,10,11,12,13,2,3,4,5,6 | Vòng chấm sáng đuổi quanh như đang tải, người ở giữa gật đầu
+  dots c: s 1@4 .2@16F 1.45@32O 1@46S; step 4
+  head c: ty 0@14 .8@34G -.4@56O 0@74S
+  body b: sy 1@14 .86@34G 1.05@56O 1@74S
+circle-user 1000 ring=2 head=0 body=1 | Người trong khung tròn rụt xuống trốn rồi nhô đầu lên ngó
+  head c: ty 2@24F 2@36 -.8@54O 0@72S; s 1@8 .9@24F .9@36 1@54O
+  body b: sy .6@24F .6@36 1.15@54O 1@72S
+  ring c: s 1@22 .95@30O .95@38 1.02@56O 1@74S
+circle-user-ban 1020 ring=2,3 head=0 body=1 slash=4 | Vạch cấm chém xuống giữa mặt, người bên trong nghiêng né
+  slash c: draw 16 42
+  head 9,14: r 0@28 -16@42O -10@56 0@76G
+  body b: r 0@28 -6@44O 0@74G; sy 1@28 .85@42O 1@74G
+  ring c: s 1@34 .94@44O 1.01@60S 1@76S; r 0@30 5@44O 0@66S
+circle-user-check 1000 ring=2 head=0 body=1 check=3 | Người gật đầu một cái đồng ý, dấu tích quệt lên góc khung
+  head 9,12: ty 0@8 1.3@24F -.5@42O 0@58S
+  body b: sy 1@8 .82@24F 1.06@42O 1@58S
+  check c: draw 28 58; s 1@52 1.15@64O 1@80S
+  ring c: s 1@52 .96@62O 1@80S
+circle-user-minus 980 ring=2 head=0 body=1 minus=3 | Dấu trừ rút vào trong đẩy người tụt thấp xuống rồi bung ra
+  minus l: sx 1.06@12G .25@34F .32@44 1.12@60O 1@76S
+  head c: ty -.3@12 1.8@36F 1.6@46 -.3@62O 0@78S; s 1@12 .85@36F .85@46 1@62O
+  body b: sy 1.03@12 .6@36F .65@46 1.05@62O 1@78S
+  ring 3,15: r 0@18 -6@36O 2@60S 0@78S
+circle-user-plus 1020 ring=4 head=0 body=1 plus=2,3 | Dấu cộng xoay vào góc khung, người bên trong phồng to như vừa được thêm
+  plus c: r -25@14G 90@40O; s .8@14G 1.16@38O 1@56S
+  head c: s 1@10 .4@26F 1.18@48O .96@64S 1@80S; ty 0@10 1.4@26F 0@48O
+  body b: s 1@10 .5@26F 1.08@50O 1@68S
+  ring c: r 0@14 6@36O 0@58S
+circle-user-sparkle 1060 ring=1 body=0 star=2 | Đầu là ngôi sao xoay tít hoá phép, vai nhún đón ánh sáng
+  star c: r -25@14G 200@42O 180@58S; s .75@14G 1.25@40O .95@58S 1@74S
+  body b: sy .8@14G 1.18@42O .96@60S 1@76S
+  ring c: s 1@26 1.03@42O .98@60S 1@76S
+circle-user-sparkle-2 1040 ring=2 head=0 body=1 star=3 | Ánh sao lóe ở góc, người bên trong ngoái đầu về phía nó
+  star c: s 1@6 .1@20F 1.25@38O .7@52S 1.08@66O 1@82S; r 0@6 -90@20F 0@38O
+  head c: tx 0@24 1.1@42O .9@60 0@80G; ty 0@24 -.7@42O -.6@60 0@80G
+  body b: k 0@24 -6@44O -5@60 0@80G
+  ring c: s 1@24 .96@38O 1@58S
+contacts 1040 card=2 head=0 body=1 barl=4 barr=3 | Thẻ danh bạ trượt sang một người rồi trả về, hai thanh bên nhường chỗ
+  card c: tx .5@14G -1@34O -.8@48 .3@66O 0@82S; sx 1@14 .93@34O 1@66O
+  head card>c: ty 0@30 -.5@42O 0@56F
+  body card>b: sy 1@20 .84@34O 1.08@50O 1@66S
+  barl c: sy 1@20 .55@38O .6@50 1.05@68O 1@84S
+  barr c: sy .6@14G 1.12@36O 1.08@50 .96@68O 1@84S
+crowd 1080 toph=2 topb=3 lefth=0 leftb=1 righth=4 rightb=5 | Đám đông nhấp nhô làm sóng từ trái, qua giữa, sang phải
+  lefth c: ty .6@8G -1.3@24O 0@40F .3@46 0@56S
+  leftb b: sy .82@8G 1.1@24O .92@42F 1@56S
+  toph c: ty 0@12 .6@24G -1.3@40O 0@56F .3@62 0@72S
+  topb b: sy 1@12 .82@24G 1.1@40O .92@58F 1@72S
+  righth c: ty 0@28 .6@40G -1.3@56O 0@72F .3@78 0@88S
+  rightb b: sy 1@28 .82@40G 1.1@56O .92@74F 1@88S
+doctor 1040 face=3 cap=2 body=0 tag=1 | Bác sĩ cúi đầu chào, mũ phẫu thuật chùng theo, thẻ tên lắc
+  face 9,10: r -4@14G 11@34O 9@48 -3@66G 0@82S; ty 0@14 .7@34O .6@48 0@66G
+  cap face>b: sy .94@14 1.1@36F .96@50S 1@66S
+  body b: sy 1@16 .87@36O .9@48 1.04@66O 1@82S
+  tag c: r 0@20 -14@40O 9@56S -4@72S 0@86S; ty 0@20 .5@36O 0@66S
+hexagon-user 1020 hex=2 head=0 body=1 | Khung lục giác bị kẹp hai bên bóp hẹp, người bị ép vọt lên rồi khung bung ra
+  hex 9,9: sx 1.02@12G .78@32F .82@44 1.04@60O 1@76S; sy .99@12 1.04@32F 1.03@44 .97@60O 1@76S
+  head c: ty .3@12 -1@34O -.8@44 .6@62F 0@80S; sx 1@14 .85@32F .88@44 1.03@60O 1@76S
+  body b: sx 1@12 .74@32F .78@44 1.02@60O 1@76S; sy .96@12 1.22@34O 1.15@44 .92@62F 1@80S
+house-user-2 1040 house=2 head=0 body=1 | Người trong nhà nhảy lên đụng trần, mái nhà phồng lên
+  head c: ty .7@16G -1.5@34O 0@50F .4@58O 0@74S
+  body b: sy .78@16G 1.25@34O .9@52F 1.03@66S 1@80S
+  house b: sy 1@26 1.07@38O .95@54F 1.01@70S 1@84S; sx 1@26 .97@38O 1.03@54F 1@70S
+id-badge 1020 card=0 clip=1 photo=2 lines*=3,4 | Thẻ đeo xoay lắc dưới móc kẹp, ảnh và dòng tên hiện lại
+  card 9,3: r -6@14G 8@32S -5@50S 3@68S -1@82S
+  clip t: sy .9@14 1.08@32S 1@50S
+  photo card>c: s 1@8 .3@24F 1.12@46O 1@62S
+  lines card>l: sx 1@8 .15@26F 1.06@52O 1@66S; step 8
+  @fill all=0,1
+  all 9,1: r -7@14G 9@32S -6@50S 3@68S -1@82S
+id-badge-2 1040 card=1 clip=2 head=0 body=5 lines*=3,4 | Người trên thẻ gật đầu, thẻ được giật lên quẹt qua máy
+  card t: ty .5@12G -.7@28O 1@44F -.3@60O 0@76S
+  clip b: sy .9@12G 1.12@28O .82@44F 1.04@60O 1@76S
+  head card>c: ty 0@44 .8@54O -.3@68S 0@82S
+  body card>b: sy 1@44 .78@54O 1.06@68S 1@82S
+  lines card>l: sx 1@40 .5@50O 1.08@66O 1@80S; step 6
+  @fill all=0,1
+  all 9,1: ty .5@12G -.7@28O .4@44F 0@60O; sy .94@12G 1.03@28O .9@46F 1.03@62O 1@78S
+interview 1080 bubble=0 left=1,2 right=3,4 | Người hỏi nhoài tới, bong bóng phồng lên, người đáp gật lại
+  left bl: r -4@12G 7@28O 4@44 0@60G; tx 0@12 .3@28 0@60
+  bubble b: s .7@14G 1.12@34O .96@50S 1.06@64O 1@80S; r 0@14 -6@34O 5@60S 0@78S
+  right br: r 0@34 3@44G -8@60O -4@72 0@88G; tx 0@44 -.3@60 0@88
+membership 1040 card=1 slot=2 head=0 body=3 | Thẻ hội viên lật phăng một vòng cho xem mặt sau rồi quay lại
+  card c: flip 14 60
+  slot card>c: theo
+  head card>c: ty 0@62 -.5@72O 0@84F
+  body card>b: sy 1@60 .86@68O 1.05@80S 1@92S
+msg-bubble-user 1020 bubble=0 head=1 body=2 | Người ngẩng đầu nói, bong bóng thổi phồng ra từ khoé miệng
+  bubble bl: s 1@6 .2@22F 1.1@46O .96@62S 1@78S; r 0@6 -14@22F 5@46O 0@64S
+  head c: ty .5@16G -.6@36O 0@56S; tx 0@16 .5@36O 0@56S
+  body b: sy .85@16G 1.1@36O 1@56S
+octagon-user 1000 oct=2 head=0 body=1 | Khung bát giác khựng xuống như biển dừng, người bên trong giật ngửa đầu
+  oct 9,9: s 1.03@14O .9@30F 1.02@46O 1@62S
+  head 9,14: r 0@26 -13@40O 7@58S -2@72S 0@84S
+  body b: sy 1@26 .8@36O 1.07@54O 1@72S
+people 1060 manh=0 man=1 womanh=2 woman=3 | Hai người nhún chào nhau, người trước người sau nối nhịp
+  man b: sy .9@14G 1.03@28O 1@44; r 0@10 5@28O 0@48S
+  manh man>c: ty .3@14 .2@28 0@44S; tx 0@14 .3@30O 0@48S
+  woman b: sy 1@28 .9@40G 1.03@54O 1@70S; r 0@34 -5@54O 0@76S
+  womanh woman>c: ty 0@28 .3@40 0@56S; tx 0@36 -.3@56O 0@76S
+people-2 1040 one=0,1,2,3 two=4,5 | Hai anh bạn huých vai nhau một cái rồi bật nghiêng ra
+  one b: r -5@16G 5@32F -7@48O 2@66S 0@82S; tx -.2@16 .3@32F -.2@48O 0@68S
+  two b: r 5@16G -5@32F 7@48O -2@66S 0@82S; tx .2@16 -.3@32F .2@48O 0@68S
+people-3 1080 headl=1 dressl=2 headr=0 dressr=3 | Hai cô xoay váy lần lượt, tà váy xoè ra rồi rủ xuống
+  dressl t: sx .8@14G 1.18@32O .94@48S 1@64S; sy 1.02@14 .96@32O 1@50S
+  headl c: ty .3@14 -.3@32O 0@50S; tx -.3@18 .3@34S 0@52S
+  dressr t: sx 1@16 .8@30G 1.18@48O .94@64S 1@80S; sy 1@30 .96@48O 1@66S
+  headr c: ty 0@16 .3@30 -.3@48O 0@66S; tx 0@20 .3@34S -.3@50S 0@68S
+people-alert 1060 lh=0 lb=1 rh=2 rb=3 tri=4 bang=5 dot=6 | Biển báo bật lên giữa hai người, cả hai giật mình ngả ra
+  tri b: s .7@16G 1.14@34O .97@50S 1@66S
+  bang tri>b: sy .5@18G 1.25@38O 1@56S
+  dot tri>c: ty 0@20 -.5@38O 0@52F
+  lh 5,9: ty 0@26 -.5@40O 0@62S; tx 0@26 -.8@40O -.6@52 0@74G
+  lb br: r 0@26 -8@40O -6@52 0@74G
+  rh 13,9: ty 0@26 -.5@40O 0@62S; tx 0@26 .8@40O .6@52 0@74G
+  rb bl: r 0@26 8@40O 6@52 0@74G
+people-roof 1040 lh=0 lb=1 rh=2 rb=3 roof=4 | Mái nhà nhấc lên cho hai người chui vào rồi úp xuống che
+  roof c: ty .6@14G -1@32O -.8@46 .5@60F 0@78S; r 0@14 -4@32O -3@46 0@60F
+  lh c: ty 0@18 -.5@34O 0@56F .5@66O 0@82S
+  lb b: sy .95@14 1.06@34O 1@58 .88@66O 1@84S
+  rh c: ty 0@22 -.5@40O 0@58F .5@68O 0@84S
+  rb b: sy .95@16 1.06@40O 1@58 .88@68O 1@86S
+people-roof-2 1060 lh=0 lb=4 rh=1 rb=3 roof=2 chimney=5 | Hai người bên nhau tựa đầu, ống khói nhún nhả khói ấm
+  roof c: sy 1@20 .92@36G 1.02@56O 1@74S; ty 0@20 .3@36G 0@56O
+  chimney b: sy .6@16G 1.35@34O .8@48S 1.15@62O 1@78S
+  lh c: tx -.3@14G .9@38S .8@54 0@76G; ty 0@14 .3@38 0@76G
+  lb b: k 2@14G -6@38S -5@54 0@76G
+  rh c: tx .3@14G -.9@38S -.8@54 0@76G; ty 0@14 .3@38 0@76G
+  rb b: k -2@14G 6@38S 5@54 0@76G
+person 980 head=0 body=1 | Người đứng nhún gối rồi nhảy tại chỗ, đầu nảy lên muộn hơn
+  body b: ty 0@16 -1.3@34O 0@50F; sy .84@16G 1.05@30O 1@50 .9@58O 1@76S; sx 1.05@16G .97@30O 1@50 1.04@58O 1@76S
+  head c: ty 1.7@18G -2@36O .3@52F 1@60O 0@78S
+person-arrow-down 1000 head=0 body=1 arrow=2,3 | Mũi tên rơi xuống, người bên cạnh khuỵu gối thấp theo
+  arrow t: ty -.8@18G 1.3@38F 1@50 0@72G; sy .8@18G 1.1@36 .95@48O 1@66S
+  body b: sy 1.02@18G .78@44O .82@54 1.02@74G 1@88S; sx 1@20 1.05@44O 1@74G
+  head c: ty -.2@18G 2.2@46O 1.9@56 -.2@74G 0@88S
+person-arrow-up 1000 head=0 body=1 arrow=2,3 | Mũi tên phóng lên, người kiễng chân vươn cao theo
+  arrow b: ty .9@20G -1.3@40F -1@52 0@72G; sy .75@20G 1.12@38F 1@54
+  body b: sy .88@20G 1.1@44O 1.08@56 .97@74G 1@88S; sx 1.03@20G .95@44O 1@74G
+  head c: ty 1.2@20G -1.1@44O -.9@56 .3@74G 0@88S
+person-dress 1040 head=0 body=1 | Cô gái nhún chào, váy xoè lắc sang hai bên
+  body 9,6.5: r -7@16G 8@36S -5@54S 2@70S 0@84S; sx .92@16 1.08@36S .97@54S 1@70S
+  head c: ty 0@16 .6@34G 0@56S; tx -.3@18 .5@38S -.2@56S 0@72S
+person-dress-arrow-down 1020 head=0 body=1 arrow=2,3 | Mũi tên kéo xuống, váy phồng chùng xuống đất như ngồi nhún
+  arrow t: sy .65@18O 1.14@38F .95@52O 1@68S; ty 0@18 .8@38F 0@60G
+  body b: sy 1.02@18 .8@42O .84@54 1.03@72G 1@88S; sx 1@22 1.12@44O 1.08@54 .98@72G 1@88S
+  head c: ty 2@44O 1.6@54 -.3@72G 0@88S
+person-dress-arrow-up 1020 head=0 body=1 arrow=2,3 | Mũi tên vút lên, váy thắt gọn rồi tung ra khi đáp
+  arrow b: sy .65@20O 1.14@40F .96@54O 1@70S; ty 0@20 -.8@40F 0@62G
+  body b: sy .92@20G 1.06@42O 1@58F .93@66O 1@84S; sx 1.05@20G .88@42O 1@58F 1.1@66O 1@84S
+  head c: ty .7@20G -.8@42O 0@58F .6@66O 0@84S
+shield-user 1040 shield=2 head=0 body=1 | Người thụp xuống nấp sau khiên, khiên đỡ một cú rồi người nhô lên
+  shield c: s 1.03@14O 1@26 .9@36F 1.03@52O 1@68S
+  head c: ty -.4@10G 2.6@28F 2.6@44 -.7@62O 0@80S; s 1@10 .85@28F .85@44 1@62O
+  body b: sy 1.05@10G .5@28F .5@44 1.12@62O 1@80S
+side-profile 1020 head=0 eye=1 | Người nghiêng đầu chớp mắt, cúi nhìn xuống rồi ngẩng lên
+  head 8,17: r -4@14G 9@38O 7@52 -2@72G 0@88S
+  eye head>c: sy 1@30 .1@38F .1@44 1.3@54O 1@70S; sx 1@30 1.3@38F 1.3@44 1@54O
+  all 8,17: r -4@14G 9@38O 7@52 -2@72G 0@88S
+side-profile-2 1060 left=0,1 right=2,3 | Hai người giáp mặt gật chào nhau, người trái trước, người phải đáp
+  left bl: r -4@12G 8@28O -2@46S 0@60S
+  right br: r 0@30 4@40G -8@56O 2@74S 0@88S
+side-profile-connection 1100 arcout=1 arcmid=0 dot=2 left=3,4 right=5,6 | Sóng truyền phát ra lần lượt giữa hai người, đầu họ rung nhận tín hiệu
+  dot c: s .4@12F 1.6@26O 1@42S
+  arcmid 9,5: s 1@6 .3@18F 1.12@38O 1@54S
+  arcout 9,5: s 1@8 .4@22F 1.1@50O 1@66S
+  left bl: r 0@36 6@52O -2@70S 0@84S
+  right br: r 0@36 -6@52O 2@70S 0@84S
+side-profile-headphones 1080 head=2 cup=0 band=1 | Đầu lắc lư theo nhạc hai nhịp, chụp tai đập phồng
+  head 8,17: r -4@12G 7@26F -3@42O 7@56F -2@74S 0@88S
+  cup head>c: s .85@12G 1.18@26F .92@42O 1.18@56F .97@74S 1@88S
+  band head>b: sy .8@12 1.1@26F .9@42O 1.1@56F 1@74S
+  all 8,17: r -4@12G 7@26F -3@42O 7@56F -2@74S 0@88S
+side-profile-heart 1040 head=0 heart=1 | Trái tim trong đầu đập hai nhịp, cả đầu ngẩng lên mơ màng
+  heart c: s .8@14G 1.3@28O .95@42S 1.2@54O .97@72S 1@86S
+  head 8,17: r 2@14G -6@32O -5@56 1@74G 0@88S
+  all 8,17: r 2@14G -7@32O -5@56 1@74G 0@88S; s .95@14G 1.02@28O .97@42S 1.01@56O 1@74S
+side-profile-sparkle 1060 head=0 star=1 | Ý tưởng loé trong đầu, ngôi sao bùng xoay, đầu giật ngửa
+  star c: s .15@18F 1.35@36O .9@54S 1@70S; r -120@18F 0@38O
+  head 8,17: r 4@18G -8@38O 2@58S 0@74S
+  all 8,17: r 5@18G -9@38O 3@58S -1@74S 0@86S; sy .93@18G 1.02@38O 1@58S
+social-distancing 1060 lh=3 lb=4 rh=5 rb=6 arrowl=0 arrowr=1 bar=2 | Hai người bị mũi tên hai đầu đẩy giãn ra giữ khoảng cách
+  bar c: sx .5@22G 1.12@44O 1@62S
+  arrowl c: tx 2.2@22G -.5@44O 0@62S
+  arrowr c: tx -2.2@22G .5@44O 0@62S
+  lh c: tx 1.1@22G -.4@46O 0@66S
+  lb c: tx 1.1@22G -.4@46O 0@66S; r 0@22 -5@46O 0@68S
+  rh c: tx -1.1@22G .4@46O 0@66S
+  rb c: tx -1.1@22G .4@46O 0@66S; r 0@22 5@46O 0@68S
+square-user 1020 frame=2 head=0 body=1 | Người trong khung ngó nghiêng trái phải như tạo dáng chụp ảnh thẻ
+  head 9,13: r -14@20G 14@44S -4@64S 0@80S
+  body b: k 4@20G -5@44S 2@64S 0@80S
+  frame c: s .95@16G 1@32 1@56 .96@66F 1.01@78O 1@90S
+square-user-minus 980 frame=2 head=0 body=1 minus=3 | Dấu trừ quẹt ngang sang trái, người bị gạt lệch theo rồi đứng lại
+  minus r: tx .3@14G -2.2@34F -1.8@44 .2@62O 0@76S
+  head c: tx .3@14 0@24 -1.4@38O .5@58S 0@74S
+  body b: k 0@24 8@38O -3@58S 0@74S
+  frame bl: r 0@28 -4@40O 1@60S 0@76S
+square-user-plus 1020 frame=3 body=0 head=1 plus=2,4 | Dấu cộng bấm vào góc, người mới trồi từ đáy khung lên
+  plus c: s .75@12G 1.2@26O .95@42S 1@56S; r -20@12G 90@28O
+  head c: ty 0@10 3.4@24F 3.4@32 -.6@52O 0@70S; s 1@10 .6@24F .6@32 1.05@52O 1@70S
+  body b: sy 1@10 .25@24F .25@32 1.14@54O 1@72S
+  frame c: s 1@20 .95@30O 1@50S
+square-user-sparkle 1040 frame=1 body=0 star=2 | Ngôi sao thay đầu nảy lên khỏi vai, lật xoay rồi đậu xuống
+  star c: ty .7@14G -1.5@32O 0@50F .5@57O 0@72S; r 0@14 90@50O; s .88@14G 1.08@32O 1@50F
+  body b: sy .8@14G 1.12@32O 1@50 .82@57O 1@74S
+  frame b: sy 1@50 .96@58O 1@76S
+square-user-sparkle-2 1040 frame=2 head=0 body=1 star=3 | Sao ở góc quay chậm một góc vuông, người được chiếu sáng vươn lên
+  star c: r 14@14G -180@50G; s .85@14G 1.18@40O 1@60S
+  head c: ty .8@20G -.9@44O 0@64S; s 1@20 1.12@44O 1@64S
+  body b: sy .84@20G 1.16@44O 1@64S; sx 1.03@20 .96@44O 1@64S
+  frame c: s 1@30 1.02@44O 1@64S
+take-selfie 1060 head=0 body=1 tl=4 br=2 bl=3 plus=5,6 | Khung ngắm siết lại lấy nét, người nghiêng đầu tạo dáng, bấm máy loé lên
+  tl c: tx 1.5@24G 1.3@44 -.3@56O 0@72S; ty 1.5@24G 1.3@44 -.3@56O 0@72S
+  br c: tx -1.5@24G -1.3@44 .3@56O 0@72S; ty -1.5@24G -1.3@44 .3@56O 0@72S
+  bl c: tx 1.5@24G 1.3@44 -.3@56O 0@72S; ty -1.5@24G -1.3@44 .3@56O 0@72S
+  plus c: s 1@36 .7@46F 1.18@58O 1@74S; r 0@36 90@58O
+  head 9,14: r 0@14 15@36O 12@56 0@76G
+  body b: k 0@14 -5@36O -4@56 0@76G
+trainer 1060 head=0 torso=1 arml=3 armr=2,4 | Huấn luyện viên chống nạnh lắc hông khởi động hai bên, đầu giữ thăng bằng
+  torso b: k -9@20G 9@42S -5@62S 0@80S; sy .96@20 1@31 .96@42 1@53
+  arml torso>b: theo
+  armr torso>b: theo
+  head c: tx 1.9@20G -1.9@42S 1@62S 0@80S; ty .3@20 0@31 .3@42 0@53
+user 1000 head=0 body=1 | Đầu gật xuống chào rồi ngẩng lên, vai phồng khi đầu hạ
+  head 9,10: ty -.3@12G 1.7@32O 1.5@44 -.6@62O 0@80S; r -4@12 12@32O 9@44 -3@62O 0@80S
+  body b: sy 1.03@12G .82@34O .85@46 1.06@64O 1@82S; sx 1@12 1.05@34O 1.04@46 .98@64O 1@82S
+user-alert 1040 head=0 body=1 tri=2 bang=3 dot=4 | Biển cảnh báo rung bần bật, người quay đầu nhìn hoảng rồi thở phào
+  tri b: r -7@12S 8@22S -7@32S 6@42S -3@52S 0@64S; s 1.08@22O 1.05@42 1@64S
+  bang tri>c: theo
+  dot tri>c: s 1.4@22O .9@34 1.3@44O 1@62S
+  head c: tx 0@14 1@30O .8@48 -.2@66S 0@82S; ty 0@14 -.6@30O -.4@48 .4@66S 0@82S
+  body b: sy 1@14 1.07@30O 1.05@48 .94@66S 1@84S
+user-alien 1080 face=2 eyel=1 eyer=0 body=3 | Người ngoài hành tinh lơ lửng nghiêng đầu, hai mắt to phồng rồi chớp
+  face 9,10: r -8@22G 8@46S -4@66S 0@82S; ty -.4@22 .3@46 0@70
+  eyel face>c: s 1.25@24O 1.2@36 1@50S; sy 1@36 .15@44F 1@54O
+  eyer face>c: s 1.25@24O 1.2@36 1@50S; sy 1@36 .15@44F 1@54O
+  body b: sy .94@22G 1.05@46S .98@66S 1@82S; k 2@22G -3@46S 1@66S 0@82S
+user-arrow-left 980 head=0 body=2 arrow=1,3 | Mũi tên từ phải lao vào người, đầu và vai bị hất sang trái
+  arrow r: sx .7@18O 1.12@36F 1@52S; tx .1@18 -1.6@36F -1.2@48 0@70G
+  head c: tx 0@32 -1.6@44O .4@62S 0@78S
+  body b: k 0@32 8@44O -2@62S 0@78S
+user-arrow-right 980 head=0 body=3 arrow=1,2 | Người ngả ra sau lấy đà rồi rướn theo mũi tên phóng sang phải
+  arrow l: tx -1.8@22G .2@40F 0@56S; sx .7@22G 1.15@38F .96@50O 1@64S
+  head c: tx -1.1@22G 1.4@42O 1@52 0@72G
+  body b: k 6@22G -8@42O -5@52 0@72G
+user-ban 1020 head=0 body=3 ring=1 bar=2 | Biển cấm bật ra từ sau vai, người lắc đầu nguầy nguậy
+  ring c: s .3@18F 1.14@36O .96@50S 1@64S; r -90@18F 0@36O
+  bar ring>c: theo
+  head c: tx 0@28 -1.1@38S 1@50S -.8@62S .4@74S 0@86S
+  body b: sy 1@22 .92@38O 1@58S
+user-bookmark 1000 head=0 body=2 mark=1 | Dải đánh dấu rơi cắm xuống trước người, người ngó xuống nhìn
+  mark b: ty -2.6@22O 0@40F; sy .92@22O 1.06@36 .8@47O 1.04@62S 1@76S; sx 1@38 1.05@47O 1@64S
+  head c: tx 0@34 .7@50O .6@62 0@82G; ty 0@34 .9@50O .8@62 0@82G
+  body b: sy 1@34 .92@50O .93@62 1@82G
+user-bubble-check 1040 bubble=1 check=0 head=2 body=3 | Bong bóng thoại lắc nhẹ, dấu tích viết trong đó, người gật theo
+  bubble bl: r -6@14G 5@34O -3@52S 0@70S; s .92@14G 1.04@34O 1@52S
+  check bubble>c: draw 22 54
+  head c: ty 0@38 .9@52O -.3@68S 0@84S
+  body b: sy 1@38 .84@52O 1.04@68S 1@84S
+user-cap 1040 head=0 cap=1 body=2 | Vành mũ bị kéo sụp xuống che mắt rồi hất ngược lên
+  cap c: r -4@12G 14@30F 11@42 -13@60O 0@80S; ty 0@12 1.3@30F 1.1@42 -.6@60O 0@80S
+  head 9,10: r 0@14 7@32O 6@44 -6@62O 0@82S
+  body b: sy 1@14 .9@32O .92@44 1.04@62O 1@82S
+user-change 1100 oneh=2 oneb=3 twoh=0 twob=1 arrup=4,5 arrdown=6,7 | Hai người luân phiên thay ca, mũi tên cong đẩy người này lên, người kia xuống
+  arrup bl: r -14@14G 10@32O 0@50S; s .85@14G 1.06@32O 1@50S
+  oneh c: ty 0@20 -.6@34O .7@48F 0@64S
+  oneb b: sy 1@20 1.1@34O .8@48F 1@66S
+  arrdown tr: r 0@28 -14@40G 10@58O 0@76S; s 1@28 .85@40G 1.06@58O 1@76S
+  twoh c: ty 0@44 -.8@58O .7@72F 0@88S
+  twob b: sy 1@44 1.1@58O .8@72F 1@90S
+user-check 1000 head=0 body=1 mark=2 | Đầu gật liền hai cái, dấu tích xoay vào chốt ở cái thứ hai
+  head c: ty .9@16F -.3@28O 1.1@42F -.3@58O 0@74S
+  body b: sy .9@16F 1.02@28O .87@42F 1.04@58O 1@74S
+  mark c: r 0@22 -60@28G 0@44F; s 1@16 .75@28G .9@42 1.14@54O 1@70S
+user-clock 1100 head=0 body=1 clock=2 | Người ngoái xem đồng hồ, kim chạy một vòng, người sốt ruột nhổm lên
+  clock c: r 0@12 -14@22G 366@62S 360@74S; s 1@22 1.05@42 1@70
+  head c: tx 0@8 1.1@24G .9@44 -.2@64O 0@80S; ty 0@8 .7@24G .6@44 -.8@64O 0@80S
+  body b: sy 1@8 .93@24G .93@44 1.07@64O 1@82S
+user-cloud 1080 head=0 body=1 cloud=2 | Mây dập dềnh nổi lên hạ xuống, người ngửa mặt lim dim theo
+  cloud c: ty .3@12G -1.8@34S -.2@54S -.7@70S 0@86S; sx 1@12 1.06@34S .97@54S 1@70S
+  head c: ty 0@16 -.5@38S .2@58S 0@76S; tx 0@16 -.7@38S 0@64S
+  body b: k 0@16 4@38S -1@60S 0@78S
+user-construction-worker 1040 face=4 brim=0 ridge=1 dome=2 body=3 | Mũ bảo hộ bị gõ cộp cộp hai cái, đầu thụt vào vai
+  @fill mu=1 body=0
+  @fill-duo dome=0,3 face=1 body=2
+  mu 9,9: ty -.7@12O .7@22F -.4@36O .9@48F 0@68S; r -4@12 0@22F 5@36O 0@48F
+  dome c: ty -.7@12O .7@22F -.4@36O .9@48F 0@68S; r -4@12 0@22F 5@36O 0@48F
+  brim dome>c: theo
+  ridge dome>b: sy 1.2@12O .7@22F 1.1@36O .7@48F 1@68S
+  face c: ty 0@20 .7@28O 0@38S 0@46 1.1@54O 0@72S
+  body b: sy 1@20 .92@28O 1@38S 1@46 .83@54O 1.03@70S 1@84S
+user-contact 1040 card=0 clip=1 head=2 body=3 | Thẻ liên hệ rút lên khỏi kẹp rồi thả rơi, người trên thẻ nảy
+  card 9,1.5: ty .4@12G -.6@26O .3@42F 0@58S; sy .97@12 1@26 .94@44O 1.01@60S 1@74S
+  clip t: sy 1@12 1.5@26O .8@42F 1@58S
+  head card>c: ty 0@38 .8@48O -1@62O 0@76F
+  body card>b: sy 1@38 .7@48O 1.12@62O 1@78S
+user-crown 1040 face=0 crown=2 body=1 | Vương miện bay lên xoay nghiêng rồi đội phịch xuống, người oằn cổ
+  crown b: ty .4@12G -1.2@30O -1.1@40 .3@54F 0@70S; r 0@12 -12@30O -9@40 0@54F
+  face c: ty .3@12 -.2@30 0@52 .9@60O 0@78S
+  body b: sy .94@12G 1.03@30 1@52 .84@60O 1.03@76S 1@88S
+user-designer 1100 head=0 cap=1 body=2 laptop=3,4 sparkl=5 sparkr=6 dot=7 | Hoạ sĩ nghiêng mũ nồi vẽ trên máy, cảm hứng loé quanh đầu
+  head c: tx 0@10 .5@28S -.4@48S .3@64S 0@80S; ty 0@10 .5@28 .2@48 .4@64 0@80
+  cap head>c: r -6@16G 8@36S -5@56S 0@74S
+  body b: sy 1@16 .93@32S 1.03@52S 1@70S
+  laptop bl: k 0@16 -5@30O 3@48S 0@66S
+  sparkl c: s 1@8 .1@22F 1.3@42O 1@58S; r 0@8 -90@22F 0@42O
+  sparkr c: s 1@20 .1@34F 1.3@54O 1@70S; r 0@20 90@34F 0@54O
+  dot c: s 1@32 0@44F 1.5@62O 1@78S
+user-developer 1100 head=1 goggles=5,6,7 body=0 dot=2 laptop=3,4 bral=8 brar=9 | Lập trình viên đeo kính gõ máy, ngoặc nhọn bật ra hai bên theo nhịp phím
+  head c: ty .6@14F 0@24O .6@34F 0@44O .6@54F -.2@68O 0@82S
+  goggles head>c: tx 0@12 -.3@28S .4@50S 0@70S
+  body b: sy .93@14F 1@24O .93@34F 1@44O .93@54F 1@70S
+  laptop b: sy .92@17F 1@27O .92@37F 1@47O .92@57F 1@72S
+  bral r: s .4@14F 1.25@30O .85@44F 1.12@58O 1@74S
+  brar l: s .4@20F 1.25@36O .85@50F 1.12@64O 1@80S
+  dot c: s 1@30 0@42F 1.5@60O 1@76S
+user-dots 1060 head=0 body=4 dots*=2,1,3 | Ba chấm gõ nhịp chờ, người chống cằm lắc đầu chậm
+  dots c: s .35@12F 1.45@30O .9@46S 1@58S; step 13
+  head 9,12: r -9@24G 9@52S -3@72S 0@86S
+  body b: k 3@24G -3@52S 1@72S 0@86S
+user-feather 1100 head=0 body=2 quill=1 | Lông vũ phẩy qua cổ, người rụt đầu lại vì nhột
+  quill bl: r 14@16G -34@34S -8@46S -30@58S 0@80S
+  head c: ty 0@24 1.4@38O .8@48S 1.4@60O -.3@76O 0@90S; tx 0@24 -.7@38O -.3@48 -.7@60O 0@80S
+  body b: sy 1@24 1.1@38O 1.03@48S 1.1@60O .97@76S 1@90S
+user-focus 1040 head=0 body=1 tl=4 tr=5 bl=3 br=2 | Bốn góc ngắm xoay siết quanh mặt, khoá nét một cái tách
+  tl 9,9: r -22@20G 0@44G; s 1@8 .78@20G .8@46 1.03@58O 1@72S
+  tr 9,9: r -22@20G 0@44G; s 1@8 .78@20G .8@46 1.03@58O 1@72S
+  bl 9,9: r -22@20G 0@44G; s 1@8 .78@20G .8@46 1.03@58O 1@72S
+  br 9,9: r -22@20G 0@44G; s 1@8 .78@20G .8@46 1.03@58O 1@72S
+  head c: s 1@18 .86@32G .88@46 1.12@58O 1@74S
+  body b: s 1@18 .92@32G .94@46 1.05@58O 1@74S
+user-gallery 1060 head=0 body=4 dotsa=1,3 dotsb=2,5 | Bốn ô trong bộ sưu tập xoay đổi chỗ, người đưa mắt nhìn
+  dotsa 13.5,13.5: r -20@16G 180@48G; s .8@16G 1.04@48O 1@64S
+  dotsb 13.5,13.5: r -20@16G 180@48G; s .8@16G 1.04@48O 1@64S
+  head c: tx 0@14 1@34G .7@50 0@70S; ty 0@14 .6@34G 0@60S
+  body b: k 0@14 -4@36G 0@66S
+user-globe 1080 globe=3 mer=2 equa=4 head=0 body=1 | Quả địa cầu quay, đường kinh tuyến lướt qua, người ngước nhìn
+  globe c: r -12@14G 12@44S -4@66S 0@82S
+  mer globe>c: sx 1.2@14G -1@38S 1.15@60S 1@74S
+  equa globe>c: k 0@14 10@38S -6@58S 0@74S
+  head c: tx 0@16 .6@36O .5@54 0@76S; ty 0@16 -.6@36O -.5@54 0@76S
+  body b: sy .95@14 1.08@36O 1.06@54 1@76S
+user-group 1060 midh=0 midb=1 righth=2 rightb=3 lefth=4 leftb=5 | Hai người phía sau thò ra hai bên rồi nép lại, người giữa nhún
+  lefth c: tx 1.4@20G -.5@40O -.3@54 0@72S; ty .5@20G -.3@40O 0@60S
+  leftb br: tx 1.4@20G -.3@42O 0@72S; r 0@20 -5@42O -3@54 0@74S
+  righth c: tx -1.4@20G .5@40O .3@54 0@72S; ty .5@20G -.3@40O 0@60S
+  rightb bl: tx -1.4@20G .3@42O 0@72S; r 0@20 5@42O 3@54 0@74S
+  midb b: sy 1@36 .92@50G 1.04@66O 1@82S
+  midh c: ty 0@36 .8@50G -.4@66O 0@82S
+user-heart 1020 head=0 body=2 heart=1 | Trái tim nảy ra từ ngực, đập thình thịch, người e thẹn cúi đầu
+  heart c: tx -2.2@18G .2@38O 0@52; ty -1@18G 0@38O; s .4@18F 1.16@38O .96@50S 1.12@62O 1@78S
+  head 9,10: r 0@24 -10@44O -8@58 0@78G; ty 0@24 .7@44O .6@58 0@78G
+  body b: sy 1.05@18 .94@42O 1@64S
+user-history 1080 arrow=2 head=0 body=1 | Vòng mũi tên quay ngược một lượt, người bên trong ngoái lại nhìn
+  arrow 9,9: r 22@16G -366@58G -360@72S; s .96@16G .93@36 1@60
+  head c: tx .4@16G -1.2@40S -.8@54 .2@70S 0@84S
+  body b: k -2@16G 6@40S 4@54 -1@70S 0@84S
+user-key 1040 head=0 body=3 key=1,2,4 | Chìa khoá tung lên xoay một vòng rồi bắt gọn, người gật khẽ
+  key 11.6,14.6: ty .4@14G -1.6@34O 0@52F .5@59O 0@74S; r -8@14G 360@54L
+  head c: ty 0@14 -.6@34O 0@52F .7@60O 0@78S
+  body b: sy 1@50 .92@59O 1@78S
+user-laptop 1060 head=0 body=1 laptop=2,3 | Màn hình máy tính gập xuống rồi bật mở, người rướn vào xem
+  laptop b: sy 1.03@12G .35@30F .4@40 1.1@56O 1@72S; k 0@12 6@30F 5@40 -4@56O 0@72S
+  head c: tx -.4@14 -.4@38 1.1@58O .8@68 0@86G; ty -.3@14 -.3@38 .8@58O .6@68 0@86G
+  body b: k 2@14 2@38 -5@58O 0@84G
+user-laptop-sparkle 1080 head=0 body=1 laptop=2,3 sparkl=4 sparkr=5 dot=6 | Gõ một phím, máy loé sáng, tia sao bắn ra hai bên đầu
+  laptop b: sy .82@16F 1.06@30O 1@46S; tx 0@16 .2@20 0@26
+  sparkl c: tx 1.6@18F -.2@40O 0@56S; ty 1.4@18F 0@40O; s .1@18F 1.25@40O 1@58S; r 0@18 90@42O
+  sparkr c: tx -1.2@24F .1@46O 0@62S; ty 2.4@24F 0@46O; s .1@24F 1.25@46O 1@64S; r 0@24 -90@48O
+  dot c: ty 2@28F -.4@54O 0@70S; s .1@28F 1.5@54O 1@70S
+  head c: ty .7@16F -.6@34O 0@54S
+  body b: sy .92@16F 1.05@34O 1@54S
+user-link 1040 head=0 body=3 left=1 right=2 pin=4 | Mắt xích gài vào cạnh người, kéo thử một cái làm người nghiêng theo
+  left r: tx .9@16F .9@22 -.4@40O 0@58S; sx .8@16F 1.08@40O 1@58S
+  right l: tx -.9@16F -.9@22 .5@40O 0@58S; sx .8@16F 1.08@40O 1@58S
+  pin c: sx .4@16F .4@22 1.4@40O 1@58S
+  head c: tx 0@32 1.2@50O -.4@66S 0@82S
+  body b: k 0@32 -7@50O 3@66S 0@82S
+user-list 1040 head=0 body=1 lines*=2,3,4 | Người điểm danh, từng dòng vụt ra từ vai lần lượt, đầu ngước dần
+  lines l: tx -1.4@16F .3@38O 0@52S; sx .1@16F 1.05@38O 1@52S; step 10
+  head c: ty .9@16G -.6@50S 0@72S; tx 0@16 .4@50S 0@72S
+  body b: sy .87@16G 1.05@50S 1@72S
+user-lock 1040 head=0 body=3 lock=1 shackle=2 | Ổ khoá bập càng vào hai lần mới ăn, người thở phào hạ vai
+  shackle br: ty 0@8 -1.8@20O .2@30F -1.6@42O .3@54F 0@68S; r 0@8 20@20O 0@30F 14@42O 0@54F
+  lock b: sy 1@8 1.06@20O 1@28 .86@34O 1.05@42 1@53 .78@60O 1.03@74S 1@86S
+  head c: ty -.5@20O -.2@42 -.5@50 1@64O 0@82S
+  body b: sy 1.05@20O 1.03@50 .9@64O 1@84S
+user-long-hair 1060 earl=0 earr=1 face=2 body=3 bang=4 | Cô gái lắc đầu, hai đuôi tóc văng sang trễ hơn
+  face 9,11: r -8@16G 11@34S -7@52S 3@70S 0@84S
+  bang face>c: theo
+  earl 4,9: r 0@10 28@26S -34@44S 20@62S -8@78S 0@90S
+  earr 14,9: r 0@10 28@26S -34@44S 20@62S -8@78S 0@90S
+  body b: sy 1@18 .95@34S 1.02@52S 1@70S
+user-long-hair-2 1040 ear=0 face=1 bang=2 body=3 | Cô gái hất tóc sang bên, đuôi tóc quất theo trễ hơn
+  face 9,11: r 5@14G -14@34O -11@46 3@66G 0@82S
+  bang face>9,2.8: k 0@18 14@38O -5@56S 0@72S
+  ear 14.2,9.2: r 0@24 70@40O -34@58S 14@74S 0@88S
+  body b: k 0@18 -3@36O 1@66S 0@82S
+user-long-hair-3 1080 face=0 bang=1 body=2 hairl=3 hairr=4 | Hai lọn tóc dài tung ra hai bên khi người nhún, rồi rủ xuống
+  face c: ty .6@16G -.7@34O 0@50F .4@58O 0@74S
+  bang face>c: theo
+  hairl face>t: r -4@16G 30@36O -9@54F 5@70S 0@86S; sy 1@50 1.08@56O 1@72S
+  hairr face>t: r 4@16G -30@36O 9@54F -5@70S 0@86S; sy 1@50 1.08@56O 1@72S
+  body b: sy .86@16G 1.08@34O .94@54F 1@74S
+user-long-hair-4 1040 face=0 bang=1 body=2 bunl=3 bunr=4 | Hai búi tóc nảy tưng tưng trên đầu như lò xo
+  face c: ty .8@16G -.5@32O .6@48F 0@64S
+  bang face>c: theo
+  bunl 5,3.4: ty 1.2@18G -.4@36O 1.4@50F -.3@64S 0@80S; tx .4@18G -.8@36O .3@52F 0@68S; s .85@18 1.15@36O .9@50F 1@68S
+  bunr 13,3.4: ty 1.2@22G -.4@40O 1.4@54F -.3@68S 0@84S; tx -.4@22G .8@40O -.3@56F 0@72S; s .85@22 1.15@40O .9@54F 1@72S
+  body b: sy .9@16G 1.04@32O .92@48F 1@66S
+user-long-hair-badge 1060 ear=0 face=1 bang=2 body=3 badge=4 | Cô nhân viên cúi chào khách, đuôi tóc đung đưa, bảng tên loé lên
+  face 9,11: ty 0@12 1.2@32O 1@46 -.3@64O 0@80S; r 0@12 8@32O 6@46 -2@64O 0@80S
+  bang face>c: theo
+  ear 14.2,9.2: r 0@16 -30@36O 24@56S -10@72S 0@86S; ty 0@12 1@32O 0@64O
+  body b: sy .86@32O .9@46 1.04@64O 1@80S
+  badge c: sx 1@34 .2@46F 1.3@62O 1@78S; ty 0@12 .4@32O 0@62O
+user-long-hair-shirt 1040 ear=0 face=1 bang=2 body=3 collar=4 | Cô gái hếch cằm chỉnh cổ áo, cổ áo giật xuống ngay ngắn
+  face 9,11: r 0@22 -10@38O -8@52 2@68G 0@84S; ty 0@22 -.4@38O 0@68G
+  bang face>c: theo
+  collar t: sy .7@14G 1.3@34O .9@50S 1@66S; k -10@14G 8@34O 0@50S
+  ear 14.2,9.2: r 0@24 26@42O -18@60S 7@76S 0@88S
+  body b: sy 1.04@14G .92@34O 1.02@52S 1@68S
+user-mandalorian 1040 antenna=0 body=1 helmet=2 visor=3 slit=4 | Chiến binh xoay mũ giáp quét nhìn, ăng ten bật dựng lên
+  helmet 9,11: r 0@8 -8@24O -8@34 10@52G 9@62 0@80G
+  visor helmet>c: theo
+  slit helmet>c: tx 0@8 -1@24O -1@34 1.2@52G 1@62 0@80G
+  antenna helmet>b: sy 1@6 .4@20F .4@30 1.15@44O 1@58S
+  body b: k 0@8 2@24O 2@34 -3@52G 0@80G; sy 1@34 .95@50 1@66S
+user-minus 980 head=0 body=2 minus=1 | Dấu trừ đẩy sang trái, người co mình thấp dần rồi đứng dậy
+  minus r: sx 1@8 .45@20G 1.4@38O 1.3@48 1@66G
+  head c: ty 0@24 2.4@42O 2.1@52 -.4@70O 0@86S; s 1@24 .88@42O .9@52 1@70O
+  body b: sy 1@24 .72@42O .76@52 1.04@70O 1@86S; sx 1@24 1.03@42O 1@70O
+user-msg 1040 head=0 body=2 bubble=1 | Bong bóng tin nhắn bật ra hai nấc, người ngả đầu lắng nghe
+  bubble bl: s 1@6 .3@20F .85@34O .78@42 1.14@54O 1@70S; r 0@6 12@20F -6@36O 4@54O 0@70S
+  head c: tx 0@22 .9@40O .7@60 0@80G; ty 0@22 .5@40O .4@60 0@80G
+  body b: k 0@22 -4@40O -3@60 0@80G
+user-music 1080 head=0 body=3 note=1,2 | Người đung đưa theo nhạc trái phải, nốt nhạc nảy ngược nhịp
+  head 9,16: r -9@18G 9@36S -7@54S 4@72S 0@88S
+  body b: k 5@18G -5@36S 4@54S -2@72S 0@88S
+  note b: ty 0@12 -1.2@27O 0@36F -1.2@45O 0@54F -.5@63O 0@72F; r 0@10 10@27 -8@45 5@63 0@78
+user-pen 1080 head=0 body=1 pen=2 | Bút phác một nét cong dọc vai rồi chấm một cái, người nín thở ngồi mẫu
+  pen bl: tx .2@10G -2.4@26G -2.8@38S .3@58S 0@74S; ty -.3@10 -2@26G -.8@38S .2@58S -.7@66O 0@76F; r 5@10 -8@26G 6@44S 0@66S
+  head c: ty 0@16 -.7@30G -.6@54 .4@72O 0@88S; s 1@16 1.05@30G 1.05@54 1@72O
+  body b: sy 1@16 1.07@30G 1.06@54 .95@72O 1@88S
+user-phone 1040 head=0 body=1 phone=2,3 | Điện thoại rung bần bật rồi được nhấc lên áp gần tai
+  phone c: r -9@8S 9@16S -9@24S 8@32S -20@48G -16@60 2@78G 0@90S; tx 0@32 -.7@48G -.6@60 0@78G; ty 0@32 -1.8@48G -1.6@60 0@78G
+  head c: tx 0@32 1.1@50G .9@62 0@80G; ty 0@32 .8@50G .7@62 0@80G
+  body b: sy 1@32 1.05@50G 1@80G
+user-pin 1020 head=0 body=3 pin=2 eye=1 | Ghim bản đồ rơi cắm xuống cạnh người, lún rồi rung đứng
+  pin b: ty -2.4@22O .1@40F 0@50; sy 1@22 1.08@38 .82@47O 1.05@62S 1@76S; r 0@40 7@52S -4@64S 0@78S
+  eye pin>c: s 1@40 .6@47O 1.35@60O 1@76S
+  head c: ty 0@38 -1@50O 0@64F .3@70 0@82S
+  body b: sy 1@38 1.05@50O .95@66F 1@82S
+user-plus 1000 head=0 body=3 plus=1,2 | Dấu cộng lăn từ người ra tới góc, người nhổm lên chào thành viên mới
+  plus c: tx -2.4@16F .2@42O 0@56S; r -180@16F 0@42O; s .3@16F 1.1@42O 1@56S
+  head c: ty .9@16G -.8@44O .2@62S 0@78S
+  body b: sy .88@16G 1.07@44O .98@62S 1@78S
+user-position 1040 head=0 body=1 ring=2 | Người nhảy lên rồi đáp đúng tâm, vòng vị trí toả rộng
+  body b: ty .3@14 -1.2@32O 0@48F; sy .85@16G 1.06@30O 1@48 .88@55O 1.02@70S 1@84S
+  head c: ty 1.4@16G -1.6@34O .1@48F 1@56O -.2@70S 0@84S
+  ring c: s 1.02@14G .72@32O .75@46 1.1@62O 1@80S
+user-refresh 1080 head=0 body=3 ring=1,2 | Mũi tên vòng quay từng nửa vòng, người lật xoay như đổi tài khoản
+  ring 13.5,13.95: r -24@12G 180@34O 180@42 372@62O 360@74S
+  head c: sx 1@12 .1@32F 1.08@50O 1@64S
+  body 7.5,16: sx 1@14 .72@34F 1.03@54O 1@68S
+user-search 1080 head=0 body=3 lens=1 handle=2 | Kính lúp rê lên mặt người, soi kỹ, đầu phồng to dưới kính
+  lens c: tx -2.4@26G -2.2@44 .2@66G 0@80S; ty -4.6@26G -4.2@44 .3@66G 0@80S; s 1@12 1.1@30 1.1@44 1@66G
+  handle lens>c: theo
+  head c: s 1@22 1.16@36O 1.13@46 .97@64S 1@78S
+  body b: sy 1@22 .96@36O 1@60S
+user-settings 1080 head=0 body=9 gear=1-8,10 | Bánh răng quay đều kéo theo đầu người lắc lư như bị lên dây cót
+  gear 13.75,13.75: r -14@12G 225@66S 225@74; s .92@12G 1@30
+  head c: tx 0@12 -.8@24S .8@38S -.8@52S .4@66S 0@80S; ty 0@12 .3@24S 0@38S .3@52S 0@66S
+  body b: sy 1@12 .95@24S 1@38S .95@52S 1@66S
+user-shield 1020 head=0 body=2 shield=1,3 | Khiên vung ra trước ngực chặn đòn, người nép đầu ra sau khiên
+  shield b: r -14@16G 6@32O -2@48S 0@64S; tx 0@8 .3@16 -1.6@32O -1.5@46 0@68G; s .95@16G 1.1@32O 1.08@46 1@68G
+  head c: ty 0@20 1.1@34O 1@48 -.3@68O 0@84S; tx 0@20 .6@34O .5@48 0@68G
+  body b: sy 1@20 .88@34O .9@48 1.03@68O 1@84S
+user-short-hair 1020 face=0 bang=1 body=2 | Chàng trai hất đầu ra sau, tóc mái tung lên rồi rũ xuống trán
+  face 9,11: r 6@16G -13@36O -4@54S 0@70S; ty .4@16G -.3@36O 0@54
+  bang face>t: sy 1.08@16G .6@36O 1.18@54F .95@68S 1@82S
+  body b: sy .94@16G 1.04@36O 1@56S
+user-short-hair-2 1040 face=0 bang=1 body=2 | Chàng trai vuốt mái lệch sang phải một đường, nghiêng đầu tự tin
+  bang 6,4.5: k 12@18G -16@40G -4@58S 0@74S; sx .9@18G 1.05@40G 1@58S
+  face 9,11: r -4@18G 10@42G 8@56 0@78G
+  body b: k 2@18G -3@42G 0@78G
+user-short-hair-3 1040 face=0 bang=2 body=1 | Mái tóc vuông bị ấn bẹp xuống trán rồi bật phồng như bọt biển
+  bang b: sy 1.05@12G .62@30F .66@42 1.12@58O .96@72S 1@86S; sx .98@12 1.06@30F 1.05@42 .97@58O 1@72S
+  face c: ty 0@20 .7@32F .6@42 -.2@60O 0@76S
+  body b: sy 1@22 .9@34F .92@44 1.03@62O 1@78S
+user-short-hair-4 1000 bang=0 face=1 body=2 | Người lắc đầu nguầy nguậy hai cái dứt khoát, vai đứng vững
+  face c: tx -.9@16G 1.1@30S -.9@44S .5@58S 0@72S; r -5@16G 6@30S -5@44S 3@58S 0@72S
+  bang face>c: tx .3@20 -.4@34S .3@48S -.2@62S 0@76S
+  body b: sy 1@14 .96@30S 1@44S .97@58S 1@74S
+user-short-hair-5 1060 face=0,2 quiff=3 body=1 | Mái tóc bồng bị gió thổi tạt ngược rồi đổ sóng trở về
+  quiff br: r 6@14G -16@34O -12@48 7@64S -2@78S 0@90S; sy .9@14G 1.08@34O 1.05@48 .95@64S 1@80S
+  face 9,11: r 2@14G -5@36O -4@50 1@68S 0@84S
+  body b: k 0@16 3@38O 2@50 0@72S
+user-short-hair-badge 1040 face=0 bang=1 body=2 badge=3 | Nhân viên ưỡn ngực, bảng tên lật xoay khoe ra rồi cài lại
+  body b: sy .92@16G 1.12@36O 1.1@50 .98@66S 1@80S
+  badge c: ty .2@16 -.6@36O -.5@50 0@66S; sx 1@14 -1@36S 1@56S; sy 1@16 1.2@36 1@56
+  face c: ty .4@16G -.6@36O -.5@50 0@68S; r -2@16 5@40O 0@66S
+  bang face>c: theo
+user-short-hair-shirt 1040 face=0 bang=1 body=2 collar=3 | Người vặn cổ cho đỡ chật, cổ áo xoay qua lại rồi chỉnh thẳng
+  face 9,12: r 8@16G -10@34S 6@52S -2@70S 0@84S
+  bang face>c: theo
+  collar t: r 0@10 -18@24G 20@42S -10@58S 0@74S; sy 1@10 1.12@42S 1@66S
+  body b: sx .97@16G 1.02@34S .99@52S 1@70S; sy 1.03@16 .96@34 1@52
+user-sparkle 1040 head=0 body=1 star=2 | Sao lấp lánh xoay phóng lên, người tròn mắt ngẩng nhìn rồi hạ
+  star c: r -20@14G 90@34O 90@44 180@62O; s .7@14G 1.2@34O .8@46S 1.1@62O 1@78S
+  head c: ty .5@14G -.7@36O -.3@48 -.6@64O 0@82S; s 1@14 1.06@36O 1@50S 1.04@64O 1@82S
+  body b: sy .95@14G 1.05@36O 1@50S 1.03@64O 1@82S
+user-star 1040 head=0 body=2 star=1 | Ngôi sao tung lên cao quay một vòng cánh rồi rơi gắn vào ngực người
+  star sao: ty .5@14G -3@34O 0@54F; r 8@14G -144@54L; s 1@14 1.12@34O 1@54F .88@60O 1.03@72S 1@84S
+  head c: ty 0@16 -.7@34O .6@58F 0@76S; tx 0@16 .5@34O 0@58F
+  body b: sy 1@52 .88@60O 1.02@74S 1@86S
+user-update 1040 head=0 body=1 dot=2 | Chấm trạng thái phập phồng hai nhịp báo mới, người quay lại
+  dot c: s .55@12F 1.5@28O .9@42S 1.32@56O .97@74S 1@88S
+  head c: tx 0@22 .8@38O .6@56 0@76G; ty 0@22 .4@38O 0@70G
+  body b: sy 1@20 .95@34O 1@48S .97@60O 1@78S
+user-voice 1060 head=0 near=1 far=2 body=3 | Người hô to, đầu giật tới, hai làn sóng âm lan ra lần lượt
+  head c: tx -.8@14G .9@28O -.2@46S .5@60O 0@78S; s .96@14G 1.06@28O 1@46S
+  near 7.75,9: s 1@6 .5@20F 1.1@36O 1@50S
+  far 7.75,9: s 1@8 .4@24F 1.1@46O 1@62S
+  body b: sy 1.06@14G .92@30O 1.02@48S .97@62O 1@80S
+user-voice-2 1060 head=0 right=1 left=2 body=3 | Âm thanh vang hai bên tai, hai sóng rung đối xứng, đầu lắc nhẹ giữa
+  left r: sx .5@14G 1.3@28O .7@42S 1.18@56O 1@74S; sy .7@14G 1.1@28O .85@42S 1.05@56O 1@74S
+  right l: sx .5@14G 1.3@28O .7@42S 1.18@56O 1@74S; sy .7@14G 1.1@28O .85@42S 1.05@56O 1@74S
+  head c: s 1.06@14G .92@28O 1.05@42S .96@56O 1@74S
+  body b: sy 1.03@14G .93@28O 1.02@42S .97@56O 1@74S
+user-xmark 1000 head=0 body=2 slasha=1 slashb=3 | Dấu X gạch chéo hai nhát, người bật ngửa ra sau rồi lắc đầu
+  slasha c: draw 12 32
+  slashb c: draw 20 50
+  head 9,16: r 0@20 -7@30O -4@40 -13@52O 3@70S 0@86S
+  body b: k 0@20 3@30O 2@40 6@52O -1@70S 0@86S
+  @fill cross=0 body=1 head=2
+  @fill-duo cross=0 body=1 head=2
+  cross 14,14: s 1.1@14O .72@28F .95@38O .75@50F 1.1@64O 1@80S; r 12@14O -16@28F 0@38O 16@50F 0@66S
+users 1040 fh=0 fb=1 bh=2 bb=3 | Người sau nhoài sang nói nhỏ, người trước nghiêng đầu nghe
+  bh 13,9: r 5@14G -14@36O -11@52 2@70G 0@86S
+  bb b: k -2@14G 6@36O 5@52 0@72G
+  fh 6.5,9: r 0@24 12@42O 10@54 -2@72G 0@88S
+  fb b: sy 1@24 .9@42O .92@54 1.02@72G 1@88S
+users-2 1040 fb=0 bh=1 fh=2 bb=3 | Người phía sau thò ra sau lưng bạn ngó rồi thụt lại nấp
+  bh c: tx -2.4@22G .4@42O .3@56 0@72S
+  bb c: tx -2.2@24G .4@44O .3@56 0@74S
+  fh c: ty 0@20 .6@34O -.3@50S 0@68S
+  fb b: sy 1@20 .92@34O 1.03@50S 1@68S
+users-3 1040 fh=0 fb=1 bb=2 bh=3 | Người trước nhún lên, người sau bắt nhịp nhún theo nửa phách
+  fh c: ty .7@12G -.9@26O .5@42F 0@58S
+  fb b: sy .86@12G 1.07@26O .92@42F 1@60S
+  bh c: ty 0@18 .7@32G -.9@46O .5@62F 0@78S
+  bb b: sy 1@18 .86@32G 1.07@46O .92@62F 1@80S
+users-4 1040 fh=0 fb=1 bh=2 bb=3 | Hai người chụm đầu bàn chuyện rồi cùng ngả ra cười
+  fh c: tx -.3@14G 1@32G .8@44 -1@60O 0@80S; ty 0@14 .3@32 .3@44 -.4@60O 0@80S
+  bh c: tx .3@14G -1@32G -.8@44 .9@60O 0@80S; ty 0@14 .3@32 .3@44 -.4@60O 0@80S
+  fb b: k 2@14G -5@32G -4@44 4@60O 0@80S
+  bb b: k -2@14G 5@32G 4@44 -4@60O 0@80S
+users-5 1060 ch=0 cb=3 ah=1 ab=2 | Đứa nhỏ nhảy với lên, người lớn cúi xuống đón
+  ch c: ty .7@14G -2@32O 0@48F .5@56O 0@72S
+  cb b: sy .8@14G 1.2@32O .9@50F 1@72S
+  ah 13,9: r 0@16 -20@36O -17@50 2@70G 0@86S; ty 0@16 .6@36O .5@50 0@70G
+  ab b: sy 1@16 .93@36O .94@50 1.02@70G 1@86S
+users-6 1060 mh=0 mb=1 rh=2 rb=3 lh=4 lb=5 | Trưởng nhóm bật nhảy hô, hai bên giơ người hưởng ứng lần lượt
+  mh c: ty .8@12G -1.3@28O .3@42F 0@58S
+  mb b: sy .84@12G 1.14@28O .93@42F 1@60S
+  lh c: ty 0@28 .6@36G -.7@50O 0@64F; tx 0@28 -.4@50O 0@68S
+  lb br: r 0@28 -9@50O 0@68S
+  rh c: ty 0@40 .6@48G -.7@62O 0@76F; tx 0@40 .4@62O 0@80S
+  rb bl: r 0@40 9@62O 0@80S
+users-bookmark 1020 fb=0 mark=1 fh=2 bh=3 | Dải đánh dấu xoay lật vào chỗ như cờ đuôi nheo, hai người nhìn theo
+  mark tl: k 14@18G -16@34S 8@50S -4@66S 0@82S; sy .8@18G 1.1@34S 1@50S
+  fh c: tx 0@16 .8@34O .6@50 0@70G; ty 0@16 .4@34O 0@70G
+  bh c: ty 0@20 .9@38O .7@52 0@72G
+  fb b: k 0@16 -4@34O -3@50 0@70G
+users-check 1020 fh=0 fb=1 mark=2 bh=3 | Hai người lần lượt gật đầu tán thành, dấu duyệt nở ra sau cùng
+  fh c: ty 1.1@16F -.3@30O 0@44S
+  fb b: sy .87@16F 1.03@30O 1@44S 1@56 .94@64O 1@80S
+  bh c: ty 0@16 1.1@32F -.3@46O 0@60S
+  mark c: s 1@10 .25@30F .25@38 1.18@56O .96@70S 1@84S; r 0@10 -50@30F -50@38 0@56O
+users-cloud 1080 fh=0 fb=1 cloud=2 bh=3 | Mây đẩy qua đẩy lại giữa hai người như bóng, ai chạm cũng dạt
+  cloud b: tx -1.8@22G .3@46S -.9@62S 0@80S; sy 1@14 .88@24 1.06@46S 1@62; sx 1@14 1.04@24 .98@46S 1@62
+  fh c: tx 0@14 -.9@28O .2@48S 0@66S
+  fb b: k 0@14 5@28O -1@48S 0@66S
+  bh c: ty 0@28 -.8@46O .2@64S 0@80S
+users-coin 1080 lh=0 lb=1 rb=2 rh=3 coin=4 slot=5 | Đồng xu tung lên lật mặt giữa hai người, cả hai ngước theo rồi cúi nhìn
+  coin c: ty .3@12G -2.6@34O 0@54F .3@62 0@74S; sy 1.04@12G .08@25S 1@36S .08@46S 1@56S
+  slot coin>c: theo
+  lh c: ty .4@14 -.4@36O .7@58F 0@76S; tx 0@16 .4@36O 0@60S
+  rh c: ty .4@14 -.4@36O .7@58F 0@76S; tx 0@16 -.4@36O 0@60S
+  lb b: sy 1@52 .93@60O 1@78S
+  rb b: sy 1@52 .93@60O 1@78S
+users-dots 1060 dots*=1,0,3 body=2 head=4 bh=5 | Ba chấm rơi xuống lần lượt như thêm người, hai người đếm theo
+  dots c: ty 0@6 -2.4@20O 0@38F -.6@46O 0@54F; s 1@6 .5@20O 1@38F; step 11
+  head c: ty 0@26 .7@40F 0@50O .7@62F 0@78S
+  bh c: ty 0@32 .6@46F 0@56O .6@68F 0@84S
+  body b: sy 1@26 .93@40F 1@50O .93@62F 1@80S
+users-flag 1080 pole=0 fb=1 flag=2 fh=3 bh=4 | Lá cờ phất phới trên cán, hai người ngẩng đầu chào cờ
+  pole b: r -4@16G 7@34S -4@52S 2@70S 0@86S
+  flag pole>l: k 12@20S -14@38S 9@56S -4@74S 0@88S; sx 1.04@20 .9@38S 1.03@56S 1@74S
+  fh c: ty .5@14G -.7@36O -.5@56 0@78G
+  bh c: ty 0@14 .4@22G -.7@44O -.5@60 0@82G
+  fb b: sy .94@14G 1.05@36O 1.03@56 1@78G
+users-heart 1060 fb=0 heart=1 fh=2 bh=3 | Trái tim lắc lư rồi nở to, hai người nghiêng đầu vào nhau
+  heart b: r -14@16G 12@32S -5@48S 0@64S; s .85@16G .95@32 1.16@50O .97@66S 1@80S
+  fh c: tx 0@22 1@44O .8@60 0@80G; ty 0@22 .2@44 0@80
+  bh c: tx 0@22 -1@44O -.8@60 0@80G
+  fb b: k 0@22 -4@44O -3@60 0@80G
+users-key 1040 key=1,2,4 fb=3 fh=0 bh=5 | Chìa khoá được chuyền từ người sau sang người trước rồi về chỗ
+  key c: tx .4@12G -2.4@34G -2@46 .2@66G 0@80S; ty 0@12 -1.8@24O 0@36F 0@48 -1.2@58O 0@70F; r 0@12 -16@24O 0@36F 0@48 10@58O 0@70F
+  fh c: ty 0@30 1@42O .8@50 0@70G
+  bh c: ty -.6@22O 0@40F 0@50 .7@70O 0@86S
+  fb b: sy 1@30 .9@42O .92@50 1@70G
+users-link 1040 fh=0 left=1 right=2 fb=3 pin=4 bh=5 | Hai mắt xích húc nhau cạch cạch, hai người cũng cụng đầu theo
+  left c: tx -.5@16G .6@30F -.4@44O .5@58F 0@74S
+  right c: tx .4@16G -.6@30F .3@44O -.5@58F 0@74S
+  pin c: sx 1.3@16G .4@30F 1.2@44O .5@58F 1@74S
+  fh c: tx -.6@18G .9@32F -.4@46O .6@60F 0@78S
+  bh c: tx .4@18G -.9@32F .3@46O -.6@60F 0@78S
+  fb b: k 3@18G -3@32F 1@46O -2@60F 0@78S
+users-lock 1040 lock=0 shackle=1 fh=2 bh=3 fb=4 | Càng khoá xoay mở hẳn sang bên rồi quật về sập, hai người giật mình
+  shackle br: ty -.9@16O -.9@44 .3@56F 0@70S; sx 1@16 -.55@32G -.55@42 1@54F
+  lock b: sy .94@14G 1@24 1@54 .84@61O 1.03@75S 1@88S
+  fh c: ty 0@54 -1@64O .2@78F 0@90S
+  bh c: ty 0@56 -1@66O .2@80F 0@92S
+  fb b: sy 1@54 1.06@64O .97@78F 1@90S
+users-minus 1000 minus=0 fh=1 bh=2 fb=3 | Dấu trừ quét qua, người phía sau bị rút khỏi nhóm rồi quay lại
+  minus c: sx .7@14G 1.12@28O 1@44S; tx .3@14G -.9@28O 0@48S
+  bh l: sx 1@20 .1@38F .1@50 1.15@66O 1@82S; tx 0@20 -1.6@38F -1.6@50 0@66O
+  fh c: tx 0@24 .7@40O .6@52 -.2@68O 0@84S
+  fb b: k 0@24 -3@40O -2@52 0@70O
+users-pin 1040 eye=0 pin=1 fh=2 bh=3 fb=4 | Ghim vị trí xoay một vòng quanh trục rồi cắm mũi, hai người dừng lại nhìn
+  pin b: sx .94@12G -1@30S 1.04@48S 1@60; ty -1@30O -.9@44 .2@56F 0@66S; sy 1@55 .85@61O 1@78S
+  eye pin>c: theo
+  fh c: ty 0@54 .9@64O 0@82S; tx 0@16 .5@34 .5@54 0@82S
+  bh c: ty 0@56 .8@66O 0@84S
+  fb b: sy 1@54 .92@64O 1@82S
+users-plus 1020 plus=0,1 fh=2 bh=3 fb=4 | Dấu cộng xoay vào, một người nữa lách ra từ phía sau nhóm
+  plus c: r -30@12G 180@40O; s .85@12G 1.12@36O 1@54S
+  bh c: tx -2.8@22G -2.8@32 .4@52O 0@68S; s 1@8 .8@22G .8@32 1@52O
+  fh c: tx 0@30 -.8@46O .2@64S 0@78S
+  fb b: k 0@30 3@46O -1@64S 0@78S
+users-search 1100 lens=0 handle=1 fh=2 bh=3 fb=4 | Kính lúp lướt vòng cung qua từng người để tìm, ai được soi thì nhổm lên
+  lens c: tx .3@10G -1.2@26G -4@44S -1@60S 0@78S; ty 0@10 -3.6@26G -2.6@44S .4@60S 0@78S
+  handle lens>c: theo
+  bh c: ty 0@16 -.8@28O 0@42S; s 1@16 1.12@28O 1@44S
+  fh c: ty 0@32 -.6@46O 0@62S; s 1@32 1.12@46O 1@64S
+  fb b: sy 1@32 1.05@46O 1@64S
+users-separation 1040 wall=0 lh=1 lb=2 rh=3 rb=4 | Vách ngăn dựng lên từ sàn, hai người bị tách giật ra hai bên
+  wall b: sy 1@6 .06@22F .06@28 1.06@44O 1@60S
+  lh c: tx 1.3@22G -.4@44O 0@62S; ty 0@22 -.4@40O 0@56F
+  lb c: tx 1.3@24G -.4@46O 0@64S
+  rh c: tx -1.3@22G .4@44O 0@62S; ty 0@22 -.4@40O 0@56F
+  rb c: tx -1.3@24G .4@46O 0@64S
+users-settings 1080 fh=0 gear=1-8,10 fb=9 bh=11 | Bánh răng lên cót ngược một nấc rồi bung quay vù, hai người gật nhịp máy
+  gear 14,13.3: r -45@20G -45@28 360@60O; s 1@8 .94@24 1.04@50O 1@68S
+  fh c: ty .7@20G .7@28 -.6@42O .3@56S 0@72S
+  bh c: ty -.5@20G -.5@28 .7@42O -.3@56S 0@72S
+  fb b: sy .92@20G .92@28 1.05@42O .98@56S 1@72S
+users-shaking-hands 1080 lh=0 lb=1 rb=2 rh=3 | Hai người chìa tay bắt rồi lắc lên lắc xuống hai nhịp
+  lb bl: tx 0@6 .4@20G .4@60 0@78G; r 0@16 -5@30S 4@42S -4@54S 2@66S 0@80S
+  rb br: tx 0@6 -.4@20G -.4@60 0@78G; r 0@16 5@30S -4@42S 4@54S -2@66S 0@80S
+  lh c: tx 0@10 .8@24G .7@58 0@78G; ty 0@20 .6@32S 0@44S .5@56S 0@70S
+  rh c: tx 0@10 -.8@24G -.7@58 0@78G; ty 0@20 .6@32S 0@44S .5@56S 0@70S
+users-shield 1040 fh=0 shield=1,3 fb=2 bh=4 | Khiên dựng từ dưới lên che nhóm, hai người cúi rạp nấp sau rồi ló ra
+  shield b: sy 1@6 .3@20F 1.16@38O 1.12@52 1@70S; sx 1@6 .8@20F 1.1@38O 1.08@52 1@70S
+  fh c: ty -.3@16 1.6@38O 1.5@52 -.4@70O 0@86S
+  bh c: ty -.3@16 1.3@40O 1.2@54 -.4@72O 0@88S
+  fb b: sy 1@18 .82@38O .84@52 1.05@70O 1@86S
+users-sparkle 1060 fh=0 fb=2 star=3 bh=1 | Ánh sao nháy ba nhịp nhỏ dần, hai người thay nhau ngó sang
+  star c: s .5@12F 1.2@26O .6@38S 1.1@50O .85@62S 1@76S; r 0@12 45@26O 0@38S -30@50O 0@66S
+  fh c: tx 0@12 1@28O .2@44S 0@60S; ty 0@12 .4@28O 0@50S
+  bh c: ty 0@28 1@50O .7@62 0@80G
+  fb b: k 0@12 -4@28O 0@50S
+users-star 1040 star=0 fh=1 bh=2 fb=3 | Ngôi sao lăn từ phía hai người ra góc, dừng lại toả phồng
+  star 14,13.2: tx -2@20F .2@46O 0@60S; r -72@20F 72@46O; s 1@8 .55@20F 1.12@48O 1@66S
+  fh c: tx -.5@20G .7@42O 0@62S
+  bh c: ty -.6@22O .5@46O 0@66S
+  fb b: k 3@20G -4@42O 0@62S
+window-user 1040 dots*=0,1 bar=2 window=3 head=4 body=5 | Người bước lên trước cửa sổ, thanh tiêu đề trượt vào, hai nút sáng lần lượt
+  head c: ty 3@18F 3@26 -.6@46O 0@62S; s 1@6 .8@18F .8@26 1@46O
+  body b: sy 1@6 .25@18F .25@26 1.12@46O 1@62S
+  bar l: sx 1@10 .2@28F 1.04@52O 1@66S
+  dots c: s 1@14 0@28F 1.4@52O 1@68S; step 8
+  window tl: s 1@28 .97@46O 1@64S

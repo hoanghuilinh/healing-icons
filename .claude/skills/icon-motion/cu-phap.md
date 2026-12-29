@@ -9,11 +9,11 @@ trash 980 can=0 lid=1,2 | Nắp bật mở rồi sập xuống, thùng lún theo
   all b: hop 1.5
 ```
 
-**Mốc**: `giá trị@phần-trăm-thời-lượng` rồi chữ đường cong **đi tới** mốc đó: `O` rời nhanh đáp êm (mặc định), `G` trượt, `F` rơi / sập / lao, `P` bật lố, `S` đu đưa đều, `L` đều. Tự bắt đầu từ dáng nghỉ ở 0% và tự về dáng nghỉ ở 100%, không cần ghi. `r` dừng ở 45 độ trở lên thì giữ nguyên góc (chỉ dùng khi hình trùng lại: 360, 180 của vật đối xứng...).
+**Mốc**: `giá trị@phần-trăm-thời-lượng` rồi chữ đường cong **đi tới** mốc đó: `O` rời nhanh đáp êm (mặc định), `G` trượt, `F` rơi / sập / lao, `P` bật lố, `S` đu đưa đều, `L` đều. Tự bắt đầu từ dáng nghỉ ở 0% và tự về dáng nghỉ ở 100%, không cần ghi. `r` dừng ở 45 độ trở lên thì giữ nguyên góc (chỉ dùng khi hình trùng lại **cả màu**; icon hai màu gần như luôn phải là 360. Dấu cộng, chi tiết nhỏ: lên cót ngược `r -80@14G 8@42G 0@58S` để dừng ở 0).
 
 **Kênh**: `tx ty` dịch (đơn vị khung 18, y dương là xuống), `r` xoay (dương là theo chiều kim đồng hồ), `s sx sy` co giãn, `k` nghiêng xiên (độ), `op` độ mờ. Một kênh ghi được nhiều lần, tự cộng dồn.
 
-**Gốc** (sau tên bộ phận): `b t l r c bl br tl tr` theo hộp của bộ phận, hoặc toạ độ `9,17`. Bản lề, chỗ treo, chân đứng phải đúng chỗ thật.
+**Gốc** (sau tên bộ phận): `b t l r c bl br tl tr` theo hộp của bộ phận, hoặc toạ độ `9,17`; `sao` là tâm thật của ngôi sao năm cánh (dùng khi xoay 72 độ). Bản lề, chỗ treo, chân đứng phải đúng chỗ thật.
 
 **Đi theo**: `nhan chai>c: theo` (nhãn đi theo chai), `banh xe>c: turn 360 16 60` (bánh theo xe và tự quay). Vật gắn liền nhau mà khác gốc thì BẮT BUỘC dùng cách này, không thì rời nhau. Chỉ một cấp; bộ phận mang phải có dòng động tác riêng.
 
@@ -38,7 +38,10 @@ node --experimental-strip-types scripts/motion-vat/atlas.ts <danh mục> $VAT_TM
 npm run -s motion:vat -- <nhóm>             # phải không có Lỗi, xử lý "Nên xem lại"
 node --experimental-strip-types scripts/motion-vat/sheet.ts <nhóm> $VAT_TMP/s1.png 1 14   # xem ảnh: 9 khung Outline, rồi 4 khung mỗi style còn lại
 node --experimental-strip-types scripts/motion-vat/thieu.ts <danh mục>    # còn thiếu, trùng động tác
+node --experimental-strip-types scripts/motion-vat/cuoi.ts [tên,tên]      # khung cuối phải trùng hình tĩnh, không thì giật
 ```
+
+Tên bộ phận không được là `tint` (engine dùng riêng). Nền màu của Outline Duo hay bị gán nhầm vào chi tiết nhỏ: nhìn dải khung hình, sai thì ghi `@outline-duo`.
 
 Thứ tự màu mảng trên bản đồ: 0 đỏ, 1 xanh dương, 2 xanh lá, 3 cam, 4 tím, 5 xanh ngọc, 6 hồng, 7 nâu, 8 xám, 9 vàng chanh, 10 lại đỏ. Tím (4) và xanh dương (1), xanh ngọc (5) và xanh lá (2) dễ nhầm.
 

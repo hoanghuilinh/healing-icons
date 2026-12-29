@@ -1,0 +1,547 @@
+at-sign 1050 ring=0 tail=1 | Đuôi chữ a còng cuộn vẽ một vòng quanh, chữ a ở giữa phồng lên đón
+  tail c: draw 24 62
+  ring c: s .8@22G .78@44 1.22@62O 1@84S
+  all c: r -16@18G 22@44O -6@66S 0@84S; s .92@18G 1@44O
+blog 1100 page=0 lines*=1,2,3 pen=4 | Bút lướt viết, ba dòng bài hiện dần dưới ngòi
+  lines l: sx 1@4 0@14F 1@46O; step 12
+  pen bl: tx -5@16G -1.5@30S -5@40S -1.5@54S -4@64S 0@82O; ty -8@16G -8@30S -5@40S -5@54S -2@64S 0@82O; r 8@16G -6@30S 8@40S -6@54S 0@82S
+  page b: sy 1@80 .95@86O 1@98G
+chat-bot 1100 speech=0 head=1,4 eyes=2,3 stick=5 ball=6 | Râu ăng ten đánh sang bên, robot chớp mắt rồi bong bóng thoại bật ra
+  head b: sy .94@14G 1.02@34O 1@56G; r 0@14 -4@34O 2@56S 0@74S
+  eyes c: blink 24
+  stick 5.2,6.8: r -22@16G 24@34O -14@52S 6@70S
+  ball 5.2,6.8: r -24@18G 28@37O -18@55S 8@74S
+  speech bl: s .1@24F .1@40 1.12@58O 1@76S
+chat-bubble 960 bubble=0 | Bong bóng xẹp về phía đuôi rồi phồng căng lên như vừa nói
+  bubble bl: sx .82@20G 1.04@42O .985@62S 1@78S; sy .72@20G 1.05@44O .98@64S 1@80S; r 4@20G -4@42O 1@62S
+chat-bubble-arrow-right 960 bubble=0 arrow=1,2 | Mũi tên co lùi rồi lao sang phải, bong bóng giật ngược như súng nổ
+  arrow r: sx .55@22G 1.12@38F 1@54O; tx 0@22 .5@38F 0@60G
+  bubble bl: tx .4@22G .4@34 -.6@44O 0@66G; r 2@22G -5@44O 0@68S
+chat-bubble-check 980 bubble=1 badge=0 | Con dấu duyệt nhấc lên rồi đóng cộp xuống góc tin nhắn
+  badge c: ty -4.5@28O -4.2@38 0@50F; tx -2@28O -2@38 0@50F; r -28@28O -24@38 0@50F; s 1.18@28O 1.16@38 .88@53F 1@72P
+  bubble bl: r 0@48 5@56O -1@76S; sy 1@48 .92@56O 1@78G
+  @fill stamp=0 bubble=1
+  stamp 14,13: s .45@24O .45@36 1.06@50F .94@58O 1@74S; r -30@24O -26@36 0@50F
+chat-bubble-clip 1000 bubble=0 clip=1 | Kẹp giấy trượt lên cài vào mép tin nhắn, bong bóng bị kéo nhích
+  clip c: tx -1.2@20G -3@42F -2.6@54 0@78G; ty 0@20G -4@42F -3.6@54 0@78G; r 14@20G -10@42F -8@54 0@78G
+  bubble bl: r 0@38 -4@46O 1@66S; ty 0@38 -.4@46O 0@66G
+chat-bubble-clock 1050 bubble=0 clock=1 | Kim đồng hồ chạy vùn vụt trọn một vòng, bong bóng ngả người chờ
+  clock c: turn 360 16 66
+  bubble bl: k 0@16 -5@44O 1@70S
+chat-bubble-content 1000 bubble=0 lines*=1,2 | Hai dòng chữ xoá đi rồi gõ lại lần lượt, bong bóng nhún khi gõ xong
+  lines l: sx 1@6 0@22F 1@60O; step 16
+  bubble b: sy 1@60 .94@68O 1@86G; sx 1@60 1.03@68O 1@86G
+  all bl: sx .84@20G 1.04@44O 1@66S; sy .86@20G 1.04@48O 1@70S
+chat-bubble-flag 1050 bubble=1 flag=2 pole=0 | Lá cờ được kéo từ chân cột lên đỉnh rồi phất một cái
+  flag bl: ty 0@4 3@22G 3@28 0@56G; sx .6@22G .6@28 .94@58O .84@70S 1@86S; k 0@52 -8@62O 4@76S
+  pole b: r 0@50 -5@60O 2@76S
+  bubble bl: r 0@50 -3@62O 0@82S
+chat-bubble-forward 980 bubble=0 head=1 | Tin nhắn ngả lùi rồi bị đẩy vọt sang phải, đầu mũi tên bật tới sau
+  bubble br: k 6@18G -9@40F 3@62S 0@78S; sx .94@18G .92@40F 1.02@62O 1@78S
+  head bubble>r: sx .4@20G .4@32 1.25@48O 1@66S
+chat-bubble-heart 1000 bubble=0 heart=1 | Trái tim đập hai nhịp, bong bóng căng theo nhịp đầu
+  heart c: beat 1.24
+  bubble bl: s 1@14 .96@30O 1.01@46S .985@60O 1@78S
+chat-bubble-lock 1000 bubble=1 body=0 shackle=2 | Càng khoá rút lên rồi sập xuống, ổ khoá lún, tin nhắn giật mình
+  shackle b: ty .3@14G -1.9@36O -1.8@52 .2@62F 0@76S; r 0@14 -9@36O -8@52 0@62F
+  body b: hit 60 .8
+  bubble bl: r 0@60 3.5@68O 0@86S
+chat-bubble-pen 1080 bubble=0 pen=1 | Bút ngoáy ba nét ký vào góc tin nhắn rồi nhấc ra
+  pen bl: tx -3.2@16G -1.2@28S -2.8@38S -.6@50S -2@60S 0@80G; ty -1.6@16G -.6@28S -.4@38S .1@50S -.9@60S 0@80G; r 8@16G -12@28S 8@38S -12@50S 4@64S 0@82S
+  bubble bl: r 0@14 1.5@28S -1@40S 1.5@52S 0@70S
+chat-bubble-plus 940 bubble=2 plus=0,1 | Dấu cộng vặn một góc vuông vào chỗ như vặn ốc, bong bóng nhích theo
+  plus c: turn 90 18 50; s .8@18G 1.12@44O 1@64S
+  bubble bl: r 0@20 -4@46O 1@68S
+chat-bubble-quote 1020 bubble=0 marks*=1,2 | Hai dấu ngoặc nảy lên lần lượt như mở lời trích dẫn
+  marks b: ty .4@14G -2@34O 0@52F; sy .8@14G 1.08@34O 1@50 .82@58O 1@78G; r 0@14 -10@34O 0@52F; step 12
+  bubble b: sy 1@52 .96@60O 1@80G
+  all bl: r 3@16G -7@38O 2@58S 0@76S; sy .9@16G 1.03@38O 1@58S
+chat-bubble-smile 1020 bubble=0 smile=1 | Nụ cười vẽ ra từ trái qua phải, bong bóng nghiêng đầu thích thú
+  smile c: draw 18 50
+  bubble b: r 0@26 6@50O 5@60 -1.5@78S 0@92S
+  all b: r -3@16G 9@42O 7@56 -2@76S 0@90S
+chat-bubble-sparkle 1000 bubble=0 sparkle=1 | Tia sáng thu nhỏ rồi xoè bùng thành ngôi sao xoay một góc vuông
+  sparkle c: turn 90 20 52; s .45@20G 1.2@48O 1@70S
+  bubble bl: s 1@34 .95@48O 1@72S
+chat-bubble-star 1040 bubble=0 star=1 | Ngôi sao nhún, nhảy lên xoay một cánh rồi đáp xuống góc
+  star sao: hop 3 16 56; r -10@16G 72@50O 72@60
+  bubble bl: r 0@54 4@63O -1@80S; sy 1@54 .95@63O 1@82G
+chat-bubble-user 1000 bubble=0 head=1 body=2 | Người ló đầu gật chào, vai nhún, bong bóng rung theo lời nói
+  head b: ty .6@16G -1@34O .5@50S 0@68S; tx 0@16 -.4@34O 0@68S
+  body b: sy 1.08@16G .9@34O 1.06@52S 1@70S; sx .97@16 1.04@34O 1@60S
+  bubble bl: r 0@24 -4@42O 2@60S 0@78S
+chat-bubble-user-2 1040 speech=2 head=0 body=1 | Người ngẩng đầu cất tiếng, bong bóng phồng ra từ miệng
+  head b: r -8@16G 12@38O 8@54 0@76S; tx -.3@16 .6@38O 0@76S
+  body b: sy 1.06@16G .9@36O 1@60S
+  speech bl: s .55@20G .5@30 1@50O; r 10@20G -3@50O 0@72S
+chat-bubble-writing 1100 bubble=0 dots*=2,1,3 | Ba chấm nhún sóng lần lượt như đang gõ
+  dots c: ty 1@16G -2@38O .6@56S 0@72S; step 11
+  bubble b: sy .96@16G 1.02@44S 1@70S
+  all b: sy .9@14G 1.03@32O .95@48S 1.02@64S 1@82S; sx 1.03@14G .99@32O 1.02@48S 1@82S
+chat-info 1000 bubble=2 stem=1 dot=0 | Chấm trên chữ i nảy vọt lên rồi rơi trúng thân chữ, thân lún
+  dot c: ty .4@16G -1.8@34O 0@52F .3@60 0@76G
+  stem b: sy .82@16G 1@34O 1@50 .78@59O 1@80G
+  bubble b: r 0@50 -3@62O 1@78S
+  all b: hop 1.2 16 52
+chat-task 1040 bubble=2 prompt=1 cursor=0 | Dấu nhắc lệnh húc tới, con trỏ chớp rồi gõ dài ra
+  prompt l: tx -.8@16G 1.4@34F 1@44 0@66G; sx .8@16G 1.1@34F 1@58G
+  cursor l: sx 1@20 0@32F 0@44 1.15@58O 1@72S; tx 0@20 1@40 0@62G
+  bubble bl: r 0@30 -2.5@42O 0@66S
+  all bl: k 4@16G -6@36F 2@56S 0@74S; sx .94@16G 1@36
+chats 1040 back=1 front=0 | Bong bóng sau nói một câu, bong bóng trước phồng lên đáp lại
+  back bl: s .84@16G 1.05@34O 1@52S; r 5@16G -4@34O 0@56S
+  front br: s 1@34 .82@46G 1.06@66O 1@84S; r 0@34 -6@46G 5@66O 0@86S
+circle-compose 960 ring=0 pen=1 | Bút phi như phi tiêu cắm vào giữa vòng tròn rồi rung cán
+  pen tr: s .5@22G 1.1@37F 1@52O; r 0@37 -9@46O 6@58S -3@70S 0@84S
+  ring c: s 1@34 .9@42O 1.02@60S 1@76S
+circle-compose-2 1100 ring=0 pen=1 | Vòng tròn quay một vòng như giấy trên bàn xoay, bút giữ nguyên tay vẽ
+  ring c: turn 360 16 68
+  pen bl: r 0@8 -9@24S 7@42S -7@58S 3@74S 0@88S; ty .6@20 .2@44S .6@62S 0@84S
+circle-compose-3 1060 ring=0 quill=1,2 | Lông vũ chao như đang rơi, ngòi chạm vòng tròn viết một đường
+  quill bl: r -16@20G 5@42S -9@60S 2@76S; tx .2@20 -1.4@42S .2@60S 0@80S; ty -.6@20G 1.4@42S 0@62S
+  ring c: draw 26 72
+compose 1000 frame=0 pen=1 | Bút chống ngòi xuống giấy lắc cán viết nhanh, tờ giấy lún theo tay
+  pen bl: r -14@16G 16@30S -12@44S 9@58S -3@74S; tx -.8@20S .6@36S -.5@50S 0@72S
+  frame b: hit 26 .93
+compose-2 1080 frame=0 pen=1 | Bút kéo một nét dài ngang trang rồi quay về chỗ
+  pen bl: tx -3.5@18G 1.4@46G 1@54 0@78G; ty 2.8@18G 2.8@46 -.6@62O 0@80S; r 6@18G -10@46G 3@66S 0@84S
+  frame r: r 0@16 1.5@32 -1.5@50S 0@70S
+compose-3 1100 frame=1 quill=0,2 | Lông vũ chúi chấm mực rồi phất lên, ngọn lông uốn trễ
+  quill bl: ty -1.2@18G 1.8@34F 1.6@42 -.6@58O 0@78S; r 8@18G -4@34F 14@58O -6@74S 0@88S; k 0@42 7@58O -4@74S
+  frame b: sy 1@32 .92@40O 1@60G
+connected-dots 1020 top=3 right=4 left=5 lu=0 ll=1 lr=2 | Ba nút bị hút về tâm rồi bung ra căng dây nối
+  top c: ty 2.4@26G -.4@46O 0@66S
+  left c: tx 2.2@26G -.4@46O 0@66S; ty -1.3@26G .3@46O 0@66S
+  right c: tx -2.2@26G .4@46O 0@66S; ty -1.3@26G .3@46O 0@66S
+  lu 9,9.8: sy .1@26G 1.1@46O 1@66S
+  ll 9,9.8: s .1@26G 1.1@46O 1@66S
+  lr 9,9.8: s .1@26G 1.1@46O 1@66S
+  all c: s .72@24G 1.04@46O 1@66S; r -14@24G 6@46O 0@66S
+connected-dots-2 1100 links*=1,2,0 nodes*=3,4,5 | Tín hiệu chạy vòng tam giác, tới nút nào nút đó phồng
+  nodes c: s 1@10 .7@22G 1.25@40O 1@62S; step 14
+  links c: draw 24 56; step 14
+connected-dots-3 1020 source=2 links=0,1 ends*=3,4 | Nút gốc nén lại rồi bắn tín hiệu sang hai nút con
+  source c: s .78@18G 1.2@32O 1@52S
+  links 4.5,9: s 1@14 .15@24F .15@30 1@50O
+  ends c: s 1@12 .5@26G .5@38 1.18@56O 1@76S; tx 0@12 -2@26G -2@34 0@54O; step 8
+  all l: sx .8@20G 1.03@42O 1@62S; r -6@20G 4@42O 0@64S
+connected-dots-4 1120 net=0,1,2,3,4,5,6,7 | Mạng bốn nút chụm lại, quay trọn vòng rồi xoè ra
+  net c: turn 360 18 68; s .74@20G .78@50 1@74O
+connected-dots-5 1060 orbit=0,1,2 core=3 | Ba vệ tinh quay một vòng quanh nhân, nhân đập theo
+  orbit 9,9.6: turn 360 16 66; s .86@18G .9@48 1@70O
+  core c: s 1.5@20G .8@50 1.3@68O 1@86S
+content-notification 1020 page=0 ring=1 lines*=3,2 | Chấm báo bật ra ở góc, trang giật mình, hai dòng chữ lắc theo
+  ring c: pop 18 44
+  page bl: r 0@36 -4@50O 2@66S 0@82S; s 1@36 .97@50O 1@70S
+  lines l: tx 0@34 .8@48O -.3@64S 0@80S; step 7
+embed 1040 core=0 right=1 left=2 dish=3 | Phích cắm lùi rồi xộc vào ổ, lõi bị húc sáng lên, vành khẽ xoay
+  right r: sx .45@22G 1.1@38F 1@56O
+  core c: tx 0@36 -.9@44O 0@64G; s 1@20 .9@30 1.12@46O 1@66S
+  dish 9,9: r 0@14 18@24G -12@46O 0@70S
+  left l: sx 1@38 .5@46O 1@66S
+  all c: r 14@20G -12@42O 3@62S 0@78S; s .92@20G 1@42O
+envelope 1000 body=1 flap=0 | Nắp thư lật ngược mở lên rồi sập lại, phong bì lún
+  body b: sy .84@16G .9@36O .9@54 .82@66F 1@86P; sx 1.04@16G .98@36O .98@54 1.05@66F 1@86P
+  flap body>t: sy 1.1@16 -1.3@38O -1.2@52 1@64F
+  all b: hop 1.6 16 58
+envelope-alert 1040 body=1 flap=0 tri=2 bang=3,4 | Biển cảnh báo lắc giật hai bên, dấu than nảy, phong bì rung theo
+  tri b: r -10@14G 14@26S -11@38S 8@50S -4@62S 0@76S
+  bang tri>b: ty 0@20 -.8@34O 0@48F; sy .8@14 1.1@34O 1@50
+  body bl: tx 0@18 .4@30S -.4@42S .3@54S 0@70S
+  flap body>c: theo
+envelope-arrow-right 980 body=2 flap=0 arrow=1,3 | Mũi tên lao đi kéo phong bì bay theo, thư nằm rạp về sau vì gió
+  arrow l: sx .6@20G 1.05@36F 1@54O; tx -2.4@20G 0@36F
+  body br: k 0@20 9@40F 7@52 -3@70S 0@86S; sx .96@20G .92@40F 1@62G
+  flap body>c: theo
+envelope-ban 1020 body=1 flap=0 ban=2,3 | Biển cấm quay một vòng rồi khựng lại đè thư, phong bì xẹp vì bị chặn
+  ban c: turn 180 16 46; s .7@16G 1.08@46F 1@62O
+  body tl: s 1@44 .92@54O 1@78G; r 0@44 -3@54O 1@70S
+  flap body>c: theo
+envelope-check 1000 body=1 flap=0 badge=2 | Nắp thư sập kín, dấu tích xoay vặn vào như con dấu niêm phong
+  flap t: sy 1@4 -.9@20O -.8@28 1@40F
+  body b: sy .9@18G .9@30 .84@46F 1.02@64O 1@80S
+  badge c: s .3@20G .3@36 1.15@56O 1@74S; r -120@20G -120@36 0@58O
+envelope-clip 1040 body=1 flap=0 clip=2 | Kẹp giấy treo trên mép thư, đung đưa tắt dần
+  clip t: r -11@14G 20@34S -13@53S 7@70S -3@86S; tx -.8@14G -.8@60 0@80G
+  body l: r 1@16G -2@36S 1.2@55S 0@74S
+  flap body>c: theo
+envelope-clock 1100 body=1 flap=0 clock=2 | Kim nhích từng nấc một phần tư vòng, phong bì giật khẽ mỗi nấc
+  clock c: r 90@16P 90@24 180@36P 180@44 270@56P 270@64 360@78P
+  body bl: r 0@8 1.6@16O 0@24S 1.6@36O 0@44S 1.6@56O 0@64S 2@78O
+  flap body>c: theo
+envelope-content 1050 pocket=0 paper=1 lines*=2,3 | Lá thư thụt xuống phong bì rồi được rút lên, chữ hiện ra
+  paper b: ty 3.4@22G 3.4@30 -.2@52O 0@70S
+  lines b: ty 3.4@22G 3.4@30 -.2@52O 0@70S; sx 1@4 .1@22G .1@34 1@58O; step 6
+  pocket b: sy .93@24G 1.02@50O 1@68S; sx 1.02@24G 1@50
+  all b: sy .8@22G .82@30 1.02@52O 1@70S; sx 1.03@22G 1@52
+envelope-feather 1080 body=1 flap=0 feather=2 | Lông vũ ngoáy một chữ ký bay bướm lên góc thư
+  feather bl: tx -4@16G -1.6@30S -2.6@40S 0@58S; ty -.4@16 .2@30S -1.4@40S 0@58S; r 10@16G -16@30S 12@42S -12@58S 4@74S 0@90S
+  body b: hit 56 .95
+  flap body>c: theo
+envelope-heart 1040 body=2 flap=1 heart=0 | Trái tim bay ra từ trong thư, phồng lên rồi đậu xuống góc
+  heart c: tx -5.4@16G -5.4@24 -4.4@42O 0@66G; ty -5@16G -5@24 -7.6@42O 0@66F; s .2@16G .2@24 1.05@44O 1@58 1.16@72O 1@88S
+  flap t: sy 1@8 -.6@22O -.5@44 1@58F
+  body b: sy 1@66 .94@74O 1@92G
+  @fill seed=0 body=1
+  seed 14,14.5: s .2@16G .2@26 1@46O .9@58S 1.06@72O 1@88S; r -30@16G -30@26 10@46O 0@64S
+envelope-minus 920 body=1 flap=0 minus=2 | Dấu trừ rút ngắn rồi bật dài ra, thư co mình lại
+  minus c: sx 1.05@12 .2@32G 1.15@52O 1@70S; ty 0@12 -.6@32 0@52F
+  body tl: sx 1@20 .93@46O 1@72G; sy 1@20 .95@46O 1@72G
+  flap body>c: theo
+envelope-notification 1000 body=1 flap=0 dot=2 | Chấm báo mới rơi từ trên xuống, nảy một lần, phong bì nhún
+  dot b: ty -9@24O -9@30 0@48F -2.4@58O 0@70F; sy 1.1@40 .7@52F 1@60 .8@75F 1@88G
+  body b: sy 1@46 .94@54O 1.01@66S 1@80S
+  flap body>c: theo
+envelope-open 1020 roof=0 body=1 | Nắp gập xẹp xuống miệng thư rồi bung dựng lên hết cỡ, thân lún theo
+  body b: sy .9@22F .92@30 .98@46O .96@56 1@74S; sx 1.03@22F 1.02@30 1@46O
+  roof body>b: sy .2@20G .2@28 1.3@46O 1.2@56 1@72G
+  all b: sy .84@20G 1.03@44O .92@62F 1@84P
+envelope-open-check 1020 roof=0 body=1 badge=2 | Dấu tích lăn từ trái sang như bánh xe rồi dừng khít ở góc
+  badge c: tx -6.5@22G -6.5@28 .2@54G 0@66S; r -300@22G -300@28 10@54G 0@70S
+  roof body>b: sy 1@20 1.15@38O 1@58G
+  body bl: sx 1@50 .94@58O 1@80G; sy 1@22 .96@36S 1@56S
+  @fill coin=1 body=2 roof=0
+  coin 14,14: s .4@22G .4@28 1.04@52O 1@68S; r -300@22G -300@28 10@54G 0@70S
+envelope-open-heart 1060 heart=0 env=3 right=1 left=2 | Trái tim tụt vào phong bì rồi nhô lên đập một nhịp
+  heart c: ty 3.2@22G 3.2@30 -.3@50O 0@66S; s .7@22G .7@30 1.1@52O .96@66S 1@82S
+  env b: sy .9@22G .9@30 1.03@50O 1@68S; sx 1.03@22G 1@50
+  right bl: sy .7@22G .7@30 1.1@50O 1@66S
+  left br: sy .7@22G .7@30 1.1@50O 1@66S
+envelope-pen 1060 body=1 flap=0 pen=2 | Bút gạch một đường địa chỉ dài dưới đáy thư rồi nhấc về
+  pen bl: tx -9@20G -9@26 -1@52S 0@74O; ty -.4@20 0@26 0@52 -1.4@62O 0@76F; r 8@26G -14@52S 0@74S
+  body bl: r 0@24 -1.5@48S 0@72S
+  flap body>c: theo
+envelope-phone 1040 body=1 flap=0 phone=3 inner=2 | Ống nghe reo hai hồi rung bần bật, phong bì rung lây
+  phone c: r -14@8S 14@15S -14@22S 12@29S 0@38S 0@48 -14@54S 14@61S -10@68S 6@75S 0@84S
+  inner phone>c: theo
+  body b: tx 0@6 .3@15S -.3@22S 0@38S 0@48 .3@61S -.2@68S 0@80S
+  flap body>c: theo
+envelope-plus 960 body=2 flap=0 vert=1 hor=3 | Hai nét dấu cộng bật ra trước sau, đóng chữ thập lên góc thư
+  hor c: sx 1@4 0@18F 1.12@40O 1@56S
+  vert c: sy 1@6 0@20F 0@34 1.15@56O 1@74S
+  body bl: r 0@36 3@48O -1@66S 0@80S
+  flap body>c: theo
+envelope-sparkle 1020 body=1 flap=0 sparkle=2 | Tia sáng nheo lại rồi loé dài theo chiều dọc, thư ánh lên
+  sparkle c: sx 1@4 .35@22G .5@32 1.1@48O 1@66S; sy 1@4 .9@22 .6@32G 1.12@48O 1@66S; r 0@22 -20@34G 0@54O
+  body bl: s 1@34 .95@48O 1@72S
+  flap body>t: sy 1@34 .7@48O 1@70S
+envelopes 1000 front=1 flap=0 back=2 | Lá thư trước trượt lên lộ chồng thư sau rồi rơi lại, chồng thư lún
+  front br: tx -1.4@18G .2@36O .2@48 0@60F; ty 1.6@18G -.2@36O -.2@48 0@60F; r 0@18 6@38O 5@48 0@60F
+  flap front>t: sy 1@24 .5@40O .6@48 1@60F
+  back tr: tx 0@18 -.2@36 0@60; s 1@16 1@58 .93@66O 1@84G
+feather-2-plus 1000 plus=0,1 quill=2 stem=3 | Lông vũ phe phẩy, dấu cộng vặn vào góc như hoa gió
+  plus c: turn 180 20 58; s .75@20G 1@50O
+  quill bl: r 6@20G -10@42O 6@60S -2@76S; tx 0@20 -.4@42 0@60
+  stem quill>c: theo
+feather-2-sparkle 1080 quill=3 stem=4 small=0 big=1 dot=2 | Lông vũ quét một đường phép, tia sáng nở theo sau ngọn lông
+  quill bl: r 14@20G -9@44G 3@62S 0@78S; s .92@20G .94@44 1@62
+  stem quill>c: theo
+  big c: s 1@6 0@20F 0@28 1.12@46O 1@64S; r 0@28 45@46O 90@64
+  dot c: s 1@6 0@20F 0@40 1.3@56O 1@72S
+  small c: s 1@6 0@20F 0@48 1.15@66O 1@84S
+feather-plus 1040 plus=0,1 quill=3 barb=2 | Lông vũ nhấc khỏi giấy, tơ lông xoè ra, dấu cộng nảy lên một nhịp
+  quill bl: r 9@20G -5@46O 2@64S 0@80S; k 4@20G -5@46O 0@68S
+  barb quill>tr: sx 1@20 .8@32 1.12@50O 1@68S
+  plus c: s 1@30 .5@42G 1.12@58O 1@76S; r 0@30 -45@42G 0@58O
+help-chat 1040 back=0 front=3 mark=1 dot=2 | Dấu hỏi vươn cong lên vì tò mò, chấm bật nảy, bong bóng sau ló ra
+  front bl: r 4@18G -5@40O 2@60S 0@78S
+  mark 8,11: sy .75@18G 1.16@38O 1@58S; r 10@18G -16@38O 7@58S 0@76S
+  dot b: ty 0@30 -1.2@44O 0@58F; sy 1@58 .7@64O 1@80G
+  back tl: s 1@16 .82@28G 1.03@52O 1@70S
+language 1060 zh=0,1,2,3 en=4,5 | Chữ Hán và chữ A lần lượt nhún lên đáp lại nhau như đổi ngôn ngữ
+  @fill zh=0 en=1
+  @fill-duo zh=0 en=1
+  zh b: sy .84@14G 1.05@26O 1@38 .92@50S 1@70S; ty 0@14 .8@26O 0@40F; r 0@14 -7@28O 0@42F
+  en b: ty 0@36 -1.4@50O 0@64F; sy 1@28 .82@38G 1.05@48O 1@62 .88@70O 1@90G; r 0@38 8@52O 0@64F
+locked-chat 1040 bubble=0 shackle=1 lines*=2,3 | Càng khoá trên nóc bật lên rồi sập, hai dòng chữ bên trong thu mình lại
+  shackle b: ty .8@16G -.1@34O 0@50 .8@60F 0@76S; r 0@16 14@36O 12@50 0@60F
+  bubble b: sy .92@16G .95@34 .84@64O 1@86P; sx 1.02@16G 1@34 1.05@64O 1@86P
+  lines l: sx 1@52 .3@64F 1.05@80O 1@94S; step 4
+  all b: hop 1.4 16 56
+mailbox 1080 box=0 door=2 slot=4 post=3 flag=5,6 arm=1 | Lá cờ đỏ gạt nằm xuống rồi bật đứng lên báo có thư, thùng thư nhún
+  flag 11.2,6.4: r -6@12G 78@30F 74@44 -8@60P 4@74S 0@88S
+  box b: sy 1@28 .94@36O 1@50G 1@58 .95@66O 1@84G
+  door box>c: theo
+  slot box>c: ty 0@50 -.6@62O 0@78F; sy 1@50 1.3@62O 1@78G
+  arm box>c: theo
+  all b: hop 1.4 14 56; r 0@58 -3@68O 1.5@82S
+message 1000 bubble=0 | Bong bóng nhún trên cái đuôi, nhảy lên lắc mình rồi chống đuôi đứng lại
+  bubble 5.8,16.6: hop 1.4 18 54; r 6@18G -8@36O 0@54F 3@64S 0@82S
+message-arrow-right 1000 bubble=2 arrow=0,1 | Mũi tên chui ra từ lòng tin nhắn, trượt dài ra ngoài
+  arrow c: tx -6.5@20G -6.5@28 .2@48O 0@66S; ty -4@20G -4@28 0@48G; s .35@20G .35@28 1@48O
+  bubble 5.8,16.6: s 1@4 .94@20G .94@28 1.02@46O 1@64S; r 0@28 3@46O 0@66S
+message-bubble-user 1060 speech=2 head=0 body=1 | Lời nói rơi trúng đầu người nghe, người rụt cổ rồi ngẩng lên
+  speech bl: r -5@16G 8@36F -3@54S 0@72S; ty -.1@16 .6@36F 0@56O
+  head b: ty 0@34 1@42F -.4@60O 0@78S; r 0@34 -10@42O 4@62S 0@80S
+  body b: sy 1@36 .82@46O 1.05@64S 1@80S; sx 1@36 1.05@46O 1@64S
+message-check 980 bubble=0 badge=1 | Dấu tích lật như đồng xu rồi dừng đúng mặt, tin nhắn gật đầu đồng ý
+  badge c: sx 1.05@12G -1@34S 1.05@54S 1@68S; ty 0@12 -2@34O 0@54F
+  bubble 5.8,16.6: r 0@50 7@62O -2@78S 0@94S
+message-clip 1020 bubble=0 clip=1 | Sợi thép tự uốn thành chiếc kẹp ở góc tin nhắn
+  clip c: draw 20 66; s 1@60 1.06@72O 1@88S
+  bubble 5.8,16.6: r 0@58 -3@70O 0@88S; s 1@16 .97@30 1@60
+message-clock 1040 bubble=0 clock=1 | Đồng hồ reo chuông rung bần bật, tin nhắn giật bắn lên
+  clock b: r -10@8S 10@15S -12@22S 12@29S -12@36S 12@43S -8@50S 5@57S 0@66S; ty 0@4 -.6@22O -.6@43 0@58F
+  bubble 5.8,16.6: ty 0@6 -.8@26O -.8@40 0@56F; r 0@6 -4@28O 2@58S 0@74S; sy 1@56 .95@64O 1@82G
+message-content 1040 bubble=0 lines*=1,2 | Hai dòng chữ chạy ngang từ phải vào như bảng tin
+  lines r: tx .8@14G -.6@44G 0@62S; sx 1@4 .15@20F .15@26 1.05@50O 1@66S; step 12
+  bubble 5.8,16.6: r 0@22 -3@44O 1@64S 0@80S
+  all 5.8,16.6: k 5@20G -7@42O 3@62S 0@80S
+message-flag 1040 bubble=2 pole=0 flag=1 | Cột cờ cắm phập xuống góc tin nhắn, cờ quật theo rồi yên
+  pole b: ty -3@24O -3@32 0@46F; r -8@24O -8@32 0@46F
+  flag pole>l: k 0@30 -12@46O 10@58S -5@72S 0@86S; sx 1@30 .8@46O 1@60S
+  bubble 5.8,16.6: sy 1@45 .9@52O 1@74G; r 0@45 3@54O 0@74S
+message-forward 1000 bubble=0 head=1 | Tin nhắn được vẽ lại theo đường mũi tên, đầu mũi tên bật ra cuối cùng
+  bubble c: draw 26 66
+  head r: s 1@4 0@20F 0@48 1.2@66O 1@82S; tx 0@48 .8@66O 0@84S
+  all l: sx .82@22G 1.04@42F 1@62O; tx 0@22 .4@42F 0@62G
+message-heart 1060 bubble=0 heart=1 | Tim xì hơi xẹp lép rồi được bơm căng lên từng nấc
+  heart b: s 1@4 .3@22G .6@34O .56@38 .85@50O .8@54 1.14@68O 1@84S; r 12@22G -8@36S 6@50S 0@68S
+  bubble 5.8,16.6: s 1@56 .95@68O 1@86S
+message-lock 1000 bubble=1 body=0 shackle=2 | Ổ khoá bị giật thử hai lần vẫn khoá chặt, tin nhắn lắc theo
+  body t: r 0@6 9@16O -9@28S 0@38S 0@46 10@54O -7@66S 3@78S
+  shackle body>b: ty 0@6 -.5@16O 0@30 0@46 -.5@54O 0@68
+  bubble 5.8,16.6: r 0@8 -2.5@18O 1@32S 0@46 -2.5@56O 1@70S 0@84S
+message-pen 1080 bubble=0 pen=1 | Bút chạy vòng tô lại viền bong bóng, nét viền hiện ra sau ngòi
+  pen bl: tx -8@22G -8@28 -8.2@38S 0@52S 0@62S; ty 0@22 0@28 -8.5@38S -8.5@52S 0@68S; r 6@22G 0@38 -10@52S 0@68S
+  bubble c: draw 24 70
+message-plus 960 bubble=2 plus=0,1 | Dấu cộng rơi từ trong ra, nảy lên góc như thả thêm một mảnh
+  plus c: ty -5@22O -5@30 0@46F -1.2@56O 0@66F; tx -2@22O -2@30 0@46G; r -45@22O -45@30 0@46F; s .8@22 1@46
+  bubble 5.8,16.6: sy 1@45 .92@52O 1@72G; r 0@45 4@53O 0@74S
+message-quote 1040 bubble=0 marks*=1,2 | Cặp ngoặc xoay chúi vào rồi vểnh ra ôm lấy câu nói
+  marks c: r 40@20G -16@44O 5@62S 0@78S; s .7@20G 1.12@44O 1@62S; step 6
+  bubble 5.8,16.6: s .95@20G 1.01@44O 1@62S
+  all 5.8,16.6: s .86@20G 1.03@44O 1@62S; r 6@20G -5@44O 0@64S
+message-smile 1040 bubble=0 smile=1 | Miệng chúm lại rồi cười toe rộng, cả bong bóng lắc lư khoái chí
+  smile t: sx .4@20G 1.4@42O 1.3@58 1@76G; sy .7@20G 1.35@42O 1.25@58 1@76G
+  bubble 5.8,16.6: r 0@26 -6@42O 5@56S -3@70S 0@86S
+  all 5.8,16.6: r 3@14G -8@34O 6@50S -4@66S 0@84S
+message-sparkle 1020 bubble=0 sparkle=1 | Tia sáng loé tắt hẳn rồi nổ bung, tin nhắn bị hất nhẹ
+  sparkle c: s 1.1@10 0@28F 0@36 1.14@52O 1@70S; r 0@10 -60@28F 45@36 0@56O
+  bubble 5.8,16.6: k 0@36 6@50O -2@68S 0@84S
+message-star 1040 bubble=0 star=1 | Sao băng lao chéo từ góc trên xuống, xoay tít rồi ghim vào góc
+  star c: tx -6@20G -6@28 0@50F; ty -6@20G -6@28 0@50F; s .4@20G .4@28 1.08@52F 1@72S; r -216@20G -216@28 0@56O
+  bubble 5.8,16.6: r 0@49 5@57O -1@74S; s 1@49 .95@57O 1@76G
+message-user 1040 bubble=0 head=1 body=2 | Người lắc đầu không đồng tình, bong bóng xẹp xuống theo
+  head 14.1,12.4: r -14@16G 14@30S -12@44S 8@58S 0@74S; tx -.4@16G .4@30S -.3@44S 0@62S
+  body b: k 3@18G -3@32S 2@46S 0@64S
+  bubble 5.8,16.6: sy 1@20 .88@44S .9@54 1.02@72O 1@86S; r 0@20 -3@44S 0@72S
+message-writing 1060 bubble=0 dots*=2,1,3 | Ba chấm biến mất rồi hiện lại từng chấm, như người bên kia đang nghĩ câu trả lời
+  dots c: s 1@6 0@18F 0@26 1.6@44O 1@62S; step 12
+  bubble 5.8,16.6: r 0@14 -2@32S 2@56S 0@80S
+  all 5.8,16.6: r -4@16G 5@36S -4@56S 2@74S 0@90S; s .94@16G 1@36
+messages 1060 front=0 back=1 | Hai bong bóng nghiêng vào nhau cụng một cái rồi bật ra
+  front br: r 0@4 -5@20G 9@36F -4@54O 1@72S; tx .2@20G -.6@36F 0@54O
+  back tl: r 0@4 4@20G -6@36F 3@54O 0@72S; tx -.1@20G .5@36F 0@54O
+msg 1000 bubble=0 | Bong bóng tròn dập dềnh như quả bóng nước, bẹt ngang rồi kéo dài dọc
+  bubble 2.2,16.2: sx 1.05@16G .9@34S 1.05@52S .98@70S 1@86S; sy .84@16G 1.05@34S .93@52S 1.02@70S 1@86S; r 0@16 -4@34S 3@52S 0@72S
+msg-2 1020 bubble=0 | Giọt lời nói thu về mũi nhọn rồi rót đầy trở lại, xoay nhẹ quanh mũi
+  bubble bl: s .55@24G .55@30 1.04@50O .98@66S 1@82S; r -8@24G -8@30 5@50O -2@66S 0@82S
+msg-arrow-right 960 bubble=2 arrow=0,1 | Mũi tên giật lùi húc bong bóng, rồi bắn vụt sang phải kéo giãn mình
+  arrow l: tx -2.6@22G 0@40F; sx .75@22G 1.12@36F .94@50O 1@66S
+  bubble 2.2,16.2: r 0@12 -6@24O 3@44S 0@64S; s 1@12 .94@24O 1@46S
+msg-check 980 bubble=0 badge=1 | Dấu tích lăn theo vành bong bóng xuống tới góc rồi khựng lại
+  badge 8.7,8.4: r -62@22G -62@28 5@50F -2@64O 0@78S
+  bubble c: r 0@48 5@56O -2@72S 0@88S
+msg-clip 1020 bubble=0 clip=1 | Kẹp giấy bị kéo tuột xuống nén lại rồi bật cài lên như lò xo
+  clip b: sy .55@24G .55@30 1.18@44O .92@58S 1.03@72S 1@86S; sx 1.1@24G 1.1@30 .95@44O 1.02@58S 1@72S
+  bubble 2.2,16.2: r 1@24G -4@46O 2@62S 0@80S
+msg-clock 1040 bubble=0 clock=1 | Kim đồng hồ bị vặn ngược nửa vòng rồi thả chạy về đúng giờ
+  clock c: r -200@30G -204@42 12@62F -5@74S 0@88S
+  bubble 2.2,16.2: s 1@14 .95@40G 1.02@62F 1@78S; r 0@14 2@40G -3@62F 0@80S
+msg-content 1020 bubble=0 lines*=1,2 | Hai dòng chữ đổi độ dài cho nhau như câu đang được sửa
+  lines l: sx .45@22G .45@32 1.25@52O 1.2@60 1@78G; step 9
+  bubble c: sx .95@22G 1.02@50O 1@68S; sy 1.02@22G .98@50O 1@68S
+  all 2.2,16.2: sx .9@20G 1.03@48O 1@66S; sy 1.03@20G .97@48O 1@66S
+msg-dotted 1080 dash*=0,2,3,5,4,6,1 | Các nét đứt sáng lên đuổi nhau vòng quanh bong bóng
+  dash c: s 1@4 .15@24F 1.3@48O 1@72S; step 7
+msg-flag 1060 bubble=2 pole=0 flag=1 | Gió nổi, lá cờ uốn phần phật quanh cột ba nhịp tắt dần
+  flag l: sx .72@14G 1@28S .74@42S 1@56S .88@70S 1@84S; k -10@14G 9@28S -9@42S 6@56S -3@70S 0@84S
+  pole b: r 3@14G -3@28S 2@42S -1.5@56S 0@72S
+  bubble 2.2,16.2: r 0@10 -2@30S 1.5@50S 0@70S
+msg-forward 980 bubble=0 head=1 | Mũi tên nạp đà ép bẹp bong bóng, rồi cả tin nhắn phóng tới và dừng gấp
+  bubble l: sx .84@24G 1.03@40F .97@52O 1@68S; sy 1.04@24G .97@40F 1.01@52O 1@68S
+  head bubble>9,8.7: tx -.6@24G .8@42F .8@52 0@72G; s .8@24G 1.2@42F 1@72G
+msg-heart 1020 bubble=0 heart=1 | Trái tim nảy lên ngả nghiêng rồi rơi lại, bong bóng nhún đón
+  heart b: ty .3@16G -4@38O 0@58F; r 0@16 -20@38O 6@58F 0@74S; sy .82@16G 1.05@28O 1@38 1@58 .84@65O 1@84G
+  bubble 2.2,16.2: sy 1@56 .94@65O 1@84G; r 0@56 3@65O 0@82S
+msg-lock 1040 bubble=1 body=0 shackle=2 | Càng khoá xoay mở quanh chân phải, ngập ngừng rồi tự sập kín
+  shackle br: r 0@10 32@32P 28@50 0@62F; ty -.5@32O -.5@50 .1@62F 0@72S
+  body b: sy .92@14G 1@32 1@61 .82@68O 1@88P
+  bubble 2.2,16.2: r 0@61 4@69O -1@84S
+msg-pen 1060 bubble=0 pen=1 | Bút lăn trên các đầu ngón rồi chấm một dấu vào góc
+  pen c: r -30@18G 20@36S -10@50G 0@66S; tx 0@36 -1.2@50G -.6@58F 0@76O; ty 0@36 -1.6@50G .3@58F 0@76O
+  bubble 2.2,16.2: s 1@56 .95@63O 1@80G; r 0@56 3@63O 0@80S
+msg-pen-content 1100 bubble=0 pen=3 lines*=1,2 | Bút lướt viết từng dòng trong bong bóng rồi nhấc lên góc
+  lines l: sx 1@4 0@16F 0@22 1@50O; step 14
+  pen bl: tx -5@18G -2.2@40S -4.8@48S 0@72S; ty 0@18 .2@40 3.4@48S 2.6@60 0@76S; r 8@18G -8@34S 6@48S -8@62S 0@78S
+  bubble 2.2,16.2: s 1@70 .97@78O 1@92S
+msg-plus 960 bubble=1 plus=0,2 | Dấu cộng quay tít như chong chóng rồi khựng, bong bóng quay lệch theo
+  plus c: turn 360 16 60; s .7@16G 1.05@40O 1@60S
+  bubble c: r 5@16G -10@44O 3@62S 0@80S
+msg-quote 1040 bubble=0 marks*=1,2 | Hai dấu ngoặc nhảy từ hai mép vào giữa, chạm nhau rồi tách về chỗ
+  marks b: tx 0@6 .8@36F 0@56O; ty .3@14G -1.4@26O 0@38F; sx .86@14G 1@26 1@36 .86@42O 1@62S; step 5
+  bubble c: s 1@34 .95@44O 1.02@60S 1@76S
+  all 2.2,16.2: r -7@18G 9@40S -5@58S 2@74S 0@90S
+msg-smile 1040 bubble=0 smile=1 | Cười rung cả người, miệng nhún lên xuống theo nhịp ha ha ha
+  smile c: ty .8@14G -1@26S .8@38S -.8@50S .5@62S 0@76S; sx .9@14 1.15@26S .95@38S 1.12@50S 1@66S
+  bubble b: sy .92@14G 1.02@26S .93@38S 1.02@50S .97@62S 1@76S
+  all b: sy .88@14G 1.02@26S .9@38S 1.02@50S .95@62S 1@76S
+msg-sparkle 1040 bubble=0 sparkle=1 | Tia sáng xoay tròn lên cao trong bong bóng rồi rơi về góc loé sáng
+  sparkle c: tx -5@34O 0@58F; ty -4.5@34O 0@58F; r -180@34O 0@58F; s .8@34 .8@50 1.15@64O 1@82S
+  bubble 2.2,16.2: s 1@57 .95@65O 1@84S
+  @fill spark=0 bubble=1
+  spark 14.2,14.4: s .35@32O .35@46 1.12@64O 1@82S; r -180@34O 0@60F
+msg-star 1040 bubble=0 star=1 | Ngôi sao lật mình như huy chương rồi rung cánh tự hào
+  star c: flip 12 52; r 0@50 14@60S -9@72S 4@84S
+  bubble 2.2,16.2: r 0@28 -5@46O 2@64S 0@80S
+msg-user 1060 bubble=0 head=1 body=2 | Người bật dậy từ thấp lên cao như giơ tay phát biểu, bong bóng căng ra
+  body b: sy .55@20G .55@28 1.12@44O .96@58S 1@72S; sx 1.05@20G 1.05@28 .97@44O 1@58
+  head b: ty 2.2@20G 2.2@28 -1@46O .4@60S 0@74S; s .85@20G .85@28 1@44O
+  bubble 2.2,16.2: s 1@28 1@34 .94@46O 1.01@62S 1@76S; r 0@34 -4@46O 0@66S
+msg-writing 1080 bubble=0 dots*=2,1,3 | Ba chấm rượt nhau sang phải như con sâu bò, bong bóng phập phồng
+  dots c: tx -1@18G 1.1@40S -.3@58S 0@74S; sx 1@8 1.5@30S 1@50S; step 7
+  bubble c: s .96@18G 1.02@40S .99@58S 1@74S
+  all c: sx .92@16G 1.03@36S .97@54S 1@74S; sy 1.03@16G .96@36S 1.02@54S 1@74S
+msgs 1060 back=0 front=1 | Bong bóng trước lăn tới che bạn, bong bóng sau ngoi lên cãi lại
+  front br: tx -1.4@22G .1@46O 0@62S; r -10@22G 6@46O 0@66S
+  back bl: s 1@14 .86@26G 1.05@52O 1@70S; r 0@14 4@26G -6@52O 0@72S
+msgs-2 1040 back=0 front=1 | Hai giọt lời thay phiên phình to rồi xẹp như nói qua nói lại
+  back bl: s 1.03@20O .84@44S 1.02@66S 1@84S
+  front br: s .82@20O 1.08@44S .92@66S 1@84S
+newspaper-2 1060 page=0 roll=1 lines*=2,3 | Tờ báo cuộn mép lại rồi bung phẳng, hàng tít trượt vào
+  page r: sx .82@22G .84@30 1.02@48O 1@64S; k 2@22G -2@48O 0@64S
+  roll page>c: sy .9@22G 1.05@48O 1@64S
+  lines page>l: sx 1@10 .2@26F .2@32 1.08@54O 1@70S; step 6
+  all r: sx .82@22G .84@30 1.02@48O 1@64S; k 3@22G -3@48O 0@64S
+notification 980 frame=0 ring=1 | Chấm tròn đánh vào góc khung như búa gõ, khung rung vang
+  ring c: s .75@20G 1.12@36F 1@54O; tx .2@20 -1.2@36F 0@54O; ty -.2@20 1.2@36F 0@54O
+  frame bl: r 0@34 -5@42O 4@54S -2.5@66S 1.2@78S 0@92S
+paper-plane 1020 plane=2 fold=1 keel=0 | Máy bay giấy lùi thấp mũi rồi phóng chéo lên, chao cánh khi hãm lại
+  plane bl: s .78@22G .78@28 1.05@44F .97@56O 1@74S; r 9@22G -6@44F 7@60S -3@76S 0@92S
+  fold plane>c: theo
+  keel plane>t: sy 1@22 .75@42F 1.08@58O 1@74S
+  all bl: s .78@22G .78@28 1.05@44F .97@56O 1@74S; r 9@22G -6@44F 7@60S -3@76S 0@92S
+paper-plane-2 1060 plane=1 fold=0 | Máy bay nhào lộn một vòng tròn trên không rồi bay thẳng lại
+  plane c: turn -360 16 66; s .8@16G .74@42 1@68O
+  fold plane>c: theo
+  all c: turn -360 16 66; s .8@16G .74@42 1@68O
+paper-plane-3 980 plane=1 fold=0 | Máy bay chúi xuống nạp đà, vút thẳng lên rồi lắc đuôi đứng yên
+  plane c: ty .8@22G -.9@40F -.6@52 0@74G; sy .82@22G 1.06@38F .97@52O 1@70S; sx 1.03@22G .88@38F 1.02@52O 1@70S; r 0@44 7@56S -4@70S 0@86S
+  fold plane>b: sy 1@22 .5@40F 1.15@56O 1@72S
+paper-plane-4 980 plane=1 fold=0 | Máy bay ép dẹt lùi lại, lao sang phải rồi phanh dựng mũi
+  plane l: sx .78@22G 1.03@40F .92@52O 1@70S; sy 1.03@22G .86@40F 1.02@54O 1@70S; r 0@40 -6@52O 2@68S 0@84S
+  fold plane>l: sx .6@22G 1.5@40F .9@56O 1@72S
+paper-plane-4-clock 1060 plane=1 fold=0 clock=2 | Kim giờ chạy đủ vòng, tới giờ thì máy bay phóng đi
+  clock c: r -14@10G 360@46G
+  plane l: sx 1@18 .84@44G 1.06@58F .97@68O 1@84S; tx 0@44 .4@58F 0@80G
+  fold plane>l: sx .7@44G 1.3@58F 1@76O
+paper-plane-4-link 1060 plane=1 fold=0 left=2 right=3 mid=4 | Hai mắt xích tách ra rồi kẹp vào nhau, máy bay giật mũi theo
+  left c: tx -1.1@22G .7@40F 0@58O
+  right c: tx .1@22 -1.4@40F 0@58O; sx .8@22G .8@40 1@58O
+  mid c: sx .3@22G .4@34 1.3@44O 1@62S
+  plane l: r 0@38 -7@48O 4@64S 0@82S; sx 1@38 .95@48O 1@64S
+  fold plane>c: theo
+paper-plane-fast 1000 plane=1 fold=0 streak*=2,3 | Hai vệt gió vẽ ra sau đuôi, máy bay rung mạnh rồi vọt tới
+  plane c: tx -1.6@22G .5@42F .3@54 0@74G; ty 1.6@22G -.5@42F -.3@54 0@74G; s .88@22G 1@42F
+  fold plane>c: theo
+  streak tr: s 1@6 0@22F 0@32 1.2@50O 1@70S; step 10
+paperclip 1020 clip=0 | Kẹp giấy được kẹp vào giấy, trượt xuống sâu rồi nảy lên đu đưa
+  clip t: sy .84@18G 1.03@36F .94@50O 1@66S; r 0@30 7@48S -5@64S 2@80S 0@94S
+paperclip-2 1060 clip=0 | Sợi thép duỗi mất rồi tự uốn lại thành chiếc kẹp nghiêng
+  clip c: draw 26 74; r 0@26 -4@60 3@80S 0@94S
+paperclip-minus 960 clip=1 minus=0 | Dấu trừ thụt vào rồi vươn ra gỡ kẹp, kẹp tuột nghiêng xuống
+  minus r: sx .3@22G 1.05@42O 1@58S
+  clip t: r 0@26 8@44O -4@60S 1.5@76S 0@90S; ty 0@26 .5@44O 0@64S
+paperclip-plus 1000 clip=2 plus=0,1 | Dấu cộng bay vào vặn chặt, kẹp nhún mình đón
+  plus c: turn 90 20 50; s .4@20G 1.1@46O 1@64S
+  clip b: sy 1@30 .88@48O 1.02@64S 1@80S; sx 1@30 1.04@48O 1@66S
+pen 1060 pen=0 | Bút cắm ngòi viết ngoằn ngoèo ba nét rồi dừng
+  pen bl: r -8@14G 9@28S -10@42S 7@56S -4@70S 0@86S; tx .6@14 1.4@28S .5@42S 1.2@56S 0@76S; ty -.5@14 0@28 -.6@42 0@56 0@76
+pen-2 1080 pen=1 band=0 | Bút được xoay một vòng quanh ngón tay rồi hạ ngòi xuống
+  pen c: turn 360 18 64; s .86@18G .8@44 1@68O
+  band pen>c: theo
+  all c: turn 360 18 64; s .86@18G .8@44 1@68O
+pen-draw 1100 left=0 right=1 pen=2 | Bút lượn theo đường cong, nét vẽ chạy ra trước rồi vòng về sau
+  left c: draw 20 52
+  right c: draw 34 74
+  pen bl: tx -4@20G -3.6@32S 0@52S .8@64S 0@80S; ty 0@20 3.4@32S -.6@52S 1.4@64S 0@80S; r 6@20G -10@44S 8@62S 0@80S
+pen-draw-sparkle 1100 left=0 right=1 pen=2 star=3 | Bút vung một vòng, nét vẽ hoá phép bật thành tia sáng
+  pen bl: r 14@16G -14@36S 8@52S 0@70S; tx -1.4@16G 1.4@36S 0@56S; ty 1@16 -.4@36S 0@56S
+  left c: draw 22 58
+  right c: undraw 20 54
+  star c: s 1@8 0@22F 0@48 1.15@64O 1@82S; r 0@48 90@64O
+pen-nib 1000 nib=1 slit=0 dot=3 base=2 | Ngòi bút ấn xuống xoè khe mực rồi nhấc lên, đế lún
+  nib b: sy .74@22F .76@30 1.04@46O .98@60S 1@74S; sx 1.18@22F 1.16@30 .95@46O 1@60
+  slit nib>t: sy .7@20F 1.1@42O 1@60S
+  dot nib>c: s 1.4@22F .8@42O 1@60S
+  base b: ty 0@14 .3@22F 0@44O; sx 1@14 1.12@22F .97@42O 1@58S
+  all b: sy .82@20F 1.03@42O .98@58S 1@72S; sx 1.05@20F .97@42O 1@58
+pen-nib-2 1040 nib=1 slit=0 dot=3 clip=2 | Ngòi bút máy rạch một nét chéo, giọt mực phình ra giữa khe
+  nib bl: r -9@18G 11@40S 7@52 -4@68S 0@86S
+  slit nib>c: theo
+  clip nib>c: theo
+  dot nib>c: s .5@18G 1.45@44O 1@66S
+pen-nib-3 1080 squig=1 nib=2 slit=0 dot=4 clip=3 | Ngòi bút uốn theo nét lượn sóng vừa viết bên trái
+  squig c: draw 20 62
+  nib bl: ty -1.4@20G -1@34 .2@48S 0@64S; r 5@20G -7@34S 6@48S -3@62S 0@78S; tx .3@20 -.5@34S .4@48S 0@64S
+  slit nib>c: theo
+  clip nib>c: theo
+  dot nib>c: theo
+pen-plus 980 pen=0 plus=1,2 | Bút chỉ lên gõ một cái, dấu cộng bật ra ở góc
+  pen bl: r 6@18G -9@36F 2@54O 0@70S
+  plus c: s 1@8 0@20F 0@34 1.15@50O 1@68S; r -90@20 -90@34 0@54O
+pen-sparkle 1080 pen=0 small=1 big=2 dot=3 | Bút vẩy như đũa thần, tia sáng văng ra từng hạt
+  pen bl: r 12@20G -10@36F 4@52O 0@70S
+  dot c: s 1@6 0@18F 0@34 1.4@46O 1@62S
+  small c: s 1@6 0@18F 0@40 1.2@54O 1@70S; r 0@40 90@58O
+  big c: s 1@6 0@18F 0@50 1.15@66O 1@84S; r 0@50 90@70O
+pen-writing 1040 pen=0 line=1 | Bút kéo lê sang phải, để lại một gạch chân rồi quay về
+  pen bl: tx 1.6@22F 1.6@28 .4@50O 0@68S; r 7@22G -9@44O 0@64S
+  line l: sx 1@6 0@20F 0@24 1.06@48O 1@66S
+pen-writing-2 1100 pen=0 long=1 short=2 | Bút chấm hai lần, mỗi lần một dòng bật ra bên cạnh
+  pen bl: r 0@8 -7@20O 4@30F 0@38 -7@50O 4@60F 0@72S; ty 0@8 -.8@20O 0@30F 0@38 -.8@50O 0@60F
+  long l: sx 1@4 0@14F 0@30 1.08@46O 1@60S
+  short l: sx 1@4 0@14F 0@60 1.12@76O 1@92S
+pen-writing-3 1080 pen=0 wave=1 | Bút lắc cán đều tay, nét lượn sóng chạy ra từ ngòi
+  wave c: draw 20 66
+  pen bl: r -6@16G 6@28S -6@40S 6@52S -3@64S 0@78S; ty -.4@16 0@28S -.4@40S 0@52S -.2@64S 0@78
+pen-writing-4 1100 pen=1 curve=0 | Bút chạy dọc hàng, nét chữ S uốn dài ra bên dưới
+  curve c: draw 22 72
+  pen bl: tx -4@22G -4.4@30 3@56S 0@80S; ty 0@22 1@30 1@56 0@76S; r 8@22G -10@50S 4@66S 0@82S
+pen-writing-5 1100 pen=3 lines*=0,1,2 | Bút gõ nhịp trên hàng, ba dòng trượt ra lần lượt
+  lines l: sx 1@4 0@16F 0@20 1.04@48O 1@64S; step 13
+  pen bl: tx -3.4@16G 1.4@34S -2.4@46S 1.4@62S 0@80S; r 7@16G -8@34S 6@46S -6@62S 0@80S
+pen-writing-6 1080 pen=1 band=0 wave=2 | Bút đứng nét, đi xuống theo nét lượn dọc bên trái
+  pen bl: ty -.9@20G .4@58S 0@74S; tx -1@20G .5@34S -1@46S 0@62S; r -4@20G 6@34S -5@46S 0@64S
+  band pen>c: theo
+  wave c: draw 20 60
+pen-writing-7 1080 pen=0 lines*=1,2 | Bút với lên góc trên quệt hai dòng rồi rơi về chỗ
+  pen bl: ty -1.2@18G -1.2@50 0@66F; r -11@18G 5@34S -8@48S 0@66F; sy 1@66 .96@72O 1@86G
+  lines l: sx 1@4 0@16F 0@20 1.08@44O 1@60S; step 14
+pen-writing-8 1080 pen=0 short=1 long=2 | Bút lướt từ trái sang phải trên đường kẻ, chữ mọc theo
+  pen bl: tx -6@20G -6@26 1@54S 0@72S; r 8@20G -9@40S 5@56S 0@74S
+  short l: sx 1@4 0@18F 0@28 1.1@50O 1@66S
+  long c: sx .9@20G 1.01@54S 1@72S; ty 0@20 .3@28O 0@60
+task 1060 cloud=2 wisp=0 prompt=1 cursor=3 | Mây phồng lên nhận lệnh, dấu nhắc lao tới, con trỏ nháy hai lần
+  cloud b: sy .92@16G 1.02@34O 1@54S; sx 1.02@16G .98@34O 1@54S
+  wisp cloud>c: theo
+  prompt l: tx -1.4@20G .8@36F 0@54O
+  cursor c: sx 1@34 .1@40F .1@44 1@52O 1@58 .1@64F .1@68 1.1@78O 1@90S
+task-2 1000 ring=0 prompt=2 cursor=1 | Dấu nhắc bẹp lại rồi bung nhọn, con trỏ trượt vọt sang phải
+  prompt l: sx .3@20G 1.3@38O 1@56S
+  cursor l: tx -3@20G -3@30 .7@46F 0@62O; sx .5@20G .5@30 1@46
+  ring c: s 1@38 .96@47O 1@66S
+  all c: sx .9@20G 1.03@42F .98@58O 1@74S; r 0@20 5@44O 0@66S
+task-search 1080 frame=4 prompt=1 cursor=0 lens=2,3 | Kính lúp rà một vòng xuống khung lệnh rồi quay lên góc
+  lens c: tx -3.4@20G -5@34S -2.6@50S 0@72S; ty 1.4@20G 4.6@34S 5.4@50S 0@72S; r -10@34 0@72S
+  prompt c: s 1@22 1.28@36O 1@52S
+  cursor c: s 1@36 1.3@50O 1@66S
+  frame bl: r 0@66 2.5@74O 0@90S
+  @fill glass=0 frame=1
+  glass 13,5: tx .5@18G -.6@34S .5@50S 0@66S; ty -.4@18G .6@34S .6@50S 0@66S; r -14@18G 16@34S -8@50S 0@68S; s .8@18G 1.1@44S 1@66S
+thread 1080 top=5 bottom=4 wraps*=3,2,1 tail=0 | Chỉ rút ra khỏi ống từng vòng rồi quấn lại, đuôi chỉ vẫy
+  wraps l: sx 1@6 .08@26F .08@32 1.03@58O 1@76S; step 9
+  tail bl: r 0@14 -14@34G 12@54S -6@70S 0@86S
+  top b: ty 0@10 -.2@30 .2@56S 0@74S
+  bottom b: sy 1@10 .97@34 1.01@60S 1@76S

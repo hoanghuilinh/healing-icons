@@ -1,0 +1,733 @@
+ai-agents 1100 front=3 feyes=1,2 fant=4 back=0 beyes=5,6 bant=7 | Hai robot trò chuyện: robot trước ngẩng lên hỏi, robot sau nghiêng đầu đáp lại
+  front 6.8,17: r 4@12G -9@30O -6@44 0@60S; sy .94@12G 1.02@30O 1@50
+  feyes front>c: tx .8@30O .7@44 0@60G
+  fant front>b: r 0@16 -16@34O 14@50S -5@64S
+  back 13,9: r 0@36 8@54O 5@68 0@86S; ty 0@36 -.4@54O 0@80G
+  beyes back>c: tx -.7@54O -.6@68 0@86G
+  bant back>b: r 0@40 18@58O -12@74S
+  all b: r 3@12G -6@32O 6@56G 0@80S
+ai-developer 1080 head=3 eyes=4,5 ears=6,7 laptop=1 hand=2 arm=0 | Robot cúi xuống máy tính, mắt đảo đọc từng dòng, tay gõ hai nhịp làm máy rung
+  head 7,8: ty -.3@12G .9@28O .8@66 0@84G; r -3@12G 7@28O 6@66 0@84G
+  eyes head>c: tx -.9@26G .9@44G -.8@50O .8@66G 0@82G
+  ears head>c: theo
+  hand r: r 0@28 -14@36O 0@42F -14@52O 0@58F
+  laptop bl: r 0@40 -5@45O 0@54G 0@56 -5@61O 0@76G
+  arm tr: r 0@26 5@36O 0@42F 5@52O 0@58F
+antenna 1050 dish=0 pole=3 left=1 right=2 base=4 | Đầu phát thu nhỏ tích điện rồi phóng, hai cánh sóng bị thổi bật ra hai bên
+  dish b: s .72@20G 1.16@34O .96@52S 1@70S
+  pole b: sy .84@20G 1.06@34O 1@54S
+  left 9,7: s .5@20F 1.1@42O 1@62S
+  right 9,7: s .5@20F 1.1@42O 1@62S
+  base b: sx .9@20G 1.12@36O 1@58S
+  all b: sy .86@20G 1.04@36O 1@58S; sx 1.05@20G .98@36O 1@58S
+antenna-2 1100 ball=2 mast=7 in=4,6 out=3,5 legs=1,0 | Sóng rút hết về đỉnh tháp rồi lan ra hai đợt, chân tháp choãi vì sức dội
+  ball 9.8,5: s 1.3@26F .8@36O 1.1@52S 1@66S
+  mast b: sy .9@26F 1.05@36O 1@54S
+  in 9.8,5: s .3@22F .3@28 1.15@44O 1@62S
+  out 9.8,5: s .35@20F .35@38 1.06@58O 1@78S
+  legs t: sx 1@26 1.12@36O 1@58S; sy 1@26 .94@36O 1@58S
+artificial-intelligence 1050 spark=4 stem=3 foot=2 a=0 bar=1 | Ngôi sao trên chữ i nhún, nhảy lên xoay một vòng rồi đáp, chữ i lún, chữ A giật mình
+  spark c: ty .7@16G -1.2@36O .5@54F 0@72G; r 0@16 90@52G 90@100; s .85@16G 1.15@36O 1@54
+  stem b: sy .9@16G 1.04@32O 1@50 .84@59O 1@78G
+  foot b: sx 1@52 1.14@60O 1@78G
+  a b: sy 1@54 .92@62O 1.02@76G 1@88
+  bar a>c: draw 22 52
+banking-online 1050 screen=0 base=1 coin=2,3,4 | Ký hiệu đô la lật như đồng xu trên màn hình, đáp lại làm máy lún
+  coin c: ty .3@14G -.8@36O 0@60F; flip 14 60
+  screen b: sy 1@58 .93@65O 1@84G; sx 1@58 1.03@65O 1@84G
+  base c: sx 1@60 .92@67O 1@86G
+  all b: hop 1 16 58
+battery 960 body=0 tip=1 | Cực pin bị ấn tụt vào, vỏ pin dồn lại rồi điện căng phồng đẩy cực bật ra
+  body l: sx .84@22G 1.03@42O 1@62S; sy 1.07@22G .97@42O 1@62S
+  tip l: tx -2.4@22G .3@40O 0@58S; sx .6@22G 1.15@42O 1@62S
+  all l: sx .84@22G 1.03@42O 1@62S; sy 1.06@22G .97@42O 1@62S
+battery-alert 1050 body=4 tip=0 tri=1 mark=2 dot=3 | Tam giác cảnh báo bật nảy trên thân pin, dấu than gõ xuống, vỏ pin rùng mình
+  tri b: sy .8@16G 1.1@34O .96@52S 1@68S; sx 1.08@16G .95@34O 1@54S
+  mark 9,12: ty .5@16G -.9@36O .3@52F 0@66S
+  dot c: s 1@44 .4@52F 1.5@62O 1@78S
+  body c: tx 0@30 -.5@38O .5@48S -.3@58S .1@68S 0@78S
+  tip c: tx 0@30 -.5@38O .5@48S -.3@58S .1@68S 0@78S
+battery-charging 960 bolt=3 left=0 right=1 tip=2 | Tia sét rút lên rồi giáng xuống giữa pin, hai nửa vỏ bị đánh giãn ra
+  bolt 9,9: ty -1@20G .5@36F -.2@52O 0@66S; r 10@20G -4@36F 0@56S; s .85@20G 1.12@36F 1@56S
+  left c: tx .5@20G .5@34 -.7@44O 0@68S
+  right c: tx -.5@20G -.5@34 .5@44O 0@68S
+  tip c: tx -.5@20G -.5@34 .5@44O 0@68S
+  @fill-duo vo=0 tip=1 bolt=2
+  vo 9,9: sx .95@20G .95@34 1.06@44O 1@68S; sy 1.03@20G 1.03@34 .97@44O 1@68S
+battery-full 1050 fill=2 body=0 tip=1 | Pin tụt cạn rồi nạp một mạch từ trái sang đầy ắp, vỏ phồng lên
+  fill l: sx .12@26G .12@34 1.05@66O 1@82S
+  body c: s 1@60 1.03@70O 1@88S
+  tip l: sx .7@26G .7@50 1.25@68O 1@86S
+  all c: sx .88@26G 1.03@58O 1@78S
+battery-high 1080 bars*=0,1,2 body=3 tip=4 | Ba vạch điện mọc lên từ đáy lần lượt, vạch cuối đầy làm cực pin nảy
+  bars b: sy 1@4 .1@22F .1@34 1.12@60O 1@78S; step 9
+  tip l: sx 1@62 1.35@74O 1@92S
+  body c: sx 1@62 1.02@74O 1@92S
+battery-low 1100 bar=2 body=0 tip=1 | Vạch cuối cùng thoi thóp: tắt lịm, gượng sáng, lại xẹp, vỏ pin sụp xuống theo
+  bar b: sy .15@20F .75@34O .3@48F .3@56 1.08@74O 1@88S
+  body b: sy .92@22G .97@36O .9@50G .9@56 1.02@74O 1@88S; sx 1.02@22G 1@36 1.03@50G 1@74O
+  tip body>c: theo
+battery-medium 1050 bars*=1,0 body=2 tip=3 | Hai vạch bị cực pin hút trượt sang phải rồi dội ngược về chỗ cũ
+  bars c: tx -.6@16G 3@40O 2.8@50 -.5@70G 0@84S; sx 1@16 .8@30 1@44; step 8
+  body c: tx 0@34 .3@46O 0@66G
+  tip c: tx 0@34 .3@46O 0@66G
+brain-nodes 1100 brain=7 crease=6 l1=5 l2=2 l3=3 n1=4 n2=0 n3=1 | Bộ não co lại nghĩ rồi bắn ba xung ra ba nút, từng nút nảy sáng
+  brain r: sx .88@18G 1.05@32O 1@54S; sy .95@18G 1.02@32O 1@54S
+  crease brain>c: theo
+  l1 bl: draw 16 42
+  l2 l: draw 18 48
+  l3 tl: draw 20 54
+  n1 c: s 1@8 .5@20F .5@34 1.25@48O 1@66S
+  n2 c: s 1@10 .5@22F .5@40 1.25@54O 1@72S
+  n3 c: s 1@12 .5@24F .5@46 1.25@60O 1@78S
+brain-nodes-2 1080 left=3 right=2 wa=0 wb=1 na=4 nb=5 | Hai bán cầu tách ra rồi khép lại, hai nút thần kinh trượt qua nhau
+  left r: tx .3@14G -.7@36O -.6@50 0@66F; sx .96@72O 1@88G
+  right l: tx -.3@14G .7@36O .6@50 0@66F; sx .96@72O 1@88G
+  na left>c: ty 0@20 -1.6@40O -1.4@52 0@70G; s 1@20 1.2@40O 1@70G
+  nb right>c: ty 0@20 1.6@40O 1.4@52 0@70G; s 1@20 1.2@40O 1@70G
+  wa b: sy 1@20 1.24@40O 1.2@52 1@70G
+  wb t: sy 1@20 1.24@40O 1.2@52 1@70G
+  all c: sx .94@16G 1.03@38O 1@62S
+brain-sparkle 1000 brain=0 spark=1 | Tia ý tưởng xoáy nhỏ lại rồi loé bung trong não, não giật mình phồng ra
+  spark c: s .3@24G 1.3@42O 1@64S; r -45@24G 90@50O 90@100
+  brain c: s .94@24G .94@32 1.03@46O 1@66S; r 0@24 4@44O -2@60S 0@76S
+  all c: s .9@24G 1.04@42O .99@58S 1@70S; r -5@24G 6@44O -2@60S 0@76S
+circle-power-off 980 ring=0 arc=1 stick=2 | Ngón tay ấn công tắc: vạch dọc cắm xuống, vòng cung khép rồi bật mở lại
+  stick c: ty -.5@14G 2@34F 2@44 -.3@62O 0@78S
+  arc c: r -10@14G 0@34 26@42O 22@52 0@74G; s 1@32 .86@40O 1@66G
+  ring c: s 1@32 .95@40O 1@64S
+  all c: s .93@34O .93@44 1.01@62O 1@78S
+circuits 1100 s1=1 s2=0 s3=6 s4=4 n1=3 n2=2 n3=7 n4=5 | Dòng điện chạy từ chân lên bốn nhánh, từng đầu mút bật nở như bông hoa
+  s1 b: undraw 14 40
+  s2 b: undraw 16 48
+  s3 b: undraw 18 56
+  s4 b: undraw 20 64
+  n1 b: s 0@12F 0@30 1.2@48O 1@64S
+  n2 b: s 0@14F 0@38 1.2@56O 1@72S
+  n3 b: s 0@16F 0@46 1.2@64O 1@80S
+  n4 b: s 0@18F 0@54 1.2@72O 1@88S
+  all b: sy .84@20G 1.04@46O 1@66S; sx 1.04@20G .98@46O 1@66S
+circuits-2 1080 g1=5,4 g2=6,0 g3=3,1 g4=7,2 | Bốn đầu dò nhấp nhô nối nhau như phím đàn, cao thấp so le
+  g1 b: sy .78@14F 1.12@32O 1@52S
+  g2 b: sy 1@12 .78@26F 1.03@44O 1@64S
+  g3 b: sy 1@24 .78@38F 1.1@56O 1@76S
+  g4 b: sy 1@36 .78@50F 1.12@68O 1@88S
+  all b: k -4@18G 5@40S -3@60S 0@80S
+cloud-nodes 1060 cloud=4 la=1 na=0 lb=3 nb=2 | Mây thả hai nút dữ liệu xuống như thả dây, dây căng thì mây nhún
+  cloud b: ty 0@20 .5@28 -.4@48O 0@68S; sx 1.03@26G .98@46O 1@66S
+  na c: ty -2.4@22G .4@44F 0@62S; s .8@22G 1.05@44 1@62S
+  la t: sy .25@22G 1.08@44F 1@62S
+  nb c: ty 0@6 -2.4@30G .4@54F 0@72S; tx -1.4@30G .2@54F 0@72S; s 1@6 .8@30G 1.05@54 1@72S
+  lb tl: s 1@6 .3@30G 1.06@54F 1@72S
+  all t: sy .88@22G 1.03@46F 1@66S
+computer 1080 tower=1 lines*=4,5 led=3 screen=0 foot=2 | Bấm nút nguồn, đèn chớp, hai khe ổ đĩa thò ra, màn hình ngẩng lên
+  led c: s .5@18F 1.4@30O 1@48S
+  tower b: sy 1@14 .96@20O 1@36G
+  lines l: sx 1@26 .4@38F 1.15@56O 1@74S; step 8
+  screen b: r 0@30 -6@48O 3@64S 0@80S; ty 0@30 -.5@48O 0@68F
+  foot c: sx 1@62 1.2@69O 1@86G
+connect 1000 link=4 a=0 b=1 c=2 d=3 | Hai nút chéo bị sợi dây kéo sát lại rồi bung về, hai nút kia chớp nhìn
+  link c: s .7@22G .7@32 1.05@52O 1@70S
+  a c: tx 1.5@22G 1.5@32 -.3@52O 0@70S; ty -1.5@22G -1.5@32 .3@52O 0@70S
+  b c: tx -1.5@22G -1.5@32 .3@52O 0@70S; ty 1.5@22G 1.5@32 -.3@52O 0@70S
+  c c: s 1@30 .8@42O 1.08@62O 1@80S
+  d c: s 1@30 .8@42O 1.08@62O 1@80S
+connect-plus 1050 plus=4,5 link=3 a=0 b=1 d=2 | Dấu cộng xoay vào chỗ trống, sợi dây rồi nối thêm một nhịp
+  plus c: turn 90 14 48; s .5@14G 1.18@44O 1@64S
+  link c: draw 40 74
+  a c: s 1@34 .84@44O 1@64S
+  b c: s 1@66 .84@74O 1@92S
+  d c: s 1@30 .9@42O 1@62S
+  @fill plus=0 d=1 khoi=2
+  @fill-duo plus=0 d=1 khoi=2
+  khoi bl: s 1@34 .82@46O 1.05@64G 1@82S
+connection 980 plug=1,2,3 cable=0 | Phích cắm lùi xuống rồi cắm phập lên, vòng dây rùng một nhịp
+  plug c: ty 1.1@20G -1@38F -.8@50 0@70G
+  cable b: sy .97@20G 1@36 1.02@42O 1@62S; r 0@36 -4@44O 2@58S 0@72S
+connection-2 1080 a=1 wire=0 b=2 | Nút trên phát tín hiệu chạy dọc dây, nút dưới bật lên khi nhận được
+  a c: s .75@14G 1.15@26O 1@44S
+  wire c: draw 22 58
+  b c: s 1@14 .45@26F .45@50 1.25@62O 1@80S
+  all c: r -8@18G 8@42O -3@62S 0@78S
+connection-3 1080 right=0 top=1 left=2 bottom=3 | Bốn vòng dây đan bị rút nới ra bốn phía rồi siết chặt thành nút
+  right c: tx -.4@14G 1@34O .9@46 -.5@62F 0@80S
+  left c: tx .4@14G -1@34O -.9@46 .5@62F 0@80S
+  top c: ty .4@14G -1@34O -.9@46 .5@62F 0@80S
+  bottom c: ty -.4@14G 1@34O .9@46 -.5@62F 0@80S
+  root c: r -6@16G 0@34 0@46 10@64F 0@84S
+cyborg 1050 head=0 eye=1 | Mắt máy quét ngang rồi phóng to khoá mục tiêu, đầu ngoảnh theo sau
+  eye c: tx -1.1@18G 1.3@38G .9@52 0@72G; s .8@18G .9@38 1.25@50O 1@72S
+  head b: r 2@20G -4@44O -3@56 0@78G
+  all b: r 3@18G -6@42O -4@56 0@78G
+data-settings 1050 ruler=8 ring=9 teeth=0-7 | Bánh răng nhích từng nấc hai lần, thước ê ke bị đẩy trượt theo mỗi nấc
+  ring c: s .94@12G 1@24
+  teeth 12.5,12.6: r -90@14G -40@28O -45@36 -51@44G 5@60O 0@72S
+  ruler br: r 0@20 -2.5@28O 0@42G 0@52 -2.5@60O 0@78G
+decentralize 1100 core=7 arc=5 l1=6 l2=2 l3=3 n1=4 n2=0 n3=1 | Lõi trung tâm co lại rồi đẩy quyền ra ba nút, vòng cung úp xuống che
+  core c: s 1.18@18G .84@32O 1@52S
+  arc b: ty 0@10 .9@28G -.2@48O 0@66S
+  l1 tr: sx .6@20G 1.08@40O 1@60S; sy .6@20G 1.08@40O 1@60S
+  l2 t: sy .4@22G 1.1@42O 1@62S
+  l3 tl: sx .6@24G 1.08@44O 1@64S; sy .6@24G 1.08@44O 1@64S
+  n1 c: tx 1@20G -.3@42O 0@62S; ty -1.3@20G .2@42O 0@62S
+  n2 c: ty -1.5@22G .3@44O 0@64S
+  n3 c: tx -1@24G .3@46O 0@66S; ty -1.3@24G .2@46O 0@66S
+desktop-dock 1000 dock=2 window=1 bar=0 | Thanh dock tụt khỏi mép rồi trồi lên lố một chút, cửa sổ nhún theo
+  dock b: ty .5@12G 1@24F 1@32 -.8@50O 0@68S; sy .3@24F .3@32 1.35@50O 1@68S; sx .8@24F .8@32 1.06@50O 1@68S
+  window b: sy 1@40 1.02@52O 1@70S
+  bar c: ty 0@40 -.2@52O 0@70S
+  all b: sy .93@24G 1.03@50O 1@68S
+device-connection 1050 dot=1 in=2 out=3 device=0 | Chấm nguồn nhún, sóng quét chéo lên hai đợt, thiết bị nhận tín hiệu bật ngửa
+  dot c: s .6@14G 1.35@26O 1@44S
+  in bl: s .3@16F .3@24 1.1@40O 1@58S
+  out bl: s .3@14F .3@34 1.06@52O 1@70S
+  device br: r 0@40 2.5@54O -1@70S 0@84S; s 1@40 .97@52O 1@72S
+device-mockup 1050 top=0 bottom=1 | Màn hình tách khỏi thân máy nhấc bổng lên rồi ập xuống khớp lại
+  top c: ty .7@14G -1.7@36O -1.5@52 .9@68F 0@84S
+  bottom c: ty 0@14 1.4@36O 1.2@52 0@64G .7@74O 0@90S; s 1@14 .94@36O .94@52 1@66G
+drawing-tablet 1080 pen=2 tablet=0 screen=1 | Bút hạ xuống bảng vẽ quẹt một nét cong, bảng nghiêng theo lực tay
+  pen bl: r 8@14G -10@34O 12@54G -3@72S; tx 0@14 -1.4@34O 1@54G 0@74S; ty 0@14 .5@34O .6@54 0@74S
+  tablet c: r 0@24 -2@38O 2@56G 0@76S
+  screen c: draw 26 66
+enter-key 960 line=0 head=1 | Mũi tên xuống dòng lùi rồi lao gập sang trái, đuôi nét vẽ đuổi theo
+  line c: undraw 20 46
+  head c: tx 2.2@20G -.3@44F .4@56O 0@74S; s .8@20G 1.12@44F 1@66S
+  all r: sx .84@22G 1.03@42F .97@56 1@74S
+face-robot 1080 head=3 eyes=4,5 ears=6,7 ant=2 mouth=0 tooth=1 | Robot há miệng cười khoe răng, ăng ten giật tưng tưng, mắt híp lại
+  mouth b: sy .8@16G 1.3@34O 1.25@50 1@68G; sx .96@16 1.08@34O 1@68G
+  tooth mouth>c: theo
+  eyes c: sy 1@24 .3@34O .3@52 1.1@66O 1@80S; ty 0@24 -.5@34O -.5@52 0@66G
+  ears c: sy 1@26 1.16@36O 1@60S
+  ant b: r 0@22 20@32O -18@44S 12@56S -5@70S 0@82S
+  head b: sy .96@16G 1.01@34O 1@60S
+  all b: sy .92@16G 1.04@34O 1@60S
+face-robot-2 1060 head=0 rear=1 lear=2 mouth=3 ant=4 leye=5 reye=6 | Robot nghiêng đầu nháy một mắt, má ăng ten đổ về bên kia
+  head b: r 4@14G -9@34O -7@54 0@76S
+  rear head>c: theo
+  lear head>c: theo
+  mouth head>c: sx 1@24 1.25@36O 1.2@54 1@74G
+  ant head>b: r 0@16 -20@30O 24@48S -8@66S 0@80S
+  leye head>c: s 1@20 1.2@36O 1.15@54 1@74G
+  reye head>c: sy 1@22 .12@32F .12@50 1@62O
+  all b: r 4@14G -9@34O -7@54 0@76S
+face-robot-3 1100 head=6 eyes=4,5 ant=7 larm=0 lclaw=2 rarm=3 rclaw=1 | Robot giơ hai càng lên vẫy, đầu nhún nhảy theo nhịp
+  head b: ty .3@14G -.6@32O .2@48G -.4@62O 0@80G
+  eyes head>c: theo
+  ant head>b: r 14@22G -14@40S 10@56S -5@72S
+  larm tr: r -4@14G 20@34O 6@48G 18@62O 0@82G
+  lclaw 4,11: r -4@14G 34@36O 12@50G 30@64O 0@84G
+  rarm tl: r 4@14G -20@34O -6@48G -18@62O 0@82G
+  rclaw 14,11: r 4@14G -34@36O -12@50G -30@64O 0@84G
+face-robot-4 1050 head=1 leye=2 reye=3 lear=5 rear=4 ant=0 | Robot bị ấn nút trên đỉnh: ăng ten tụt xuống, hai tai bật ra, mắt đảo quanh
+  ant c: ty 1.3@20F 1.3@30 -.3@46O 0@62S
+  head b: sy 1@14 .93@22F .93@30 1.02@46O 1@64S
+  lear r: sx 1@20 .5@28G 1.5@46O 1@66S
+  rear l: sx 1@20 .5@28G 1.5@46O 1@66S
+  leye c: tx 0@32 -.8@44O .8@60G 0@76G; sy .7@22F 1@36
+  reye c: tx 0@32 -.8@44O .8@60G 0@76G; sy .7@22F 1@36
+gear-nodes 1100 ring=8 teeth=0-7 l1=12 l2=11 l3=14 n1=10 n2=9 n3=13 | Bánh răng quay trọn một vòng, mỗi răng hất một nút bật lên lần lượt
+  ring c: s .92@16G 1.04@34O 1@54S
+  teeth 9.1,13.5: turn 360 16 62
+  l1 br: sy .7@20G 1.05@36O 1@54S
+  l2 b: sy .6@28G 1.05@46O 1@64S
+  l3 bl: sy .7@36G 1.05@56O 1@74S
+  n1 c: ty 1.2@20G -.3@38O 0@56S; tx .4@20G 0@38
+  n2 c: ty 0@8 1.3@28G -.3@48O 0@66S
+  n3 c: ty 0@16 1.2@36G -.3@58O 0@76S; tx 0@16 -.4@36G 0@58
+haptic 1000 phone=1 notch=0 left=2 right=3 | Điện thoại rung bần bật hai đợt, hai làn sóng bật ra hai bên mỗi đợt
+  phone c: r -5@8S 5@16S -5@24S 4@32S 0@40S 0@50 -3@56S 3@62S -2@68S 0@76S
+  notch phone>c: theo
+  left r: s .6@8 1.15@22O 1@42S .75@52F 1.1@64O 1@80S
+  right l: s .6@8 1.15@22O 1@42S .75@52F 1.1@64O 1@80S
+hard-drive 1050 case=0 top=1 led=2 | Ổ cứng quay đĩa rung vù vù, đèn hoạt động nhấp nháy kéo dài
+  case b: k 2@10S -3@20S 3@30S -2@42S 1@54S 0@66S
+  top 9,10: k 3@10S -4@20S 4@30S -3@42S 1@54S 0@66S; sy 1@60 .9@68O 1.03@80G 1@92
+  led l: sx .3@12F 1.4@26O .3@38F 1.5@54O .5@66F 1.1@80O 1@92
+  all b: k 3@10S -4@20S 4@30S -3@42S 1@54S 0@66S
+keyboard 1080 board=0 keys*=2,4,5,8,6 space=1 mods=3,7 | Năm phím trên lún lần lượt từ trái sang phải, phím cách dập xuống làm cả bàn phím nảy
+  keys b: s 1@6 .35@20F 1.2@36O 1@54S; step 9
+  space c: sx 1@56 .55@66F 1.12@78O 1@92S
+  mods c: s 1@58 .6@66F 1.1@78O 1@92S
+  board b: sy 1@56 .93@66F 1.02@78O 1@92S; r 0@4 -2@22O 2@54G 0@66F
+  all b: r -5@18O 5@44G 0@58F; sy 1@54 .84@64F 1.04@78O 1@92S
+keyboard-2 1050 board=0 top=6,7,8 mid=3,2,4,5 space=1 | Ngón tay quét từ hàng trên xuống phím cách, từng hàng lún hẳn, thân phím lún sâu dần
+  top c: ty 0@4 .8@18F -.3@34O 0@50S; s 1@4 .4@18F 1.12@34O 1@50S
+  mid c: ty 0@20 .8@34F -.3@50O 0@66S; s 1@20 .5@34F 1.08@50O 1@66S
+  space c: ty 0@36 .8@50F -.3@66O 0@82S; sx 1@36 .5@50F 1.15@66O 1@82S
+  board b: sy .96@18F .98@28 .91@34F .94@44 .82@50F 1.04@68O 1@86S; sx 1.01@18F 1.03@34F 1.06@50F .99@68O 1@86S
+  all b: sy .94@18F .97@28 .9@34F .94@44 .84@50F 1.04@68O 1@86S
+keyboard-2-cable 1080 cable=0 board=1 keys=3-9 space=2 | Dây cáp bị giật, kéo cả bàn phím chồm lên rồi thả rơi xuống
+  cable 9,4.8: k 10@16G -18@36O 10@54S -4@70S 0@84S; sy .85@16G 1.05@36O 1@56
+  board b: ty .4@16G -.9@38O 0@56F; r 0@16 -4@38O 0@56F; sy 1@56 .9@63O 1@82G
+  keys board>c: ty 0@38 -.7@50O .3@60F 0@76S
+  space board>c: ty 0@38 -.7@52O .3@62F 0@78S
+keyboard-2-hide-down 1000 arrow=9 board=0 keys=2-8 space=1 | Mũi tên cắm xuống, kéo bàn phím thụt lùi khuất rồi trồi lên lại
+  arrow c: ty -.8@16G 1@34F .6@46 0@66S; sy .8@16G 1.15@34F 1@50S
+  board t: ty 0@20 1.6@38F 1.4@50 -.2@70O 0@86S; sy 1@20 .72@38F .74@50 1.03@70O 1@86S
+  keys board>c: theo
+  space board>c: theo
+keyboard-2-mouse 1080 mouse=9 wheel=10 board=8 keys=1-7 space=0 | Chuột lượn một đường cong rồi bấm phập, bánh cuộn trượt lên xuống
+  mouse c: tx .4@14G -1.6@34G .3@52G 0@66; ty .2@14 -1.2@34G -.4@52 0@66; r 0@14 -10@34G 4@52G 0@66; sy 1@66 .88@73F 1@88P
+  wheel mouse>c: ty 0@20 -.7@34S .8@50S -.3@64S 0@76
+  board r: sx 1@20 .97@36G 1@56
+  keys c: ty 0@68 .3@74 0@88
+keyboard-2-wireless 1060 near=9 far=10 board=0 keys=2-8 space=1 | Bàn phím nhún lấy hơi rồi thổi hai vòng sóng lên trời, phím nảy hột
+  near 9,6: s .3@18F .3@24 1.25@42O 1@62S
+  far 9,6: s .35@16F .35@34 1.05@54O 1@72S
+  board b: sy .9@18G 1.04@34O .98@50S 1@64S; sx 1.03@18G .98@34O 1@50S
+  keys board>c: ty 0@20 -.7@36O .3@50F 0@66S
+  space board>c: sx .7@18G 1.15@36O 1@56S
+keyboard-3 1100 top*=5,4,6,7 low*=1,0,2,3,8 space=9 | Phím cách đập xuống, từng phím bật lên thành làn sóng như khán đài
+  space c: ty .5@10G -.3@24O 0@38S; sx .7@10G 1.06@24O 1@40S
+  top b: ty 0@16 .5@24G -1.8@42O 0@58F .3@64 0@76S; step 6
+  low b: ty 0@10 .5@18G -1.1@34O 0@50F .3@56 0@68S; sy 1@50 .7@56O 1@72S; step 6
+keyboard-4 1000 board=0 k1=3,4 k2=2,5 space=1 | Gõ hai tay so le: phím chẵn phím lẻ thay nhau lún, bàn phím bập bênh theo
+  board b: r -4@20O 4@42G -2@62S 0@78S
+  k1 board>c: s .4@18F 1.1@32O 1@44 .5@56F 1.08@68O 1@80S
+  k2 board>c: s 1@22 .4@36F 1.1@50O 1@64S
+  space board>c: sx 1@52 .6@62F 1.1@76O 1@90S
+  all b: r -5@20O 5@42G -2@62S 0@78S
+keyboard-4-cable 1050 cable=0 board=1 keys*=3,4,5,6 space=2 | Tín hiệu chạy dọc dây cáp xuống, bốn phím sáng bừng nối đuôi nhau
+  cable b: draw 18 44
+  board b: sy 1@38 .92@46O 1.02@62G 1@78
+  keys c: s 1@14 .3@28F .3@36 1.35@54O 1@72S; step 7
+  space c: sx 1@14 .3@28F .3@56 1.12@76O 1@92S
+keyboard-4-hide-down 980 arrow=6 board=0 keys=2-5 space=1 | Bàn phím gập bẹp như bản lề, mũi tên chỉ xuống nhún hai lần
+  arrow c: ty -.7@14G .9@30F -.4@46G .6@60F 0@78S
+  board t: sy .5@32G .5@46 1.05@66O 1@82S; sx 1@14 .92@32G .92@46 1@66O
+  keys board>c: theo
+  space board>c: theo
+keyboard-4-mouse 1060 mouse=6 wheel=7 board=0 keys=2-5 space=1 | Chuột nhấp đúp hai phát chắc tay, bàn phím bên cạnh giật theo từng phát
+  mouse b: ty -.8@14G 0@26F -.6@38O 0@50F 0@72; sy 1@26 .84@31O 1@40 1@50 .86@55O 1@74G; r 5@14G 0@26F 3@38O 0@50F
+  wheel mouse>c: sy 1@26 .3@31F 1@42 1@50 .3@55F 1.2@68O 1@82
+  board l: r 0@26 -2@33O 0@44G 0@50 -1.5@57O 0@74G
+  keys board>c: theo
+  space board>c: theo
+keyboard-4-wireless 1040 near=6 far=7 board=0 keys=2-5 space=1 | Bàn phím mất sóng lắc tìm trái phải, sóng nghiêng theo rồi bắt được mạng
+  board b: r -5@18G 5@40S 0@58S; sy 1@56 .95@64O 1@82G
+  near 9,6.8: r 14@18G -14@40S 0@58S; s .8@18 .8@52 1.2@66O 1@84S
+  far 9,6.8: r 20@20G -20@42S 0@60S; s .8@20 .8@56 1.08@72O 1@90S
+  keys board>c: theo
+  space board>c: theo
+  all b: r -5@18G 5@40S 0@58S
+keyboard-cable 1100 cable=0 board=1 row=3,5,6,7,9 mods=4,8 space=2 | Dây cáp quẫy như đuôi, bàn phím lắc ngang thoát ra, hàng phím xô lệch theo
+  cable 9,4.8: r -16@14G 18@32S -12@50S 6@68S -2@82S
+  board c: tx .5@14G -.6@32S .4@50S -.2@68S 0@82S
+  row board>c: tx .7@20G -.8@38S .5@56S -.2@74S
+  mods board>c: tx .3@20G -.4@38S .2@56S 0@74S
+  space board>c: sx .7@26 1.1@44O 1@64S
+keyboard-hide-down 1040 arrow=9 board=0 row=2,4,5,8,6 mods=3,7 space=1 | Các phím rơi rụng xuống đáy bàn phím, mũi tên bị hất xuống rồi về
+  row c: ty -.4@14G 1.6@34F 1.4@48 -.3@66O 0@82S
+  mods c: ty -.2@20G .5@38F .4@50 0@68O
+  space c: ty 0@20 .5@36F .4@50 0@68O; sx 1@30 1.15@40O 1@60
+  board t: sy .97@14G 1.05@36F 1@60S
+  arrow c: ty -.9@20G .9@42F .5@56 0@76S; sx .8@20G 1.1@42F 1@62S
+  all t: sy .86@20G 1.04@40F 1@62S
+keyboard-mouse 1080 mouse=8 wheel=9 board=0 row*=2,4,5,7,6 low=3,1 | Chuột lăn bánh cuộn xuống, hàng phím cuộn theo như trang giấy
+  wheel mouse>c: ty -.7@14G .9@34F -.5@46O .8@60F 0@78S
+  mouse b: r 3@14G -4@34F 0@50S; sy 1@30 .95@36O 1@50
+  row b: ty 0@10 .7@30F -.3@48O 0@66S; sy 1@10 .5@30F 1.1@48O 1@66S; step 6
+  low c: tx 0@26 .6@42O 0@64S
+  board b: sy 1@30 .97@40O 1@60S
+keyboard-wireless 1080 near=9 far=10 board=0 row=2,4,5,8,6 mods=3,7 space=1 | Sóng úp chụp xuống bàn phím như bắt tay kết nối, bàn phím rung nhận
+  near 9,6.8: ty 0@4 .5@26F -.4@46O 0@64S; sx .7@26F 1.15@46O 1@64S
+  far 9,6.8: ty -.2@14 1.8@30F -.2@50O 0@68S; sx .9@14 .75@30F 1.06@50O 1@68S
+  board b: sy 1@28 .88@36O 1.03@54G 1@72; sx 1@28 1.03@36O 1@54
+  row board>c: s 1@30 .5@38F 1.15@56O 1@74S
+  mods board>c: s 1@32 .5@42F 1.15@60O 1@78S
+  space board>c: sx 1@32 .6@42F 1.08@60O 1@78S
+laptop 1050 lid=0 base=1 | Nắp máy sập kín xuống rồi bật mở lên lại, đế máy nảy nhẹ
+  lid 9,15.8: sy 1.03@12G .12@36F .12@46 1.05@68O 1@84S; sx 1@12 1.05@36F 1.05@46 1@68O
+  base c: ty 0@34 .4@41O 0@54G; sx 1@34 1.03@41O 1@60G
+laptop-2 1050 lid=0 base=1 | Đế máy trượt ra khỏi túi, màn hình bung lên và lắc nhẹ quanh bản lề
+  lid 9,13: sy .55@22G 1.05@44O .98@60S 1@74S; k 5@22G -5@44O 3@60S 0@76S
+  base c: sx .82@22G 1.02@42O 1@60S; ty .5@22G 0@42
+laptop-3 1100 shell=0 hinge=8 keys*=4,1,5,2,6,3,7 | Bảy phím được gõ lách tách rải khắp bàn, máy nhún nhè nhẹ theo nhịp gõ
+  keys c: s 1@6 .2@22F 1.3@42O 1@62S; step 7
+  shell b: sy .97@12 1@20 .97@28 1@36 .97@44 1@52 .95@62 1.01@76S 1@88
+  hinge shell>c: sx .85@30 1.03@62 1@80
+  all b: sy .92@12 1@22 .92@32 1@42 .92@52 1@62 .9@72 1.01@84S
+laptop-mobile 1060 phone=0 screen=2 base=1 | Điện thoại nhảy ra khỏi laptop rồi đáp cạnh, laptop bị đẩy né sang trái
+  phone b: tx -2@20G .3@44O 0@62S; ty 0@8 -.6@32O 0@46F; s .8@20G 1.05@42O 1@60S; r -6@20G 5@42O 0@62S
+  screen bl: sx 1@20 .92@42O 1@66G; k 0@20 3@42O 0@66G
+  base l: sx 1@20 .9@42O 1@66G
+microchip 1060 case=0 core=1 up=2,3,4 rt=5,6,7 dn=8,9,10 lf=11,12,13 | Nhân chip nén lại rồi phát xung vuông, bốn hàng chân bị đẩy bật ra bốn phía
+  core c: s .6@20G 1.28@36O .95@54S 1@70S; r 0@20 90@40O 90@100
+  case c: s .95@22G 1.03@40O 1@60S
+  up b: sy .3@24F 1.3@44O 1@64S
+  dn t: sy .3@24F 1.3@44O 1@64S
+  lf r: sx .3@28F 1.3@48O 1@68S
+  rt l: sx .3@28F 1.3@48O 1@68S
+  all c: s .88@20G 1.03@40O 1@60S
+mobile 1000 body=1 notch=0 | Điện thoại reo chuông: rung hai đợt ngắn quanh chân máy
+  body c: r -8@8S 8@17S -7@26S 5@35S 0@44S 0@52 -5@60S 4@68S -2@78S 0@88S
+  notch body>c: theo
+mobile-2 1050 body=0 notch=1 home=2 | Ngón tay bấm nút home, máy nhún xuống, đảo tai thỏ co lại rồi nở dài
+  home c: s 1@8 .3@22F 1.5@38O 1@56S
+  body b: sy 1@14 .92@24F 1.03@40O 1@58S; sx 1@14 1.03@24F .99@40O 1@58S
+  notch body>c: sx 1@30 .3@42F 1.4@60O 1@78S
+mobile-circuit 1080 phone=4 notch=0 l1=2 n1=1 l2=5 n2=3 | Mạch điện phóng ra khỏi máy, hai nút lần lượt ghim vào đầu dây
+  l1 l: sx .15@20F .15@26 1.08@44O 1@62S
+  n1 c: tx -2.8@20F -2.8@26 .4@44O 0@62S; s .5@20F .5@26 1.1@44O 1@62S
+  l2 tl: s .2@20F .2@36 1.08@56O 1@74S
+  n2 c: tx -2.2@20F -2.2@36 .3@56O 0@74S; ty -2.2@20F -2.2@36 .3@56O 0@74S; s .5@20F .5@36 1.1@56O 1@74S
+  phone bl: sx .97@20 1@28 .95@40O 1@60S
+  notch phone>c: theo
+mobile-signal 1060 dot=2 near=0 far=1 phone=4 bar=3 | Điện thoại ngả ra sau rồi bắn sóng sang phải, từng vòng nối nhau
+  phone bl: r 0@4 -5@22G 3@36F -1@54S 0@68S
+  bar phone>c: sx .5@22G 1.1@40O 1@60S
+  dot c: s .4@22F 1.4@38O 1@56S
+  near 12.4,9: s .3@22F .3@30 1.15@48O 1@66S
+  far 12.4,9: s .4@20F .4@38 1.05@58O 1@76S
+mobile-touch 1050 hand=0 phone=2 notch=1 | Ngón tay nhấc lên rồi chạm xuống màn hình, điện thoại lún và nghiêng né
+  hand 16.5,17: r 8@18G -7@38F -5@50 0@72G; ty -.4@18G .3@38F .2@50 0@72G
+  phone bl: r 0@36 -4@44O 1.5@62S 0@78S; sy 1@36 .95@44O 1@64S
+  notch phone>c: theo
+mobile-wave 1080 wave=2 top=1 bottom=0 | Sóng âm chạy ngang qua, xé điện thoại làm đôi rồi khép lại
+  wave c: draw 20 58
+  top c: ty .5@20G -.8@42O -.6@56 0@76G; sy .94@20G 1@42
+  bottom c: ty -.5@20G .8@42O .6@56 0@76G; sy .94@20G 1@42
+  @fill-duo may=0 notch=1 wave=2
+  may c: sy .92@20G 1@42; sx 1.04@30 .97@46O 1@68S
+  notch may>c: theo
+mobile-wave-2 1050 pulse=2 top=1 bottom=0 | Nhịp tim nhảy vọt hai lần, điện thoại giật theo mỗi nhịp
+  pulse c: sy .35@14F 1.25@26O .4@40F 1.35@54O .92@70S 1@84S
+  top b: ty 0@16 -.6@28O 0@42F -.8@56O 0@76S
+  bottom t: ty 0@16 .5@28O 0@42F .7@56O 0@76S
+  @fill-duo may=0 notch=2 pulse=1
+  may c: sy 1@14 1.06@28O 1@42F 1.08@56O 1@76S
+  notch may>c: theo
+monitor 1000 screen=2 neck=1 foot=0 | Màn hình ngả ra sau rồi gập về trước quanh cổ, chân đế bẹt ra chịu lực
+  screen 9,12.8: sy .82@20G 1.05@42O .98@58S 1@74S; k 5@20G -6@42O 2@58S 0@74S
+  neck b: sy .8@20G 1.1@42O 1@62S
+  foot c: sx 1.12@20G .92@42O 1.03@60S 1@76S
+monitor-settings 1060 knob=5 lt=4 rt=3 screen=2 neck=1 foot=0 | Núm chỉnh trượt hẳn sang phải thử mức rồi trả về chỗ cũ, màn hình phồng sáng
+  knob c: tx -1.2@14G 4.6@38G 4.2@50 -.4@68G 0@84S
+  lt l: sx .6@14G 1.8@38G 1.7@50 .9@68G 1@84S
+  rt r: sx 1.15@14G .3@38G .35@50 1.06@68G 1@84S
+  screen b: s 1@34 1.02@46O 1@66S
+  foot c: sx 1@36 1.1@46O 1@66S
+nodes 1080 links=0,1,2 n1=3 n2=5 n3=4 | Ba nút nắm tay nhau quay trọn một vòng như trò đu quay, vừa quay vừa phồng
+  root 9,9.3: r -14@16G 372@62G 360@80S 360@100
+  n1 c: s .8@16G 1.12@40O 1@60S
+  n2 c: s .8@18G 1.12@44O 1@64S
+  n3 c: s .8@20G 1.12@48O 1@68S
+nodes-2 1080 core=6 ring=0-5 nodes*=11,9,10,12,8,7 | Lõi giữa đập một phát, sáu nút quanh vòng nở nối nhau theo kim đồng hồ
+  core c: s .55@16G 1.35@30O 1@48S
+  nodes c: s 1@10 .6@24G 1.18@42O 1@60S; step 6
+  ring c: s .94@18G 1.03@36O 1@56S
+  @fill nodes0=8 nodes1=6 nodes2=7 nodes3=9 nodes4=5 nodes5=4 core=3 ring=0,1,2
+  @fill-duo nodes0=8 nodes1=6 nodes2=7 nodes3=9 nodes4=5 nodes5=4 core=3 ring=0,1,2
+nodes-3 1050 n1=3 n2=5 n3=4 d1=1 d2=2 d3=0 | Ba nút hút vào giữa chụm lại rồi bật tung về góc, nét đứt giãn theo
+  n1 c: ty 2.4@24G 2.4@34 -.3@54O 0@72S
+  n2 c: tx -2.2@24G -2.2@34 .3@54O 0@72S; ty -1.4@24G -1.4@34 .2@54O 0@72S
+  n3 c: tx 2.2@24G 2.2@34 -.3@54O 0@72S; ty -1.4@24G -1.4@34 .2@54O 0@72S
+  d1 9,9.6: s .7@24G .7@34 1.05@54O 1@72S
+  d2 9,9.6: s .7@24G .7@34 1.05@54O 1@72S
+  d3 9,9.6: s .7@24G .7@34 1.05@54O 1@72S
+nodes-4 1100 hub=0 spokes=6-10 sats=1-5 | Trục giữa co hút năm vệ tinh vào, cả cụm xoay một vòng rồi bung ra
+  hub c: s 1.2@20G .85@38O 1@58S
+  spokes 9,9.6: s .7@20G 1.1@40O 1@60S; r -10@20G 367@58G 360@76S
+  sats 9,9.6: s .72@20G 1.03@42O 1@62S; r -10@20G 367@58G 360@76S
+phone 1000 body=0 | Ống nghe được nhấc khỏi giá, lắc reng reng rồi đặt lại
+  body 9,9: s .9@12G .92@60 1@78G; r -12@10S 12@20S -11@30S 9@40S -6@50S 4@60S 0@72S
+phone-call-cross 1040 x1=1 x2=0 phone=2 | Hai nét chém gạt cuộc gọi, ống nghe úp xuống lắc đầu từ chối
+  x1 c: draw 14 34
+  x2 c: draw 26 48
+  @fill dau=0 phone=1
+  @fill-duo dau=0 phone=1
+  dau 13,5: s .2@16F 1.2@38O 1@56S; r 0@16 90@40O 90@100
+  phone 8,10: r 0@20 14@36O 12@46 -5@64G 0@80S; s 1@20 .95@36O 1@64G
+phone-call-forward 980 head=0 shaft=1 phone=2 | Mũi tên phóng sang phải chuyển máy, ống nghe dội lùi rồi chồm theo
+  head c: tx -1.8@20G .5@38F .3@50 0@68S
+  shaft r: sx .6@20G 1.08@38F 1@56S; tx -1.8@20G .5@38F .3@50 0@68S
+  @fill mt=0 phone=1
+  @fill-duo mt=0 phone=1
+  mt 16.5,5.2: tx -1.4@20G .5@38F .3@50 0@68S; sx .7@20G 1.08@38F 1@56S
+  phone bl: r 4@20G -7@42O 3@60S 0@76S
+phone-call-incoming 1050 head=0 shaft=1 phone=2 | Mũi tên rơi chéo vào tai nghe, ống nghe bị chạm thì reo rung
+  head c: tx .9@16G -.8@32F 0@54O; ty -.9@16G .8@32F 0@54O
+  shaft tr: s .7@16G 1.15@32F 1@54O
+  phone 7,11: r 0@30 -9@38O 8@47S -7@56S 5@65S -3@74S 0@84S
+phone-call-outgoing 980 head=0 shaft=1 phone=2 | Mũi tên bật chéo lên khỏi ống nghe, máy giật lùi xuống góc
+  head c: tx -2@22G .3@40F 0@58O; ty 2@22G -.3@40F 0@58O
+  shaft bl: s .4@22G 1.08@40F 1@58O
+  phone bl: tx .3@22G 0@36 .1@44; s 1.02@22G .9@44O 1.02@62S 1@78S; r 0@36 4@44O 0@66S
+phone-check 1000 tick=0 phone=1 | Dấu tích quẹt dứt khoát, ống nghe gật một cái đồng ý
+  tick c: draw 16 40
+  phone 5,13: r 3@16G 0@30 -11@44O 4@60S 0@76S
+phone-dots 1080 dots*=1,0,2 phone=3 | Ba chấm chờ nhún lần lượt, ống nghe lắng tai nghiêng dần theo
+  dots c: ty .5@12G -1.6@30O 0@46F .3@52 0@62; step 11
+  phone 8,10: r -6@30G -8@58 0@84S
+phone-modern 1000 body=2 top=1 bottom=0 | Hai viền màn hình trượt áp vào giữa rồi giãn hết về hai đầu như bật sáng
+  top c: ty 3.6@24G 3.6@34 -.4@54O 0@72S
+  bottom c: ty -3.6@24G -3.6@34 .4@54O 0@72S
+  body c: sy .95@24G .95@34 1.03@54O 1@72S
+  @fill-duo body=0 man=1
+  man 9,9: sy .15@24G .15@34 1.06@54O 1@72S
+  all c: sy .88@24G .88@34 1.05@54O 1@72S; sx 1.04@24G 1.04@34 .98@54O 1@72S
+phone-msg 1050 bubble=1 phone=0 | Bong bóng thoại phồng ra từ đuôi như tiếng nói, ống nghe rung theo lời
+  bubble bl: s .2@18F 1.12@40O .97@56S 1@70S; r 14@18F -6@40O 0@58S
+  phone 7,11: r 0@22 -6@32O 5@42S -4@52S 2@62S 0@74S
+phone-office 1060 handset=1 base=0 screen=2 key=3 | Tay nghe được nhấc nghiêng khỏi máy bàn, màn hình sáng lên rồi gác lại
+  handset b: tx -.5@22O -.4@52 0@66F; ty .3@12 -.8@30O -.7@52 0@66F; r -9@30O -8@52 0@66F
+  screen c: s .6@24G 1.15@40O 1@58S
+  key c: s 1@30 .3@40F 1.4@52O 1@70S
+  base l: sx 1@64 .95@71O 1@88G
+phone-old 1080 ant=5 body=0 screen=6 keys*=1,2,3,4 | Ăng ten rút xuống rồi kéo dài ra, bốn phím lần lượt được bấm
+  ant b: sy .35@18F .35@24 1.12@42O 1@60S
+  body b: sy .96@18F 1.01@42O 1@60S
+  screen body>c: sx .6@20G 1.1@40O 1@58S
+  keys c: s 1@30 .3@42F 1.4@56O 1@72S; step 6
+  all b: sy .9@18F 1.02@42O 1@60S
+phone-old-2 1050 shell=0 curve=4 screen=3 keys=1,2 | Nắp gập bật lên ở đường cong, thân dưới lún, màn hình loé sáng
+  shell c: sy .9@20G 1.05@38O 1@58S; sx 1.05@20G .97@38O 1@58S
+  curve shell>c: sy 1.35@20G .6@38O 1@58S
+  screen c: s .4@22F 1.2@42O 1@60S
+  keys c: ty 0@24 .5@38O 0@58S; s 1@30 1.25@44O 1@62S
+phone-plus 1040 v=0 h=1 phone=2 | Dấu cộng xoay một góc vuông rồi cắm vào chỗ, ống nghe bị đẩy lùi
+  v 13,4.8: r -80@14G 10@44G 0@60S; s .6@14G 1.15@44O 1@62S
+  h 13,4.8: r -80@14G 10@44G 0@60S; s .6@14G 1.15@44O 1@62S
+  @fill cong=0 phone=1
+  @fill-duo cong=0 phone=1
+  cong 13.3,4.8: r -80@14G 10@44G 0@60S; s .6@14G 1.15@44O 1@62S
+  phone bl: tx 0@26 -.4@40O 0@60S; r 0@26 -5@42O 2@58S 0@72S
+phone-rotary 1100 body=0 dial=1 handset=2 posts=3,4 | Ống nghe nảy lên khỏi giá theo hồi chuông rồi rơi lại, máy bẹp xuống
+  handset b: ty .5@12G -1.4@28O 0@44F -.6@54O 0@64F; r 0@12 -9@28O 0@44F 4@54O 0@64F
+  posts b: sy .5@12G 1.3@28O .5@46F 1@66G
+  dial c: s 1@10 .8@22G 1.15@40O 1@60S
+  body b: sy .95@12G 1@28 1@42 .88@50O 1.02@66G 1@80
+  @fill handset=0 body=1
+  @fill-duo body=0 dial=1 posts=2,3 handset=4,5
+phone-slash 1000 slash=2 up=0 down=1 | Vạch chém cắt ngọt ống nghe, hai nửa trượt lệch dọc theo vết cắt
+  slash c: draw 16 42
+  up c: tx 0@32 .7@46O 0@74G; ty 0@32 -.7@46O 0@74G
+  down c: tx 0@32 -.7@46O 0@74G; ty 0@32 .7@46O 0@74G
+phone-volume 1050 near=1 far=0 phone=2 | Loa thoại phả hai làn âm chéo lên, ống nghe giật ngả ra sau mỗi làn
+  near 9.5,8.5: s .4@16F 1.15@34O 1@52S
+  far 9.5,8.5: s .45@16F .45@28 1.05@50O 1@68S
+  phone 6,12: r 4@16G -5@32O -1@42 -6@52O 0@74S
+plug 1000 body=2 pins=0,1 cord=3 | Phích cắm hạ xuống lấy đà rồi thúc chân lên ổ, dây đuôi giật căng
+  body b: ty 0@16 -.8@38F -.6@52 0@72G; sy .9@18G 1.03@38F 1@54
+  pins b: sy .8@18G .55@38F .55@52 1.05@72O 1@86S; ty .8@18G -.8@38F -.6@52 0@72G
+  cord b: sy .5@18G 1.35@38F 1.25@52 1@72G
+  all b: sy .85@18G 1.04@38F .98@52 1@72G; sx 1.05@18G .98@38F 1@52
+plug-2 1050 lo=0,1,2,3 up=4,5 | Hai đầu nối kéo ra xa rồi cắm phập vào nhau, cả hai dội lại
+  @fill lo=0 up=1
+  @fill-duo lo=0,2,3,4 up=1
+  lo bl: tx -.3@20G 1@38F .8@50 0@72G; ty .3@20G -1@38F -.8@50 0@72G
+  up tr: tx .3@20G -1@38F -.8@50 0@72G; ty -.3@20G 1@38F .8@50 0@72G
+  root 9,9: s 1@36 .95@43O 1@62S
+plug-3 980 body=3 pins=0,1 cord=2 | Phích cắm rút lùi theo hướng dây rồi xoáy mạnh vào ổ
+  body 9,9: tx -.6@20G .7@40F .5@52 0@72G; ty .6@20G -.7@40F -.5@52 0@72G; r -14@20G 8@40F 6@52 0@72G
+  pins body>c: theo
+  cord body>c: s .5@20G 1.4@40F 1.3@52 1@72G
+plug-3-sparkle 1050 bolt=3 body=2 pins=0,1 | Tia điện xẹt ra khỏi phích, phích giật nảy lùi lên góc
+  bolt 4.3,12.5: s .2@18F 1.25@36O .85@46S 1.1@56S 1@70S; r 30@18F -10@36O 0@56S
+  body 9.6,8.4: tx 0@26 .6@38O 0@60S; ty 0@26 -.6@38O 0@60S; r 0@26 9@38O -4@56S 0@72S
+  pins body>c: theo
+plug-off 1020 body=3 pins=0,1 x1=2 x2=4 | Phích rút khỏi ổ tụt xuống, dấu nhân chém từng nét ở góc
+  pins b: sy 1.15@14G .6@34O .65@48 1@68G; ty 0@14 1@34O .9@48 0@68G
+  body b: sy 1.02@14G .9@34O .92@48 1@68G
+  x1 c: draw 22 44
+  x2 c: draw 34 58
+  @fill body=4 pins=1,2 cord=3 x1=0
+  @fill-duo body=0 pins=2,3 x1=1
+  cord b: sy 1@14 .8@34O .85@48 1@68G
+plug-sensor 1060 plug=1,2,4 near=0 far=3 | Phích đội lên chạm cảm biến, hai vòng cung nảy nở ra trên đầu
+  plug b: ty .3@14G -1@34F -.7@46 0@66G; sy .92@14G 1.03@34F 1@50
+  near 9,9: s 1@30 .75@36O 1.15@52O 1@70S
+  far 9,9: s 1@30 .9@38O 1.03@58O 1@76S
+  @fill plug=2 near=0 far=1
+  @fill-duo plug=2 near=0 far=1
+plug-sparkle 1080 bolt=1 body=4 cord=0 pins=2,3 | Phích chọc tới, tia sét bị đẩy văng rồi nhấp nháy hai lần
+  body bl: tx -.2@16G .9@34F .7@48 0@70G; ty .2@16G -.9@34F -.7@48 0@70G
+  cord body>c: theo
+  pins body>c: theo
+  bolt c: s 1@30 .5@38F 1.2@50O .75@58F 1.12@68O 1@82S; r 0@30 16@38 -8@50O 0@68S
+  @fill bolt=0 body=2 cord=1 pins=3,4
+  @fill-duo bolt=0 body=1
+power-level 1080 needle=1 gauge=2 mark=0 | Kim đo quét kịch sang trái rồi bật sang phải, rung về giữa
+  needle 9.1,14.8: r -26@22G 30@46G 24@54 -8@70S 3@84S
+  gauge b: sy .97@22G 1@34 .97@46G 1@66S; r -2@22G 2@46G 0@66S
+  mark gauge>c: theo
+  @fill needle=0 gauge=1
+  @fill-duo gauge=0,1,3 needle=2
+power-off 1000 stick=1 ring=0 | Vạch nguồn thụt vào lòng, vòng tròn quay hẳn một vòng khởi động rồi vạch bật ra
+  stick c: ty 2@20F 2@52 -.4@66O 0@80S; sy .6@20F .6@52 1.08@66O 1@80S
+  ring 9,9.5: turn 360 16 62
+print 1080 paper=2 tray=0 body=1 | Giấy nạp tụt vào khe trên, bản in chạy ra từng nấc phía dưới, máy rung
+  paper t: sy .15@18F .45@30O .45@36 .8@46O .8@52 1.08@64O 1@80S
+  tray b: sy 1.05@8 .45@30G .45@52 1.05@70O 1@84S
+  body b: tx -.25@22 .25@28 -.25@34 .25@40 -.25@46 .25@52 0@60
+  @fill tray=0 body=1
+  all b: sy .92@18F 1.02@36O .95@46 1.02@64O 1@80S
+print-2 1100 paper=2 lines*=4,3 body=1 tray=0 | Hai dòng chữ được in ra trước mắt rồi tờ giấy bị kéo tuột xuống một khúc
+  lines l: sx 1@4 0@14F 0@22 1.08@42O 1@56S; step 14
+  paper t: sy 1@50 1.09@66O 1.07@74 1@90G
+  body b: sy .96@14G 1@30 .97@50G 1.02@66O 1@84S
+  tray b: ty 0@14 .7@40G .7@54 0@76O
+quick-actions 1000 badge=0 bolt=1 | Tia sét giáng thẳng qua huy hiệu, huy hiệu bị đánh xoay lệch rồi bật về
+  bolt c: ty -1.6@20G .5@36F 0@56S; s .7@20G 1.18@36F 1@58S; r 12@20G -5@36F 0@56S
+  badge c: r -10@20G -10@34 30@50O -6@68S 0@84S; s .95@20G .95@34 1.03@48O 1@66S
+  all c: r -10@20G -10@34 24@50O -6@68S 0@84S; s .92@20G .92@34 1.04@48O 1@66S
+ram 1040 board=0 chips*=4,3,5,6 pins=1,2 | Thanh RAM nhấc lên rồi ấn chặt vào khe, bốn chip sáng lần lượt
+  board b: ty .2@12G -1.3@28O .8@44F .6@54 0@70G
+  pins b: ty .2@12G -1.3@28O .3@44F 0@62G; sy 1@40 .6@46F .7@54 1.04@70O 1@84S
+  chips board>b: sy 1@30 .3@40F 1.25@56O 1@72S; step 5
+  all b: sy .92@14G 1.03@30O .86@46F 1.02@66O 1@82S
+robot 1080 head=1 ball=6 stem=0 leye=2 reye=3 mouth=7 lear=4 rear=5 | Quả cầu trên ăng ten lúc lắc, robot nghiêng đầu nhìn theo rồi cười toét
+  ball 9,5: r -22@16G 24@34S -16@52S 8@68S -3@82S
+  stem 9,5: r -22@16G 24@34S -16@52S 8@68S -3@82S
+  head b: r 0@12 -3@24G 4@42S -2@60S 0@76S
+  leye head>c: tx -.6@22G .8@42S 0@64S
+  reye head>c: tx -.6@22G .8@42S 0@64S
+  mouth head>t: sy 1@36 1.6@50O 1.5@60 1@76G; sx 1@36 1.25@50O 1.2@60 1@76G
+  lear head>c: theo
+  rear head>c: theo
+  @fill stem=0 lear=1 rear=2 ball=3 head=4
+  @fill-duo head=0 leye=1 reye=2 mouth=3 stem=4 lear=5 rear=6 ball=7
+robot-2 1060 head=3 eyes=1,2 ears=5,6 ant=4 shoulder=0 | Robot thụt cổ vào vai rồi nhô bật lên ngó quanh, hai vai xệ xuống
+  head b: ty 1.4@18G -.4@36O -.3@60 0@78G; sy .92@18G 1.02@36O 1@54
+  eyes head>c: tx 0@32 -1@44G 1@60G 0@76G
+  ears head>c: theo
+  ant head>b: sy .4@18G 1.3@36O 1@56S
+  shoulder b: sy 1.12@18G .88@36O .92@60 1@78G
+  @fill head=0 shoulder=1
+  @fill-duo head=0 eyes=1,2 shoulder=3
+robot-3 1100 body=2 belt=4 eyes=0,1 ant=3 larm=7 rarm=8 lfoot=5 rfoot=6 | Robot giậm chân bước tại chỗ, tay vung so le theo bước
+  body b: r -4@18S 4@38S -4@58S 2@74S 0@86S; ty -.4@10 0@18 -.4@28 0@38 -.4@48 0@58
+  belt body>c: theo
+  eyes body>c: theo
+  ant body>c: theo
+  larm 3.6,9: r 24@18S -6@38S 24@58S 0@80S
+  rarm 14.4,9: r 6@18S -24@38S 6@58S 0@80S
+  lfoot b: ty -1@18S 0@38S -1@58S 0@74F
+  rfoot b: ty 0@18 -1@38S 0@58S -.4@66 0@74F
+robot-4 1050 head=2 eyes=0,1 ant=3 torso=4 larm=6 rarm=5 | Robot bay lơ lửng giang tay vẫy, đầu tách khỏi thân bồng bềnh
+  head c: ty .6@16G -.5@38O .2@58S 0@76S; r 0@16 7@38O -4@58S 0@76S
+  eyes head>c: sy 1@40 .15@47F 1@56O
+  ant head>c: theo
+  torso t: ty -.2@16G .5@38O 0@62S; sx .94@16G 1.04@38O 1@62S
+  larm 4.8,10.4: r -16@18G 40@38O 14@52G 34@64O 0@84G
+  rarm 13.2,10.4: r 16@18G -40@38O -14@52G -34@64O 0@84G
+  @fill head=0 torso=1
+  @fill-duo head=0 eyes=1,2 torso=3
+robotic-arm 1100 fore=0 claw1=1 claw2=2 upper=3 joint=5 base=4 | Cánh tay máy cúi xuống, càng khép kẹp gắp vật rồi nâng lên
+  upper 6.8,12.8: r -4@14G 10@34G 10@50 -3@70G 0@86S
+  joint upper>c: theo
+  fore upper>4.5,5.3: r -8@14G 14@34G 14@50 -8@70G 0@86S
+  @fill tay=0 base=1 upper=2 joint=3
+  @fill-duo tay=0 base=1 upper=2 joint=3
+  tay upper>4.5,5.3: r -8@14G 14@34G 14@50 -8@70G 0@86S; sy 1.1@14 1.1@34 .72@44F .72@62 1@80O
+  claw1 upper>4.5,5.3: r -17@14G 14@34 20@44F 20@54 -8@72G 0@86S
+  claw2 upper>4.5,5.3: r 1@14G 14@34 8@44F 8@54 -8@72G 0@86S
+  base b: sy 1@30 .92@40O 1@58G
+router 1100 dish=3 stem=6 left=4 right=5 led1=1 led2=2 base=0 | Đèn mạng nháy đuổi nhau rồi ăng ten nhún phát sóng ra hai bên
+  led1 c: s .3@14F 1.5@26O 1@40S .5@52F 1.2@64O 1@78S
+  led2 c: s 1@10 .3@24F 1.5@36O 1@50S .5@62F 1.2@74O 1@88S
+  dish 11.8,10.8: ty 1@22G -.3@40O 0@58S
+  stem b: sy .75@22G 1.06@40O 1@58S
+  left 11.8,4.5: s .4@24F 1.12@46O 1@66S
+  right 11.8,4.5: s .4@24F 1.12@46O 1@66S
+  @fill base=0 left=1 right=2 dish=3
+  @fill-duo base=0 led1=1 led2=2 left=3 right=4 dish=5
+satellite 1080 body=2 pa=3 pb=5 la=4 lb=6 near=0 far=1 | Vệ tinh xoè hai cánh pin ra, nghiêng mình rồi bắn sóng về trái đất
+  body c: r 10@18G -6@42O 2@60S 0@76S
+  la body>c: theo
+  lb body>c: theo
+  pa body>8,5: s .5@18G 1.06@42O 1@60S
+  pb body>12.8,10: s .5@18G 1.06@42O 1@60S
+  near 8,10: s .3@20F .3@38 1.12@56O 1@74S
+  far 8,10: s .4@18F .4@46 1.05@66O 1@84S
+  @fill near=0 far=1 pa=2 pb=3 body=4
+satellite-dish 1060 bowl=3 rim=4 feed=0 near=1 far=2 | Chảo xoay ngẩng lên dò tín hiệu, sóng từ trời ùa vào tâm chảo rồi dội ra
+  bowl 7,14: r -12@22G 7@44G -2@62S 0@78S
+  rim bowl>c: theo
+  feed bowl>c: s 1@34 1.4@48O 1@66S
+  near 8.5,9.5: s 1.1@16G .4@36F 1.12@54O 1@72S
+  far 8.5,9.5: s 1.04@14G .5@36F .5@42 1.04@60O 1@78S
+server 1060 up=4 upled=0,1 low=5 lowled=2,3 | Hai khay máy chủ kéo lệch ra hai bên rồi đẩy khớp vào, đèn chớp
+  up c: tx .3@14G -.9@34O -.8@46 .3@60F 0@76S
+  upled up>c: s 1@14 .4@24F 1.4@38O .5@50F 1.2@64O 1@78S
+  low c: tx -.3@14G .9@34O .8@46 -.3@60F 0@76S
+  lowled low>c: s 1@22 .4@32F 1.4@46O .5@58F 1.2@72O 1@86S
+signal 1050 bars*=0,1,2,3,4 | Năm cột sóng tụt hết rồi mọc vọt từ thấp đến cao
+  bars b: sy .1@16F .1@22 1.08@48O 1@66S; step 8
+  all b: sy .3@20F 1.04@52O 1@72S
+signal-2 1080 a=3 b=2 c=1 d=0 | Sóng úp gọn vào chấm dưới rồi nở bung từng tầng, tầng ngoài rung nhẹ
+  d 9,14.5: s .7@16G 1.3@28O 1@46S
+  c 9,14.5: s .4@18F .4@24 1.14@40O 1@58S
+  b 9,14.5: s .3@18F .3@32 1.08@50O 1@68S
+  a 9,14.5: s .25@18F .25@40 1.04@60O 1@78S
+signal-2-off 1050 slash=6 left=3,5 right=0,1,2,4 | Vạch chém đứt sóng, nửa phải rớt lả tả còn nửa trái co rúm lại
+  slash c: draw 14 40
+  left 9,14.5: s 1@28 .82@44O 1.02@64G 1@80
+  right c: ty 0@28 .8@46F .6@56 0@78G; r 0@28 14@46F 10@56 0@78G
+signal-off 1080 bars*=2,1,0 dots=3,4 x1=5 x2=6 | Sóng tụt từ cột cao tới cột thấp chỉ còn chấm, dấu nhân gõ xuống xác nhận
+  bars b: sy 1@4 .25@24F .3@44 1.05@66O 1@84S; step 7
+  dots b: sy 1@10 .5@22F 1@50O
+  x1 c: draw 20 42
+  x2 c: draw 30 54
+  @fill bars0=2 bars1=1 bars2=0 dots=3,4 x=5
+  @fill-duo bars0=2 bars1=1 bars2=0 dots=3,4 x=5
+  x 14,4.8: s .2@20F 1.25@42O 1@60S; r -45@20F 8@42O 0@60S
+tablet 1050 body=0 cam=1 | Máy tính bảng xoay ngang xem phim rồi lật về dọc, camera nhấp một nháy
+  body c: r 8@14G -90@40G -90@54 5@76G 0@90S; s .95@14 .9@40 .9@54 1@80
+  cam body>c: sx 1@36 .3@44F 1.2@54O 1@70
+tablet-mobile 1040 tab=0 phone=1 | Điện thoại tụt ra sau rồi nhảy sang phải chào, máy tính bảng nghiêng nhường chỗ
+  phone br: tx -1.4@18G .4@38O 0@58S; sy .85@18G 1.06@38O 1@56S; r 0@18 7@38O -3@56S 0@70S
+  tab bl: r 2@18G -4@40O 1@58S 0@74S
+tv 1000 screen=0 stand=1 | Tivi tắt bẹp thành vạch sáng ngang rồi bật bung ra đầy màn
+  screen c: sy .06@24F .06@32 1.06@50O 1@68S; sx 1@14 1.03@24F .8@32G 1.02@50O 1@68S
+  stand c: sx 1@40 .8@50O 1@70S
+tv-2 1050 screen=2 neck=1 legs=0 | Tivi xoay cổ quay mặt sang trái rồi sang phải, chân chữ V choãi giữ thăng bằng
+  screen 9,12.5: sx .72@24G 1@38 .78@52G 1.02@70O 1@84S; k 3@24G 0@38 -3@52G 0@70O
+  neck c: sx 1.2@24 1@38 1.2@52 1@70
+  legs t: sy 1@14 .85@24O 1@38 .85@52O 1@70G; sx 1@14 1.06@24O 1@38 1.06@52O 1@70G
+tv-3 1100 body=1 ants=0 screen=2 knobs*=3,4 | Tivi cổ bị vỗ một phát: hình nhiễu giật, ăng ten rung, núm xoay
+  body b: r 0@10 -5@20F 4@32S -2@46S 0@60S
+  screen body>c: sx 1@16 .5@24F 1.12@36O .8@46F 1.05@60O 1@76S; sy 1@16 1.12@24 .7@36 1.1@46 1@62
+  ants 9.5,4: r 0@10 18@22O -16@38S 11@54S -6@70S 2@84S
+  knobs body>c: s 1@16 .5@28F 1.35@46O 1@64S; step 8
+  all b: r 0@10 -6@20F 5@32S -3@46S 1@60S 0@74S
+voicemail 1080 left=0 right=1 tape=2 | Hai cuộn băng thay nhau phồng xẹp, băng chạy từ cuộn này qua cuộn kia
+  left b: s .7@22G 1.06@46G .9@64S 1@82S
+  right b: s 1.06@22G .7@46G 1.06@64S 1@82S
+  tape c: draw 24 58
+  all b: r -5@18G 5@42S -3@62S 0@80S; sy .94@18G 1.02@42 1@62
+wallet-2-circuit 1080 flap=0 body=6,5 clasp=7 w1=4,3 w2=2,1 | Hai mạch điện cắm luồn vào ví lần lượt, nắp ví nảy lên, khoá bật sáng
+  @fill flap=0 clasp=1 w2=2 w1=3 body=4
+  @fill-duo flap=0 w2=1 w1=2 body=3 clasp=4
+  w1 l: sx .35@18G 1.12@36F 1@54S
+  w2 l: sx 1@6 .35@26G 1.12@46F 1@64S
+  flap 3,6: r 0@34 -7@44O 0@58F; ty 0@34 -.3@44O 0@58F
+  body r: sx 1@34 .96@42O 1@54 .97@60O 1@76S
+  clasp r: s 1@46 .8@54O 1.15@66O 1@82S
+wifi 1050 hub=0 mid=1 far=2 | Tâm phát nén như lò xo rồi bật, hai cánh sóng căng vồng lên nối nhau
+  hub c: s .55@18G 1.3@32O .92@48S 1@62S
+  mid 9,13: ty 1.8@20G -.4@40O 0@58S; sx .6@20G 1.1@40O 1@58S
+  far 9,13: ty 3@20G -.3@50O 0@68S; sx .5@20G 1.04@50O 1@68S; sy 1@20 1.15@40 1@60
+wifi-off 1050 slash=3 far=1 mid=0 hub=2 | Vạch chém ngang trời, từng tầng sóng sụp xuống chồng lên tâm
+  slash c: draw 12 38
+  far 9,13: ty 0@26 2@44F 1.8@54 -.2@72O 0@86S; s 1@26 .7@44F .72@54 1@74O
+  mid 9,13: ty 0@32 1.2@48F 1@56 -.2@74O 0@88S; s 1@32 .75@48F .78@56 1@76O
+  hub c: s 1@40 .75@50O 1.1@66O 1@82S
+  @fill mid=0 far=1 hub=2 slash=3
+  @fill-duo far=0,3 mid=1,4 hub=2 slash=5
+workstation 1050 screen=3 neck=4 cup=5 desk=0 lleg=1 rleg=2 | Bàn nâng độ cao: chân bàn co lại rồi vươn dài, màn hình dồn theo
+  root 9,16.5: sx 1.03@24G 1@44
+  desk c: ty 1.6@24G 1.5@34 -.4@52O 0@70S
+  lleg b: sy .7@24G .72@34 1.07@52O 1@70S
+  rleg b: sy .7@24G .72@34 1.07@52O 1@70S
+  screen b: ty 1.6@26G 1.5@36 -.5@54O 0@72S; r 0@26 -4@40 3@56O 0@74S
+  neck screen>c: theo
+  cup b: ty 1.6@25G 1.5@35 -.8@53O 0@68F
+  @fill ban=0 screen=1 cup=2
+  @fill-duo ban=0 cup=1 screen=2
+  ban b: sy .77@24G .78@34 1.05@52O 1@70S
+workstation-2 1080 lamp=5 arm=1 foot=2 screen=4 neck=0 stand=3 | Đèn bàn cúi rọi xuống rồi ngẩng lên, màn hình bên cạnh ngả ra tránh chói
+  arm 2.3,14.8: r -5@16G 9@38O 7@52 0@72G
+  lamp arm>3.5,7.5: r -8@16G 20@38O 16@52 -4@70G 0@86S
+  screen 11.8,11.8: k 0@28 -5@44O -4@54 0@74G; sy 1@28 .95@44O 1@74G
+  stand c: sx 1@28 1.1@44O 1@72G

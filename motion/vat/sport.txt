@@ -1,0 +1,305 @@
+ball-baseball 980 bong=0,1,2,3,4,5,6 | Bóng chày xoáy tít bay tới găng, chụp phập một cái rồi yên
+  root 9,9: s .5@20G .62@30 1.02@46F .93@54O 1@72S; r -20@14G 330@46F 360@62O 360@100
+ball-basket 1080 bong=0,1,2,3,4 | Đập bóng hai lần xuống sàn, mỗi lần chạm lại bẹt ra
+  root 9,17: s .82@12G .82@78 1@94G; ty -2.6@14O 0@28F -1.9@42O 0@56F -.4@66O 0@76F; sy 1@28 .8@33O 1@42G 1@56 .86@61O 1@70G; sx 1@28 1.07@33O 1@42G 1@56 1.05@61O 1@70G
+ball-basket-2 1100 bong=0,1,2,3,4 | Bóng rổ xoay trên đầu ngón tay, nghiêng ngả giữ thăng bằng
+  root 9,17: s .88@16G .88@72 1@92G; r -6@20S 7@40S -5@58S 3@76S 0@92S
+  bong 9,9: turn 360 14 80
+ball-bowling 1060 bong=0 lo*=2,1,3 | Bóng bowling lăn dọc đường băng, ba lỗ cuộn theo rồi khựng lại
+  root 9,17: s .7@16G .7@66 1@86G
+  bong 9,9: tx -2.4@16G 2.6@56G 2@66 0@84G; r -40@16G 330@56G 360@74S 360@100
+  lo bong>9,9: s 1@14 .85@40 1@66
+ball-golf 1040 bong=0,3,4,5 coc=1,2 | Gậy quật trúng, bóng bật khỏi tee xoay tít rồi rơi lại đúng chỗ
+  root 9,17: s .84@16G .84@66 1@88G
+  bong 9,12.5: ty .3@10 .5@20G -2.6@36O -2.5@44 .2@60F 0@72S; sy 1@10 .84@20G 1.04@34O 1@60 .9@66O 1@82G
+  coc 9,17: sy .85@20G 1.08@32O 1@50 1@60 .7@66O 1.04@80G 1@92S; r 0@20 -9@30O 5@44S 0@58S
+  all 9,17: sy .88@20G 1@34O 1@58 .9@64O 1@82G; ty 0@20 -1@38O 0@58F
+ball-pool-8 1060 bong=0 tren=1 duoi=2 | Bi số 8 bị thụi, lăn đúng một vòng đưa số 8 biến qua mép rồi trở lại
+  bong c: s .9@14G .9@60 1@78S; tx .6@10O -.7@24G .7@60G 0@78S
+  tren bong>9,9: tx 0@10 5@28F 5@30 -5@32 0@58O; s 1@10 .1@28F .1@32 1.08@58O 1@74S
+  duoi bong>9,9: tx 0@10 5@28F 5@30 -5@32 0@58O; s 1@10 .1@28F .1@32 1.08@58O 1@74S
+  @fill all=0,1,2
+  @fill-duo bong=0 so=1
+  so bong>9,9: tx 0@10 5@28F 5@30 -5@32 0@58O; s 1@10 .1@28F .1@32 1.08@58O 1@74S
+  all 9,9: r -20@14G 370@58G 360@74S; s .9@14 .9@58 1@76S
+ball-rugby 1060 may=0,1,2 dau=3,4 than=5 | Bóng bầu dục ném xoáy, lộn nhào một vòng qua đầu rồi cắm xuống
+  root 9,9: r -24@18G 380@62G 360@80S; ty .8@18G -.8@40O .8@62F 0@78S; s .84@18G .84@58 1@80S
+  may 9,9: s 1@14 .8@24 1.12@66O 1@84S
+ball-soccer 1000 bong=0,1,2,3,4,5,6,7,8,9,10,11 | Bóng bị sút méo một bên, xoáy tít một vòng rồi nằm im
+  root 9,9: sx 1@12 .78@24F 1.02@38O 1@56S; sy 1@12 1.05@24F .97@38O 1@56S; s .82@14G .82@66 1@86G; tx -.5@14G 1.2@24F -.4@44O 0@60S
+  bong 9,9: r 0@20 372@60O 360@72S
+ball-tennis 960 bong=0,1,2 | Vợt quất trúng, bóng lún bẹt vào lưới rồi bật văng xoáy ngược
+  root 9,9: tx -1.8@20G 1.9@34F 1.9@42 -.9@60O 0@78S; sx .9@20 .74@38F 1.02@52O 1@68S; sy .9@20 1.02@38F .94@52O 1@68S; r 24@20G 0@38F -50@58O 0@86G
+ball-volleyball 1060 bong=0,1,2,3,4,5,6 | Bóng chuyền nâng nhẹ lên cao, lơ lửng xoay rồi bị đập thẳng xuống
+  root 9,17: s .8@14G .8@62 1@82G; ty 0@10 -3@36O -3.1@44 0@56F; sy .94@10G 1@24 1@56 .78@62F 1@80P
+  bong 9,9: r 0@10 330@42O 360@60G 360@100
+baseball-cap 1000 mu=0 num=1 noitrai=2 noiphai=3 vanh=4 | Lưỡi trai được kéo sụp xuống chào rồi đẩy hất lên
+  vanh 9,10.5: r 0@8 -7@22G 5@50O 0@74S; sy .85@20G 1.18@38F 1.1@50 1@74S; ty .6@22G .9@38F .6@50 0@72S
+  mu 9,14: sy .92@22G .9@38F 1.03@56O 1@74S; r 0@8 -3@22G 3@50O 0@74S
+  noitrai mu>c: theo
+  noiphai mu>c: theo
+  num mu>c: ty 0@22 .5@38F -.4@52O 0@70S
+bicep 1000 tay=0 co=1 | Gồng cơ hai nhịp, bắp tay cuộn phồng lên, nắm tay siết vào
+  tay 5,16.3: sy .93@16G 1.03@30O .98@44S 1.04@58O 1@80S; r 4@16G -5@30O 0@44S -5@58O 0@80S; sx 1@16 1.04@30O 1@44 1.05@58O 1@80S
+  co 11,13.2: sx .4@16G 1.3@32O .8@44S 1.35@60O 1@80S; ty .3@16 -.8@32O 0@44 -.8@60O 0@80S
+bicycle 1100 sau=1 truoc=0 yen=2 co=3 than=4 | Xe đạp lùi rồi vọt đi, bánh quay tít, nhấc đầu qua ổ gà
+  root 3.8,14.8: tx .7@14G -.3@32F .3@56 0@78G; r 0@30 -12@42O 0@56F 1.5@66 0@78S; s .92@16G .92@62 1@82G
+  sau c: s 1@30 .92@40 1@60; r 0@10 360@70G 360@100
+  truoc c: s 1@52 .88@60O 1@76G; r 0@10 360@70G 360@100
+  yen b: ty 0@52 .5@60O -.3@72S 0@84S; r 0@30 8@42O 0@60S
+bicycle-2 1060 truoc=0 sau=1 yen=2 co=3 than=4 | Bóp phanh gấp, đuôi xe chổng lên, bánh sau quay hụt rồi đáp
+  root 14.3,14.8: tx -.8@16G .3@32F 0@70; r 0@28 14@42O 12@50 0@64F -1.5@74 0@84S; s .9@16G .9@62 1@82G
+  sau c: sy 1@62 .85@68O 1@84G; sx 1@62 1.05@68O 1@84G
+  yen b: ty 0@62 .6@69O -.2@80S 0@90S; r 0@28 -10@44O 0@66S
+  co b: r 0@24 3@36O 0@60S
+boxing-glove 940 co=0 ngon=1 gang=2 | Găng thu về rồi đấm thốc lên một cú, ngón cái siết lại
+  gang 9.5,13.5: sy .78@22G 1.04@36F .95@46O 1@66S; sx 1.05@22G .95@36F 1.03@46O 1@66S; r -5@22G 6@36F 0@62S
+  ngon gang>c: sx .7@22G 1.15@36F 1@60S
+  co b: sy .75@22G 1.15@36F .95@48O 1@66S
+  all b: sy .8@22G 1.03@36F .95@46O 1@66S; r -5@22G 6@36F 0@62S
+clock-time 1080 kim=0 vong=1 cham=2 | Kim chạy vèo một vòng, vượt quá chút rồi về giờ, chấm nảy
+  kim 9,9.2: turn 360 14 62
+  vong c: s 1@56 .95@63O 1@80S; r 0@14 5@40 0@64S
+  cham c: s 1@20 .3@32G .3@54 1.6@66O 1@84S
+crown 1080 giua=0 trai=1 phai=2 mu=3 day=4 | Vương miện nhún, ba viên ngọc tung lên lần lượt rồi rơi về đỉnh
+  mu 9,12.8: sy .84@16G 1.05@30O 1@50 .93@58O 1@76S; sx 1.03@16G .98@30O 1@50 1.02@58O 1@76S
+  trai c: ty 1.3@16G -1.4@34O 0@52F .4@58O 0@72G; s 1@16 1.2@34 1@52
+  giua c: ty 1.6@18G -.9@40O 0@58F .4@64O 0@78G; s .8@18 1.3@40 1@58
+  phai c: ty 1.3@20G -1.4@46O 0@64F .4@70O 0@84G; s 1@20 1.2@46 1@64
+  day c: sx .8@16G 1.08@32O 1@52S
+diet-apple 1080 tao=0 la=1 thuoc=2 vacha=3 vachb=4 | Thước dây thít quanh eo táo, táo thon lại, lá giật mình
+  tao 10,15.2: sx 1.03@14G .82@40O .84@56 1.02@72O 1@86S; sy .98@14G 1.05@40O 1.04@56 1@72O
+  thuoc 1.3,10.3: sx 1.05@14G .72@40O .74@56 1.03@72O 1@86S
+  vacha thuoc>c: theo
+  vachb thuoc>c: theo
+  la bl: r 0@24 -24@42O -18@56 12@70S -4@82S 0@92S; tx 0@20 -.7@42O 0@70S
+dumbbell 1060 mutp=0 thanh=1 mutt=2 ta=3 tb=4 | Tạ bị nhấc rung lên, thả rơi cái rầm, hai đĩa bẹt xuống
+  root 9,15.5: ty .3@12G -2@36O -2@46 0@58F; r 0@12 -7@28O 5@42S 0@56F
+  ta b: sy 1@58 .84@64O 1.03@78G 1@90S; tx 0@58 -.4@64O 0@80G
+  tb b: sy 1@58 .84@64O 1.03@78G 1@90S; tx 0@58 .4@64O 0@80G
+  mutt c: tx 0@58 -.4@64O 0@80G
+  mutp c: tx 0@58 .4@64O 0@80G
+  thanh c: ty 0@58 .7@64O -.2@76S 0@88S
+fan 1020 dau=0 chant=1 chanp=2 tay=3 bang=4 | Cổ động viên nhún rồi bật cao, hai tay giương băng rôn phấp phới
+  root 9,16.8: sy .86@16G 1.02@30O 1@38 1@52 .92@59O 1@76S; ty 0@18 -1.2@36O 0@52F
+  bang 9,6: ty .9@16G -.4@34O 0@54S; r 0@16 -6@32O 6@48S -3@64S 0@80S; sx .92@16G 1.02@34O 1@60
+  dau c: ty .6@16G -.4@34O 0@54S
+  tay 9,13: sy .8@16G 1.05@34O 1@54S
+  chant t: r 0@20 14@36O 0@52F
+  chanp t: r 0@20 -14@36O 0@52F
+fire-flame 1100 loi=0 phai=1 than=2 | Lửa bùng lên, lưỡi lửa liếm qua liếm lại rồi dịu xuống
+  than 8,16.3: k 9@16S -10@34S 8@52S -5@70S 0@88S; sy .86@16G 1.03@34O .95@52S 1.01@70S 1@86S
+  phai 12,16.3: k 9@20S -10@38S 8@56S -5@74S 0@90S; sy .72@20G 1.1@38O .9@56S 1@74S
+  loi 9,16.3: k 5@14S -8@30S 7@48S -3@66S 0@84S; sy .65@16G 1.25@36O .85@54S 1.05@72S 1@88S
+  all 9,16.6: k 8@16S -9@34S 7@52S -4@70S 0@88S; sy .85@16G 1.02@34O .95@52S 1@72S
+flag 1080 co=0 can=1 | Lá cờ bay phần phật theo gió, cột uốn nhẹ ở gốc
+  co 3.8,6.5: r -11@18S 12@36S -9@54S 5@72S 0@90S; k -11@18S 12@36S -9@54S 5@72S 0@90S; sx .88@18S 1@36S .9@54S 1@74S
+  can 3.8,16.2: r 1.5@24S -1.5@48S 0@74S
+flag-checkered 1000 co=0,1,2,3 can=4 | Cờ đích phất mạnh một đường xuống rồi hất lên báo về đích
+  root 3.8,16.5: r -3@18G 13@38F 11@48 -4@68G 0@84S; s .95@18G .88@38 .9@50 1@74G
+  co 3.8,6.5: r -14@20G 14@44O -10@64S 4@80S 0@92S; k -14@20G 14@44O -10@64S 4@80S 0@92S; sx 1@20 .85@32 1@50
+  @fill-duo can=0 co=1,2,3,4,5,6,7
+flip-up-helmet 1040 kinh=0 mu=1 | Kính mũ bảo hiểm hất lên nhìn ra ngoài rồi sập xuống cái cạch
+  kinh 11.4,6.8: ty .3@12G -2@34O -1.8@50 .3@62F 0@76S; sy 1.03@12G .42@34O .46@50 1.05@62F 1@76S
+  mu 9,16: r 0@14 -5@34O -4@50 4@64O 0@82S; sy 1@60 .92@67O 1@84S
+golf-flag 1040 ho=0 co=1 | Cờ được nhổ khỏi lỗ rồi cắm phập trở lại, cỏ quanh lỗ dập dềnh
+  co 6.3,11.3: ty .3@10 -1.2@30O -1.1@42 .5@54F 0@66O; r 0@10 -10@30O -8@42 3@54F -5@66S 2@80S 0@92S
+  ho 9,12: sx 1@8 .92@28G 1@44 1.05@60O 1@78S; sy 1@8 .9@28G 1@44 .8@58O 1.05@70S 1@86S
+gym-bag 1060 quai=0 tui=1 khoa=2 | Túi tập được xách bằng quai, đu nhẹ rồi thả bịch xuống sàn
+  quai 9,15.2: sy .88@14G 1.05@30O 1.05@44 .92@60O 1@80S; r -4@30S 4@44S 0@56F
+  tui 9,15.2: ty 0@22 -.9@32O -.9@44 0@55F; r 0@22 -5@32S 5@46S 0@56F; sy .92@14G 1.02@30 1@55 .82@62O 1@82G; sx 1@55 1.05@62O 1@82G
+  khoa tui>c: r 0@24 12@36S -12@50S 0@64S
+heart-pulse 1080 tren=0 duoi=1 nhip=2 | Nhịp tim chạy một đường qua, tim đập bụp bụp theo sóng
+  nhip c: draw 14 54
+  tren 9,9.5: s .92@14G 1.08@36F .96@48S 1.05@60O 1@80S; ty 0@20 -.3@36 0@48 -.2@60 0@80
+  duoi 9,9.5: s .92@14G 1.08@36F .96@48S 1.05@60O 1@80S; ty 0@20 .3@36 0@48 .2@60 0@80
+hiking 1100 dau=0 balo=1 minh=2 tay=3 chan=4 gay=5 | Người leo núi chống gậy xuống, rướn người lên một bậc, ba lô xóc
+  gay 14.8,8.3: ty .2@8 -1.4@20O .1@32F 0@44; r 0@8 -9@20O 0@32F
+  root 14.8,16.3: sy 1@30 .93@40G 1.01@54O 1@70S; r 0@30 3@52O 0@72G
+  minh 10,15: r -5@22G 5@50O 0@70S
+  dau c: tx -.5@22G .8@50O 0@70S; ty 0@30 .4@40G -.4@54O 0@70S
+  balo c: tx -.2@22G .6@50O 0@72S; ty 0@30 .7@44G -.8@58O .2@72S 0@84S; r -5@22 8@50O -4@66S 0@80S
+  tay 10.5,6.8: r -8@20O 4@48G 0@68S
+  chan 6,13: r 0@24 -28@42G 10@56O 0@74S
+medal 1040 trai=0 phai=1 vong=2 sao=3 | Huy chương nảy trên ruy băng, ngôi sao bật nhảy xoay một cánh
+  vong 9,6: ty -.8@18G .9@34F -.4@50S 0@66S; sy 1@24 1.03@34 .97@50 1@66
+  sao vong>sao: s .55@20G 1.25@42O 1@62S; r -30@20G 84@44O 72@62S 72@100
+  trai 4,1.7: r 0@8 3@18G -3@34F 1@50S 0@66S
+  phai 14,1.7: r 0@8 -3@18G 3@34F -1@50S 0@66S
+mobile-heart 1040 tim=0 may=1 loa=2 | Điện thoại rung hai đợt, trái tim trong màn hình đập theo
+  tim c: s .7@10G 1.25@24O .85@40S 1.25@56O 1@76S
+  may 9,9: r 0@14 -5@19S 5@25S -4@31S 0@37S 0@46 -5@51S 5@57S -4@63S 0@70S; s .95@14G .95@66 1@80G
+  loa may>c: theo
+parachute 1120 dayg=0 dayt=1 dayp=2 hang=3 du=4 | Dù bung phồng rồi đung đưa hạ xuống, thùng hàng lắc trễ
+  root 9,2: r 0@12 8@30S -8@50S 5@68S -2@84S 0@96S; s .88@16G .9@70 1@90G
+  du 9,7.5: sy .7@12G 1.08@28O .97@44S 1@58S; sx .85@12G 1.03@28O 1@46S
+  hang 9,12.8: r 0@14 9@36S -10@56S 6@74S 0@92S
+person-biking 1100 truoc=0 sau=1 minh=2 dau=3 | Tay đua rướn người đạp nước rút, bánh quay, xe chồm nhẹ
+  root 4,15.3: tx -.5@16G .5@38F 0@68G; r 0@22 -6@36O 0@52F; s .95@16G .95@58 1@78G
+  minh 9.5,14: r -4@16G 7@36F 3@50S 6@62S 0@80G; sy .94@16G 1.03@36 .96@50S 1.02@62S 1@80S
+  dau 9.5,14: r -5@16G 8@36F 4@50S 7@62S 0@80G; ty .3@16G 0@36 .4@50S 0@62S
+  truoc c: s .9@20G 1.03@38O 1@56S; r 0@16 360@72G 360@100
+  sau c: s .9@20G 1.03@38O .94@54O 1@70S; r 0@16 360@72G 360@100
+person-jumping-rope 1080 dau=0 than=1,2,3,4 dayt=5 dayp=6 | Nhảy dây hai nhịp, dây quét xuống dưới chân đúng lúc người bật lên
+  than 9,16.9: ty 0@14 -2.2@26O 0@38F 0@46 -2@58O 0@70F; sy .88@14G 1.02@24O 1@30 1@38 .9@44O 1.02@55O 1@62 1@70 .92@76O 1@90S
+  dau c: ty 1.4@14G -2@26O 0@38F 1.1@44O -1.8@58O 0@70F .8@76O 0@90S
+  dayt 3,7: ty 0@14 -2@26O 0@38F 0@46 -1.8@58O 0@70F; sy .12@13F 1.12@26O 1@32 .12@44F 1.12@58O 1@72
+  dayp 15,7: ty 0@14 -2@26O 0@38F 0@46 -1.8@58O 0@70F; sy .12@13F 1.12@26O 1@32 .12@44F 1.12@58O 1@72
+person-walking 1060 dau=0 minh=1 tayt=2 tayp=3 chan=4 | Bước đi hai bước, tay đánh ngược nhịp chân, đầu nhấp nhô
+  minh 10,6.5: r 7@18G -7@42S 5@66S 0@86S; ty .3@18 0@42 .3@66 0@86
+  chan 9.3,11: r -14@18G 16@42S -8@66S 0@86S
+  tayt 9.7,6.2: r -18@20G 20@44S -10@68S 0@88S
+  tayp 10.3,6.6: r 18@20G -20@44S 10@68S 0@88S
+  dau c: ty .5@18G -.3@30S .5@42S -.3@54S .3@66S 0@82S; tx .3@30S -.2@54S 0@80S
+  root 9,16.5: r 0@8 4@30G 3@66 0@88G
+ranking 1080 mot=0 ba=1 hai=2 so=3 | Bục hạng ba, hạng nhì rồi hạng nhất trồi lên, số 1 nảy trên đỉnh
+  ba b: sy .15@14F .15@20 1.06@38O 1@52S
+  hai b: sy .15@14F .15@28 1.06@46O 1@60S
+  mot b: sy .15@14F .15@36 1.05@54O 1@70S
+  so 8.8,4.8: ty 5.5@14F 5.5@36 -.4@54O 0@66F .5@72O 0@86G; sy 1@66 .85@72O 1@86G
+  all b: sy .3@16F .3@28 1.05@50O 1@68S
+  @fill all=0 so=1
+ranking-star 1100 mot=0 ba=1 hai=2 sao=3 | Ngôi sao nhảy từ bục ba sang bục nhì rồi vọt lên ngôi cao nhất
+  sao 9,5.4: tx -4.6@14G -4.6@22 4.5@42S 4.5@50 0@70S; ty 6@14G 6@22 1.5@32O 4.8@42F 4.9@50 -.5@60O 0@70F; s .75@14 .75@50 1@68; r 0@22 144@42S 144@50 360@70S 360@100
+  ba b: sy 1@10 .8@16O 1@30G
+  hai b: sy 1@40 .8@46O 1@62G
+  mot b: sy 1@68 .84@74O 1.03@86G 1@95S
+  @fill all=0 sao=1
+  all b: sy 1@40 .94@46O 1@60G 1@68 .86@74O 1@92G; r 0@8 1.5@16 0@30 0@40 -1.5@46 0@60
+shirt-sport 1000 so=0 than=1 tay=2 | Áo đấu phồng ngực kiêu hãnh, tay áo xoè, số nảy trên lưng
+  than 9,7: sy .9@18G 1.03@36O .98@54S 1@70S; sx .92@18G 1.1@36O .98@54S 1@70S
+  tay 9,3: sy .85@18G 1.08@36O .97@54S 1@70S; sx .96@18G 1.02@36O 1@54
+  so 8.7,10.3: s .7@20G 1.35@42O .95@58S 1@74S
+  all 9,3: sy .92@18G 1.02@36O .98@54S 1@70S; sx .9@18G 1.04@36O .98@54S 1@70S
+shoe-sneakers 1000 de=0 got=1 day=2 giay=3 | Giày nhấc gót lấy đà rồi giẫm mạnh xuống, đế êm bẹt ra
+  root 16.8,13.3: r -3@10 14@32O 11@42 -1@54F 0@64S; sy 1@52 .86@60O 1.03@74G 1@88S; sx 1@52 1.03@60O 1@74G
+  day bl: r 0@24 -25@38O 0@56F 14@66O 0@80S
+  de c: sx 1@50 .85@60O 1@78S
+skateboarding 1100 dau=0 banht=1 banhp=2 minh=3 taysau=4 chan=5 van=6 | Nhún gối rồi bật ollie, ván chếch mũi lên, đáp xuống nảy bánh
+  minh 9,13.5: ty .4@16G -2@36O 0@54F .5@62O 0@78G; sy .8@16G 1.05@32O 1@54 .86@62O 1@80G
+  chan 9,13.8: ty .1@16G -2@36O 0@54F .2@62O 0@78G; sy .8@16G 1.03@32O .9@42 1@54 .86@62O 1@80G
+  taysau 9,13.8: ty .4@16G -2.2@36O 0@54F .5@62O 0@78G; r 0@16 10@36O 0@56S
+  dau c: ty 1.6@16G -2@36O 0@54F 1@62O 0@80G
+  van 7.5,14.2: ty 0@18 -1.6@38O 0@54F; r 0@18 -13@32O 5@46S 0@56F
+  banht van>c: s 1@54 .7@60O 1@74P
+  banhp van>c: s 1@54 .7@60O 1@74P
+soccer-goal 1040 bong=0,1,2,3,4,5,6,7,8,9,10,11 vet=12 cham=13 sao=14 | Bóng bị sút tung về góc cao, xoáy tròn, vệt lao kéo theo sau
+  bong 10,8: tx -1.6@18G .9@38F .5@54 0@74G; ty 1.6@18G -.9@38F -.5@54 0@74G; s .8@18G 1@38F 1@100; r -20@18G 360@66O 360@100
+  @fill-duo cham=1 sao=2 ca=0,3
+  ca 16.5,1.5: s .66@20G 1.02@40F .97@54S 1@70S; r -9@20G 6@40F -2@56S 0@72S
+  vet tr: s 1@8 0@18F 0@28 1.12@44O 1@64S
+  cham c: s 1@8 0@18F 0@36 1.6@54O 1@74S
+  sao c: s 1@8 0@18F 0@40 1.3@58O 1@78S; r -60@40 10@58O 0@78S
+soccer-goal-2 1060 bong=0,1,2,3,4,5,6,7,8,9,10,11 sao=12 cham=13 luoi=14,15,16,17,18 | Bóng lao vào lưới, lưới căng lõm ra sau rồi hất bóng trở lại
+  bong 13,9: tx .4@16G -2.6@36F -2.4@46 .3@64O 0@82S; r 20@16G -80@36F -80@46 0@72O; s .95@14 .95@50 1@70
+  luoi l: sx 1.05@16G 1.05@28 .72@38O .75@46 1.12@60P 1@78S; sy 1@28 1.05@38O 1@60S
+  sao c: s 1@24 .2@38F .2@44 1.3@60O 1@78S; r -45@44 8@60O 0@78S
+  cham c: s 1@24 .2@38F .2@48 1.6@66O 1@84S
+soccer-pitch 1080 tam=0 tren=1 duoi=2 trai=3 phai=4 san=5 | Vạch sân kẻ vôi: vòng giữa quay, đường giữa phóng ra, hai khung thành vẽ sau
+  san 9,9: s 1@44 1.03@56O 1@74S
+  @fill-duo san=0 trai=1 phai=2 giua=3
+  giua c: sx .2@18F 1.2@40O 1@58S; sy 1@20 .94@40 1@58
+  tam c: s .3@16F 1.2@36O 1@56S
+  tren b: sy .1@18F .1@24 1@44O
+  duoi t: sy .1@18F .1@24 1@44O
+  trai 1.8,9: sx .1@18F .1@36 1.15@56O 1@74S
+  phai 16.2,9: sx .1@18F .1@36 1.15@56O 1@74S
+  all 9,9: sx .84@20G 1.02@44O 1@64S; sy 1.06@20G .97@44O 1@64S
+  @fill sant=0 sanp=3 tam=1 phai=2 trai=4
+  sant 17,9: tx 1@22G 1@30 -.3@46F 0@62S
+  sanp 1,9: tx -1@22G -1@30 .3@46F 0@62S
+stadium 1080 cong=0 vanh=1 co=2 trai=3 phai=4 than=5 | Khán đài làm sóng: vành sân nghiêng qua lại, cả sân nhún theo reo hò
+  vanh 9,5.5: r 7@18S -8@36S 5@54S -2@72S 0@88S; ty 1.4@18S -.2@36S .7@54S 0@74S
+  co vanh>c: sx .7@18S 1.12@36S .9@54S 1@74S
+  than 9,15.7: sy .86@18S 1.02@36S .93@54S 1@74S
+  trai c: ty .3@18S -.5@30S .3@48S 0@66S
+  phai c: ty 0@18 .3@30S -.6@46S .3@62S 0@80S
+  cong b: sy .6@18G 1.15@40O 1@62S
+  all 9,15.7: sy .9@18S 1.02@36S .95@54S 1@74S; r 2.5@18S -3@36S 2@54S 0@74S
+  @fill-duo than=0,1,3,4 vanh=2
+steering-wheel 1080 nan=0,1,2 vong=3 coi=4 | Vô lăng đánh lái gắt sang trái rồi trả lái sang phải, còi bóp một phát
+  root c: r 14@14G -78@38G 36@62G -8@80S 0@94S
+  coi c: s 1@34 .4@42F 1.7@54O 1@70S
+still-rings 1080 vongt=0 dayt=1 dayp=2 vongp=3 | Hai vòng treo đu cùng chiều, vòng sau đuổi trễ vòng trước
+  dayt 5.8,2.2: r -7@16G 10@36S -7@55S 4@73S 0@90S
+  vongt dayt>5.8,7.8: r -5@20G 9@42S -7@62S 3@80S 0@94S
+  dayp 12.3,2.2: r -4@20G 9@44S -8@64S 3@82S 0@95S
+  vongp dayp>12.3,7.8: r -4@26G 10@50S -8@70S 3@86S 0@97S
+strategy 1060 o=0 xa=1 xb=2 ya=3 yb=4 dau=5 net=6 | Huấn luyện viên vạch chiến thuật: O chạy theo mũi tên lách giữa hai dấu X
+  net c: draw 14 50
+  dau tr: s 0@16F 0@38 1.15@54O 1@72S; r 0@38 0@50
+  o c: s 1@10 .7@20G 1.15@34O 1@54S
+  xa c: r 0@28 -24@44O 0@66S; s 1@28 .8@44O 1@66S
+  xb c: r 0@28 -24@44O 0@66S; s 1@28 .8@44O 1@66S
+  ya c: r 0@34 24@50O 0@72S; s 1@34 .8@50O 1@72S
+  yb c: r 0@34 24@50O 0@72S; s 1@34 .8@50O 1@72S
+suitcase-medical 1000 than=0 quai=1 doc=2 ngang=3 | Túi cứu thương được đặt phịch xuống, dấu cộng xoay vào sáng lên
+  than 9,15.3: ty .2@10 -.9@22O 0@36F; sy 1@36 .84@43O 1.02@60G 1@76S; sx 1@36 1.04@43O 1@60G
+  quai than>9,4.8: sy 1@10 1.1@22O 1@36 .5@44O 1.1@60G 1@78S
+  doc than>9,10: r -20@22G 0@36 90@60O 90@100; s .8@22G .8@36 1.25@56O 1@74S
+  ngang than>9,10: r -20@22G 0@36 90@60O 90@100; s .8@22G .8@36 1.25@56O 1@74S
+target 1040 than=0 duoi=1 trong=2 ngoai=3 | Mũi tên rút lùi rồi cắm phập vào tâm, đuôi rung, vòng bia dội ra
+  than 9,9: tx .8@20G -.2@34F 0@48; ty -.8@20G .2@34F 0@48; r 0@34 7@42S -6@50S 4@58S -2@67S 0@76S
+  duoi 9,9: tx .8@20G -.2@34F 0@48; ty -.8@20G .2@34F 0@48; r 0@34 9@42S -8@50S 5@58S -2@67S 0@76S
+  trong 9,9: s 1@34 .82@41O 1.05@56O 1@74S
+  ngoai 9,9: s 1@38 .9@46O 1.01@62O 1@80S
+ticket 960 o=0 ve=1 | Vé bị bấm lỗ một cái cạch, giữa vé lún rồi bật lên
+  o c: s 1.12@18G .55@34F 1.25@48O .95@64S 1@80S
+  ve c: sy 1.02@18G .82@34F 1.03@50O 1@70S; sx 1@18 1.03@34F .98@50O 1@70S
+ticket-2 1040 ve=0 cham*=2,1,3 | Vé vặn nhẹ dọc đường răng cưa, ba lỗ bung lần lượt như sắp xé
+  ve 11.3,9: r 5@16G -8@36O 6@54S -2@72S 0@88S; sx .94@16G .9@36 1@58O
+  cham ve>c: s 1@16 .4@26F 1.7@42O 1@62S; step 8
+ticket-3 1020 ve=0 sao=1 | Vé trúng thưởng: ngôi sao xoay tít phóng to, vé nảy mừng
+  sao c: s .5@20G 1.3@46O 1@68S; r -30@20G 390@56O 360@74S
+  ve 9,14.3: sy .88@20G 1.03@38O .97@54S 1@70S; r 0@20 -5@38O 4@54S 0@72S
+  all 9,14.3: sy .8@20G 1.02@38O .95@54S 1@70S; s .92@18G .92@54 1@74G; r 0@20 -9@38O 7@54S 0@72S
+ticket-4 1060 cham*=0,1 ve=2 | Vé lật qua một vòng như phe vé giơ trước mặt, hai lỗ nhấp nháy
+  ve 9,9: flip 14 58
+  cham 9,9: flip 14 58; s 1@52 1.6@66O 1@84S
+  all 9,9: flip 14 58
+towel 1080 sau=0 truoc=1 | Khăn tắm được giũ mạnh, mép trước tung lên rồi rủ xuống
+  truoc 13,2.8: k 0@6 9@20G -14@38O 7@56S -3@74S 0@90S; sy 1.03@20 .84@38O 1.03@56S 1@74S
+  sau 13,2.8: k 0@10 4@24G -5@42O 3@60S 0@80S; sy 1@14 .95@42O 1.01@60S 1@76S
+trophy 1060 de=0 quait=1 quaip=2 coc=3 | Cúp được nâng bổng ăn mừng, lắc hai bên rồi đặt cộp xuống
+  root 9,16.5: ty .2@12G -1.6@28O -1.6@52 0@64F; r 0@14 -11@28O 10@42S -4@54S 0@64F; sy .9@12G 1@28 1@64 .9@70O 1@86G
+  quait r: sx 1@14 1.15@30O 1@50 1@64 .85@71O 1@86S
+  quaip l: sx 1@14 1.15@34O 1@54 1@64 .85@71O 1@86S
+  de b: sy 1@64 .75@70O 1@86G; sx 1@64 1.06@70O 1@86G
+user-substitution 1040 dau=0 phai=1,2 trai=3,4 than=5 | Hai mũi tên lướt ngược chiều nhau thay người, cầu thủ nghiêng chào sân
+  phai c: tx -1.6@20G .9@40F .6@52 0@72G; sx .75@20G 1.08@40F 1@56O
+  trai c: tx 1.6@28G -.9@48F -.6@60 0@80G; sx .75@28G 1.08@48F 1@64O
+  dau c: ty 0@24 .8@36G -.5@52O 0@70S; tx 0@24 -.4@36G .5@52O 0@70S
+  than b: sy 1@26 1.05@38G .92@54O 1@72S; r 0@26 -3@38 3@54O 0@74S
+video-replay 1080 choi=0 mui=1 vong=2 de=3 man=4 | Mũi tên quay ngược một vòng tua lại, nút phát lùi rồi bật tới
+  vong 13.8,4.4: r 16@14G -376@54G -360@70S; s 1@14 .9@34 1@56
+  mui 13.8,4.4: r 16@14G -376@54G -360@70S; s 1@14 .9@34 1@56
+  choi c: tx 0@8 -1.5@32G -1.4@50 1.2@64F 0@80O; s 1@8 .75@32G .75@50 1.2@64F 1@82S
+  man 9,15.3: sy 1@60 .95@67O 1@84S; r 0@12 -2@34G 0@62F
+  de c: sx 1@60 1.2@67O 1@84S
+  @fill vong=0 man=1
+  @fill-duo man=0 vong=1 choi=2 de=3
+watch-2-heart 1040 tim=0 tren=1 duoi=2 mat=3 | Đồng hồ đo nhịp tim: tim đập dồn, mặt đồng hồ rung, dây co theo
+  tim c: s .75@14G 1.28@28O .9@42S 1.18@55O .96@70S 1@84S
+  mat c: s .97@14G 1.03@30O .98@44S 1.02@57O 1@74S
+  tren b: sy .7@14G 1@30O .8@44S 1@57O
+  duoi t: sy .7@14G 1@30O .8@44S 1@57O
+  @fill-duo tren=1 duoi=2 tim=3 mat=0
+weight 980 quai=0 cuc=1 | Quả tạ bị cố nhấc lên một tí rồi rơi uỵch, bẹp xuống nặng nề
+  cuc 9,15.7: ty 0@10 -.5@20 -.4@24 -.7@30 -.6@34 0@42F; sy 1.03@20O 1.04@34 1@42 .8@49O 1.03@66G 1@82S; sx .97@20O .97@34 1@42 1.08@49O .99@66G 1@82S
+  quai cuc>9,6.2: sy 1.1@20O 1.1@34 1@42 .7@50O 1.05@67G 1@84S; r 0@8 -5@16S 5@24S -5@32S 0@42F
+weight-scale 1100 can=0 mat=1 kim=2 | Có người bước lên cân: mặt cân lún, kim vọt qua phải rồi dao động về
+  kim 9,9.2: r 0@14 -58@24G 34@42F -22@56S 12@69S -5@82S 0@94S
+  can 9,15.3: sy 1@22 .88@31F .92@44 .92@60 1.02@74O 1@88S; sx 1@22 1.03@31F 1.02@60 1@74O
+  mat can>c: theo
+  @fill kim=0 can=1
+yoga 1150 dau=0 tay=1 chant=2 chanp=3 tham=4 | Hít vào thật sâu vươn người lên, hai tay nâng, thở ra hạ vai
+  tay 9,8: ty .4@16G -1.1@48G .2@78G 0@94S; sy 1.1@16 .7@48G 1.05@78G; sx 1.02@16 .93@48G 1.02@78G
+  dau c: ty .6@16G -.4@48G .3@78G 0@94S
+  chant 9,14.3: sy .93@16G 1.08@48G .97@78G 1@94S; sx 1.05@16G .95@48G 1.02@78G 1@94S
+  chanp 9,14.3: sy .93@16G 1.08@48G .97@78G 1@94S; sx 1.05@16G .95@48G 1.02@78G 1@94S
+  tham c: ty 0@8 -.5@48G 0@80S; sx 1.03@16G .75@48G 1@80G
+yoga-mat 1060 tham=0 cuon=1 | Thảm được cuộn vào một đoạn rồi trải bật ra phẳng lì
+  tham 2.3,14.8: sx 1.02@12G .58@36G .56@44 1.02@62F 1@78S; sy 1@62 .95@69O 1@84S
+  cuon 4.8,7.3: sx .95@12G 1.25@36G 1.25@44 .92@62F 1@78S; tx 0@12 .5@36G .5@44 0@62F; sy 1@12 1.04@36G 1@62F
+  @fill-duo tham=0 cuon=1
+  all 2.3,14.8: sx .7@36G .7@44 1.02@62F 1@78S

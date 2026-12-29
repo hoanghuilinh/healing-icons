@@ -113,6 +113,9 @@ for (const f of files) {
     }
     const parts: Record<string, PartSpec> = {};
     for (const [k, p] of Object.entries(raw.parts)) if (p.up && (raw.parts[p.up]?.up || !raw.parts[p.up] || raw.each.has(p.up))) errors.push(`${raw.name}: ${k} đi theo ${p.up}, nhưng ${p.up} chưa có dòng động tác hoặc cũng đi theo bộ phận khác`);
+    // Bộ phận chỉ khai trong dòng @style: gốc theo hộp của nó ở style đó, không phải cả hình.
+    for (const s of STYLES) for (const [k, idx] of Object.entries(raw.over[s] ?? {})) if (!boxes[k] && icon[s] && idx.every((i) => icon[s]![i])) boxes[k] = union(idx.map((i) => icon[s]![i].box));
+    for (const k of Object.keys(raw.parts)) if (k === "tint") errors.push(`${raw.name}: "tint" là tên dành riêng của engine, đổi tên bộ phận`);
     const whole = union(ol.map((e) => e.box));
     const origin = (o: string, b: B) => originAt(o, b) ?? (errors.push(`${raw.name}: gốc "${o}" sai`), "vb 9 9");
     let root: PartSpec | undefined;

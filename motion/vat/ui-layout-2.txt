@@ -1,0 +1,1261 @@
+nut 1050 body=1 hole=0 | Đai ốc nới ngược một chút rồi vặn chặt một phần ba vòng, lỗ ren siết lại
+  body c: turn 120 18 62; s .94@18G .9@40 1@66P
+  hole c: s 1.12@18G .7@50O 1@78P
+  all c: turn 120 18 62; s .94@18G .9@40 1@66P
+nut-2 1100 body=1 hole=0 | Đai ốc bị cờ lê giật từng nấc, hai nấc 30 độ, mỗi nấc khựng lại
+  body 9,9: r 30@24P 30@40 60@62P; s .92@12G 1.03@26O .94@42G 1@66O
+  hole 9,9: s .8@12G 1.15@28O .85@44G 1@70O
+  all 9,9: r 30@24P 30@40 60@62P; s .92@12G 1.03@26O .94@42G 1@66O
+object-selection 1050 links=0,1 tl=3 tr=4 bl=2 sel=5,6,7,8 | Khung chọn khép góc ngắm vật rồi bung ra, ba nút lần lượt nháy theo dây
+  sel c: s 1.12@16G .62@38F .66@48 1.08@64O 1@82G
+  tl c: s 1@8 .78@20G 1.14@34O 1@52G
+  links 3.6,3.8: s 1@20 .9@30G 1@46O
+  tr c: s 1@24 .78@36G 1.16@50O 1@68G
+  bl c: s 1@30 .78@42G 1.16@56O 1@74G
+  @fill-duo links=0 sel=1,2,3,4
+octagon-check 980 frame=1 check=0 | Dấu tích quẹt một phát, biển tám cạnh lún rồi bật
+  check c: draw 16 52
+  frame c: s 1@34 .92@44O 1.02@60P 1@76G
+  all c: s .88@22G 1.05@44P 1@64G; r -7@22G 5@44O 0@66G
+octagon-info 1000 frame=0 stem=1 dot=2 | Chấm chữ i nhảy lên rồi rơi xuống đầu thân, thân chữ i co lại đỡ
+  dot b: ty .5@14G -1.7@32O 0@48F; sy 1@48 .7@54O 1@70G
+  stem b: sy .82@14G 1.05@30O 1@46 .8@54O 1@74P
+  frame c: s 1@50 .96@57O 1@74G
+  all b: hop 1.4 18 52
+octagon-question 1080 frame=2 hook=0 dot=1 | Dấu hỏi nghiêng đầu thắc mắc, chấm bên dưới bị đá nảy lên
+  hook 9,11: r -16@20G 20@42G 14@54 0@74G; s .94@20G 1.05@42O 1@70G
+  dot c: ty 0@40 .3@46 -1.1@56O 0@68F .2@74 0@84; tx 0@40 .7@56O 0@72G
+  frame c: r 3@24G -4@46G 0@70G
+  all b: r -6@20G 9@42G 6@54 0@76G
+octagon-warning 980 frame=0 stem=1 dot=2 | Dấu chấm than nện xuống chấm, biển dừng giật lắc
+  stem t: sy .7@18G 1.22@34F 1.18@42 1@62P
+  dot c: s .7@18G 1@32 1.5@40O 1@60G
+  frame c: tx 0@34 -.6@41O .55@50S -.35@60S .2@70S 0@80S; r 0@34 -4@41O 3@52S 0@66S
+  all c: shake .9 10; r 0@10 -5@20G 4@36S -3@52S 0@70S
+pivot-table 1080 table=2 cols=0 rows=1 arrow=3,4,5 | Mũi tên xoay chuyển hướng, cột và hàng đổi chỗ vẽ lại
+  arrow 12.5,12.5: r -18@16G 40@40G 32@52 0@74G; s .92@40 1@74G
+  cols t: draw 24 56
+  rows l: draw 34 72
+  table tl: s 1@16 .95@36O 1@60G
+  @fill table=1 arrow=0
+  @fill-duo table=0,1,3 arrow=2
+plus 940 v=0 h=1 | Thanh dọc rụt lại thành dấu trừ rồi bung thẳng khi cả dấu xoay một vòng
+  root c: r -12@20G 368@58G 360@76S
+  v c: sy .12@28F .12@36 1.12@58O 1@76G
+  h c: sx .86@20G 1.06@44O 1@64G
+position-bottom 1000 bar=0 dots*=1,2,6,4,7,5,8,9,3 | Thanh bị nhấc khỏi đáy, thả rơi về chỗ, chấm lưới dội từ dưới lên
+  bar b: ty -5.2@26O -5@36 0@50F; sx .72@26O .74@36 1@50F 1.05@57O 1@74G; sy 1@50 .72@57O 1@76P
+  dots c: s 1@44 .35@54O 1.3@72O 1@88G; step 3
+position-bottom-left 1080 box=0 dots*=8,5,1,11,10,2,9,3,7,4,6 | Ô vuông rơi thẳng xuống đáy rồi trượt vào góc trái, húc nhẹ góc
+  box bl: ty -4.6@22O 0@38F; tx 4.4@22O 4.4@40 0@60G; sy 1@38 .8@44O 1@56G; sx 1@58 .84@64O 1@82P
+  dots c: s 1@46 .4@58O 1.3@74O 1@90G; step 2.5
+position-bottom-right 1050 box=0 dots*=2,8,11,1,4,5,7,3,9,10,6 | Ô vuông lăn một vòng dọc đáy từ trái sang rồi khựng ở góc phải
+  box c: tx .3@8 -7@28G -7@34 0@60G; r 0@8 -90@28G -90@34 5@60G 0@74S; ty -.5@16 0@28 -.8@46 0@60
+  dots c: s 1@14 0@26O 0@40 1.25@62O 1@80G; step 3
+position-center 980 box=0 dots=1-16 | Lưới chấm khép vào ngắm, ô vuông co rồi bật nở đúng giữa
+  dots 9,9: s 1.04@14G .74@38O .78@50 1.03@68G 1@84S
+  box c: s 1.12@14G .5@38O .5@46 1.22@62P 1@80G; r 0@14 45@38G 45@46 90@64G
+position-left 980 bar=0 dots*=1,2,6,4,5,7,3,8,9 | Thanh đứng trượt từ giữa về áp sát lề trái, ngả người theo đà rồi dựng thẳng
+  bar bl: tx 5@26O 5@34 0@52F; r 7@26O 7@34 -5@54O 0@74P
+  dots c: tx 0@50 -.9@58O 0@76P; s 1@50 .7@58O 1@76G; step 2.5
+position-right 980 bar=0 dots*=4,6,2,7,8,5,9,3,1 | Thanh đứng phình ngang như bị kéo rồi bắn dính vào lề phải
+  bar r: sx .8@14G 2.1@34O 1.9@42 .68@56F 1@76P; sy 1@14 .86@34O 1.04@56 1@76G
+  dots c: s 1@18 .2@36O .2@46 1.2@64O 1@80G; step 3
+position-top 1000 bar=0 dots*=2,1,4,6,3,5,7,9,8 | Thanh rơi nhẹ khỏi mép trên rồi bật ngược lên dính trần
+  bar t: ty 4.8@28F 4.6@36 0@54O; sy .8@34G 1.3@44O .74@58O 1@76P; sx 1.04@34 .92@44O 1.03@58O 1@76G
+  dots c: ty 0@50 -1@58O 0@76P; step 2.5
+position-top-left 1040 box=0 dots*=8,5,1,2,3,6,7,9,10,4,11 | Ô vuông thu nhỏ ở giữa rồi được kéo góc phóng to vào góc trên trái
+  box tl: tx 4.6@24O 4.6@36 0@58G; ty 4.6@24O 4.6@36 0@58G; s .5@24O .5@36 1.14@60O 1@78G
+  dots c: s 1@40 .3@56O 1.25@74O 1@90G; step 2.5
+position-top-right 1060 box=0 dots*=8,1,2,3,4,5,6,7,9,10,11 | Ô vuông nhảy cóc từ góc kia sang, vòng cung rồi đậy vào góc phải
+  box c: tx -7@22G -7@30 0@56G; ty 0@22 .6@30 3@43O 0@58F; r 0@30 90@58G; sy 1@24 .8@30O 1.05@40 1@58 .84@64O 1@80G
+  dots c: s 1@10 0@20O 0@34 1.25@56O 1@74G; step 3
+profile-basic 980 head=1 base=0 | Đầu tròn nhún bật lên khỏi vai rồi đậu xuống, vai võng theo
+  head b: ty .3@16G -1.5@36O 0@54F; sy .84@16G 1.05@28O 1@54 .84@60O 1@82P; sx 1.06@16G .97@28O 1@54 1.06@60O 1@82G
+  base c: sx .8@36O .85@52 1.12@60O 1@80G; ty 0@54 .5@60O 0@78G
+progress-bar 1100 track=1 fill=0 pin=2 | Thanh tiến độ tụt về đầu rồi chạy đầy tới cuối, con trỏ cưỡi theo đầu thanh
+  fill 3.3,9: sx .3@20G 1.85@54G 1.8@64 1@86G
+  pin b: tx -4@20G 5@54G 4.7@64 0@86G; r 8@14 0@20 -16@38 6@56O 0@66S
+  track c: sx 1@52 1.03@58O 1@72G
+  @fill track=0 pin=1
+  @fill-duo track=0 pin=1 fill=2
+quick-access 1100 ring=0 rays*=1,2,3,4,5,6,7,8 | Tám vạch lần lượt thụt rồi vọt sáng theo chiều kim đồng hồ
+  ring c: s .95@14G 1@34 1@70 1.03@80O 1@94G
+  rays c: s 1@6 .15@20F 1.35@42O 1@62G; step 7
+  all c: turn 90 16 64; s .92@16G 1@64O
+radio-checked 940 ring=0 dot=1 | Chấm chọn biến mất rồi bật nở trong vòng, vòng căng ra
+  dot c: s .0@24F 0@32 1.18@52P 1@72G
+  ring c: s .9@22G .92@36 1.05@52O 1@72G
+  all c: s .84@24G .86@32 1.06@52P 1@72G
+radio-unchecked 900 ring=0 | Vòng trống bị bấm lõm vào rồi phồng căng, chưa ai chọn
+  ring c: s .76@26G .78@36 1.04@54P 1@74G
+rect-center-x 1080 left=0 right=1 box=2 | Ô vuông trượt đụng vạch trái, dội sang vạch phải rồi đứng đúng giữa
+  box c: tx -1.8@24G 1.7@46G -.6@64G 0@80G; sx .94@24O 1@34 .94@46O 1@58
+  left c: tx 0@20 -.8@28O 0@44G
+  right c: tx 0@42 .8@50O 0@66G
+rect-center-y 1020 top=0 bot=1 box=2 | Hai vạch trên dưới ép ô vuông bẹp lại rồi ô bật căng đẩy ra
+  top c: ty -.5@14G 1.8@36F 1.7@46 -.5@60O 0@78G
+  bot c: ty .5@14G -1.8@36F -1.7@46 .5@60O 0@78G
+  box c: sy 1@18 .56@36F .58@46 1.12@60O 1@78G; sx 1@18 1.25@36F 1.23@46 .95@60O 1@78G
+rect-layout-grid 1040 col=2 rows=0,1 frame=3 | Vách dọc bị kéo sang phải, hai hàng co theo rồi trả về
+  col c: tx -.5@14G 2.6@40G 2.4@52 0@74G
+  rows r: sx 1.06@14G .69@40G .71@52 1@74G
+  @fill trai=2 hang=0,1,3
+  trai l: sx .92@14G 1.46@40G 1.42@52 1@74G
+  hang r: sx 1.06@14G .69@40G .71@52 1@74G
+  @fill-duo vach=1 frame=0
+  vach r: sx 1.04@14G .72@40G .74@52 1@74G
+  frame c: s 1@44 1.0@60
+rect-layout-grid-2 1020 col=2 r1=0 r2=1 frame=3 | Hai vạch ngang rút vào vách dọc rồi bắn ra lần lượt chia ba hàng
+  col c: tx 0@24 .5@30O 0@48G
+  r1 r: sx .05@24F .05@32 1@52O
+  r2 r: sx .05@30F .05@44 1@66O
+  @fill o1=0 o2=1 o3=2 phai=3
+  o1 r: sx .3@24F .3@32 1@52P
+  o2 r: sx .3@27F .3@39 1@60P
+  o3 r: sx .3@30F .3@46 1@68P
+  phai l: sx 1@28 .92@36O 1@56G
+  @fill-duo vach=1
+  vach r: sx .3@26F .3@38 1@60P
+rect-layout-grid-3 1040 head=0 col=1 frame=2 | Vạch đầu trang bị kéo xuống như rèm rồi cuộn trả lên
+  head c: ty -.6@14G 2.8@40G 2.6@52 -.3@72G 0@84
+  col b: sy 1.07@14G .66@40G .68@52 1.03@72G 1@84
+  @fill dau=0 duoi=1,2
+  dau t: sy .9@14G 1.45@40G 1.42@52 .95@72G 1@84
+  duoi b: sy 1.07@14G .66@40G .68@52 1.03@72G 1@84
+  @fill-duo dau=2 duoi=1
+rect-layout-grid-4 1060 head=0 col=1 frame=2 | Vách dọc trượt dưới thanh đầu trang sang trái, thử chỗ rồi về
+  col c: tx .6@14G -5@42G -4.7@54 .3@74G 0@86
+  head c: sy 1@14
+  @fill trai=0 phai=2 dau=1
+  trai l: sx 1.06@14G .52@42G .55@54 1.03@74G 1@86
+  phai r: sx .88@14G 2.1@42G 2.05@54 .95@74G 1@86
+  @fill-duo trai=1 dau=2
+rect-layout-grid-5 1080 col=2 row=1 stub=0 frame=3 | Bố cục được kẻ lại: vách dọc, vạch ngang, rồi vách nhỏ
+  col t: draw 14 42
+  row l: draw 24 58
+  stub t: draw 32 74
+  @fill trai=3 tren=0 giua=1 phai=2
+  trai l: s .5@16F .5@20 1@42P
+  tren tr: s .4@20F .4@32 1@54P
+  giua b: s .3@24F .3@44 1@66P
+  phai br: s .3@28F .3@54 1@76P
+  @fill-duo trai=3 giua=1 phai=2
+scale-from-bottom-left 1000 frame=1 corner=0 | Ô ở góc dưới trái bị kéo góc phóng to rồi thu về
+  corner 2,16: s .82@16G 1.62@44G 1.55@56 .95@76G 1@88
+  frame bl: s 1@40 1.02@48O 1@66G
+scale-from-bottom-left-2 1040 big=0 small=1 | Ô nhỏ nở to từ góc trái, khung lớn bị đẩy lùi về góc phải
+  small bl: s .85@16G 1.32@42O 1.28@54 1@74G
+  big tr: s 1@20 .84@44O .86@54 1.0@76P
+scale-from-bottom-right 1060 frame=1 corner=0 | Ô góc dưới phải lớn lên hai nấc, mỗi nấc khựng lại, rồi thu nhanh
+  corner 16,16: s .9@10G 1.3@26P 1.3@36 1.7@52P 1.7@62 1@82G
+  frame br: s 1@24 1.02@30O 1@38 1@50 1.02@56O 1@68
+scale-from-bottom-right-2 1020 big=0 small=1 | Khung lớn co về góc rồi được kéo bung ra từ ô nhỏ
+  big br: s .72@28G .74@38 1.03@58P 1@76G
+  small br: s 1@16 .72@30G .78@40 1.08@56P 1@74G
+scale-from-top-left 980 frame=1 corner=0 | Ô góc trên trái thu bé gần hết rồi bật nở lố một chút
+  corner 2,2: s .3@28G .3@38 1.35@58O 1@80G
+  frame tl: s 1@44 1.02@58O 1@76G
+scale-from-top-left-2 1000 big=0 small=1 | Ô nhỏ trượt chéo vào lòng khung rồi bị hút về góc trên trái
+  small c: tx -.4@14G 3.6@38O 3.4@50 0@66F; ty -.4@14G 3.6@38O 3.4@50 0@66F; s 1@66 .84@72O 1@88P
+  big c: tx 0@30 .3@40O 0@54 0@66 -.4@72O 0@88G; ty 0@30 .3@40O 0@54 0@66 -.4@72O 0@88G
+scale-from-top-right 1060 frame=1 corner=0 | Ô góc trên phải kéo rộng ngang trước, kéo xuống sau, rồi thu lại
+  corner 16,2: sx .9@12G 1.65@32O 1.6@58 1@80G; sy 1@30 1.65@50O 1.6@60 1@82G
+  frame tr: s 1@46 1.02@52O 1@68G
+scale-from-top-right-2 1080 big=0 small=1 | Ô nhỏ xoay một vòng khi được vặn to, khung lớn nép xuống góc trái
+  small c: r -12@16G 368@52G 360@70S; s .82@16G 1.25@46O 1@72G
+  big bl: s 1@24 .84@46O .86@54 1@76P
+scale-from-top-right-3 1040 frame=2 mid=1 inner=0 | Hai nấc phóng to lan từ góc phải: nấc trong đẩy nấc ngoài
+  inner 16,2: s .5@18G 1.35@40O 1@66G
+  mid 16,2: s .8@24G 1.22@52O 1@78G
+  frame bl: s 1@44 1.02@58O 1@76G
+  @fill inner=2 mid=1 frame=0
+  @fill-duo inner=2 mid=1 frame=0
+section 1040 box=0 top=2 bot=1 | Khối giữa bị ép dẹp thành một dải rồi bung ra, đẩy hai vạch lân cận
+  box c: sy 1.06@12G .3@34G .32@44 1.12@62P 1@80G; sx .97@12 1.04@34 1.04@44 .98@62O 1@80G
+  top c: ty -.3@12G 2.6@34G 2.5@44 -.5@62O 0@80G
+  bot c: ty .3@12G -2.6@34G -2.5@44 .5@62O 0@80G
+section-testimonial 1060 ava=0 line=1 quote=2 | Ảnh người nói rơi nảy trên vạch, vạch võng, khung lời khen bật nở bên dưới
+  ava b: ty .3@12G -1.2@26O 1.7@42F 1.5@48 -.3@62O 0@78G; sy 1@36 .82@44O 1.04@58G 1@74
+  line c: ty 0@40 .8@46O -.2@64G 0@80; sx 1@40 .94@46O 1@64G
+  quote t: sx .4@22G .4@44 1.12@62P 1@80G; sy .6@22G .6@44 1.05@62P 1@80G
+select-dropdown 980 box=0 text=2 chev=1 | Mũi chevron ấn xuống mở danh sách rồi bật lại, ô chọn lún theo cú bấm
+  chev c: ty -1.3@18G 1.5@36F 1.3@48 -.3@66O 0@82G; sy .7@18G 1.35@36F 1.2@48 1@66G
+  text l: sx .4@26G .4@38 1.12@58O 1@76G
+  box t: sy 1@34 1.14@44O 1.1@52 1@72P
+  all t: sy .86@18G 1.16@40F 1.12@52 1@74P; sx 1.02@18G .97@40F 1@70G
+settings-wrench 1050 ring=1 wrench=0 | Cờ lê vặn hai nhát trong vòng, giật từng nấc rồi về
+  wrench 9,9: r -24@16G 16@32F 2@44G 34@60F 0@82G
+  ring c: s 1@28 .95@34O 1@44G .95@62O 1@78G
+  all c: r -24@16G 16@32F 2@44G 34@60F 0@82G
+sidebar-edit 1080 col=0 frame=1 pen=2 | Bút ngoáy viết trong khung, vách bên trượt ra theo nét
+  pen bl: tx -2.4@20G -1.4@34S -2@44S -.6@60S 0@74; ty -.4@20G -1.5@34S -.6@44S -1.3@60S 0@74G; r -5@20G 6@34S -5@44S 4@60S 0@74G
+  col c: tx -2.4@24G -2.4@34 .4@66O 0@80G
+  frame c: s 1@20 .98@28O 1@44G
+  @outline-duo ngan=0 col=1 frame=2 pen=3,4
+  ngan 1.75,9: sx .47@24G .47@34 1.08@66O 1@80G
+  @fill frame=0 pen=1
+  @fill-duo frame=0 ngan2=2 pen=1
+  ngan2 1,9: sx .6@24G .6@34 1.06@66O 1@80G
+sidebar-left 960 col=0 frame=1 | Vách ngăn nép sát mép trái rồi kéo mở ngăn ra, khung giật nhẹ theo
+  col c: tx -3.3@26G -3.3@36 1@56O 0@76G
+  frame c: tx 0@44 .3@54O 0@74G; sx 1@20 .98@30O 1@56G
+  @outline-duo ngan=0 col=1 frame=2
+  ngan 1.75,9: sx .27@26G .27@36 1.22@56O 1@76G
+  @fill-duo ngan2=1 frame=0
+  ngan2 1,9: sx .4@26G .4@36 1.17@56O 1@76G
+  all l: sx .86@24G .87@36 1.05@56O 1@76G
+sidebar-left-2 1000 frame=0 panel=1 | Ngăn nổi giãn rộng chiếm chỗ nội dung rồi gọn lại vào mép
+  panel l: sx .72@14G 1.75@42G 1.7@54 1@76P; sy .92@14G 1.12@42O 1@66G
+  frame c: s .97@14G 1.02@42O 1@66G
+sidebar-left-2-hide 980 bar=0 arrow=1,2 frame=3 | Mũi tên lùi rồi lao sang trái đập dẹt vạch ngăn
+  arrow r: tx 1@18G -1.7@38F -1.4@50 0@72G; sx .84@18G 1.06@38F 1@54G
+  bar c: tx 0@35 -1.4@43O -1.1@52 0@72P; sy 1@35 .72@43O .78@52 1@74P
+  frame c: tx 0@38 -.4@46O 0@66G
+  all l: sx 1.02@18G .8@40F .84@50 1.02@72P 1@86G
+sidebar-left-2-show 1000 bar=0 arrow=1,2 frame=3 | Mũi tên móc vạch ngăn kéo tuột sang phải rồi thả bật về
+  arrow l: tx -1.2@18G 1.5@44G 1.4@54 0@74G; sx .8@18G 1@44
+  bar c: tx -.6@18G -.6@24 1.6@48G 1.5@56 -.5@70F 0@84G; k 0@24 9@36O 0@52G
+  frame c: tx 0@32 .4@46O 0@66G
+  all c: tx -.8@18G .9@44F .7@54 0@74G; sx .93@18G 1.02@44F 1@66G
+sidebar-left-3 1000 side=1 main=0 | Hai mảnh khép sát nhau rồi ngăn trái tách bật ra
+  side c: tx -.4@12G 1.1@32F 1@42 -.7@58O 0@76G
+  main c: tx .4@12G -1.1@32F -1@42 .5@58O 0@76G
+sidebar-left-3-hide 1040 low=0 up=1 arrow=2,3 frame=4 | Mũi tên húc thủng vách, hai mẩu vách co giật lên xuống nhường đường
+  arrow c: tx 2.4@18G -2@40F -1.8@52 0@74G; sx .84@18G 1.1@40F 1@54G
+  low b: sy 1@32 .15@42O .2@54 1.15@70P 1@84G
+  up t: sy 1@32 .15@42O .2@54 1.15@70P 1@84G
+  frame c: tx 0@36 -.4@44O 0@62G
+sidebar-left-4 1060 col=0 frame=1 items*=2,3,4 | Ba mục trong ngăn viết ra lần lượt từ trên xuống, vách rung khẽ
+  items l: sx .05@14F .05@20 1.25@44O 1@62G; step 9
+  col c: tx -.7@16G .5@40O 0@62G
+  frame c: s .98@16G 1@40O
+  @outline-duo ngan=0 col=1 frame=2 items0=3 items1=4 items2=5
+  ngan 1.75,9: sx .9@16G 1.08@40O 1@62G
+  all l: sx .9@18G 1.04@44O 1@66G
+sidebar-left-4-hide 1000 arrow=0,1 frame=2 panel=3 | Mũi tên ép ngăn nổi dẹt vào mép trái như gấp lại
+  arrow c: tx .9@18G -2.2@42F -2.1@54 0@76G
+  panel l: sx 1@32 .4@44F .42@54 1.1@72P 1@86G; sy 1@32 1.06@44O 1@66G
+  frame c: tx 0@40 -.3@46O 0@64G
+sidebar-left-4-show 1040 arrow=0,1 frame=2 panel=3 | Ngăn nổi mọc ra từ mép, đẩy mũi tên bật sang phải
+  panel l: sx .3@22G .3@32 1.18@50O 1@72G; sy .9@22G .9@32 1@50
+  arrow c: tx -1.6@22G -1.6@34 .9@52O 0@74G; sx .8@22G .8@34 1.05@52O 1@72G
+  frame c: s .98@22G 1.02@52O 1@72G
+sidebar-left-5-hide 960 bar=1 chev=2 frame=0 | Chevron gõ cộc cộc hai nhịp vào vạch ngăn, vạch bật lùi mỗi nhịp
+  chev c: tx .7@12G -2@28F -.4@40O -2@54F 0@76G
+  bar c: tx 0@26 -.9@32O -.1@44G 0@52 -.9@58O 0@78G
+  frame c: tx 0@28 -.3@34O 0@46 0@54 -.3@60O 0@76G
+  all l: sx 1@20 .92@30F 1@42O 1@48 .88@58F 1@80P
+sidebar-left-hide 1020 col=0 chev=1 frame=2 | Chevron ngoắc sang trái lôi cả vách trượt đóng vào mép
+  chev c: tx 1@16G -3@42G -2.8@56 0@78G; sx .8@16G 1.15@34O 1@50G
+  col c: tx .4@18 -3.4@46G -3.2@58 0@80G
+  @outline-duo ngan=0 col=1 chev=2 frame=3
+  ngan 1.75,9: sx 1.09@18 .25@46G .29@58 1@80G
+  @fill chev=0 khung=1
+  khung l: sx 1@20 .92@46G .93@58 1@80G
+  @fill-duo frame=0 ngan2=1 chev=2
+  ngan2 1,9: sx 1.07@18 .43@46G .47@58 1@80G
+sidebar-left-show 1020 col=0 chev=1 frame=2 | Chevron nhún hai nhịp ra dấu rồi vách dãn mạnh sang phải húc vào nó
+  chev c: tx .9@12O 0@22G .9@30O 0@38 1.7@56O 1.4@64 0@82G; s 1@44 .84@54O 1@72G
+  col c: tx -.6@30G 3@52O 2.7@62 0@82G
+  @outline-duo ngan=0 col=1 chev=2 frame=3
+  ngan 1.75,9: sx .87@30G 1.67@52O 1.6@62 1@82G
+  @fill chev=0 khung=1
+  khung l: sx .95@30G 1.03@52O 1@72G
+  @fill-duo frame=0 ngan2=1 chev=2
+  ngan2 1,9: sx .9@30G 1.5@52O 1.45@62 1@82G
+sidebar-right 980 col=0 frame=1 | Vách phải thả xuống như cửa cuốn, chạm đáy khung lún
+  root b: sy 1@50 .92@57O 1@76P
+  col t: draw 22 54
+  @outline-duo ngan=0 col=1 frame=2
+  ngan t: sy .05@22F .05@28 1@54O
+  @fill-duo ngan2=1 frame=0
+  ngan2 t: sy .05@22F .05@28 1@54O
+  all r: sx .86@22G .88@34 1.05@54O 1@74G
+sidebar-right-2 1040 frame=0 panel=1 | Ngăn nổi phồng cao chạm trần sàn, nới rộng vào trong rồi xẹp về mép phải
+  panel 13.25,9: sy .84@14G 1.32@36O 1.3@50 1@74P; sx 1.1@14G .9@26 1.55@46O 1.5@54 .92@70G 1@84
+  frame c: s .97@14G 1.02@36O 1@62G
+sidebar-right-3 1020 side=1 main=0 | Ngăn phải khép mở như cánh cửa quanh mép phải
+  side 16.25,9: sx .94@12G .35@36G .38@46 1.08@66O 1@82G; k 0@12 -9@36G -8@46 2@66O 0@82
+  main c: tx 0@20 .5@36O .4@46 -.3@66O 0@80G
+sidebar-right-3-hide 1060 low=0 up=1 arrow=2,3 frame=4 | Mũi tên vẽ xuyên qua cửa vách, hai mẩu vách bật ngả theo hướng đi
+  arrow r: sx .35@22G .35@32 1.12@50F 1@70P; tx -1.4@22G -1.4@32 1.6@50F 0@74G
+  low 11.75,15.25: r 0@46 -34@54O 12@68S 0@84S
+  up 11.75,2.75: r 0@46 34@54O -12@68S 0@84S
+  frame c: tx 0@48 .4@55O 0@74G
+sidebar-right-4 1060 col=0 frame=1 items*=4,3,2 | Các mục nhảy ngang vào ngăn phải từ dưới lên, vách bị đẩy lùi
+  items r: tx -1.4@16G -1.4@22 .6@40O 0@58G; sx .3@16G .3@22 1.2@40O 1@58G; step 9
+  col c: tx 1.6@18G 1.5@30 -.6@54O 0@74G
+  @outline-duo ngan=0 col=1 frame=2 items0=5 items1=4 items2=3
+  ngan 16.25,9: sx .76@18G .77@30 1.09@54O 1@74G
+  all r: sx .9@18G .9@30 1.04@54O 1@74G
+sidebar-right-4-hide 1000 arrow=0,1 frame=2 panel=3 | Mũi tên tông vào ngăn nổi, ngăn chao nghiêng rồi đứng lại
+  arrow c: tx -1.2@18G 2@38F 1.6@50 0@72G; sx .84@18G 1.08@38F 1@54G
+  panel b: r 0@35 11@44O -7@58S 3@72S 0@86S; tx 0@35 .7@44O 0@64G
+  frame c: tx 0@40 .4@47O 0@66G
+sidebar-right-4-show 1040 arrow=0,1 frame=2 panel=3 | Mũi tên giật lùi sang trái lôi ngăn nổi tuột ra dài như ngăn kéo
+  arrow c: tx .8@18G -1@38F -.8@54 0@76G
+  panel r: sx .35@18G 1.38@42F 1.35@54 .94@70F 1@84G
+  frame c: s 1@18 .98@28 1.01@44O 1@66G
+sidebar-right-5-hide 1000 bar=1 chev=2 frame=0 | Chevron dồn đẩy, vạch ngăn cong nén rồi bật chevron về
+  chev c: tx -1@18G 2.6@40F 2.3@50 -.5@66O 0@82G; sx 1.1@18G .7@42O .75@50 1.1@64O 1@80G
+  bar c: tx 0@36 1.1@43O 1@50 0@64P; sy 1@36 .78@43O .8@50 1.08@64O 1@80G
+  frame c: tx 0@38 .3@44O 0@62G
+  all r: sx 1.02@18 .86@42F .88@50 1@74P
+sidebar-right-hide 1020 col=0 chev=1 frame=2 | Chevron lao tới húc vách phải văng sát mép, vách từ từ trả về
+  chev c: tx -.9@16G 2.6@34F 1.8@44 0@66G
+  col c: tx 0@32 3.1@44O 2.9@56 0@80G
+  @outline-duo ngan=0 col=1 chev=2 frame=3
+  ngan 16.25,9: sx 1@32 .31@44O .36@56 1@80G
+  @fill chev=0 khung=1
+  khung r: sx 1@32 .93@44O .94@56 1@80G
+  @fill-duo frame=0 ngan2=1 chev=2
+  ngan2 17,9: sx 1@32 .48@44O .52@56 1@80G
+sidebar-right-show 1040 col=0 chev=1 frame=2 | Chevron kéo vách phải mở toang, bị vách ép dẹt rồi vách nhả ra
+  col c: tx .6@14G -3.4@40G -3.2@54 0@76G
+  chev l: tx 0@20 -1@40G -.9@54 0@74G; sx 1.15@16G .62@42G .66@54 1@74P
+  @outline-duo ngan=0 col=1 chev=2 frame=3
+  ngan 16.25,9: sx .87@14G 1.76@40G 1.71@54 1@76G
+  @fill chev=0 khung=1
+  khung r: sx .96@14G 1.03@40G 1.03@54 1@76G
+  @fill-duo frame=0 ngan2=1 chev=2
+  ngan2 17,9: sx .9@14G 1.57@40G 1.53@54 1@76G
+slider 1080 r1=1 r2=0 k1=3 k2=2 | Hai núm trượt đổi bên cho nhau, thanh ray co theo núm
+  k1 c: tx -5.4@40G -5.2@52 .3@76G 0@88
+  r1 2,5.75: sx .4@40G .42@52 1.03@76G 1@88
+  k2 c: tx 0@8 5.4@48G 5.2@58 -.3@82G 0@92
+  r2 16,12.25: sx 1@8 .4@48G .42@58 1.03@82G 1@92
+sliders 1080 tr=0 tl=1 tk=2 bl=3 br=4 bk=5 | Núm trên lùi trái, núm dưới tiến phải, hai ray nhường nhau
+  tk c: tx .4@12G -4@42G -3.8@54 0@78G
+  tl 1,5.25: sx 1.05@12G .53@42G .55@54 1@78G
+  tr 17,5.25: sx .91@12G 1.89@42G 1.84@54 1@78G
+  bk c: tx -.4@16G 4.5@48G 4.3@60 0@84G
+  bl 1,12.75: sx .91@16G 2@48G 1.96@60 1@84G
+  br 17,12.75: sx 1.05@16G .47@48G .5@60 1@84G
+  @fill tren=0 duoi=1
+  tren r: sx .82@34G .83@48 1.03@70O 1@84G
+  duoi l: sx 1@10 .82@44G .83@58 1.03@78O 1@92G
+  @fill-duo tr=0 tl=1 tk=4 bl=2 br=3 bk=5
+sliders-2 1100 al=2 ar=3 ak=7 bl=1 br=0 bk=6 cl=4 cr=5 ck=8 | Ba núm lần lượt được gạt: phải, trái, phải như chỉnh âm sắc
+  ak c: tx 3.6@26G 3.5@34 0@56G
+  al 1,3.75: sx 1.76@26G 1.74@34 1@56G
+  ar 17,3.75: sx .55@26G .56@34 1@56G
+  bk c: tx 0@14 -4@42G -3.9@50 0@72G
+  bl 1,9: sx 1@14 .55@42G .56@50 1@72G
+  br 17,9: sx 1@14 2@42G 1.95@50 1@72G
+  ck c: tx 0@30 3.6@58G 3.5@66 0@90G
+  cl 1,14.25: sx 1@30 1.76@58G 1.74@66 1@90G
+  cr 17,14.25: sx 1@30 .55@58G .56@66 1@90G
+  @fill f1=1 ar=3 f2=5 br=0 f3=4 cr=2
+  f1 c: tx 3@26G 2.9@34 0@56G
+  f2 l: sx 1@14 .72@42G .74@50 1@72G
+  f3 c: tx 0@30 3@58G 2.9@66 0@90G
+sliders-2-vertical 1080 at=7 ab=8 ak=6 bt=2 bb=1 bk=0 ct=4 cb=5 ck=3 | Ba núm cùng được đẩy vọt lên đỉnh rồi rơi về ba mức khác nhau
+  ak c: ty 1@14G -2.4@34F -2.3@46 .4@62F 0@78G
+  at 3.75,1: sy 1.2@14G .5@34F .52@46 1.08@62F 1@78G
+  ab 3.75,17: sy .85@14G 1.35@34F 1.33@46 .94@62F 1@78G
+  bk c: ty .6@14G -5.8@38F -5.7@50 .5@70F 0@86G
+  bt 9,1: sy 1.07@14G .34@38F .35@50 1.06@70F 1@86G
+  bb 9,17: sy .8@14G 2.3@38F 2.25@50 .85@70F 1@86G
+  ck c: ty 1@14G -2.4@34F -2.3@54 .4@74F 0@90G
+  ct 14.25,1: sy 1.2@14G .5@34F .52@54 1.08@74F 1@90G
+  cb 14.25,17: sy .85@14G 1.35@34F 1.33@54 .94@74F 1@90G
+  @fill ab=4 f1=3 bb=0 f2=5 cb=2 f3=1
+  f1 t: sy 1.1@14G .78@34F .79@46 1.05@62F 1@78G
+  f2 t: sy 1.05@14G .72@38F .73@50 1.04@70F 1@86G
+  f3 t: sy 1.1@14G .78@34F .79@54 1.05@74F 1@90G
+sliders-3 1060 at=3 ar=2 ak=7 bt=1 br=0 bk=6 ct=5 cr=4 ck=8 | Ba chốt gạt chạy về thẳng một hàng giữa rồi bung về mức riêng
+  ak c: tx -.6@12G 2.7@38G 2.7@52 0@74P
+  at 1.5,4.25: sx .9@12G 1.49@38G 1.49@52 1@74P
+  ar 16.5,4.25: sx 1.07@12G .66@38G .66@52 1@74P
+  bk c: tx .6@12G -2.8@38G -2.8@52 0@74P
+  bt 1.5,9: sx 1.05@12G .75@38G .75@52 1@74P
+  br 16.5,9: sx .8@12G 2@38G 2@52 1@74P
+  ck c: tx -.6@12G 2.7@38G 2.7@52 0@74P
+  ct 1.5,13.75: sx .9@12G 1.49@38G 1.49@52 1@74P
+  cr 16.5,13.75: sx 1.07@12G .66@38G .66@52 1@74P
+  @fill f1=3 ar=2 f2=1 br=0 f3=5 cr=4
+  f1 c: tx -.5@12G 2.4@38G 2.4@52 0@74P
+  f2 l: sx 1.04@12G .76@38G .76@52 1@74P
+  f3 c: tx -.5@12G 2.4@38G 2.4@52 0@74P
+sliders-3-vertical 1100 at=7 ab=6 ak=8 bt=1 bb=0 bk=2 ct=4 cb=3 ck=5 | Ba chốt nhấp nhô đuổi nhau như bàn trộn đang chơi nhạc
+  ak c: ty 3.4@20G -1@40S 1.6@58S 0@78S
+  at 4.25,1.5: sy 1.62@20G .82@40S 1.29@58S 1@78S
+  ab 4.25,16.5: sy .57@20G 1.13@40S .8@58S 1@78S
+  bk c: ty -4@24G -.5@44S -2.6@62S 0@82S
+  bt 9,1.5: sy .64@24G .95@44S .76@62S 1@82S
+  bb 9,16.5: sy 2.4@24G 1.15@44S 1.9@62S 1@82S
+  ck c: ty 0@8 3@32G -1@52S 1.2@68S 0@88S
+  ct 14.25,1.5: sy 1@8 1.55@32G .82@52S 1.2@68S 1@88S
+  cb 14.25,16.5: sy 1@8 .62@32G 1.13@52S .85@68S 1@88S
+  @fill f1=5 ab=4 f2=1 bb=0 f3=3 cb=2
+  f1 t: sy 1.45@20G .88@40S 1.2@58S 1@78S
+  f2 t: sy .66@24G .95@44S .78@62S 1@82S
+  f3 t: sy 1@8 1.4@32G .88@52S 1.16@68S 1@88S
+sliders-4 1100 mr=0 ml=1 top=2 bot=3 mk=4 tk=5 bk=6 | Núm trên chạy hết ray sang phải, núm dưới chạy ngược lại, núm giữa nhún
+  tk c: tx -.4@10G 8@42G 7.7@54 0@80G
+  top 16.5,3.75: sx 1.02@10G .32@42G .34@54 1@80G
+  bk c: tx .4@14G -8@48G -7.7@60 0@86G
+  bot 1.5,14.25: sx 1.02@14G .32@48G .34@60 1@86G
+  mk c: s 1@28 .7@40G 1.18@56O 1@74G
+sliders-vertical 1060 rb=0 rt=1 rk=2 lt=3 lb=4 lk=5 | Núm trái tụt xuống, núm phải vọt lên, hai núm lướt qua nhau
+  lk c: ty -.6@14G 4.5@40G 4.3@52 0@78P
+  lt 5.25,1: sy .87@14G 2@40G 1.96@52 1@78P
+  lb 5.25,17: sy 1.07@14G .47@40G .5@52 1@78P
+  rk c: ty .6@14G -4.5@40G -4.3@52 0@78P
+  rt 12.75,1: sy 1.07@14G .47@40G .5@52 1@78P
+  rb 12.75,17: sy .87@14G 2@40G 1.96@52 1@78P
+  @fill trai=0 phai=1
+  trai b: sy 1.03@14G .8@40G .81@52 1@78P
+  phai t: sy 1.03@14G .8@40G .81@52 1@78P
+slideshow 1060 screen=3 d1=0 d2=2 d3=1 | Trang chiếu lật ngang sang trang mới, chấm to nhảy sang chấm kế
+  screen c: sx 1.03@12G .08@34F .08@38 1.04@58O 1@74G
+  d1 c: s 1@20 .8@40O 1@70G
+  d2 c: s 1.1@14G .7@40G .7@54 1.12@74O 1@88G
+  d3 c: s .9@14G 1.45@44O 1.4@56 1@76G
+space-x 1000 left=4 right=5 dots=0,1,2,3 | Hai vạch ép vào làm ba chấm dồn cục rồi bung giãn đều ra
+  left c: tx -.5@14G 2@38F 1.8@48 -.7@62O 0@78G
+  right c: tx .5@14G -2@38F -1.8@48 .7@62O 0@78G
+  dots c: sx 1.08@14G .5@38F .54@48 1.18@62O 1@78G; sy 1@24 1.15@38O 1@60G
+space-y 1040 top=4 bot=5 dots*=0,1,2,3 | Ba chấm rơi từng nấc như giọt đo khoảng cách, vạch dưới lún đón
+  dots c: ty -1.6@16G 1.4@32F 0@48P; s .6@16G 1.15@32F 1@48G; step 9
+  top c: ty .7@16G -.6@30O 0@48G
+  bot c: ty 0@44 .8@54O 0@64G 0@66 .5@72O 0@88G
+speedometer 1080 arc=0 hand=1 | Kim quét vọt qua hết thang, rung ở mức cao rồi tụt về
+  hand 9,9: r -52@16G 142@42F 126@50S 140@58S 0@82G
+  arc 9,9: r -3@16G 5@44O 0@64G
+  all 9,9: r -14@16G 26@42F 20@50S 26@58S 0@82G
+speedometer-2 1100 face=0 hand=1 | Kim lấy đà rồi quay kín một vòng mặt đồng hồ, mặt căng ra
+  hand 9,9: turn 360 18 66
+  face c: s .93@18G 1.02@50O 1@72G
+  all 9,9: turn 360 18 66; s .93@18G 1@50O
+split-view 1000 col=0 frame=1 | Vách giữa bị kéo sang trái rồi sang phải, dừng đúng chia đôi
+  col c: tx -3.8@28G 3.4@54G -.4@74G 0@86
+  frame c: tx -.3@30G .3@56G 0@76G
+  @outline-duo ngan=0 col=1 frame=2
+  ngan 2.25,9: sx .44@28G 1.5@54G .94@74G 1@86
+  @fill-duo nua=1 trai=0
+  trai 1.5,9: sx .49@28G 1.45@54G .95@74G 1@86
+  nua 16.5,9: sx 1.5@28G .55@54G 1.05@74G 1@86
+  all c: tx -1@28G 1@54G 0@74G; sx .95@28G .95@54G 1@74G
+square-bars 1000 frame=0 lines*=2,1,3 | Ba vạch lần lượt rụt về lề trái rồi phóng dài ra như xếp danh sách
+  lines l: sx 1@6 .12@22F .12@26 1.14@48O 1@66G; step 9
+  frame c: sx 1@14 .96@26G 1.02@56O 1@76G
+  all l: sx .84@24G .86@32 1.05@54O 1@74G
+square-bullet-list 1080 frame=0 bul*=4,5,6 lines*=2,1,3 | Từng gạch đầu dòng nảy ra, kéo theo dòng chữ của nó
+  bul c: s 1@6 0@18F 0@22 1.35@40O 1@56G; step 10
+  lines l: sx 1@8 .1@20F .1@34 1.1@56O 1@72G; step 9
+  frame c: s .97@18G 1@40O
+  all t: sy .88@22G 1.05@46O .98@64S 1@80S
+square-check-3 980 frame=1 check=0 | Dấu tích gạch mạnh vào ô, ô nghiêng theo tay rồi đứng lại
+  check c: draw 18 46; s 1@44 1.14@52O 1@70G
+  frame c: r 0@24 5@42O -2.5@58S 0@74S; s .95@18G 1@36
+  all c: s .9@18G 1.05@44O 1@66G; r -4@18G 7@42O -3@58S 0@76S
+square-dashed 1060 seg*=0,4,1,6,2,5,3,7 | Nét đứt bò quanh ô vuông theo chiều kim đồng hồ như đường chọn vùng
+  seg c: s 1@4 .35@20F 1.25@42O 1@62G; r 0@4 -14@20 8@42O 0@62G; step 6
+  @outline-duo seg0=1 seg1=5 seg2=2 seg3=7 seg4=3 seg5=6 seg6=4 seg7=8
+square-dashed-2 1020 cor=4,5,6,7 top=0 bot=1 left=3 right=2 | Bốn góc co lại ngắm, bốn nét cạnh thu ngắn rồi bật căng khung
+  cor 9,9: s 1.03@12G .74@36G .76@48 1.05@62P 1@80G
+  top c: sx .1@36G .1@48 1.2@64O 1@80G; ty 1.6@36G 1.5@48 -.2@62O 0@80G
+  bot c: sx .1@36G .1@48 1.2@64O 1@80G; ty -1.6@36G -1.5@48 .2@62O 0@80G
+  left c: sy .1@36G .1@48 1.2@64O 1@80G; tx 1.6@36G 1.5@48 -.2@62O 0@80G
+  right c: sy .1@36G .1@48 1.2@64O 1@80G; tx -1.6@36G -1.5@48 .2@62O 0@80G
+  @outline-duo cor=0,5,6,7,8 top=1 bot=2 right=3 left=4
+square-dashed-minus 960 cor=1,2,3,4 minus=0 | Dấu trừ hút vào thành chấm kéo bốn góc khép theo, rồi bật dài
+  minus c: sx 1.1@12G .1@34F .1@42 1.2@58O 1@76G
+  cor 9,9: s 1.03@12G .8@36G .82@46 1.05@62O 1@80G
+  @outline-duo minus=1 cor=0,2,3,4,5
+square-dashed-plus 1020 c1=2 c2=3 c3=4 c4=5 plus=0,1 | Dấu cộng xoay vào chỗ, bốn góc bật dạt ra nhường chỗ rồi khép lại
+  plus c: turn 90 16 54; s .6@16G .7@24 1.12@50O 1@70G
+  c1 16.5,16.5: s .86@18G 1.05@48O 1@68G
+  c2 1.5,16.5: s .86@20G 1.05@50O 1@70G
+  c3 1.5,1.5: s .86@22G 1.05@52O 1@72G
+  c4 16.5,1.5: s .86@24G 1.05@54O 1@74G
+  @outline-duo plus=1,2 c1=3 c2=4 c3=5 c4=6
+square-dots 1060 frame=0 dots*=3,1,2 | Ba chấm nhấp nhô như đang gõ chữ, khung nhún cuối nhịp
+  dots c: ty .5@12G -2.2@32O 0@52F .5@60O 0@74G; step 11
+  frame b: sy 1@60 .96@70O 1@88G
+  all b: hop 1.2 16 40; r 0@50 -3@62S 2@74S 0@88S
+square-dots-vertical 1040 frame=0 dots*=3,1,2 | Ba chấm dọc lần lượt lách sang phải rồi trái như bấm mở menu
+  dots c: tx 0@4 1.9@24O -1.3@44S 0@62S; s 1@4 1.25@24O 1@48G; step 10
+  frame c: tx 0@20 .3@36S -.3@54S 0@72S
+  all c: tx .8@22O -.6@42S .3@60S 0@76S; sy 1.03@22O 1@50
+square-dotted 1100 dots*=4,13,2,12,8,9,0,10,11,14,3,15,7,6,1,5 | Đốm sáng chạy một vòng quanh viền chấm theo chiều kim đồng hồ
+  dots c: s 1@4 .5@20G 1.75@46O 1@80G; step 4
+  @outline-duo dots0=5 dots1=14 dots2=3 dots3=13 dots4=9 dots5=10 dots6=1 dots7=11 dots8=12 dots9=15 dots10=4 dots11=16 dots12=8 dots13=7 dots14=2 dots15=6
+square-grid 1040 frame=0 t*=1,2,4,3 | Bốn ô nhỏ lần lượt lật xoay một vòng theo chiều kim đồng hồ
+  t c: r 0@4 90@44G 90@54; s 1@4 .5@20G 1.2@44O 1@62G; step 9
+  frame c: s .96@18G 1@44O
+  all c: turn 90 16 56; s .86@16G .84@36 1@62P
+square-grid-2 1040 frame=0 a=1 b=3 tall=2 | Ô cao thụt xuống, ô nhỏ trên lướt sang ngồi lên đầu nó rồi tất cả về khớp
+  tall b: sy 1.05@12G .42@34G .46@50 1.08@70P 1@86G
+  a c: tx -.3@14G 0@20 4.8@42G 4.6@52 0@70G; ty 0@52 -.4@62O 0@74G
+  b c: s 1@24 .8@36G 1.14@52O 1@70G
+  frame b: sy 1@64 .96@71O 1@88G
+  all b: sy .84@24G 1.05@46O .97@62S 1@78S
+square-grid-3 1080 frame=0 t*=4,1,5,7,2,6,8,3,9 | Chín ô loé lên theo làn sóng chéo từ góc trên trái
+  t c: s 1@6 .1@26F 1.35@52O 1@76G; step 5
+  frame c: s .97@20G 1.02@66O 1@86G
+  all 3,3: s .9@22G 1.05@46O 1@68G; r 2@22G -2@46O 0@68G
+square-grid-dots 1020 frame=0 mid=2 up=4 down=5 left=3 right=1 | Bốn chấm quanh lao vào nhập với chấm giữa rồi bắn toé ra bốn hướng
+  up c: ty -.4@12G 2.9@34F 2.9@42 -.7@58O 0@76G
+  down c: ty .4@12G -2.9@34F -2.9@42 .7@58O 0@76G
+  left c: tx -.4@12G 2.9@34F 2.9@42 -.7@58O 0@76G
+  right c: tx .4@12G -2.9@34F -2.9@42 .7@58O 0@76G
+  mid c: s .8@12G 1@30 2@40O .7@58G 1.1@72S 1@86S
+  frame c: s 1@32 .95@42G 1.03@58O 1@76G
+  all c: s .84@34F .86@42 1.05@58O 1@76G
+square-info 1020 frame=0 stem=1 dot=2 | Thân chữ i mọc lên từ dưới, chấm rơi xuống nảy hai nấc trên đầu
+  stem b: sy .15@22F .15@28 1.12@46O 1@60G
+  dot c: ty -1@20G -1@38 .5@50F -.6@62O 0@74F; s .6@20G .7@38 1@50F
+  frame c: s 1@44 .95@52O 1@70G
+  all t: sy 1.04@18 .88@34F 1.04@50O 1@70G
+square-kanban 1040 frame=0 a=1 b=2 | Thẻ nhỏ được kéo tuột xuống đáy cột rồi trả lên, cột bên nhún theo
+  b c: ty -.6@12G 4@38G 3.8@50 -.3@72G 0@84; r 0@12 6@26G 0@40
+  a b: sy 1@34 .88@44O 1.03@64G 1@80
+  frame b: sy 1@36 .96@44O 1@64G
+  all b: hop 1.2 16 52
+square-kanban-2 1060 frame=0 cols*=3,2,1 | Ba cột việc thả dài xuống từ trên, dừng ở ba mức khác nhau
+  cols t: sy 1@4 .08@18F .08@24 1.25@50O .95@66S 1@80S; step 9
+  frame t: sy .96@18G 1.03@56O 1@76G
+  all t: sy .82@22G 1.04@48O .98@64S 1@78S
+square-layout-grid 1040 v=0 h=1 frame=2 | Hai vách chữ thập xoay một phần tư vòng trong khung, khung nén rồi nới
+  v 9,9: turn 90 16 58; sy .84@24G .84@44 1@62P
+  h 9,9: turn 90 16 58; sx .84@24G .84@44 1@62P
+  frame c: s 1.02@16G .97@36G 1@62P
+  @fill a=0 b=1 c=2 d=3
+  a tl: s 1@4 .5@20F 1@44P
+  b tr: s 1@12 .5@30F 1@54P
+  c br: s 1@20 .5@40F 1@64P
+  d bl: s 1@28 .5@50F 1@74P
+  @fill-duo a=0 b=1 c=2 d=3
+square-layout-grid-2 1040 v=0 h=1 frame=2 | Vách ngang bên phải trượt xuống rồi lên, hai ô phải giành chỗ nhau
+  h c: ty 2.8@26G -2.6@52G .4@72G 0@84
+  v c: sx 1@20 1.12@30 1@44
+  @fill trai=0 tren=1 duoi=2
+  tren t: sy 1.44@26G .58@52G 1.06@72G 1@84
+  duoi b: sy .56@26G 1.41@52G .94@72G 1@84
+  trai l: sx 1@16 .97@26G 1@44
+  @fill-duo trai=2 tren=1 duoi=0
+square-layout-grid-3 1060 v=0 r=1 l=2 frame=3 | Hai vách so le đổi độ cao cho nhau qua cột giữa như bập bênh
+  r l: ty -.5@12G 3.5@40G 3.3@54 0@78P
+  l r: ty .5@12G -3.5@40G -3.3@54 0@78P
+  @outline-duo td=0 tt=1 v=2 r=3 l=4 frame=5
+  td b: sy .89@12G 1.78@40G 1.73@54 1@78P
+  tt t: sy .89@12G 1.78@40G 1.73@54 1@78P
+  @fill tr=0 tl=1 bl=2 br=3
+  tr t: sy .89@12G 1.78@40G 1.73@54 1@78P
+  bl b: sy .89@12G 1.78@40G 1.73@54 1@78P
+  tl t: sy 1.06@12G .56@40G .59@54 1@78P
+  br b: sy 1.06@12G .56@40G .59@54 1@78P
+  @fill-duo tr=0 bl=1 tl=2 br=3
+square-layout-grid-4 1040 v=0 h=1 frame=2 | Kẻ vạch đầu trang từ trái sang rồi thả vách dọc chạm đáy, khung lún
+  h l: sx .05@20F .05@24 1@46O
+  v t: sy .05@16F .05@42 1@64F
+  frame b: sy 1@62 .96@69O 1@86G
+  @fill dau=0 a=1 b=2
+  dau l: sx .3@20F .3@24 1@46O
+  a 5,8: sy .2@16F .2@42 1.04@64F .97@72O 1@86G
+  b 13,8: sy .2@16F .2@48 1.04@70F .97@78O 1@90G
+  @fill-duo dau=2 a=1 b=0
+  dau l: sx .3@20F .3@24 1@46O
+square-layout-grid-5 1060 v=0 h=1 frame=2 | Kéo giao điểm hai vách chéo xuống phải, ô góc trên phình to rồi thu về
+  v c: tx -.5@12G 3.6@42G 3.4@54 0@78P
+  h c: ty -.5@12G 3.6@42G 3.4@54 0@78P
+  @outline-duo lop=0 v=1 h=2 frame=3
+  lop t: sy .89@12G 1.8@42G 1.76@54 1@78P
+  @fill tr=0 tl=1 br=2 bl=3
+  tl 2,2: s .89@12G 1.8@42G 1.76@54 1@78P
+  tr 16,2: sx 1.06@12G .55@42G .58@54 1@78P; sy .89@12G 1.8@42G 1.76@54 1@78P
+  bl 2,16: sy 1.06@12G .55@42G .58@54 1@78P; sx .89@12G 1.8@42G 1.76@54 1@78P
+  br 16,16: s 1.06@12G .55@42G .58@54 1@78P
+  @fill-duo vach=1
+  vach 7.25,7.25: s .25@30F .3@38 1@64O
+square-layout-grid-6 1040 r1=0 r2=1 c2=2 c1=3 frame=4 | Lưới cờ ca rô nở ô giữa ra đẩy tám ô quanh nép lại
+  r1 c: ty .8@14G -1.6@38O -1.4@50 0@72G
+  r2 c: ty -.8@14G 1.6@38O 1.4@50 0@72G
+  c1 c: tx .8@14G -1.6@38O -1.4@50 0@72G
+  c2 c: tx -.8@14G 1.6@38O 1.4@50 0@72G
+  @outline-duo giua=0 bl=1 tr=2 r1=3 r2=4 c2=5 c1=6 frame=7
+  giua c: s .64@14G 1.71@38O 1.62@50 1@72G
+  bl 2.75,15.25: s 1.2@14G .6@38O .65@50 1@72G
+  tr 15.25,2.75: s 1.2@14G .6@38O .65@50 1@72G
+  @fill top=0 left=1 right=2 bot=3 giua=4 bl=5 tr=6 br=7 tl=8
+  tl 2,2: s 1.2@14G .55@38O .6@50 1@72G
+  br 16,16: s 1.2@14G .55@38O .6@50 1@72G
+  top t: sy 1.2@14G .55@38O .6@50 1@72G; sx .64@14G 1.75@38O 1.65@50 1@72G
+  bot b: sy 1.2@14G .55@38O .6@50 1@72G; sx .64@14G 1.75@38O 1.65@50 1@72G
+  left l: sx 1.2@14G .55@38O .6@50 1@72G; sy .64@14G 1.75@38O 1.65@50 1@72G
+  right r: sx 1.2@14G .55@38O .6@50 1@72G; sy .64@14G 1.75@38O 1.65@50 1@72G
+  @fill-duo luoi=1
+  luoi 9,9: s .3@26F .34@34 1@60O
+square-menu 960 frame=0 a=1 b=2 | Hai vạch menu chập vào nhau thành một rồi bật tách ra
+  a c: ty -.5@12G 1.75@32F 1.75@42 -.7@58O 0@76G; sx 1@20 .7@34F .7@42 1.12@58O 1@76G
+  b c: ty .5@12G -1.75@32F -1.75@42 .7@58O 0@76G; sx 1@20 .7@34F .7@42 1.12@58O 1@76G
+  frame c: sy 1@26 .95@38G 1.02@58O 1@76G
+  all c: sy 1.02@12 .84@36F .85@42 1.05@58O 1@76G
+square-minus 920 frame=0 minus=1 | Dấu trừ rút lại còn một chấm rồi bật dài, khung bị kéo hẹp theo
+  minus c: sx .12@30F .12@40 1.22@56O 1@76G
+  frame c: sx .92@32G .93@42 1.03@58O 1@78G
+  all c: sx .85@32F .86@42 1.05@58O 1@78G
+square-plus 980 frame=0 plus=1,2 | Dấu cộng xoay một phần tư vòng, phồng to rồi ấn khít vào ô
+  plus c: turn 90 18 54; s .7@18G 1.22@46O 1@66G
+  frame c: s .94@20G 1@44 1.03@56O 1@74G
+  all c: turn 90 18 58; s .84@18G .82@38 1@62P
+square-question 1060 frame=0 hook=1 dot=2 | Móc câu hỏi vẽ lại từ đầu tới chân rồi nhả chấm rơi xuống
+  hook c: draw 18 50
+  dot c: s .0@16F 0@46 1@50; ty -2.2@16 -2.2@46 .4@60F 0@74O
+  frame b: r 0@18 -3@36G 2@54S 0@70S
+  all b: r -7@20G 6@42S -3@58S 0@74S; sy 1@54 .95@62O 1@78G
+square-settings 1040 frame=0 gear=1,2,3,4,5,6,7,8,9 | Bánh răng xoay hai nấc trong ô, mỗi nấc khựng lại một nhịp
+  gear 9,9: r -8@12G 45@32O 45@42 90@62O 90@80
+  frame c: r 0@12 2@28O 0@42G 2@56O 0@72G
+  @fill lo=0 frame=1
+  lo c: s 1@10 .6@24G 1.3@38O 1@52G
+  frame c: r -5@14G 4@32O 0@44G 4@58O 0@74G
+  @fill-duo frame=0 gear=1
+square-sliders 1060 frame=0 r1=1 l1=2 k1=3 l2=5 r2=4 k2=6 | Hai chốt gạt trong ô trượt ngược chiều nhau qua hai đầu
+  k1 c: tx -.4@12G 3.2@38G 3@52 0@76G
+  l1 4.5,6.75: sx .9@12G 1.9@38G 1.85@52 1@76G
+  r1 13.5,6.75: sx 1.05@12G .42@38G .45@52 1@76G
+  k2 c: tx .4@16G -3.2@44G -3@58 0@82G
+  l2 4.5,11.25: sx 1.05@16G .42@44G .45@58 1@82G
+  r2 13.5,11.25: sx .9@16G 1.9@44G 1.85@58 1@82G
+  @fill-duo frame=0 r1=1 k1=2 k2=3 l2=4
+  all c: tx -.6@14G .9@36G -.8@56G 0@76G
+square-table 1060 r1=0 r2=1 col=2 frame=3 | Hai vạch hàng rơi từ trên xuống đậu đúng nấc, cột đầu lún theo
+  r1 c: ty -4@22G -4@30 .4@46F 0@60O; sx .84@22G .84@30 1@46F
+  r2 c: ty -8.5@22G -8.5@40 .5@60F 0@74O; sx .84@22G .84@40 1@60F
+  frame b: sy 1@44 .97@50O 1@58 .95@65O 1@84G
+  @fill tr=0 mr=1 ml=2 bl=3 br=4 tl=5
+  tl 4,2: sy .4@20F .4@28 1@46F
+  tr 12,2: sy .4@20F .4@28 1@46F
+  ml 4,7.5: sy .3@22F .3@36 1@54F
+  mr 12,7.5: sy .3@22F .3@36 1@54F
+  bl 4,12: sy .2@24F .2@46 1@64F .92@71O 1@86G
+  br 12,12: sy .2@24F .2@46 1@64F .92@71O 1@86G
+  @fill-duo vach=1
+  vach 9,2: sy .25@24F .25@34 1@60F .96@68O 1@84G
+square-warning 980 frame=0 stem=1 dot=2 | Dấu chấm than nhảy dựng lên báo động, khung giật nảy hai bên
+  stem b: ty .3@14G -1.3@28O 0@42F -.7@54O 0@66F; sy .8@14G 1.1@28O .85@46O 1@66
+  dot b: sy 1@36 .6@46O 1.1@58O 1@74G; sx 1@36 1.2@46O 1@66G
+  frame c: r 0@36 3@44O -2.5@54S 1@66S 0@78S
+  all c: r -3@14G 6@30O -5@44S 3@58S 0@76S
+square-xmark 960 frame=0 a=1 b=2 | Hai nét chéo chém xuống lần lượt, ô vuông giật lắc đầu
+  a c: draw 14 36
+  b c: draw 28 54
+  frame c: tx 0@28 .6@36O 0@46G -.6@54O .3@68S 0@82S
+  all c: shake .9 12; r 0@12 5@24O -4@40S 0@60S
+stack-2 1000 card=0 back=1 | Thẻ trước cúi xuống, thẻ sau thò lên cao rồi nép lại phía sau
+  card b: sy 1.03@12G .78@36G .8@50 1.02@68P 1@84G; sx 1@12 1.03@36G 1@66
+  back c: ty .8@14G 0@30 1.5@38 1.4@50 0@68G; sx .8@14G 1.25@40O 1.22@50 1@70G
+stack-2-plus 1060 card=2 back=3 v=0 h=1 | Dấu cộng xoay gọi thêm một thẻ mới trồi lên từ sau lưng
+  v 9,10: turn 90 14 46
+  h 9,10: turn 90 14 46
+  back b: ty 3@22G 3@44 -.2@62O 0@78G; sx .7@22G .7@44 1.08@62O 1@78G
+  card b: sy .92@20G .92@42 1.02@60O 1@78G
+  @fill card=0 back=1
+  @fill-duo card=0 plus=1 back=2
+  plus 9,10: turn 90 14 46
+stack-3 1000 card=0 low=1 | Thẻ rơi phịch xuống chồng thẻ dưới, thẻ dưới bẹp bè ra
+  card b: ty -.6@16G -.6@24 1.4@38F 1.2@48 0@68P; sy .94@16G 1@34 .84@44O 1.02@64G 1@80
+  low c: sx .9@20G .9@36 1.22@46O 1@70G
+stack-3-plus 1060 card=2 low=3 v=0 h=1 | Dấu cộng phóng to nảy lên, thẻ dưới trượt ra từ gầm thẻ trên
+  v 9,8: sy .2@20F .2@26 1.3@46O 1@64G
+  h 9,8: sx .2@14F .2@34 1.3@54O 1@72G
+  low c: ty -2.6@20G -2.6@42 .2@60O 0@76G; sx .75@20G .75@42 1.08@60O 1@76G
+  card t: sy .94@18G .94@40 1.03@58O 1@76G
+  @fill card=0 low=1
+  @fill-duo card=0 plus=1 low=2
+  plus 9,8: s .3@18F .3@28 1.25@50O 1@68G
+stack-x 1040 mid=0 left=1 right=2 | Vuốt sang trái: thẻ giữa trôi lệch, hai thẻ bên co giãn đổi vai
+  mid c: tx .5@14G -1.4@40G -1.2@52 0@76G; sx 1@14 .84@40G .86@52 1@76G
+  left c: tx .3@14 0@24 0@40; sy 1.02@14 .6@40G .64@52 1@76G
+  right c: tx .2@14 -1.3@40G -1.1@52 0@76G; sy 1@14 1.12@40G 1.1@52 1@76G
+stack-x-2 1060 mid=0 left=2 right=1 | Thẻ giữa lật mỏng như trang sách rồi bung lại, hai mép bên chụm vào
+  mid c: sx 1.05@14G .08@38F .08@42 1.1@60O 1@78G
+  left c: tx -.3@14G 3.4@38F 3.4@42 -.3@60O 0@78G
+  right c: tx .3@14G -3.4@38F -3.4@42 .3@60O 0@78G
+stack-x-3 1000 mid=0 left=2 right=1 | Thẻ giữa bật nở lên trước, hai thẻ sau lùi thấp xuống
+  mid c: s .84@20G 1.12@42O 1.1@54 1@74G
+  left c: sy 1.18@20G .55@42O .6@54 1@74G; tx .7@20G -.4@42O 0@74G
+  right c: sy 1.18@20G .55@42O .6@54 1@74G; tx -.7@20G .4@42O 0@74G
+stack-x-plus 1060 mid=0 left=1 right=2 v=3 h=4 | Dấu cộng xoay một vòng, hai thẻ mới tách ra từ sau thẻ giữa
+  v c: turn 180 14 52
+  h c: turn 180 14 52
+  left c: tx 2.4@20G 2.4@42 0@60O; sy .7@20G .7@42 1.05@60O 1@78G
+  right c: tx -2.4@20G -2.4@42 0@60O; sy .7@20G .7@42 1.05@60O 1@78G
+  mid c: s .94@18G .94@40 1.03@58O 1@76G
+  @fill left=0 right=1 mid=2
+  @fill-duo mid=0 left=1 right=2 plus=3
+  plus c: turn 180 14 52
+stack-y 1040 mid=0 top=1 bot=2 | Cuộn lên một thẻ: thẻ giữa trôi lên, thẻ trên thu ngắn, thẻ dưới nở rộng
+  mid c: ty .5@14G -1.5@40G -1.3@52 0@76G; s 1@14 .86@40G .88@52 1@76G
+  top c: sx 1.02@14 .5@40G .55@52 1@76G
+  bot c: ty .2@14 -1.4@40G -1.2@52 0@76G; sx 1@14 1.2@40G 1.17@52 1@76G
+stack-y-2 1060 mid=0 top=1 bot=2 | Thẻ giữa lật như lịch lật ngày, hai thẻ kẹp ập vào rồi bung ra
+  mid c: sy 1.05@14G .08@38F .08@42 1.1@60O 1@78G
+  top c: ty -.3@14G 2.9@38F 2.9@42 -.3@60O 0@78G
+  bot c: ty .3@14G -2.9@38F -2.9@42 .3@60O 0@78G
+stack-y-3 1000 mid=0 top=1 bot=2 | Thẻ giữa bước ra trước phồng to, hai thẻ kia lùi sâu ngắn lại
+  mid c: s .84@20G 1.13@42O 1.1@54 1@74G; r 0@20 -2@42O 0@74G
+  top c: sx 1.25@20G .4@42O .46@54 1@74G; ty .8@20G -.3@42O 0@74G
+  bot c: sx 1.25@20G .4@42O .46@54 1@74G; ty -.8@20G .3@42O 0@74G
+stack-y-plus 1080 mid=0 top=1 bot=2 h=3 v=4 | Dấu cộng mọc nét ngang rồi nét dọc, hai thẻ mới trượt ra trên dưới
+  h c: sx .1@16F .1@22 1.25@40O 1@58G
+  v c: sy .1@16F .1@34 1.25@52O 1@70G
+  top c: ty 2.2@20G 2.2@44 -.1@62O 0@78G; sx .7@20G .7@44 1.05@62O 1@80G
+  bot c: ty -2.2@20G -2.2@50 .1@68O 0@84G; sx .7@20G .7@50 1.05@68O 1@86G
+  mid c: s .95@18G .95@42 1.03@60O 1@78G
+  @fill top=0 bot=1 mid=2
+  @fill-duo mid=0 top=1 bot=2 plus=3
+  plus c: s .2@16F .2@24 1.25@46O 1@66G; r -45@16 -45@24 0@46O
+steps-indicator 1140 r1=0 dot=1 link=3 r2=2 n1=4 n2=5 | Chấm bước chạy từ bước 1 sang bước 2 rồi về, số tương ứng nhún chào
+  dot c: tx -.5@14G 11@42G 11@58 0@82G; s 1@14 .8@28 1.15@44O 1.1@58 1@82G
+  r1 c: s .92@14G 1@30 1@78 1.08@86O 1@97G
+  link l: sx .7@14G 1.12@34O 1@50G
+  r2 c: s 1@36 1.12@46O 1@64G
+  n1 b: ty 0@6 -.9@16O 0@28F
+  n2 b: ty 0@40 -1.2@50O 0@64F
+  @fill r1=0 r2=1 n1=2 n2=3
+  @fill-duo vanh=0 dot=1 n1=2 n2=3
+table 1060 r1=0 r2=1 col=2 frame=3 | Kẻ bảng: hàng một, hàng hai gạch ngang, rồi cột kẻ dọc, khung căng ra
+  r1 l: draw 10 36
+  r2 l: draw 18 50
+  col t: draw 26 66
+  frame c: s .97@16G 1@44 1.03@66O 1@84G
+  @fill b1=0 a2=1 b2=2 b3=3 a3=4 a1=5
+  b1 11.75,4: sx .3@14F .3@18 1@38P
+  b2 11.75,9: sx .3@18F .3@30 1@50P
+  b3 11.75,14: sx .3@22F .3@42 1@62P
+  a1 3,4: s 1@30 .5@46F 1@62P
+  a2 3,9: s 1@30 .5@50F 1@68P
+  a3 3,14: s 1@30 .5@54F 1@74P
+  @fill-duo r2=2 r1=3 col=4
+table-code 1040 table=3 cols=0 rows=1 right=2 left=4 | Hai ngoặc nhọn chụm vào rồi bật tách ra, gạch tiêu đề bảng kẻ lại
+  left c: tx 1.3@22G 1.2@32 -1.5@48O 0@72G; s .85@22G 1.12@48O 1@72G
+  right c: tx -1.3@22G -1.2@32 .3@48O 0@72G; s .85@22G 1.12@48O 1@72G
+  rows l: draw 24 58
+  cols t: draw 30 70
+  table tl: s 1@20 .96@30G 1@52O
+  @fill right=0 left=1 table=2
+  @fill-duo right=0 left=1 table=2,3,4
+table-col-delete-left 1020 a=0 b=1 table=2,3 | Hai nét chém bỏ cột trái, cả bảng co rụt về bên phải rồi giãn lại
+  a c: draw 12 32
+  b c: draw 22 44
+  table 15.25,9: sx 1@32 .76@46O .8@58 1.02@76G 1@88; r 0@32 1.5@46O 0@66G
+  @fill mark=0 table=1
+  mark c: s .3@14F .3@22 1.2@40P 1@60G
+  @fill-duo giu=0 doi=1 mark=2
+  mark 3.25,9: s .3@14F .3@22 1.2@40P 1@60G
+  doi 9,9: sx 1@32 .62@46O .68@58 1.02@76G 1@88
+table-col-delete-right 1040 x=0,1 div=2 frame=3 | Dấu nhân xoay tít lao vào cột phải, vách ngăn trượt đè lên cột bị xoá
+  x c: turn 180 14 48; s .7@14G 1.15@44O 1@66G
+  div c: tx 0@32 3@50O 2.8@60 0@80G
+  frame 2.75,9: sx 1@40 .95@50O 1@72G
+  @outline-duo lop=0 x=1,2 div=3 frame=4
+  lop 2.75,9: sx 1@32 1.5@50O 1.47@60 1@80G
+  @fill x=0 frame=1
+  @fill-duo giu=0 doi=1 x=2
+  giu 2,9: sx 1@32 1.35@50O 1.32@60 1@80G
+table-col-merge-left 1040 div=0 arrow=1,3 frame=2 | Mũi tên bật sang trái kéo vách ngăn trượt theo, hai cột nhập một
+  arrow r: tx 2@18G -.3@38F 0@50; sx .8@18G 1.06@38F 1@52G
+  div c: tx .8@18G -3.6@44O -3.4@56 0@78G
+  frame c: tx 0@36 -.3@46O 0@64G
+  @outline-duo lop=0 div=1 arrow=2,3 frame=4
+  lop 15.25,9: sx .87@18G 1.6@44O 1.57@56 1@78G
+  @fill frame=0 arrow=1
+  @fill-duo giu=0 doi=1 arrow=2
+  giu 16,9: sx .9@18G 1.35@44O 1.33@56 1@78G
+table-col-merge-right 1020 div=0 arrow=2,3 frame=1 | Mũi tên vẽ vút sang phải, vách ngăn dẹp thấp tan đi rồi dựng lại
+  arrow l: sx .25@20F .25@26 1.1@42O 1@58G; tx 0@26 .2@42O 0@58G
+  div c: sy 1@28 .08@44F .08@56 1.04@74P 1@88G; tx 0@28 1.6@44G 1.6@56 0@70G
+  frame c: tx 0@38 .4@46O 0@64G
+  @fill frame=0 arrow=1
+  @fill-duo giu=0 doi=1 arrow=2
+  arrow 11.75,9: sx .25@20F .25@26 1.1@42O 1@58G
+  giu 2,9: sx 1@28 1.24@44G 1.24@56 1@74G
+table-col-new-left 1040 div=0 plus=1,3 frame=2 | Dấu cộng xoay ấn, cột mới nở ra bên trái đẩy vách ngăn sang phải
+  plus c: turn 90 14 46; s .8@14G 1.15@42O 1@62G
+  div c: tx 0@20 2.2@42O 2@54 0@76G
+  frame 15.25,9: sx .84@20G 1.0@44O 1@60
+  @outline-duo lop=0 div=1 plus=2,3 frame=4
+  lop 15.25,9: sx 1@20 .63@42O .67@54 1@76G
+  @fill plus=0 frame=1
+  @fill-duo giu=0 doi=1 plus=2
+  giu 16,9: sx 1@20 .7@42O .73@54 1@76G
+  doi 2,9: sx 1@20 1.31@42O 1.28@54 1@76G
+table-col-new-left-2 1020 plus=0,1 col=2 | Dấu cộng dồn sang phải húc, cột mới phồng dày ra rồi gọn lại
+  plus c: tx -.6@14G 1.2@34F -.3@50O 0@70G; r 0@14 90@50G 90@60
+  col 14.25,9: sx .3@14G .3@34 1.15@52O 1@72G; sy .94@14G .94@34 1.02@52O 1@72G
+table-col-new-right 1060 div=0 plus=1,3 frame=2 | Bảng khép hẹp rồi kéo dài sang phải, dấu cộng nảy to đón cột mới
+  frame 2.75,9: sx .62@24G .62@34 1.03@54O 1@74G
+  div c: tx -2.3@24G -2.3@34 .3@54O 0@74G
+  plus c: s .4@20F .4@38 1.25@56O 1@76G; tx -2.4@24G -2.4@34 .2@54O 0@74G
+  @outline-duo lop=0 div=1 plus=2,3 frame=4
+  lop 2.75,9: sx .62@24G .62@34 1.05@54O 1@74G
+  @fill plus=0 frame=1
+  @fill-duo giu=0 doi=1 plus=2
+  doi 9,9: sx .45@24G .45@34 1.02@54O 1@74G
+  plus 14.75,9: s .4@20F .4@38 1.2@56O 1@76G
+table-col-new-right-2 1040 plus=0,1 col=2 | Cột mới thả xuống từ trên như rèm, dấu cộng quay nửa vòng theo
+  col t: sy .1@20F .1@26 1.03@50F .96@58O 1@76G
+  plus c: turn 180 16 54; s 1@44 1.15@54O 1@72G
+table-cols 1040 b=0 a=1 frame=2 | Hai vách ngăn trượt từ mép trái vào lần lượt chia bảng thành ba cột
+  a c: tx -4@22G -4@28 .5@46O 0@62G
+  b c: tx -8.3@22G -8.3@34 .5@58O 0@74G
+  frame c: tx 0@44 .4@58O 0@76G
+  @outline-duo lop=0 frame=1 b=2 a=3
+  lop 2.25,9: sx .25@22G .25@32 1.03@56O 1@74G
+  @fill c3=0 c2=1 c1=2
+  c1 1.5,9: sx .3@20G .3@24 1@42P
+  c2 7,9: sx .3@20G .3@34 1@52P
+  c3 12.5,9: sx .3@20G .3@44 1@62P
+  @fill-duo c1=0 c3=1 c2=2
+table-cols-2 1000 div=0 frame=1 | Vách giữa mọc từ tâm vươn chạm trần sàn, hai cột bật tách ra
+  div c: sy .05@22F .05@30 1.02@48F 1@60
+  frame c: sx .94@22G .94@44 1.04@54O 1@74G
+  @fill phai=0 trai=1
+  trai 2,9: sx .8@22G 1.1@30O 1.1@44 .92@56O 1@74G
+  phai 16,9: sx .8@22G 1.1@30O 1.1@44 .92@56O 1@74G
+  @fill-duo trai=0 phai=1
+  trai 2,9: sx .8@22G .8@36 1.03@56O 1@74G
+  phai 16,9: sx .8@22G .8@36 1.03@56O 1@74G
+table-cols-merge 1040 up=0 low=1 frame=2 arrow=3,4,5 | Mũi tên hai đầu nén vào giữa rồi bung, phá tan hai mẩu vách còn lại
+  arrow c: sx .55@22G 1.2@40O 1.15@50 1@72G
+  up t: sy 1.3@22G .15@40F .15@52 1.1@70P 1@84G
+  low b: sy 1.3@22G .15@40F .15@52 1.1@70P 1@84G
+  frame c: sx .95@22G 1.03@42O 1@64G
+  all c: sx .85@22G 1.05@42O .98@60S 1@78S
+  @fill-duo arrow=1 phai=0 trai=2
+  arrow 9,9: tx -.7@22G .9@40O 0@64G
+table-cols-minus 1000 div=0 frame=1 minus=2 | Dấu trừ kéo dài gạch bỏ, cột phải bị thu hẹp dần rồi trả lại
+  minus r: sx .3@18G .3@24 1.25@44O 1@64G
+  div c: tx 0@26 3@46O 2.8@56 0@78G
+  frame c: s 1@30 .98@44O 1@66G
+  @outline-duo lop=0 div=1 minus=2 frame=3
+  lop 2.75,9: sx 1@26 1.48@46O 1.45@56 1@78G
+  @fill trai=0 phai=1 minus=2
+  trai 2,9: sx 1@26 1.35@46O 1.32@56 1@78G
+  phai 16,9: sx 1@26 .65@46O .68@56 1@78G
+  @fill-duo trai=0 phai=1 minus=2
+table-cols-minus-2 1040 frame=0 b=1 a=2 minus=3 | Vách phải bị cuốn ngược lên trần, dấu trừ thụt vào rồi thả nó xuống
+  minus c: sx 1.05@12G .35@34G .4@46 1.12@62P 1@80G
+  b t: sy 1@14 .1@38G .1@48 1.06@66F 1@80G
+  a c: tx 0@20 2.2@40G 2.2@50 0@70G
+  @outline-duo minus=0 lop=1 frame=2 b=3 a=4
+  lop 11.25,9: sx 1@20 .51@40G .51@50 1@70G
+  @fill c1=0 c2=1 c3=2 minus=3
+  c1 1.5,9: sx 1@20 1.3@40G 1.3@50 1@70G
+  c2 11,9: sx 1@20 .7@40G .7@50 1@70G
+  c3 14,2: sy 1@14 .3@38G .3@48 1.04@66F 1@80G
+  @fill-duo c1=0 c2=1 c3=2 minus=3
+table-cols-plus 1020 div=0 frame=1 h=2,3 | Dấu cộng lăn từ trái sang góc, vách ngăn dựng lên khi cộng dừng
+  h c: tx -3@20G -3@28 0@50G; r -90@20G -90@28 8@50G 0@66S; s .9@20G 1@50 1.12@58O 1@74G
+  div b: sy .08@22F .08@44 1.03@60O 1@76G
+  frame c: s 1@46 .98@54O 1@70G
+  @fill trai=0 phai=1 h=2
+  phai 16,9: sx .5@22G .5@44 1.03@60O 1@76G
+  @fill-duo trai=0 phai=1 h=2
+table-cols-plus-2 1060 b=0 a=1 frame=3 plus=2,4 | Dấu cộng nảy lên gõ xuống, vách thứ hai rủ từ trần rồi đứng cạnh vách đầu
+  plus c: ty .2@12 -1.5@26O 0@40F; s 1@40 1.14@50O 1@68G; r 0@14 90@40G 90@50
+  b t: sy 1@12 .08@28F .08@42 1.08@60O 1@76G
+  a c: tx 0@12 1.8@28G 1.8@42 0@62G
+  @outline-duo plus=0,1 lop=2 b=3 a=4 frame=5
+  lop 11.25,9: sx 1@12 .6@28G .6@42 1@62G
+  @fill c1=0 c2=1 c3=2 plus=3
+  c3 14,2: sy 1@12 .25@28F .25@42 1.04@60O 1@76G
+  c2 11,9: sx 1@12 .75@28G .75@42 1@62G
+  @fill-duo c1=0 c2=1 c3=2 plus=3
+table-download 1020 cols=0 rows=1 arrow=2,4 table=3 | Mũi tên rút lên sát bảng rồi cắm phập xuống, bảng nảy ngược lên
+  arrow 13.25,15.75: ty -2.2@20G .5@38F .3@48 0@66G; sy .85@20G 1.08@36F 1@52G
+  table 2.75,2.75: s 1@16 .97@24G 1@36 .96@44O 1@62G
+  cols t: sy 1@36 .9@44O 1@62G
+  rows l: sx 1@36 .9@44O 1@62G
+  @fill table=0 arrow=1
+  @fill-duo table=0,1,2 arrow=3
+table-lock 1040 cols=0 rows=1 body=2 table=3 shackle=4 | Càng khoá nhấc mở nghiêng rồi sập tách, thân khoá lún, bảng rung khẽ
+  shackle 14.75,12.75: ty -1@26O -.9@42 0@54F; r 16@26O 13@42 0@54F
+  body b: sy 1@52 .8@59O 1@78P; sx 1@52 1.07@59O 1@78G
+  table tl: s 1@54 .97@61O 1@78G
+  cols t: draw 14 44
+  rows l: draw 8 36
+  @fill khoa=0 table=1
+  khoa 13.25,17: ty -1.3@24O -1.2@38 0@50F; sy 1@50 .82@57O 1@76P; r -8@26O -6@38 0@50F
+  @fill-duo khoa=0 table=1,2,3
+table-row-delete-bottom 1000 x=0,1 div=2 frame=3 | Dấu nhân rơi xuống nghiền hàng cuối, bảng bị ép ngắn lại
+  x c: ty -2@20G .3@38F 0@54O; s 1.1@20G .9@40O 1@58G
+  div c: ty 0@34 -1.2@46O -1@56 0@76G
+  frame 9,2.75: sy 1.02@20G 1@34 .86@46O .88@56 1@76P
+  @outline-duo lop=0 x=1,2 div=3 frame=4
+  lop 9,2.75: sy 1@34 .8@46O .83@56 1@76G
+  @fill x=0 frame=1
+  @fill-duo giu=0 doi=1 x=2
+  giu 9,2: sy 1@34 .83@46O .86@56 1@76G
+  doi 9,2: sy 1@34 .86@46O .88@56 1@76P
+table-row-delete-top 1020 x=0,1 div=2 frame=3 | Dấu nhân lắc đầu từ chối, hàng trên cùng thụt xuống né
+  x c: r -24@18G 24@32S -18@46S 9@60S 0@74S
+  frame 9,15.25: sy 1@20 .87@36G .87@52 1.02@68P 1@82G
+  div c: ty 0@20 1.7@36G 1.7@52 -.2@68P 0@82G
+  @outline-duo lop=0 x=1,2 div=3 frame=4
+  lop 9,15.25: sy 1@20 .73@36G .73@52 1.03@68P 1@82G
+  @fill x=0 frame=1
+  @fill-duo giu=0 doi=1 x=2
+  giu 9,16: sy 1@20 .76@36G .76@52 1.03@68P 1@82G
+  doi 9,16: sy 1@20 .87@36G .87@52 1.02@68P 1@82G
+table-row-merge-bottom 1040 div=0 arrow=1,2 frame=3 | Mũi tên lao xuống, vạch ngăn đứt rơi theo tới đáy bảng rồi kéo lên
+  arrow 9,17.25: ty -1.8@18G .2@36F 0@50; sy .8@18G 1.05@36F 1@52G
+  div c: ty -.7@18G 6@44F 5.6@56 0@80G; sx 1@30 .72@44F .74@56 1@78G
+  frame c: ty 0@42 .4@50O 0@68G
+  @outline-duo lop=0 div=1 arrow=2,3 frame=4
+  lop 9,2.75: sy .88@18G 1.95@44F 1.9@56 1@80G
+  @fill frame=0 arrow=1
+  @fill-duo giu=0 doi=1 arrow=2
+  giu 9,2: sy .9@18G 1.35@44F 1.32@56 1@80G
+table-row-merge-top 1060 div=0 arrow=1,2 frame=3 | Mũi tên giật hai nhịp lên trên, mỗi nhịp nâng vạch ngăn một nấc
+  arrow 9,.75: ty 1.6@14G -.1@28F 1.2@40G -.1@54F 0@66; sy .86@14G 1@28 .9@40G 1@54
+  div c: ty .5@14G -2@30O -1.7@42 -4@56O -3.7@66 0@86G
+  frame c: ty .2@14 -.3@30O 0@42G -.3@56O 0@72G
+  @outline-duo lop=0 div=1 arrow=2,3 frame=4
+  lop 9,15.25: sy .92@14G 1.33@30O 1.28@42 1.67@56O 1.62@66 1@86G
+  @fill frame=0 arrow=1
+  @fill-duo giu=0 doi=1 arrow=2
+  giu 9,16: sy .93@14G 1.18@30O 1.15@42 1.38@56O 1.35@66 1@86G
+table-row-new-bottom 1040 div=0 plus=1,3 frame=2 | Bảng rút ngắn rồi thả dài xuống thêm hàng, dấu cộng rơi theo và xoay
+  frame 9,2.75: sy .66@24G .66@34 1.03@54O 1@74G
+  div c: ty -2@24G -2@34 .3@54O 0@74G
+  plus c: ty -2.6@24G -2.6@34 .1@54O 0@74G; r 0@34 90@58G 90@70
+  @outline-duo lop=0 div=1 plus=2,3 frame=4
+  lop 9,2.75: sy .67@24G .67@34 1.05@54O 1@74G
+  @fill plus=0 frame=1
+  @fill-duo giu=0 doi=1 plus=2
+  doi 9,9: sy .5@24G .5@34 1.02@54O 1@74G
+table-row-new-bottom-2 1020 plus=0,1 row=2 | Hàng mới cán dài từ trái sang phải, dấu cộng bên dưới bật nở cuối nhịp
+  row 1.75,6: sx .12@22F .12@28 1.02@52O 1@68G
+  plus c: s .7@20G .7@40 1.28@56P 1@74G; r -90@20G -90@36 0@56G
+table-row-new-top 1060 div=0 plus=1,3 frame=2 | Dấu cộng xoay siết, hàng mới đội lên từ mép trên đẩy vạch ngăn xuống
+  plus c: turn 90 14 48; ty .4@14G 1.2@28 0@48O
+  div c: ty 0@22 2.6@44O 2.4@56 0@78G
+  frame 9,15.25: sy .86@22G 1.02@46O 1@64G
+  @outline-duo lop=0 div=1 plus=2,3 frame=4
+  lop 9,15.25: sy 1@22 .57@44O .6@56 1@78G
+  @fill plus=0 frame=1
+  @fill-duo giu=0 doi=1 plus=2
+  giu 9,16: sy 1@22 .64@44O .67@56 1@78G
+  doi 9,2: sy 1@22 1.37@44O 1.34@56 1@78G
+table-row-new-top-2 1020 plus=0,1 row=2 | Dấu cộng nhảy lên giậm xuống, hàng bên dưới bẹp ra rồi phồng lại
+  plus c: ty .4@12G -.7@26O 1.4@40F -.2@56O 0@72G; r 0@12 90@40G 90@50
+  row 9,14.25: sy 1@36 .55@46O 1.12@62P 1@80G; sx 1@36 1.05@46O .98@62O 1@80G
+table-rows 980 div=0 frame=1 | Vạch ngăn rơi từ mép trên xuống, nảy một nhịp đúng giữa bảng
+  div c: ty -6@24G -6@30 .6@50F -.5@62O 0@76F
+  frame b: sy 1@48 .96@56O 1@74G
+  @outline-duo lop=0 div=1 frame=2
+  lop 9,2.75: sy .05@24G .05@30 1.1@50F .92@62O 1@76F
+  @fill tren=0 duoi=1
+  tren 9,2: sy .3@24G .3@30 1.08@50F .94@62O 1@76F
+  duoi 9,16: sy 1.55@24G 1.55@30 .92@50F 1.06@62O 1@76F
+  @fill-duo tren=0 duoi=1
+table-rows-2 1020 a=0 b=1 frame=2 | Hai vạch hàng chập ở giữa rồi tách lên xuống như mở rèm lá
+  a c: ty -.4@12G 2.25@34G 2.25@44 -.5@60O 0@78G
+  b c: ty .4@12G -2.25@34G -2.25@44 .5@60O 0@78G
+  frame c: sy 1@20 .96@36G 1.02@58O 1@76G
+  @outline-duo lop=0 a=1 b=2 frame=3
+  lop 9,9: sy 1.17@12G .05@34G .05@44 1.2@60O 1@78G
+  @fill mid=0 tren=1 duoi=2
+  mid 9,9: sy 1.17@12G .1@34G .1@44 1.2@60O 1@78G
+  tren 9,2: sy .92@12G 1.35@34G 1.35@44 .92@60O 1@78G
+  duoi 9,16: sy .92@12G 1.35@34G 1.35@44 .92@60O 1@78G
+  @fill-duo tren=0 duoi=1 mid=2
+table-rows-2-cols-3 1080 row=0 c2=1 c1=2 frame=3 | Vạch ngang bắn qua giữa, rồi hai vách dọc bung lên xuống từ vạch đó
+  row c: sx .05@16F .05@20 1@38O
+  c1 c: sy .05@16F .05@34 1.02@54P 1@66
+  c2 c: sy .05@16F .05@44 1.02@64P 1@76
+  frame c: s .97@18G 1.02@58O 1@80G
+  @fill t3=0 b2=1 t2=2 b3=3 b1=4 t1=5
+  t1 3.5,5: s .3@14F .3@18 1@36P
+  b1 3.5,13: s .3@14F .3@24 1@42P
+  t2 9,5: s .3@18F .3@30 1@48P
+  b2 9,13: s .3@18F .3@36 1@54P
+  t3 14.5,5: s .3@22F .3@42 1@60P
+  b3 14.5,13: s .3@22F .3@48 1@66P
+  @fill-duo luoi=1
+  luoi 9,9: sx .1@18F .1@24 1@46O; sy .1@18F .1@36 1@62O
+table-rows-3-cols-2 1080 col=0 r1=1 r2=2 frame=3 | Vách dọc dựng trước, hai vạch hàng trượt từ hai phía đan qua nó
+  col b: sy .05@16F .05@20 1@40O
+  r1 l: sx .05@16F .05@34 1@56O
+  r2 r: sx .05@16F .05@42 1@64O
+  frame c: s .97@18G 1.02@60O 1@80G
+  @fill t2=0 m2=1 m1=2 t1=3 b2=4 b1=5
+  t1 1.5,4: sx .2@14F .2@18 1@38P
+  t2 16.5,4: sx .2@14F .2@22 1@42P
+  m1 1.5,9: sx .2@16F .2@30 1@50P
+  m2 16.5,9: sx .2@16F .2@34 1@54P
+  b1 1.5,14: sx .2@18F .2@42 1@62P
+  b2 16.5,14: sx .2@18F .2@46 1@66P
+  @fill-duo luoi=1
+  luoi 9,16: sy .1@18F .1@24 1@46O; sx .1@18F .1@36 1@62O
+table-rows-3-cols-3 1080 r1=0 r2=1 c2=2 c1=3 frame=4 | Bốn vạch lưới xoắn chéo quanh tâm rồi khớp thành chín ô
+  r1 9,9: r -10@18G 22@42G -5@62S 0@78S; sx 1@18 .84@30G .84@50 1@74G
+  r2 9,9: r -10@18G 22@42G -5@62S 0@78S; sx 1@18 .84@30G .84@50 1@74G
+  c1 9,9: r -10@18G 22@42G -5@62S 0@78S; sy 1@18 .84@30G .84@50 1@74G
+  c2 9,9: r -10@18G 22@42G -5@62S 0@78S; sy 1@18 .84@30G .84@50 1@74G
+  frame c: s 1@20 .96@36G 1.02@66O 1@84G
+  @fill e1=0 e2=1 e3=2 e4=3 mid=4 k1=5 k2=6 k3=7 k4=8
+  mid 9,9: s 1@4 .3@20F 1.15@38O 1@54G
+  e1 9,4: s 1@12 .3@28F 1@46P
+  e4 14.5,9: s 1@16 .3@32F 1@50P
+  e3 9,14: s 1@20 .3@36F 1@54P
+  e2 3.5,9: s 1@24 .3@40F 1@58P
+  k3 3.5,4: s 1@28 .3@44F 1@62P
+  k4 14.5,4: s 1@32 .3@48F 1@66P
+  k1 14.5,14: s 1@36 .3@52F 1@70P
+  k2 3.5,14: s 1@40 .3@56F 1@74P
+  @fill-duo luoi=1
+  luoi 9,9: r -10@18G 22@42G -5@62S 0@78S; s 1@18 .8@30G .8@50 1@74G
+table-rows-merge 1040 a=0 b=1 frame=2 arrow=3,4,5 | Mũi tên dọc quay vụt nửa vòng rồi căng ra, hai mẩu vạch rụt vào mép
+  arrow c: turn 180 16 52; sy .7@16G .75@36 1.12@54O 1@74G
+  a l: sx 1@20 .1@38F .1@52 1.1@70P 1@84G
+  b r: sx 1@20 .1@38F .1@52 1.1@70P 1@84G
+  frame c: sy .96@18G .96@38 1.03@54O 1@74G
+  all c: sy .85@22G 1.05@42O .98@60S 1@78S
+  @fill-duo arrow=1 duoi=0 tren=2
+  arrow 9,9: ty -.7@22G .9@40O 0@64G
+table-rows-minus 1000 div=0 frame=1 minus=2 | Dấu trừ hất nhẹ lên, vạch ngăn hạ thấp ép hàng dưới rồi bật lại
+  minus c: ty 0@14 -1.2@26O 0@40F; sx 1@36 1.18@46O 1@66G
+  div c: ty -.6@20G 3@44F 2.8@54 -.4@70O 0@84G
+  frame b: sy 1@42 .97@50O 1@68G
+  @outline-duo lop=0 div=1 minus=2 frame=3
+  lop 9,2.75: sy .9@20G 1.48@44F 1.45@54 .94@70O 1@84G
+  @fill tren=0 duoi=1 minus=2
+  tren 9,2: sy .92@20G 1.38@44F 1.36@54 .95@70O 1@84G
+  duoi 9,16: sy 1.08@20G .62@44F .64@54 1.05@70O 1@84G
+  @fill-duo tren=0 duoi=1 minus=2
+table-rows-minus-2 1040 a=0 b=1 frame=2 minus=3 | Dấu trừ co lại hút hàng cuối, hai vạch dồn xuống lần lượt rồi nhả
+  minus r: sx 1@12 .3@34G .3@46 1.12@62P 1@80G
+  b c: ty 0@12 2.2@34G 2.2@46 -.3@62O 0@78G
+  a c: ty 0@20 2.8@42G 2.8@52 -.3@68O 0@84G
+  @outline-duo lop=0 a=1 b=2 frame=3 minus=4
+  lop 9,9: ty 0@16 2.5@38G 2.5@49 -.3@65O 0@81G
+  @fill minus=0 mid=1 tren=2 duoi=3
+  tren 9,2: sy 1@20 1.65@42G 1.65@52 .93@68O 1@84G
+  mid 9,9: ty 0@20 2.4@42G 2.4@52 -.2@68O 0@84G; sy 1@12 .8@38G .8@49 1.04@66O 1@84G
+  duoi 6,16: sy 1@12 .45@34G .45@46 1.08@62O 1@78G
+  @fill-duo tren=0 mid=1 duoi=2 minus=3
+table-rows-plus 1020 div=0 frame=1 plus=2,3 | Dấu cộng bật nảy lên rồi rơi, vạch ngăn chạy từ trái sang kẻ thêm hàng
+  plus b: ty -1.6@24O .2@40F 0@52O; sy .9@12G 1.05@24O .82@46O 1@64P
+  div l: sx 1@30 .06@40F .06@44 1.03@64O 1@78G
+  frame c: s 1@40 .97@48O 1@66G
+  @fill tren=0 duoi=1 plus=2
+  duoi 2,16: sy 1@30 .4@42F .4@46 1.05@64O 1@80G
+  @fill-duo tren=0 duoi=1 plus=2
+table-rows-plus-2 1060 a=0 b=1 frame=3 plus=2,4 | Dấu cộng xoay ngược nửa vòng, hai hàng nhích lên nhường chỗ hàng mới trồi ra
+  plus c: turn -180 14 52
+  a c: ty 0@18 -1.8@38O -1.7@52 0@74G
+  b l: sx .1@26F .1@36 1.06@58O 1@74G; ty 0@18 -1@38 0@58G
+  @outline-duo lop=0 a=1 b=2 plus=3,5 frame=4
+  lop 9,11.25: sy 1@18 1.36@38O 1.34@52 1@74G
+  @fill tren=0 duoi=1 mid=2 plus=3
+  tren 9,2: sy 1@18 .7@38O .72@52 1@74G
+  duoi 1.5,16: sx .3@26F .3@36 1.03@58O 1@74G
+  @fill-duo tren=0 mid=1 plus=2 duoi=4
+table-search 1080 cols=0 rows=1 table=2 lens=3,4 | Kính lúp lia lên dọc bảng rồi quét xuống, dừng nhìn ở góc
+  lens c: tx -2.4@20G -4@40S -.6@58S 0@72G; ty -4@20G -.6@40S -1.2@58S 0@72G; s 1@66 1.12@76O 1@92G
+  rows c: ty 0@12 .5@22O 0@38G
+  cols c: tx 0@30 .5@40O 0@56G
+  @fill table=0 lens=1
+  @fill-duo table=0,1,2 lens=3
+table-settings 1060 table=2 cols=0 rows=1 gear=3,4,5,6,7,8,9,10,11 | Bánh răng quay đà ba nấc, hàng và cột xê dịch chỉnh lại theo
+  gear 13.25,13.25: turn 135 16 62
+  cols c: tx 0@20 2@42G 1.8@52 0@72G
+  rows c: ty 0@26 2@48G 1.8@58 0@78G
+  @outline-duo gear=0,1,2,3,4,5,6,7,8 lop=9 cols=10 rows=11 table=12
+  lop 2.75,2.75: sy 1@26 1.5@48G 1.45@58 1@78G
+  @fill table=0 gear=1
+  table 2.75,2.75: s .97@16G 1.02@50O 1@70G
+  @fill-duo o1=0 o2=1 o3=2 gear=3
+  o1 c: s 1@20
+table-sparkle 1040 table=2 cols=0 rows=1 star=3 | Ánh sao lóe lên xoay một phần tư vòng, bảng được kẻ lại như phép thuật
+  star c: s .15@22F .15@26 1.25@48O 1@66G; r -90@22 -90@26 0@52O
+  rows l: draw 24 56
+  cols t: draw 32 66
+  @fill table=0 star=1
+  @fill-duo table=0,1,2 star=3
+table-user 1040 table=2 cols=0 rows=1 head=3 body=4 | Người nhổm lên từ góc bảng, gật đầu chào, vai phồng theo
+  body b: sy .6@20G 1.12@40O .96@56S 1@72S; sx 1.05@20G .97@40O 1@60
+  head 13.5,12.5: ty 1.8@20G -.8@40O .2@54S 0@68S; r 0@36 -14@46O 9@60S 0@76S
+  table tl: s 1@30 .97@42O 1@62G
+  @fill table=0 head=1 body=2
+  @fill-duo table=0,1,2 head=3 body=4
+tasks 1040 back=0 check=1 front=2 | Thẻ việc trước nhấc chéo lộ thẻ sau, dấu tích gạch xong thì sập về
+  front c: tx .4@16G .6@40 0@58F; ty .4@16G .6@40 0@58F; s .94@16G .94@42 1.05@60O 1@78G
+  back c: tx -.3@16G -.3@44 .6@60O 0@78G; ty -.3@16G -.3@44 .6@60O 0@78G
+  check c: draw 16 50; tx .6@16G .6@42 0@58F; ty .6@16G .6@42 0@58F
+timeline-vertical-2 1100 up=0 low=1 c1=2 knob=3 c2=4 | Mốc chạy dọc trục từ trên xuống dưới, tới đâu thẻ đó bật sáng
+  knob c: ty -4@22G -3.8@32 4@54G 3.8@64 0@86G
+  up 3.75,1: sy .43@22G .46@32 1.57@54G 1.54@64 1@86G
+  low 3.75,17: sy 1.57@22G 1.54@32 .43@54G .46@64 1@86G
+  c1 l: s 1@16 .85@22 1.1@34O 1@50G
+  c2 l: s 1@46 .85@54 1.1@66O 1@82G
+  @fill c1=0 truc=1 c2=2
+  truc 3.75,9: sy .92@22G 1@32 1.0@40 .92@54G 1@68O
+  @fill-duo up=0 low=1 knob=2 c1=3 c2=4
+toggle 1060 track=0 knob=1 | Núm gạt phóng sang bên kia bật công tắc, rãnh đổi phía, rồi trả lại
+  knob c: tx -.3@10G 5.5@36G 5.5@52 0@78G; sx 1@10 1.08@24 1@38G 1@52 1.08@66 1@80
+  track 9,9: sx 1@17 -1@27L -1@59 1@69L
+toggle-2 1000 track=0 dot=1 | Chấm gạt kéo dãn như giọt nước sang phải rồi giật về, vỏ nghiêng theo
+  dot l: sx .8@12G 1.5@32O 1.05@46G 1.1@54 1@74G; tx 0@30 4.7@46G 4.7@54 0@74G
+  track c: tx -.3@14G .5@44O 0@60G -.4@72O 0@88G
+  all c: tx -.9@16G .9@44F .7@54 -.4@74G 0@90; r 0@16 3@44 0@60G
+toggle-3 1000 track=0 knob=1 | Núm gạt cố trườn sang nửa đường thì bị kéo bật ngược về
+  knob l: tx .2@8 3.4@36G 3@46 -.2@60F 0@74; sx 1@8 .9@36G .92@46 1.06@66O 1@84P
+  track 16.75,9: sx .98@8 .69@36G .72@46 1.02@60F 1@74
+toggles 1100 t1=0 k1=2 t2=1 k2=3 | Hai công tắc bật ngược chiều nhau, cái trên trước cái dưới sau
+  k1 c: tx 0@6 6.5@30G 6.5@52 0@76G
+  t1 9,4.75: sx 1@13 -1@22L -1@59 1@68L
+  k2 c: tx 0@20 -6.5@44G -6.5@64 0@88G
+  t2 9,13.25: sx 1@27 -1@36L -1@71 1@80L
+trash-2 1020 lid=0,1 ribs=2,3 can=4 | Nắp hất ngửa sang trái, thùng rùng mình dốc rác rồi nắp đậy sập
+  can 9,16.5: sy .82@16G .88@34 .88@56 .8@66F 1@92P; sx 1.05@16G 1@34 1@56 1.06@66F 1@92P; k 0@28 5@38S -5@48S 0@58S
+  ribs can>c: tx 0@30 .5@40S -.5@50S 0@60S
+  lid 2.75,4.75: ty 2.3@16G 1.5@34 1.5@54 2.6@66F 0@92P; r 1@16G -24@36O -20@54G 0@66F
+trash-2-content 1040 can=2 a=0 b=1 ribs=3,4 | Rác bị nén tụt vào thùng rồi trồi lên lại, thùng phình ngang
+  a 7.2,4.75: ty -.3@12G 3@34F 2.8@46 -.3@62O 0@78G; s .8@34F .8@46 1@62O
+  b 12.75,4.75: ty -.3@16G 2.8@38F 2.6@50 -.3@66O 0@82G; s .7@38F .7@50 1@66O
+  can 9,15.75: sy 1@28 .84@40O 1.03@62O 1@80G; sx 1@28 1.08@40O .98@62O 1@80G
+  ribs can>c: sx 1@28 1.2@40O 1@62O
+trash-content 1020 can=2 a=0 b=1 | Hai mẩu rác nhảy khỏi miệng thùng lần lượt rồi rơi tõm lại
+  a 7.2,4.75: ty .6@14G -.9@30O .6@46F 0@58O; r 0@14 -16@30O 0@46F
+  b 12.75,4.75: ty 0@16 .5@24 -1.4@42O .5@58F 0@70O; r 0@24 30@42O 0@58F
+  can 9,15.75: sy .82@16G .84@34 .76@48F .84@56 .77@62F 1@88P; sx 1.05@16G 1.02@34 1.06@48F 1.03@56 1.06@62F 1@88P
+  @fill a=0 b=1 can=2
+  @fill-duo a=0 b=1 can=2
+trash-slash 1000 slash=4 l=0 r=1 lid=2,3 | Vạch cấm chém chéo, hai nửa thùng xô lệch theo đường chém rồi khớp lại
+  slash c: draw 16 42
+  l c: tx 0@32 -.7@44O 0@72G; ty 0@32 -.7@44O 0@72G
+  lid c: tx 0@32 -.6@44O 0@72G; ty 0@32 -.4@44O 0@72G; r 0@32 -7@44O 0@72G
+  r c: tx 0@34 .8@46O 0@74G; ty 0@34 .7@46O 0@74G; r 0@34 4@46O 0@74G
+trash-xmark 1040 lid=0,1 x=2,3 can=4 | Dấu nhân trên thùng xoay nửa vòng, nắp nảy bật lên vì giật mình
+  x 9,10.5: turn 180 16 54; s .75@16G 1.15@42O 1@64G
+  can 9,16.25: sy .84@18G .88@36 .8@60F 1@86P; sx 1.04@18G 1@36 1.05@60F 1@86P
+  lid 9,4.75: ty 1.9@18G -.6@38O 0@46 2.3@60F 0@86P; r 0@18 7@34O -7@46S 0@60F
+  @fill can=0 lid=1
+  @fill-duo can=0 lid=1 x=2
+triangle-warning 1000 tri=0 stem=1 dot=2 | Tam giác chòng chành trên hai chân đế, dấu than giã nhịp cảnh báo
+  tri 9,15: r -7@16G 8@34S -5@52S 2@70S 0@86S
+  stem tri>9,10: sy .6@18G 1.3@32O .8@46S 1.12@60S 1@76S
+  dot tri>c: s .6@18G 1.4@34O .8@48S 1.1@62S 1@78S
+  all 9,15: r -9@16G 10@34S -6@52S 2@70S 0@86S
+window-alert 1040 dots=0,1 bar=2 frame=3 tri=4 stem=5 pt=6 | Biển cảnh báo nảy phắt lên góc cửa sổ rung lắc, hai chấm giật mình
+  tri 13.25,17: s .2@16F .2@22 1.12@40O 1@52G; r 0@40 -8@48S 7@58S -4@68S 0@80S
+  stem 13.25,17: s .2@16F .2@22 1.12@40O 1@52G; r 0@40 -8@48S 7@58S -4@68S 0@80S
+  pt 13.25,17: s .2@16F .2@22 1.12@40O 1@52G; r 0@40 -8@48S 7@58S -4@68S 0@80S
+  dots c: ty 0@34 -.7@44O 0@56F; s 1@34 1.25@44O 1@60G
+  frame c: s 1@28 .97@38O 1@60G
+  @fill tri=0 frame=1
+  @fill-duo thanh=0 frame=1 tri=2
+  thanh c: s 1@28 .97@38O 1@60G
+window-ban 1040 dots=0,1 bar=2 frame=3 ring=4 slash=5 | Vòng cấm quay như đóng dấu, gạch chéo chém xuống, thanh tiêu đề đứt ngắn
+  ring 14,14: s .5@18G 1.1@38O 1@52G; r -90@18 0@40O
+  slash c: draw 24 56
+  bar l: sx 1@34 .55@48O 1@72G
+  dots c: s 1@34 .5@48O 1@72G
+  @fill ring=0 frame=1
+  frame 2,3: s 1@30 .97@42O 1@62G
+  @fill-duo thanh=0 frame=1 ring=2
+  thanh 1,2: sx 1@34 .94@48O 1@72G
+window-bottom 980 frame=0 pane=1 | Tấm bảng trồi lên từ đáy cửa sổ như bàn phím ảo, lố cao rồi hạ
+  pane 9,13.5: sy .08@24F .08@32 1.5@52O 1@72G
+  frame b: sy 1@30 1.03@52O 1@72G
+  all b: sy .86@24G .87@34 1.05@54O 1@74G
+window-bottom-left 1040 frame=0 pane=1 | Cửa sổ lớn thu nhỏ dần về góc trái dưới thành ô hình trong hình
+  pane 4,12.5: sx 1@8 2.3@30O 2.3@42 .85@64G 1@80P; sy 1@8 1.85@30O 1.85@42 .85@64G 1@80P
+  frame c: s 1@50 .97@62O 1@80G
+  all 1,15.5: s 1@10 .9@30G .9@42 1.0@64O 1@80
+window-bottom-right 1060 frame=0 pane=1 | Ô nổi được kéo từ góc đối diện sang, vẽ vòng cung rồi thả xuống góc
+  pane c: tx 0@4 -6@24G -6@34 0@58G; ty 0@4 -3@24G -3@34 -3.6@46 0@60F; s 1@4 1.2@28 1.2@46 1@60F .84@66O 1@82P
+  frame b: sy 1@58 .96@65O 1@82G
+  all br: r -3@20G 3@44G -1@62S 0@78S; s .95@20G 1@50
+window-center 1000 frame=0 pane=1 | Ô giữa phồng lấp gần kín cửa sổ rồi co phắt về tâm
+  pane c: s .8@14G 2.15@38O 2.1@50 .85@64F 1@82P
+  frame c: s .97@14G 1.02@38O .97@66O 1@84G
+  all c: s .9@14G 1.05@38O .95@64F 1@82P
+window-clock 1080 dots=0,1 bar=2 frame=3 clock=4 | Kim đồng hồ góc cửa sổ quay kín vòng, thanh tiêu đề chạy tiến độ theo
+  clock c: turn 360 16 66
+  bar l: sx 1@6 .05@16F .05@20 1@68L
+  dots c: s .8@16G 1@40
+  @fill clock=0 frame=1
+  frame 2,3: s .97@16G 1.01@50 1@70
+  @fill-duo thanh=0 frame=1 clock=2
+  thanh 1,2: sx .97@16G 1.01@50 1@70
+window-edit 1080 dots=0,1 bar=2 frame=3 pen=4 | Bút kẻ lại thanh tiêu đề: vạch hiện ra theo ngòi bút rồi bút về góc
+  pen 11,17: tx -8@22G -8@28 -.5@56G 0@76; ty -6@22G -6@28 -6@54 0@76G; r 0@22 8@30 8@52 0@74G
+  bar l: sx 1@10 .05@22F .05@28 1@56G
+  @fill frame=0 pen=1
+  @fill-duo thanh=0 frame=1 pen=2
+  thanh 1,2: s 1@20 .98@30 1@56
+window-full-screen 980 frame=0 pane=1 | Nội dung bung từ một chấm nhỏ ra toàn màn hình, thúc khung căng ra
+  pane c: s .12@26F .12@34 1.1@54O 1@74G
+  frame c: s .92@26G .92@36 1.03@56O 1@76G
+  all c: s .84@26G .84@36 1.04@56O 1@76G
+window-left 1000 frame=0 pane=1 | Tấm bên lướt từ mép phải sang trái, đập vào thành khung rồi nén bật
+  pane l: tx 6.6@24G 6.6@32 0@52F; sx 1@24 1.25@44 1@52F .6@58O 1@78P
+  frame c: tx 0@51 -.5@58O 0@76G
+  all l: tx .8@24G 0@44F; sx .95@24 1@44F .88@52O 1@74P
+window-minus-2 1040 dots=0,1 bar=2 frame=3 minus=4 | Cửa sổ thu nhỏ chui xuống dấu trừ rồi mở bung trở lại
+  frame 14.25,14.75: s 1.02@12G .42@38G .42@50 1.02@70O 1@84G
+  bar 14.25,14.75: s 1.02@12G .42@38G .42@50 1.02@70O 1@84G
+  dots 14.25,14.75: s 1.02@12G .42@38G .42@50 1.02@70O 1@84G
+  minus c: sx 1@24 .7@36G 1.18@48O 1@66G
+  @outline-duo frame=0,3,5 dots=1,2 minus=4
+  @fill frame=0 minus=1
+  @fill-duo frame=0,1 minus=2
+window-plus-2 1040 dots=0,1 bar=2 frame=3 plus=4,5 | Dấu cộng xoay bật ra cửa sổ mới, khung nở ra từ góc dấu cộng
+  plus c: turn 90 12 42; s 1@20 1.2@36O 1@54G
+  frame 14.25,14.75: s .88@24G .88@32 1.02@54O 1@72G
+  bar 14.25,14.75: s .88@24G .88@32 1.02@54O 1@72G
+  dots 14.25,14.75: s .88@24G .88@32 1.02@54O 1@72G
+  @outline-duo frame=0,3,6 dots=1,2 plus=4,5
+  @fill frame=0 plus=1
+  @fill-duo frame=0,1 plus=2
+window-right 1000 frame=0 pane=1 | Tấm bên phải kéo rộng ra choán nửa cửa sổ rồi buông co về lề
+  pane 15,9: sx .8@14G 2.5@40G 2.4@52 .82@68F 1@84P
+  frame c: tx -.2@14 -.5@40O 0@58 .4@70O 0@86G
+  all r: sx .95@14G 1.03@40O .9@66F 1@84P
+window-settings 1060 dots=0,1 bar=2 frame=3 gear=4,5,6,7,8,9,10,11,12 | Bánh răng lăn ngược rồi quay tới, hai chấm tiêu đề nháy theo từng răng
+  gear 13.75,13.75: r -30@20G 100@50G 90@62S 90@74; s .92@20G 1.08@50O 1@68G
+  dots c: tx .8@22G 0@36 .8@52O 0@68G; s 1@10 1.2@22O 1@36 1.2@52O 1@68G
+  frame 2,3: s 1@14 .98@22 1@40
+  @fill gear=0 frame=1
+  @fill-duo frame=0,1 gear=2
+window-sparkle 1040 dots=0,1 bar=2 frame=3 star=4 | Ánh sao chớp hai nhịp, nhịp hai lớn hơn, cửa sổ sáng bừng nở theo
+  star c: s .55@14G 1.1@28O .5@42G 1.25@58O 1@76G; r 0@42 45@50 90@62O 90@80
+  dots c: s 1@46 1.35@60O 1@78G
+  frame 2,3: s 1@14 .97@42G 1.01@60O 1@78G
+  bar l: sx 1@14 .9@42G 1@60O
+  @fill frame=0 star=1
+  @fill-duo frame=0,1 star=2
+window-top 1000 frame=0 pane=1 | Tấm thông báo tung từ dưới lên kẹp vào mép trên rồi bẹp nảy
+  pane 9,5.4: ty 4.4@22G 4.4@30 0@48F; sy 1@48 .6@55O 1@76P; sx 1@48 1.08@55O 1@74G
+  frame t: ty 0@47 -.4@54O 0@70G; sy 1@47 .97@54O 1@72G
+  all t: ty 1@22G 0@44F; sy 1@44 .88@52O 1@74P
+window-top-left 1040 frame=0 pane=1 | Ô nhỏ lăn dọc mép trên từ phải sang trái, khựng ở góc
+  pane c: tx .2@6 6.4@26G 6.4@34 0@58G; r 0@6 90@26G 90@34 -6@58G 0@74S
+  frame c: r 0@30 1.5@44 -1.5@60O 0@78G
+  all c: r 4@24G -5@52G 2@68S 0@84S; s .95@24G 1@60
+window-top-right 1020 frame=0 pane=1 | Ô thông báo bật ra ở góc phải, lắc như chuông báo tin mới
+  pane 14,5.4: s .1@18F .1@26 1.35@44O 1.1@56 1@76G; r 0@42 -12@50S 10@60S -6@70S 0@82S
+  frame c: r 0@42 1.2@50S -1.2@60S 0@74S
+  all tr: s .9@18G .9@26 1.02@44O 1@60; r 0@40 -3@50S 2@60S 0@74S
+wrench 1000 wrench=0 | Cờ lê cúi xuống kẹp đai ốc rồi vặn dứt khoát một góc lớn
+  wrench 9,7: r -14@16G -14@26 34@50G 28@60 -4@80G 0@94S; s .92@16G .88@40 1@80G
+wrench-screwdriver 1080 wrench=0 handle=1 cap=2 shaft=3 tip=4 | Tua vít xoáy quanh trục, cờ lê bên cạnh vặn nghiêng đáp nhịp
+  wrench 5.75,12: r -8@16G 11@38G 9@50 -3@70G 0@84S
+  handle 13.75,9: sx .55@20S 1.06@34S .55@48S 1@62S; ty .4@20 .8@48 0@70G
+  cap 13.75,9: sx .55@20S 1.06@34S .55@48S 1@62S; ty .4@20 .8@48 0@70G
+  shaft 13.75,9: ty .4@20 .8@48 0@70G
+  tip 13.75,9: sx .3@20S 1.06@34S .3@48S 1@62S; ty .4@20 .8@48 0@70G
+  @fill handle=0 wrench=1 tip=2
+  @fill-duo handle=0 wrench=1 tip=2
+xmark 960 a=0 b=1 | Hai nét khép lại như kéo cắt thành một vạch rồi xoè bật ra chữ X
+  a c: r -6@14G 45@38F 45@46 -7@62O 0@80G; s 1@38 .9@46 1.06@62O 1@80G
+  b c: r 6@14G -45@38F -45@46 7@62O 0@80G; s 1@38 .9@46 1.06@62O 1@80G

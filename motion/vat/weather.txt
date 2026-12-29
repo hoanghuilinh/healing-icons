@@ -1,0 +1,260 @@
+# Thời tiết: mây, mưa, nắng, trăng, gió, nhiệt độ.
+area-light 1040 rays*=0,1,4,2,3 lamp=5 panel=6 | Đèn chụp nhún xuống bật sáng, tia toả lần lượt từ trái qua phải hắt lên tấm nền
+  lamp t: sy .75@16G 1.12@32O .97@50S 1@66S
+  rays 9,3.5: s 1@4 .4@16F 1.08@36O 1@54S; step 7
+  panel b: sy 1@40 .8@52O 1.05@68S 1@82S; sx 1@40 1.03@52O 1@72S
+bolt 900 bolt=0 | Tia sét co rút lên trời rồi giáng thẳng xuống, giật chớp thêm một nhịp
+  root 9,1: sy .7@20G 1.02@34F .86@44O 1.01@56O 1@72S; k 8@20G -9@34F 5@48O 0@64S; sx 1.05@20G .95@34F 1@52O
+bolt-slash 1000 right=0 left=1 slash=2 | Vạch cắt điện chém xuống, hai nửa tia sét tách rời rồi chập lại
+  slash c: undraw 18 42
+  left br: tx 0@32 -.6@44O .1@62S 0@76S; ty 0@32 -.6@44O .1@62S 0@76S; r 0@32 -8@44O 2@62S 0@78S
+  right tl: tx 0@32 .6@44O -.1@62S 0@76S; ty 0@32 .6@44O -.1@62S 0@76S; r 0@32 -8@44O 2@62S 0@78S
+brightness-decrease 1020 rays=0-7 sun=8 | Mặt trời tối bớt: thân co lại, các chấm sáng bị hút sát vào rồi nhả ra
+  sun c: s 1.06@14G .62@42G .66@54 1.02@76G 1@90S
+  rays 9,9: s 1.02@12G .6@46G .62@58 1@82G; r 0@12 -30@46G -30@58 0@82G
+brightness-increase 1040 rays*=0-7 sun=8 | Mặt trời phồng sáng lên, tám tia lần lượt phóng ra theo chiều kim đồng hồ
+  sun c: s .74@18G 1.12@44O .98@62S 1@78S
+  rays 9,9: s 1@4 .68@16G 1@32O; step 6
+cloud 1100 cloud=0,1 | Đám mây hít vào xẹp xuống rồi phồng to, dạt ngang theo gió và trôi về
+  root 9,15: sy .84@18G 1.03@40O .98@60S 1@78S; sx 1.03@18G .95@40O 1.01@60S 1@78S; tx -.3@18G 1@44G .7@56 0@84G
+cloud-bolt 1000 bolt=0 cloud=1,2 | Mây tích điện co cứng, tia sét phóng xuống hai lần, mây giật nảy
+  bolt t: sy 1@10 .1@22F 1.12@32O .5@42F 1.05@54O 1@70S; ty 0@10 -.8@22 0@32
+  cloud b: sy .92@20G 1.03@32O .96@43O 1.02@55O 1@72S; sx 1.03@20G .98@32O 1.02@43O 1@55O
+cloud-droplet 1060 drop=0 cloud=1,2 | Mây vắt mình, giọt nước tượng hình dưới bụng mây rồi rơi xuống loe đáy
+  cloud c: sx .92@20G 1.03@40O 1@58S; sy 1.03@20G .97@40O 1@58S
+  drop b: s 1@6 0@18F 0@24 .7@42O 1@54; ty 0@18 -3@24 -2.6@42 0@56F; sy 1@56 .8@62O 1.04@74S 1@86S
+cloud-fog 1120 near=0,2 far=1,3 cloud=4,5 | Hai dải sương trượt ngược chiều nhau, mây chìm nhẹ xuống rồi nổi lên
+  near c: tx -1@16G 1@44S -.5@66S 0@84S
+  far c: tx 1.4@20G -1.6@48S .8@70S 0@88S
+  cloud b: ty 0@10 .5@36S -.1@60S 0@80S; sy 1@10 .93@36S 1.02@60S 1@80S
+cloud-hail 1080 drops*=5,4,3,2,1,0 cloud=6,7 | Mưa đá rơi lộp độp lần lượt, hạt chạm đất nảy lên một cái
+  drops c: s 1@4 0@14F 1@28O; ty 0@4 -1.4@15 0@38F -.7@50O 0@62F; step 6
+  cloud c: ty 0@4 -.5@18O .2@40S 0@60S; sy 1@4 .95@16G 1.02@34O 1@54S
+cloud-hail-mixed 1100 streaks*=2,4,0 drops*=3,5,1 cloud=6,7 | Vệt mưa vạch xuống trước, hạt đá nối theo bật tung ở cuối
+  streaks t: sy 1@4 0@14F 1.15@34O 1@50S; step 7
+  drops c: s 1@10 0@20F 0@30 1.4@48O 1@66S; ty 0@20 -1.2@30 0@46F -.5@56O 0@66F; step 7
+  cloud b: sx 1.03@14G .98@34O 1@54S; sy .95@14G 1.02@34O 1@54S
+cloud-showers 1040 rain*=1,0,2 cloud=3,4 | Mây trút ba cột mưa xối xuống nối nhau, bụng mây nhẹ bớt phồng lên
+  rain b: sy 1@4 0@16F 0@20 1@42O; ty 0@17 -2.6@20 0@46F; step 9
+  cloud b: ty .4@14G -.5@44O 0@68S; sy .94@14G 1.02@44O 1@66S
+cloud-slash 1040 left=0 right=2 slash=1 | Vạch cấm xé đôi đám mây, hai mảnh trôi dạt ra rồi hợp lại
+  slash c: undraw 18 42
+  left br: tx 0@30 -.5@46O -.4@58 0@80G; ty 0@30 -.4@46O -.3@58 0@80G; sy 1@30 .95@46O 1@74S
+  right tl: tx 0@34 .5@50O .4@62 0@84G; ty 0@34 .5@50O .4@62 0@84G; sx 1@34 .94@50O 1@78S
+cloud-snow 1120 flake=0,1,2 cloud=3,4 | Bông tuyết rời mây vừa rơi vừa xoay, đáp êm rồi đứng yên
+  flake c: ty 0@6 -2@20G 0@62G; s 1@6 .25@20G 1.06@62O 1@78S; r 0@6 -120@20G 0@64O
+  cloud c: ty 0@6 -.3@24G 0@50S; sx 1.02@16G .97@36S 1@58S
+eclipse 1120 lit=0 shadow=1 | Bóng tối trôi trọn một vòng quanh mặt trời, mép sáng quét theo rồi về chỗ
+  root c: r -10@14G 200@42G 366@68G 360@84S; s .97@14 .93@42 1@74S
+fog 1100 top=1 second=0,4 third=3,5 bottom=2 | Bốn lớp sương lững lờ trôi so le, lớp trên lớp dưới ngược chiều nhau
+  top c: tx 2@24S -2@52S .6@74S 0@90S
+  second c: tx -.8@22S 1.6@48S -.5@72S 0@90S
+  third c: tx 1@26S -1.8@54S .5@76S 0@92S
+  bottom c: tx -2.4@24S 2.2@50S -.6@74S 0@90S; sx .9@24 1.1@50 1@80
+hail-mixed 1040 streaks*=3,5,1 drops*=2,4,0 | Mưa đá quất xiên: vệt mưa lao trước, hạt đá đuổi theo sát phía sau
+  streaks c: tx -.5@10G 1.5@28F 1.2@38O 0@60G; ty -.5@10G 1.5@28F 1.2@38O 0@60G; step 9
+  drops c: s 1@8 .3@22F 1.35@40O 1@58S; tx 0@8 -1.2@22 0@40F; ty 0@8 -1.2@22 0@40F; step 9
+humidity 1100 waves*=1,0,2 | Ba làn hơi ẩm uốn lượn từ trên xuống, làn sau đuổi làn trước
+  waves c: tx -.9@16S 1.1@38S -.5@58S 0@76S; sy .5@16S 1.3@38S .85@58S 1@76S; step 8
+humidity-2 1080 drop=0 mid=1 top=2 low=3 | Giọt nước phồng căng vì hút ẩm, ba làn hơi co về phía giọt rồi nhả ra
+  drop b: s .72@18G 1.08@44O .97@60S 1@76S; k 0@44 -5@54 3@68 0@82
+  top l: tx 0@8 .9@28G -.3@50O 0@70S
+  mid l: sx 1@8 .7@26G 1.04@48O 1@66S
+  low l: sx 1@12 .7@32G 1.04@54O 1@72S
+moon 1120 moon=0 | Vầng trăng khuyết bập bênh như chiếc nôi rồi nằm yên
+  root 9,16.8: r 10@18S -17@42S 10@62S -4@80S 0@94S
+moon-cloud 1100 moon=0 cloud=1,2 | Trăng lặn xuống sau mây rồi nhô lên ngó, mây nén xuống nhường chỗ
+  moon c: ty 2.4@22G 2.2@30 -.4@52O 0@70S; r 0@8 20@24G 20@30 -8@52O 2@68S 0@82S
+  cloud b: sy 1@8 1.02@24 .9@50O 1.02@68S 1@84S; sx 1@24 1.02@50O 1@70S
+moon-cloud-bolt 1020 moon=0 cloud=1,3 bolt=2 | Sét rạch ngoằn ngoèo dưới mây, vầng trăng giật mình ngả ra sau
+  bolt t: ty .8@16G -.6@26F 0@40O; k 14@16G -14@26F 8@38O -3@52S 0@66S; sy .8@16G 1.1@26F 1@42O
+  moon bl: r 0@24 14@36O -5@54S 1@70S 0@84S
+  cloud c: tx 0@24 .4@32S -.4@41S .2@50S 0@60S
+moon-cloud-droplet 1080 moon=0 cloud=1,2 drop=3 | Đêm rả rích: giọt nước rỏ tí tách hai lần, trăng gật gù theo
+  drop t: ty -1.6@12G 0@26F -1@38O 0@50F; sy .7@12 1.1@22 .85@30O 1.08@40 1@50 .9@56O 1@72S
+  moon 11,8: r 0@14 -8@30S 5@50S -2@68S 0@84S
+  cloud b: sy .96@12G 1.02@26O .98@38 1.01@50O 1@70S
+moon-cloud-fog 1140 moon=0 near=1,3 far=2,4 cloud=5,6 | Sương đêm lan ra kéo dài hai bên, mây và trăng chìm dần rồi trồi lên
+  near l: sx .4@20G 1.02@52O 1@72S
+  far r: sx .3@26G 1.03@58O 1@78S
+  cloud b: ty .5@30S -.2@60S 0@82S
+  moon c: ty 1.2@32S -.3@62S 0@84S; r 6@32S -4@62S 0@84S
+moon-cloud-hail 1100 moon=0 cloud=1,2 drops*=8,6,7,5,3,4 | Đá rơi rào rào chéo xuống từ phải sang trái, trăng nép nghiêng sau mây
+  drops c: tx 0@4 1.2@14 0@34F; ty 0@4 -1.4@14 0@34F; s 1@4 0@13F .6@14 1.2@38O 1@54S; step 7
+  moon 11,8: r 0@8 12@28G 10@50 -3@72S 0@88S; ty 0@8 .7@28G .6@50 0@72S
+  cloud c: tx -.5@20G .3@46S 0@68S
+moon-cloud-hail-mixed 1100 moon=0 cloud=1,2 streaks=3,5,7 drops=4,6,8 | Ba vệt mưa trút cùng lúc, hạt đá bên dưới bị xô bật tung lên, trăng rung
+  streaks t: sy .2@20F 1.15@36F .95@52O 1@68S
+  drops c: ty 0@32 -1.2@46O 0@60F .2@66 0@76; s 1@32 1.12@46O .92@62F 1@78S
+  cloud b: sy .92@20G 1.03@36O 1@56S; sx 1.02@20G .98@36O 1@56S
+  moon c: r -5@20G 6@36O -3@52S 0@70S; ty .5@20G -.3@38O 0@56S
+moon-cloud-showers 1080 moon=0 cloud=1,2 rain*=5,3,4 | Mưa đêm tạt xiên theo gió, mây dạt đi, trăng đung đưa phía sau
+  rain t: k 14@14G -16@36G 8@58S 0@76S; sy .5@14F 1.05@36O 1@58S; step 6
+  cloud c: tx -.6@16G .7@40G -.2@62S 0@80S
+  moon 11,8: r -7@18G 9@44S -4@66S 0@84S
+moon-cloud-snow 1150 moon=0 cloud=1,5 flake=2,3,4 | Bông tuyết đêm chao như con lắc dưới mây, trăng nghiêng nhìn theo
+  flake 8.8,9: r -10@14S 14@36S -12@56S 6@74S -2@88S; ty -.4@14 .1@36 -.1@56 0@74
+  moon 11,8: r 0@10 -10@38S 8@60S -2@80S
+  cloud b: sy 1@8 .96@24S 1.02@48S 1@72S
+moon-fog 1100 moon=3 long=0 right=1 dot=2 | Trăng chìm vào màn sương rồi ngoi lên, sương rẽ sang hai bên
+  moon b: ty .8@24G .7@34 -.4@58O 0@78S; r 5@24G 5@34 -5@58O 0@80S; sy .93@24G .93@34 1.02@58O 1@76S
+  long c: tx .7@24G -.5@56O 0@78S
+  right c: tx -.9@26G .7@58O 0@80S
+  dot c: tx .6@22 -.8@54O 0@76S
+moon-full 1120 big=2 mid=1 small=0 ring=3 | Mặt trăng tròn tự quay: các hố trôi quanh tâm một vòng, vành phồng nhẹ
+  big 9,9: turn 360 12 70
+  mid 9,9: turn 360 12 70
+  small 9,9: turn 360 12 70
+  ring c: s .95@14G 1.02@50S 1@76S
+  all c: turn 360 12 70; s .95@14 .97@60 1@80S
+moon-stars 1080 moon=0 star=1 dot=2 | Ngôi sao tắt đi rồi loé xoay sáng, chấm sao nháy theo sau, trăng khẽ ngả
+  star c: s .15@18F 1.35@38O .9@54S 1@68S; r 0@6 -90@18 10@38O 0@56S
+  dot c: s 1@24 .1@36F 1.7@54O 1@72S
+  moon 9,16.8: r 5@18G -6@42S 2@62S 0@80S
+night-shift 1140 rays*=0-7 ring=8 night=9 | Ngày tắt đêm sang: tia nắng lụi lần lượt rồi sáng lại, vành trăng khuyết xoay lấn vào
+  rays 9,9: s 1@6 .55@26G .55@44 1@66O; step 3
+  night 9,9: r 0@10 -96@40G -90@54 6@80G 0@94S
+  ring c: s 1@10 1.08@40G 1.08@54 1@80G
+rainbow 1080 inner=0 mid=1 outer=2 | Cầu vồng vắt qua trời: vòng ngoài vẽ trước, vòng trong nối theo rồi cả dải nảy nhẹ
+  outer c: draw 14 44
+  mid c: draw 24 56
+  inner c: draw 34 66; sy 1@66 1.1@74O 1@90S
+rainbow-cloud 1100 inner=0 mid=1 outer=2 cloud=3 | Cầu vồng mọc xoè ra từ sau đám mây, mây phồng lên như vừa thổi ra
+  cloud b: sy .8@16G 1.08@32O .97@52S 1@68S; sx 1.04@16G .97@32O 1@52S
+  inner 12,12: s 1@8 .3@20F 1.08@42O 1@58S
+  mid 12,12: s 1@8 .45@24F 1.04@50O 1@66S
+  outer 12,12: s 1@8 .6@28F 1.02@58O 1@74S
+raindrops 1060 left=0 right=1 main=2 | Hai giọt nhỏ rơi trước, giọt lớn rơi sau đập xuống dẹt đáy rồi căng tròn
+  left b: ty -.6@12G 1.2@30F .9@36O 0@56S; sy 1@30 .78@37O 1.04@52S 1@66S
+  right b: ty -.6@18G 1.2@38F .9@44O 0@64S; sy 1@38 .78@45O 1.04@60S 1@74S
+  main b: ty -1.6@28G .3@48F 0@66S; sy 1.04@28 1@48 .78@55O 1.04@72S 1@86S; sx .97@28 1@48 1.08@55O 1@74S
+showers 980 one=0 two=1 three=2 | Ba vệt mưa xiên phóng xuống nối nhau như roi quất
+  one c: draw 12 34; tx -.4@12 .7@36O 0@56S; ty -.4@12 .7@36O 0@56S
+  two c: draw 24 48; tx 0@14 -.4@24 .7@50O 0@70S; ty 0@14 -.4@24 .7@50O 0@70S
+  three c: draw 36 62; tx 0@26 -.4@36 .7@64O 0@84S; ty 0@26 -.4@36 .7@64O 0@84S
+sleeping-time 1150 moon=0 zed=1 | Trăng gục đầu ngủ, chữ Z nhỏ dần bay lên phồng to theo hơi ngáy
+  zed bl: s .3@16F .35@24 1.05@52O 1@66S; ty 0@8 1@20 -.2@52O 0@70S; r 0@8 14@24 -5@52O 0@72S
+  moon 7,16.5: r 8@26G 7@38 -5@60S 1@78S 0@92S
+snowflake 1120 stem=0 diag=3,6 tips*=1,8,5,2,7,4 | Bông tuyết xoay một vòng, sáu nhánh nhỏ kết tinh lần lượt
+  root c: r -10@14G 366@54G 360@72S; s .92@14 1@60S
+  tips 9,9: s 1@4 .6@14F 1@30O; step 5
+sun 1120 rays=0-7 sun=8 | Mặt trời thu tia vào rồi toả bừng ra, vành tia xoay một nấc
+  rays 9,9: s .74@22G 1.02@46O .98@62S 1@76S; r -12@22G 51@52O 45@70S
+  sun c: s 1.06@20G .86@34F 1.1@50O 1@70S
+sun-cloud 1100 rays*=3,0,1 low=4,2 sun=7 cloud=5,6 | Mặt trời nhô lên khỏi mây, tia nắng xoè lần lượt, mây lún xuống nhường chỗ
+  sun b: ty 1.6@20G 1.5@28 -.3@48O 0@66S; sy .7@20G .72@28 1.06@48O 1@66S
+  rays 9,8.5: s 1@6 .5@20G .5@26 1.05@50O 1@68S; step 6
+  low 9,8.5: s 1@6 .75@22G .75@30 1.04@52O 1@68S
+  cloud b: sy 1.02@18G 1@28 .92@46O 1.01@64S 1@80S; sx 1@28 1.03@46O 1@66S
+sun-cloud-bolt 1040 sun=0 rays=1-4 cloud=5,7 bolt=6 | Mây dông ập lên che mặt trời, sét nhá sáng, nắng lại bừng ra
+  cloud b: ty 0@6 -.9@24G -.7@40 0@64G; sy .94@10G 1.03@24O 1@44
+  sun b: s 1@8 .75@24G .75@42 1.06@62O 1@80S
+  rays 11.3,7: s 1@8 .55@24G .55@42 1.05@66O 1@84S
+  bolt c: s 1@14 .2@26F 1.2@36O .75@44F 1.12@54O 1@70S
+sun-cloud-droplet 1100 rays=0,2-4 sun=1 cloud=5,7 drop=6 | Nắng hút giọt nước bay ngược lên mây, mây no nước rồi nhả giọt xuống lại
+  drop t: ty 0@8 -2.2@32G -2.2@46 .2@66F 0@80S; s 1@8 .15@32G .15@46 1@64O
+  cloud b: sy 1@20 1.06@38O 1.05@48 .95@62O 1@80S; sx 1@20 1.02@38 1@60
+  rays 11.3,7: r 0@8 40@38G 45@44 0@78G; s 1.04@20 .9@44 1@78
+  sun c: s 1.08@22G 1@50S
+sun-cloud-fog 1140 sun=0 rays=1-4 near=5,7 far=6,8 cloud=9,10 | Sương tan khi nắng lên: hai dải sương rút ngắn dần, mặt trời dâng rồi sương phủ lại
+  near l: sx 1@10 .35@40G .4@50 1.02@76G 1@90S
+  far r: sx 1@14 .3@44G .35@54 1.02@80G 1@92S
+  sun b: ty .5@12G -.4@42O -.3@54 0@78G; s .94@12 1.06@42O 1@76
+  rays 11.3,7: s .85@12G 1.06@44O 1.04@54 1@78G
+  cloud b: ty 0@12 -.3@42 0@76
+sun-cloud-hail 1080 sun=0 rays*=3,1,2,4 cloud=5,6 up=10,11,12 low=7,8,9 | Cả vốc đá rơi độp xuống một lượt rồi nảy so le hai tầng, tia nắng loé quanh mây
+  up c: ty -1@14G .9@30F -.8@44O .3@58F 0@72S
+  low c: ty -2.4@14G .2@32F -1.4@46O 0@62F; s .7@14 1@32 1.08@38 1@50
+  cloud b: ty -.4@14G .3@32F 0@50S; sy 1.02@14G .95@32F 1@52S
+  rays 11.3,7: s 1@26 .7@36G 1.05@50O 1@66S; step 5
+  sun c: s 1@30 .94@38 1.04@54O 1@72S
+sun-cloud-hail-mixed 1100 sun=0 rays=1-4 cloud=5,6 streaks*=9,11,7 drops*=10,12,8 | Từng cột mưa kèm hạt đá rơi thành cặp từ trái sang phải, nắng xoay phía sau
+  streaks b: sy 1@4 0@16F 0@20 1.1@40O 1@54S; step 10
+  drops c: ty 0@4 -2@18 -2@24 0@44F -.6@54O 0@64F; s 1@4 0@16F 0@24 1@36O; step 10
+  rays 11.3,7: r 0@8 -24@34G 14@62S 0@82S
+  sun c: s 1@10 .94@30 1.03@60 1@80
+  cloud c: tx .4@18G -.4@52S 0@76S
+sun-cloud-showers 1080 sun=0 rays=1-4 cloud=5,6 rain*=9,7,8 | Mưa bóng mây: mưa vẽ xuống từ phải sang trái, mặt trời né sang nhìn
+  rain t: sy 1@4 0@18F 1.08@44O 1@60S; step 8
+  sun c: tx 0@8 .7@34G .5@52 0@76G; ty 0@8 -.3@34 0@76
+  rays 11.3,7: tx 0@10 .7@36G .5@54 0@78G; ty 0@10 -.3@36 0@78; s 1@10 .92@36 1@78
+  cloud r: tx 0@6 -.6@30G -.4@50 0@74G; sx .97@16 1@50
+sun-cloud-snow 1120 sun=0 rays=1-4 cloud=5,9 flake=6,7,8 | Nắng rọi làm bông tuyết tan nhỏ lại, mây che nắng thì tuyết kết lại
+  rays 11.3,7: s .8@12G 1.08@28O 1@44 .85@58G 1@80S
+  sun b: s 1@10 1.08@28O 1@44 .92@58G 1@80S
+  flake c: s 1@16 .3@38G .35@46 1.1@68O 1@84S; r 0@16 30@38G 30@46 60@70O 60@100; sy 1@16 .8@38 1@60
+  cloud c: tx 0@34 .7@56G 0@82G
+sun-fog 1100 sun=5 one=0,3 two=1,4 three=2 | Nửa mặt trời lặn thấp vào sương rồi nhô lên, ba lớp sương gợn xuống nối nhau
+  sun b: sy 1.04@12G .5@34G .56@44 1.06@64O 1@80S
+  one c: tx 0@10 -.8@32S .7@54S 0@74S
+  two c: tx 0@16 .9@38S -.8@60S 0@80S
+  three c: sx 1@22 .65@44S 1.12@66S 1@86S
+sun-haze 1120 sun=4 rays*=9,8,5,6,7 near=0,2 far=1,3 | Hơi nóng hầm hập: tia nắng phập phồng nối nhau, hai dải khói lượn ngang
+  rays 9,9: s 1@4 .8@16G 1@34O .9@48 1@62S; step 6
+  sun b: s .92@16G 1.05@42S .97@62S 1@80S
+  near c: tx .8@20S -.8@48S .3@70S 0@86S
+  far c: tx -1.1@24S 1@52S -.4@74S 0@90S
+sunrise 1080 horizon=0 rays*=2,1,3,4 arrow=5,6 sun=7 | Mũi tên vút lên kéo mặt trời mọc khỏi đường chân trời, tia nắng bật theo
+  arrow b: sy .6@18G 1.05@38F .96@52O 1@68S; ty 0@18 -.3@38 0@52
+  sun b: sy .3@20G .35@28 1.12@50O .98@66S 1@80S
+  rays 9,12.3: s 1@8 .55@20G .55@30 1.05@54O 1@70S; step 3
+  horizon c: sx 1@16 .86@28G 1.02@52O 1@70S
+sunrise-2 1120 line=0 low=1 rays*=2,3,6,4,5 sun=7 | Mặt trời mọc từ dưới mặt nước, tia xoè ra như nan quạt, sóng nước dạt đáy
+  sun b: sy .15@18F .2@26 1.06@54O 1@72S; sx .9@18 .9@26 1.02@54O 1@72
+  rays 9,9.3: s 1@6 .35@18F .35@26 1.04@52O 1@70S; step 4
+  line c: sx .8@20G 1.02@50O 1@70S
+  low c: sx 1@14 .5@28G 1.08@58O 1@78S
+sunset 1100 horizon=0 rays*=1,2,3,4 arrow=5,6 sun=7 | Mũi tên ấn mặt trời lặn xuống sau chân trời, tia nắng cụp lại rồi hửng lên
+  arrow t: ty -.3@14G .8@32F .6@48 0@72G; sy .85@14G 1.08@32F 1@50
+  sun b: sy 1.04@16G .2@42G .22@52 1.04@76O 1@90S
+  rays 9,12.3: s 1@14 .6@38G .6@50 1.03@74O 1@90S; step 2
+  horizon c: ty 0@28 .5@36O 0@54S; sx 1@28 1.03@40 1@60
+temperature 1080 bulb=0 col=4 case=5 ticks*=3,2,1 | Cột thuỷ ngân tụt xuống rồi dâng lên, qua vạch nào vạch đó bật dài
+  col b: sy .3@22G .34@30 1.14@60G .97@74S 1@88S
+  bulb c: s .85@22G .9@30 1.12@56O 1@76S
+  ticks l: sx 1@14 .4@28G 1.12@50O 1@66S; step 8
+  case b: sy .97@22 1.01@60 1@80
+temperature-down 1060 col=0 case=1 bulb=2 arrow=3,4 | Nhiệt hạ: mũi tên dộng xuống, cột thuỷ ngân tụt gần hết, nhiệt kế run vì lạnh
+  arrow t: ty -.4@16G 2.4@36F 1.9@50 0@72G; sy .85@16G 1.05@36F 1@50
+  col b: sy 2@18G .25@44F .4@56 1@78G
+  bulb case>c: s 1.12@18G .8@44F 1@70S
+  case 6.2,17: r 0@42 -4@48S 4@55S -3@62S 2@69S 0@78S
+temperature-up 1060 col=0 case=1 bulb=2 arrow=3,4 | Nhiệt tăng: mũi tên phóng lên, cột thuỷ ngân vọt cao, bầu nóng phồng to
+  arrow b: ty .5@16G 5@17 0@40O; sy .8@16G 1.05@40O 1@58S
+  col b: sy .35@20G 1.22@46F 1.12@58 1@76G
+  bulb c: s .8@20G 1.3@46O 1@72S
+  case b: sy .95@20G 1.02@48O 1@66S; sx 1.02@20G .99@48 1@66
+  @fill-duo arrow=0 case=1 col=2
+tornado 1120 top=3 one=0 two=1 three=2 | Lốc xoáy uốn mình: miệng lốc lượn trước, đuôi lốc quất theo trễ và rộng hơn
+  top c: tx -.6@14S .7@34S -.5@54S .2@74S 0@88S; sx .96@14 1.02@34 .97@54 1@74
+  one c: tx -1@20S 1.2@40S -.8@60S .3@78S 0@92S
+  two c: tx -1.6@25S 1.8@46S -1.1@66S .4@83S 0@94S
+  three c: tx -2.2@31S 2.5@52S -1.5@72S .5@88S
+umbrella 1040 canopy=0 handle=1 ribs=2 tip=3 | Chiếc ô cụp nhanh lại rồi bung phựt ra, cán giật lùi vì lực bung
+  canopy t: sx .3@24G .32@32 1.03@48P 1@66S; sy 1.08@24G 1.08@32 .96@48O 1@66S
+  ribs canopy>c: theo
+  tip c: ty .5@24G .4@32 0@48O; sy .7@24 .7@32 1@50O
+  handle t: ty 0@24 -.6@32G .6@50O 0@70S
+umbrella-beach 1100 canopy=0 rib=1 ground=2 pole=3 | Gió biển lật nghiêng tán dù, cọc dẻo cong theo rồi bật thẳng lại
+  pole 10.5,15.4: r 4@16G -13@40O 7@60S -3@78S 0@92S
+  canopy pole>8,9: r 3@18G -9@44O 6@64S -2@82S
+  rib pole>8,9: r 3@18G -9@44O 6@64S -2@82S
+  ground c: sx 1.03@16G .92@42O 1.02@62S 1@80S
+  @fill canopy=0 pole=1
+  @fill-duo canopy=0 pole=1
+water-level-down 1080 arrow=0,1 upper=3 lower=2 | Mũi tên ấn mực nước xuống, lớp nước trên hạ sát lớp dưới rồi dềnh lên
+  arrow t: ty -.3@16G 2@36F 1.6@50 0@74G; sy .85@16G 1.04@36F 1@50
+  upper c: ty 0@30 1.8@42O 1.5@54 -.3@76G 0@90S; tx -.4@18 .5@44 -.2@70 0@86; sy 1@30 .7@42O 1@72
+  lower c: ty 0@36 .5@48O 0@72S; tx .4@20 -.6@50S .2@74S 0@88
+water-level-up 1080 arrow=0,1 upper=3 lower=2 | Nước dâng thành sóng đẩy mũi tên vọt lên, hai lớp nước lượn ngược chiều
+  lower c: ty .6@14G -.9@34O 0@60S; tx -.9@22S .9@48S -.3@70S 0@86S
+  upper c: ty .9@18G -.9@40O .2@62S 0@78S; tx .9@24S -.9@50S .3@72S 0@88S
+  arrow b: ty .8@20G -.2@42O 0@58S; sy .72@20G 1.05@42F .97@56O 1@72S
+wind 1060 mid=0 low=1 top=2 | Ba luồng gió thổi vút từ trái sang, cuộn đầu lại nối đuôi nhau
+  top c: draw 14 42; tx -.7@14 .5@42O 0@62S
+  mid c: draw 22 54; tx 0@8 -.7@22 .5@54O 0@74S
+  low c: draw 30 64; tx 0@16 -.7@30 .5@64O 0@84S
+windsock 1100 pole=0 sock=1 bands=2,3 | Ống gió xẹp rủ xuống khi lặng gió, rồi được thổi căng phồng bay phất
+  sock l: r 40@24G 37@34 -10@56O 6@72S -2@86S; k 34@24G 31@34 -8@56O 5@72S 0@86; sx .62@24G .66@34 1.03@56O 1@72S
+  bands sock>c: theo
+  pole b: k 0@34 -3@56O 1@74S

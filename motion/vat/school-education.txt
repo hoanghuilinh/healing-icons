@@ -1,0 +1,286 @@
+atom 1100 one=0,1 two=2,3 core=4 | Hai quỹ đạo quay ngược chiều nhau quanh hạt nhân đang phồng
+  one c: turn 180 12 66
+  two c: turn -180 12 66
+  core c: s .7@14G 1.5@40O .95@60S 1@76S
+  all c: turn 180 12 66
+atom-2 1120 orb=0,1,2,3,4,5 core=6 | Chùm ba quỹ đạo tăng tốc quay một lượt, hạt nhân đập hai nhịp
+  orb c: turn 360 16 74; s .9@16G 1.02@46O 1@72
+  core c: beat 1.6
+  all c: turn 360 16 74; s .9@16G 1.02@46O 1@72
+award 1060 flower=0 ring=2 tail=1 | Bông huy chương quay một vòng, hai vạt ruy băng phất theo
+  flower 9,6.72: turn 360 14 64
+  ring c: s .75@16G 1.25@42O .95@60S 1@76S
+  tail 9,11: k 6@18G -14@42S 8@62S -3@80S; sy .9@18G 1.06@42O 1@62S
+award-2 1100 medal=1 tail=0 | Huy chương đung đưa như vừa đeo lên cổ, dải ruy băng tạt trễ
+  medal 9,1: r 8@14G -15@34S 10@54S -5@72S 2@86S
+  tail medal>9,8: r 6@18G -13@40S 11@60S -6@77S 2@90S
+award-certificate 1100 page=1 lines*=2,3,4 seal=5 tail=0 | Từng dòng bằng khen hiện ra, con dấu đóng cộp xuống góc
+  lines l: sx 1@4 .05@14F .05@20 1.08@42O 1@56S; step 7
+  seal 14.5,13: s .8@30G 1.3@52O .86@64F 1.05@76O 1@90S; ty 0@30 -1.6@52O .2@64F 0@80
+  tail seal>t: theo
+  page br: r 0@60 1.8@67O -.6@80S 0@92S; sy 1@60 .97@67O 1@84G
+award-plaque 1040 frame=4 lines=1,2 seal=3 tail=0 | Tấm bằng treo tường nghiêng qua lại, con dấu xoay, ruy băng quật
+  frame 9,2: r 3@16G -5@36S 3@56S -1@74S
+  lines frame>c: theo
+  seal c: turn 360 18 62; s .85@18G 1.1@44O 1@64S
+  tail 14.5,13: r 14@20G -20@44S 11@64S -4@82S
+backpack 1000 body=3 handle=1 pocket=2 zip=0 | Ba lô được xách bổng lên bằng quai rồi thả phịch xuống đất
+  handle b: ty .6@14G -1.4@34O -1.2@46 0@60F; sy .8@14G 1.35@32O 1.2@46 .85@64F 1@80S
+  body b: ty 0@16 -1@36O -.9@46 0@60F; sy .92@14G 1.03@34O 1@58 .86@68O 1@88G; sx 1.03@14G .98@34O 1@58 1.05@68O 1@88G
+  pocket body>b: theo
+  zip body>c: r 0@20 -6@38 5@66S 0@84S
+backpack-2 1060 body=1 flap=2 handle=0 straps=3,4 | Nắp cặp tung lên cho thấy bên trong rồi gập xuống cài khoá
+  flap t: sy 1.04@14G .36@36O .4@50 1.05@64F 1@80S; k 0@14 5@36O 4@50 0@64F
+  straps t: ty .2@14G -2.8@34O -2.6@50 .3@66F 0@82S; sy .9@14G .6@34O .65@50 1.15@66F 1@84S
+  handle b: r 0@14 -10@36O 5@60S 0@78S
+  body b: sy .95@14G 1.02@36O 1@62 .9@70O 1@88G; sx 1@62 1.03@70O 1@88G
+backpack-3 1040 body=3 handle=1 pocket=2 zip=0 | Khoá kéo chạy vút lên đỉnh túi trước, túi bung phồng
+  zip c: ty .5@14G -2.4@38O -2.2@52 .3@70G 0@84S; sx 1@14 .6@38O .65@52 1@70G
+  pocket b: sy .92@14G 1.18@42O 1.14@54 .97@72S 1@86S; sx .95@14G 1.2@42O 1.16@54 .98@72S 1@86S
+  body b: sx 1.02@14G .97@38O 1@56 1.02@72 1@86; sy .97@14G 1.02@38O 1@58S
+  handle b: sx 1@20 .85@42O 1@66S
+backpack-4 1100 body=4 left=0 right=1 pocket=3 zip=2 | Ba lô nhún nhảy trên vai người đi bộ, hai quai nảy so le
+  body b: r 4@18S -6@40S 5@62S -2@80S; ty 0@8 -.7@28O 0@40F -.6@52O 0@64F
+  pocket body>c: theo
+  zip body>c: theo
+  left body>b: sy .85@18S 1.15@40O .9@62S 1@80S
+  right body>b: sy 1.15@18S .85@40O 1.1@62S 1@80S
+backpack-5 1020 body=2 flap=1 handle=0 straps=3,4 | Ba lô bị nhồi căng tròn, nắp bật nẩy lên rồi khoá sập lại
+  body b: sx .95@16G 1.08@38O 1.06@52 .97@68S 1@84S; sy .92@16G 1.03@38O 1.02@52 .93@68F 1@86S
+  flap b: ty .6@16G -1.5@38O -1.3@52 .4@66F 0@82S; r 0@16 -6@38O -5@52 0@66F
+  handle flap>b: sy 1@38 1.2@50O .8@68F 1@86S
+  straps t: ty .4@16G -1@38O -.9@52 .2@66F 0@82S; sy .8@16G 1.25@38O 1.2@52 .85@68F 1@84S
+book 1040 pages=0 cover=1 spine=2 label=3 | Bìa sách lật mở quanh gáy rồi đóng bộp lại
+  cover l: sx 1.02@12G .62@36O .66@50 1.03@64F 1@80S; k 0@12 -5@36O -4@50 0@64F
+  label cover>c: theo
+  pages l: sx 1@14 .8@36O .84@50 1.02@64F 1@80S; r 0@14 -9@36O -7@50 0@64F
+  spine b: sy 1@62 .93@70O 1@88G
+  all l: sx 1.02@12G .7@36O .74@50 1.03@64F 1@80S; k 0@12 -5@36O -4@50 0@64F
+book-2 1000 cover=1 line=0 pages=2 text*=3,4 | Bìa dựng nhấc bổng khỏi ruột sách rồi rơi bộp xuống
+  cover b: ty .3@14G -1.3@36O -1.2@48 .2@62F 0@78S; r 0@14 -4@36O -3@48 0@62F
+  line cover>c: theo
+  text cover>l: sx .3@16F 1.12@44O 1@62S; step 8
+  pages b: sy .94@14G 1@34 1@60 .84@68O 1@86G; sx 1@60 1.03@68O 1@86G
+  all b: sy .88@16G 1.03@38O 1.02@48 .92@64F 1@82S; r 0@14 -4@36O -3@48 0@62F
+book-bookmark 1060 cover=0 pages=2 mark=1 dots*=3,4,5 | Dải đánh dấu thò dài xuống dưới gáy sách rồi rút gọn lại
+  mark t: sy .3@20F .34@28 1.35@48O .85@64S 1.05@78S 1@90; k 0@28 12@48O -9@64S 4@80S
+  cover b: sy .97@20G 1.01@46O 1@64S; ty .3@20G 0@46
+  pages c: ty 0@28 -.4@48O 0@66S
+  dots c: s 1@14 .3@28F 1.5@48O 1@66S; step 7
+book-open 1060 left=1 right=0 | Hai trang sách vỗ như cánh chim cất lên rồi xoè phẳng
+  left 9,15: r -2@14G 8@34O -2@54S 3@70S 0@86S; sx 1.02@14G .8@34O 1.02@54S .97@70S 1@86S
+  right 9,15: r 2@14G -8@34O 2@54S -3@70S 0@86S; sx 1.02@14G .8@34O 1.02@54S .97@70S 1@86S
+  all b: sx 1.03@14G .78@34O 1.03@54S .94@70S 1@86S; ty .3@14G -.6@34O 0@54S
+book-open-2 1000 left=1 right=0 | Sách gập lại gần kín rồi mở bung ra hai bên
+  left r: sx .12@28F .14@38 1.08@58O .98@74S 1@88S; k 0@10 -4@30 0@58O
+  right l: sx .12@28F .14@38 1.08@58O .98@74S 1@88S; k 0@10 4@30 0@58O
+  all c: sx .24@28F .26@38 1.04@58O .98@74S 1@88S
+book-open-3 1080 left=1 right=0 | Lật sang trang: trang phải khép vào gáy, trang trái hứng rồi lún
+  right 9,9: sx 1.03@12G .08@36F .08@44 1.05@64O 1@80S; k 0@12 -12@36F -10@44 0@64O
+  left 9,9: sx 1@34 .84@46O 1.03@64S 1@80S; k 0@34 6@46O 0@66S
+  all 9,9: k 3@14G -7@38O 5@58S -2@76S; sx 1.02@14G .86@38O 1.02@58S 1@76S
+book-open-4 1060 book=0,3 lines*=1,2 | Mắt đọc tới đâu dòng chữ hiện ra tới đó, trang phập phồng
+  lines l: sx 1@4 .05@16F .05@22 1.2@50O 1@68S; step 16
+  book b: sy .92@18G 1.03@44O .99@64S 1@80S
+book-open-5 1080 book=1,0 page=2 | Trang giữa bay qua trái rồi lật về bên phải
+  page 9,9: sx 1.08@12G -1.05@40S -1@50 1.06@76S 1@90S; k 0@12 -8@27S 0@40S 0@50 -8@64S 0@76S
+  book b: sy 1@34 .96@44O 1@56S 1@70 .96@80O 1@94S
+  all b: sx 1.03@14G .82@38O 1.03@62S 1@80S; sy .97@14 1.03@38 1@62
+bookmarked-book 1020 left=2 right=1 mark=0 | Dải đánh dấu lao xuống kẹp vào trang, trang phải lún xuống
+  mark t: sy .1@18F .1@26 1.7@46F .85@60O 1@76S
+  right 9,16: r 0@40 3.5@50O -1@66S 0@82S; sy 1@40 .95@50O 1@70S
+  left 9,16: r 0@44 -1.5@54O 0@76S
+  all b: r -2@18G 3@46F -1.5@62S 0@80S; sy 1.02@18 .94@48F 1.01@64O 1@82S
+bookmarked-book-2 1060 left=2 right=1 mark=0 | Trang trái khép vào ngó lại rồi mở ra, dải đánh dấu đu đưa
+  left 9,9: sx 1.03@14G .4@36O .46@48 1.04@66O 1@82S; k 0@14 6@36O 5@48 0@66O
+  right 9,9: sx 1@14 1.02@36 .97@66O 1@82S
+  mark t: k 0@20 -22@40S 18@58S -10@74S 4@88S; sy 1@20 1.3@40O 1@66S
+  all 9,9: k -2@14G 6@36O 4@48 -2@66O 0@84S; sx 1.02@14G .85@36O .88@48 1.02@66O 1@84S
+books 1080 top=0,1 mid=5,6 low=2,3,4 mark=7 | Cuốn giữa bị rút ra khỏi chồng rồi đẩy tọt vào, cuốn trên sụp theo
+  mid c: tx -.4@12G 3.2@36O 3@50 -.5@64F 0@80S
+  top b: ty 0@20 .5@38O .4@50 -.6@66O 0@82F; r 0@20 -3@38O -2@50 0@68S
+  low b: tx 0@60 -.3@68O 0@84S; sy 1@20 .97@38 1@66
+  mark t: k 0@58 14@70O -8@84S; sy 1@40 1.15@66O 1@86S
+  root 1.5,17: s .86@14G .86@62 1@82G
+books-2 1060 lean=2,3 red=0,4 blue=1,5 shelf=6 | Cuốn nghiêng đổ ập vào hàng sách, cả hàng xô nhau rồi dựng lại
+  @fill all=0,1
+  lean 15.8,15: r 8@18G -9@38F -6@50S 3@68S 0@84S
+  red 8.8,15.5: r 0@36 -7@47O 2@66S 0@82S; ty 0@36 0@60
+  blue 2.8,15.5: r 0@40 -5@52O 1.5@70S 0@86S; sx 1@40 .92@52O 1@70S
+  shelf c: ty 0@38 .4@48O 0@68S
+  all b: k -3@18G 6@40F 3@52S -2@70S 0@86S
+bus 1060 body=4 glass=5 lamps=0,1 mirrors=2,3 | Xe buýt nhún qua ổ gà, gương lắc, đèn pha nháy
+  body b: sy .92@14G 1.03@28O .95@42F 1.02@56O 1@70S; r 2@20 -2.5@36S 1@52S 0@66S
+  glass body>c: theo
+  lamps body>c: s 1@30 .4@38F 1.5@52O .7@64 1.2@76O 1@90S
+  mirrors body>c: ty 0@14 -.8@30O .9@45F -.4@60O 0@74S
+calculator 1100 body=0 screen=5 keys*=1,2,4,3,6 | Phím bấm lần lượt lún xuống, màn hình loé kết quả
+  keys c: s 1@6 .45@22F 1.25@40O 1@58S; step 9
+  screen l: sx 1@40 .3@52F .3@58 1.08@76O 1@92S
+  body c: sy 1@6 .98@24 1@50 1@72 1.02@80O 1@94S
+  all b: sy .93@14F 1@24O .93@34F 1@44O .93@54F 1.04@68O 1@86S
+calculator-2 1120 plus=0,1 times=2,3 minus=4 equal=5,6 | Bốn phép tính chạy nối đuôi: cộng xoay, trừ duỗi, nhân xoay, bằng tách
+  plus c: turn 90 8 34
+  minus c: sx 1@18 .3@32F 1.15@48O 1@64S
+  times c: r 0@32 -11@42G 97@60G 90@76S
+  equal c: sy 1@54 .5@66F 1.3@80O 1@94S; sx 1@54 .8@66F 1.05@80O 1@94S
+division 1020 bar=2 up=0 down=1 | Hai chấm đập vào vạch chia từ hai phía rồi dội ra
+  up c: ty -.4@16G 1.6@34F -.7@52O .2@70S 0@84S; sy 1@30 .8@36F 1.05@50O 1@66S
+  down c: ty .4@16G -1.6@34F .7@52O -.2@70S 0@84S; sy 1@30 .8@36F 1.05@50O 1@66S
+  bar c: sy 1.05@16 1@30 .5@38O 1.15@54O 1@72S; sx .94@16G 1@32 1.06@40O 1@62S
+dna 1100 one=0,2 two=1,3 rungs*=6,4,5 | Chuỗi xoắn tháo ra rồi vặn lại, các bậc nối bật lên lần lượt
+  one 9,9: r -12@20G 10@46S -4@66S 0@82S; s .92@20 1@46
+  two 9,9: r 12@20G -10@46S 4@66S 0@82S; s .92@20 1@46
+  rungs c: s 1@6 .1@20F .1@28 1.3@52O 1@70S; step 9
+draw-compass 1080 knob=0,4 left=1 right=3,2 arc=5 | Compa khép chân lại rồi mở rộng, thước cung kéo dài theo
+  left 9,4.7: r -12@20G 7@44O 5@58 -2@74S 0@88S
+  right 9,4.7: r 12@20G -7@44O -5@58 2@74S 0@88S
+  arc 9,4.7: sx .72@20G 1.14@44O 1.1@58 .97@74S 1@88S
+  knob c: r 0@20 -10@32 8@48 0@68
+draw-compass-2 1100 knob=0,3 legs=1,2 bar=4 pin=5 | Compa cắm một chân làm tâm, chân kia vạch một cung rồi quay về
+  root 3.5,16.2: r 4@14G -16@40S -13@50 5@72S 0@88S
+  pin c: tx -1.8@22G 1.8@44S 1.5@54 0@78S
+  bar c: sx 1@20 1.1@44O 1@70S
+equal-greater-than 980 chev=1 bar=0 | Dấu lớn lao sang phải khựng gấp, vạch bằng rướn dài theo
+  chev c: tx -1.6@20G 1.6@42F 1.2@54O 0@80G; sx .85@20G 1.06@42F 1@58O
+  bar l: sx .82@24G 1.1@48O 1.06@58 1@82G
+equal-less-than 1000 chev=1 bar=0 | Dấu bé khép miệng ngoạm một miếng, vạch bằng bên dưới nảy lên
+  chev l: sy 1.05@14G .35@32F .4@40 1.1@56O .97@72S 1@86S; tx .5@14 -.4@34 0@60
+  bar c: ty .3@14 -1.2@36O .5@54F 0@70S; sx 1@14 .8@36O 1.05@56O 1@74S
+equals 960 up=0 down=1 | Hai vạch trượt lệch ngược chiều rồi gióng thẳng bằng nhau
+  up c: tx .5@14G -2@34O -1.7@46 .4@64G 0@80S
+  down c: tx -.5@14G 2@34O 1.7@46 -.4@64G 0@80S
+flask 1080 body=1 liquid=0 rim=2 | Bình thí nghiệm được lắc xoáy, mực nước nghiêng ngược chiều
+  body 9,2: r 7@14G -11@32S 9@50S -5@68S 2@84S
+  rim body>c: theo
+  liquid body>c: r -10@16G 20@36S -16@54S 9@72S -3@88S; sx .95@16 .88@36 .92@54 1@80
+  all 9,2: r 7@14G -11@32S 9@50S -5@68S 2@84S
+graduation-cap 1060 board=0 base=2 tassel=1 | Mũ cử nhân được tung lên, nghiêng giữa không trung, tua rua bay theo
+  board b: ty .9@16G -1@40O 0@60F .4@68 0@84; r 2@16 -13@40O -9@50 0@62F
+  tassel 17,8: ty .9@16G -.4@40O 0@60F; r 0@20 -34@44O 16@66S -7@82S
+  base c: ty .9@16G -.3@40O 0@60F; sy .85@16G 1.02@34O 1@60 .85@68O 1@86G
+  all b: hop 1.8 16 58; r 0@16 -9@38O 0@58F
+greater-than 960 chev=0 | Dấu lớn co lại như lò xo rồi phóng nhọn sang phải
+  chev r: sx .62@24G .64@32 1.05@48F .96@62O 1@80S; sy 1.05@24G 1.05@32 .84@48F 1.03@62O 1@80S
+hand-book-open 1060 hand=0 book=1 spine=2 | Bàn tay đỡ sách nhấc lên, hai trang mở phập phồng
+  hand 16,16: r 2@14G -6@36O -4@50 1@70G 0@86S; ty .5@14G -.4@36O -.3@50 0@70G
+  book b: ty .5@14G -1@38O -.8@50 .2@70G 0@84S; sx .92@14G 1.03@38O .98@56S 1@74S; sy 1@14 1.04@38 1@60
+  spine book>t: sy 1@20 1.5@40O 1@64S
+less-than 980 chev=0 | Dấu bé há miệng to rồi ngoạm lại, đầu nhọn giật sang trái
+  chev l: sy .4@22F .45@30 1.05@46O .85@60S 1@78S; sx .96@22F 1@46 1.02@60S 1@78S
+math-function 1100 f=0,1 xa=2 xb=3 | Chữ f nghiêng mình rướn lên, biến x xoay hai nét bắt chéo vào chỗ
+  f b: k 5@16G -9@38O 3@58S 0@76S; sy .9@16G 1.03@38O 1@58S
+  xa c: r 0@28 -70@40F 8@60O 0@76S; s 1@28 .4@40F 1.1@60O 1@76S
+  xb c: r 0@36 70@48F -8@68O 0@84S; s 1@36 .4@48F 1.1@68O 1@84S
+microscope 1060 tube=4,0 arm=1 focus=2 base=3 | Ống kính hạ xuống sát mẫu vật để lấy nét rồi nâng lên
+  tube c: tx -.5@16G .8@38O .6@52 -.2@70G 0@86S; ty -.6@16G 1.2@38O .9@52 -.2@70G 0@86S
+  arm b: r -3@16G 5@38O 4@52 -1@70G 0@86S
+  focus c: r -16@20G 24@44O 14@56 -5@74S 0@90S
+  base b: sy 1@32 .94@42O 1@62G
+molecule 1100 core=7 a=1,4 b=3,6 c=2,5 lone=0 | Các nguyên tử co vào nhân rồi bật giãn liên kết lần lượt, hạt lẻ lượn quanh
+  a 8.9,9: s .72@16G 1.08@34O .97@52S 1@68S
+  b 8.9,9: s 1@8 .72@24G 1.08@42O .97@60S 1@76S
+  c 8.9,9: s 1@16 .72@32G 1.1@50O .97@68S 1@84S
+  core c: s 1.18@24G .92@42O 1.06@60S 1@80S
+  lone 9,9: r -14@18G 22@48S -6@68S 0@84S
+not-equal 980 bars=0,1 slash=2 | Vạch chéo chém qua hai vạch bằng, hai vạch giật lệch sang hai phía
+  slash c: draw 18 44
+  bars c: k 0@32 -16@44O 9@58S -4@72S 0@86S; sx 1@32 .92@44O 1@66S
+notebook 1040 cover=2 line=1 rings*=4,3,5 tab=0 | Bìa sổ lật hé quanh hàng gáy xoắn, từng vòng gáy nảy theo
+  cover l: sx 1.02@14G .72@36O .76@48 1.03@64F 1@80S; k 0@14 -5@36O -4@48 0@64F
+  line cover>l: theo
+  rings r: sx .8@16G 1.3@36O .9@56S 1@72S; step 7
+  tab c: tx 0@14 -1@36O -.8@48 .2@64F 0@80S; sy 1@14 .7@36O .75@48 1@64
+  all l: sx 1.02@14G .8@36O .83@48 1.03@64F 1@80S; k 0@14 -4@36O 0@64F
+notebook-bookmark 1000 cover=2 line=1 mark=0 | Dải đánh dấu tuột dài xuống trang rồi co lại, cuốn sổ gật theo
+  mark t: sy .5@16G 1.9@40O 1.75@52 .85@68F 1@84S; k 0@20 10@40O -6@60S 0@78S
+  cover b: r -1.5@16G 3@42O 2@54 -1@70S 0@86S
+  line cover>c: theo
+  all b: sy .93@16G 1.02@40O 1@60S; r -2@16G 4@42O 2.5@54 -1.5@70S 0@86S
+notebook-clock 1100 cover=1 line=0 rings*=3,2,4 clock=5 | Đồng hồ quay một vòng đếm giờ học, sổ gõ nhịp theo
+  clock c: turn 360 14 66
+  cover 2,16: r 1@14G -2.5@40O 1@62S 0@78S
+  line cover>c: theo
+  rings r: sx 1@14 1.25@34O 1@56S; step 9
+notepad 1040 sheet=0 pins*=1,2,3 label=4 | Ba lỗ ghim bật lên lần lượt, tờ giấy được dập thẳng lại
+  pins b: ty .8@14G -.7@32O .5@48F 0@64S; sy .7@14G 1.15@32O 1@48; step 8
+  sheet t: sy .94@16G 1@36 1@58 1.03@68O 1@86S
+  label c: sx .3@22F .3@32 1.15@52O 1@70S
+  all t: ty .8@14G -.2@34O .4@50F 0@70S; sy .94@14G 1@34 .93@52F 1.01@70O 1@86S
+paintbrush 1080 handle=0 tip=1 | Cọ miết một đường, lông cọ bẹt ra rồi nhấc lên
+  root 3,16.2: r 8@16G -12@42S -9@54 4@72G 0@88S; tx -.2@16G 1.4@42S 1.2@54 0@80G
+  tip 8,11: s 1@16 1.14@36O 1.1@54 .94@72S 1@88S
+palette-2 1100 plate=0 dots*=4,2,1,3 | Bảng màu nghiêng trên tay, các ô màu phồng ướt nối nhau
+  plate 13,15: r 5@16G -9@42S 4@64S 0@82S
+  dots plate>c: s 1@6 .3@20F 1.6@46O 1@66S; step 7
+  all 13,15: r 6@16G -11@42S 5@64S 0@82S
+pen-3 1080 pen=1 clip=0 | Bút ký một chữ ngoáy nhanh, kẹp bút lắc trễ
+  pen 3,15.7: tx .2@12G .8@24S .1@34S 1.5@46S .9@56S 2.1@66O 0@86G; r 6@12G -9@24S 7@34S -8@46S 5@56S -3@66S 0@84S
+  clip pen>12,5: r 0@14 9@30S -9@46S 7@60S 0@78S
+  all 3,15.7: tx .2@12G .8@24S .1@34S 1.5@46S .9@56S 2.1@66O 0@86G; r 6@12G -9@24S 7@34S -8@46S 5@56S -3@66S 0@84S
+pencil 1020 body=1 lead=2 eraser=0 | Cục tẩy đuôi bút bật ra rồi đóng tách vào, thân bút giật
+  root 3,16: s .88@16G .88@60 1@80G
+  eraser c: tx -.4@16G 1.8@36O 1.6@48 -.4@62F 0@76S; ty .4@16G -1.8@36O -1.6@48 .4@62F 0@76S; r 0@16 16@36O 12@48 0@62F
+  body c: tx 0@58 -.6@66O 0@84S; ty 0@58 .6@66O 0@84S
+  lead body>c: theo
+pencil-2 1060 wood=7 lead=0,1 cuts=2,3,4,5,6 | Ngòi chì bị gọt: đầu bút thụt xuống rồi nhú nhọn hoắt lên
+  wood b: sy .84@20G 1.03@44O .98@62S 1@78S
+  cuts wood>b: sy .75@20G 1.2@44O .95@62S 1@78S
+  lead 9,5.5: ty 2.2@20G 2.2@28 -.2@46O 0@64S; s .4@20G .4@28 1.25@46O 1@66S
+  all b: sy .82@20G .83@28 1.04@46O .98@64S 1@80S; sx 1.03@20G .97@46O 1@64S
+pendulum 1150 bar=1 left=0,4 mid=2,3 right=5,6 | Quả trái nhấc lên gõ vào, quả phải văng ra rồi gõ trả lại
+  root 9,1: s .84@16G .84@82 1@97G
+  left 3.7,5.7: r 22@22G 0@38F 0@68 11@80O 0@93F
+  right 14.3,5.7: r 0@38 -18@53O 0@68F 0@93
+  mid 9,5.7: r 0@38 -3@42O 0@50S 0@68 3@72O 0@80S
+planet 1100 ball=0 ring=1 spots=2,3 | Vành đai chao nghiêng quanh hành tinh, các hố trôi ngang như đang tự quay
+  ring c: r -12@18G 20@44S -9@64S 3@80S
+  ball c: r -8@18G 6@46S 0@66S; s .95@18G 1.02@46S 1@66
+  spots ball>c: tx 1.4@18G -2@46S .6@66S 0@82S
+reading 1100 head=1 book=0 spine=2 | Đầu đưa trái sang phải đọc từng dòng, sách lật khẽ
+  head 9,8: tx -1.3@18G 1.4@40S -.9@58S .4@74S 0@88S; r -12@18G 12@40S -7@58S 0@78S
+  book b: sy .93@18G 1.04@40O .98@58S 1@74S; k 0@18 4@40S -2@60S 0@78S
+  spine book>c: theo
+ruler 1040 body=4 ticks*=0,1,2 hole=3 | Từng vạch đo dài ra dọc theo mép thước như đang đo
+  ticks c: s 1@4 .2@16F .2@22 1.4@44O 1@62S; step 11
+  body c: r 3@16G -5@40O 2@60S 0@78S
+  hole body>c: s 1@50 .5@60 1.4@74O 1@90S
+  all c: r 4@16G -8@40O 4@60S 0@78S; s .95@16G 1@40
+ruler-pen 1040 ruler=0,1,2,3 pen=4,5 | Thước và bút xoè chéo ra rồi gõ cạch vào nhau
+  ruler c: r 9@22G -7@42F 3@58S 0@74S
+  pen c: r -9@22G 7@42F -3@58S 0@74S
+  all c: s .94@22G 1.02@42F 1@60S; r -6@22G 4@42F -2@58S 0@74S
+ruler-pen-2 1060 ruler=0 ticks*=4,5,3 pen=1,2 | Bút chì trượt dọc theo thước đánh dấu từng vạch
+  pen c: ty 1@16G -1.2@40O -.6@50 .8@64G 0@80S; tx 0@16 -.6@40O 0@64; r 0@16 -5@40O 3@64S 0@80S
+  ticks l: sx 1@8 .2@20F 1.45@42O 1@60S; step 9
+  ruler b: sy .96@16G 1.01@40O 1@60S
+ruler-triangle 1060 body=4 lt*=2,3 bt*=0,1 | Ê ke bập bênh trên góc vuông rồi áp phẳng, vạch chia bật ra
+  body 2.5,15.8: r 1@12G -9@34O -6@46 0@60F -1.5@70O 0@82S
+  lt body>l: sx 1@20 .2@36F 1.5@64O 1@82S; step 7
+  bt body>b: sy 1@20 .2@42F 1.5@70O 1@86S; step 7
+  all 2.5,15.8: r 1@12G -9@34O -6@46 0@60F -1.5@70O 0@82S
+school 1100 flag=0 roof=8 tower=7,9 wings=6 door=1 wins*=2,3,5,4 | Cờ trường phần phật trong gió, chuông reo cửa mở, đèn lớp sáng
+  flag 9,4: k -12@16G 22@34S -16@52S 9@70S -3@86S; sx .8@16G 1.15@34S .9@52S 1.05@70S 1@86S
+  roof c: ty .3@16G -.4@36O 0@54F
+  tower b: sy .96@16G 1.03@36O 1@54F
+  wings b: sy .94@20G 1.03@42O 1@62S
+  door b: sy 1@20 1.5@44O 1@68S
+  wins c: s 1@12 .3@28F 1.4@50O 1@68S; step 5
+scroll 1080 top=0 sheet=1,2 foot=3 | Cuộn giấy cuốn ngược lên rồi thả rơi xổ hết xuống
+  sheet t: sy 1.02@10G .5@32G .52@42 1.02@60F .98@70O 1@84S
+  foot c: ty .2@10G -7@32G -6.8@42 .3@60F -.3@70O 0@84S; r 0@10 -5@32 0@60F
+  top l: r 0@20 -12@32 0@44 6@62O 0@82S
+  all t: sy 1.02@10G .5@32G .52@42 1.03@60F .97@70O 1@84S
+scroll-text 1080 sheet=0,1,2 lines*=3,4 | Chữ chạy hiện ra từng dòng, tờ cuộn uốn mình
+  sheet 9,16: k 3@18G -7@42S 3@62S -1@78S
+  lines sheet>l: sx 1@6 .05@20F .05@26 1.15@52O 1@72S; step 14
+  all 9,16: k 4@18G -8@42S 4@62S -1@78S; sy .94@18G 1.02@42 1@62
+student 1080 cap=2 tassel=0 head=3 body=1 | Sinh viên nhấc mũ cử nhân chào, đầu cúi rồi đội mũ lại
+  cap 5,6: r -2@14G -17@36O -14@52 2@68F 0@82S; ty .8@14G -.6@36O -.4@52 .4@68F 0@82S
+  tassel cap>16,5: r 8@16 24@38O -14@58S 8@74S 0@88S
+  head 9,14: ty .4@14G .8@36O .8@52 .9@68F 0@84S; r 0@14 6@36O 5@52 0@68F
+  body b: sy .94@14G .9@36O .9@52 .85@70O 1@88G
+telescope 1100 tube=0,1,2,3,4 hub=7 legs=5,6 | Ống kính thiên văn ngước lên lia theo sao rồi hạ về
+  tube 9,10: r 7@16G -15@42S -11@56 4@76G 0@92S
+  hub 9,10: r -20@42S -15@56 0@80G; s 1@16 1.15@42O 1@66S
+  legs 9,10: sy 1@16 .93@42O .95@56 1@80G

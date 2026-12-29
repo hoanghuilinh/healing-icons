@@ -1,0 +1,717 @@
+atm-machine 1040 slot=3 note=0,1,2 | Khe máy nhả tờ tiền ra từng nấc, tới nấc cuối thì giật nhẹ
+  note t: sy .28@20G .28@26 .62@38O .6@46 1.06@62P 1@78S
+  slot c: ty 0@26 .4@32O 0@40 .5@54O 0@72G; sx 1@26 1.04@32O 1@44 1.05@54O 1@74G
+  all t: sy .7@22G .7@28 .87@40O .85@48 1.05@64P 1@80S
+balance-2 1100 beam=0 left=2 right=3 base=1 | Đòn cân nghiêng qua nghiêng lại với hai quả nặng rồi trả về thăng bằng
+  beam 9,7.8: r 4@12G -13@32S 9@52S -5@70S 2@86S
+  left beam>b: theo
+  right beam>b: theo
+  base b: sy 1@20 .94@34O 1@54S .97@66 1@82S
+balance-off 1040 beam=0 heavy=2 light=3 base=1 | Quả nhỏ nhảy lên giậm xuống, quả nặng bị hất nảy một cái rồi lại trĩu
+  beam 9,7.8: r -2@16G -2@38 9@48F -4@66G 0@82S
+  heavy beam>b: ty 0@44 -1@56O 0@68F
+  light beam>b: ty .3@14G -1.6@28O 0@42F .2@60 0@80
+  base b: sy 1@42 .9@49O 1@72G
+balance-off-2 1100 beam=0 heavy=2 light=3 base=1 | Quả nặng lăn vào giữa cho đòn cân ngang ra, rồi tuột về chỗ và sập xuống
+  beam 9,7.8: r 0@10 -9@38G -10@50 2.5@66F -1@80S 0@92
+  heavy beam>b: tx .2@12G -2.6@38G -2.6@48 .3@64F 0@80S
+  light beam>b: ty 0@62 -.8@72O 0@84F
+  base b: sy 1@63 .88@69O 1@90G
+bank-statement 1080 page=0 roof=5 cols*=4,3 base=1 line=2 | Cột ngân hàng dựng lên, mái đậy xuống, dòng sao kê viết ra sau cùng
+  page c: s 1@50 .97@57O 1@76G
+  roof b: ty 0@6 -1.6@24O -1.5@36 .5@52F 0@68S
+  cols b: sy 1@4 0@18F 1.1@38O 1@52S; step 7
+  base c: sx .7@18G 1.06@38O 1@54S; ty 0@50 .3@57O 0@74G
+  line l: draw 24 82
+  @fill mat=0,1
+  mat b: sy .8@20G 1.05@40O .96@56F 1@76S; sx 1.05@20G .97@40O 1.03@56F 1@76S
+banking-mobile 1000 phone=0,1 sign=2,3,4 | Đồng tiền rơi từ trên màn hình xuống giữa máy, điện thoại rung lên báo có
+  sign c: ty 0@8 -2.6@22G .6@42F 0@58S; sy 1@8 .3@22G 1.1@40F 1@58S; op 0@20F 0@23 1@30O
+  phone b: r 0@40 -5@47O 5@56S -3.5@65S 2@75S 0@86S; sy 1@38 .97@44O 1@56
+  all b: r 0@24 -7@34O 7@46S -5@58S 3@70S 0@84S; sy .94@20G 1@32
+bitcoin 1000 body=0,1,2,3,4 | Đồng bitcoin được tung lên, lật một vòng rồi đáp gọn
+  body c: hop 1.6 16 60; flip 14 62
+bitcoin-2 980 stem=4 top=2 low=3 ticks=0,1 | Hai bụng chữ B phồng lần lượt, hai chân nhú dài ra như vừa nạp đầy
+  stem c: sy .94@16G 1.04@38O 1@58S
+  top 5,5: sx .72@18G 1.12@36O 1@56S
+  low 5,10: sx .8@26G .8@32 1.13@50O 1@70S
+  ticks 9,9: sy .84@24G .84@38 1.05@56O 1@76S
+  all b: sy .88@16G 1.06@34O .97@52S 1@72S; sx 1.04@16G .96@34O 1.04@52S 1@72S
+circle-bitcoin 1040 ring=5 sign=0,1,2,3,4 | Ký hiệu bitcoin lao vào vòng như dập khuôn tiền, vành nén rồi nở
+  sign c: s .55@20G .55@26 1.14@42P 1@60S; r 34@20G 34@26 -8@42P 0@60S
+  ring c: s 1.02@22G .92@44O 1.02@62S 1@80S
+  all c: s .84@22G 1.04@42P 1@62S; r 16@22G -5@42P 0@62S
+circle-coin-plus 980 ring=0 gem=1 plus=2,3 | Dấu cộng xoay vào góc, viên xu ở giữa giật mình quay một góc vuông
+  plus c: s .25@20G 1.18@44O 1@62S; r -90@20G 0@44O
+  gem c: turn 90 34 64; s 1@34 .84@44 1@66S
+  ring c: r 0@36 7@50O -2@70S 0@84S
+circle-dollar 1000 ring=0 sign=1,2,3 | Đồng xu đô la bị búng, lật một vòng quanh trục đứng rồi đứng yên
+  root c: s .95@14G 1@80S
+  ring c: flip 14 68
+  sign c: flip 14 68
+  all c: flip 14 68
+circle-percentage 1000 ring=0 slash=3 dots=1,2 | Hai chấm đuổi nhau nửa vòng đổi chỗ, vạch chéo rút lại nhường đường
+  dots 9,9: turn 180 16 60
+  slash c: s .5@30G .5@42 1.1@60O 1@78S
+  ring c: s 1@50 .96@60O 1@80G
+  all c: turn 180 16 64
+circle-signal 1040 ring=0 dot=3 low=1 high=2 | Chấm phát tín hiệu, hai vòng sóng lan ra lần lượt chạm vào vành
+  dot c: s .6@14G 1.4@26O 1@44S
+  low 9,11.5: s 1@6 .2@18F .2@24 1.12@42O 1@60S; op 1@6 0@18 0@24 1@32
+  high 9,11.5: s 1@6 .3@18F .3@36 1.1@56O 1@74S; op 1@6 0@18 0@36 1@44
+  ring c: s 1@50 1.035@60O 1@80S
+  all c: s .82@18G 1.03@34O .9@50S 1.03@66O 1@84S
+clock-coins 1080 clock=4 hands=3 coins*=2,0,1 | Kim quay một vòng, từng đồng xu rơi chồng lên nhau theo thời gian
+  clock c: r -8@16G 5@60 0@78S
+  hands 6.7,6.8: turn 360 14 58
+  coins c: ty 0@6 -2@18G 0@46F .35@54O 0@72S; op 1@6 0@18F 0@22 1@32; step 10
+coins 1080 top=0,1,2,3,4 low=5,6,7,8,9 | Chồng xu trên được nhấc trượt sang rồi thả xuống, chồng dưới lún kêu cạch
+  top b: ty .2@12G -1.5@32O -1.4@42 .5@56F 0@74S; r 0@12 -8@32O -6@42 0@56F
+  low b: sy 1@52 .84@60O 1.03@76S 1@90S; sx 1@52 1.05@60O 1@80S
+  all b: hop 1.4 18 54
+conference-room 1080 table=0 left*=2,1,3 right*=5,4,6 | Từng cặp ghế kéo sát vào bàn họp, bàn khẽ nén khi đủ người
+  left c: tx 0@4 -.7@16G 1.2@36O 1.1@58 0@80G; s .8@16G 1.1@36O 1@60; step 8
+  right c: tx 0@4 .7@16G -1.2@36O -1.1@58 0@80G; s .8@16G 1.1@36O 1@60; step 8
+  table c: sx 1@30 .9@50O .92@64 1@86S; sy 1@30 1.03@50O 1@80S
+copyright 1000 ring=0 mark=1 | Chữ C xoay tròn một vòng trong vành như con dấu vặn chặt
+  mark c: turn 360 18 64
+  ring c: s 1@16 .95@30G 1.02@66 1@84S
+  all c: turn 360 18 66
+decision-process 1120 start=3 up=1 choice=5 down=2 end=4 back=0 | Việc đi từ ô đầu qua đường nối tới hình thoi, hình thoi nảy rồi trả kết quả về ô cuối
+  start c: s .86@10G 1.14@22O 1@38S
+  up 9,4: draw 8 40
+  choice c: s 1@30 .8@38G 1.18@50P 1@66S
+  down 9,14: draw 24 68
+  end c: s 1@56 .88@62G 1.16@74P 1@90S
+  back c: sy 1@70 .7@80O 1@96S
+desk-name-plate 1060 plate=0 text*=3,4 post=2 base=1 | Tấm bảng tên xoay một vòng quanh trụ, chữ hiện lại khi quay về đúng mặt
+  plate c: flip 12 60
+  text l: sx 1@8 0@24F 0@56 1.08@74O 1@88S; step 8
+  post b: sy .94@12G 1.03@60 1@76S
+  base c: sx .92@14G 1.08@60O 1@80S
+  all b: flip 12 62
+ethereum 1040 top=1,2 low=0 | Hai nửa tinh thể tách ra, nửa dưới lệch rồi hút lại đánh cạch
+  root c: sx 1@58 1.05@64O 1@84S
+  top b: ty .3@14G -1.2@34O -1.1@48 .3@60F 0@78S
+  low t: ty -.3@14G 1.2@34O 1.1@48 -.3@60F 0@78S; sx 1@14 .72@34G .72@48 1@60F
+gas-pump 1100 pump=2 level=4 ground=3 hose=0 nozzle=1 | Vòi giật khỏi giá bơm, mức xăng trong trụ dâng dần tới vạch
+  level c: ty 0@6 3@20G 3@28 -.3@66G 0@80S
+  nozzle b: ty 0@14 -.9@26O -.9@58 .2@70F 0@84S; r 0@14 9@26O 5@34S 9@42S 5@50S 8@58S 0@70F
+  hose b: k 0@14 -5@26O -3@38S -5@50S 0@70F
+  pump b: sy 1@20 .97@32S 1.02@46S .98@58S 1@74S
+  ground c: sx 1@66 1.04@74O 1@90S
+gavel 1020 head=1,2,3,4,5 block=0 | Búa toà vung cao, gõ mạnh rồi gõ nhắc thêm một tiếng
+  head 14.9,14.8: r 22@24G -5@36F 11@50O -4@62F 0@80S
+  block c: ty 0@34 .8@40O 0@52G .5@66O 0@84G; sx 1@34 1.12@40O 1@52G 1.06@66O 1@84G
+globe 1060 ring=2 lat=0 lon=1 | Quả cầu quay lật cả hai trục, kinh tuyến khép mở, vĩ tuyến đảo theo
+  lon c: sx .1@24G -1@48S -.1@66S 1@88S
+  lat c: sy 1@10 .1@34G -1@58S .1@78 1@94S
+  ring c: r -4@16G 4@52S 0@80S
+  all c: r -14@20G 16@52S -5@72S 0@88S
+  @fill all=0,1
+globe-2 1000 ring=2 lon=0 equator=1 | Trái đất tự quay nhanh, kinh tuyến khép lại rồi nở ra hai lượt
+  lon c: sx 1.25@14G 0@32F 1.15@50O 0@64F 1.1@82O 1@94S
+  equator c: sx .92@14G 1@50O
+  ring c: s .97@14G 1.02@50O 1@72S
+  all c: r -22@18G 26@44O -10@64S 3@80S
+  @fill all=0,1
+globe-3 1060 ring=3 lon=0 north=1 south=2 | Hai vĩ tuyến tách về hai cực, kinh tuyến phồng ra như địa cầu được bơm căng
+  north c: ty 1.5@20G -.9@44O 0@66S; sx 1.04@20G .8@44O 1@66S
+  south c: ty -1.5@20G .9@44O 0@66S; sx 1.04@20G .8@44O 1@66S
+  lon c: sx .3@20G 1.22@44O 1@68S
+  ring c: s 1@22 1.02@44O 1@66S
+  all c: s .87@20G 1.04@44O .99@62S 1@78S
+  @fill all=0,1
+globe-lock 1000 ring=4 lat=0 lon=3 lock=1 shackle=2 | Càng khoá nhấc lên rồi sập xuống, địa cầu đang quay bị khựng lại
+  lon c: sx .2@22G -.8@42S 1@52F
+  lat c: r -6@24G 8@50F 0@66S
+  ring c: r -5@24G 5@50F -1@64S 0@78
+  shackle b: ty .2@12G -1.4@28O -1.3@42 .4@52F 0@68S
+  lock b: sy 1@50 .84@57O 1@76G; sx 1@50 1.06@57O 1@76G
+globe-pointer 1020 ring=0 lat=2 lon=3 pointer=1 | Con trỏ lao tới bấm vào quả cầu, cầu lún rồi quay một nhịp
+  pointer c: tx .8@20G -1.6@36F -1.2@46 0@68G; ty .8@20G -1.6@36F -1.2@46 0@68G; s 1@34 .85@40O 1@60S
+  ring c: s 1@36 .93@42O 1.02@60S 1@78S
+  lat c: s 1@36 .93@42O 1.02@60S 1@78S
+  lon c: sx 1@36 .15@52O -.95@68S 1@92S
+globe-search 1080 ring=0 lat=1 lon=2 glass=3,4 | Kính lúp đảo một vòng trên quả cầu, kinh tuyến xoay theo chỗ kính lướt
+  glass c: tx 0@6 -2.4@26G -3.2@42S -1@60S 0@78S; ty 0@6 .4@26G -2@42S -2.4@58S 0@78S
+  lon c: sx .5@30S 1.15@50S .9@66 1@82S
+  lat c: sy 1.2@30S .6@50S 1.1@68S 1@84S
+  ring c: r 0@14 -4@34 3@58S 0@80S
+go-global 1000 globe=0 lon=1 equator=4 arrow=2,3 | Mũi tên lùi rồi phóng chéo vào địa cầu, quả cầu bị đẩy quay tít
+  arrow c: tx -.5@20G 2@38F 1.6@50O 0@74G; ty .5@20G -2@38F -1.6@50O 0@74G
+  globe c: s 1@36 .93@42O 1@62S
+  lon c: sx 1@36 -.1@48O -1@60S .1@74S 1@90S
+  equator c: r 0@36 -16@46O 8@64S -3@80S
+goal-flag 1060 stairs=0 flag=1 | Từng bậc thang vẽ lên tới đỉnh, lá cờ bung ra phất hai nhịp
+  stairs bl: undraw 18 56
+  flag r: sx 1@4 0@20F 0@46 1.12@64O .96@78S 1@92S; k 0@46 -8@64 6@78S 0@92S
+  all b: sy .84@20G 1.03@46O 1@64S; sx 1.03@20G 1@46
+greek-temple 1100 roof=1,6 cols*=3,2,4,5 base=0 | Mái đền nhấc lên, bốn cột dựng dậy từ trái sang phải, mái đậy lại
+  roof b: ty .3@8 -1.4@26O -1.3@56 .4@70F 0@86S
+  cols b: sy 1@4 .15@18F 1.1@50O 1@64S; step 7
+  base c: sx 1@66 1.05@74O 1@92G; ty 0@68 .3@74O 0@92G
+  all b: sy .82@18G 1.06@44O 1@60 .93@72F 1@90S
+greek-temple-2 1100 roof=2,7 cols*=4,3,5,6 floor=1 base=0 | Động đất làm hàng cột ngả nghiêng, mái đền trượt qua lại mà vẫn đứng vững
+  roof b: tx .8@16G -1.2@34S .9@52S -.5@70S .2@86S; r 1.5@16 -3@34S 2@52S 0@72S
+  cols b: k -8@20G 12@36S -9@54S 5@72S -2@88S; step 2
+  floor c: tx -.3@14 .4@32S -.3@50S 0@70S
+  base c: tx .3@12 -.4@28S .3@46S 0@66S
+  all b: k -4@16G 7@34S -5@52S 3@70S -1@86S
+hand-holding-coin 1040 coin=0,1 hand=2,3 cuff=4 | Bàn tay nhún rồi tung đồng xu, xu lật mặt giữa không trung và rơi vào lòng tay
+  coin c: ty 1.1@18G -1.2@38O 1.2@58F 0@78S; flip 18 58
+  hand l: ty .5@18G -.4@30O 0@44 .8@64O 0@84S; r 2@18G -5@30O 0@46 3@64O 0@84S
+  cuff hand>c: theo
+hand-holding-coin-2 1000 finger=3 hand=2 coin=0,1 | Ngón tay miết cho đồng xu lăn trong lòng bàn tay rồi giữ chặt
+  coin c: turn -360 16 60; tx .5@16G -.4@44 0@66S
+  finger bl: r 4@16G -6@36O 0@62S
+  hand l: sx .96@18G 1.03@40O 1@64S
+hand-holding-money 1080 bill=7,3-6 palm=0,1 cuff=2 | Tờ tiền chao như lá rụng xuống lòng bàn tay, tay lún đỡ lấy
+  bill c: ty 0@6 -1.4@22O -.8@36S -.3@48S .8@60F 0@80S; r 7@22G -8@36S 6@48S 0@60S; tx .6@22 -.7@36S .4@48S 0@60S
+  palm l: r 0@56 4@66O 0@86S; ty 0@56 .4@66O 0@86S
+  cuff palm>c: theo
+hand-holding-money-2 1060 bill=4,3 palm=0,1 cuff=2 | Tờ tiền phất phơ như bị gió thổi, bàn tay nhấc lên giữ lại
+  bill bl: k 6@16G -14@36S 10@54S -5@70S 2@86S; sy .94@16 1.06@36S .98@54S 1@74S
+  palm l: r 2@18G -6@42O -4@56 0@78S
+  cuff palm>c: theo
+handshake 1080 hands=1,2,3,0 left=4 right=5 | Hai bàn tay siết lại rồi lắc lên xuống ba nhịp, nhịp sau nhẹ hơn
+  hands c: ty -.6@12G 1.5@26S -1.3@42S 1@57S -.6@71S .3@85S; sx .97@12G .97@57 1@80
+  left c: ty 0@14 .6@30S -.5@46S .4@61S 0@80S
+  right c: ty 0@14 .6@30S -.5@46S .4@61S 0@80S
+  all c: ty -.6@12G 1.5@26S -1.3@42S 1@57S -.6@71S .3@85S
+handshake-2 1060 fist=2 fingers=4,5,6 back=1,0 arm=3 | Hai tay nắm kiểu vật tay, giằng sang một bên rồi bật lại siết chặt
+  root 9,16.5: r -6@16G 15@38O 12@50 -7@68G 2@84S
+  fingers c: s 1@28 .9@38O .92@50 1.04@66O 1@84S
+  fist c: s 1@28 .96@38O 1@60S
+instant-money 960 bill=3,0,1 lines*=2,4 | Tờ tiền dồn lại phía sau rồi vọt sang phải, hai vệt gió kéo dài theo
+  bill r: sx .97@14 .8@24G .8@28 1.03@42P 1@60S; k 0@24 -7@38F 3@52O 0@68S
+  lines r: tx 0@24 1.2@30 0@48F; sx 1@8 .15@22F .15@30 1.12@48O 1@66S; step 6
+investment 1080 coin=0,1 stem=2 leftleaf=3 rightleaf=4 | Hai lá xoè dần từ gốc cây, đẩy đồng xu lớn lên như đơm hoa
+  leftleaf 9,15: s .3@20G 1.1@44O 1@60S; r 26@20G -7@44O 0@62S
+  rightleaf 9,15: s .3@20G .3@26 1.1@50O 1@66S; r -26@20G -26@26 7@50O 0@68S
+  stem b: sy .4@20G 1.05@46O 1@62S
+  coin b: ty 2.4@20G 2.4@34 -.8@58P 0@78S; s .5@20G .5@34 1.08@58P 1@78S
+investment-2 1120 plant=0 leaf=1 topcoin=2 lowcoin=3 sides=4,5 | Các đồng xu dồn lại làm gốc, mầm cây từ đó vươn lên rồi bung lá
+  sides c: sx .78@18G 1.03@34O 1@50S
+  lowcoin b: sy .82@18G 1.04@34O 1@50S
+  topcoin b: ty 0@8 1@18G -.4@34O 0@50S
+  plant 9,11: sy .35@18G .35@24 1.08@50O 1@68S; sx .5@18G .5@24 1.05@54O 1@70S
+  leaf 9,11: s .2@18G .2@34 1.14@60P 1@78S; r -30@18G -30@34 6@60O 0@78S
+investment-3 1100 bill=5,0,1,4 stem=2 leaf=3 | Cành cây đung đưa nâng tờ tiền như bông hoa, chiếc lá quạt theo nhịp
+  bill 9,17: r -8@16G 11@36S -7@55S 3@73S -1@88S
+  stem bill>b: theo
+  leaf bl: r 14@18G -22@38S 13@57S -6@75S 1@90S; s .9@18 1.05@38S 1@75S
+judge 1060 head=0 body=1 desk=2,3,4 | Quan toà rướn người nhìn xuống dưới bàn, gật một cái rồi ngồi thẳng lại
+  head 9,8: ty -.4@16G 1.2@38O 1@52 0@72G; r -4@16G 12@38O 9@52 -2@72G 0@86S
+  body b: sy 1.06@16G .84@38O .88@52 1.02@72G 1@86S; sx .98@16 1.06@38O 1.04@52 1@72G
+  desk b: ty 0@36 .3@44O 0@66G
+judgement-negative 1060 head=0 body=1 desk=2,3,4 one=6 two=5 | Hai nét gạch chéo chém lần lượt, vị quan lắc đầu bác đơn
+  one c: draw 14 36
+  two c: draw 22 54
+  head 9,8: r 5@14 -13@38O 11@54S -6@69S 2@83S; tx .2@14 -.8@38O .7@54S -.3@69S 0@83S
+  body b: k 2@20 -4@42S 3@58S 0@76S
+  desk b: ty 0@30 .4@36O 0@48G .3@54O 0@72G
+judgement-positive 1020 head=0 body=1 desk=2,3,4 check=5 | Vị quan gật đầu mạnh, dấu duyệt được kéo một nét dưới bàn
+  head c: ty -.6@16G 1.4@34F .3@50O .7@62S 0@78S
+  body b: sy 1.04@16G .82@38O 1.03@54O 1@74S; sx .98@16G 1.07@38O 1@58
+  check c: draw 30 62
+  desk b: sy 1@48 .96@56O 1@76G
+lectern 1000 mic=0 desk=1 post=3 base=2 | Micro bị gõ thử hai cái bật lắc, mặt bục rung theo
+  mic 12.3,5.5: r -14@14O 16@28S -20@42O 13@56S -6@70S 2@84S
+  desk 9,17: r 1@16 -3@30O 1@42 -4@50O 2@66S 0@82S
+  post desk>c: theo
+  base c: sx 1@28 1.06@50O 1@74S
+  all b: r 3@14G -6@28O 3@42S -7@56O 3@72S 0@86S
+lectern-2 1000 desk=0 post=2 base=1 | Mặt bục hạ thấp rồi được đẩy cao lên cho vừa người nói
+  desk c: ty 2.4@24G 2.2@34 -.8@56O 0@74S; sx 1.03@24 .98@56O 1@74S
+  post b: sy .5@24G .54@34 1.14@56O 1@74S
+  base c: sx 1.06@24G .97@56O 1@74S
+  all b: sy .76@24G .79@34 1.05@56O 1@74S
+lightbulb 1020 bulb=1 ring=0 | Bóng đèn được vặn từng nấc vào đui rồi khớp chặt
+  bulb b: ty -.6@12G -.6@20 .4@58F 0@74S; sx .74@20G 1.03@32O .78@44G 1.05@58O 1@76S
+  ring bulb>c: ty 0@12 .5@36 0@62S; r -10@20G 8@32O -8@44G 6@58O 0@74S
+  all b: ty -.6@12G .4@58F 0@74S; sx .74@20G 1.03@32O .78@44G 1.05@58O 1@76S
+lightbulb-2 1060 bulb=2 wire=0,1 ring=3 | Dây tóc chập chờn hai lần rồi loé sáng căng phồng cả bóng
+  wire b: s .55@12G .9@20O .5@30F .75@38O .45@46F 1.3@58P 1@78S; op .3@12 1@20 .25@30 .8@38 .2@46 1@54
+  bulb 9,16.5: s 1@46 .96@50 1.05@62O 1@82S
+  ring c: sx 1@50 1.12@62O 1@80S
+  all b: r -5@12O 4@22S -4@32S 3@42S 0@48; s 1@46 .93@50G 1.06@64O 1@84S
+  @fill-duo bulb=0 ring=1
+lightbulb-3 1080 bulb=5 cap=6 rays*=4,3,0,1,2 | Bóng đèn hít vào rồi sáng bừng, năm tia bắn ra lần lượt từ trái sang phải
+  bulb b: s .9@18G 1.05@36O 1@58S
+  cap c: sx .9@18G 1.1@36O 1@58S
+  rays 9,8.5: s 1@4 .72@16G .72@24 1.05@44O 1@62S; op 1@4 0@16 0@24 1@34; step 6
+lightbulb-sparkle 1000 bolt=2 bulb=1 ring=0 | Tia sét phóng từ đỉnh bóng xuống, cả bóng giật nảy vì có điện
+  bolt c: ty -2.2@20G .6@36F 0@54S; s .5@20G 1.25@36F 1@56S; op .1@20 1@30
+  bulb b: s 1@34 1.06@42O 1@62S; r 0@34 -5@42O 4@51S -2@61S 0@73S
+  ring bulb>c: theo
+  all b: sy 1.04@18G .86@36F 1.06@48O 1@66S; r 0@36 -7@45O 5@56S -2@67S 0@80S
+marketing-target 1020 outer=3 inner=2 pointer=0,1 | Con trỏ phóng trúng tâm, hai vòng bia dội ra trong rồi tới ngoài
+  pointer 9,9: s 1.18@20G .82@38F 1.03@56O 1@74S; r 0@38 7@46O -5@56S 2@68S 0@80S
+  inner c: s 1@36 .8@43O 1.12@58O 1@76S
+  outer c: s 1@42 .94@49O 1.04@64O 1@82S
+money 1000 bill=5 mark=0 corners=1,2,3,4 | Tờ tiền được kéo căng ngang để soi, chùng xuống rồi giật phẳng
+  bill c: sx .9@18G 1.05@40O .98@58S 1@74S; sy 1.08@18G .9@40O 1.03@58S 1@74S
+  all c: sx .88@18G 1.05@40O .98@58S 1@74S; sy 1.1@18G .86@40O 1.04@58S 1@74S
+  corners bill>c: theo
+  corners bill>c: theo
+  mark bill>c: s .94@18G 1.12@40O 1@62S
+money-bill 1040 bill=1 mark=0 dots=2,3 | Tờ tiền uốn lượn như lá cờ trước gió, ba điểm giữa trôi theo sóng
+  bill c: k 6@16G -11@34S 8@52S -4@70S 1@86S; sy .94@16 1.04@34S .97@52S 1@74S
+  mark c: ty .5@16G -1.1@36S .8@54S -.3@72S; r -10@16 14@36S -8@54S 0@74S
+  dots c: ty -.5@18G 1@38S -.7@56S .3@74S 0@88
+money-bill-coin 1060 bill=2,0,1 coins*=5,3,4 | Ba đồng xu rơi xếp vào góc tờ tiền, tờ tiền võng xuống từng nhịp
+  coins c: ty 0@4 -2.4@16G 0@40F .3@47O 0@64S; op 1@4 0@14F 0@18 1@27; step 11
+  bill r: r 0@36 2@44O 0@52G 2.5@58O 0@66G 3@72O 0@90G
+  all c: s .9@18G .96@30O .92@40F 1@52O .95@62F 1.03@72O 1@88S
+money-bills 1040 back=0 front=6,1,2,3,4,5 | Tờ trước bị rút tụt xuống, tờ sau nhô lên rồi cả xấp vỗ phẳng
+  front b: sy 1@8 .8@34G .82@46 1.02@60F 1@78S; sx 1@8 .97@34G 1@60F
+  back c: ty 0@10 -.6@36O -.5@46 .8@60F 0@78S; sx 1@10 1.18@36O 1.15@46 .96@60F 1@78S
+  all b: sy .86@30G .88@44 1.04@60P 1@80S
+money-bills-2 1040 back=4 front=1,0,2,3 | Tờ tiền trên cùng được lật sang tờ kế như đang đếm tiền
+  front t: sy 1.04@12G .1@32F .1@36 1.05@58O 1@76S; k 0@12 -9@32F 7@36 0@58O
+  back c: ty 0@14 .7@32G -.4@54O 0@72S; sx 1@14 1.2@32G 1@58O
+  all t: sy 1.03@12G .72@34F 1.05@58O 1@76S
+money-bills-dollar 1060 back=0 front=5,1,2,3,4 sign=6,7,8 | Ký hiệu đô la được đóng dấu xuống tờ tiền, cả xấp nén lại
+  sign c: s 1@6 1.35@24G .85@38F 1.06@54O 1@72S; op 1@6 .35@22 1@36
+  front b: sy 1@36 .87@43O 1.02@60O 1@78S; sx 1@36 1.03@43O 1@62S
+  back c: ty 0@38 1.1@46O -.2@64O 0@80S
+  all b: sy 1.04@22G .82@40F 1.04@58O 1@78S; sx .97@22G 1.04@40F .99@58O 1@78S
+money-dollar 1000 frame=4 corners=0,1,2,3 sign=5,6,7 | Ký hiệu đô la xoay lật giữa tờ tiền, bốn góc co vào rồi bật ra
+  sign c: flip 14 66
+  frame c: s 1@50 .96@60O 1@80S
+  corners c: s 1@8 .9@34G .9@46 1.02@64P 1@80S
+  all c: sx 1.03@14G .5@30S 1.03@46S .7@60S 1.02@74S 1@86S
+money-refund 1060 out=4 outhead=5 back=3 backhead=6 mark=0,1,2 | Tiền đi một vòng, mũi trên vẽ đi rồi mũi dưới vẽ quay về
+  out c: draw 14 42
+  outhead r: s 0@14F 0@32 1.2@46P 1@62S
+  back c: draw 32 68
+  backhead l: s 1@20 0@32F 0@58 1.2@72P 1@88S
+  mark c: s 1@12 .8@26G 1.12@46O .95@60 1.06@72O 1@90S
+money-refund-2 1060 loop=1,2,3,4 mark=0,5,6 | Hai mũi tên quay nửa vòng hoàn tiền, tờ tiền ở giữa xoay ngược một nhịp
+  loop c: turn 180 16 62
+  mark c: r 0@14 -26@38S 8@62S 0@80S; s 1@14 .88@36G 1.04@62O 1@80S
+name-plate 1000 plate=0 lines*=1,2 | Biển tên bị ép xuống tường, hai dòng chữ khắc dần vào mặt biển
+  plate c: s .93@16G 1.02@34O 1@50S; r -3@16G 1@34O 0@50S
+  lines l: sx 1@6 0@18F 0@26 1.08@52O 1@68S; step 12
+  all c: s .88@16G 1.03@36O .98@52S 1@68S; r -4@16G 2@36O 0@54S
+necktie 1000 knot=1 tail=0 | Nút cà vạt được kéo siết lên cổ, thân cà vạt căng ra rồi thả xuống
+  knot t: ty 1.4@22G 1.4@30 -.2@48O 0@64S; sx 1.14@22G .88@48O 1@68S
+  tail 9,16.8: sy .84@22G .84@30 1.03@48O 1@66S; k 0@30 4@48 -3@62S 0@78S
+  all t: ty 1@22G 1@30 0@48O; sx 1.1@22G .92@48O 1@68S; k 0@30 5@48 -3@64S 0@80S
+necktie-2 1080 knot=2 tail=1 under=0 | Gió thổi hất vạt cà vạt sang bên, vạt trong bay trễ và cao hơn
+  knot c: r 3@16G -5@36S 2@56S 0@74S
+  tail 9,4: r 5@16G -15@38S 9@57S -4@75S 1@89S
+  under 9,4: r 3@18G -26@46S 12@65S -5@81S 1@93S
+percentage 1000 slash=2 a=0 b=1 | Vạch chéo chém xuống giữa, hai số không văng ra rồi lăn về
+  slash c: r 24@22G -12@38F 4@54S 0@70S; s .92@22G 1.03@38F 1@60S
+  a c: tx .8@22G -.5@44O 0@70G; ty .8@22G -.5@44O 0@70G; sx 1@36 .82@44O 1@66S
+  b c: tx -.8@22G .5@44O 0@70G; ty -.8@22G .5@44O 0@70G; sx 1@36 .82@44O 1@66S
+pickaxe 1040 head=0,1 joint=3 handle=2 | Cuốc chim vung ra sau, bổ mạnh xuống, dội lên khi trúng đá
+  handle 2.8,15.8: r -24@26G 20@42F 11@52O 14@62S -3@80G 0@92S
+  head handle>c: theo
+  joint handle>c: theo
+  all 2.8,15.8: r -24@26G 20@42F 11@52O 14@62S -3@80G 0@92S
+piggy-bank 1080 coin=1,2 pig=3 eye=0 | Đồng xu rơi vào lưng heo, heo chớp mắt nhún xuống rồi nhảy mừng
+  coin c: ty 0@4 -.6@14G 4@34F 4@52 0@66O; s 1@20 .3@34F .3@50 1.1@66P 1@80S; op 1@28 0@34 0@50 1@57
+  pig b: sy 1@32 .86@40O 1.05@52O 1@64 .94@72O 1@88G; sx 1@32 1.05@40O .98@52O 1@72; ty 0@42 -1@54O 0@66F
+  eye pig>c: blink 42
+pos 1100 body=0 screen=1 keys*=2,3,4 paper=5,6 | Ba phím bấm lần lượt, hoá đơn chạy ra từng nấc từ khe máy
+  keys c: s 1@4 .4@12O 1.25@22O 1@34S; step 7
+  screen c: s 1@24 .92@30O 1.03@40O 1@56S
+  paper t: sy 1@8 .15@22F .15@34 .5@46O .54@52 .85@62O .88@68 1.05@80P 1@92S
+  body b: sy 1@44 .97@50O 1@58 .98@66O 1@84S
+presentation 1080 head=3 body=1,2 board=0,4 | Diễn giả vươn tay chỉ vào bảng, tấm bảng rung khi bị gõ
+  body 1.5,16.5: k 3@18G -9@38O -7@54 0@76G; sx .97@18G 1.04@38O 1@76G
+  head 4,8: tx -.4@18G 1.6@38O 1.3@54 0@76G; r -5@18G 14@38O 10@54 0@76G
+  board 13,16.5: r 0@34 4@42O -3@53S 2@64S 0@78S
+presentation-screen 1040 board=2 hook=3 legs=0,1 | Màn chiếu được kéo từ trên xuống hết cỡ rồi nảy căng lại
+  board t: sy .3@22G .3@30 1.07@52O .98@66S 1@80S
+  hook c: ty .5@20G .5@30 0@52O; sy 1@30 1.2@52O 1@70S
+  legs t: sy .6@22G .6@36 1.08@56O 1@74S
+presentation-screen-chart-cols 1060 board=2 hook=3 legs=0,1 bars*=5,6,4 | Ba cột số liệu mọc lần lượt trên bảng, cột giữa cao nhất
+  bars b: sy 1@6 .12@20F .12@28 1.18@52P 1@68S; step 9
+  board b: sy 1@4 .97@18O 1@44 1.02@60O 1@80S
+  hook board>c: theo
+  legs t: sy 1@4 1.06@18O 1@44S
+  @fill legs=0,1 mat=2,3
+  mat b: sy .74@22G .8@32 1.04@52P 1@70S
+presentation-screen-chart-line 1080 board=2 hook=3 legs=0,1 line=4 | Đường biểu đồ leo từng khúc qua bảng, bảng nghiêng theo đà lên
+  line c: draw 18 62
+  board 9,17: r 2@18G -4@54O 1.5@72S 0@86S
+  hook board>c: theo
+  legs c: r 1@18 -1@54O 0@80S
+presentation-screen-chart-pie 1080 board=2 hook=3 legs=0,1 pie=4 slice=5 | Biểu đồ tròn quay một vòng, lát cắt văng ra rồi khớp vào chỗ
+  pie c: turn 360 14 58
+  slice pie>bl: s 1@40 1.4@56O 1.35@64 1@78F
+  board c: s 1@74 .97@80O 1@94S
+  hook c: ty 0@74 .3@80O 0@94S
+  legs t: sy 1@74 .92@80O 1@95S
+presentation-screen-check 1000 board=2 hook=3 legs=0,1 check=4 | Dấu tích vẽ một phát dứt khoát, bảng ngả lưng ra sau
+  check c: draw 16 44; s 1@30 1.15@46O 1@66S
+  board b: sy 1@38 .92@48O 1.02@64O 1@80S; sx 1@38 1.03@48O 1@66S
+  hook c: ty 0@38 .9@48O -.2@64O 0@80S
+  legs t: k 0@38 5@48O 0@68S
+  @fill legs=0,1 mat=2,3
+  mat b: sy 1@28 .8@44O 1.05@62O 1@80S; sx 1@28 1.03@44O 1@64S
+presentation-screen-link 1060 board=2 legs=0,1 one=3 two=4 bar=5 | Hai mắt xích kéo rời nhau rồi móc khít lại ngay góc bảng
+  one c: tx .3@14G -1@34O -.9@44 .4@56F 0@74S
+  two c: tx -.3@14G 1@34O .9@44 -.4@56F 0@74S
+  bar c: sx 1@14 .3@34G .3@46 1.25@60P 1@78S
+  board bl: r 0@54 2.5@62O 0@82S
+  legs t: sy 1@54 .92@62O 1@82S
+presentation-screen-minus 960 board=2 hook=3 legs=0,1 minus=4 | Dấu trừ co về một chấm rồi bật dài, hai mép bảng bị kéo vào
+  minus c: sx .2@26G .2@36 1.3@52P 1@72S; sy 1.2@26G 1@52
+  board c: sx 1@8 .93@28G .93@36 1.02@54O 1@74S
+  hook c: sy 1@8 .8@28G 1@54O
+  legs t: k 0@8 0@36 3@52 0@72S
+  @fill legs=0,1 mat=2,3
+  mat c: sx 1@8 .74@28G .74@36 1.03@54O 1@74S
+presentation-screen-play 1000 board=2 hook=3 legs=0,1 play=4 | Nút phát bị bấm lún xuống rồi hích sang phải bắt đầu chiếu
+  play c: s .66@22G 1.18@42P 1@62S; tx -.8@22G 1.2@42O 0@66S
+  board 9,17: s 1@16 .96@24O 1@44; r 0@36 2.5@46O -1@62S 0@78S
+  hook board>c: theo
+  legs t: sy 1@14 .9@24O 1@46S
+  @fill legs=0,1 mat=2
+  mat 9,14: s .88@22G 1.02@42P 1@62S; k 5@22G -8@42O 3@58S 0@74S
+presentation-screen-plus 1000 board=2 hook=3 legs=0,1 plus=4,5 | Dấu cộng xoay một góc vuông vặn vào bảng, bảng phồng lên đón
+  plus c: turn 90 20 48; s .6@20G 1.2@44O 1@64S
+  board b: s .96@20G 1.02@46O 1@66S
+  hook c: ty .6@20G -.1@46O 0@66S
+  legs t: sy 1.06@20G .96@46O 1@66S
+  @fill legs=0,1 mat=2,3
+  mat c: r -8@18G 10@38O -4@56S 0@72S; s .86@18G 1.02@40O 1@62S
+presentation-screen-sparkle 1060 board=2 legs=0,1 star=3 | Ngôi sao xoay vụt sáng ở góc bảng, bảng khẽ giật lùi
+  star c: turn 180 18 54; s .35@18G 1.12@46O 1@66S
+  board bl: r 0@34 -3@46O 1@62S 0@78S; s 1@34 .97@46O 1@66S
+  legs t: sy 1@34 .94@46O 1@66S
+presentation-screen-video 1080 board=4 legs=0,1 cam=2 lens=3 | Máy quay lia từ trái sang phải trên bảng, ống kính thụt thò lấy nét
+  cam 12,5: r -10@18G -10@28 9@50G 7@60 0@78G; tx -.6@18G .2@50G 0@78G
+  lens cam>l: sx .6@24G .6@32 1.15@54O .9@64 1@80S
+  board bl: r 0@20 1@34 -2@56O 0@80S
+  legs t: sy 1@36 .95@56O 1@80S
+progress-circle-0-of-4 1000 arcs=0,1,2,3 core=4 | Vòng chờ bốn khúc còn trống xoay nhích một phần tư rồi khựng, lõi thở nhẹ
+  arcs 9,9: turn 90 18 50
+  core c: s .78@20G 1.1@50O 1@70S
+progress-circle-0-of-8 1060 arcs*=0,1,2,3,4,5,6,7 core=8 | Tám khúc trống nhún vào lõi lần lượt như dò tìm chỗ bắt đầu
+  arcs 9,9: s 1@4 .78@28G 1.03@56O 1@74S; step 6
+  core c: s 1@10 .84@36S .9@60 1.06@80O 1@94S
+progress-circle-1-of-4 1040 lit=0 rest=1,2,3 core=4 | Khúc sáng chạy một vòng quanh đường đua rồi về đúng ô thứ nhất
+  lit 9,9: turn 360 16 62
+  rest 9,9: s 1@14 .94@36 1@64S
+  core c: s 1@52 .86@62O 1@82S
+progress-circle-1-of-8 1000 lit=0 rest=1,2,3,4,5,6,7 core=8 | Khúc đầu tiên bắn từ lõi ra vành, lõi giật lùi
+  lit 9,9: s 1@4 .3@22G .3@30 1.08@48P 1@66S
+  core c: s .8@22G 1.16@34O .96@52S 1@70S; tx 0@28 -.7@38O 0@62S; ty 0@28 .9@38O 0@62S
+  rest 9,9: r 0@40 6@52O -2@68S 0@82S
+progress-circle-2-of-4 1040 lit*=0,1 rest=2,3 core=4 | Khúc một vẽ xong thì tiếp sức cho khúc hai vẽ xuống hết nửa vòng
+  lit 9,9: draw 16 48; s 1@34 1.06@48O 1@66S; step 20
+  rest 9,9: s 1@50 .95@66O 1@86S
+  core c: r 0@16; s .9@16G .9@30 1.12@66O 1@84S
+progress-circle-2-of-8 1020 one=0 two=1 rest=2,3,4,5,6,7 core=8 | Khúc hai trượt ra từ dưới khúc một như mở nan quạt
+  one 9,9: r -10@16G 6@48O 0@66S; s 1@16 1.05@48O 1@66S
+  two 9,9: r 0@6 -45@22G -45@32 9@54O 0@72S
+  rest 9,9: r 0@44 7@58O 0@78S
+  core c: s 1@22 .84@34G 1.08@56O 1@74S
+progress-circle-3-of-4 1080 lit*=0,1,2 rest=3 core=4 | Ba khúc rút về lõi rồi bật ra vành lần lượt, khúc trống bị xô nhẹ
+  lit 9,9: s 1@4 .5@22G .5@30 1.07@52P 1@70S; r 0@4 -30@22G -30@30 4@52O 0@70S; step 9
+  rest 9,9: r 0@62 8@74O 0@92S
+  core c: s 1@8 1.1@24G .84@44O .92@60 1.05@78O 1@92S
+progress-circle-3-of-8 1060 one=0 two=1 three=2 rest=3,4,5,6,7 core=8 | Ba khúc sáng chập làm một rồi xoè ra như ba ngón tay đếm
+  one 9,9: r 45@22G 45@32 -7@54O 0@72S
+  two 9,9: s 1@14 .92@24G .92@32 1.08@54O 1@72S
+  three 9,9: r -45@22G -45@32 7@54O 0@72S
+  rest 9,9: s 1@34 .95@52O 1@74S
+  core c: s .9@22G 1.12@44O 1@64S; tx 0@10 .7@24G 0@50O
+progress-circle-4-of-4 1100 lit*=0,1,2,3 core=4 | Đủ bốn khúc nối nhau chạy kín vòng, lõi nổ một nhịp ăn mừng
+  lit 9,9: draw 14 50; s 1@60 .93@72G 1.05@84O 1@98S; step 10
+  core c: s .8@20G .8@60 1.28@76P 1@94S
+progress-circle-4-of-8 1060 lit=0,1,2,3 rest=4,5,6,7 core=8 | Nửa vòng sáng quét như cần gạt từ nửa trái sang nửa phải rồi dừng
+  lit 9,9: r 0@6 -160@26G -160@34 10@60G 0@78S
+  rest 9,9: s 1@40 .94@58O 1@80S
+  core c: s .88@24G .88@34 1.1@60O 1@78S
+progress-circle-5-of-8 1100 lit*=0,1,2,3,4 rest=5,6,7 core=8 | Năm khúc vẽ nối nhau chạy qua nửa vòng, khúc thứ năm vượt dốc hơi trượt lại
+  lit 9,9: draw 14 46; r 0@46 6@58O 0@78S; step 9
+  rest 9,9: r 0@64 9@76O 0@94S
+  core c: r 0@20; s .9@18G .94@60 1.12@78O 1@94S
+progress-circle-6-of-8 1100 lit*=0,1,2,3,4,5 rest=6,7 core=8 | Sáu khúc phình ra lần lượt như làn sóng chạy vòng, hai khúc trống nép vào
+  lit 9,9: s 1@4 .74@20G 1.12@42O .98@58S 1@72S; step 7
+  rest 9,9: s 1@8 .86@34G .86@62 1.04@80O 1@94S
+  core c: s .88@18G 1.08@44S .96@66S 1@86S
+progress-circle-7-of-8 1100 lit=0,1,2,3,4,5,6 rest=7 core=8 | Bảy khúc lấy đà cuốn tới sát đích, khúc trống cuối cùng run lên chờ
+  lit 9,9: r 14@18G -90@40S -90@46 5@66G 0@82S
+  rest 9,9: s 1@58 1.1@68O .92@78S 1.04@88S 1@96S; r 0@58 7@68O -5@78S 2@88S
+  core c: s 1@16 .84@44G 1.1@68O 1@86S
+progress-circle-8-of-8 1100 lit*=0,1,2,3,4,5,6,7 core=8 | Tám khúc sáng dồn vào lõi rồi cùng bung ra kín vòng trong lúc bánh xe quay một nấc
+  lit 9,9: s 1@4 .58@28G .58@36 1.07@56P 1@74S; r 0@4 -45@28G -45@36 5@56O 0@74S; step 2
+  core c: s .7@30G .7@38 1.24@58P .97@76S 1@90S
+scale 1120 beam=4 left=0 right=1 post=2,5,6,3 | Đòn cân chao qua chao lại, hai đĩa treo đu theo mà vẫn thẳng đứng
+  @fill beam=0 post=1
+  beam 9,3.8: r -5@12G 15@32S -10@52S 6@70S -2@86S
+  left beam>t: r 5@12G -7@36S 4@56S -2@74S 0@90
+  right beam>t: r 5@12G -7@36S 4@56S -2@74S 0@90
+  post b: sy 1@20 .97@34 1@54S
+scale-unbalanced 1100 beam=4 left=0 right=1 post=2,5,6,3 | Đĩa nhẹ cố ghì xuống cho đòn ngang ra nhưng đĩa nặng lại kéo tụt về
+  @fill beam=0 post=1
+  beam 9,3.8: r 2@10 17@40G 16@50 -4@66F 3@80S -1@92S
+  left beam>t: r 0@10 -17@40G -16@50 11@70S -5@84S
+  right beam>t: r 0@10 -17@40G -16@50 11@70S -5@84S
+  post b: sy 1@62 .95@68O 1@86S
+scale-unbalanced-2 1060 beam=4 left=1 right=0 post=2,5,6,3 | Đĩa nặng nảy như vừa bị đặt thêm quả cân, đĩa kia bị hất tung lên
+  @fill beam=0 post=1
+  beam 9,3.8: r -8@22G 7@38F -5@54S 3@70S -1@85S
+  left beam>t: r 8@22G -13@42O 8@58S -4@74S 0@90
+  right beam>t: r 8@22G -7@38F 4@56S -2@72S 0@88
+  post b: sy 1@34 .94@41O 1.01@58S 1@74
+shirt 1060 pack=0 collar=3 placket=1 tag=2 | Cổ áo dựng lên rồi gập phẳng, nẹp áo vuốt thẳng, nhãn size dán vào
+  collar t: sy 1@6 .45@26G .5@36 1.1@54O 1@72S; sx 1@6 1.06@26G 1@54O
+  placket b: sy 1@6 .25@26G .25@38 1.02@62O 1@78S
+  tag l: sx 1@6 0@22F 0@56 1.18@74P 1@90S
+  pack b: sy 1@46 .95@56O 1@76G
+  all b: sy .84@20G .84@30 1.04@52O .97@66S 1@80S
+  @fill-duo pack=0 tag=1 co=2
+  co t: sy 1@6 .4@26G .45@36 1.01@54O 1@72S
+square-timeline 1040 frame=0 bars*=3,1,2 | Ba thanh công việc trượt vào đúng khung giờ, mỗi thanh trễ hơn một nhịp
+  bars l: sx 1@4 .2@22G .2@30 1.12@52O 1@70S; tx 0@4 -1.8@22G -1.8@30 .5@52O 0@70S; step 10
+  frame c: s 1@62 .97@74O 1@92S
+  all c: k 5@20G -7@42O 3@60S 0@76S; s .92@20G 1@42O
+suitcase 1060 handle=0 body=1 | Cặp được xách bằng quai lên, đung đưa hai nhịp rồi đặt xuống
+  body 9,1.5: r 5@20G -11@38S 8@55S -4@70S 0@84F
+  handle body>b: sy 1.2@20O 1.15@60 .86@86F 1@97G
+  root 9,17: sy 1@80 .92@87O 1@99G
+suitcase-2 1000 handle=1 body=2 seam=0 | Cặp bị nhồi đầy phồng căng ra, đường nắp võng xuống rồi co về
+  body b: sx .95@18G 1.05@40O .99@58S 1@74S; sy 1.02@18G .95@40O 1.01@58S 1@74S
+  seam body>c: sy .4@18G 2.1@40O .8@58S 1@74S
+  handle body>b: sy 1.1@18G .72@40O 1.05@58S 1@74S
+  @fill handle=0 nap=1 day=2
+  nap 9,4: sy .92@18G 1.1@40O .97@58S 1@74S
+  day b: sy 1.04@18G .87@40O 1.03@58S 1@74S
+suitcase-3 1040 handle=2 body=3 seam=0 latch=1 | Chốt cặp bật lên một góc vuông rồi gạt xuống khoá tách
+  latch t: ty .2@12G -.9@28O -.9@44 .5@56F 0@72S; r 0@12 90@34O 90@44 0@56F
+  seam c: ty 0@20 -.8@36O -.8@46 .4@58F 0@74S; sy 1@20 .6@36O .6@46 1.2@58F 1@74S
+  body b: sy 1@54 .9@61O 1@80G; sx 1@54 1.03@61O 1@80G
+  handle body>b: ty 0@55 .3@62O 0@80
+  @fill handle=0 nap=1 day=2
+  nap 9,4: sy 1.04@12G .8@32O .82@44 1.06@56F 1@74S
+  day b: sy 1@54 .88@61O 1@80G; sx 1@54 1.03@61O 1@80G
+suitcase-4 1080 flap=3 clasp=0 pocket=1 handle=2 | Nắp cặp da hất mở lên trên rồi sập xuống, khuy bấm cái tách
+  flap t: sy 1.04@12G .28@36O .32@50 1.05@62F 1@78S
+  clasp c: ty .2@12G -3@36O -2.8@50 .4@62F 0@78S; s 1@58 1.5@68O 1@84S
+  pocket b: sy 1@60 .84@67O 1@86G; sx 1@60 1.04@67O 1@86G
+  handle b: sy .9@12G 1.12@36O 1.05@50 .82@64F 1@82S
+suitcase-5 1040 buckle=0 left=1 right=2 handle=3 body=4 | Hai dải đai siết vào khoá giữa, thân cặp bị thắt lại rồi giãn ra
+  buckle c: s .8@20G 1.3@42P 1@62S; r -20@20G 0@42O
+  left l: sx .45@20G 1.06@40O 1@58S
+  right r: sx .45@20G 1.06@40O 1@58S
+  body c: sx 1@28 .9@46O 1.02@64S 1@80S; sy 1@28 1.02@46O 1@64S
+  handle body>b: sy 1@30 1.18@46O 1@66S
+  @fill handle=0 nap=1 day=2
+  nap c: ty -.3@20G .6@44O -.1@62S 0@78S; sx .98@20G 1.03@44O 1@64S
+  day c: ty 0@20 -.7@44O .1@62S 0@78S; sx .98@20G 1.03@44O 1@64S
+suitcase-6 1040 body=3 straps*=0,1 handle=2 | Vali bị quăng lật nghiêng trên một góc rồi đổ rầm xuống, hai dây đai xô lệch
+  body br: r -3@12G 14@36O 13@46 0@60F; sy 1@60 .9@67O 1@86G
+  handle body>b: k 0@36 -8@50 9@64O -3@78S 0@90S
+  straps body>c: tx 0@40 .8@62O -.3@78S 0@92S; step 4
+  all br: r -3@12G 14@36O 13@46 0@60F; sy 1@60 .9@67O 1@86G
+  @fill body=0,1,2,3
+suitcase-alert 1000 body=1 handle=0 tri=2,3 dot=4 | Biển cảnh báo lắc gắt, chấm than nảy, chiếc cặp co rúm né ra
+  tri 13.7,14.9: r -13@13O 12@27S -9@41S 6@55S -3@69S 0@82S
+  dot tri>c: ty 0@13 -.8@24O 0@36F -.5@46O 0@56F
+  body l: sx 1@10 .93@26O .95@50 1.01@70S 1@84S
+  handle body>b: k 0@12 6@28O -3@48S 0@66S
+suitcase-arrow-down 980 body=2 handle=0 arrow=1,3 | Mũi tên thu ngắn lấy đà rồi cắm phập xuống, cặp giật nảy
+  arrow b: sy .62@22G 1.12@40F .95@54S 1@70S; ty 0@22 -.9@24 0@40F
+  body bl: r 0@36 -4@46O 1.5@62S 0@78S
+  handle body>b: sy 1@36 1.25@48O .92@64S 1@80S
+suitcase-bolt 960 body=1 handle=0 bolt=2 | Tia sét giáng chéo xuống góc cặp, cặp giật điện run ba nhịp
+  bolt c: tx .9@18G -.5@34F 0@52S; ty -1.8@18G .4@34F 0@52S; s .7@18G 1.15@34F 1@54S
+  body bl: r 0@33 -5@40O 4@49S -3@58S 2@67S 0@78S
+  handle body>b: k 0@35 9@43O -7@53S 4@63S 0@76S
+suitcase-bookmark 1000 body=1 handle=0 mark=2 | Dải đánh dấu tuột từ trong cặp xuống, đuôi quất nhẹ rồi yên
+  mark t: sy .15@20G .15@26 1.14@46O .96@62S 1@76S; k 0@44 6@56O -3@70S 0@84S
+  body b: sy 1.02@20G .95@46O 1@66S
+  handle body>b: ty 0@40 .4@50O 0@70S
+suitcase-check 1000 body=1 handle=0 badge=2 | Con dấu duyệt xoáy vào góc cặp đóng cộp, cặp lún xuống
+  badge c: s 1@4 .4@22G .4@28 .94@42F 1.05@56O 1@72S; r 0@4 -80@22G -80@28 6@42F 0@60S
+  body b: sy 1@40 .9@48O 1@68G; sx 1@40 1.03@48O 1@68G
+  handle body>b: sy 1@40 .8@50O 1@70G
+suitcase-clip 1020 body=1 handle=0 clip=2 | Chiếc ghim giấy trượt vào kẹp lấy góc cặp, bật nhẹ khi ngậm chặt
+  clip t: r 24@20G -6@42F 3@58S 0@74S; ty .8@20G -1.3@42F 0@62S; sx 1@38 .86@46O 1@64S
+  body r: sx 1@40 .95@48O 1@68S
+  handle body>b: k 0@42 -5@50O 0@70S
+suitcase-clock 1060 body=1 handle=0 clock=2 | Đồng hồ ở góc quay trọn một vòng, cặp nhấp nhổm vì sắp trễ giờ
+  clock c: turn 360 14 62; s .92@14G 1@40
+  body bl: r 0@16 -3@26O 0@36F -3@46O 0@56F
+  handle body>c: theo
+suitcase-cloud 1100 body=1 handle=0 cloud=2 | Đám mây phồng từ dưới lên rồi trôi khẽ, cặp nhẹ bẫng nâng theo
+  cloud b: sy .7@20G 1.1@42O .97@60S 1@76S; sx 1.06@20G .96@42O 1.02@60S 1@76S; tx .4@20G -.8@46S .3@66S 0@84S
+  body b: ty 0@22 -.8@48S .2@70S 0@86S
+  handle body>c: theo
+suitcase-dollar 1040 body=3,0,1 handle=2 sign=4,5,6 | Ký hiệu đô la lật nhanh giữa cặp, cặp phồng lên như đầy tiền
+  sign c: flip 12 58; ty 0@12 -.6@34O 0@58F
+  body b: sy .95@14G 1@34 1@56 .94@64O 1@82S; sx .98@14G 1.04@66O 1@84S
+  handle body>b: sy 1@56 .82@65O 1@84S
+  @fill handle=0 mat=1
+  mat b: sx .82@16G 1.05@36O .97@54S 1@72S; sy 1.03@16G .95@36O 1.02@54S 1@72S
+suitcase-heart 1020 body=1 handle=0 heart=2 | Trái tim đập hai nhịp ở góc, chiếc cặp phập phồng theo sau
+  heart c: beat 1.2
+  body bl: s 1@16 .97@32O 1.01@46S .98@62O 1@80S
+  handle body>b: sy 1@18 1.14@34O .96@48S 1.08@64O 1@82S
+suitcase-key 1040 body=3 handle=0 key=1,2,4 | Chìa khoá đẩy vào cặp rồi xoay lật răng, quai cặp bật lên vì đã mở
+  key r: sx 1.02@14G .8@30F .84@60 1@78G
+  key 11,15.3: sy 1@30 -1@46S -1@54 1@68S
+  body l: sx 1@28 .96@34O 1@50S
+  handle body>b: sy 1@44 1.35@54P 1.2@62 1@78S
+suitcase-link 1040 body=1 handle=0 one=2 two=3 bar=4 | Hai mắt xích xoắn ngược chiều nhau rồi khoá thẳng hàng
+  one bar>r: r 28@20G -8@44O 0@62S
+  two bar>l: r -28@20G 8@44O 0@62S
+  bar c: s .8@20G 1.1@44O 1@62S
+  body bl: r 0@38 -3@48O 0@70S
+  handle body>c: theo
+suitcase-lock 1020 body=2 handle=0 lock=1 shackle=3 | Càng khoá xoay bật mở rồi dập xuống, cặp đóng im lại
+  shackle 15.2,11.5: ty -.8@28O -.7@42 .3@54F 0@70S; r 0@12 24@30O 22@42 0@54F
+  lock b: sy .92@14G 1@28 1@52 .82@59O 1@78G
+  body b: sy 1@52 .95@60O 1@80G
+  handle body>b: ty 0@52 .5@60O 0@80G
+suitcase-minus 960 body=1 handle=0 minus=2 | Dấu trừ thu về một chấm rồi phóng dài, cặp xẹp bớt vì lấy đồ ra
+  minus r: sx .2@24G .2@34 1.15@50P 1@70S
+  body b: sy 1@26 .87@50O .9@58 1.02@74O 1@88S; sx 1@26 1.02@50O 1@74S
+  handle body>c: theo
+suitcase-music 1080 body=2 handle=0 note=1,3 | Nốt nhạc nhún nhảy hai phách, chiếc cặp lắc hông theo nhạc
+  note 12.9,15.3: r -14@16G 12@32S -10@48S 7@64S 0@80S; ty 0@16 -.9@24O 0@32F 0@48 -.7@56O 0@64F
+  body b: k -3@18G 5@34S -4@50S 3@66S 0@82S
+  handle body>b: k 0@20 6@38S -5@54S 3@70S 0@86S
+suitcase-pen 1060 body=1 handle=0 pen=2 | Cây bút ngoáy một chữ ký ở góc cặp rồi nhấc đầu bút
+  pen c: tx .5@14G -1.6@28S -.4@40S -1.4@52S .3@68O 0@82S; ty -.7@14G .1@28S -.8@40S 0@52S -.6@68O 0@82S; r 8@14G -6@28S 7@40S -5@52S 0@70S
+  body b: r 0@24 -1.5@34S 1@46S -1@58S 0@72S
+  handle body>c: theo
+suitcase-pin 1020 body=2 handle=0 pin=3 dot=1 | Ghim định vị nhấc bổng rồi cắm xuống góc cặp, chấm giữa loé ra
+  dot pin>c: s .5@30 .5@46 1.6@60P 1@78S
+  body b: sy 1@44 .93@52O 1@72G; r 0@44 1.5@52O 0@72S
+  handle body>c: theo
+  pin b: ty .3@12G -2.2@30O 0@44F; sy .92@12G 1.04@30O 1@44 .9@51O 1@70S; sx 1@44 1.05@51O 1@70S
+suitcase-plus 980 body=2 handle=0 plus=1,3 | Dấu cộng xoay vào góc, cặp há ra nhận thêm đồ, quai nhấc theo
+  plus c: turn 90 18 46; s .4@18G 1.18@42O 1@62S
+  body b: sy .92@18G 1.03@46O 1@66S; sx 1.02@18G 1@46O
+  handle body>b: sy 1@28 1.28@48O 1@70S
+suitcase-pointer 980 body=1 handle=0 pointer=2 | Con trỏ nhích ra rồi bấm vào cặp, cặp lõm một cái như nút
+  pointer 9.8,10.4: tx .6@18G -1.2@34F .2@54O 0@70S; ty .6@18G -1.2@34F .2@54O 0@70S; s 1@32 .82@39O 1.04@56O 1@74S
+  body c: s 1@33 .92@41O 1.01@58S 1@74S
+  handle body>c: theo
+suitcase-refresh 1040 body=2 handle=0 arc=3 head=1 | Mũi tên làm mới xoay tròn một vòng, cặp bị kéo nghiêng theo đà
+  arc 14.1,13: turn 360 16 60
+  head 14.1,13: turn 360 16 60
+  body br: r 0@20 4@40S -2@62S 0@78S
+  handle body>b: k 0@24 -6@44S 3@64S 0@80S
+suitcase-search 1060 body=2 handle=0 glass=1,3 | Kính lúp rà ngang thân cặp tìm đồ rồi về góc nhìn kỹ
+  glass c: tx .3@10 -3.4@32G -2.6@44S 0@62G; ty .2@10 -1.4@32G -2.6@44S 0@62G; s 1@62 1.12@72O 1@88S
+  body c: r 0@14 -2@32 1.5@52S 0@70S
+  handle body>c: theo
+suitcase-settings 1040 body=9 handle=0 gear=10,1-8 | Bánh răng quay từng nấc khựng lại hai lần, cặp giật theo mỗi nấc
+  gear c: r -10@12G 55@28O 45@36S 45@44 100@60O 90@68S
+  body bl: r 0@18 -2.5@28O 0@40S 0@50 -2.5@60O 0@74S
+  handle body>c: theo
+suitcase-shield 1000 body=2 handle=0 shield=3,1 | Tấm khiên lướt ra che trước cặp, đỡ một cú rồi đứng vững
+  shield c: tx .4@16G -1.4@34O -1.3@44 -.4@51F 0@70S; ty 0@16 -.8@34O -.8@44 0@70S; s .84@16G 1.08@34O 1.05@44 .94@51O 1@70S; r 0@44 7@51O -3@64S 0@78S
+  body l: sx 1@44 .94@52O 1@72S
+  handle body>c: theo
+suitcase-sparkle 1000 body=1 handle=0 star=2 | Tia lấp lánh khép mỏng rồi bùng sáng, chiếc cặp mới tinh bóng loáng vươn cao
+  star c: sx .2@20G .2@28 1.16@44P 1@62S; sy 1.1@20G 1.1@28 .92@38O 1.16@52O 1@70S
+  body b: sy .96@22G 1.03@46O 1@66S
+  handle body>c: theo
+suitcase-star 1040 body=1 handle=0 star=2 | Ngôi sao nhún, nhảy xoay một cánh rồi đáp xuống góc cặp
+  star sao: turn 72 16 52; ty .4@16G -1.8@34O 0@52F; s .9@16G 1.05@34O 1@52 .92@59O 1@76S
+  body br: r 0@50 2.5@58O 0@78S
+  handle body>b: ty 0@51 .3@59O 0@78
+suitcase-user 1040 body=2 handle=0 head=1 torso=3 | Người chủ cặp nhấp nhô ló đầu lên chào, vai nhún theo
+  head c: ty 1@18G -1@38O .3@56S 0@72S; tx 0@18 .4@38 0@60S
+  torso b: sy .74@18G 1.08@40O .97@58S 1@74S; sx 1.05@18G .97@40O 1@58S
+  body bl: r 0@24 -2.5@42O 1@60S 0@76S
+  handle body>c: theo
+summit-flag 1080 flag=0 mountain=1 | Lá cờ cắm phập xuống đỉnh núi, núi rung rồi cờ phất trong gió
+  flag b: ty -.7@20G .3@34F 0@48S; r 0@40 -9@52S 7@66S -4@80S 0@92S; sy .8@14G 1.05@22O .92@36F 1@50S
+  mountain b: sy 1@33 .9@41O 1.02@58S 1@74S; sx 1@33 1.02@41O 1@60S
+tasks-2 1040 back=2 front=1 check=0 | Thẻ việc trước trượt ra, dấu tích đánh xong thì thẻ sau rướn lên kế tiếp
+  front c: r 3@16G -2@34O 0@52S; tx .3@16 0@34; s 1@46 .95@54O 1@72S
+  check front>c: draw 18 52
+  back br: r 2@16G 0@34 0@54 -7@68O 2@84S 0@95S
+top-hat 1060 crown=0 band=1 brim=2 | Chiếc mũ ảo thuật bị ấn bẹp dí rồi bật tung lên như lò xo
+  crown 9,14.5: sy .28@24G .28@36 1.1@50O .95@66S 1@82S; sx 1.06@24G 1.04@36 .97@50O 1@66S
+  band crown>c: theo
+  brim c: sx 1.03@24G 1@36 .96@50O 1@70S; ty .4@24G .4@36 -.3@50O 0@70S
+  all b: sy .55@24G .55@36 1.05@50O .96@66S 1@82S; sx 1.04@24G 1.03@36 .97@50O 1@66S
+transaction-split 1060 left=6,1,2,0,7 right=5,3,4 cut=8 | Vạch giữa chém xuống, tờ tiền tách làm hai nửa rồi khép về
+  cut c: draw 16 40
+  left l: sx 1@34 .8@50O .82@62 1.02@78G 1@92S; r 0@34 -3@50O 0@78G
+  right r: sx 1@34 .8@50O .82@62 1.02@78G 1@92S; r 0@34 3@50O 0@78G
+vault 1080 body=0 feet=1,2 wheel=3,4,5,6,7 | Tay quay két xoay ngược nửa chừng rồi vặn mạnh cả vòng, thân két nẩy chốt
+  wheel c: r -50@22G 372@58G 360@76S
+  body c: s 1@50 .96@58O 1.01@72S 1@86S
+  feet t: sy 1@50 .8@58O 1@78S
+vault-2 1040 body=4 knob=3 bolts*=0,1,2 feet=5,6 | Bấm núm giữa, ba chốt bên hông thụt vào lần lượt rồi bắn ra khoá lại
+  knob c: s .62@18G .7@44 1.18@60O 1@78S
+  bolts r: sx 1@14 .25@28G .25@52 1.1@64P 1@80S; step 5
+  body r: sx 1@58 .96@68O 1@86S
+  feet c: tx 0@58 .3@68O 0@86S
+vault-3 1060 body=0 hole=6 slot=7 bolts*=3,4,5 feet=1,2 | Ổ khoá trên cửa két vặn một góc rồi trả lại, hàng chốt giật theo cùng lúc
+  slot 9.3,8.3: r -12@12G 90@32O 90@52 -8@68G 0@82S
+  hole c: s .9@12G 1.08@32O 1@52 .92@68O 1@84S
+  bolts r: sx 1@28 .3@38F .3@56 1.12@70O 1@86S; step 3
+  body l: k 0@30 1.5@40O 0@54 -1.5@70O 0@86S
+  feet body>c: theo
+  @fill mat=0,1,2
+  mat 9,17: r -4@14G 6@32O 5@50 -4@68G 1@84S; sy .93@14G 1@32
+vault-4 1120 body=7 screen=10 keys*=3,2,1,0 bolts=4,5,6 feet=8,9 | Bốn phím mã số bấm lần lượt, màn hình nháy sáng rồi chốt cửa bật
+  keys c: s 1@4 .4@12O 1.35@22O 1@34S; step 8
+  screen c: s 1@50 .8@57F 1.06@67O 1@82S; op 1@50 .3@56 1@64
+  bolts r: sx 1@56 .3@66F .3@74 1.1@86P 1@96S
+  body r: sx 1@60 .97@68O 1@84S
+  feet t: sy 1@62 .85@70O 1@88S
+  @fill feet=1,2 mat=0
+  mat b: sy 1@8 .95@15O 1@22S .95@29O 1@36S .95@43O 1@50 .88@60F 1.04@74P 1@90S; sx 1@50 1.03@60F 1@76S
+wallet 1040 body=2 flap=1 button=0 | Ví gập nắp mở hé, thân phồng ra rồi khuy bấm tách một tiếng
+  flap 2.5,6: r -4@30O; sy .55@18G 1.12@36O 1.1@48 .85@60F 1@76S
+  body b: sy 1.03@18G .93@36O .94@48 .88@62F 1@82S; sx 1@36 1.02@62O 1@82S
+  button body>c: s 1@50 .4@60F 1.7@70O 1@86S
+wallet-2 1020 body=1 flap=0 clasp=2 | Dải cài kéo sang phải bật ra, mép ví sau hé lên rồi cài phập lại
+  flap bl: r 0@20 -7@38O -6@48 1@60F 0@76S
+  body l: sx 1@56 .95@64O 1@84S
+  all b: sx .97@14G 1.03@32O 1@46 .95@60F 1@80S; sy 1@46 1.04@60O 1@80S
+  clasp l: sx .62@18G 1.14@36P 1.12@46 .66@58F 1@76S; sy 1.06@18G 1@36 1@46 1.12@58F 1@76S
+wallet-2-check 1000 body=2,3 flap=0 clasp=1 badge=4 | Dấu duyệt nảy lên ép vào ví, dải cài giật khép theo
+  badge c: s .5@20G 1.16@42P 1@60S; r 40@20G -8@42O 0@60S
+  body r: sx 1@34 .95@44O 1@64S
+  flap body>bl: r 0@34 -6@46O 1@64S 0@80S
+  clasp body>r: s 1@36 .84@46O 1@66S
+wallet-2-key 1040 body=4,5 flap=0 clasp=1 key=2,3,6 | Chìa khoá lắc lư vặn thử hai chiều, dải cài ví bật nhả ra
+  key 3.4,14.1: r 5@12G -24@28S 14@44S -5@60S 0@76S
+  clasp l: sx 1@40 1.14@52P 1.1@62 .92@74F 1@88S
+  body b: r 0@28 1.5@42S -1@58S 0@76S
+  flap body>c: theo
+wallet-check 1020 body=0 flap=1 button=2 badge=3 | Con dấu tích lăn vào ví từ phía trái, ví nghiêng nhường chỗ rồi khép
+  badge c: turn 360 16 52; s .7@16G 1.05@48O 1@66S
+  body br: r 0@32 4@46O -1@64S 0@80S
+  flap body>c: theo
+  button body>c: s 1@46 1.5@58O 1@76S
+wallet-coin 1040 body=0 flap=1 button=2 coin=3,4 | Đồng xu tung lên lật mặt rồi rơi cộp bên miệng ví, ví giật mình
+  coin c: hop 3 16 54; flip 16 54
+  body b: sy 1@52 .92@60O 1@80G; r 0@52 2@60O 0@78S
+  flap body>bl: r 0@52 -5@62O 0@82S
+  button body>c: theo
+wallet-coins 1060 body=0 flap=1 button=2 coins*=4,3 | Hai thỏi xu trượt từ trong ví ra xếp chồng lên nhau
+  coins r: tx 0@4 3@22G 3@28 -.3@50O 0@66S; sx 1@4 .5@22G .5@28 1.05@50O 1@66S; step 14
+  body r: sx .97@22G 1.02@40O 1@60S
+  flap body>c: theo
+  button body>c: s 1@24 1.4@40O 1@60S
+  @fill flap=0 body=3 thoi=1,2,4
+  thoi l: sx 1@4 .45@22G .45@30 1.06@52O 1@68S
+wallet-content 1040 card=3 flap=2 body=1 button=0 | Tờ giấy tờ thò cao khỏi ví rồi bị ấn tụt xuống, ví lún nhẹ
+  card 10,6: ty 2@20G -.6@40O -.5@52 .6@66F 0@82S; r -5@20G 5@40O 3@52 0@66F
+  body b: sy 1.02@20G .97@40O 1@52 .9@68O 1@88G
+  flap body>c: theo
+  button body>c: s 1@64 .6@70O 1.2@82O 1@95S
+wallet-key 1040 body=1 flap=2 button=0 key=3,4,5 | Chìa khoá xoay lật răng cạnh ví, nắp ví bung lên theo tiếng tách
+  key c: sy 1.06@14G -1@36S -1@44 1.05@62S 1@76S
+  flap 2.5,5.5: r 0@38 -5@50P -4@60 0@76F; sy 1@38 1.15@50O 1@76F
+  body b: sy 1@38 .94@48O 1@66 .95@80O 1@95S
+  button c: s 1@38 1.6@50O 1@70S

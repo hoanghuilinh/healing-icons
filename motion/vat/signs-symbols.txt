@@ -1,0 +1,46 @@
+circle-number-one 1000 so=0 vong=1 | Số 1 bật nhảy cao ăn mừng, đáp xuống làm vòng tròn rung dội
+  so 9,12.3: ty .7@16G -2.2@34O 0@50F; sy .72@16G 1.08@30O 1@50 .82@56O 1@72G; r 0@16 -9@34O 0@50F
+  vong c: s 1@50 .94@57O 1.01@72S 1@86S
+  all c: s .9@16G 1.01@34O 1@50 .93@57O 1@74S; r 0@16 -8@34O 0@50F
+dot-formation 1100 tam=0 v*=1,6,5,4,3,2 | Sáu vòng nhỏ hút vào tâm, xoay một nấc rồi toả ra đội hình mới
+  v 9,9: s .55@26G .55@40 1.03@60O 1@78S; r 0@10 60@60G 60@76 0@77L; step 1
+  tam c: s 1@14 1.5@32G 1.5@42 .8@60F 1@80S
+hexagon-sparkle 1040 sao=0 khung=1 | Lục giác xoay một cạnh như siết ốc, tia sáng loé lên khi khớp
+  khung c: r -10@16G 66@44G 60@60S; s .92@16G .94@44 1@62S
+  sao c: s .2@20F .2@38 1.3@56O .95@70S 1@84S; r -60@38 12@58O 0@76S
+  all c: r -40@16G 6@44G 0@60S; s .88@16G .9@44 1@62S
+peace 1080 doc=0 trai=1 phai=2 vong=3 | Nét hoà bình vẽ từ trên xuống rồi toả ra hai nhánh, vòng tròn thở ra
+  doc c: draw 12 36
+  trai c: draw 20 52
+  phai c: draw 20 52
+  vong c: s .93@14G .95@38 1.01@56O .98@70S 1@84S
+  @fill a=0,1,2,3
+  a c: r -40@24G 12@54O -4@70S 0@84S; s .88@24G 1@54O
+  @fill-duo vong=0 net=1
+  net c: r -40@24G 12@54O -4@70S 0@84S
+picnic-table 1020 chant=0 chanp=1 ghe=2 mat=3 | Bàn dã ngoại bị đặt phịch xuống, chân doãng ra, mặt bàn oằn rồi bật
+  root 9,15: ty .1@10 -1.3@26O 0@40F; r 0@10 -5@26O 0@40F
+  mat c: ty 0@40 1.4@47O -.3@62G 0@78S; sx 1@40 1.06@47O 1@64S
+  ghe c: ty 0@40 .8@47O -.2@62G 0@78S
+  chant 5.5,3.8: r 0@40 7@47O -2@62G 0@78S; sy 1@40 .92@47O 1@62G
+  chanp 12.5,3.8: r 0@40 -7@47O 2@62G 0@78S; sy 1@40 .92@47O 1@62G
+priority-high-2 960 cao=0 vua=1 thap=2 | Ưu tiên cao: ba cột dựng vọt nối nhau, cột cao nhất rung chuông gấp gáp
+  thap b: sy .3@14F 1.15@28O 1@42S
+  vua b: sy .3@20F 1.08@36O 1@50S
+  cao b: sy .25@26F 1.02@44O 1@56; r 0@50 -5@56S 5@62S -4@68S 3@74S 0@84S
+priority-low-2 1080 cao=0 vua=1 thap=2 | Ưu tiên thấp: chỉ cột nhỏ nhún nhẹ nhàng, hai cột rỗng xẹp nhường chỗ
+  thap b: sy .7@16G 1.45@40O 1.35@56 1@78G; sx 1.05@16G .95@40O 1@60
+  vua b: sy 1@14 .62@38G .66@56 1@80G
+  cao b: sy 1@18 .5@42G .54@58 1@84G
+priority-medium-2 1020 cao=0 vua=1 thap=2 | Ưu tiên vừa: cột giữa nhảy bật lên hơn hẳn, cột bên cạnh đẩy trễ
+  vua b: sy .6@18G 1.55@38P 1.45@54 1@74G; sx 1.05@18G .94@38O 1@58
+  thap b: sy .7@22G 1.3@44O 1.2@56 1@78G
+  cao b: sy 1@20 .78@40G .82@56 1@78G
+slash-circle 1000 vong=0 gach=1 | Vạch chéo xoay nửa vòng quét ngang rồi khoá lại đúng góc
+  gach c: r 18@16G -196@50G -180@66S; s .8@16G 1.35@44O 1@66S
+  vong c: s 1@44 .95@52O 1.01@66S 1@80S
+  all c: r 18@16G -196@50G -180@66S; s .92@16G .94@50 1@70S
+square-number-one 960 so=0 khung=1 | Số 1 bị đóng dấu xuống giữa ô, ô vuông nén rồi nẩy bung
+  so c: s 1.5@20G .85@36F 1.06@52O 1@70S; r -7@20G 0@36F
+  khung c: s 1.02@20G .86@38F 1.04@54O .98@68S 1@82S
+  all c: s 1.04@18 .82@36F 1.03@54O .98@68S 1@82S

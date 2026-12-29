@@ -1,0 +1,156 @@
+# filtering-sorting
+bars-filter 1000 a=1 b=0 c=2 | Ba vạch lọc lần lượt thót lại từ trên xuống, như dữ liệu chảy qua phễu
+  a c: sx .4@20G 1.05@40O 1@56S
+  b c: sx 1@12 .4@32G 1.12@52O 1@68S
+  c c: sx 1@24 .3@44G 1.7@64O 1@84S; ty 0@44 .8@64O 0@84S
+circle-bars-filter 1040 ring=3 a=2 b=0 c=1 | Ba vạch rơi xuống từng nấc trong vòng tròn, vòng lún khi vạch cuối chạm đáy
+  a c: ty 0@20 -1@28 .5@44F 0@60S; sx .6@24G 1.05@44O 1@60S
+  b c: ty -1.6@22G .4@38F 0@54S; sx .7@22G 1.08@38O 1@54S
+  c c: ty -3@18G .6@34F 0@52S; sx .7@18G 1.2@36O 1@54S
+  ring b: sy 1@33 .95@41O 1@60S
+  all c: r -13@16G 11@38S -5@56S 0@74S; sy .94@16G 1.01@40O 1@60
+empty 1000 a=0 b=2 slash=1 | Vạch rỗng chém qua, hai nửa vòng tách ra rồi ghép lại
+  slash 9,9: r 26@20G -7@42F 0@58S; s .85@20G 1.03@42F 1@58S
+  a c: tx 0@38 -.8@50O 0@74G; ty 0@38 -.8@50O 0@74G
+  b c: tx 0@38 .8@50O 0@74G; ty 0@38 .8@50O 0@74G
+eye-lens 1080 lens=0,2 lid=1 | Con ngươi kính lúp đảo một vòng trong mắt rồi dừng nhìn, mí mắt mở to
+  lens c: tx -1.8@20G -.6@36S 1.5@50S 0@70S; ty .6@20 -1.4@36S -.4@50S 0@70S; s 1@52 1.14@66O 1@84S
+  lid c: sy .9@20G .94@50 1.06@66O 1@84S
+filter 980 funnel=0 | Phễu bị vặn xoắn như vắt khăn, nước lọc dồn xuống cổ rồi giãn ra
+  funnel 9,16: k -9@20G 8@42G -3@60S 0@76S; sx .86@20G 1.04@44O 1@64S
+filter-2 1000 funnel=0 | Phễu há miệng hớp một ngụm: rướn cao, nuốt xuống, thân phình rồi xẹp
+  funnel b: sy .8@20G 1.07@38O .9@54F 1.02@70O 1@86S; sx 1.06@20G .9@38O 1.05@54F .99@70 1@86
+filter-2-minus 960 funnel=0 bar=1 | Dấu trừ rút vào cổ phễu rồi bật dài ra, phễu xẹp bớt một nấc
+  bar l: sx .15@26F .15@34 1.2@50O 1@68S
+  funnel tl: s 1@20 .9@32O .9@40 1.02@56O 1@74S
+filter-2-off 1000 top=1 low=0 slash=2 | Vạch tắt chém đứt phễu, cuống rơi xuống một nhịp rồi được giữ lại
+  slash c: draw 16 40
+  top c: r 0@30 -5@42O 2@60S 0@76S; ty 0@30 -.4@42O 0@64S
+  low t: ty 0@34 1.1@50F -.2@66O 0@80S; r 0@34 12@50O 0@72S
+filter-2-plus 1000 funnel=0 plus=1,2 | Dấu cộng xoay vặn vào cạnh cổ phễu, miệng phễu mở rộng đón thêm
+  plus c: r -22@18G 98@42F 90@58S; s .7@18G 1.12@42O 1@58S
+  funnel 7.5,16: sx 1@34 1.06@46O .98@62S 1@78S; r 0@34 -4@46O 0@66S
+filter-3 1100 funnel=0 dots*=4,5,1,3,2 | Hạt lần lượt rơi tọt vào miệng phễu, phễu nuốt phập phồng
+  dots c: ty -.3@10 0@16 5.5@36F 5.5@44 0@45L; s 1@24 .2@36F .2@45 1.2@64O 1@80S; step 5
+  funnel b: sy 1@28 .93@35O 1.02@44 .92@52O 1.03@66S 1@82S; sx 1@28 1.03@35O 1@44 1.04@52O 1@66S
+filter-minus 1000 funnel=0 bar=1 | Dấu trừ quệt ngang như gạt bớt, phễu lắc lư theo cú gạt
+  bar c: tx 0@6 .3@16 -1.6@34F .4@52O 0@68S; sx 1@16 1.15@34 .9@52 1@68S
+  funnel 8,16: r 0@28 -7@40O 5@56S -2@72S 0@86S
+filter-off 1040 top=0 low=1 slash=2 | Phễu run bần bật vì tắc, vạch tắt gạt từ dưới lên thì đứng im
+  slash 2,16: s .06@24F .06@32 1.02@52O 1@68S
+  top b: tx -.5@10S .5@18S -.4@26S .3@34S 0@44S; sy 1@46 .9@56O 1@76S
+  low b: tx .5@10S -.5@18S .4@26S -.3@34S 0@44S; sy 1@50 .84@60O 1@80S
+filter-plus 980 funnel=0 plus=1,2 | Dấu cộng rơi vào phễu một nhịp rồi bật ra thành bộ lọc mới
+  plus c: tx -3.2@28G -3.2@36 .3@54O 0@70S; ty .4@28 .4@36 0@54; s .3@28G .3@36 1.15@54O 1@72S; r -90@28 -90@36 0@54O
+  funnel b: sy 1@24 .9@34O 1.03@50O 1@68S; sx 1@24 1.04@34O .98@50 1@68
+magnifier 1080 glass=0,1 | Kính lúp lượn một vòng tròn tìm kiếm rồi dừng, nghiêng nhìn kỹ
+  glass c: tx -1.2@14G -.4@28S 1.6@42S .5@56S 0@70G; ty .5@14G -1.4@28S -.2@42S 1.3@56S 0@70G; r 0@50 -8@66 0@88S; s .84@14 .84@62 1@80G
+magnifier-2 960 lens=1 handle=0 | Cán rời lao lên cắm vào mặt kính, kính phóng to một nấc
+  handle c: tx .3@16G -1.8@36F -1.3@48 0@72S; ty .3@16G -1.8@36F -1.3@48 0@72S
+  lens br: s 1@34 .86@42O 1.05@58O 1@76S
+magnifier-3 1040 glass=0,1 glint=2 | Vệt sáng lướt trọn vòng quanh mặt kính khi kính nghiêng soi
+  glass 15,15: r 7@20G -7@44G 0@68S
+  glint 7.8,7.8: r -20@18G 370@58G 360@74S
+  all 15,15: r 7@20G -7@44G 0@68S
+magnifier-alert 1000 glass=0,1 tri=2 mark=3,4 | Biển cảnh báo nhảy dựng trên góc kính, dấu than nháy, kính giật lùi
+  @fill glass=1 tri=0
+  @fill-duo glass=0,2 tri=1
+  tri b: ty .2@14 -.5@28O 0@40F; r 0@14 -9@28O 9@42S -6@54S 3@66S 0@80S; s .88@14G 1@28
+  mark tri>c: s 1@24 1.25@36O 1@52S
+  glass 15,15: r 0@22 -9@36O 3@56S 0@74S
+magnifier-alert-2 1020 glass=0,1 stem=2 dot=3 | Kính soi trượt qua, giật mình khựng lại, dấu than bật cao trong mặt kính
+  glass c: tx -1@18G 1.2@38G .6@50 0@72S; ty .6@18 0@38; r 0@36 -6@46O 0@66S; s .92@18 .92@60 1@76
+  stem glass>b: sy 1@36 .5@42 1.35@54O 1@72S
+  dot glass>c: ty 0@38 .3@44 -.8@56O 0@70F
+magnifier-check 1020 glass=0,1 tick=2 | Kính soi một vòng nhỏ, tìm thấy, dấu tích vút lên từ mặt kính
+  @fill glass=0 tick=1
+  glass 15,15: r 8@16G -6@34S 0@50S; s 1@48 .94@58O 1@78S
+  tick 9,8.5: s 1@10 .1@24F .1@40 1.12@58O 1@76S; r 0@10 -40@24 -40@40 0@58O
+magnifier-face-grin 1080 glass=0,1 eyes=2,3 mouth=4 | Kính mặt cười gật gù thích thú, mắt chớp, miệng cười toác
+  glass 14.5,14.5: r -5@16G 9@32S -5@48S 5@64S 0@82S
+  eyes glass>c: sy 1@24 .15@32F .15@37 1.1@48O 1@64S
+  mouth glass>t: sy .7@18G 1.35@44O 1.25@58 1@78S; sx .85@18G 1.2@44O 1.15@58 1@78S
+magnifier-face-worried 1080 glass=0,1 eyes=2,3 mouth=4 | Kính mặt lo lắng lắc đầu, mắt đảo qua lại, miệng run
+  glass 14.5,14.5: r 3@18G -4@40G 3@62G 0@82S; s .95@14 .95@66 1@84
+  eyes glass>c: tx -1@18G -1@28 1@42G 1@56 0@74G
+  mouth glass>b: sx .8@16S 1.12@28S .84@40S 1.1@52S .92@64S 1@76S; sy 1.1@16S .85@28S 1.1@40S .88@52S 1@68S
+magnifier-history 1060 glass=0,1 arrow=2,3 | Mũi tên quay ngược kéo về trái, kính bị quay lùi theo thời gian
+  @fill glass=0 arrow=1
+  @fill-duo glass=0,1 arrow=2
+  arrow r: sx .55@18G .55@26 1.06@44O 1@62S; tx 0@26 0@44
+  glass 7.8,7.8: r 6@20G -20@44F -14@56 0@80G
+magnifier-minus 980 glass=0,1 bar=2 | Thu nhỏ: mặt kính co lại, dấu trừ ngắn đi rồi bật ra đủ dài
+  glass 16,16: s 1.02@12G .72@36O .74@50 1.02@72O 1@86S
+  bar glass>c: sx 1@14 .3@34F .3@46 1.3@64O 1@82S
+magnifier-plus 1000 glass=0,1 plus=2,3 | Phóng to: dấu cộng vặn một góc, mặt kính phồng lên theo
+  glass 16,16: s .78@20G 1.03@46O .98@62S 1@78S
+  plus glass>c: r -20@20G 100@48F 90@64S; s .8@20 1.15@48O 1@66S
+magnifier-slash 1000 glass=0,1,2 slash=3 | Kính đang dò thì bị gạch ngang, lảo đảo gục xuống rồi dựng lại
+  @fill glass=0,1,2 slash=3
+  @fill-duo glass=0,1,2 slash=3
+  slash 7.8,7.8: r -30@16G -30@24 6@42F 0@58S; s .5@16G .5@24 1.02@42F 1@58S
+  glass 15,15: r 6@18G 0@38 -10@50O 3@68S 0@84S
+magnifier-sparkle 1060 glass=0,1 spark=2 | Tia sáng tắt lịm rồi bùng lên giữa mặt kính, kính nghiêng qua ngắm
+  glass 15,15: r 8@22G -6@48G 0@70S
+  spark glass>c: s .1@22F .1@30 1.3@50O .94@66S 1@80S; r -90@22 -90@30 0@50O
+magnifier-sparkle-2 1040 glass=0,1 spark=2 | Tia sáng ở góc nháy hai nhịp, kính ngả ra né ánh chói
+  @fill glass=0 spark=1
+  @fill-duo glass=0 spark=1
+  spark c: s .5@14G 1.08@28O .6@40S 1.12@56O 1@74S; r 0@14 45@40 90@60O 90@80
+  glass 14.5,14.5: r 0@16 -7@30O -2@42 -9@58O 0@80S
+magnifier-star 1080 glass=0,1 star=2 | Ngôi sao nhún rồi nhảy xoay một cánh, chạm đất thì kính nảy lên
+  @fill glass=1 star=0
+  @fill-duo glass=0,2 star=1
+  star sao: ty .4@16G -1.8@36O .2@54F 0@70S; r -8@16G 72@54G 72@80; s .9@16G 1.05@36 .94@58O 1@74S
+  glass 15,15: r 0@52 6@62O -2@76S 0@90S
+magnifier-star-2 1020 glass=0,1 star=2 | Kính lượn qua ngôi sao, sao xoay một cánh phồng to dưới mặt kính
+  glass c: tx .9@18G -.9@42G 0@66S; ty -.6@18 .5@42 0@66; s .92@14 .92@56 1@74
+  star glass>sao: r -10@18G 78@48G 72@66S; s .8@18G 1.25@48O 1@68S
+quick-search 900 glass=0,1 bolt=2 | Tia chớp đánh xuống mặt kính, kính giật nảy như bị điện
+  @fill glass=1 bolt=0
+  @fill-duo glass=0,2 bolt=1
+  bolt t: sy .5@16G 1.12@32F .96@46O 1@62S; sx .8@16G 1@32
+  glass 15.5,15.5: r 0@30 -8@37O 6@47S -4@57S 2@67S 0@78S; s 1@30 .93@38O 1@60S
+search-area 1080 tl=0 tr=1 bl=2 glass=3,4 | Kính lúp quét từ góc này sang góc kia, khung ngắm siết vào mục tiêu
+  glass c: tx -2@20G 2@40G .3@54 0@66S; ty -1.8@20G -1.2@40G .6@54 0@66S
+  tl c: tx 0@46 1.4@60O -.2@76S 0@88S; ty 0@46 1.4@60O -.2@76S 0@88S
+  tr c: tx 0@46 -1.4@60O .2@76S 0@88S; ty 0@46 1.4@60O -.2@76S 0@88S
+  bl c: tx 0@46 1.4@60O -.2@76S 0@88S; ty 0@46 -1.4@60O .2@76S 0@88S
+search-content 1080 l1=3 l2=2 l3=1 l4=0 glass=4,5 | Kính lúp rà từ dòng trên xuống dòng dưới, dòng nào được soi thì dài ra
+  glass c: ty -3@22G -2.8@30 3@56G 2.6@64 0@82S; tx -.6@22 -.6@64 0@82
+  l1 l: sx 1@12 .8@20 1.08@32O 1@48S
+  l2 l: sx 1@24 .7@32 1.3@44O 1@58S
+  l3 l: sx 1@36 .7@44 1.3@54O 1@68S
+  l4 l: sx 1@48 .8@55 1.08@66O 1@82S
+search-content-2 1000 l1=2 l2=1 l3=0 glass=3,4 | Kính nghiêng ghé sát các dòng, chữ gõ ra từng dòng dưới mặt kính
+  l1 l: sx 1@4 .2@18F 1.04@38O 1@54S
+  l2 l: sx 1@12 .1@26F 1.2@46O 1@62S
+  l3 l: s 1@20 .1@34F 1.6@54O 1@70S
+  glass 16,16: r 8@18G -9@46G 3@66S 0@80S; s .92@18 1@50
+sort-alpha-ascending 1020 arrow=0,1 a=2,3 z=4 | Mũi tên phóng lên, chữ Z và chữ A nhích lên từng nấc theo sau
+  arrow b: sy .72@20G 1.06@38F .97@50O 1@66S; ty .4@20G -.4@38F 0@56O
+  a c: ty .9@24G -.7@44O 0@62F
+  z c: ty .9@30G -.9@52O 0@70F
+sort-alpha-descending 1020 arrow=0,1 a=2,3 z=4 | Mũi tên cắm xuống, chữ A rơi đè, chữ Z bẹp nhẹ rồi bật lại
+  arrow t: sy .72@20G 1.06@38F .97@50O 1@66S; ty -.4@20G .4@38F 0@56O
+  a c: ty -.4@20G 1.5@40F 0@62P
+  z b: sy 1.04@22G 1@38 .82@46O 1.04@62O 1@78S; sx 1@38 1.08@46O 1@62S
+sort-num-ascending 1060 arrow=0,1 one=2 nine=3,4 | Số 1 và số 9 nối nhau nhảy lên bậc theo mũi tên bật cao
+  arrow c: ty 1.4@18G -.7@36F .6@50S 0@66S; sx 1@18 .84@36 1@52S
+  one b: sy .84@24G 1.08@38O 1@52S; r 0@24 -9@40O 4@56S 0@72S
+  nine b: sy 1@20 .84@34G 1.08@48O 1@62S; r 0@34 9@50O -4@66S 0@82S
+sort-num-descending 1060 arrow=0,1 one=2 nine=3,4 | Số 1 ngả rồi trượt xuống húc số 9, mũi tên chúi xuống hai nhịp
+  arrow c: ty -.6@12G .5@24F -.9@38G .7@54F 0@74S
+  one b: r -8@20G 6@42F 0@62S; ty -.3@20G .9@42F 0@62S
+  nine c: ty 0@40 .5@50O 0@70S; r 0@40 12@52O -5@68S 0@84S
+square-dashed-search-sparkle 1080 tr=0 bl=1 spark=2 glass=3,4 | Kính lúp đi chéo xuống giữa khung, tia sáng lóe lên rồi hất kính về góc
+  @outline-duo tr=1 bl=2 spark=3 glass=4,5
+  glass c: tx -.3@10 3@32G 3@40 0@60O; ty -.3@10 3@32G 3@40 0@60O
+  spark c: s .5@24G .5@34 1.12@50O .96@66S 1@80S; r 0@24 0@34 90@54O 90@80
+  tr c: tx 0@38 .4@50O 0@70S; ty 0@38 -.4@50O 0@70S; s 1@24 .9@34 1@50
+  bl c: tx 0@38 -.4@50O 0@70S; ty 0@38 .4@50O 0@70S; s 1@24 .9@34 1@50
+window-search 1040 dots*=0,1 bar=2 frame=3 glass=4,5 | Kính lúp lượn vào trong cửa sổ rồi về góc, hai nút cửa sổ nháy theo
+  glass c: tx .1@8 -5.5@32G -2.4@48G 0@66G; ty .1@8 -1@32 -2@48 0@66G; s 1@8 1.05@32 1@66
+  dots c: s 1@20 1.6@34O 1@54S; step 10
+  bar l: sx 1@60 .95@68O 1@86S
+  frame tl: s 1@60 .97@68O 1@86S

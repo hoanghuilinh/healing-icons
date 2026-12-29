@@ -1,0 +1,380 @@
+arrow-rotate 1050 orbit=0 head=1 | Mũi tên lùi lấy đà rồi lượn theo quỹ đạo bầu dục, đường vẽ kéo theo sau
+  head c: tx 1.6@16G -4.2@40F -3.8@50 0@74G; ty -.8@16G -.6@40F -.5@50 0@74G; r -18@16G 24@40F 18@50 0@74G
+  orbit 9,8.5: sx .93@16G 1.02@42O 1@62S; r 4@16G -8@42O -5@52 0@74G
+augmented-reality 1080 cube=0,1,2 pad=3,4,5 | Khối lập phương hiện ra từ bệ chiếu, bay lên lơ lửng xoay mặt rồi hạ về
+  @fill-duo cube=2,3,4 pad=0,1
+  cube 9,9: s .3@20F .3@26 1.08@46O 1@64S; ty 2@20F 2@26 -.3@46O 0@64S; sx 1@26 .8@36 1@48
+  pad 9,16.3: sx .9@22G 1.02@38O 1@58S; sy 1.06@22G .92@38O 1@58S
+augmented-reality-2 1080 cube=0,1,2 pad=3,4,5 | Khối vuông nhảy lên khỏi đế rồi rơi khớp vào lòng đế, đế lún hấp lực
+  @fill-duo cube=2,4,5 pad=0,1,3
+  cube 9,9.1: ty .6@14G -.8@32O 1.6@50F 1.4@60 0@80G; sy .92@14G 1.03@32O .92@54O 1@74
+  pad c: ty 0@48 .6@55O 0@76G; sx .97@16G 1@32 1@48 1.04@56O 1@76G
+axis 1080 lx=0 lyz=1 hz=2 hy=3 hx=4 | Ba trục rút về gốc rồi phóng ra cùng lúc, đầu mũi tên bật sau
+  @fill tr=0 hz=1 hy=2 hx=3
+  @fill-duo tr=0 hz=1 hy=2 hx=3
+  tr 7.3,10.8: s .55@22G .55@28 1.02@44O 1@62S
+  lx 7.3,10.8: s .55@22G .55@28 1.02@44O 1@62S
+  lyz 7.3,10.8: s .55@22G .55@28 1.02@44O 1@62S
+  hx c: tx -4@22G -4@28 .2@46O 0@64S; s .6@22 .6@28 1.15@50O 1@68S
+  hy c: ty 4@22G 4@28 -.2@46O 0@64S; s .6@22 .6@28 1.15@50O 1@68S
+  hz c: tx 2.5@22G 2.5@28 -.2@46O 0@64S; ty -2.5@22G -2.5@28 .2@46O 0@64S; s .6@22 .6@28 1.15@50O 1@68S
+axis-2 1100 l1=0 h1=1 l2=2 h2=3 l3=4 h3=5 | Ba trục co ngắn về gốc rồi vươn ra nối đuôi nhau, cả hệ ngả qua ngả lại như đang xoay góc nhìn
+  root 9,10.3: k -6@20G 7@44S -4@64S 0@82S
+  l3 b: sy .62@18F .62@22 1.04@40O 1@58S
+  h3 c: ty 3@18F 3@22 -.3@40O 0@58S
+  l1 tr: s .62@18F .62@30 1.04@48O 1@66S
+  h1 c: tx 2.5@18F 2.5@30 -.3@48O 0@66S; ty -2@18F -2@30 .2@48O 0@66S
+  l2 tl: s .62@18F .62@38 1.04@56O 1@74S
+  h2 c: tx -2.5@18F -2.5@38 .3@56O 0@74S; ty -2@18F -2@38 .2@56O 0@74S
+  @fill tr=0 ha=1 hb=2 hc=3
+  @fill-duo tr=0 ha=1 hb=2 hc=3
+  tr 9,10.3: s .62@18F .62@26 1.04@46O 1@64S
+  hc 9,3.5: ty 3@18F 3@26 -.3@46O 0@64S
+  ha 4,14: tx 2.5@18F 2.5@26 -.3@46O 0@64S; ty -2@18F -2@26 .2@46O 0@64S
+  hb 14,14: tx -2.5@18F -2.5@26 .3@46O 0@64S; ty -2@18F -2@26 .2@46O 0@64S
+axis-dotted-x 1050 head=0 shaft=1 up*=4,3,2 dn*=7,6,5 | Trục X phóng sang phải, hai trục chấm mờ nhấp nháy lan ra từ gốc
+  @fill x=0 up0=3 up1=2 up2=1 dn0=6 dn1=5 dn2=4
+  @fill-duo x=6 up0=2 up1=1 up2=0 dn0=5 dn1=4 dn2=3
+  shaft l: sx .4@20G 1.05@38F .97@50 1@68S
+  head c: tx -5.4@20G .4@38F -.2@50O 0@68S
+  x 7.3,10.8: s .5@20G 1.04@38F .97@50 1@68S
+  up c: s 1@22 .3@32F 1.3@48O 1@64S; step 8
+  dn c: s 1@22 .3@32F 1.3@48O 1@64S; step 8
+axis-dotted-y 1050 head=0 shaft=1 rt*=5,4,2 dn*=7,6,3 | Trục Y nén xuống như lò xo rồi vọt thẳng lên, các chấm bị hút rồi văng ra
+  @fill y=0 rt0=4 rt1=3 rt2=1 dn0=6 dn1=5 dn2=2
+  @fill-duo y=6 rt0=3 rt1=2 rt2=0 dn0=5 dn1=4 dn2=1
+  shaft b: sy .5@22G 1.04@38F .95@50O 1@70S
+  head c: ty 4.5@22G -.3@38F .4@50O 0@70S; sx 1.15@22G .92@38 1.05@50 1@70S
+  y 7.8,10.8: s .58@22G 1.04@38F .95@50O 1@70S
+  rt c: tx -.8@24G .5@42O 0@62S; step 5
+  dn c: tx .7@24G -.4@42O 0@62S; ty -.7@24G .4@42O 0@62S; step 5
+axis-dotted-z 1050 head=0 shaft=1 up*=4,3,2 rt*=7,6,5 | Trục Z đâm chéo ra phía người nhìn, đầu mũi tên phồng to dần như tới gần
+  @fill z=0 up0=3 up1=2 up2=1 rt0=6 rt1=5 rt2=4
+  @fill-duo z=6 up0=2 up1=1 up2=0 rt0=5 rt1=4 rt2=3
+  shaft tr: s .4@20G 1.03@42F .97@56O 1@72S
+  head 7.3,10.8: s .4@20G 1.06@42F .97@56O 1@72S
+  z 7.3,10.8: s .4@20G 1.05@42F .97@56O 1@72S
+  up c: ty 0@30 .6@44O 0@64S; s 1@30 .7@44O 1@64S; step 4
+  rt c: tx 0@30 -.6@44O 0@64S; s 1@30 .7@44O 1@64S; step 4
+axis-x 980 head=0 shaft=1 rest=2 | Chỉ riêng trục X co lại rồi bắn sang phải, hai trục kia dội ngược sang trái
+  shaft l: sx .55@20G 1.06@38F .96@52O 1@70S
+  head c: tx -4.1@20G .5@38F -.3@52O 0@70S
+  @fill tr=0 dau=1
+  @fill-duo tr=0 dau=1
+  dau 15,10.8: tx -3@20G .35@38F -.2@52O 0@70S
+  tr 7.3,10.8: sx .66@20G 1.04@38F .98@52O 1@70S
+  rest 7.3,10.8: k 0@32 5@42O -2@58S 0@74S
+axis-y 980 head=0 shaft=1 rt=2 dn=3 | Trục Y chồi lên như mầm cây, hai trục nền trĩu xuống đỡ rồi bật thẳng
+  shaft b: sy .6@20G 1.05@38O .97@54S 1@70S
+  head c: ty 3.6@20G -.4@38O .2@54S 0@70S; r 0@20 -8@38 6@54S 0@72S
+  rt l: r 0@22 6@38O -3@56S 0@74S
+  dn tr: r 0@22 -6@38O 3@56S 0@74S
+  @fill tr=0 dau=1
+  @fill-duo tr=0 dau=1
+  dau 7.3,3: ty 3.6@20G -.4@38O .2@54S 0@70S
+  tr 7.3,16.3: sy .75@20G 1.03@38O .98@54S 1@70S
+axis-z 980 shaft=0 head=1 rt=2 up=3 | Trục Z trượt chéo xuống kéo gốc toạ độ, hai trục kia ngả theo rồi đứng lại
+  shaft tr: s .55@20G 1.03@38F .97@52O 1@70S
+  head c: tx 2.4@20G -.3@38F .2@52O 0@70S; ty -2.4@20G .3@38F -.2@52O 0@70S
+  up b: r 0@24 -7@40O 3@58S 0@74S
+  rt l: r 0@24 7@40O -3@58S 0@74S
+  @fill tr=0 dau=1
+  @fill-duo tr=0 dau=1
+  dau 3.5,14.5: tx 1.65@20G -.1@38F .1@52O 0@70S; ty -1.65@20G .1@38F -.1@52O 0@70S
+  tr 7.3,10.8: s .7@20G 1.02@38F .98@52O 1@70S
+cube 1080 top=0 edge=1 shell=2 | Khối hộp lăn nghiêng trên một cạnh rồi đổ về đứng vững, đập xuống nền
+  @fill-duo khoi=0,1,2
+  shell b: r -5@14G 16@36O 13@46 0@62F -3@72O 0@84F; sy .95@14G 1@30 1@60 .93@67O 1@86G
+  top shell>c: theo
+  edge shell>c: theo
+  khoi b: r -5@14G 16@36O 13@46 0@62F -3@72O 0@84F; sy .95@14G 1@30 1@60 .93@67O 1@86G
+  all b: r -5@14G 16@36O 13@46 0@62F -3@72O 0@84F; sy .95@14G 1@30 1@60 .93@67O 1@86G
+cube-2 1050 arms=0 leg=1 shell=2 | Ba gân bên trong rút về tâm rồi đâm ra, vỏ khối căng phồng từng góc
+  arms 9,9: s .3@20G .3@28 1.18@44O .96@60S 1@76S
+  leg t: sy .3@20G .3@28 1.18@44O .96@60S 1@76S
+  shell c: s .94@20G .94@28 1.04@46O 1@66S
+  all c: s .88@20G .88@28 1.04@46O .98@60S 1@76S
+cube-axis 1080 ay=0 al=1 ar=2 shell=3 top=4 edge=5 | Khối quay kẽo kẹt qua lại, ba trục đâm dài ra ở ba góc rồi thụt vào
+  @fill ay=0 al=1 ar=2 shell=3
+  @fill-duo ar=0 al=2 ay=5 shell=1,3,4
+  shell c: sx .84@20G 1.03@38O .92@54S 1@70S
+  top shell>c: theo
+  edge shell>c: theo
+  ay b: sy .3@20G 1.35@40O 1@62S
+  al tr: s .3@20G 1.3@44O 1@66S
+  ar tl: s .3@20G 1.3@48O 1@70S
+cube-floor 1050 shell=0 top=1 edge=2 floor=3 | Khối hộp rơi phịch xuống sàn, sàn tròn loang rộng rồi co về
+  @fill-duo shell=0,1,2 floor=3
+  shell b: ty -1.4@24O .5@40F 0@58G; sy 1.03@24O .86@45O 1.03@62G 1@78; sx .98@24O 1.05@45O 1@62G
+  top shell>c: theo
+  edge shell>c: theo
+  floor c: sx .82@24O .82@38 1.08@52O 1@72S; ty 0@38 .4@46O 0@66S
+cube-settings 1080 top=0 edge=1 shell=11 ring=10 teeth=2-9 | Bánh răng quay hai nấc khựng lại, khối bên cạnh bị cài lại góc theo từng nấc
+  @fill shell=0 ring=1
+  @fill-duo shell=0,1 ring=2
+  teeth 14,13.75: r -8@10G 49@28O 45@38 94@56O 90@68S; s .92@12O .92@60 1@78G
+  ring 14,13.75: r -8@10G 49@28O 45@38 94@56O 90@68S; s .92@12O .92@60 1@78G
+  shell 8.3,9: r 0@16 -5@28O -3@38 -8@56O 0@80G; s 1@16 .96@28 1@60
+  top shell>c: theo
+  edge shell>c: theo
+cube-transparent 1080 c1=2,3 c2=6,7 c3=8,10 c4=4,5 c5=0,1 c6=11,12 core=9,13 | Sáu góc khối trong suốt bung ra khỏi lõi rồi lần lượt hút khít về
+  @fill c1=1 c2=3 c3=4 c4=2 c5=0 c6=5 core=6
+  @fill-duo c1=2 c2=0 c3=4 c4=1 c5=3 c6=5 core=6
+  core 9,9: s .5@18G 1.25@34O .95@52S 1@68S; r 0@18 120@48O 120@100
+  c1 c: tx 1.6@18G -.4@38O 0@58S; ty -.9@18G .3@38O 0@58S
+  c2 c: tx 1.6@18G -.4@38O 0@58S; ty .9@18G -.3@38O 0@58S
+  c3 c: ty 1.8@18G -.4@38O 0@58S
+  c4 c: tx -1.6@18G .4@38O 0@58S; ty .9@18G -.3@38O 0@58S
+  c5 c: tx -1.6@18G .4@38O 0@58S; ty -.9@18G .3@38O 0@58S
+  c6 c: ty -1.8@18G .4@38O 0@58S
+  @outline-duo nen=0 c1=3,4 c2=7,8 c3=9,11 c4=5,6 c5=1,2 c6=12,13 core=10,14
+  nen 9,9: s .8@18G 1.04@38O 1@58S
+cubes 1080 a=0,1,2 b=3,4,5 up=6,7,8 | Khối trên nhảy lên rồi rơi vào kẽ, hai khối dưới bị nêm dạt ra hai bên
+  @fill duoi=0 up=1
+  @fill-duo a=0,2,8 b=1,3,4 up=5,6,7
+  up b: ty .3@12G -1.6@30O .3@46F 0@64S; r 0@12 6@30O 0@46F; sy .94@12 1@30 1@44 .92@50O 1@68G
+  a br: tx 0@44 -.6@52O 0@72G; r 0@44 -4@52O 0@72G
+  b bl: tx 0@44 .6@52O 0@72G; r 0@44 4@52O 0@72G
+  duoi b: sy 1@44 .91@51O 1@70G; sx 1@44 1.03@51O 1@70G
+cubes-2 1080 l=0,1,2 r=3,4,5 dn=6,7,8 | Ba khối tách ra ba hướng như xếp hình rồi trượt khớp vào nhau
+  @fill-duo l=0,1,2 r=6,7,8 dn=3,4,5
+  root c: s .88@20G .88@48 1@70S
+  l c: tx .2@12G -1.1@34O -1@48 .2@64F 0@80S; ty .1@12G -.8@34O -.7@48 .1@64F 0@80S
+  r c: tx -.2@12G 1.1@34O 1@48 -.2@64F 0@80S; ty .1@12G -.8@34O -.7@48 .1@64F 0@80S
+  dn c: ty -.2@12G 1.2@34O 1.1@48 -.3@64F 0@80S
+cylinder 1050 bot=0 l=1 r=2 top=3 | Mặt trên hình trụ bị ấn tụt xuống như lon nước rồi kéo cao trở lại
+  @fill than=0 top=1
+  @fill-duo than=0,1 top=2
+  top c: ty 4.2@26G 4.2@36 -.4@54O 0@72S; sx 1.05@26G 1.05@36 .99@54O 1@72S
+  l b: sy .56@26G .56@36 1.03@54O 1@72S; tx -.2@26G -.2@36 0@54O
+  r b: sy .56@26G .56@36 1.03@54O 1@72S; tx .2@26G .2@36 0@54O
+  bot c: sx 1.05@26G 1.05@36 .99@54O 1@72S
+  than b: sy .64@26G .64@36 1.03@54O 1@72S; sx 1.05@26G 1.05@36 .99@54O 1@72S
+  @outline-duo nen=0 bot=1 l=2 r=3 top=4
+  nen 9,13.8: sy .56@26G .56@36 1.03@54O 1@72S
+framework 1100 core=0,5 a=1 b=2 c=3 shell=4 | Lõi nhỏ bên trong co lại xoay rồi khớp ba thanh giằng căng ra chạm vỏ
+  @fill-duo core=0,1,2 shell=3,4,5
+  core 9,9: s .6@20G 1.14@40O .97@56S 1@72S; r -16@20G 8@40O 0@60S
+  a tl: s 1.5@20G .9@40O 1@60S
+  b tr: s 1.5@20G .9@40O 1@60S
+  c b: sy 1.7@20G .85@40O 1@60S
+  shell c: s 1@30 1.03@44O 1@64S
+  all c: s .88@20G 1.03@40O .98@56S 1@72S; r -8@20G 4@40O 0@60S
+ground-plane-detection 1100 plane=0 cube=1,2,3 r1=5 r2=4 r3=6 | Khối vuông tìm sàn: tia quét trên đầu chớp, khối đáp xuống, mặt sàn sáng rộng
+  @fill plane=0 cube=1 r2=2 r1=3 r3=4
+  @fill-duo r2=0 r1=1 r3=2 cube=3,4,5 plane=6
+  cube 9,13.7: ty -1.5@24O .8@42F 0@62G; sy 1.03@24 .88@47O 1@66G
+  plane c: s .8@24G .8@40 1.03@54O 1@74S
+  r1 b: sy 1@8 .3@24F 1.3@44O 1@60S
+  r2 b: sy 1@12 .3@28F 1.3@48O 1@64S
+  r3 b: sy 1@16 .3@32F 1.3@52O 1@68S
+hand-cube 1050 cube=0,1,2 hand=3,4,5 | Bàn tay hất khối vuông lên trời xoay nhẹ rồi hứng lại, tay chùng xuống
+  @fill hand=0 cube=1
+  @fill-duo hand=0,4 cube=1,2,3
+  cube c: ty 1.3@16G -.6@36O .9@56F 0@74G; r 0@16 -16@36O 0@56F; s .92@16 1@30
+  hand 1,14: r 5@16G -5@30O 0@50 4@60O 0@80G
+hand-pointing-cube 1050 cube=0,1,2 hand=3 | Ngón tay chọc vào khối, khối bị đẩy lật nghiêng rồi bật về
+  @fill hand=0 cube=1
+  @fill-duo cube=0,1,3 hand=2
+  hand 17,17: r 7@16G -7@34F -5@46 0@70G; tx .3@16G -.4@34F 0@66G
+  cube 4.5,4.9: r 0@32 -20@42O 8@60S -3@76S; s 1@32 .92@40O 1@60S
+head-front-vr-headset 1080 top=0 chin=1 visor=2 strap=3 mouth=4 lear=5 rear=6 | Kính VR được kéo xuống che mắt, miệng há ồ kinh ngạc
+  @fill top=0 chin=1 mouth=2 visor=3
+  @fill-duo chin=0 top=1 mouth=2 visor=3
+  visor c: ty -1.8@20G .5@40F 0@58S; r 0@8 -4@20G 0@40F
+  lear visor>c: theo
+  rear visor>c: theo
+  strap b: sy .5@20G 1.1@40F 1@58S
+  mouth c: sy 1@38 2.2@50O 2@64 1@82G; sx 1@38 .75@50O .8@64 1@82G
+  chin t: sy 1@38 1.05@50O 1.04@64 1@82G
+head-side-vr-headset 1080 head=0 face=1 visor=2 strap=3 | Kính trượt vào mắt húc nhẹ, dây đeo căng ra, đầu ngả ra sau
+  @fill head=0 face=1 kinh=2
+  @fill-duo head=0 visor=1 strap=2
+  visor c: tx 1.3@20G -.5@38F 0@56S
+  strap l: sx 1.18@20G .95@38F 1@56S
+  kinh 1.4,6.3: sx 1.1@20G .96@38F 1@56S
+  head 5,16: r 0@34 -5@44O 1.5@62S 0@78S
+  face 5,16: r 0@34 -5@44O 1.5@62S 0@78S
+hexagon 1080 e*=4,2,0,5,1,3 | Sáu góc lục giác sáng nảy lần lượt theo chiều kim đồng hồ khép kín hình
+  e 9,9: s 1@4 .7@20G 1.06@38O 1@54S; step 8
+  @outline-duo nen=0 e0=5 e1=3 e2=1 e3=6 e4=2 e5=4
+  nen 9,9: s .9@22G 1@60O
+hexagon-sparkle-2 1080 star=6 e1=4 e2=2 e3=0 e4=5 e5=1 e6=3 | Ngôi sao giữa nổ bung hất văng sáu góc rồi xoay về chỗ
+  star c: s .4@20G 1.2@38O .95@54S 1@70S; r 0@20 90@46O 90@100
+  e1 c: ty .9@20G -.4@40O 0@62S
+  e2 c: tx -.8@20G .4@40O 0@62S; ty .5@20G -.2@40O 0@62S
+  e3 c: tx -.8@20G .4@40O 0@62S; ty -.5@20G .2@40O 0@62S
+  e4 c: ty -.9@20G .4@40O 0@62S
+  e5 c: tx .8@20G -.4@40O 0@62S; ty -.5@20G .2@40O 0@62S
+  e6 c: tx .8@20G -.4@40O 0@62S; ty .5@20G -.2@40O 0@62S
+  @outline-duo nen=0 e1=5 e2=3 e3=1 e4=6 e5=2 e6=4 star=7
+  nen 9,9: s .86@20G 1.04@40O 1@62S
+icosahedron 1050 tri=0 shell=1 | Mặt tam giác xoay trọn một vòng trong vỏ như viên xúc xắc hai mươi mặt được gieo
+  tri 9,9: turn 360 16 62; s .72@16G .72@44 1@66S
+  shell c: r 6@16G -10@44O 4@62S 0@78S
+  all c: turn 360 16 62; s .95@16G .95@44 1@66S
+image-depth 1080 sun=0 front=1 back=2 | Núi gần lướt nhanh, núi xa trôi chậm hơn, mặt trời đi ngược lại tạo chiều sâu
+  front b: tx -.7@16G 1.2@40S -.3@62S 0@80S
+  back b: tx -.4@16G .5@40S -.1@62S 0@80S
+  sun c: tx 1@16G -2.4@40S .6@62S 0@80S; ty 0@16 .3@40 0@62
+image-depth-sparkle 1050 front=0 back=1 star=2 | Sao băng xoay tròn rơi sát đỉnh núi rồi vọt về, hai ngọn núi giật mình nhô
+  star c: ty -.2@12G 1.2@32F -.3@50O 0@66S; r 0@12 180@50G 180@100; s .7@14G 1.15@34 1@56S
+  front b: sy 1@28 .86@36O 1.05@54O 1@72S
+  back b: sy 1@32 .84@42O 1.08@60O 1@78S
+immersive-slider 1080 wall=0 lb=1 rb=2 bar=3 dot=4 | Chấm trượt đổi chỗ với gạch, phòng nhìn quay sang phải theo góc nhìn
+  @fill-duo bar=0 dot=1 wall=2,3,4
+  dot c: tx -.2@10G 6@38G 5.8@52 -.2@72G 0@88S
+  bar r: tx .2@10G -3.6@38G -3.5@52 .2@72G 0@88S
+  wall c: k 0@12 0@20 -1.5@38G 0@66G
+  lb c: tx .2@10G -1.3@38G -1.2@52 .2@72G 0@88S
+  rb c: tx .2@10G -1.3@38G -1.2@52 .2@72G 0@88S
+isolated-cube 1080 d1=0 d2=1 d3=2 d4=3 shell=4 top=5 edge=6 | Bốn chấm góc áp vào kẹp khối, khối nâng bổng lên giữa rồi thả
+  @fill-duo d1=0 d2=1 d3=2 d4=3 shell=4,5,6
+  d1 c: tx 1.3@24F 1.2@46 0@66O; ty 1.3@24F 1.2@46 0@66O
+  d2 c: tx -1.3@24F -1.2@46 0@66O; ty 1.3@24F 1.2@46 0@66O
+  d3 c: tx 1.3@24F 1.2@46 0@66O; ty -1.3@24F -1.2@46 0@66O
+  d4 c: tx -1.3@24F -1.2@46 0@66O; ty -1.3@24F -1.2@46 0@66O
+  shell c: s 1@20 .84@30O .86@46 1.05@62O 1@78S
+  top shell>c: theo
+  edge shell>c: theo
+obj-3d-back 1050 shaft=0 head=1 left=2 roof=3 right=4 | Mũi tên xuyên từ trong khối cắm phập xuống dưới, vỏ khối bật nhô lên
+  @fill arrow=0 roof=1
+  @fill-duo left=0 right=1 roof=2 arrow=3
+  shaft t: sy .55@20G 1.05@38F .97@52O 1@70S
+  head c: ty -4.4@20G .4@38F -.2@52O 0@70S
+  arrow 9,6: sy .55@20G 1.05@38F .97@52O 1@70S
+  roof c: ty .6@20G -.8@40O 0@62S
+  left c: ty .6@20G -.8@40O 0@62S
+  right c: ty .6@20G -.8@40O 0@62S
+obj-3d-front 1050 shaft=0 head=1 box=2 seam=3 lid=4 | Khối mở khay phóng mũi tên lên, khay giật lùi xuống chịu lực
+  @fill arrow=0 box=1
+  @fill-duo box=0,1 lid=2 arrow=3
+  shaft b: sy .5@20G 1.03@38F .95@52O 1@70S
+  head c: ty 3.6@20G -.2@38F .3@52O 0@70S
+  arrow 9,8.5: sy .5@20G 1.03@38F .95@52O 1@70S
+  box b: sy 1.05@20G .86@40O 1.02@58G 1@74; sx .98@20G 1.03@40O 1@58G
+  seam box>b: theo
+  lid box>c: theo
+panorama 1050 view=0 | Màn ảnh cong quét góc nhìn sang trái rồi sang phải, hai mép co giãn theo
+  view 9,9: k 0@10 -7@28S 7@52S -2@72S 0@86S; sx .94@28S .94@52S 1.02@72S 1@86S
+panorama-image 1080 hill=0 frame=1 sun=2 | Cảnh trong khung cong trôi ngang như xoay máy, mặt trời chạy xa hơn núi
+  sun c: tx -.4@12G 5.2@38S 5@48 0@76S; ty 0@12 -.4@38 0@76
+  hill 11,14.3: tx .3@12G -1.4@38S -1.3@48 0@76S; sx 1@12 .85@38 1@76
+  frame c: k 1@12 -2.5@38S -2@48 0@76S
+pyramid 1050 edge=0 shell=1 | Sống kim tự tháp ghim ở đỉnh, chân sống quét sang phải rồi sang trái như tháp đang xoay
+  edge 9,1.8: k 3@12G -15@36G 13@52G -4@70S 0@84S; sy 1@12 .87@36G 1@44 .89@52G 1@70S
+  shell b: sx .96@18G 1.02@44O 1@66S
+  @fill-duo l=0 r=1
+  l l: sx .95@12G 1.3@36G .72@52G 1.04@70S 1@84S
+  r r: sx 1.05@12G .7@36G 1.28@52G .96@70S 1@84S
+  all b: sx .9@20G 1.03@42O .98@58S 1@74S; sy 1.02@20G .98@42O 1@58S
+rotate-cube 1080 shell=0 top=1 edge=2 up=3 dn=4 | Hai mũi tên cong quay trọn vòng kéo khối giữa xoay nghiêng theo
+  @fill shell=0 up=1 dn=2
+  @fill-duo shell=0,1,2 up=3 dn=4
+  up 9,9: turn 360 16 64
+  dn 9,9: turn 360 16 64
+  shell c: s .88@16G .88@44 1.05@66O 1@82S; r -10@16G 14@48G 0@72S
+  top shell>c: theo
+  edge shell>c: theo
+rotation-360 1100 core=0 v=1 h=2 | Hai quỹ đạo lật quanh nhân như con quay hồi chuyển, nhân đập sáng
+  @fill-duo core=0 h=1,2 v=3,4
+  v c: sx .3@24G 1.05@44O .8@58S 1@76S
+  h c: sy 1.05@14 .3@34G 1.05@54O .85@68S 1@84S
+  core c: s .7@22G 1.18@44O 1@66S
+rotation-360-2 1080 v=0 h=1 | Vòng ngang chạy vẽ quanh vòng dọc, vòng dọc ngả nghiêng lấy thăng bằng
+  @fill v=0 h=1,2
+  @fill-duo v=0 h=1,2
+  h c: r -14@18G 20@42S -10@62S 4@78S 0@92S
+  v c: r 14@18G -20@42S 10@62S -4@78S 0@92S
+scan-cube 1080 shell=0 top=1 edge=2 br=3 bl=4 tl=5 tr=6 | Bốn góc quét siết quanh khối, khối nén lại rồi nở ra như đã nhận diện
+  @fill shell=0 br=1 bl=2 tl=3 tr=4
+  @fill-duo shell=0,1,2 br=3 bl=4 tl=5 tr=6
+  tl c: r 0@8 -14@20O 0@34; tx .7@34F .7@46 -.3@60O 0@76S; ty .7@34F .7@46 -.3@60O 0@76S
+  tr c: r 0@8 14@20O 0@34; tx -.7@34F -.7@46 .3@60O 0@76S; ty .7@34F .7@46 -.3@60O 0@76S
+  bl c: r 0@8 14@20O 0@34; tx .7@34F .7@46 -.3@60O 0@76S; ty -.7@34F -.7@46 .3@60O 0@76S
+  br c: r 0@8 -14@20O 0@34; tx -.7@34F -.7@46 .3@60O 0@76S; ty -.7@34F -.7@46 .3@60O 0@76S
+  shell c: s 1@28 .8@38O .8@46 1.08@60O 1@78S
+  top shell>c: theo
+  edge shell>c: theo
+space-3d 1050 floor=0 wall=1 shell=2 | Góc phòng dựng lên: sống tường mọc cao rồi hai mép sàn trải ra
+  @fill-duo l=0 r=1 san=2
+  wall b: sy .15@20F .15@24 1.04@44O 1@60S
+  floor 9,9: s .3@20F .3@34 1.04@54O 1@70S
+  shell c: s .95@20G 1.02@48O 1@68S
+  l 9,9: s .9@22G 1.03@44O 1@62S
+  r 9,9: s .9@22G .9@28 1.03@50O 1@68S
+  san 9,9: s .72@22G .74@34 1.04@56O 1@72S
+  all b: sy .84@20G 1.04@44O 1@64S; sx 1.03@20G .99@44O 1@64S
+spatial 1080 lines=0-5 shell=6 | Lớp lưới bên trong vặn xoắn như màn trập rồi nhả, vỏ ngoài vặn ngược lại
+  lines 9,9: r -10@14G 26@36O 20@48 -5@66S 0@82S; s .97@14G .8@36O .82@48 1@68S
+  shell 9,9: r 4@14G -8@36O -6@48 2@66S 0@82S
+  @fill-duo canh=0-5
+  canh 9,9: r -10@14G 24@36O 18@48 -5@66S 0@82S; s .97@14G .88@36O .9@48 1@68S
+  all 9,9: r -10@14G 24@36O 18@48 -5@66S 0@82S; s .97@14G .9@36O .92@48 1@68S
+sphere 1080 dashes=0,1,2,3 ball=4 belt=5 | Vành xích đạo ngả lên rồi ngả xuống quanh tâm cầu, nét khuất phía sau lùi theo
+  @fill dashes=0,1,2,3 ball=4
+  belt 9,9: sy -.4@30G -.4@42 1.15@64O 1@82S
+  dashes 9,9: sy 1@8 -.3@30G -.3@42 1.15@64O 1@82S
+  ball c: s .97@30G 1.02@60O 1@80S
+  @fill-duo vanh=0 tren=1 duoi=2
+  vanh 9,9: sy .5@28G .5@40 1.12@60O 1@78S
+  tren b: ty -.5@28G -.4@40 0@60O
+  duoi t: ty .5@28G .4@40 0@60O
+sphere-2 1080 lat=0 lon=1 ball=2 | Kinh tuyến quét ngang quả cầu như địa cầu đang quay, vĩ tuyến võng theo
+  lon 9,9: sx 1.15@12G -1.9@40G -1.7@50 1.1@74G 1@88S
+  lat c: sy 1@14 .6@30G 1.2@50 1@76G
+  ball c: r 4@18G -4@46S 0@74S
+  @fill-duo mat=0,1,2,3
+  mat 9,9: r -8@14G 22@40O 14@52 -4@70S 0@86S
+  all 9,9: r -8@14G 22@40O 14@52 -4@70S 0@86S
+stage 1050 floor=0 frame=1 | Sàn sân khấu đẩy trồi ra phía trước như mở màn, khung sân khấu nhún
+  floor b: sy .2@22G .24@30 1.25@50O 1@72S; k 0@22 0@72
+  frame b: sy .96@22G 1.02@50O 1@72S
+  all b: sy .86@22G 1.04@46O 1@66S; sx 1.03@22G .99@46O 1@66S
+transform-3d 1100 face=0 vert=1 hor=2 | Mặt phẳng lật quanh trục đứng thấy cả mặt sau rồi về, trục ngang rút ngắn
+  @fill face=0,1,2,3 vert=4,5 hor=6,7
+  face 8.3,9: sx 1.08@12G -.85@38G -.85@50 1.05@76G 1@90S
+  hor 8.3,9: sx 1.03@12G .7@38G .7@50 1.03@76G 1@90S
+  vert c: sy .94@14G 1.02@40 1@76G
+user-panorama-view 1080 head=0 screen=1 body=2 | Người ngoái đầu ngó trái rồi ngó phải, màn hình bao quanh trượt ngược chiều
+  head c: tx -1.1@22G -1@32 1.1@52G 1@62 0@82G
+  body b: k 2@22G 2@32 -2@52G -2@62 0@82G
+  screen t: k 3@22G 3@32 -3@52G -3@62 0@82G
+virtual-space 1100 back=0 rim=1 lp=2 rp=3 ld=4 rd=5 | Hai cánh cửa phòng ảo khép vào rồi mở toang mời bước vào
+  @fill-duo vong=0 ld=1 rd=2
+  ld 1.8,9: sx 1.5@26G 1.5@36 .8@56O 1@78S
+  rd 16.3,9: sx 1.5@26G 1.5@36 .8@56O 1@78S
+  rim c: sy .85@26G .85@36 1.08@56O 1@78S
+  back c: sx 1@26 .8@30 1.04@56O 1@78S
+  vong t: sy .92@26G .92@36 1.03@56O 1@78S
+  all c: sx .88@24G .88@34 1.03@54O .98@68S 1@82S
+vr-controller 1050 btn=0 stick=1 ring=2 | Tay cầm vẩy nghiêng, vòng cảm biến xoay lắc trễ quanh thân, nút bấm chớp
+  @fill stick=0,1 ring=2
+  stick 9,14: r 7@16G -13@36O -9@46 5@62S 0@80S
+  btn stick>c: s 1@22 .3@32F 1.4@46O 1@64S
+  ring 9,10.3: r 0@6 -8@22G 13@44O 8@54 -5@70S 0@86S
+vr-headset 1050 shell=0 glare=1 | Kính VR gật lên nhìn trời rồi cúi, vệt sáng trên mặt kính lướt ngang qua
+  shell c: ty .5@16G -.9@36O -.6@50 0@72G; sy .92@16G 1.03@36O 1@54
+  glare shell>c: tx -2.2@20G 2.4@44S 0@70S; sx .5@20G .7@44 1@70S
+  all c: ty .5@16G -.9@36O -.6@50 0@72G; sy .92@16G 1.03@36O 1@54; r 3@16G -5@36O 0@66S
+vr-headset-2 1080 strap=0 shell=1 glare=2 lb=3 rb=4 | Dây đeo trên đỉnh kéo căng ra, hai núm bên vặn siết, kính ôm khít xuống
+  @fill strap=0 shell=1
+  @fill-duo shell=0 strap=1 glare=2 lb=3 rb=4
+  strap b: sy .6@20G 1.2@38O 1@58S
+  shell b: ty 0@16 -.4@38O .3@54F 0@70S; sx 1@38 .95@54O 1@72S
+  lb r: sx .4@20F 1.5@44O 1@64S
+  rb l: sx .4@20F 1.5@44O 1@64S
+  glare c: sx .3@24F 1.15@50O 1@70S
+vr-headset-3 1080 shell=0 leye=1 reye=2 strap=3 | Hai mắt kính bìa liếc trái liếc phải rồi nháy một cái, quai trên nhún
+  @fill strap=0 shell=1
+  @fill-duo shell=0 leye=1 reye=2 strap=3,4
+  leye c: tx -.9@16G .9@36G .8@46 0@60G; sy 1@60 .1@68F 1@80O
+  reye c: tx -.9@16G .9@36G .8@46 0@60G; sy 1@60 .1@68F 1@80O
+  strap b: sy .85@16G 1.12@36O 1@56S
+  shell b: r 2@16G -3@36G 0@60G; sy 1@58 .96@68F 1@82S
+vr-headset-4 1050 shell=0 | Kính VR lắc nhìn trái, phải rồi bật ngửa vì choáng ngợp
+  shell 9,13: r 8@16G 7@22 -8@40G -7@46 0@60G; tx .4@16G -.4@40G 0@60G; sy 1@54 .88@62G 1.08@76O 1@90S
+vr-headset-signal 1080 far=0 near=1 shell=2 | Sóng trên đầu ập xuống kính, kính lún nhận dữ liệu rồi hất sóng lên
+  near c: ty -.3@12G 1.4@28F 1@36 -.4@52O 0@70S; s .9@12 .7@30F 1.1@52O 1@70S
+  far c: ty 0@10 .1@16 1.7@32F 1.3@40 -.2@58O 0@76S; s 1@16 .8@34F 1.04@58O 1@76S
+  shell b: sy 1@26 .86@36O 1.04@54O 1@72S; sx 1@26 1.03@36O .99@54O 1@72S

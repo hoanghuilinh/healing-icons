@@ -1,0 +1,75 @@
+ambulance 1060 den=0 gam=1 thung=2 dau=3 kinh=4 banhs=5 baht=6 doc=7 ngang=8 | Đèn ưu tiên chớp liên hồi, xe cấp cứu lùi lấy đà vọt đi, thùng xe xóc
+  den b: s 1.5@8O .4@17F 1.5@26O .4@35F 1.5@44O .5@54F 1.2@64O 1@78S
+  root 9,16.5: tx .7@20G -.4@38F 0@66G; s .95@18G .95@60 1@78G
+  thung b: r 0@22 -4@40O 2@54S 0@70S
+  doc thung>6.8,8.3: r 0@22 -70@36G 0@56O; s 1@30 1.2@50O 1@68S
+  ngang thung>6.8,8.3: r 0@22 -70@36G 0@56O; s 1@30 1.2@50O 1@68S
+  dau b: ty 0@38 -.5@46O 0@56F
+  kinh dau>c: theo
+  gam c: sx 1@36 .8@44O 1@60S
+  banhs c: s 1@38 .86@44O 1.05@56O 1@70S
+  baht c: s 1@42 .86@48O 1.05@60O 1@74S
+brain 1060 phai=0 nept=1 nepp=2 trai=3 khe=4 | Hai bán cầu tách nhẹ rồi khép, nếp não giật tia nghĩ, não phập phồng
+  trai r: tx .3@14G -.4@32O -.3@44 .2@58F 0@74S; sx .92@14G 1.03@32O .95@58F 1@74S; sy .97@14 1.02@32O 1@58
+  phai l: tx -.3@14G .4@32O .3@44 -.2@58F 0@74S; sx .92@14G 1.03@32O .95@58F 1@74S; sy .97@14 1.02@32O 1@58
+  nept l: sx .4@14F 1.8@32O .8@46S 1.4@60O 1@78S
+  nepp r: sx .4@18F 1.8@36O .8@50S 1.4@64O 1@82S
+  khe c: sy .6@16G 1.05@36O .85@56F 1@72S
+  all c: s .9@14G 1.01@32O .94@48S 1.01@62O 1@80S
+footsteps 1080 trai=0 gott=1 phai=2 gotp=3 | Chân trái nhấc giẫm xuống, rồi đến chân phải, bước hai bước rõ rệt
+  trai b: ty -.6@14O 0@28F; r 0@6 -9@16O 0@28F; s .92@14O 1@27 .9@33O 1@46G
+  gott trai>c: theo
+  phai b: ty 0@36 -1.8@48O 0@62F; r 0@36 9@50O 0@62F; s 1@36 .92@48O 1@61 .9@67O 1@82G
+  gotp phai>c: theo
+mars 1000 dau=0 truc=1 vong=2 | Mũi tên thụt về vòng tròn rồi phóng vút chéo lên, vòng giật lùi
+  dau c: tx -2.4@20G .4@38F 0@56S; ty 2.4@20G -.4@38F 0@56S; s .85@20 1.08@38 1@56
+  truc bl: s .4@20G 1.06@38F 1@56S
+  vong c: tx 0@32 -.5@44O 0@64S; ty 0@32 .5@44O 0@64S; s 1.02@20G .92@44O 1.02@60S 1@76S
+medical-mask 1100 trai=0 phai=1 mat=2 nepd=3 nept=4 | Khẩu trang hít thở: hóp vào, phồng ra, dây đeo căng rồi chùng
+  mat c: sx .9@20S 1.06@44S .97@66S 1@84S; sy .92@20S 1.04@44S .98@66S 1@84S
+  trai r: sx 1.12@20S .72@44S 1.05@66S 1@84S
+  phai l: sx 1.12@20S .72@44S 1.05@66S 1@84S
+  nept c: sx .7@20S 1.25@44S .95@66S 1@84S; ty .5@20S -.7@44S .2@66S 0@84S
+  nepd c: sx .7@20S 1.25@44S .95@66S 1@84S; ty -.5@20S .7@44S -.2@66S 0@84S
+medicine 1080 khac=0 gach=1 vien=2 nang=3 | Viên nén lăn ra khỏi viên nang, xoay một vòng rồi dừng khựng
+  vien c: tx -1.7@18G .6@44O 0@64S; ty -.9@18G .2@44O 0@64S; s .8@18G 1.03@44O 1@64S
+  gach vien>c: r -40@18G 200@52O 180@70S
+  nang 7.3,7.3: r 0@14 -11@34O 5@52S -2@68S 0@82S
+  khac nang>c: theo
+  @fill-duo vien=0,1 nang=2,3
+smoking 1150 dieu=0 lua=1 khoia=2 khoib=3 | Tàn thuốc rực lên theo hơi rít, hai làn khói uốn éo bay lên
+  khoia b: sy .2@14F 1.05@42O .96@60S 1@78S; k 0@14 16@34S -14@54S 8@72S 0@88S
+  khoib b: sy .2@20F 1.05@50O .96@68S 1@84S; k 0@20 -14@42S 14@60S -7@77S 0@92S
+  dieu l: r 0@8 -3@24G 0@44S; sx 1@10 .96@24G 1@44S
+  lua dieu>c: sx .5@14 2.2@28O .8@46S 1@64S
+smoking-ban 1040 dieut=0 dieup=1 lua=2 ka=3 kb=4 kc=5 gach=6 | Vạch cấm chém gãy điếu thuốc làm đôi, khói tắt lịm rồi hoàn lại
+  gach c: draw 12 36
+  dieut 1,14.2: r 0@30 9@42O 7@54 0@76G
+  dieup 17,14.2: r 0@30 -7@42O -5@54 0@76G; tx 0@30 0@60
+  lua dieup>c: theo
+  ka b: s 1@30 .3@46G .3@54 1@80O
+  kb b: s 1@30 .3@46G .3@58 1@84O
+  kc b: s 1@30 .3@46G .3@56 1@82O
+  @fill dieut=3 dieup=2 gach=4 ka=0 kc=1 kb=5
+sneeze 1060 mat=0 g*=1,2,3 dau=4 | Ngửa đầu hít hơi, hắt xì một phát chúi tới, giọt bắn ra
+  dau 5,16.3: r -4@14S -10@30G 9@42F 6@54 0@76G
+  mat dau>c: sy .6@16 1.1@30G .15@41F .2@54 1@70O
+  g 9.8,10.5: s 1@14 0@26F 0@38 1.03@56O 1@74S; step 3
+  all 5,16.3: r -8@30G 8@42F 0@70G
+syringe 1060 kim=0 canday=1 nut=2 ong=3 vai=4 va=5 vb=6 | Pít tông rút ra rồi ấn mạnh, cả ống tiêm nhích chọc tới, kim ló
+  nut c: tx -.2@8 .2@20 -1.8@44F -1.7@54 0@78G; ty .2@8 -.2@20 1.8@44F 1.7@54 0@78G
+  canday bl: s 1.05@20G .3@44F .34@54 1@78G
+  kim tr: s .7@20G 1.05@44F 1@62S
+  ong 9,9: tx .4@20G -.3@44F 0@66G; ty -.4@20G .3@44F 0@66G
+  vai c: tx .4@20G -.3@44F 0@66G; ty -.4@20G .3@44F 0@66G
+  va c: tx .4@20G -.8@44F 0@70G; ty -.4@20G .8@44F 0@70G; s 1@20 1.3@44 1@70
+  vb c: tx .4@20G -.8@44F 0@70G; ty -.4@20G .8@44F 0@70G; s 1@20 1.3@44 1@70
+venus 1060 ngang=0 doc=1 vong=2 | Gương cầm tay xoay nghiêng soi, vòng phồng, dấu cộng cân bằng lại
+  root 9,16.3: r -12@18G 13@40S -6@60S 2@76S 0@90S; s .93@16G .93@60 1@82G
+  vong 9,11.3: s .88@20G 1.06@42O .98@60S 1@76S
+  ngang c: r 0@16 -12@44S 6@62S 0@82S; sx .7@20G 1.15@44O 1@62S
+virus 1100 gai=0-15 cham*=16,17,18 than=19 | Virus xoay mình đe doạ, gai thụt vào rồi đâm tua tủa ra ngoài
+  root 9,9: r -14@18G 22@46S -8@66S 0@86S; s .9@18G .9@50 1@74G
+  gai 9,9: s .72@20G 1.06@38F .96@54S 1@70S
+  than 9,9: s 1.12@20G .92@38F 1.03@54S 1@72S
+  cham c: s 1@16 .4@30F 1.5@46O 1@66S; step 5

@@ -1,0 +1,13 @@
+# loaders
+progress-segments-1-of-4 1000 ring=0 pie=1 | Lát đầu tiên bung ra từ tâm, xoay từ sau vào đúng góc phần tư
+  pie 9,9: r -90@20G -90@28 8@52O 0@70S; s .3@20G .3@28 1.06@52O 1@70S
+  ring c: s 1@40 .96@50O 1.01@66S 1@80S
+  all 9,9: r -88@20G -88@28 8@52O 0@70S; s .92@20G .92@28 1.01@52O 1@70
+progress-segments-2-of-4 1040 ring=0 pie=1 | Nửa bánh lật qua trục đứng như trang sách rồi khép vào nửa phải
+  pie 9,9: sx .1@16F -.96@32O -.96@42 1.05@66G 1@80S
+  ring c: tx 0@14 -.3@32O 0@48 .3@66O 0@82S
+  all c: r 0@10 -16@24G 8@48O 0@66S; sx .9@24G 1.01@48O 1@66S
+progress-segments-3-of-4 1080 ring=0 pie=1 | Bánh ba phần tư quay một vòng như đang nạp, khựng lại chừa đúng một góc
+  pie 9,9: r -24@18G 374@60G 360@76S; s .92@18G 1@50 1.04@62O 1@78S
+  ring c: s 1@56 .95@66O 1@84S
+  all 9,9: r -24@18G 374@60G 360@76S

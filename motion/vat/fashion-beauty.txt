@@ -1,0 +1,208 @@
+# fashion-beauty
+baby-clothes 1040 top=0 bottom=1 heart=2 | Bộ đồ em bé ngọ nguậy đạp chân, trái tim trước ngực đập hai nhịp
+  root 9,3: k -7@16S 8@34S -5@52S 2@70S 0@84S; sy .92@16S 1@34S .95@52S 1@70S
+  heart c: s .7@14G 1.4@30O .95@44S 1.25@58O 1@76S
+bag 1020 body=0 clasp=1 handle=2 | Túi được nhấc bằng quai, đu nghiêng rồi đặt phịch, khoá bật tách
+  handle b: sy .88@16G 1.12@34O 1.08@48 .9@64F 1@82S; r 0@20 -4@36S 3@50S 0@64
+  body t: ty .4@16G -.7@34O -.6@48 .3@64F 0@80S; r 0@20 6@36S -5@50S 0@64S; sy 1@63 .93@70O 1@86S
+  clasp body>c: sx 1@62 .6@68O 1.25@80O 1@94S
+bathrobe 1040 v1=0 v2=1 belt=2 coat=3 slv=4 | Áo choàng phanh ra rồi được thắt đai: thân thót lại, đai siết ngang eo
+  root 9,2: sx 1.04@16G .74@38F 1.03@56O 1@74S; k 5@20G 0@38 -6@52S 3@68S 0@84S
+  belt c: sx .2@16F .2@26 1.12@44O 1@62S
+belt 980 lft=0 rgt=1 buckle=2 pin=3 | Hai đầu dây lưng bị kéo siết vào khoá, khoá nảy lên một cái cạch
+  @fill lft=0 rgt=1 buckle=2
+  @fill-duo buckle=0 lft=1 pin=2 rgt=3
+  lft r: tx .3@14 0@24; sx 1@14 .7@36F .74@50 1@70G
+  rgt l: sx 1@14 .7@36F .74@50 1@70G
+  buckle c: sy .9@18G 1.14@42O .97@58S 1@74S; sx 1@30 .9@42O 1@60S
+  pin buckle>8,9: r 0@34 -28@44O 0@58F
+boot 980 cuff=0 eye=1 boot=2 | Ủng nhấc gót lên rồi giậm mạnh, cổ ủng chùng xuống theo
+  root 15,16.3: r -2@14G 9@32O 8@40 0@52F; sy 1.02@32 1@52 .88@58O 1.02@72O 1@86S; sx 1@52 1.04@58O 1@72
+bow-tie 1000 rgt=0 lft=1 knot=2 tr=3 tl=4 | Hai cánh nơ bị kéo căng rồi bật khép, nút thắt xoay chỉnh cho ngay ngắn
+  @fill rgt=1 lft=2 knot=0
+  @fill-duo rgt=0 lft=1 knot=2
+  rgt l: sx .72@20G 1.06@40O .96@56S 1@72S; sy 1.06@20G .94@40O 1@58S
+  lft r: sx .72@20G 1.06@40O .96@56S 1@72S; sy 1.06@20G .94@40O 1@58S
+  tr l: sx .5@20G 1.1@40O 1@58S
+  tl r: sx .5@20G 1.1@40O 1@58S
+  knot c: r 0@12 -14@28G 12@44G -4@60S 0@76S; s .92@20G 1.06@40O 1@58S
+bra 1000 sl=0 sr=1 cl=2 cr=3 | Hai dây vai bị kéo giãn rồi buông tách, hai bên cúp nhún theo
+  @fill sl=0 sr=1 cl=2
+  @fill-duo cl=0 sl=1 sr=2
+  sl t: sy 1.22@22G .9@40F 1.08@54S 1@70S
+  sr t: sy 1.22@22G .9@40F 1.08@54S 1@70S
+  cl 9,8.5: ty 1.1@22G -.6@40F .4@54S 0@70S
+  cr 9,8.5: ty 1.1@22G -.6@40F .4@54S 0@70S
+clothes-hanger 1080 hook=0 bar=1 | Móc áo treo lên thanh, đung đưa quanh cái móc rồi tắt dần
+  @fill-duo hook=0 bar=1
+  root 9,2.7: r -9@14G 11@33S -7@52S 4@70S -1.5@86S; s .88@14 .88@66 1@88G
+comb 1020 spine=0,5 teeth*=1,2,3,4 | Lược chải một đường dài chéo xuống, răng lược rung theo từng lọn tóc
+  root c: tx .9@16G -1.5@44G .3@64 0@80S; ty -.9@16G 1.5@44G -.3@64 0@80S; s .86@14 .86@60 1@80G
+  teeth tl: s 1@22 .55@36G 1.2@54O 1@72S; step 5
+cosmetic-jar 1040 jar=0,1,2 lid=3 | Nắp lăn úp lên miệng hũ rồi bật ra dựa cạnh, hũ lún nhẹ
+  @fill jar=0 lid=1
+  @fill-duo jar=0 lid=1
+  lid 11.6,6: tx .2@12G -4.2@36F -4@48 .4@68G 0@84S; ty .2@12G .9@36F .9@48 0@68; r 6@12G -36@36F -34@48 5@68G 0@84S; s 1@12 .92@36 .92@48 1@68
+  jar b: sy 1@35 .9@42O 1.02@58 1@74S
+do-not-wash 1020 w2=0 w1=1 tl=2 tr=3 slash=4 | Chậu giặt sóng sánh rồi bị vạch cấm quạt ngang, hai nửa chậu nảy ra
+  @fill tl=0 tr=1 slash=2
+  @fill-duo w1=0 slash=1 tl=2 tr=4
+  slash 2,16: r -30@22G -30@28 5@46F 0@62S; s .7@22G .7@28 1.02@46F 1@62S
+  w1 c: ty .5@12S -.5@24S .3@36S 0@48S
+  tl br: tx 0@42 -.6@52O 0@72S; r 0@42 -4@52O 0@72S
+  tr tl: tx 0@42 .6@52O 0@72S; r 0@42 -4@52O 0@72S
+  w2 c: tx 0@42 .6@52O 0@72S
+dress 1060 st1=2 st2=0 waist=1 gown=3 | Váy xoay một vòng khoe tà, tà váy quét chéo rồi buông xuống
+  root 9,3: sx .9@14G -.9@34S .95@54S 1.05@66O 1@80S; k 5@14G -6@54S 7@68S -2@82S 0@94S
+dress-shoes 1020 lace=0 shoe=1 heel=2 | Mũi giày nhịp lên gõ xuống hai cái như chờ đợi
+  root 3,13.5: r -10@18G 0@30F -7@44O 0@55F; sy 1@55 .94@61O 1@78S
+  lace c: s 1@28 1.5@38O 1@54S
+eyelash 1060 lash*=0,4,1,2,3 lid=5 | Hàng mi chớp chớp: mi rạp xuống rồi xoè lên lần lượt từ trong ra ngoài
+  @fill fan=0 lid=1
+  lash b: sy 1@4 .3@22F 1.18@46O 1@64S; r 0@4 -20@22F 8@46O 0@64S; step 6
+  fan b: sy .4@20F .4@26 1.12@44O .97@58S 1@74S
+  lid 9,12.4: sy -.6@20F -.6@26 1.08@44O 1@62S
+flip-flops 1040 lft=0,1,2 rgt=3,4,5 | Đôi dép lê bước tới: dép trái lên trước, dép phải theo sau, lẹp xẹp
+  @fill lft=0 rgt=1
+  @fill-duo lft=0,2,5 rgt=1,3,4
+  lft b: ty .3@10 -1.6@28O 0@42F; sy 1@10 .94@28 1@42 .95@48O 1@62S
+  rgt b: ty 0@30 .3@36 -1.6@54O 0@68F; sy 1@36 .94@54 1@68 .95@74O 1@88S
+glasses 1040 bridge=0 tl=1 tr=2 ll=3 rl=4 | Hai gọng kính gập vào rồi mở bung ra, tròng kính nảy nhẹ
+  @fill tl=0 tr=1 ll=2
+  @fill-duo ll=0 tl=1 tr=2
+  tl 1.8,10.6: r 0@8 34@30G 32@42 -5@60O 0@76S; sy 1@8 .7@30G .7@42 1@60O
+  tr 16.2,10.6: r 0@14 -34@36G -32@48 5@66O 0@82S; sy 1@14 .7@36G .7@48 1@66O
+  ll 9,14: sy 1@28 .95@38O 1@50 1.03@66O 1@84S
+  rl 9,14: sy 1@28 .95@38O 1@50 1.03@66O 1@84S
+  bridge 9,14: sy 1@28 .95@38O 1@50 1.03@66O 1@84S
+glasses-2 1000 specs=0,1,2,3,4 | Kính tụt xuống sống mũi rồi được đẩy phắt lên, chỉnh lại cho thẳng
+  root 9,10: ty 1.6@24G 1.7@32 -1.1@46F -.4@58O 0@74S; r 0@10 5@24G 5@32 -4@46F 2@62S 0@78S
+glasses-heart 1040 tl=0 tr=1 bridge=2 hl=3 hr=4 | Hai tròng kính trái tim đập thình thịch lệch nhịp nhau
+  @fill tl=0 tr=1 both=2
+  @fill-duo both=0 tl=1 tr=2
+  hl c: s .86@12G 1.1@26O .95@40S 1.07@54O 1@72S
+  hr c: s 1@12 .86@20G 1.1@34O .95@48S 1.07@62O 1@80S
+  both 9,11: s .9@12G 1.03@26O .94@40S 1.02@54O 1@72S
+  tl 3,10: r 0@14 -5@26O 0@42S -3@54O 0@72S
+  tr 15,10: r 0@22 5@34O 0@50S 3@62O 0@80S
+hair-dryer 1040 grip=0 body=1 nozzle=2 knob=3 | Máy sấy rung lên khi bật, họng gió phồng ra phả hơi, thân giật lùi
+  root 6.8,16: r 3@14G -7@30O -5@38S -7@46S -5@54S -6@62S 0@84G
+  nozzle l: sx .8@16G 1.1@32O .95@44S 1.08@56S 1@74S
+  knob c: r 0@8 90@24O 90@80; s 1@8 .7@16 1.2@28O 1@44S
+hat-beanie 1040 pom=0 cap=1 brim=2,3,4,5 | Mũ len bị kéo sụp xuống, quả bông trên chóp nảy bồng bềnh theo sau
+  @fill pom=0 cap=1
+  @fill-duo cap=0 pom=1 brim=2
+  brim b: sy 1.12@20G .92@38F 1.03@54O 1@70S
+  cap b: sy 1.06@18G .86@38F 1.04@54O 1@70S; ty -.4@20G .3@38F 0@54O
+  pom b: ty -.6@20G 1.7@40F -.6@58O .2@74S 0@88S; sy 1@20 .75@44O 1.12@58O 1@76S
+high-heels-shoes 960 heel=0 shoe=1 | Giày cao gót nhón mũi, gót gõ cộp xuống sàn
+  root 14.5,15.3: r 3@14G 11@34O 10@42 0@54F -2@64O 0@76F; sy 1@53 .95@59O 1@74S
+iron 1060 iron=0,2,3 cloth=1 | Bàn là lùi lại rồi miết một đường dài sang phải, vải phẳng ra dưới đáy
+  @fill cloth=0 iron=1
+  @fill-duo iron=0,2,3,4 cloth=1
+  iron b: tx -1.6@22G 2@50G 1.6@58 0@80G; r 2@22G -2@36 0@50
+  cloth l: sx .55@22G 1.04@52G 1@74S; sy 1@22 1.35@30 1@50
+iron-do-not 1020 iron=0,1,2,4 cloth=3 slash=5 | Bàn là vừa trượt tới đã bị vạch cấm chặn, giật lùi đứng im
+  @fill iron=0,1 slash=2 cloth=3
+  @fill-duo iron=0,1,3 cloth=2 slash=4
+  iron b: tx -.8@14G 1.1@32F -.7@42O 0@62S; r 0@30 -5@38O 0@56S
+  slash 16,2: s .5@16G .5@22 1.02@34F 1@50S
+  cloth c: tx 0@32 .5@40O 0@60S
+lips 980 mouth=0 lips=1 | Đôi môi chu lại hôn chụt một cái rồi cười dãn ra
+  @fill up=0 low=1
+  @fill-duo up=0 low=1
+  lips c: sx .66@28G .64@38 1.04@54O 1@72S; sy .96@14 1.12@28G 1.16@38 .94@54O 1@72S
+  mouth c: sx .6@28G .58@38 1.04@54O 1@72S; sy .4@38G 1.6@54O 1@72S
+  up 9,9: sx .66@28G .64@38 1.04@54O 1@72S; sy 1.12@28G 1.16@38 .94@54O 1@72S
+  low 9,9: sx .66@28G .64@38 1.04@54O 1@72S; sy 1.12@28G 1.16@38 .94@54O 1@72S
+lipstick 1040 stick=0 ring=1 base=2 | Vặn đế, thỏi son thụt vào trong ống rồi vươn dần lên
+  @fill stick=0 base=1
+  @fill-duo ring=0 base=1 stick=2
+  stick b: sy 1.04@10 .25@30G .25@38 1.05@62G 1@78S
+  ring c: sx .9@18S 1@28 .9@44S 1.03@60S 1@74S
+  base c: sx .94@18S 1@30 .94@44S 1.02@60S 1@74S
+machine-wash 1080 water=0 tub=1 | Nước trong chậu sóng qua sóng lại, chậu lắc nghiêng ngược chiều
+  water c: tx -.6@16G .7@34S -.5@52S .3@70S 0@86S; r -6@16G 7@34S -5@52S 2@70S 0@86S; ty .3@25 -.4@43 .2@60 0@80
+  tub b: r 3@16G -4@34S 3@52S -1@70S 0@86S
+  all b: r 5@16G -6@34S 4@52S -2@70S 0@86S
+makeup-brush 1040 handle=0 brush=1,2 | Cọ phấn quét qua quét lại, chùm lông xoè bẹt khi miết rồi chụm lại
+  @fill handle=0 brush=1
+  @fill-duo brush=0,1 handle=2
+  root 15,3: r -9@18G 11@38G -7@56G 3@72S 0@86S
+  brush 10,8: s .92@18G 1@28 .9@38G 1.03@56G 1@74S
+makeup-cream 1060 label=0 jar=1,2 cream=3 lid=4 | Nắp mở phắt ra, chóp kem vun lên xoắn nhẹ như vừa được quệt
+  @fill jar=0 lid=1
+  @fill-duo jar=0,1,3 lid=2 cream=4
+  lid 11,8: r -26@22F -24@30 6@48O -2@64S 0@80S; tx -1.4@22F -1.4@30 0@48O
+  cream b: sy .35@20F .4@32 1.12@52O .95@68S 1@84S; k 0@32 -14@44 8@60S 0@78S
+  jar b: sy .95@24F 1.02@48O 1@66S
+mustache 1000 hair=0 | Ria mép nhếch trái nhếch phải rồi vểnh cả hai đầu lên
+  hair 9,8: r -9@18G 9@38G -4@56S 0@70S; sx .94@18 .94@38 1.02@60O 1@80S; sy 1@44 1.14@60O 1@80S
+nail 1020 knuckle=0 rs=1 ls=2 nail=3 | Nước sơn quét từ gốc móng lên tới đầu, ngón tay khẽ gập khoe móng
+  @fill knuckle=0 rs=1 ls=2 nail=3
+  @fill-duo skin=0 knuckle=1 nail=2
+  nail b: sy .15@20F .15@28 1@52G 1.03@62O 1@78S; sx .85@20 .85@28 1@46
+  knuckle c: sx 1@46 .5@58O 1@78S
+  rs b: sy 1@50 .95@60O 1@80S
+  ls b: sy 1@50 .95@60O 1@80S
+  skin b: sy 1@50 .95@60O 1@80S
+perfume 1060 drops*=0,1,2 cap=3 bottle=4,5 hose=6 | Đầu xịt bị ấn xuống, ba giọt hương phụt ra bay toả rồi đậu lại
+  @fill drops0=0 drops1=1 drops2=2 cap=3 bottle=4,5
+  @fill-duo hose=0 bottle=1,5 drops0=2 drops1=3 drops2=4 cap=6
+  cap b: ty 0@14 1@26F 1@34 -.3@48O 0@64S
+  bottle b: sy 1@24 .95@32O 1.02@50 1@66S; sx 1@24 1.03@32O 1@50
+  hose r: r -4@16G 6@28F 5@36 0@56S
+  drops c: s 1@8 0@20F 0@28 1.7@44O 1@64S; tx 0@20 -2.6@20.1 -2.6@28 .3@48O 0@66S; step 6
+ring 1020 gem=0 band=1 | Chiếc nhẫn xoay một vòng quanh trục đứng, viên đá loé to khi quay về
+  band c: flip 14 60
+  gem 9,4.2: sx 1.05@14 -1@37S 1.05@60S 1@66; s 1@56 1.04@62 .85@68 1.03@80O 1@92S
+rings-2 1040 lft=0 rgt=1 gem=2 | Hai chiếc nhẫn tách ra rồi móc vào nhau leng keng, viên đá sáng lên
+  @fill rgt=0 lft=1
+  @fill-duo gem=0 lft=1 rgt=2
+  lft 6.3,13.5: tx .8@20G -.5@40F .2@54S 0@70S; r 5@20G -6@40F 2@54S 0@70S
+  rgt 11.7,13.5: tx -1.4@20G .6@40F -.2@54S 0@70S; r 0@20 5@40F -2@54S 0@70S
+  gem lft>6.3,4.6: s 1@38 1.16@52O 1@74S
+scarf 1080 rend=0 lend=1 tail=2 f*=3,4,5 | Vạt khăn quàng bay phất trong gió, tua khăn quất trễ hơn
+  @fill rend=0 lend=1 tail=2
+  @fill-duo lend=0 tail=1 rend=2
+  tail 10.3,4: k 8@18G -11@38S 6@56S -3@72S 0@88S; sy .94@18G .96@38 1@60
+  f 10.3,4: k 8@20G -11@41S 6@59S -3@75S 0@92S; sy .94@18G .96@38 1@60
+  lend r: sx .94@22G 1.02@42S 1@62S
+  rend l: sx 1.02@22G .94@42S 1@62S
+scissors-comb 1060 tooth=0 comb=1 lr=2 ll=3 ba=4 bb=5 | Kéo nhấp hai nhát cắt tóc, lược bên cạnh chải xuống một nhịp
+  @fill ba=0 bb=1 comb=2 lr=3 ll=4
+  @fill-duo cut=0 comb=1
+  ba 6.4,8.6: r 8@14G -16@28F 6@42O -16@54F 0@72S
+  ll 6.4,8.6: r 8@14G -16@28F 6@42O -16@54F 0@72S
+  bb 6.4,8.6: r -8@14G 16@28F -6@42O 16@54F 0@72S
+  lr 6.4,8.6: r -8@14G 16@28F -6@42O 16@54F 0@72S
+  cut 6.4,8.6: sx 1.06@14G .78@28F 1.03@42O .78@54F 1@72S; ty 0@14 -.3@28 0@42 -.3@54 0@70
+  comb c: ty -.9@30G 1.2@60G 0@80S
+  tooth comb>c: sx 1@34 .5@46 1.3@60 1@78
+slippers 1060 lft=0,1,2 rgt=3,4,5 | Đôi dép đi trong nhà chụm mũi rồi xoè ra, lắc lư như có người xỏ chân
+  @fill lft=0 rgt=1
+  @fill-duo lft=0,2 rgt=1,3
+  lft 5,14.8: r -7@16G 5@36G -4@54S 2@70S 0@84S
+  rgt 13,16.3: r 7@16G -5@36G 4@54S -2@70S 0@84S
+socks 1040 cuff=0 heel=1 back=2 front=3 | Chiếc tất trước đung đưa mũi chân, chiếc sau lắc theo trễ một nhịp
+  @fill back=0 front=1
+  @fill-duo back=0 heel=1 front=2 cuff=3
+  front 9,2: r -5@16G 9@36S -5@54S 2@72S 0@86S
+  cuff front>c: theo
+  heel 13,3: r -3@22G 6@43S -4@61S 1@78S 0@92S
+  back 13,3: r -3@22G 6@43S -4@61S 1@78S 0@92S
+sunglasses 1040 tl=0 tr=1 brow=2 ll=3 lr=4 | Kính râm rơi từ trên xuống sập đúng chỗ, hai tròng loé sẫm lại thật ngầu
+  root 9,10: ty -2@22G -2@28 .7@44F 0@58O; r -9@22G -9@28 2@44F 0@58S; s .92@20 .92@44 1@62
+  ll t: sy 1@42 .8@50O 1.05@64O 1@80S
+  lr t: sy 1@46 .8@54O 1.05@68O 1@84S
+t-shirt 960 hem=0 top=1 | Áo được giũ phẳng: hất gấu lên rồi quật xuống phành phạch
+  root 9,2.5: sy .78@18G 1.04@34F .92@46O 1.02@58F 1@74S; k 0@8 5@18G -3@34F 2@50S 0@68S; sx 1.02@18G .97@34F 1@50
+trousers 1020 b1=0 b2=1 waist=2 legs=3 | Quần được xốc lên hai nhịp, cạp quần siết lại, ống quần đung đưa
+  @fill legs=0 b1=1,2,3
+  @fill-duo legs=0 b1=1
+  root 9,2: sy .86@16G 1@28O .9@38G 1.02@52O 1@68S; k 0@46 -4@58S 3@72S 0@88S
+  waist c: sx 1@36 .9@48O 1@66S
+underwear 980 band=0 pl=1 pr=2 brief=3 | Cạp chun bị kéo giãn ra rồi buông bật tách một cái, cả quần rung
+  @fill band=0 pr=1 brief=2 pl=3
+  root 9,4: sx .9@12 1.06@28G 1.06@36 .88@44F 1.04@56S .98@68S 1@80S; sy 1.04@14 .9@28G .9@36 1.08@44F .97@56S 1@72S
+  band c: sy 1@34 1.25@44F 1@64S

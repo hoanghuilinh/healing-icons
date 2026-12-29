@@ -57,6 +57,7 @@ export function iou(a: B, b: B) {
 export function originAt(o: string, b: B): string | null {
   const m = /^(-?[\d.]+),(-?[\d.]+)$/.exec(o);
   if (m) return `vb ${m[1]} ${m[2]}`;
+  if (o === "sao") return `vb ${+(b.x + b.width / 2).toFixed(2)} ${+(b.y + b.height * 0.5528).toFixed(2)}`; // tâm thật của ngôi sao năm cánh
   if (!/^(c|[tb]?[lr]?)$/.test(o) || !o) return null;
   const x = o.includes("l") ? b.x : o.includes("r") ? b.x + b.width : b.x + b.width / 2;
   const y = o.includes("t") ? b.y : o.includes("b") ? b.y + b.height : b.y + b.height / 2;

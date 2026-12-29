@@ -1,0 +1,200 @@
+bamboo 1080 stalk=0,1 left=2 right=3 | Thân tre uốn cong trong gió, hai chiếc lá phất trễ phía sau
+  stalk 9,16.5: k 4@16G -11@36S 7@56S -3@74S 0@88S
+  left stalk>br: r 10@20G -26@42S 14@62S -6@80S
+  right stalk>bl: r 12@22G -24@46S 15@66S -5@84S
+birdhouse 1060 box=0 hole=1 | Tổ chim treo đung đưa, lỗ tròn loé như chim thò ra ngó
+  box 9,1.5: r 5@14G -11@34S 7@54S -3@72S 0@88S
+  hole box>c: s 1@30 .5@40F 1.35@56O .95@70S 1@84S
+bug 1040 body=8,1,0 la=3 lb=2 lc=4 ra=6 rb=5 rc=7 | Con bọ khua chân so le bò tới, thân lắc lư
+  body 9,10: r -5@16S 6@34S -6@52S 4@70S 0@86S; ty .3@16 -.6@40 0@70
+  la br: r 22@16S -20@34S 18@52S -10@70S 0@84S
+  lb r: r -20@16S 20@34S -18@52S 10@70S 0@84S
+  lc tr: r 20@16S -20@34S 16@52S -8@70S 0@84S
+  ra bl: r 20@16S -20@34S 16@52S -10@70S 0@84S
+  rb l: r -20@16S 20@34S -16@52S 8@70S 0@84S
+  rc tl: r 22@16S -18@34S 16@52S -8@70S 0@84S
+  all 9,10: r -8@16S 9@34S -8@52S 5@70S 0@86S; ty .4@16 -.6@40 0@70
+bug-slash 1020 head=0 left=2,4,5 right=3,1,6,7 slash=8 | Con bọ bị gạch chéo, giãy nảy hai bên rồi nằm im
+  @fill left=0 right=1,2 slash=3
+  @fill-duo left=0,1,5 right=2,3,6,8 head=4 slash=7
+  slash c: draw 18 42
+  left 5,9: tx 0@30 -.4@42O 0@76G; r 0@30 -9@42O 7@54S -5@66S 0@80S
+  head left>b: r 0@34 12@46O -8@60S 0@78S
+  right 13,11: tx 0@30 .4@42O 0@76G; r 0@30 -8@42O 7@54S -5@66S 0@80S
+butterfly 1100 left=0,2 right=1,3 body=4,5,6 | Bươm bướm khép cánh rồi xoè vỗ hai nhịp, thân nhấp nhô
+  @fill wings=0,1,2 body=3
+  @fill-duo left=0,1,3 right=2,4,5 body=6
+  left 9,9: sx .35@20G 1.02@38O .5@54G 1.02@72O 1@86S; k 0@8 6@20 0@38 4@54 0@72
+  right 9,9: sx .35@20G 1.02@38O .5@54G 1.02@72O 1@86S; k 0@8 -6@20 0@38 -4@54 0@72
+  body b: ty .5@20G -.6@38O .3@54G -.3@72O 0@86S
+  wings 9,9: sx .35@20G 1.02@38O .5@54G 1.02@72O 1@86S
+cat 1080 face=5,2,6,11 ears*=0,1 eyes=3,4 lw=7,8 rw=9,10 | Mèo nghiêng đầu, tai giật từng bên, chớp mắt, ria rung
+  @fill face=2 ears0=0 ears1=1 rw=3,4 lw=5,6
+  @fill-duo face=0,7 eyes=1,2 lw=3,4 rw=5,6 ears0=8 ears1=9
+  face 9,15: r -3@16G 6@38O 5@56 -1@74S 0@88S
+  ears face>b: r 0@20 -14@32O 6@44S 0@58S; sy 1@20 .88@32O 1.06@44S 1@58S; step 10
+  eyes face>c: sy 1@40 .1@48F .1@54 1.1@66O 1@80S
+  lw face>r: r 0@14 12@34O -10@50S 6@66S 0@82S
+  rw face>l: r 0@14 -12@34O 10@50S -6@66S 0@82S
+clover 1080 up=0 down=1 right=2 left=3 | Bốn lá xoè nở lần lượt theo vòng rồi cả bông xoay nhẹ
+  root 9,9: r -8@16G 7@52S -2@72S 0@88S
+  up b: s .6@18G .6@24 1.08@42O 1@58S
+  right l: s .6@18G .6@32 1.08@50O 1@66S
+  down t: s .6@18G .6@40 1.08@58O 1@74S
+  left r: s .6@18G .6@48 1.08@66O 1@82S
+  all c: s .75@18G .78@28 1.04@54O 1@72S
+dog 1080 head=3,4 eyes=5,6 left=1 right=2 tongue=0 | Chó con thè lưỡi thở, tai vểnh lên quật xuống mừng rỡ
+  head 9,14: r -4@16S 5@36S -4@56S 2@74S 0@88S
+  eyes head>c: theo
+  left head>tr: r 18@20G -16@40O 10@58S -4@76S 0@90S
+  right head>tl: r -18@20G 16@40O -10@58S 4@76S 0@90S
+  tongue head>t: sy .4@14G 1.15@30O .7@44S 1.15@58O .9@72S 1@86S
+dog-2 1040 body=1 legs=0 tail=2 | Chó đứng vẫy đuôi tít, thân lắc theo
+  tail br: r 24@14S -34@28S 30@42S -24@56S 12@70S 0@84S
+  body 10,16: k 3@14S -5@28S 5@42S -3@56S 1@70S 0@84S; sy .95@14 1.01@28 1@50
+  legs body>b: theo
+dog-slash 1000 back=4,5,6,1 front=0,2,3 slash=7 | Cấm chó: vạch chém xuống, nửa sau nửa trước giật ra
+  @fill back=0,1 front=2,3,4 slash=5
+  @fill-duo back=0,2,3 front=1,4 slash=5
+  slash c: draw 18 42
+  back 3,16: tx 0@30 -.5@44O -.4@54 0@74G; r 0@30 -5@44O -4@54 0@74G
+  front 15,16: tx 0@32 .5@46O .4@56 0@76G; r 0@32 5@46O 4@56 0@76G
+droplet 1000 drop=0 shine=1 | Giọt nước kéo dài thõng xuống rồi rơi chạm, bẹp ra nảy lại
+  drop 9,16: sy 1.08@18G 1.03@30 .74@44F 1.06@60O .97@74S 1@88S; sx .9@18G .96@30 1.07@44F .97@60O 1.01@74S 1@88S; ty -.6@18G 0@40F
+  shine drop>c: r 0@36 -24@48O 14@64S 0@82S
+droplet-slash 1000 left=1,2 right=0 slash=3 | Giọt nước bị vạch chém, nửa trên văng nghiêng, nửa dưới sóng sánh
+  @fill left=0 right=1 slash=2
+  slash c: draw 16 40
+  left 5,13: r 0@28 -8@42O -6@52 0@74G; tx 0@28 -.4@42O 0@74G
+  right 11,15: r 0@30 -9@44O 5@58S -3@72S 0@86S; sy 1@30 .92@44O 1.02@58 1@72
+feather 1080 plume=1 edge=0 | Lông vũ chao liệng, uốn mềm quanh cuống như đang viết
+  plume 2.5,16: r 8@18G -9@42S 5@64S 0@82S; k 0@18 -6@42S 3@64S 0@82S
+  edge plume>l: sx 1@20 .7@42S 1.1@64S 1@82S
+feather-2 1100 plume=0 quill=1 | Lông chim rơi lững lờ, lật nghiêng qua lại rồi đáp xuống
+  plume 2.5,16: r -5@12G 13@34S -10@56S 4@76S 0@92S; s .94@12 .94@60 1@84
+  quill plume>c: theo
+  all 2.5,16: r -5@12G 13@34S -10@56S 4@76S 0@92S; s .94@12 .94@60 1@84
+fire 1100 outer=1 core=0 | Đám cháy liếm lưỡi lửa qua lại, lõi lửa bùng ngược nhịp
+  outer 9,16.5: k 5@14G -9@30S 7@46S -5@62S 2@78S 0@90S; sy .9@14G 1.04@30 .95@46 1.02@62 1@80
+  core 9,16.5: k -8@16G 14@34S -11@50S 7@66S 0@82S; sy .75@16G 1.2@34S .85@50S 1.08@66S 1@82S
+flame 1060 outer=1 core=0 | Ngọn lửa thót nhỏ rồi phụt cao, lõi lửa vọt theo sau
+  outer 9,16.5: sy .78@20G 1.05@38O .95@54S 1.02@70S 1@84S; sx 1.05@20G .93@38O 1.03@54S 1@70S
+  core 9,16.5: sy .55@22G 1.35@44O .85@60S 1.08@76S 1@90S; sx 1.1@22G .9@44O 1.05@60S 1@76S
+flame-2 1080 outer=1 core=0 | Lửa bị thổi rạp sang một bên gần tắt rồi bùng thẳng dậy
+  outer 9,16.5: k 3@12G -16@32O -14@44 7@62O -2@78S 0@90S; sy 1.02@12 .82@32O .84@44 1.04@62O 1@78S
+  core 9,16.5: s .95@12 .4@32O .4@46 1.2@64O 1@82S; k 0@12 -12@32O -10@46 6@64O 0@82S
+flame-slash 1000 left=2 right=1 core=0 slash=3 | Vạch chém dập lửa, ngọn lửa co rúm hai phía rồi yên
+  @fill slash=0 left=1 right=2
+  slash c: draw 18 44
+  left 5,14: sy 1@32 .86@46O 1@72S; r 0@32 -8@46O 0@72S
+  right 11,15.5: sy 1@34 .84@48O 1.02@64 1@78S; r 0@34 7@48O 0@74S
+  core right>b: s 1@34 .5@48O 1.1@66O 1@82S
+flower 1100 petals=1 heart=0 | Bông hoa khép cánh rồi nở xoè, xoay nhẹ theo nắng
+  petals 9,9: s .62@22G .64@30 1.04@50O .98@66S 1@80S; r -24@22G -22@30 6@52O 0@70S
+  heart c: s 1.12@22G 1.12@30 .85@48O 1.05@64S 1@80S
+  all 9,9: s .7@22G .72@30 1.03@50O .99@66S 1@80S; r -20@22G -18@30 5@52O 0@70S
+flower-lotus 1100 mid=4 lin=1 rin=3 lout=0 rout=2 | Hoa sen nở từng lớp: cánh giữa vươn, cánh trong rồi cánh ngoài bung ra
+  mid 9,14: sy .72@20G 1.04@36O 1@54S; sx 1.05@20G .95@36O 1@54S
+  lin 9,13.5: r 34@20G 34@26 -4@46O 0@64S; s .85@20G .85@26 1@46O
+  rin 9,13.5: r -34@20G -34@26 4@46O 0@64S; s .85@20G .85@26 1@46O
+  lout 9,14.3: r 28@20G 28@34 -3@56O 0@74S; s .55@20G .55@34 1.03@56O 1@74S
+  rout 9,14.3: r -28@20G -28@34 3@56O 0@74S; s .55@20G .55@34 1.03@56O 1@74S
+horse-head 1040 head=1,2 eye=0 | Ngựa gật mạnh đầu rồi hất bờm ngẩng lên
+  head 14,16: r 3@14G -10@34O -8@46 5@62O -2@76S 0@90S
+  eye head>c: sy 1@26 .15@36F .15@42 1.1@54O 1@68S
+  all 14,16: r 3@14G -10@34O -8@46 5@62O -2@76S 0@90S
+leaf 1060 blade=0 stem=1 | Lá cây phất trong gió quanh cuống, gân lá uốn theo
+  blade 4,16: r -6@16G 12@36S -10@54S 5@72S 0@88S; sx .96@16 1@36 .92@54S 1@72S
+  stem blade>bl: r 0@20 1.5@40S -1.5@58S 0@76S
+light-spark 1040 main=0,1,2,3 minor=4,5,6,7 | Tia sáng chụm vào tâm rồi nổ bung, tia dài trước tia ngắn sau
+  main 9,9: s .3@22F .3@28 1.04@44O .95@60S 1@76S
+  minor 9,9: s .3@24F .3@36 1.35@54O .92@70S 1@84S; r 0@24 -20@36 0@54O
+light-spark-2 1100 core=8 rays=0,1,2,3,4,5,6,7 | Đốm sáng ở giữa loé to, vành tia quay một nấc như tia nắng
+  core c: s .4@18G 1.9@36O .8@52S 1.15@66S 1@80S
+  rays 9,9: r -12@18G 90@54G; s .82@18G 1.02@40O 1@60S
+mouse 1080 body=3,0 ear=4 eye=1 tail=2 | Chuột nhón mũi đánh hơi, đuôi quật ngoe nguẩy
+  body 13,10: r 3@14G -5@28O 1@40S -4@54O 1@68S 0@82S
+  ear body>b: r 0@16 -18@30O 6@44S -10@58O 0@76S
+  eye body>c: sy 1@40 .1@48F .1@52 1@62O
+  tail tr: k 10@18S -16@36S 13@54S -7@72S 0@88S; sx .95@18 1.02@36 .97@54 1@72
+paw 1040 toes*=1,0,2,3 pad=4 | Bàn chân ấn xuống: đệm lớn bẹp trước, bốn ngón chạm lần lượt
+  pad c: s .82@20F 1.08@38O .97@54S 1@70S
+  toes c: s 1@6 .55@26F 1.2@44O 1@62S; ty 0@6 .6@26F -.3@44O 0@62S; step 7
+plant 1080 pot=3 stem=2 left=0 right=1 | Cây con trong chậu vươn mình, hai lá xoè vẫy lần lượt
+  @fill pot=1 cay=0
+  @fill-duo pot=0 cay=1
+  left 8.9,9: r 14@16G 14@22 -9@40O 5@58S 0@76S; s .7@16G .7@22 1.04@40O 1@58S
+  right 9,9: r -14@16G -14@30 9@48O -5@66S 0@84S; s .7@16G .7@30 1.04@48O 1@66S
+  stem b: sy .8@16G 1.05@40O 1@60S
+  cay 9,10.5: sy .68@18G .7@26 1.05@44O .97@60S 1@76S; k 4@18G -6@44O 3@60S 0@78S
+  pot b: sy .92@16G 1@36 1.02@44 1@60
+rabbit 1060 body=2,0 head=4,3,5 tail=1 | Thỏ nhún chân nhảy tưng một cái, tai cụp ra sau khi đáp
+  @fill body=2 head=0 tail=1
+  @fill-duo body=0,2 head=1,3 tail=4
+  root 9,16.3: sy .84@16G 1.02@28O 1@38 1@54 .87@62O 1.01@76S 1@88; sx 1.05@16G .98@28O 1@38 1@54 1.04@62O 1@80S; ty 0@16 -1.8@36O 0@54F; r 0@16 -6@30O 3@54F 0@72S
+  tail r: s 1@16 .8@30 1.25@60O 1@78S; r 0@16 14@34O -10@60F 0@78S
+seedling 1100 stem=1 left=0 right=2 | Mầm đội đất mọc lên, lá trái rồi lá phải bung mở
+  root 9,16: sy .6@20G .62@28 1.03@50O .98@66S 1@80S
+  left 8.8,9: s .4@20G .4@30 1.1@54O .97@70S 1@86S; r 0@20 26@30 -5@54O 0@72S
+  right 9,11: s .4@20G .4@38 1.08@62O 1@80S; r 0@20 -26@38 5@62O 0@80S
+shark-water 1080 fin=0 wave=1 | Vây cá mập rẽ nước lướt ngang, chìm xuống rồi trồi lên
+  fin b: tx 1.6@22G -1.8@54S -1.4@64 0@86G; sy .7@22G 1.04@46O 1@66; k 0@14 -5@50S 0@80S
+  wave c: tx -.7@24S .7@48S -.5@68S 0@86S; sx .95@24 .95@68 1@88
+shovel 1040 blade=0 shaft=2 grip=1 | Xẻng cắm phập xuống đất rồi bẩy hất lên
+  blade 1.8,16.4: tx .8@16G -.1@32F -.1@42 0@80; ty -.8@16G .1@32F .1@42 0@80; r 0@42 -15@58O -11@68 2@84S
+  shaft blade>c: theo
+  grip blade>c: theo
+snail 1120 body=0 shell=3 horns*=2,1 | Ốc sên rướn mình bò tới, vỏ nhấc theo sau, râu thụt rồi thò
+  body 17,15: sx .84@22G 1@46O .95@60 1@78S; sy 1.02@22 .97@46 1@66
+  shell body>b: r 0@18 7@34S -7@54S 3@72S 0@86S
+  horns body>b: sy 1@8 .25@22F .3@32 1.12@50O 1@68S; step 7
+spider 1100 thread=0 body=1,2 left=3,4,5 right=6,7,8 | Nhện thả tơ tụt xuống rồi co chân leo ngược lên
+  @fill thread=2 body=0,1
+  @fill-duo thread=0 body=1,4 left=2 right=3
+  root 9,0: s .8@12O .8@82 1@98G
+  thread 9,0: sy .7@14G 2.2@40O 2.1@50 .9@66G 1@80S
+  body c: ty -.6@14G 2.2@40O 2@50 -.3@66G 0@80S
+  left body>r: sx .88@14G 1.06@40O .85@60S 1.02@74S 1@88S; r 0@14 -8@40O 8@60S 0@80S
+  right body>l: sx .88@14G 1.06@40O .85@60S 1.02@74S 1@88S; r 0@14 8@40O -8@60S 0@80S
+spider-web 1060 web=0 threads=1,2,3 | Mạng nhện bị chạm rung lên, lõm vào giữa rồi căng ra
+  @fill all=0,1,2,3,4,5,6
+  threads 9,9: r 0@16 -5@30S 5@44S -3@58S 1@72S 0@86S; s .94@16G 1.01@34 .98@50 1@70
+  web 9,9: s .78@20G 1.05@38O .94@54S 1.02@70S 1@86S; r 0@16 -5@32S 5@46S -3@60S 0@84S
+  all 9,9: s .84@20G 1.02@38O .94@54S 1.01@70S 1@86S; r 0@16 -6@32S 5@46S -3@60S 0@84S
+tree 1060 crown=1 trunk=0 | Cây thông bị rung một cái, tán lắc giũ tuyết rồi đứng thẳng
+  crown 9,14: k 5@12S -9@27S 8@42S -6@57S 3@72S 0@86S; sy .95@12 1.01@30 1@60
+  trunk crown>b: theo
+  all 9,16.5: k 4@12S -8@27S 7@42S -5@57S 2@72S 0@86S
+tree-2 1080 crown=1 trunk=0,2,3 | Tán cây phồng lên như hít thở, cành bên trong vươn theo
+  crown 9,14: sy .84@20G 1.04@44O .97@62S 1@78S; sx 1.03@20G .97@44O 1.02@62S 1@78S
+  trunk 9,16.5: sy .82@20G 1.08@46O .97@64S 1@80S; k 0@20 -4@46S 2@64S 0@80S
+tree-3 1080 crown=3 trunk=0 twigs*=1,2 | Cây trổ cành: hai nhánh đâm ra trái rồi phải, tán xoay nhẹ
+  @fill-duo crown=0 trunk=1
+  twigs b: s 1@4 .1@18F .1@28 1.25@50O 1@68S; step 12
+  crown 9,8: r -14@20G 12@50S -4@70S 0@86S; s .92@20G 1.02@50O 1@70S
+  trunk b: sy .92@20G 1.03@46O 1@66S
+tree-palm 1100 trunk=0 la=1 lb=3 ra=2 rb=4 isle=5 | Gió biển tạt cong thân dừa, tàu lá vẫy trễ từng chiếc
+  @fill tan=0 isle=1
+  @fill-duo tan=0 isle=1 trunk=2
+  tan 10,13: k 4@16G -9@36S 7@56S -3@74S 0@90S; r 3@16G -5@36S 4@56S 0@80S
+  trunk 10,13: k 4@16G -9@36S 6@56S -2@74S 0@90S
+  la trunk>9,5.5: r 8@20G -12@42S 10@62S -4@80S 0@94S
+  lb trunk>9,5.5: r 5@18G -10@40S 8@60S -3@78S 0@92S
+  ra trunk>9,5.5: r 5@20G -12@40S 9@60S -4@78S 0@92S
+  rb trunk>9,5.5: r 5@22G -10@44S 8@64S -3@82S 0@95S
+  isle b: sx 1@20 1.04@44S 1@70S
+trees 1080 front=2,0 back=1 | Hai cây nghiêng vào nhau thì thầm rồi ngả ra, cây sau trễ nhịp
+  front 7,16.5: k 3@14G -8@36S 5@56S -2@74S 0@88S
+  back 14,14: k -3@18G 9@42S -6@62S 2@80S 0@93S
+unicorn-head 1080 head=3,4 horn=0,1 eye=2 | Kỳ lân hất đầu húc sừng lên, sừng vươn dài loé sáng
+  @fill-duo head=0 horn=1 eye=2
+  head 14,16: r -5@18G 7@38O 5@50 -2@68G 0@84S
+  horn head>br: s .85@18G 1.2@42O 1.1@52 .97@70G 1@86S
+  eye head>c: sy 1@18 .3@38O .3@50 1.1@64O 1@80S
+water-surface 1080 low=0 mid=1 top=2 | Ba lớp sóng trôi ngược chiều nhau, dập dềnh lệch nhịp
+  top c: tx 1.1@20S -1.3@44S .7@66S 0@86S; sy .8@20S 1.2@44S .9@66S 1@86S
+  mid c: tx -1.1@24S 1.3@48S -.7@70S 0@90S; sy .8@24S 1.2@48S .9@70S 1@90S
+  low c: tx 1.1@28S -1.3@52S .7@74S 0@94S; sy .8@28S 1.2@52S .9@74S 1@94S
+water-wave 1080 wave=1 low=0 | Con sóng rút lại dồn sức rồi chồm lên cuộn tới, mặt nước dạt theo
+  wave 9,12.5: tx -.8@20G .9@42F .6@54O 0@78G; sy .7@20G 1.06@42F .96@58O 1@78S; k 6@20G -8@42F -3@58O 0@78S
+  low c: tx .6@24G -.8@48O .4@66S 0@84S; sy 1@30 1.25@48O .9@66S 1@84S

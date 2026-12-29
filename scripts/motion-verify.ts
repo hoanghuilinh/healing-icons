@@ -19,7 +19,8 @@ const OUT = path.join(ROOT, "out");
 const STYLES = ["outline", "outline-duo", "fill", "fill-duo"];
 // 12 icon có keyframe làm tay + vài icon dùng preset / keyframe tự sinh + 3 icon chép từng bộ phận từ Iconly.
 // chart, code, layout-header: preset vẽ nét (draw) có nhịp phồng cuối, bắt lỗi luật CSS đè nhau.
-const WEB_ICONS = ["bell", "star", "refresh", "map-pin", "trash", "circle-check", "paper-plane", "gear", "chart", "code", "layout-header", "arrow-back-to-up-left", "chat-bot", "fingerprint", "bottle", "sliders", "wifi", "battery", "xmark", "airplay", "text-align-justify", "arrow-down-to-line", "check-double", "loader-2", "loader-6", "fill-loader", "ai-loading", "loading-status", "code-commit", "volume-up"];
+// folder: nghiêng xiên (k); coffee, bottle, scooter-delivery, wine-glass: bộ phận đi theo (up), tách mảng; restaurant-menu: k + sx.
+const WEB_ICONS = ["folder", "coffee", "bottle", "scooter-delivery", "wine-glass", "restaurant-menu", "bell", "star", "refresh", "map-pin", "trash", "circle-check", "paper-plane", "gear", "chart", "code", "layout-header", "arrow-back-to-up-left", "chat-bot", "fingerprint", "bottle", "sliders", "wifi", "battery", "xmark", "airplay", "text-align-justify", "arrow-down-to-line", "check-double", "loader-2", "loader-6", "fill-loader", "ai-loading", "loading-status", "code-commit", "volume-up"];
 const LOTTIE_ICONS = [...WEB_ICONS, "apple", "arrow-rotate", "candy", "download", "envelope", "eye", "heart", "lock", "user"];
 const MAX_WEB = 0.05;
 const MAX_LOTTIE_MEDIAN = 0.005;

@@ -1,0 +1,146 @@
+# Phương tiện, trạm sạc, xăng dầu.
+air-balloon 1150 balloon=1 basket=0 cloud=2 | Khinh khí cầu căng phồng nâng giỏ lên, giỏ đu trễ, đám mây dạt ngang ra sau
+  balloon b: sy .88@16G 1.05@34O 1@54S; sx 1.06@16G .98@34O 1@54S; ty .6@16G -1.1@44O -.9@58 0@84G; r 4@44G -3@64S 0@84S
+  basket 8.8,11: ty .6@18G -1@46O -.8@60 0@86G; r -14@48G 12@66S -5@82S
+  cloud c: tx -.5@20G .9@50G .7@64 0@90G; sy .9@50 1@80
+airbag 980 head=1 body=2 bag=0 | Túi khí bung phồng tức thì, người lao vào rồi bị đẩy ngửa ra
+  bag r: s .3@16F 1.14@30O .94@44F 1.04@58O 1@74G
+  head c: tx .5@18G 1.9@42F -.5@60O 0@82G; ty .7@42F -.2@60O 0@82G
+  body br: r -3@18G 9@42F -4@60O 0@82G
+baby-car-seat 1000 strap=0 dial=1 seat=2 | Dây đai bật lên khỏi ghế rồi cài phập xuống khoá, ghế lún
+  strap 7,10.5: r 7@14G -48@36O -44@50 5@62F 0@78S
+  dial c: s 1@58 .6@64O 1.25@74O 1@88G
+  seat br: r 0@58 4@66O -1.5@78S 0@90S; sy 1@60 .93@66O 1@86G
+baby-carriage 1060 hood=0 basket=3 handle=4 wheels*=1,2 | Mái xe nôi gập xuống rồi giương lên, nôi bập bênh trên hai bánh
+  hood 10.8,7.7: r 5@12G -76@34G -72@48 6@64G 0@80S; s .8@34 .8@48 1@64
+  basket b: r 0@12 -5@34G -5@48 5@66S -2@82S
+  handle basket>c: theo
+  wheels c: sy 1@64 .86@71O 1@86G; tx 0@14 -.5@34 .5@66 0@86; step 5
+  @fill-duo hood=6 basket=4 handle=5 wheels0=0,2 wheels1=1,3
+bicycle-electric 1040 front=0 rear=1 frame=4 bar=3,2 bolt=5 | Tia điện loé lên truyền lực, xe bốc đầu trên bánh sau rồi đáp xuống
+  frame 3.5,11.7: r 3@20G -15@44O -12@54 1.5@68F 0@82S
+  bar frame>c: theo
+  front frame>c: s 1@66 .9@72O 1@88G
+  rear c: r 0@20 60@30 0@31; s 1@24 .93@34 1@54
+  bolt c: s .5@10F 1.25@22O .85@34 1@48S
+car-electric 960 body=1 bolt=0 lamps*=2,3 | Tia điện giáng vào xe, xe giật mình lún rồi hai đèn pha loé lên
+  bolt c: ty -1.6@20G .9@36F 0@54O; s .8@20G 1.18@36F 1@58S
+  body b: hit 36 .86
+  lamps c: s 1@34 0@42F 1.5@58O 1@76G; step 5
+  all b: sy 1.03@20G .82@40F 1.05@56O 1@74G; sx .98@20G 1.06@40F .98@56O 1@74G
+car-side 1060 belt=3 body=2 sill=0 pillar=1 wheels*=5,4 | Xe cán ổ gà: đầu xe xốc lên trước, đuôi xốc sau, bánh nảy lần lượt
+  body b: r 1@14 -9@32O 7@52G -2@68S 0@82S; ty .3@14G -.7@32O -.6@52 .3@66F 0@80G
+  belt body>c: theo
+  sill body>c: theo
+  pillar body>c: theo
+  wheels c: ty .3@10G -1.4@28O 0@44F; sy 1@44 .84@50O 1@66G; step 18
+car-ventilation 1050 vent=1 air*=2,0 | Gió nóng lượn từ dưới lên, kính chắn phồng nhẹ khi gió chạm
+  air b: undraw 20 58; ty .8@20 -.8@58O 0@82G; step 12
+  vent b: sy .95@20G 1.05@58O 1@80S; sx 1.02@20 .98@58 1@80
+charging-station 1040 post=3 base=4 bolt=2 hose=0,1 | Súng sạc nhấc khỏi trụ rồi cắm lại, tia điện bên trong sáng bừng
+  hose br: tx 0@10 -.6@14 -.9@30 0@46F; ty -1.4@28O -1.2@38 .3@48F 0@62S; r -8@28O 0@48F
+  bolt c: s 1@46 .35@52F 1.35@66O .92@78S 1@90S
+  post b: sx 1@46 .95@52O 1.03@66 1@84S; sy 1@46 1.02@52 .98@66 1@84
+  base c: sx 1@46 .92@54O 1@74G
+  all b: sy 1@20 .85@32F 1.04@52O 1@72S; sx 1@20 1.05@32F .98@52O 1@72S
+engine 1000 block=1 cap=2,4 fan=0,3 | Máy nổ khục khục: nắp máy bật từng nhịp, thân rung, trục quạt đập
+  block c: tx -.4@12S .5@24S -.5@36S .5@48S -.3@62S .2@76S 0@88S
+  cap b: ty .8@12G -.9@24O .8@36F -.8@48O .6@60F -.3@72O 0@86S
+  fan l: sy 1@12 .35@26G 1@40G .35@54G 1.05@70G 1@84S; tx -.4@12S .4@24S -.4@36S .4@48S -.2@62S 0@76S
+flight-ticket 1000 ticket=0 plane=1 | Máy bay trên vé lùi về cuống rồi vút sang phải, vé bị kéo theo
+  plane c: tx -1.5@22G 2.2@44F 1.8@56O 0@80G; sx .9@22G 1.1@44F 1@60O; r -5@44 0@70
+  ticket 1,9: r 1.5@22G -5@48O 2@66S 0@82S
+  all c: r 5@20G -10@44O 4@62S -1.5@78S; tx -.4@20G .7@44F 0@70G
+fuel-can 1020 can=1 cap=0 mark=2-6 | Nắp can bật khỏi miệng, can nén lại ợ một hơi rồi đậy nắp
+  can b: sy .84@18G .98@34O .95@50 .89@66F 1@84G; sx 1.05@18G .99@34O 1@50 1.04@66F 1@84G
+  mark can>c: s .85@18G 1.12@36O 1@60S
+  cap 1.5,4: ty 1.4@18G -.4@36O -.2@50 .9@64F 0@84G; tx .5@18G -.5@36O -.4@50 0@64F; r -26@36O -22@50 0@64F
+  all b: sy .84@18G 1@34O .97@50 .88@66F 1@86G; sx 1.05@18G .99@34O 1@50 1.04@66F 1@86G
+fuel-can-2 1080 can=3 cap=0 label=1 drop=2 | Can nghiêng đi rót, giọt xăng tách ra, rơi xuống và loe đáy
+  can 12,16: r -5@16G 9@36O 7@52 -2@70G 0@84S
+  cap can>c: theo
+  label can>c: sx 1@20 .5@40G 1.05@66O 1@80S
+  drop t: s 1@10 0@20F 0@30 .7@44O 1@60; ty 0@20 -1.6@30 -1.4@46 .3@60F 0@78; sy 1@60 .82@67O 1.04@79S 1@90S
+helicopter 1080 blade=0 mast=1 cabin=3,2,5 skid=4 | Cánh quạt quay tít, trực thăng nhấc khỏi mặt đất lắc lư rồi đáp
+  blade 9,2: sx .3@8G 1@16S -.3@24S 1@32S .3@40S 1@48S .3@57S 1@68S .5@78S 1@92S; ty .5@14G -.2@40O -.1@54 0@72F
+  cabin b: ty .6@14G -.9@42O -.7@56 .2@72F 0@86S; r 5@40G -4@58S 0@72S
+  mast cabin>c: theo
+  skid cabin>c: sy 1@70 .75@77O 1@92G
+oil-can 1040 can=0 lid=1,2 handle=3 | Bình dầu nghiêng vòi rót xuống, nắp hé cho hơi vào, rồi dựng lại
+  can 4,14: r -6@16G 13@40G 11@56 -2@74G 0@88S
+  handle can>c: theo
+  lid can>b: ty 0@30 -.9@42O -.7@56 .2@72F 0@84S; r 0@30 -13@42O -10@56 0@72F
+  all 4,14: r -6@16G 13@40G 11@56 -2@74G 0@88S
+oil-can-drop 1100 can=0 lid=1,2 handle=4 drop=3 | Nút bơm ấn phụt xuống, thân bình thót lại, giọt dầu rỏ ra từ vòi
+  lid b: ty -.4@12G 1.5@28F 1.2@38 -.3@54O 0@70S
+  can b: sy 1@20 .9@30F 1.03@50O 1@68S; sx 1@20 1.03@30F 1@50O
+  handle can>c: theo
+  drop t: s 1@8 0@20F 0@34 .6@46O 1@62; ty 0@20 -2.4@34 -2.2@46 .3@64F 0@80; sy 1@64 .8@71O 1@88G
+parking-sensor 1060 car=1,0 wheel=2 waves*=3,4 | Xe lùi dần tới, sóng cảm biến dội ra từng vòng, xe phanh khựng
+  car b: tx -.7@14G 1@40G .9@60 0@84G; r 0@38 3@48O -1@62S 0@78S
+  wheel c: tx -.7@14G 1@40G .9@60 0@84G; sy 1@40 .86@48O 1@66G
+  waves l: s 1@14 .2@28F 1.15@50O 1@64S; tx 0@14 -.6@28 .3@50O 0@66; step 14
+plane 1000 body=2 left=0 right=1 taill=3 tailr=4 | Máy bay hạ mình lấy đà rồi vút thẳng lên, hai cánh cụp lại vì gió
+  body b: ty 1@20G -1.2@42F -1@54O 0@80G; sy .9@20G 1.04@42F 1@60O
+  left 7,8: ty 1@20G -1.2@42F -1@54O 0@80G; r 7@20G -20@42F -16@54 4@76G 0@90S
+  right 11,8: ty 1@20G -1.2@42F -1@54O 0@80G; r -7@20G 20@42F 16@54 -4@76G 0@90S
+  taill 8,16: ty 1@22G -1.2@44F -1@56O 0@82G; r -12@44F 0@74G
+  tailr 10,16: ty 1@22G -1.2@44F -1@56O 0@82G; r 12@44F 0@74G
+  all b: ty 1@20G -1.2@42F -1@54O 0@80G; sx 1.03@20G .82@42F .86@54 1.02@76G 1@90S
+plane-2 1040 body=2 wingl=0 wingr=1 | Máy bay chao nghiêng một bên cánh, chao sang bên kia rồi thẳng lại
+  body c: r 8@18G -16@40G 9@60S -3@78S 0@90S
+  wingl body>7,8: r 0@14 -9@34G 7@56S 0@78S
+  wingr body>10,11: r 0@14 -9@36G 7@58S 0@80S
+  all c: r 8@18G -16@40G 9@60S -3@78S 0@90S
+plane-landing 1080 plane=1 wing=2 runway=0 | Máy bay sà từ trên xuống, bánh chạm đường băng nảy nhẹ, đường băng lún
+  plane c: tx -1.2@20G .4@44F .7@58 0@84G; ty -1.4@20G .6@44F -.4@56O .2@68F 0@80S; r -4@20G 5@36 -9@50O -2@68G 0@84S
+  wing plane>bl: theo
+  runway c: ty 0@44 .7@50O 0@70G; sx 1@44 .86@50O 1@72G
+plane-slash 1060 plane=0,1,2,3,4,6 slash=5 | Máy bay vừa ngóc lên thì vạch cấm chém ngang, chuyến bay khựng và chòng chành
+  slash c: undraw 20 46
+  plane c: ty .5@14G -.8@30O .7@48F 0@74G; r 0@34 -9@48O 6@64S -2@80S
+  @fill slash=2 plane=0,1
+plane-take-off 1060 plane=1 wing=2 runway=0 | Máy bay chúi lấy đà, ngóc mũi rời mặt đất, đường băng bật nhẹ
+  plane 5,12: r 10@20G 11@32 -12@52O -9@64 0@86G; tx -.9@20G .4@38F .8@54 0@84G; ty .6@20G .6@32 -.8@52O -.6@64 0@86G
+  wing plane>bl: r 0@32 -7@50O 0@74S
+  runway r: sx 1@20 .72@40F 1@66O; ty .3@20G .3@32 -.2@44O 0@60
+sailboat 1100 sail=0 mast=1 hull=2 | Gió thổi căng buồm, thuyền nghiêng theo sóng rồi tự lắc cân bằng
+  hull 9,15: r -5@16G 11@38G -8@58S 4@75S -1.5@88S
+  mast hull>c: theo
+  sail hull>l: sx .82@16G 1.16@38O .9@58S 1.04@75S 1@88S
+  all 9,15: r -5@16G 11@38G -8@58S 4@75S -1.5@88S
+scooter 1020 body=2 front=0 rear=1 lamp=3 | Xe tay ga phanh gấp, đầu xe chúi xuống phuộc rồi bật lên, đèn trước loé
+  body 13,14: tx -.8@16G .8@36F .5@50O 0@74G; r 0@24 6@42O -4@58S 1@74S 0@86S
+  lamp body>c: s 1@38 .7@44F 1.18@56O 1@74G
+  front c: tx -.8@16G .8@36F .5@50O 0@74G; sy 1@36 .82@43O 1@60G
+  rear c: tx -.8@16G .8@36F .5@50O 0@74G; ty 0@30 -.9@42O 0@56F
+  @outline-duo body=2,4,5,6 lamp=3 front=0 rear=1
+scooter-front 1040 left=0 right=1 lamp=3 body=2 wheel=4 | Tay lái bẻ sang trái rồi sang phải, bánh trước đánh theo trễ, đèn liếc theo
+  lamp c: r -16@22G 18@46G -6@68S 0@84S; tx -.6@22G .7@46G -.2@68S 0@84S
+  left 9,3.5: r -16@22G 18@46G -6@68S 0@84S; tx -.6@22G .7@46G -.2@68S 0@84S
+  right 9,3.5: r -16@22G 18@46G -6@68S 0@84S; tx -.6@22G .7@46G -.2@68S 0@84S
+  body b: r 3@24G -4@48G 1@70S
+  wheel 9,10: r 12@28G -15@52G 5@72S 0@88S
+seatbelt 1040 head=0 body=1,2 belt=3 | Dây an toàn kéo chéo qua ngực cài chặt, người bị giữ lại ngả ra sau
+  belt bl: draw 20 50; sy 1@50 .94@56O 1@76G
+  head c: tx .4@18G 1@42G -.6@58O 0@80G; ty 0@18 .5@42 -.2@58O 0@80
+  body b: k 0@18 -6@42G 4@58O 0@80G; sy 1@48 .92@56O 1@76G
+  @fill-duo head=1 body=0,2 belt=3
+ship 1120 funnel=0 cabin=2 hull=4 keel=3 wave=1 | Mũi tàu chồm lên con sóng rồi bổ xuống, sóng dạt ngang bên dưới
+  hull b: ty .4@14G -1@36G .8@58F -.2@74S 0@88S; r -4@36G 4@60S -1@80S
+  keel hull>c: theo
+  cabin hull>c: theo
+  funnel hull>c: ty 0@56 -.4@66O 0@80F
+  wave c: tx -.9@36G .9@60G -.3@80S; sy 1@56 .7@64O 1.1@78S 1@90S
+siren 1080 rays*=4,3,0,1,2 dome=6 glare=7 base=5 | Đèn hú loé từ trái sang phải, từng tia bật lên nối nhau, vệt sáng quét theo
+  rays c: s 1@4 0@16F 1.35@36O 1@56S; step 9
+  dome b: sy .9@14G 1.05@36O .98@58S 1@76S; sx 1.04@14G .98@36O 1@58S
+  glare 9,10: r -12@14G 62@48G 66@60 0@84G
+  base b: sy 1@6 .88@14G 1@36O
+stop-sign 980 sign=0 bar=1 | Thanh chắn đóng sầm từ giữa ra, biển chấn động rồi đứng im
+  bar c: sx .2@20F 1.18@36O .95@50S 1@64S; sy 1.2@20F .85@36O 1@52S
+  sign c: s .95@20G 1.05@38O 1@56S; r 0@34 -8@44O 5@58S -2@72S 0@86S
+  all c: s .88@20G 1.04@36O 1@54S; r 0@30 -10@42O 6@58S -2@74S 0@86S
+windshield-cleaner 1080 jet=2,0 glass=1 | Vòi rửa nén xuống rồi phụt hai tia nước, nước đập làm kính rung
+  jet 9,11: sy .45@20F .4@28 1.14@44O .96@60S 1@76S; sx .5@20F .5@28 1.1@50O .97@64S 1@80S
+  glass b: sy 1@44 .93@54O 1.02@68S 1@84S; sx 1@44 1.02@54O 1@72S

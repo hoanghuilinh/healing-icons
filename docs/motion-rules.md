@@ -1,5 +1,7 @@
 # Quy tắc chuyển động (bản nháp, chờ Linh duyệt)
 
+> Từ 29/12/2026 mọi icon dùng animation theo vật: luật ở `.claude/skills/icon-motion/SKILL.md`. Phần dưới là quy tắc của các lớp cũ; riêng luật không vượt khung 18 x 18 vẫn giữ nguyên.
+
 > 08/12/2026: Linh chốt bám sát Iconly. Số đo chi tiết và token mới ở `docs/motion-reference.md`; phần "Đề xuất cho Healing" dưới đây sẽ được viết lại theo đó khi làm 19 icon thử nghiệm.
 
 Linh duyệt 08/12/2026 hai hướng: bản đầu làm bằng CSS/SVG (không Lottie) và Healing có bộ quy tắc chuyển động riêng, không giống Iconly. Con số cụ thể dưới đây là đề xuất, chốt sau khi Linh trả lời 4 câu hỏi ở `docs/HANDOFF.md` và chọn mẫu ở trang tham khảo.

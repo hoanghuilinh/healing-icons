@@ -1,0 +1,86 @@
+balloon 1100 day=0 bong=1 bongsang=2 | Bóng bay dập dềnh lên cao, đu nghiêng, dây uốn lượn trễ phía dưới
+  bong 9,13.8: ty .5@14S -.7@38S .2@60S -.2@78S 0@92S; r -10@16S 14@38S -9@58S 4@76S 0@92S; s .86@14G .86@74 1@94G
+  bongsang bong>9,7.8: r -10@20S 12@42S -6@62S 0@82S
+  day bong>t: k 0@8 -26@24S 30@46S -18@66S 8@82S 0@95S
+balloon-2 1040 nut=0 bong=1 bongsang=2 | Bóng được thổi: phồng ba hơi, hơi cuối căng tròn, nút thắt giật
+  bong 9,14.2: s .5@12F .72@24O .68@30 .9@42O .86@48 1.02@60O .98@74S 1@88S
+  bongsang bong>c: s .7@12 .9@42 1.25@62O 1@80S
+  nut b: sy .6@12F 1.15@24O .8@30 1.15@42O .8@48 1.2@60O 1@78S
+balloon-heart 1080 day=0 tim=1 | Bóng trái tim đập hai nhịp trên dây, sợi dây bật theo từng nhịp
+  tim 9,13.8: s .78@14G 1.02@30F .86@44S 1.01@58O .96@72S 1@86S; r 0@14 -7@30O 6@58S 0@80S
+  day 8.8,13.8: k 0@14 24@30O -18@46S 18@60O -8@76S 0@90S
+balloons-heart 1120 day=0 nho=1 lon=2 | Hai bóng tim tựa vào nhau, bóng nhỏ dụi sang rồi cả hai cùng lắc
+  nho 12.4,13: r 9@18G -13@38O 7@58S -3@75S 0@90S; s .9@18 1.05@38O 1@58S
+  day nho>t: k 0@10 22@28S -24@48S 12@68S 0@86S
+  lon 7,15.6: r 3@18G -6@44O 4@62S -1@78S 0@92S
+bow 1060 tuap=0 tuat=1 duoit=2 duoip=3 nut=4 trai=5 phai=6 | Hai cánh nơ bị kéo thít vào nút rồi xoè bung, đuôi nơ phất theo
+  trai 8,7: sx .62@20G 1.04@40O .95@56S 1@72S; sy .8@20G 1.06@40O 1@60S; r 0@20 5@42 0@62
+  phai 10,7: sx .62@20G 1.04@40O .95@56S 1@72S; sy .8@20G 1.06@40O 1@60S; r 0@20 -5@42 0@62
+  tuat 8,7: sx .62@20G 1.04@40O 1@60S
+  tuap 10,7: sx .62@20G 1.04@40O 1@60S
+  nut c: s 1.25@20G .88@40O 1.05@56S 1@72S
+  duoit 8.4,9: r -14@22G 14@46O -6@64S 0@82S
+  duoip 9.6,9: r 14@22G -14@46O 6@64S 0@82S
+  @fill canh=0 duoit=1 duoip=2
+  canh 9,6.8: sx .62@20G 1.02@40O .95@56S 1@72S; sy 1.05@20G .98@40O 1@60S
+candle 1120 bac=0 lua=1 nen=2 dia=3 | Ngọn nến lung linh ngả theo gió, lụi thấp rồi vươn cao trở lại
+  lua b: k 14@14S -20@32S 14@50S -9@68S 4@82S 0@94S; sy .8@14S 1.02@32S .7@50S 1.06@68O 1@86S; sx 1.08@14 .95@32 1.1@50S .96@68 1@86
+  nen b: sy 1@10 .97@50S 1@76S; sx 1@10 1.03@50S 1@76S
+  bac nen>c: sy .8@14S 1.2@32S .7@50S 1.25@68O 1@86S
+egg-decorated 1060 vach=0 trung=1 | Trứng lắc lư như sắp nở, vạch trang trí rung rồi đứng im
+  root 9,16.3: r -9@14G 11@30S -11@46S 8@62S -3@78S 0@92S; s .93@12G .94@66 1@88G
+  vach c: sy .4@16G 1.6@32S .6@48S 1.35@64S 1@82S
+  @fill tren=0 duoi=1
+  tren 9,9.5: ty 0@20 -1.4@38O -1.2@48 0@60F; r 0@20 -6@38O -5@48 0@60F
+ferris-wheel 1150 banh=0 de=1 ca*=2,7,3,8,6,4,5 truc=9 chanp=10 chant=11 | Vòng đu quay chở các cabin đi trọn một vòng, cabin luôn treo thẳng và đung đưa
+  banh 9,8.5: r -8@14G 366@74G 360@88S
+  ca banh>c: r 8@14G -366@74G -360@88S; r 0@14 20@32S -18@50S 14@68S -7@82S 0@94S
+  @fill banh=0 ca0=1 ca1=6 ca2=2 ca3=7 ca4=5 ca5=3 ca6=4
+  @fill-duo banh=8 ca0=0 ca1=5 ca2=1 ca3=6 ca4=4 ca5=2 ca6=3
+hat-santa 1080 mu=0 bong=1 ria=2 canh=3 vien=4 | Bông tua quật văng qua lại, ông già Noel nhúc nhích ria mép cười hô hô
+  canh 13.8,8.7: r 26@18G -18@38S 14@56S -8@72S 3@86S 0@96S
+  bong 13.8,8.7: r 26@18G -18@38S 14@56S -8@72S 3@86S 0@96S
+  mu 7.8,10: r 4@18G -4@38S 2@56S 0@74S; sy .95@18G 1.02@38S 1@60S
+  vien c: r 3@18G -3@38S 1.5@56S 0@74S
+  ria c: ty .2@14 -.5@26O .3@40S -.4@54S .2@68S 0@82S; r 0@14 8@26S -8@40S 6@54S 0@74S; sy 1@14 1.2@26 .8@40S 1.15@54S 1@74S
+  @fill-duo mu=0 bong=1 ria=2 vien=3
+  @fill ria=0 than=1
+  than 7,10: r 7@18G -7@38S 5@56S -2@74S 0@90S; s .95@16 .95@66 1@86
+magic-hat 1080 bang=0 mu=1 sao=2 vanh=3 cham=4 | Mũ ảo thuật được gõ hai cái, ngôi sao vọt ra khỏi miệng mũ
+  mu 9,15.8: sy .86@12G 1.02@22O .84@34F 1.04@46O 1@66S; sx 1.03@12G 1@22 1.04@34F .98@46O 1@66S
+  bang mu>c: theo
+  vanh 9,15.8: ty 1.5@12G -.1@22O 1.7@34F -.4@46O 0@66S; sx 1.02@12 .98@22 1.03@34 1@46
+  sao 8,6.5: s 0@12F 0@36 1.15@56O 1@74S; ty 3@13 3@36 -.2@56O 0@74S; r -120@36 12@58O 0@76S
+  cham 9.5,6.5: s 0@12F 0@42 1.3@62O 1@78S; ty 2@13 2@42 0@62O
+magic-rabbit 1120 sao=0 cham=1 mieng=2 mat*=3,4 mom=5 hat=6 hap=7 taip=8 tait=9 | Thỏ thụt xuống miệng mũ rồi nhô vọt lên, tai vểnh, sao loé
+  tait 8,15: sy .62@20G .62@30 1.03@46P .97@60S 1@76S; k 0@46 7@56S -5@70S 0@84S
+  taip 13,15: sy .62@20G .62@30 1.03@46P .97@60S 1@76S; k 0@46 -8@58S 5@72S 0@86S
+  mat 9,15: ty 0@6 1.6@20G 1.6@30 -.4@46P 0@62S; sy 1@52 .1@64F 1@76O
+  mom c: ty 0@6 .6@20G .6@30 -.4@46P 0@62S
+  mieng c: s 1@8 .96@20G 1.02@46O 1@64S
+  sao c: s 1@8 .1@20F .1@38 1.15@58O 1@76S; r -90@38 10@60O 0@78S
+  cham c: s 1@8 0@20F 0@44 1@64O
+  all 9,16.8: sy .7@20G .7@30 1.01@46P .97@60S 1@76S; sx 1.02@20 1.02@30 1@46
+  @fill sao=0 cham=1 tho=2 mata=3,4
+  @fill-duo tho=0 sao=1 mata=2,3,4 cham=5 mieng=6
+  tho 9,16.8: sy .7@20G .7@30 1.01@46P .97@60S 1@76S
+  mata 9,16.8: sy .7@20G .7@30 1.01@46P .97@60S 1@76S
+orbit-sparkle 1120 saonho=0 saolon=1 cungd=2 cungt=3 cham=4 | Hai ngôi sao chạy vòng quanh tâm trên quỹ đạo rồi lóe sáng tại chỗ
+  root 9,9: r -14@14G 372@66G 360@82S; s .9@14G .82@44 1@72G
+  saolon c: s .7@14G .7@50 1.15@72O 1@88S
+  saonho c: s .7@14G .7@54 1.2@76O 1@92S
+  cham c: s 1@14 1.8@44S 1@72S
+xmas-decoration 1080 day=0 moc=1 vachd=2 vacht=3 cau=4 | Quả châu đung đưa quanh dây treo, hai sọc xoay trượt theo ánh sáng
+  root 9,.8: r -8@14G 14@34S -10@53S 6@70S -2@86S 0@97S; s .9@14G .9@74 1@92G
+  vacht 9,11: sx .75@20S 1@36S .8@52S 1@70S; tx 0@8 -.8@24S .8@42S -.4@60S 0@76S
+  vachd 9,11: sx .75@24S 1@40S .8@56S 1@74S; tx 0@8 .8@26S -.8@44S .4@62S 0@78S
+xmas-decorations 1120 day=0 moc=1 vach=2 dayt=3 cht=4 dayp=5 chp=6 cau=7 | Ba quả châu treo lệch dây đung đưa ngược nhau, chạm khẽ
+  cau 9,1.8: r 7@16G -9@36S 6@55S -3@73S 0@89S
+  day 9,1.8: r 7@16G -9@36S 6@55S -3@73S 0@89S
+  moc 9,1.8: r 7@16G -9@36S 6@55S -3@73S 0@89S
+  vach 9,1.8: r 7@16G -9@36S 6@55S -3@73S 0@89S
+  dayt 2.8,1.8: r -9@18G -6@24 6@40S -9@58S 4@76S 0@92S
+  cht 2.8,1.8: r -9@18G -6@24 6@40S -9@58S 4@76S 0@92S
+  dayp 15.3,1.8: r 9@14G -6@32S 9@50S -4@68S 0@86S
+  chp 15.3,1.8: r 9@14G -6@32S 9@50S -4@68S 0@86S
+  root 9,1: s .94@14G .94@74 1@92G

@@ -16,7 +16,7 @@ Làm hàng loạt cho cả bộ đã thử và không đạt: Linh thấy kém 5
 1. **Tra trước khi viết**: `y-tuong.json` (theo tên), `ho-vat.md` (theo họ vật), file gốc PixilUI của mẫu gần nhất. Rồi đọc SVG cả 4 style, viết một câu tả vật làm việc của nó. Thử thay vật: nếu câu đó cũng đúng với một icon đã làm thì đổi ý (nhà bật mái giống thùng rác bật nắp: đã bị bỏ).
 2. Tách hình theo bộ phận thật của vật. **Hình lúc nghỉ phải trùng hình gốc**, nhưng cách dựng bên trong được đổi: nhà tách mái và tường; phong bì tách nắp, mép, thân. Bản tô cho hai mảng chồng mép nhau 0,5 đến 1 đơn vị để không hở chỉ.
 3. Dụng cụ ở `motion/ky/_dung.mjs`: `khoet` (mặt nạ, cho lỗ khoá, trục bánh răng, mũi tên khoét), `mo` (nhiều mảng mờ chung một lớp), `AN` (chi tiết chỉ hiện lúc động: vệt sáng, sóng đập), `spec` (mốc theo ms).
-4. `node --experimental-strip-types scripts/motion-vat/xem.ts <tên,tên> <thư mục>`: dải 12 khung x 4 style, kèm đo hình nghỉ và đo vượt khung. Có thêm ảnh `-24` ở cỡ 24 px. Xem từng khung cạnh dải của 5 icon chuẩn, nói ra chỗ yếu nhất, sửa, xem lại: ít nhất hai lượt cho **mỗi** icon.
+4. `node --experimental-strip-types scripts/motion-vat/xem.ts <tên,tên> <thư mục>`: dải 12 khung x 4 style, kèm đo hình nghỉ và đo vượt khung. Có thêm ảnh `-24` ở cỡ 24 px. Xem từng khung cạnh dải của 5 icon chuẩn, nói ra chỗ yếu nhất, sửa, xem lại: ít nhất hai lượt cho **mỗi** icon, xem dày 24 khung ở **cả 4 style** (Duo hay lộ sợi hở ở nếp gấp mà Outline không thấy), thêm cỡ 16 và 20 px nền sáng, tối.
 5. Đặt cạnh 5 icon chuẩn (trash, bell, lock, folder, download) trên trang so sánh, cỡ lớn và 24 px. Chưa ngang thì làm lại. Chờ Linh duyệt rồi mới sang lượt sau.
 
 Đã rút ra từ lượt 1 (làm hai lần):

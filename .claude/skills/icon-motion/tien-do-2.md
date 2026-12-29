@@ -12,8 +12,8 @@ Trạng thái: giao (agent đang làm) > viết > soát > sửa > xong. Quy trì
 | 100/16 | check, xmark, plus, upload, refresh | xong | sửa số nhỏ sau soát, điều phối xem lại; plus xoay 180 độ thay vì 90 để màu hai nét trùng lúc nghỉ; refresh quay xong ở 72%; xmark lúc lấy đà vẫn hơi giống chữ V |
 | 100/17 | arrow-right, arrow-left, arrow-up, arrow-down, share-right | xong | sửa theo bản thử của người soát: thân một nét liền; share-right lùi thẳng tới miệng khay thay vì lượn cung (cung làm cánh quệt khay). Bốn mũi tên dùng hàm `muiTen` ở arrow-right.mjs |
 | 100/18 | media-play, media-pause, volume-up, microphone, music | xong | media-pause thanh còn 0,74 lúc nhấn; volume-up sóng thu 0,6 khi ẩn hiện; music đu hai nhịp |
-| 100/19 | image, video, headphones, bookmark, tag | viết, điều phối đã xem, chờ soát | bookmark lấy đà 2,4 lớn hơn đoạn vượt đích 0,75 vì hết khung; tag co ngang 0,68 lúc lật; video đèn 0,45 đến 1,5 |
-| 100/20 | pin, map, globe, car, lock-open | giao | |
+| 100/19 | image, video, headphones, bookmark, tag | viết, điều phối đã xem, đang soát | bookmark lấy đà 2,4 lớn hơn đoạn vượt đích 0,75 vì hết khung; tag co ngang 0,68 lúc lật; video đèn 0,45 đến 1,5 |
+| 100/20 | pin, map, globe, car, lock-open | viết, điều phối đã xem, đang soát | map: gập lấy đà gần bằng nhịp mở; globe: kinh tuyến sát mép thành mảng dày vài khung; car: đèn nháy 0,35 đến 1,25 |
 | 3/1 | users-plus, users-search, users-settings, users-shield, users-sparkle | giao | |
 | 3/2 | users-star, window-user, chat-bubble-check, chat-bubble-clock, chat-bubble-heart | giao | |
 

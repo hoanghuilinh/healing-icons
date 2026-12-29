@@ -5,7 +5,7 @@ import { khung, tai, netDen } from "./file.mjs";
 const DO = 180 / Math.PI, so = (n) => +n.toFixed(4), chuoi = (p) => p.map(so).join(" ");
 /** Đọc một track viết bằng chữ thành hàm theo thời gian. */
 export const doc = (s, dur) => { const k = track("tx", s, dur); return (t) => tai(k, t); };
-/** khop: { tên: [x, y] }; canh: [[khớp đầu, khớp cuối]]; cung: [[khớp, "đoạn cong vẽ quanh khớp"]]; ruot: [[ba khớp hay điểm neo, "mảng"]]; dat(tên, [x, y], t): chỗ mới của khớp.
+/** khop: { tên: [x, y] }; canh: [[khớp đầu, khớp cuối]]; cung: [[khớp, "đoạn cong vẽ quanh khớp", [hai khớp của cạnh dốc nối tiếp, không bắt buộc: cung xoay theo nửa độ đổi hướng của cạnh]]]; ruot: [[ba khớp hay điểm neo, "mảng"]]; dat(tên, [x, y], t): chỗ mới của khớp.
  * Trả về { bp, net(màu), day(màu) }. Tất cả chỉ hiện lúc động, lúc nghỉ là hình gốc (bộ phận "nghi"). */
 export const khungKhop = (dur, id, { khop, canh, cung = [], ruot }, dat) => {
   const op = `0L 0, 1L 1, ${dur - 2}L 1, ${dur - 1}L 0`, bp = {}, P = (n, t) => dat(n, khop[n], t), T = Array.from({ length: Math.round(dur * 0.12) + 1 }, (_, i) => (dur * i) / Math.round(dur * 0.12));
@@ -14,7 +14,7 @@ export const khungKhop = (dur, id, { khop, canh, cung = [], ruot }, dat) => {
     bp[n] = { ...khung(dur, chuoi(khop[a]), undefined, (t) => { const [p, q] = P(a, t), [r, s] = P(b, t); return { tx: p - x, ty: q - y, r: ((((Math.atan2(s - q, r - p) - goc) * DO + 540) % 360) - 180), d: 1 - Math.hypot(r - p, s - q) / dai }; }), op };
     return (c) => net(n, `M${chuoi([x, y])}L${chuoi([x + Math.cos(goc) * dai, y + Math.sin(goc) * dai])}`, c, AN);
   });
-  const cungs = cung.map(([a, d], i) => { const n = `${id}g${i}`, [x, y] = khop[a]; bp[n] = { ...khung(dur, chuoi(khop[a]), undefined, (t) => { const [p, q] = P(a, t); return { tx: p - x, ty: q - y }; }), op }; return (c) => net(n, d, c, AN); });
+  const cungs = cung.map(([a, d, e], i) => { const n = `${id}g${i}`, [x, y] = khop[a]; bp[n] = { ...khung(dur, chuoi(khop[a]), undefined, (t) => { const [p, q] = P(a, t), huong = (s) => { const [u, v] = e.map((k) => P(k, s)); return Math.atan2(v[1] - u[1], v[0] - u[0]); }; return { tx: p - x, ty: q - y, r: e ? ((huong(t) - huong(0)) * DO) / 2 : 0 }; }), op }; return (c) => net(n, d, c, AN); });
   const ruots = ruot.map(([neo, d], i) => {
     const n = `${id}r${i}`, g = neo.map((a) => khop[a]), [A, B, C] = g, D = (B[0] - A[0]) * (C[1] - A[1]) - (C[0] - A[0]) * (B[1] - A[1]);
     bp[n] = { ...khung(dur, chuoi(A), undefined, (t) => {
@@ -35,12 +35,12 @@ export const dauTru = (dur, y, moc) => {
     ve: (c) => net("yen", YEN, c) + net("tru", DONG, c, AN), ho: netDen("tru", DONG, 4.5, AN),
   };
 };
-/** Bốn style. goc: hình gốc { vien, nen, khoi, khoiD }; n, f: khung khớp của bản nét và bản tô; ho: khoảng hở quanh dấu (mặt nạ), chỉ cắt phần đang động vì hình gốc đã khuyết sẵn. */
-export const vePheu = ({ vien, nen, khoi, khoiD }, n, f, ho, dau) => ({
+/** Bốn style. goc: hình gốc { vien, nen, khoi, khoiD }; n, f: khung khớp của bản nét và bản tô; fd: khung khớp riêng của fill-duo; ho: khoảng hở quanh dấu (mặt nạ), chỉ cắt phần đang động vì hình gốc đã khuyết sẵn. */
+export const vePheu = ({ vien, nen, khoi, khoiD }, n, f, ho, dau, fd = f) => ({
   outline: net("nghi", vien) + n.net(1) + dau(2),
   "outline-duo": mo(0.3, mang("nghi", nen, 2), khoet(ho, n.day(2))) + net("nghi", vien) + n.net(1) + dau(1),
   fill: mang("nghi", khoi) + khoet(ho, f.day(1) + f.net(1)) + dau(2),
-  "fill-duo": mo(0.4, mang("nghi", khoiD, 2), khoet(ho, f.day(2) + f.net(2))) + dau(1),
+  "fill-duo": mo(0.4, mang("nghi", khoiD, 2), khoet(ho, fd.day(2) + fd.net(2))) + dau(1),
 });
 
 // ---- Phễu miệng nhọn của filter-* ----
@@ -52,6 +52,8 @@ const GOC = {
 };
 const canh = [["M", "A"], ["A", "B"], ["B", "C"], ["C", "D"]];
 const ruot = (b, c, d) => [[["A", "M", "B"], `M2.75 2.75H15.25L${18 - b[0]} ${b[1]}V${b[1] + 1.2}H${b[0]}V${b[1]}Z`], [["B", "C", "D"], `M${b[0]} ${b[1] - 1.5}H${18 - b[0]}V${d[1]}L${c[0]} ${c[1]}Z`]];
+/** Khớp của fill-duo. */
+export const KHOPD = { B: [7.75, 9.348], C: [7.75, 16.25], D: [10.25, 14.875], E: [10.25, 9.348] };
 /** Phễu filter-*: chuyển động là track chữ: r lắc cả phễu quanh giữa miệng, ngang và doc dời cả phễu, mieng nở miệng ra mỗi bên, voi đẩy đáy vòi sang trái (vòi cong theo sau). dau: { ve(màu), ho }. */
 export const pheu = (dur, { r = "0L 0", ngang = "0L 0", doc: dc = "0L 0", mieng = "0L 0", voi = "0L 0" }, dau) => {
   const [R, X, Y, M, V] = [r, ngang, dc, mieng, voi].map((s) => doc(s, dur)), TAM = [9, 4.5];
@@ -62,7 +64,9 @@ export const pheu = (dur, { r = "0L 0", ngang = "0L 0", doc: dc = "0L 0", mieng 
   const bN = [7.25, 9], cN = [7.25, 16.25], dN = [10.75, 14.75], bF = [7.75, 9.68], cF = [7.75, 16.03], dF = [10.25, 14.96];
   const n = khungKhop(dur, "n", { khop: { M: [15.25, 2.75], A: [2.75, 2.75], B: bN, C: cN, D: dN, E: [10.905, 8.7847] }, canh: [...canh, ["M", "E"]], ruot: ruot(bN, cN, dN) }, dat);
   const f = khungKhop(dur, "f", { khop: { M: [15.25, 2.75], A: [2.75, 2.75], B: bF, C: cF, D: dF, E: [10.25, 9.68] }, canh: [...canh, ["M", "E"], ["E", "D"]], ruot: ruot(bF, cF, dF) }, dat);
-  return { bp: { nghi: nghi(dur), ...n.bp, ...f.bp }, ve: vePheu(GOC, n, f, dau.ho, dau.ve) };
+  // Hình gốc fill-duo có cổ cao hơn và đáy dốc hơn fill một chút.
+  const fd = khungKhop(dur, "d", { khop: { M: [15.25, 2.75], A: [2.75, 2.75], ...KHOPD }, canh: [...canh, ["M", "E"], ["E", "D"]], ruot: ruot(KHOPD.B, KHOPD.C, KHOPD.D) }, dat);
+  return { bp: { nghi: nghi(dur), ...n.bp, ...f.bp, ...fd.bp }, ve: vePheu(GOC, n, f, dau.ho, dau.ve, fd) };
 };
 
 const DUR = 880;

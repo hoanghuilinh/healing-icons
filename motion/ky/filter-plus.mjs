@@ -1,6 +1,6 @@
 import { spec, net } from "./_dung.mjs";
 import { netDen } from "./file.mjs";
-import { doc, khungKhop, nghi, vePheu } from "./filter-minus.mjs";
+import { doc, khungKhop, KHOPD, nghi, vePheu } from "./filter-minus.mjs";
 // Cùng khung khớp với filter-minus; hình gốc khác ở chỗ khuyết: thành phải đứt sớm hơn để chừa cánh trên của dấu cộng.
 const GOC = {
   vien: "M10.75 14.75L7.25 16.25V9L2.75 2.75H15.25L12.547 6.5041",
@@ -20,19 +20,21 @@ const khungPheu = (id, b, c, d, e, them) => khungKhop(DUR, id, {
   canh: [["M", "A"], ["A", "B"], ["B", "C"], ["C", "D"], ["M", "E"], ...them],
   ruot: [[["A", "M", "B"], `M2.75 2.75H15.25L${18 - b[0]} ${b[1]}V${b[1] + 1.2}H${b[0]}V${b[1]}Z`], [["B", "C", "D"], `M${b[0]} ${b[1] - 1.5}H${18 - b[0]}V${d[1]}L${c[0]} ${c[1]}Z`]],
 }, dat);
-const n = khungPheu("n", [7.25, 9], [7.25, 16.25], [10.75, 14.75], [12.547, 6.5041], []), f = khungPheu("f", [7.75, 9.68], [7.75, 16.03], [10.25, 14.96], [10.25, 9.68], [["E", "D"]]);
+const n = khungPheu("n", [7.25, 9], [7.25, 16.25], [10.75, 14.75], [12.547, 6.5041], []), f = khungPheu("f", [7.75, 9.68], [7.75, 16.03], [10.25, 14.96], [10.25, 9.68], [["E", "D"]]), fd = khungPheu("g", KHOPD.B, KHOPD.C, KHOPD.D, KHOPD.E, [["E", "D"]]);
 // Riêng outline-duo vẽ thành phải dài tới cổ phễu.
 const DAI = [10.905, 8.7847], nd = khungPheu("d", [7.25, 9], [7.25, 16.25], [10.75, 14.75], DAI, []);
 const HO = netDen("ho", CONG, 4.5), dau = (c) => net("dau", CONG, c);
+// Fill Duo gốc chỉ khuyết quanh cánh trái: chỗ khuyết đó đứng yên, khoảng hở xoay theo dấu hẹp hơn nên không ăn vào thành phễu lúc nghỉ.
+const HOD = netDen("ho", CONG, 3.7) + netDen("", "M16.25 11.75H11.25", 4.5).replace('data-part="" ', "");
 // Qua góc chéo lúc còn nhỏ và né sang phải, để đầu dấu không chạm đáy vòi; tới góc thẳng mới to hết cỡ.
 const quay = { o: "13.75 11.75", deu: 90, r: "150O -28, 180L -28, 420S 96, 600G 88.5, 740G 90", tx: "150O .5, 325L .5, 430G .1, 475L .1, 620G 0", ty: "150O .1, 290L .1, 430G .15, 475L .15, 640G 0" };
 export default {
   y: "Dấu cộng thu lại vặn ngược lấy đà rồi bật to xoay một phần tư vòng, hích cả phễu ngả ra sau quanh đáy vòi, miệng phễu há ra theo, rồi phễu ngả về đứng yên",
   spec: spec(DUR, {
-    nghi: nghi(DUR), ...n.bp, ...f.bp, ...nd.bp,
+    nghi: nghi(DUR), ...n.bp, ...f.bp, ...nd.bp, ...fd.bp,
     dau: { ...quay, s: "150O .82, 260L .82, 340S .92, 430O 1.16, 475L 1.16, 630G .96, 760G 1" },
     // Khoảng hở nở ít hơn dấu, để lúc dấu to nó không gặm vào phễu.
     ho: { ...quay, s: "150O .82, 280L .82, 390G 1.03, 475L 1.03, 630G .98, 760G 1" },
   }, { tron: true }),
-  ve: { ...vePheu(GOC, n, f, HO, dau), "outline-duo": vePheu({ ...GOC, vien: "M10.905 8.7847L15.25 2.75H2.75L7.25 9V16.25L10.75 14.75" }, nd, f, HO, dau)["outline-duo"] },
+  ve: { ...vePheu(GOC, n, f, HO, dau), "outline-duo": vePheu({ ...GOC, vien: "M10.905 8.7847L15.25 2.75H2.75L7.25 9V16.25L10.75 14.75" }, nd, f, HO, dau)["outline-duo"], "fill-duo": vePheu(GOC, n, f, HOD, dau, fd)["fill-duo"] },
 };

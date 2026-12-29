@@ -6,7 +6,7 @@ const TOC = "M11.108 11.108a.75.75 0 0 1 1.06 0l4.112 4.112a.75.75 0 1 1-1.06 1.
 const nua = (r, s) => { const k = +(r * Math.SQRT1_2).toFixed(4), [a, b] = [+(7.75 + k).toFixed(4), +(7.75 - k).toFixed(4)]; return s ? `M${a - 0.9} ${b - 0.4}L${a} ${b}A${r} ${r} 0 0 1 ${b} ${a}L${b - 0.4} ${a - 0.9}Z` : `M${a} ${b}A${r} ${r} 0 0 0 ${b} ${a}Z`; };
 // Khe hở dưới vạch đi theo nửa dưới, dài ra và rút lại cùng vạch, nên kính bị xẻ đúng lúc lưỡi chém đi qua.
 const KHE = '<path data-part="khe" fill="none" stroke="#000" stroke-width="3.75" d="M13.5152 2.5152L2.5152 13.5152"/>';
-const DUR = 820, A = 262, B = 392, D = `20L 0, 195G .875, ${A}L .875, ${B}F 0`;
+const DUR = 820, A = 262, B = 392, D = `20L 0, 195G .8, ${A}L .8, ${B}F 0`;
 const doc = (k) => `20L 0, 195G ${1.15 * k}, ${A}O ${1.3 * k}, ${B}F ${-0.15 * k}, 467O ${-0.4 * k}, 640G ${0.05 * k}, 745G 0`;
 // Hai đầu vành dưới liền vào nửa trên khi vạch rút qua, và đứt ra khi vạch chém tới.
 const V = vanhHo(DUR, "vanh", -11.62, 101.95, `120L 0, 215O -38, ${A + 30}L -38, ${A + 92}S 0`, `45L 0, 150O -38, ${B - 32}L -38, ${B + 12}S 0`, "duoi");

@@ -13,18 +13,21 @@ const HO = den("dau", TAMT, 'stroke="#000" stroke-width="3" stroke-linejoin="rou
 const NGHIENG = track("r", "150O -5, 215L -5, 320F 0, 430O 12, 455L 12, 590S -4.5, 710S 1.5, 810S 0", DUR), NGANG = track("tx", "320L 0, 430O .3, 455L .3, 600G 0", DUR);
 const lac = (c) => net("dau", TAM, c) + net("than", THAN, c) + mang("than", CHAM, c), dac = (c) => khoet(netDen("than", THANT) + den("than", CHAMT), mang("dau", TAMT, c), "t");
 // Đầu vành phía biển giật lùi lại lúc dấu than gõ, vành há rộng ra, rồi khép về. Đầu kia gắn cứng vào cán.
-const V = vanhHo(DUR, "vanh", 45, 270, "0L 0", "326L 0, 440O 13, 470L 13, 640G -3, 780G 0");
+const MO = "326L 0, 440O 13, 470L 13, 640G -3, 780G 0", V = vanhHo(DUR, "vanh", 45, 270, "0L 0", MO), LUI = track("r", MO, DUR);
+// Outline Duo: nền lùi theo đầu vành, không thò ra ngoài khi vành há.
+const CAT = den("cat", "M7.75 7.75L8.863 -.172L18 -2V7.75Z");
 export default {
   y: "Dấu than rút lên rồi gõ mạnh xuống, biển lắc từ chân này sang chân kia, kính lúp bị giật văng ra quanh tay cầm, miệng vành há rộng rồi khép về",
   spec: spec(DUR, {
     kinh: { o: "15.75 15.75", r: "326L 0, 445O -7.5, 470L -7.5, 650G 1.2, 790G 0" },
     ...V.bp,
+    cat: khung(DUR, "7.75 7.75", "kinh", (t) => ({ r: -tai(LUI, t) })),
     dau: khung(DUR, "12.25 9", undefined, (t) => { const r = tai(NGHIENG, t); return { r, tx: tai(NGANG, t), ty: -CHAN * Math.abs(Math.sin((r * Math.PI) / 180)) }; }),
-    than: { o: "12.25 9.1", up: "dau", ty: "150O -1.1, 215L -1.1, 320F 0", s: "150O .84, 215L .84, 320F 1.07, 400L 1.07, 560G 1" },
+    than: { o: "12.25 9.1", up: "dau", ty: "150O -.65, 215L -.65, 320F .12, 400L .12, 560G 0", s: "150O .93, 215L .93, 320F 1" },
   }, { tron: true }),
   ve: {
     outline: net("kinh", CAN) + V.ve(1) + lac(2),
-    "outline-duo": khoet(HON, mang("kinh", NEND, 2, 'opacity=".3"'), "n") + net("kinh", CAN) + V.ve(1) + lac(1),
+    "outline-duo": khoet(HON + CAT, mang("kinh", NEND, 2, 'opacity=".3"'), "n") + net("kinh", CAN) + V.ve(1) + lac(1),
     fill: V.ve(1, GOC) + V.can(1) + dac(2),
     "fill-duo": khoet(HO, mang("kinh", MAT, 2, 'opacity=".4"'), "d") + mang("kinh", CAND) + dac(1),
   },

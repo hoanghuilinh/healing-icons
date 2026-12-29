@@ -24,11 +24,12 @@ Trạng thái: giao (agent đang làm) > viết > soát > sửa > xong. Quy trì
 | 3/12 | arrow-bold-right-sparkle, arrow-rotate-anticlockwise-check, arrow-rotate-anticlockwise-slash, arrow-rotate-anticlockwise-xmark, arrow-rotate-clockwise-plus | xong | vòng quay dùng chung (`quayVong`, `veVong`) ở arrow-rotate-anticlockwise-check.mjs; quay xong ở 65%; cánh mũi tên ngắn lại 24% lúc quay để không ra khung |
 | 3/7 | message-heart, message-lock, message-pen, message-plus, message-sparkle | xong | thân nhập `lacThan`, `bongBong` từ message-check.mjs; message-heart nét ngang dày hơn nét dọc chút lúc đập |
 | 3/8 | message-star, message-user, msg-check, msg-clock, msg-heart | xong | msg-heart khe 0,97; sáu icon msg sau: dấu không phải đĩa r 4 thì truyền `giu` riêng (hình dấu thêm viền 2,9) cho `bongTron` |
-| 3/15 | circle-check-plus, circle-copy-plus, circle-dashed-check, circle-dashed-xmark, circle-info-sparkle | viết, chờ soát | circle-copy-plus dấu cộng tới đích ở 66%; vòng đứt chung (`vongDut`, `DUT`, bước 45 độ) ở circle-dashed-check.mjs |
-| 3/13 | arrow-rotate-clockwise-slash, cloud-refresh, refresh-anticlockwise-slash, refresh-clockwise-slash, reuse-plus | viết, chờ soát (cùng nhóm 15) | reuse-plus mũi tên chạy nửa vòng khung vì hình đối xứng, dữ liệu dài; cloud-refresh mũi tên thu 0,88 lúc quay vì sát đáy |
+| 3/15 | circle-check-plus, circle-copy-plus, circle-dashed-check, circle-dashed-xmark, circle-info-sparkle | viết, đang soát | circle-copy-plus dấu cộng tới đích ở 66%; vòng đứt chung (`vongDut`, `DUT`, bước 45 độ) ở circle-dashed-check.mjs |
+| 3/13 | arrow-rotate-clockwise-slash, cloud-refresh, refresh-anticlockwise-slash, refresh-clockwise-slash, reuse-plus | viết, đang soát | reuse-plus mũi tên chạy nửa vòng khung vì hình đối xứng, dữ liệu dài; cloud-refresh mũi tên thu 0,88 lúc quay vì sát đáy |
+| 3/9 | msg-lock, msg-pen, msg-plus, msg-sparkle, msg-star | giao | |
+| 3/10 | msg-user, paper-plane-4-clock, paper-plane-4-link, paperclip-minus, paperclip-plus | giao | |
 
-Còn lại của đợt 3 chưa giao: 9, 10, 14, 16, 17, 18, 19, 20 (ý ở `y-dot-3.md`). Sau đó đợt 5, 7...
-Hạn mức: 19:27 UTC 29/12 có cảnh báo gần hết (chưa vượt), đặt lại lúc 20:30 UTC. Không giao nhóm mới tới lúc đó, chỉ để việc đang chạy làm nốt.
+Còn lại của đợt 3 chưa giao: 14, 16, 17, 18, 19, 20 (ý ở `y-dot-3.md`). Sau đó đợt 5, 7...
 
 ## Báo phiên 1
 - `user-minus` ghép dấu trừ từ hai nửa nét chồng nhau như lỗi vừa sửa ở `magnifier-minus` (giữa nét đậm hơn hai đầu ngay lúc nghỉ ở 16 px). Chưa đo, phiên 1 nên kiểm.

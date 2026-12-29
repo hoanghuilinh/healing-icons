@@ -9,8 +9,8 @@ export default {
     // Thẻ rộng gần hết khung nên quẹt chéo: phần lớn quãng đường nằm ở chiều dọc, nơi còn trống 3 đơn vị mỗi bên.
     root: { o: "9 9", tx: "130O .5, 300F -.34, 390G -.3, 610G .08, 770G 0", ty: "130O -1.4, 300F 1.88, 390G 1.75, 610G -.2, 770G 0", r: "130O 4, 300F -11, 390G -9.5, 610G 1.5, 770G 0" },
     // Hai vạch số ở lại phía sau khi thẻ lao đi, thẻ dừng thì văng tới. Mỗi vạch có chỗ trống khác nhau nên biên độ riêng, không chạm viền.
-    so1: { o: "5.75 11.25", tx: "150G 0, 300F 1.2, 420O -.5, 650G .1, 790G 0" },
-    so2: { o: "13.25 11.25", tx: "150G 0, 300F .4, 420O -1.3, 650G .1, 790G 0" },
+    so1: { o: "5.75 11.25", tx: "150G 0, 300F 1.2, 420O -.2, 650G .1, 790G 0" },
+    so2: { o: "13.25 11.25", tx: "150G 0, 300F .2, 420O -1.3, 650G .1, 790G 0" },
   }),
   ve: {
     outline: net("the", DAI, 2) + net("the", THE) + so(2),

@@ -6,9 +6,9 @@ const che = (y) => den("tui", `M4 ${y}h10V17H4z`);
 export default {
   y: "Quai tụt xuống lấy đà rồi bị xách giật lên trước, túi nhấc theo sau, đu lệch quanh quai rồi đặt xuống, đáy bẹp nhẹ và quai chùng lại",
   spec: spec(920, {
-    root: { o: "9 .75", ty: "160O .7, 350O .12, 600G .1, 690G 0", r: "190G 0, 400G 9.5, 570G -4.5, 690G 0", tx: "190G 0, 400G .45, 570G -.3, 690G 0" },
+    root: { o: "9 .75", ty: "160O .5, 350O .12, 600G .1, 690G 0", r: "190G 0, 400G 9.5, 570G -4.5, 690G 0", tx: "190G 0, 400G .45, 570G -.3, 690G 0" },
     tui: { o: "9 17", ty: "220L 0, 400O -.55, 580G -.45, 690F 0", sy: "160O .88, 220L .88, 380O 1.01, 600G 1, 720O .92, 900G 1", sx: "160O 1.04, 220L 1.04, 380O .99, 600G 1, 720O 1.03, 900G 1" },
-    quai: { o: "9 4.75", ty: "160O 3.1, 310O 0, 590G 0, 730G 1.9, 900G 0" },
+    quai: { o: "9 4.75", ty: "160O 2.2, 310O 0, 590G 0, 730G 1.9, 900G 0" },
   }, { tron: true }),
   ve: {
     outline: khoet(che(5), net("quai", QUAI, 2)) + net("tui", TUI),

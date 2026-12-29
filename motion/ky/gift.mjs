@@ -19,6 +19,6 @@ export default {
     outline: net("nap", "M9 5.25V8.25", 2) + net("hop", "M9 8.25V16.25", 2) + net("not", NOT, 2) + net("nop", NOP, 2) + net("hop", HOP) + net("nap", NAP),
     "outline-duo": mang("hop", HOP, 2, 'opacity=".3"') + net("nap", "M9 5.25V8.25") + net("hop", "M9 8.25V16.25") + net("not", NOT) + net("nop", NOP) + net("hop", HOP) + net("nap", NAP),
     fill: mang("hop", "M3 9.5v4.75c0 1.517 1.233 2.75 2.75 2.75h2.5v-7.5H3Z") + mang("hop", "M9.75 9.5v7.5h2.5c1.517 0 2.75-1.233 2.75-2.75v-4.75h-5.25Z") + no(2),
-    "fill-duo": mang("hop", "M3 7.25C3 6.83579 3.33579 6.5 3.75 6.5H14.25C14.6642 6.5 15 6.83579 15 7.25V14.25C15 15.7692 13.7692 17 12.25 17H5.75C4.23079 17 3 15.7692 3 14.25V7.25Z", 2, 'opacity=".4"') + mang("hop", "M8.25 17V7.5H9.75V17H8.25Z") + no(1),
+    "fill-duo": mang("hop", "M3 7.25C3 6.83579 3.33579 6.5 3.75 6.5H14.25C14.6642 6.5 15 6.83579 15 7.25V14.25C15 15.7692 13.7692 17 12.25 17H5.75C4.23079 17 3 15.7692 3 14.25V7.25Z", 2, 'opacity=".4"') + mang("hop", "M8.25 17V6.5H9.75V17H8.25Z") + no(1),
   },
 };

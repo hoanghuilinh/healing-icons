@@ -2,7 +2,7 @@ import { spec, net, mang, mo, khoet, den } from "./_dung.mjs";
 const SAU = "M2.25 4.75C2.25 3.645 3.145 2.75 4.25 2.75H12.75C13.302 2.75 13.75 3.198 13.75 3.75V4.25";
 const TRUOC = "M2.25 4.75V13.25C2.25 14.355 3.145 15.25 4.25 15.25H14.75C15.302 15.25 15.75 14.802 15.75 14.25V7.75C15.75 7.198 15.302 6.75 14.75 6.75H4.25C3.145 6.75 2.25 5.855 2.25 4.75Z";
 const tron = (x, r) => `M${x} ${11 - r}a${r} ${r} 0 1 0 0 ${2 * r}a${r} ${r} 0 1 0 0-${2 * r}`;
-const truoc = { r: "130O -1, 330O 7, 390G 6.7, 520F 0" }, sau = { r: "130O 1.5, 330O -11.5, 390G -11, 520F 0, 620O 1, 780G 0" };
+const truoc = { r: "130O -.4, 330O 7, 390G 6.7, 520F 0" }, sau = { r: "130O .2, 330O -11.5, 390G -11, 520F 0, 620O .3, 780G 0" };
 const khuy = { up: "truoc", s: "130O .7, 300O 1.3, 400G 1.15, 520F 1, 590O .65, 790P 1" };
 export default {
   y: "Khuy bị ấn rồi bật ra, ví há miệng quanh nếp gấp bên trái: thân trước ngả xuống, tấm sau hất lên, rồi khép phập, khuy bấm vào làm ví lún",

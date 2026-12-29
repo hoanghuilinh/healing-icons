@@ -38,13 +38,20 @@ const TO = "m7.5713,14.0107l2.9326-4.6309c.5986-.9458,1.626-1.5112,2.7461-1.5112
 const DUR = 900, T = 320, CHAN = 3.7;
 // Cùng nhịp với biển ở file-alert: tam giác lắc là đổi chân (CHAN là nửa bề rộng chân), chân được lún 0,25 để đỉnh biển không chạm vạch tiêu đề. Đáy và mép phải chạm 18 nên lúc động giữ lùi vào 0,12.
 const NGHIENG = track("r", `150O -5, 215L -5, ${T}F 0, 430O 12, 580S -5, 710S 2, 830S 0`, DUR), LUI = track("tx", `150G -.12, ${T}G -.25, 430O -.5, 580G -.2, 800G -.12, 897G -.1, 899L 0`, DUR), DAY = track("ty", "150G -.12, 800G -.12, 897G -.1, 899L 0", DUR);
+const DAY_LICH = { goc: `${T + 10}L 0, ${T + 135}O 4.6, ${T + 165}L 4.6, 620S -1.6, 740S .7, 850S 0`, ngang: `${T + 10}L 0, ${T + 135}O -.4, ${T + 165}L -.4, 620S .12, 760S 0`, xuong: `${T + 10}L 0, ${T + 135}O -.12, ${T + 165}L -.12, 620S 0` };
+const bien = (t) => { const r = tai(NGHIENG, t); return { r, tx: tai(LUI, t), ty: tai(DAY, t) + Math.min(0, 0.25 - CHAN * Math.abs(Math.sin((r * Math.PI) / 180))) }; };
+// Hai khoảng hở nằm giữa dáng tờ lịch và dáng biển (một phần ba, hai phần ba đường), để góc khuyết nối vào khoảng hở của biển không gãy bậc ở đỉnh. Tính theo tâm đỉnh biển (13.25, 11.1).
+const [LA, LX, LY] = ["goc", "ngang", "xuong"].map((k) => doc(DAY_LICH[k], DUR)), dichDinh = (r, ox, oy, tx, ty) => { const a = (r * Math.PI) / 180, x = 13.25 - ox, y = 11.1 - oy; return [x * Math.cos(a) - y * Math.sin(a) - x + tx, x * Math.sin(a) + y * Math.cos(a) - y + ty]; };
+const giua = (w) => khung(DUR, "13.25 11.1", undefined, (t) => { const b = bien(t), p = dichDinh(LA(t), 9, 3.25, LX(t), LY(t)), q = dichDinh(b.r, 13.25, 17.5, b.tx, b.ty); return { r: LA(t) + (b.r - LA(t)) * w, tx: p[0] + (q[0] - p[0]) * w, ty: p[1] + (q[1] - p[1]) * w }; });
+const HO = [["dau", 3], ["ho1", 2.9], ["ho2", 2.9]].map(([p, w]) => den(p, TAMT, `stroke="#000" stroke-width="${w}" stroke-linejoin="round"`)).join("");
 export default {
   y: "Biển tam giác nghiêng lấy đà, dấu than rút lên rồi gõ mạnh xuống, biển lắc từ chân này sang chân kia, hất tờ lịch đu ra xa quanh hai khoen treo rồi đu về",
   spec: spec(DUR, {
-    ...treo(DUR, { goc: `${T + 10}L 0, ${T + 135}O 4.6, ${T + 165}L 4.6, 620S -1.6, 740S .7, 850S 0`, ngang: `${T + 10}L 0, ${T + 135}O -.4, ${T + 165}L -.4, 620S .12, 760S 0`, xuong: `${T + 10}L 0, ${T + 135}O -.12, ${T + 165}L -.12, 620S 0` }),
-    dau: khung(DUR, "13.25 17.5", undefined, (t) => { const r = tai(NGHIENG, t); return { r, tx: tai(LUI, t), ty: tai(DAY, t) + Math.min(0, 0.25 - CHAN * Math.abs(Math.sin((r * Math.PI) / 180))) }; }, [897, 899]),
-    than2: { o: "13.25 17.6", up: "dau", ty: `150O -1.1, 215L -1.1, ${T}F 0`, s: `150O .84, 215L .84, ${T}F 1.07, 400L 1.07, 560G 1` },
+    ...treo(DUR, DAY_LICH),
+    dau: khung(DUR, "13.25 17.5", undefined, bien, [897, 899]), ho1: giua(1 / 3), ho2: giua(2 / 3),
+    // Thân dấu than rút cao hơn chấm một chút, để khe giữa hai phần không hẹp lại lúc lấy đà.
+    ...Object.fromEntries([["than2", -0.9], ["cham2", -0.65]].map(([n, y]) => [n, { o: "13.25 17.6", up: "dau", ty: `150O ${y}, 215L ${y}, ${T}F 0`, s: `150O .88, 215L .88, ${T}F 1` }])),
   }, { tron: true }),
-  ve: lich({ day: 6.3174, to: TO, ho: den("dau", TAMT, 'stroke="#000" stroke-width="3" stroke-linejoin="round"') }, (c, s) =>
-    s.startsWith("fill") ? khoet(netDen("than2", THANT) + den("than2", CHAMT), mang("dau", TAMT, c), "t") : net("dau", TAM, c) + net("than2", THAN, c) + mang("than2", CHAM, c)),
+  ve: lich({ day: 6.3174, to: TO, ho: HO }, (c, s) =>
+    s.startsWith("fill") ? khoet(netDen("than2", THANT) + den("cham2", CHAMT), mang("dau", TAMT, c), "t") : net("dau", TAM, c) + net("than2", THAN, c) + mang("cham2", CHAM, c)),
 };

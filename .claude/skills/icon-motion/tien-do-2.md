@@ -16,7 +16,8 @@ Trạng thái: giao (agent đang làm) > viết > soát > sửa > xong. Quy trì
 | 100/20 | pin, map, globe, car, lock-open | viết, điều phối đã xem, đang soát | map: gập lấy đà gần bằng nhịp mở; globe: kinh tuyến sát mép thành mảng dày vài khung; car: đèn nháy 0,35 đến 1,25 |
 | 3/1 | users-plus, users-search, users-settings, users-shield, users-sparkle | viết, điều phối đã xem, đang soát | dùng chung `haiNguoi` ở users-plus.mjs; users-settings bánh quay xong ở 71% |
 | 3/2 | users-star, window-user, chat-bubble-check, chat-bubble-clock, chat-bubble-heart | viết, điều phối đã xem, đang soát | nét tích của chat-bubble-check rút quá ngắn, giống trái tim (cần khoảng .22 như envelope-check); thân dùng chung `batThan` ở chat-bubble-check.mjs |
-| 3/3 | chat-bubble-lock, chat-bubble-pen, chat-bubble-plus, chat-bubble-sparkle, chat-bubble-star | giao | |
+| 3/3 | chat-bubble-lock, chat-bubble-pen, chat-bubble-plus, chat-bubble-sparkle, chat-bubble-star | viết, điều phối đã xem, chờ soát | star nhảy 1,2 vì chật; thân nhập từ chat-bubble-check.mjs |
+| 3/4 | chat-bubble-user, envelope-alert, envelope-ban, envelope-clock, envelope-heart | giao | |
 
 ## Báo phiên 1
 - `user-minus` ghép dấu trừ từ hai nửa nét chồng nhau như lỗi vừa sửa ở `magnifier-minus` (giữa nét đậm hơn hai đầu ngay lúc nghỉ ở 16 px). Chưa đo, phiên 1 nên kiểm.

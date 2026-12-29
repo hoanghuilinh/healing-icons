@@ -56,3 +56,6 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Fill Duo hai nét khác độ đậm thì dấu cộng trần xoay 180 độ, không phải 90 (`plus`).
 - Mẫu dấu khiên: nhịp `khien` ở `users-shield.mjs`. Mẫu dấu sparkle: `users-sparkle.mjs`; ở bản tô, lỗ khoét quanh đốm là bộ phận riêng, chỉ thu 0,72 để khe không hẹp theo đốm. Họ `users-*` nhập `haiNguoi` từ `users-plus.mjs`: sửa hàm này thì kiểm lại cả họ.
 - `motion:ky` gộp 5 icon có lúc hết bộ nhớ khi hai agent khác cùng chạy: chạy 2 đến 3 icon một lần.
+- Họ `chat-bubble-*`: thân bật ngửa 6 độ quanh đỉnh đuôi, nhập `batThan`, `bongBong` từ `chat-bubble-check.mjs`; ngả chiều kia thì đầu nét phải chạm dấu.
+- Ở bản tô, lỗ khoét chỉ đi theo dấu thì mép thân lòi mũi nhọn khi dấu nhỏ hay nhảy: thêm một lỗ đi theo thân, hẹp hơn 0,3 (`chat-bubble-plus`, `-sparkle`, `-star`).
+- Dấu xoay bật to: cho to nhất lúc đang chéo góc, về góc thẳng còn khoảng 1,08, để không dính hai đầu nét của thân.

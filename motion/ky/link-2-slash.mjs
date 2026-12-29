@@ -15,6 +15,21 @@ export const dodai = (d) => {
   }
   return L;
 };
+/** Chia mỗi đoạn cong một phần tư vòng thành 10 đoạn nhỏ, hình không đổi: Chromium vẽ nét đứt (d) hụt trên cung dài. Nhận M, L, H, V, C viết hoa. */
+export const chia = (d) => {
+  let x = 0, y = 0, o = "";
+  const g = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k), s = (p) => p.map((v) => +v.toFixed(5)).join(" ");
+  for (const [, c, n] of d.matchAll(/([MLHVC])([^MLHVC]*)/g)) {
+    const v = n.match(/-?[\d.]+/g).map(Number);
+    if (c !== "C") { o += c + v.join(" "); [x, y] = c === "H" ? [v[0], y] : c === "V" ? [x, v[0]] : v.slice(-2); continue; }
+    for (let i = 0; i < v.length; i += 6) {
+      let p = [[x, y], v.slice(i, i + 2), v.slice(i + 2, i + 4), v.slice(i + 4, i + 6)];
+      [x, y] = p[3];
+      for (let m = 10; m > 0; m--) { const k = 1 / m, a = g(p[0], p[1], k), b = g(p[1], p[2], k), e = g(p[2], p[3], k), f = g(a, b, k), h = g(b, e, k), z = g(f, h, k); o += `C${s(a)} ${s(f)} ${s(z)}`; p = [z, h, e, p[3]]; }
+    }
+  }
+  return o;
+};
 /** Phần giấu đi lúc nghỉ khi nét gốc dài thêm một đoạn. */
 export const an = (goc, them) => +(1 - dodai(goc) / dodai(goc + them)).toFixed(4);
 /** Nhịp của vạch. rut: phần rút đi; a, b: lúc bắt đầu chém và lúc chém tới góc dưới trái. */
@@ -25,7 +40,7 @@ export const chemXich = (dur, rut, a, b) => {
   const len = (x) => tim(x, 20, a, true), xuong = (x) => tim(x, a, b, false);
   const op = { yen: `0L 1, 1L 0, ${dur - 2}L 0, ${dur - 1}L 1`, dong: `0L 0, 1L 1, ${dur - 2}L 1, ${dur - 1}L 0` };
   return {
-    op, vach: { o: "9 9", d, tx: doc(1), ty: doc(-1) }, xuong,
+    op, vach: { o: "9 9", d, tx: doc(1), ty: doc(-1) }, len, xuong,
     /** Khe hở đi theo nửa xích up, dài ngắn cùng vạch. */
     khe: (o, up) => ({ o, up, d, tx: doc(1), ty: doc(-1) }),
     /** Nét dài thay cho nét gốc lúc động: dai là đường vẽ tới hết đoạn đã đứt, an là phần giấu đi lúc nghỉ. Mọc ra khi vạch đã rút qua x, thu lại khi lưỡi chém tới x. */
@@ -42,7 +57,7 @@ const PHAI = "M16.4828 5.7496C16.6533 6.044 16.751 6.3856 16.751 6.75V11.25C16.7
 const nen = (x) => `M${x + 2} 4.75H${x + 4.5}a2 2 0 0 1 2 2V11.25a2 2 0 0 1-2 2H${x + 2}a2 2 0 0 1-2-2V6.75a2 2 0 0 1 2-2z`;
 // Lòng mảnh cong chỉ vừa chạm mép vạch nên hở sọc ở cỡ nhỏ: lúc mảnh nằm sát vạch thì có một chấm lót bên dưới, nằm gọn trong phần đặc của hình gốc.
 const LOT = "M10.75 5.65a.45.45 0 1 0 .9 0a.45.45 0 1 0-.9 0z";
-const C = V.xuong(9) + 8, xich = (c, b = c) => (c === 1 ? mang("lot", LOT) : "") + net("yen", TRAI, c) + net("mat", TRAI + TRAI2, c, AN) + net("l", MANH, c) + net("yen", THANH, b) + net("thanh", THANH + THANH2, b, AN) + net("p", PHAI, c);
+const C = V.xuong(9) + 8, xich = (c, b = c) => (c === 1 ? mang("lot", LOT) : "") + net("yen", TRAI, c) + net("mat", chia(TRAI + TRAI2), c, AN) + net("l", MANH, c) + net("yen", THANH, b) + net("thanh", THANH + THANH2, b, AN) + net("p", PHAI, c);
 const l = { o: OL, r: `40G 0, 190G 2.5, ${C}L 2.5, ${C + 135}O -11, ${C + 160}L -11, 690G 2, 815G 0`, tx: `${C}L 0, ${C + 135}O .55, ${C + 160}L .55, 690G 0`, ty: `${C}L 0, ${C + 135}O -.4, ${C + 160}L -.4, 690G 0` };
 export default {
   y: "Vạch rút về góc cho dây xích nằm ngang liền lại, rồi chém đứt ngang giữa dây, mắt trái hất ngược lên, mắt phải rơi trĩu xuống, đung đưa rồi về chỗ",
@@ -50,7 +65,7 @@ export default {
     vach: V.vach, l, lot: { ...l, op: "0L 1, 70L 1, 71L 0, 600L 0, 601L 1" }, yen: { ...l, op: V.op.yen },
     // Mắt phải rơi trễ hơn mắt trái một chút.
     p: { o: OP, r: `40G 0, 190G 1.5, ${C + 15}L 1.5, ${C + 155}O -11, ${C + 180}L -11, 710G 2, 825G 0`, tx: `${C + 15}L 0, ${C + 155}O -.35, ${C + 180}L -.35, 710G 0`, ty: `${C + 15}L 0, ${C + 155}O 1.5, ${C + 180}L 1.5, 710G -.15, 825G 0` },
-    mat: V.noi(OL, "l", an(TRAI, TRAI2), 6.2), thanh: V.noi(OL, "l", an(THANH, THANH2), 10.6),
+    mat: V.noi(OL, "l", an(TRAI, TRAI2), 6.2, { tre: -20, thu: 28 }), thanh: V.noi(OL, "l", an(THANH, THANH2), 10.6),
     khel: V.khe(OL, "l"), khep: V.khe(OP, "p"),
   }, { tron: true }),
   ve: {

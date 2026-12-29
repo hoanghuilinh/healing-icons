@@ -15,12 +15,12 @@ const tranh = (nen, dau, long = LONG) => khoet(trong(long), nen) + khoet(trong(L
 // Khoảng hở 1,5 đi theo dấu, cộng góc tranh vốn khuyết đi theo tranh (nhỏ hơn chút để hai mép không chồng khít).
 const HO = netDen("dau", CONG, 4.5) + netDen("khung", CONG, 4.4), dau = (c) => net("dau", CONG, c);
 // Núi trồi: [lúc, đường cong, độ cao]
-const N = [[0, "L", 0], [300, "L", 0], [470, "O", -1.35], [500, "L", -1.35], [680, "G", 0.25], [810, "G", 0]], ny = (f) => N.map(([t, e, y]) => `${t}${e} ${+f(y).toFixed(5)}`).join(", ");
+const N = [[0, "L", 0], [300, "L", 0], [470, "O", -1.15], [500, "L", -1.15], [680, "G", 0.25], [810, "G", 0]], ny = (f) => N.map(([t, e, y]) => `${t}${e} ${+f(y).toFixed(5)}`).join(", ");
 const khung = { o: "3 16", r: "285L 0, 445O 3, 475L 3, 650G -.8, 790G 0", tx: "285L 0, 445O -.75, 475L -.75, 650G .1, 790G 0", ty: "285L 0, 445O .25, 475L .25, 650G 0" };
 export default {
   y: "Dấu cộng vặn ngược lấy đà rồi xoay bật to, hích góc tranh lún xuống, núi trồi lên, mặt trời nhảy theo cao hơn, rồi tất cả lắng về chỗ",
   spec: spec(DUR, {
-    dau: { o: "14.25 3.75", deu: 90, r: "150O -24, 175L -24, 430S 97, 590G 87.5, 730G 90", s: "150O .86, 175L .86, 390G 1.14, 590G .97, 730G 1", tx: "175L 0, 410G -.35, 590G -.1, 730G 0", ty: "175L 0, 410G 0, 590G .05, 730G 0" },
+    dau: { o: "14.25 3.75", deu: 90, r: "150O -24, 175L -24, 430S 97, 590G 87.5, 730G 90", s: "150O .86, 175L .86, 390G 1.09, 590G .97, 730G 1", tx: "175L 0, 410G -.35, 590G -.1, 730G 0", ty: "175L 0, 410G 0, 590G .05, 730G 0" },
     khung, yen: { ...khung, op: `0L 1, 1L 0, ${DUR - 2}L 0, ${DUR - 1}L 1` },
     vien: { o: "9 9", up: "khung", d: ny((y) => (11.5 + y - CAO) / DAI), op: `0L 0, 1L 1, ${DUR - 2}L 1, ${DUR - 1}L 0` },
     nui: { o: "9 15", up: "khung", ty: ny((y) => y) },

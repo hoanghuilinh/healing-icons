@@ -34,3 +34,7 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Đo cả khe hở giữa hai phần lúc lấy đà, không chỉ lúc đỉnh: khe dưới 1 đơn vị là dính ở 16 px (`msgs`, `msg-writing`).
 - Nét ghép hai nửa chồng nhau làm giữa nét đậm hơn ngay lúc nghỉ (`magnifier-minus`): lúc nghỉ phải là một nét liền.
 - Hai lớp cùng bị khoét quanh một vạch phải khoét cùng độ rộng, nếu không lòi mảnh lưỡi liềm (`eye-slash` Fill Duo).
+- Khung chật (vòng tròn chạm 1 tới 17): vòng nở trước, dấu to lên sau, để đầu dấu không chạm vòng (`circle-check`).
+- Mốc bật tắt `op` cách nhau 1 ms phải tránh sát bội số 16,67 ms, nếu không nét mờ dần cả một khung (`arrow-right`).
+- Họ mũi tên thẳng: nhập `muiTen` từ `arrow-right.mjs`, chỉ đưa hướng và hình riêng.
+- Fill Duo hai nét khác độ đậm thì dấu cộng trần xoay 180 độ, không phải 90 (`plus`).

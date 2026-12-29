@@ -6,10 +6,10 @@ const ranh = (p, d) => `<path data-part="${p}" fill="none" stroke="#000" stroke-
 // Vòng thu nhẹ lúc lấy đà để có chỗ giật theo nhát chém mà không chạm khung.
 export default {
   y: "Hai nét chéo rút lên rồi chém xuống lần lượt, vòng tròn giật theo hướng từng nhát, nhát sau nhẹ hơn",
-  spec: spec(880, {
-    vong: { o: "9 9", s: "140O .92, 520G .93, 740G 1", tx: "265L 0, 340O -1.4, 420G -1, 510O .7, 720G 0", ty: "265L 0, 340O 1.3, 420G .7, 510O .9, 720G 0", r: "265L 0, 340O -10, 420G -7, 510O 6, 720G 0" },
-    mot: { o: "9 9", up: "vong", d: "140O .5, 170L .5, 265F 0", tx: "140O .7, 170L .7, 265F -.7, 440G 0", ty: "140O -.7, 170L -.7, 265F .7, 440G 0" },
-    hai: { o: "9 9", up: "vong", d: "190L 0, 310G .5, 330L .5, 425F 0", tx: "190L 0, 310G -.5, 330L -.5, 425F .6, 600G 0", ty: "190L 0, 310G -.5, 330L -.5, 425F .6, 600G 0" },
+  spec: spec(900, {
+    vong: { o: "9 9", s: "130O .92, 560G .93, 760G 1", tx: "240L 0, 315O -1.4, 450G 0, 495L 0, 570O 1.1, 760G 0", ty: "240L 0, 315O 1.3, 450G 0, 495L 0, 570O 1, 760G 0", r: "240L 0, 315O -10, 450G 0, 495L 0, 570O 7, 760G 0" },
+    mot: { o: "9 9", up: "vong", d: "130O .32, 155L .32, 240F 0", tx: "130O .4, 155L .4, 240F -.5, 420G 0", ty: "130O -.4, 155L -.4, 240F .5, 420G 0" },
+    hai: { o: "9 9", up: "vong", d: "270L 0, 400G .32, 415L .32, 495F 0", tx: "270L 0, 400G -.4, 415L -.4, 495F .5, 670G 0", ty: "270L 0, 400G -.4, 415L -.4, 495F .5, 670G 0" },
   }, { tron: true }),
   ve: {
     outline: net("vong", VONG) + cheo(2),

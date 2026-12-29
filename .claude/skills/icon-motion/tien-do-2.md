@@ -47,7 +47,8 @@ Trạng thái: giao (agent đang làm) > viết > soát > sửa > xong. Quy trì
 | 5/17 | plug-3-sparkle, plug-sparkle, microphone-2-slash, microphone-slash, music-note-2-plus | xong | dấu `sparkle` ở hai icon plug thật ra là tia sét, dùng động từ `bolt`; hai mic: vạch rút sâu khoảng 200 ms, nửa trên vẫn bị cắt (như bell-slash) |
 | 5/16 | monitor-settings, phone-check, phone-dots, phone-plus, phone-slash | xong | ống nghe chung `veNghe`, `hichNghe` ở phone-check.mjs; phone-dots khe 0,94 tới chấm 1 (nghỉ 1,35) |
 | 5/3 | wallet-key, bag-alert, bag-check, bag-clock, bag-link | viết, điều phối đã xem, chờ soát | bag-clock 1.140 ms vì chờ kim, motion:ky lúc báo hở sọc lúc không ở Outline Duo 24 px (kết xuất); bag-link khe hai mắt lúc dồn 0,78 |
-| 5/4 | bag-minus, bag-pen, bag-plus, bag-refresh, bag-search | giao | |
+| 5/4 | bag-minus, bag-pen, bag-plus, bag-refresh, bag-search | viết, điều phối đã xem, chờ soát | khe 0,83 đến 0,93 thoáng qua ở pen, plus, refresh, search; bag-search: cán chạm mép 18 lúc về nghỉ, cần soát kỹ lúc rê lại |
+| 5/10 | credit-card-refresh, side-profile-question, signboard-check, truck-alert, truck-check | giao | |
 
 Đợt 3 đã xong đủ 100 icon. Ý đợt 5 ở `y-dot-5.md`, giao tiếp ngay khi có chỗ trống.
 

@@ -22,7 +22,8 @@ Làm hàng loạt cho cả bộ đã thử và không đạt: Linh thấy kém 5
 Đã rút ra từ lượt 1 (làm hai lần):
 - Không thêm chi tiết để cho sinh động (sóng trong tim, vệt sáng trên kính): vật tự động là đủ.
 - Vật cứng không co cả khối (bánh răng). Muốn nén thì chỉ co đoạn giữa, giữ nguyên mái, nền, góc bo để nét không dày mỏng (nhà: mái, tường, nền).
-- Bánh răng 8 răng: chỉ quay nửa vòng trong khoảng 450 ms; nhanh hơn thì mắt thấy răng đứng yên hoặc chạy ngược.
+- Bánh răng 8 răng: chỉ quay nửa vòng, tối đa khoảng 13 độ mỗi khung hình (đường S, 450 ms). Đường G ở cùng thời gian lên tới 22,5 độ, đúng nửa răng, nên răng trông như rung tại chỗ. Vật lặp đều (răng, nan, cánh) phải tính số này: dưới một phần ba bước lặp.
+- Lật hay sập thì đoạn đổi chiều phải kéo ít nhất 5 đến 6 khung hình, ngắn hơn trông như nhảy hình.
 - Vật liền khối thì lúc nào cũng liền khối; tách đôi ở giữa động tác trông như hình vỡ.
 
 Chưa làm: đưa `motion/ky/` vào web, gói npm, Animated SVG và Lottie (mỗi hình cần tên mặt nạ riêng).

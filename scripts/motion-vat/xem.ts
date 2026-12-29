@@ -5,7 +5,7 @@ import nodeModule, { createRequire } from "node:module";
 import { readFileSync } from "node:fs";
 import http from "node:http";
 import path from "node:path";
-import type { KeyframeSpec } from "../../src/lib/motion-core.ts";
+import { stateAt, type KeyframeSpec } from "../../src/lib/motion-core.ts";
 import { categoryOf } from "./load.ts";
 import { normalizeSvg } from "../lib/svg-normalize.ts";
 // Kiểu của @types/node trong repo chưa có hàm này (Node 22.13 trở lên đã có).
@@ -20,6 +20,13 @@ const b = await chromium.launch();
 let bad = 0;
 await Promise.all(names.split(",").map(async (n) => {
   const { default: K } = await import(path.join(ROOT, "motion/ky", n + ".mjs"));
+  // Nhịp: góc quay và mức co giãn lớn nhất giữa hai khung 60 fps. Quá ngưỡng thì trông như nhảy hình.
+  for (const [ten, bp] of Object.entries({ root: K.spec.root, ...K.spec.parts } as NonNullable<KeyframeSpec["parts"]>)) {
+    if (!bp) continue;
+    let r = 0, sc = 0;
+    for (let t = 0; t < K.spec.dur; t += 1000 / 60) { const x = stateAt(bp, t), y = stateAt(bp, t + 1000 / 60); r = Math.max(r, Math.abs(y.r - x.r)); sc = Math.max(sc, Math.abs(y.sy - x.sy), Math.abs(y.sx - x.sx)); }
+    if (r > 21 || sc > 0.7) { bad++; console.log(`${n} ${ten}: nhảy hình, mỗi khung quay ${r.toFixed(1)} độ, co giãn ${sc.toFixed(2)}`); }
+  }
   const p = await b.newPage({ viewport: { width: 1212, height: 420 } });
   p.on("pageerror", (e: Error) => console.log(n, e.message));
   await p.goto(`http://localhost:${(srv.address() as { port: number }).port}/`);

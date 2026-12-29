@@ -17,7 +17,7 @@ export default {
   y: "Bút viết một nét gợn cạnh vai, đầu người cúi xuống nhìn theo ngòi, rồi bút nhấc về chỗ và đầu ngẩng lên",
   spec: spec(920, {
     but: { o: "10 17", tx: `${moc((v) => v.x - 10)}, 600G 4.1, 750G -.15, 870G 0`, ty: `90O -1.3, ${moc((v) => v.y - 17)}, 600G -1.3, 660G -1.1, 780G .1, 870G 0`, r: `${moc((v) => v.r)}, 600G -36, 760G 2, 870G 0` },
-    muc: { o: "14.1 15.7", d: `0L 1, ${moc((_, i) => 1 - Math.max(0, dai[i] - lui) / dai[N])}, 610G ${n2(-het)}`, op: `${T0 - 1}L 0, ${T0}L 1, 609L 1, 610L 0` },
+    muc: { o: "14.1 15.7", d: `0L 1, ${moc((_, i) => 1 - Math.max(0, dai[i] - lui) / dai[N])}, 575L ${n2(1 - Math.max(0, dai[N] - lui) / dai[N])}, 660G ${n2(-het)}`, op: `${T0 - 1}L 0, ${T0}L 1, 659L 1, 660L 0` },
     vai: { o: "9 17", sy: "150G 1, 330O .93, 590G .93, 760G 1.02, 880G 1", tx: "150G 0, 330O -.9, 590G -.9, 760G .1, 880G 0" },
     dau: { o: "9 4.5", ty: "150G 0, 330O 1.3, 590G 1.3, 760G -.25, 880G 0", tx: "150G 0, 290O -1.6, 560S -.4, 610G -.4, 770G -.1, 880G 0" },
   }, { tron: true }),

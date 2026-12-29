@@ -36,9 +36,10 @@ export function mixPose(from: string, to: string, w: number, [cx, cy]: [number, 
   const x = mix(A.a * cx + A.c * cy + A.e, B.a * cx + B.c * cy + B.e), y = mix(A.b * cx + A.d * cy + A.f, B.b * cx + B.d * cy + B.f);
   return `matrix(${[...l, x - l[0] * cx - l[2] * cy, y - l[1] * cx - l[3] * cy].map((v) => +v.toFixed(5)).join()})`;
 }
-/** Tâm để nối dáng: gốc xoay của bộ phận nếu ghi theo khung (vb), không thì tâm hình. */
+/** Tâm để nối dáng: gốc xoay của bộ phận, không có thì gốc của cả icon (các nét rời quay chung một tâm), cuối cùng là tâm hình. */
 function pivotOf(el: SVGElement, spec: KeyframeSpec): [number, number] {
-  const m = /^vb (-?[\d.]+) (-?[\d.]+)$/.exec(spec.parts?.[el.getAttribute("data-part") ?? ""]?.o ?? "");
+  const p = spec.parts?.[el.getAttribute("data-part") ?? ""];
+  const m = /^vb (-?[\d.]+) (-?[\d.]+)$/.exec((p ?? spec.root)?.o ?? "");
   if (m) return [+m[1], +m[2]];
   const b = (el as SVGGraphicsElement).getBBox();
   return [b.x + b.width / 2, b.y + b.height / 2];

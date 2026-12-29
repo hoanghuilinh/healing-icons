@@ -37,9 +37,9 @@ Trạng thái: giao (agent đang làm) > viết > soát > sửa > xong. Quy trì
 | 5/1 | suitcase-refresh, suitcase-search, suitcase-settings, suitcase-shield, suitcase-sparkle | xong | thân chung `vali`, `chao` ở suitcase-refresh.mjs, ngả 4,5 độ vì sát mép trái; suitcase-settings nhẹ nhất họ |
 | 5/2 | suitcase-star, suitcase-user, wallet-2-check, wallet-2-key, wallet-check | viết, điều phối đã xem, đang soát | suitcase-star khe 0,75; ví chung ở wallet-check.mjs (`vi`), wallet-2-check.mjs (`vi2`) |
 | 5/20 | clapperboard-play, cloud-play, dark-mode-sparkle, eye-sparkle, film-play | xong | film-play lỗ phim chạy hai bước, ở 16 px chủ yếu đọc nút phát; dark-mode-sparkle có khoảng 117 ms nửa tối ở bên kia; phản ứng phụ xong sau 60% |
-| 5/5 | bag-user, bag-xmark, box-2-check, box-2-clock, box-2-minus | giao | |
+| 5/5 | bag-user, bag-xmark, box-2-check, box-2-clock, box-2-minus | viết, điều phối đã xem, đang soát | túi chung `tuiXach`, `duTui` ở bag-user.mjs; hộp chéo chung `hopCheo`, `xoHop` ở box-2-check.mjs |
 | 5/19 | volume-plus, volume-xmark, bolt-lightning-slash, camera-sparkle, circle-plus-minus | viết, điều phối đã xem, đang soát | thân loa chung `loa`, `mieng` ở volume-plus.mjs |
-| 5/18 | music-note-2-sparkle, music-note-slash, music-note-sparkle, music-plus, volume-minus | viết, điều phối đã xem, chờ soát | music-plus khe 0,73 (gốc 0,74); nốt chung `dongNot`, `notCo` ở music-note-2-sparkle.mjs |
+| 5/18 | music-note-2-sparkle, music-note-slash, music-note-sparkle, music-plus, volume-minus | viết, điều phối đã xem, đang soát | music-plus khe 0,73 (gốc 0,74); nốt chung `dongNot`, `notCo` ở music-note-2-sparkle.mjs |
 | 5/17 | plug-3-sparkle, plug-sparkle, microphone-2-slash, microphone-slash, music-note-2-plus | giao | |
 
 Đợt 3 đã xong đủ 100 icon. Ý đợt 5 ở `y-dot-5.md`, giao tiếp ngay khi có chỗ trống.

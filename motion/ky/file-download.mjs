@@ -6,9 +6,9 @@ export default {
   y: "Mũi tên co mình nhấc lên rồi rơi thẳng xuống đáy trang, trang giấy lún nặng theo, góc giấy gập bật hé lên rồi khép lại",
   spec: spec(DUR, {
     // Dấu nằm sát mép 18: lúc động giữ lùi vào 0,1 để nét làm tròn của trình duyệt không lem ra ngoài khung.
-    ten: { o: "14.75 18", tx: "100G -.1, 897L -.1, 899L 0", ty: "190O -2, 230G -2, 370F -.12, 897L -.12, 899L 0", sy: "190O .77, 230G .77, 360F 1.04, 440O .8, 660P 1" },
-    than: { o: "9 17", ty: "365L 0, 460O .65, 660G -.2, 800G 0", sy: "365L 1, 460O .92, 660G 1.01, 800G 1", r: "365L 0, 460O 2.6, 660G -.6, 800G 0" },
-    ...gap(DUR, "370L 1, 490O .15, 660G 1.08, 800G 1"),
+    ten: { o: "14.75 18", tx: "100G -.1, 897L -.1, 899L 0", ty: "190O -2, 230G -2, 370F -.12, 897L -.12, 899L 0", sy: "190O .8, 230G .8, 360F 1.04, 440O .8, 660P 1" },
+    than: { o: "9 17", ty: "365L 0, 460O .4, 660G -.12, 800G 0", sy: "365L 1, 460O .95, 660G 1.01, 800G 1", r: "365L 0, 460O 2, 660G -.6, 800G 0" },
+    ...gap(DUR, "370L 1, 490O .45, 660G 1.08, 800G 1"),
   }, { tron: true }),
   ve: {
     outline: netGoc(1) + net("than", VIEN) + net("than", L1) + net("than", L2) + net("ten", TEN, 2),

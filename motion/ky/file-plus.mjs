@@ -8,7 +8,7 @@ export default {
   y: "Dấu cộng vặn ngược lấy đà rồi bật to xoay một phần tư vòng, đẩy trang giấy ngả sang bên, góc giấy gập bị hất hé lên rồi khép lại",
   spec: spec(DUR, {
     than: { o: "9 17", r: "230L 0, 420O -5.5, 590G 1.2, 760G 0", tx: "230L 0, 420O -.4, 590G .1, 760G 0" },
-    ...gap(DUR, "270L 1, 450O .22, 620G 1.08, 760G 1"),
+    ...gap(DUR, "270L 1, 450O .42, 620G 1.08, 760G 1"),
     dau: { o: "14.75 13.25", deu: 90, r: "130G -28, 420G 97, 570G 88, 710G 90", s: "130O .85, 250G .95, 400O 1.16, 570G .97, 710G 1", tx: "130G 0, 240G -.2, 370O -1, 420L -1, 570G -.15, 730G 0", ty: "130G 0, 230O -.7, 370G .2, 420L .2, 570G 0" },
   }, { tron: true }),
   ve: {

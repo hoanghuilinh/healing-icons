@@ -8,7 +8,7 @@ export default {
   y: "Mây thu bông tuyết lên rồi buông ra, bông tuyết vừa xoay vừa lượn sang hai bên rơi xuống, mây nhẹ bớt nên nổi lên đung đưa theo",
   spec: spec(1000, {
     // Bông tuyết sáu cánh: xoay đúng 120 độ thì trùng hình cũ.
-    bong: { o: "8.75 14.25", deu: 60, ty: "200G -2.4, 230G -2.4, 420S -1, 610S .35, 800G 0", tx: "200G -1.1, 230G -1.1, 390S .7, 610S -.3, 800G 0", r: "200G -18, 230G -18, 610S 126, 800G 120", s: "200G .82, 230G .82, 450G 1" },
+    bong: { o: "8.75 14.25", deu: 60, ty: "200G -2.4, 230G -2.4, 420S -1, 610S .35, 800G 0", tx: "200G -.7, 230G -.7, 390S .7, 610S -.3, 800G 0", r: "200G -18, 230G -18, 610S 126, 800G 120", s: "200G .82, 230G .82, 450G 1" },
     may: { o: "9 14.8", ty: "230L 0, 430O -1.35, 700G .1, 850G 0", tx: "230L 0, 390G .35, 610G -.3, 850G 0", sy: "200G .91, 230G .91, 430O 1.02, 700G .98, 850G 1", sx: "200G 1.02, 230G 1.02, 430O .98, 700G 1.01, 850G 1" },
     go: { o: "9 8", up: "may", d: "170O -.4, 300G -.4, 480G 0" },
   }, { tron: true }),

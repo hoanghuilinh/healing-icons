@@ -31,9 +31,10 @@ Trạng thái: giao (agent đang làm) > viết > soát > sửa > xong. Quy trì
 | 3/17 | gear-3-sparkle, grid-check, grid-circle-plus, grid-dots, grid-plus | giao | |
 | 3/14 | shuffle-sparkle, square-dashed-download, square-dashed-upload, window-download, window-refresh | xong | khung bốn góc chung (`khungBon`) ở square-dashed-download.mjs, cửa sổ chung (`cuaSo`) ở window-download.mjs |
 | 3/16 | clone-plus, clone-xmark, copies-plus, duplicate-plus, eye-2-slash | viết, điều phối đã xem, đang soát | eye-2-slash rút vạch 0,74 vì 0,5 trông như "@"; copies-plus khe giữa các tờ 0,41 (gốc 0,54) |
-| 3/19 | square-grid-dots, stack-2-plus, stack-3-plus, stack-x-plus, stack-y-plus | giao | |
+| 3/19 | square-grid-dots, stack-2-plus, stack-3-plus, stack-x-plus, stack-y-plus | viết, điều phối đã xem, chờ soát | stack-x, stack-y vạch dạt dưới 1,5 vì sát mép; họ stack dùng chung ở stack-2-plus.mjs |
+| 3/20 | table-cols-minus, table-cols-plus, table-download, table-lock, table-rows-minus | giao | |
 
-Còn lại của đợt 3 chưa giao: 18, 20 (ý ở `y-dot-3.md`). Sau đó đợt 5, 7...
+Còn lại của đợt 3 chưa giao: 18 (chờ phần lưới dùng chung của nhóm 17) (ý ở `y-dot-3.md`). Sau đó đợt 5, 7...
 
 ## Báo phiên 1
 - `user-minus` ghép dấu trừ từ hai nửa nét chồng nhau như lỗi vừa sửa ở `magnifier-minus` (giữa nét đậm hơn hai đầu ngay lúc nghỉ ở 16 px). Chưa đo, phiên 1 nên kiểm.

@@ -7,7 +7,11 @@ import { loopSpec, pauseOf, planFor, samplePlan, simplify, transformsOf, num, ty
 const BLEND = 120;
 const SHAPES = "path,line,polyline,polygon,rect,circle,ellipse";
 
-export const baseOpacity = (el: Element) => parseFloat(el.getAttribute("opacity") ?? "1");
+/** data-an: chi tiết chỉ hiện trong lúc động (vệt sáng, sóng đập), hình tĩnh để opacity="0"; track op quyết định lúc hiện. */
+export const baseOpacity = (el: Element) => (el.hasAttribute("data-an") ? 1 : parseFloat(el.getAttribute("opacity") ?? "1"));
+/** Phần tử nhận chuyển động: con trực tiếp của <svg>; lớp gộp (g data-lop) và mặt nạ thì đi vào bên trong. */
+export const movers = (p: Element): SVGGraphicsElement[] =>
+  Array.from(p.children).flatMap((c) => (c.matches("g[data-lop],mask") ? movers(c) : [c as SVGGraphicsElement]));
 export const isColor2 = (el: Element) => el.matches('[data-color="color-2"]') || !!el.querySelector(':scope > [data-color="color-2"]');
 export const strokedShapes = (el: Element) =>
   [el, ...Array.from(el.querySelectorAll(SHAPES))].filter((s) => s.matches(SHAPES) && getComputedStyle(s).stroke !== "none");
@@ -94,8 +98,7 @@ export function playKeyframes(svg: SVGSVGElement, spec: KeyframeSpec, iterations
     a.oncancel = clean;
     anims.push(a);
   };
-  for (const node of Array.from(svg.children)) {
-    const el = node as SVGGraphicsElement;
+  for (const el of movers(svg)) {
     let c = jobsCache.get(el);
     if (c?.spec !== spec) jobsCache.set(el, (c = { spec, jobs: jobsFor(el, spec) }));
     for (const [target, frames, lag, dash] of c.jobs) run(target, frames, lag, dash);

@@ -9,6 +9,20 @@ description: Làm hoặc sửa chuyển động (animation) cho icon Healing Ico
 
 Linh chốt 29/12/2026: áp dụng cách làm này cho toàn bộ icon. Chỗ nào skill này khác `docs/motion-rules.md` thì theo skill này.
 
+## 0. Cách làm hiện hành (Linh chốt 29/12/2026): mỗi lượt 5 icon, làm kỹ
+
+Làm hàng loạt cho cả bộ đã thử và không đạt: Linh thấy kém 5 icon đầu. Toàn bộ `motion/vat/` là **bản nháp**. Bản chính nằm ở `motion/ky/<tên>.mjs`, tự tay làm từng icon, không giao agent làm hàng loạt, không chép số từ icon khác.
+
+1. Đọc SVG cả 4 style, viết một câu tả vật làm việc của nó.
+2. Tách hình theo bộ phận thật của vật. **Hình lúc nghỉ phải trùng hình gốc**, nhưng cách dựng bên trong được đổi: nhà tách mái và tường; phong bì tách nắp, mép, thân. Bản tô cho hai mảng chồng mép nhau 0,5 đến 1 đơn vị để không hở chỉ.
+3. Dụng cụ ở `motion/ky/_dung.mjs`: `khoet` (mặt nạ, cho lỗ khoá, trục bánh răng, mũi tên khoét), `mo` (nhiều mảng mờ chung một lớp), `AN` (chi tiết chỉ hiện lúc động: vệt sáng, sóng đập), `spec` (mốc theo ms).
+4. `node --experimental-strip-types scripts/motion-vat/xem.ts <tên,tên> <thư mục>`: dải 12 khung x 4 style, kèm đo hình nghỉ và đo vượt khung. Xem từng khung, nói ra chỗ yếu nhất, sửa, xem lại.
+5. Đặt cạnh 5 icon chuẩn (trash, bell, lock, folder, download) trên trang so sánh, cỡ lớn và 24 px. Chưa ngang thì làm lại. Chờ Linh duyệt rồi mới sang lượt sau.
+
+Đã rút ra: hai bộ phận chạm nhau thì vật bị chạm phải phản ứng đúng lúc chạm (sóng tới thành tim là tim phồng); chi tiết mờ dần trông bẩn, nên cho nó nhập vào nét rồi tắt; lỗ khoét đi qua mép làm hình như bị teo, nên cho qua thật nhanh.
+
+Chưa làm: đưa `motion/ky/` vào web, gói npm, Animated SVG và Lottie (mỗi hình cần tên mặt nạ riêng).
+
 ## 1. Năm luật gốc
 
 1. **Vật tự làm việc của nó.** Viết một câu tả vật và việc nó làm trước khi viết số: "Nắp thùng rác bật mở rồi sập xuống". Không viết được câu này thì chưa làm. Bộ phận chính phải động; chỉ một chi tiết nhỏ nhúc nhích là chưa đủ; cả icon phóng to, mờ dần hay rung là lười.

@@ -21,7 +21,7 @@ const ve = bongBong({
 export default {
   y: "Bút viết một nét gợn dưới bong bóng, đuôi bút dựng lên hích bong bóng ngửa quanh đỉnh đuôi, rồi bút nhấc về chỗ và bong bóng rơi về",
   spec: spec(900, {
-    but: { o: "11 16", tx: `${moc((v) => v.x - 11)}, 580G 2.1, 730G -.2, 850G 0`, ty: `${moc((v) => v.y - 16)}, 580G -.2, 640G -.25, 760G .1, 850G 0`, r: `${moc((v) => v.r)}, 580G -26, 740G 1, 850G 0` },
+    but: { o: "11 16", tx: `${moc((v) => v.x - 11)}, 575L 2.5, 740G -.2, 850G 0`, ty: `${moc((v) => v.y - 16)}, 575L -.25, 640G -.25, 760G .1, 850G 0`, r: `${moc((v) => v.r)}, 580G -26, 740G 1, 850G 0` },
     muc: { o: "13.8 15.75", d: `0L 1, ${moc((_, i) => 1 - Math.max(0, dai[i] - lui) / dai[N])}, 525L ${n2(1 - Math.max(0, dai[N] - lui) / dai[N])}, 592G ${n2(-het)}`, op: `${T0 - 1}L 0, ${T0}L 1, 591L 1, 592L 0` },
     than: { o: "2.25 16.25", r: "190G 0, 380O -6, 620G -6, 755G 1, 865G 0" },
   }, { tron: true }),

@@ -7,8 +7,8 @@ const HO = den("dau", tron(3)) + den("vai", VAI, 'stroke="#000" stroke-width="3"
 export default {
   y: "Người nhỏ cúi đầu rụt vai rồi ngẩng phắt lên, vai hạ xuống, hích bong bóng bật ngửa quanh đỉnh đuôi rồi rơi về",
   spec: spec(880, {
-    dau: { o: "14 10.5", ty: "160G 1.15, 210G 1.15, 390G -1.4, 450G -1.4, 620O .1, 760G 0", tx: "160G -.5, 210G -.5, 390G 0" },
-    vai: { o: "14 17", ty: "160G .75, 210G .75, 390G .3, 450G .3, 620G 0", sy: "160G 1.06, 210G 1.06, 390G .85, 450G .85, 620O 1, 760G 1" },
+    dau: { o: "14 10.5", ty: "160G 1.15, 210G 1.15, 390G -1.1, 450G -1.1, 620O .1, 760G 0", tx: "160G -.5, 210G -.5, 390G 0" },
+    vai: { o: "14 17", ty: "160G .75, 210G .75, 390G .1, 450G .1, 620G 0", sy: "160G 1.06, 210G 1.06, 390G .93, 450G .93, 620O 1, 760G 1" },
     than: batThan(265),
   }, { tron: true }),
   // Vai luôn bị khoét cách đầu gần 1 đơn vị (đúng khe lúc nghỉ) nên cúi sâu vẫn thấy rõ đầu và vai.

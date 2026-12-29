@@ -16,11 +16,12 @@ Trạng thái: giao (agent đang làm) > viết > soát > sửa > xong. Quy trì
 | 100/20 | pin, map, globe, car, lock-open | xong | globe yếu nhất ở 16 px, kinh tuyến dồn mép thành viền dày vài khung; car đèn nháy 0,35 đến 1,25; map gập còn 60% bề ngang |
 | 3/1 | users-plus, users-search, users-settings, users-shield, users-sparkle | xong | dùng bản đã thử và kiểm của người soát; dùng chung `haiNguoi` ở users-plus.mjs; đốm sparkle thu 0,5 (chấp nhận cho cả họ, ánh sáng tắt rồi bùng); bánh răng xong ở 71% |
 | 3/2 | users-star, window-user, chat-bubble-check, chat-bubble-clock, chat-bubble-heart | xong | dùng bản đã thử và kiểm của người soát; chat-bubble-clock 1.050 ms vì kim đủ vòng; window-user hai chấm nháy ngoài mức co giãn, người nhích 0,18 về chỗ ở cuối |
-| 3/3 | chat-bubble-lock, chat-bubble-pen, chat-bubble-plus, chat-bubble-sparkle, chat-bubble-star | viết, điều phối đã xem, đang soát | star nhảy 1,2 vì chật; thân nhập từ chat-bubble-check.mjs |
-| 3/4 | chat-bubble-user, envelope-alert, envelope-ban, envelope-clock, envelope-heart | viết, điều phối đã xem, đang soát | thân phong bì chung (`phongBi`, `biHich`) ở envelope-ban.mjs; envelope-alert chỉ lắc một bên, khe đỉnh với nắp 0,67 (nghỉ 0,93) |
+| 3/3 | chat-bubble-lock, chat-bubble-pen, chat-bubble-plus, chat-bubble-sparkle, chat-bubble-star | xong | chat-bubble-pen: mẩu mực cuối còn cục nhỏ ở ngòi lúc 575 đến 591 ms; star nhảy 1,2 vì chật |
+| 3/4 | chat-bubble-user, envelope-alert, envelope-ban, envelope-clock, envelope-heart | xong | thân phong bì chung ở envelope-ban.mjs, đã bỏ gờ nắp ở Fill (cả envelope-check, envelope-plus); envelope-ban mở vạch 90 độ bằng cú sập, coi là hai nửa như `lock`; envelope-alert khe đỉnh với nắp 0,77 (nghỉ 0,93) |
 | 3/5 | envelope-minus, envelope-open-check, envelope-open-heart, envelope-pen, envelope-sparkle | viết, điều phối đã xem, chờ soát | envelope-open-check gật quanh góc dưới phải (góc trái thì cạnh chạm dấu); envelope-open-heart tim nằm sau mép thư khi tụt, thân lún hai lần |
 | 3/6 | feather-2-plus, feather-2-sparkle, feather-plus, message-check, message-clock | giao | |
 | 3/11 | pen-draw-sparkle, pen-plus, pen-sparkle, task-search, hexagon-sparkle | giao (làm trước vì không cần thân chung) | |
+| 3/12 | arrow-bold-right-sparkle, arrow-rotate-anticlockwise-check, arrow-rotate-anticlockwise-slash, arrow-rotate-anticlockwise-xmark, arrow-rotate-clockwise-plus | giao | |
 
 ## Báo phiên 1
 - `user-minus` ghép dấu trừ từ hai nửa nét chồng nhau như lỗi vừa sửa ở `magnifier-minus` (giữa nét đậm hơn hai đầu ngay lúc nghỉ ở 16 px). Chưa đo, phiên 1 nên kiểm.

@@ -12,7 +12,7 @@ export const biHich = (t, dai = 110, lo = 0.8, giu = 60) => ({
 /** Bốn style: y và x là chỗ dứt của cạnh phải và cạnh đáy; ho là lỗ quanh dấu ở Fill Duo; phu, phut, phutD là dấu bản nét, Fill, Fill Duo. */
 export const phongBi = ({ y, x, ho, phu, phut = phu, phutD = phut }) => {
   const khung = `M16.25 ${y}V5.25a2 2 0 0 0-2-2H3.75a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2H${x}`;
-  const khungt = `M3.75 2.5A2.75 2.75 0 0 0 1 5.25v7.5a2.75 2.75 0 0 0 2.75 2.75H${x}a.75.75 0 0 0 0-1.5H3.75c-.689 0-1.25-.561-1.25-1.25V5.121l5.654 3.12a1.76 1.76 0 0 0 1.692 0L15.5 5.121V${y}a.75.75 0 0 0 1.5 0V5.25a2.75 2.75 0 0 0-2.75-2.75z`;
+  const khungt = `M3.75 2.5A2.75 2.75 0 0 0 1 5.25v7.5a2.75 2.75 0 0 0 2.75 2.75H${x}a.75.75 0 0 0 0-1.5H3.75c-.689 0-1.25-.561-1.25-1.25V5.121L9 7.9L15.5 5.121V${y}a.75.75 0 0 0 1.5 0V5.25a2.75 2.75 0 0 0-2.75-2.75z`;
   return {
     outline: net("nap", NAP) + net("than", khung) + phu(2),
     "outline-duo": mo(0.3, mang("than", TREN, 2), mang("nap", DUOI, 2)) + net("nap", NAP) + net("than", khung) + phu(1),

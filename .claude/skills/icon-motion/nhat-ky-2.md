@@ -70,3 +70,6 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Vòng cong bị bẻ ở một khớp thì gãy góc: chia thành ba khớp, mỗi khớp một phần ba góc (`headphones`).
 - Hai đầu nét tròn chồng nhau tạo chấm đậm giữa cạnh: cắt đầu phẳng, chồng 0,5 (`bookmark`).
 - Kiểu "ấn xuống, đèn tắt, nẩy lên, đèn loé" đã có `camera`, `video`, `car`: không thêm icon thứ tư. Kiểu "lùi co, mũi lao trước, đuôi dồn" đã có họ mũi tên và `media-play`.
+- Họ `envelope-*`: nhập `phongBi`, `biHich`, `HO_TRON` từ `envelope-ban.mjs`: ngả 4 độ quanh góc dưới trái, nắp hé trễ 40 ms. Mẫu dấu ban: vạch mở như thanh chắn rồi sập, vòng giật.
+- Bản tô có phần tĩnh nằm dưới một bộ phận co giãn (nắp thư): phần tĩnh phải thu gọn hẳn vào trong, nếu không lòi gờ khi nắp hé (`envelope-check` Fill).
+- Đo khe bằng `khe.cjs` trong thư mục nháp không tính mặt nạ, nên dấu người và vai báo sai; tính tay theo lỗ khoét.

@@ -20,7 +20,7 @@
 | `calendar` | Lượt 2, chờ duyệt | Tờ trên cùng bị bóc từ một góc rồi kéo lên khuất sau đầu lịch, vòng treo nhấc lần lượt | Lật bằng co chiều dọc: nét đáy mảnh thành sợi, viền dày đôi |
 | `camera` | Lượt 2, chờ duyệt | Ấn xuống, màn trập khép và đèn tắt, đèn loé, máy giật lên, ống kính bật mở | Đèn to 1,7 lần: dính vào viền ở 16 px |
 | `cloud` | Lượt 2, chờ duyệt | Lùi lại gom gió, trôi vút sang phải, ngọn đi trễ rồi ngả theo | Nhún rồi nhảy: trùng `house`, `star` |
-| `star` | Lượt 2, chờ duyệt | Nhún, nhảy lên xoay trọn một vòng rồi đáp | Xoay 72 độ rồi nhảy góc về 0: có khung sai góc, rê chuột lại thì văng khung |
+| `star` | Lượt 2, chờ duyệt | Nhún, nhảy lên xoay đúng một cánh (72 độ) rồi đáp | Nhảy góc giữa chừng: có khung sai góc. Xoay trọn vòng: trùng `gear`, lấp lánh ở 16 px |
 
 ## Bài học
 
@@ -45,7 +45,7 @@
 - Hai vật chạm nhau: vật bị chạm phản ứng đúng lúc chạm.
 
 - Lấy đà phải nhỏ hơn động tác chính (`user`). Trước khi viết, so ý với mọi icon đã làm: "nhún rồi nhảy" rất dễ lặp.
-- Góc xoay kết thúc ở bội số 360, không dùng mẹo nhảy góc của hình đều.
+- Hình đều (sao 5 cánh) được kết thúc ở một bước lặp, khai `deu`; không nhảy góc giữa chừng.
 
 **Rà soát** (các lần mình đã bỏ sót, Linh phải hỏi lại 4 lần)
 - Bỏ bước tra công thức nên 4 trên 5 ý phải làm lại.

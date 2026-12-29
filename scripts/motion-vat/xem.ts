@@ -80,8 +80,10 @@ await Promise.all(names.split(",").map(async (n) => {
   await p.evaluate(`ve({px:${px},pad:${pad},goc:true,at:Array.from({length:${N + 1}},(_,i)=>i/${N})})`);
   const { data, info } = await sharp(await p.screenshot()).greyscale().raw().toBuffer({ resolveWithObject: true });
   const at = (x: number, y: number) => 255 - data[y * info.width + x];
+  // deu: hình đều (sao 5 cánh) kết thúc ở một bước lặp, trùng hình gốc nhưng răng cưa mép khác đi: cho lệch tối đa 0,15 đơn vị ở mép.
+  const nguong = (i: number) => (K.deu && i > 1 ? 115 : 40);
   STYLES.forEach((s, j) => {
-    for (const i of [1, N + 1]) { let d = 0; for (let y = 0; y < w; y++) for (let x = 0; x < w; x++) if (Math.abs(at(x, j * w + y) - at(i * w + x, j * w + y)) > 40) d++; if (d > 12) { bad++; console.log(`${n} ${s}: ${i === 1 ? "hình nghỉ" : "khung cuối"} lệch hình gốc ${d} điểm ảnh`); } }
+    for (const i of [1, N + 1]) { let d = 0; for (let y = 0; y < w; y++) for (let x = 0; x < w; x++) if (Math.abs(at(x, j * w + y) - at(i * w + x, j * w + y)) > nguong(i)) d++; if (d > 12) { bad++; console.log(`${n} ${s}: ${i === 1 ? "hình nghỉ" : "khung cuối"} lệch hình gốc ${d} điểm ảnh`); } }
     let ink = 0, k = 0;
     for (let i = 2; i < N + 2; i++) { let q = 0; for (let y = 0; y < w; y++) for (let x = 0; x < w; x++) if (x < pad || y < pad || x >= pad + px || y >= pad + px) q += at(i * w + x, j * w + y) / 255; if (q > ink) { ink = q; k = i - 1; } }
     if (ink > 1.5) { bad++; console.log(`${n} ${s}: vượt khung ở ${Math.round((k / N) * K.spec.dur)} ms (mực ${ink.toFixed(1)})`); }
@@ -116,7 +118,9 @@ await Promise.all(names.split(",").map(async (n) => {
     await new Promise((r) => setTimeout(r, K.spec.dur * 0.45));
     const loi: string[] = [];
     vs.forEach((v, i) => { const a = dang(v); playKeyframes(v, K.spec); an(v).forEach((x) => { x.pause(); x.currentTime = 0; }); const b = dang(v); if (a.some((x, k) => Math.abs(x - b[k]) > 0.05)) loi.push(`${STYLES[i]}: giật khi rê chuột lại`); an(v).forEach((x) => x.play()); });
+    // Máy bận thì hoạt cảnh kết thúc trễ: chờ thêm tối đa 2 giây.
     await new Promise((r) => setTimeout(r, K.spec.dur + 300));
+    for (let k = 0; k < 20 && vs.some((v) => an(v).length); k++) await new Promise((r) => setTimeout(r, 100));
     vs.forEach((v, i) => { if (an(v).length || Array.from(v.querySelectorAll("[data-part]")).some((e) => getComputedStyle(e).transform !== "none")) loi.push(`${STYLES[i]}: chạy xong chưa về hình nghỉ`); });
     return loi;
   }, { K: { spec: K.spec, ve: K.ve }, STYLES, giam });

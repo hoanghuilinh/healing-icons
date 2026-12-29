@@ -32,4 +32,5 @@
 - `users-*`: dấu dẫn, hai người đáp lần lượt.
 
 ## Tiến độ
-- Nhóm 1 (archive): đang viết. Nhóm 3 (clipboard-*, file-alert): đang viết. Nhóm 2 chờ nhóm 1 xong để dùng chung khay.
+- Nhóm 1 (archive): đã viết, đang soát cùng nhóm 10 đợt 100. Khay dùng chung nằm trong `archive-bookmark.mjs`.
+- Nhóm 3 (clipboard-*, file-alert), nhóm 4 (file-*): đang viết. Tiếp theo: nhóm 2 (archive còn lại).

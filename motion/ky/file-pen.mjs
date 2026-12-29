@@ -9,7 +9,7 @@ const BUTT = "M17.3627 11.2217L17.0273 10.8863C16.3671 10.2247 15.2143 10.2252 1
 const [T0, T1, N] = [150, 530, 24], n2 = (v) => +v.toFixed(2);
 const vet = Array.from({ length: N + 1 }, (_, i) => {
   const u = i / N, e = 0.6 * u + 0.4 * u * u * (3 - 2 * u);
-  return { t: Math.round(T0 + (T1 - T0) * u), x: 9.95 + 3.28 * e, y: 16.9 - 0.52 * (1 - Math.cos(2 * Math.PI * 1.5 * e)), r: 5 - 29 * Math.min(1, e * 1.12) };
+  return { t: Math.round(T0 + (T1 - T0) * u), x: 10.2 + 2.95 * e, y: 16.9 - 0.52 * (1 - Math.cos(2 * Math.PI * 1.5 * e)), r: 5 - 29 * Math.min(1, e * 1.3) };
 });
 const dai = [0]; vet.slice(1).forEach((v, i) => dai.push(dai[i] + Math.hypot(v.x - vet[i].x, v.y - vet[i].y)));
 const moc = (f) => vet.map((v, i) => `${v.t}${i ? "L" : "O"} ${n2(f(v, i))}`).join(", "), lui = 0.5, het = 1 - lui / dai[N];
@@ -22,7 +22,7 @@ export default {
   spec: spec(900, {
     but: { o: "11 17.25", tx: `${moc((v) => v.x - 11)}, 600G 1.7, 750G -.35, 870G -.12, 898.3L -.12, 899.1L 0`, ty: `90O -1.3, ${moc((v) => v.y - 17.25)}, 600G -1.1, 660G -1, 780G -.2, 870G -.12, 898.3L -.12, 899.1L 0`, r: `${moc((v) => v.r)}, 600G -20, 760G 1.5, 870G 0` },
     muc: { o: "13.3 15.86", d: `0L 1, ${moc((_, i) => 1 - Math.max(0, dai[i] - lui) / dai[N])}, 610G ${n2(-het)}`, op: `${T0 - 1}L 0, ${T0}L 1, 609L 1, 610L 0` },
-    giay: { o: "3 16.5", tx: "150G 0, 350O -.3, 600G -.3, 770G 0", r: "150G 0, 350O -6.6, 600G -6.6, 770G .8, 880G 0" },
+    giay: { o: "3 16.5", tx: "150G 0, 350O -.25, 600G -.25, 770G 0", r: "150G 0, 350O -7, 600G -7, 770G .8, 880G 0" },
   }, { tron: true }),
   ve: {
     outline: MUC + [DONG1, DONG2, GOC, TO].map(giay).join("") + net("but", BUT, 2),

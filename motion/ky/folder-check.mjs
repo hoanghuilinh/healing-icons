@@ -15,8 +15,8 @@ export default {
   spec: spec(880, {
     // Dấu nằm sát mép 18: lúc động giữ lùi vào 0,1 (0,13 px ở cỡ 24) để nét làm tròn của trình duyệt không lem ra ngoài khung.
     dau: { o: "13 14", r: "150O -20, 480G 5, 640G 0", s: "150O .86, 340O 1.02, 480F 1", tx: "150G 0, 340O -1.1, 480F -.1, 877L -.1, 879L 0", ty: "150G 0, 340O -1.2, 480F -.1, 877L -.1, 879L 0" },
-    tich: { o: "13 14", up: "dau", d: "150O .63, 330L .63, 480G 0" },
-    than: { o: "2.25 16", r: "475L 0, 570O 3.6, 760G -.6, 860G 0" },
+    tich: { o: "13 14", up: "dau", d: "150O .46, 200L .46, 480G 0" },
+    than: { o: "2.25 16", r: "475L 0, 570O 5, 760G -.8, 860G 0" },
     lung: { o: "9 9", up: "than", sy: "475L 1, 590O 1.1, 780G 1" },
     truoc: { o: "9 16", up: "than" },
   }, { tron: true }),

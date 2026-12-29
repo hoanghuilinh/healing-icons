@@ -14,10 +14,10 @@ export default {
   spec: spec(900, {
     // Dấu nằm sát mép 18: lúc động giữ lùi vào 0,1 (0,13 px ở cỡ 24) để nét làm tròn của trình duyệt không lem ra ngoài khung.
     khoa: { o: "14.25 18", tx: "2L -.1, 897L -.1, 899L 0", ty: "2L -.1, 60G -.25, 500L -.25, 590O -.4, 640L -.4, 770G -.25, 860G -.1, 897L -.1, 899L 0", sy: "130O .88, 290O 1, 515L 1, 590O .84, 630G .86, 790G 1" },
-    cang: { o: "15.75 13.75", up: "khoa", r: "130G 0, 310O 40, 410G 38, 520F 0", ty: "130G 0, 310O -.35, 410G -.35, 520F 0" },
-    than: { o: "9 16", ty: "130G 0, 280O -1.2, 420G -1.15, 525F 0, 590O .6, 710G -.1, 810G 0", sy: "525L 1, 590O .95, 710G 1" },
-    lung: { o: "9 9", up: "than", sy: "170G 1, 340O 1.07, 420G 1.07, 535F .97, 700G 1" },
-    truoc: { o: "9 16", up: "than", sy: "170G 1, 340O .98, 420G .98, 535F 1.02, 700G 1" },
+    cang: { o: "15.75 13.75", up: "khoa", r: "130G 0, 340G 32, 420G 31, 520F 0" },
+    than: { o: "9 16", ty: "165G 0, 310O -1.2, 420G -1.15, 525F 0, 590O .6, 710G -.1, 810G 0", sy: "525L 1, 590O .95, 710G 1" },
+    lung: { o: "9 9", up: "than", sy: "190G 1, 350O 1.07, 420G 1.07, 535F .97, 700G 1" },
+    truoc: { o: "9 16", up: "than", sy: "190G 1, 350O .98, 420G .98, 535F 1.02, 700G 1" },
   }, { tron: true }),
   ve: {
     outline: net("lung", LUNG) + net("truoc", TRUOC) + net("cang", CANG, 2) + net("khoa", KHOA, 2),

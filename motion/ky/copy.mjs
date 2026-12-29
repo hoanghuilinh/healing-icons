@@ -8,8 +8,8 @@ const sau = (c) => net("goc", SAU, c) + net("nua1", NUA1, c, AN) + net("nua2", N
 export default {
   y: "Hai tờ giấy khép sát lấy đà, tờ sau trượt hẳn ra khỏi tờ trước để lộ đủ góc rồi khớp lại",
   spec: spec(820, {
-    truoc: { o: "10.5 7.5", tx: "120O -.45, 340O 1.25, 385G 1.25, 550F -.35, 700G 0", ty: "120O .45, 340O -1.75, 385G -1.75, 550F .35, 700G 0" },
-    sau: { o: "7 11", tx: "120O .45, 340O -1.25, 385G -1.25, 550F .35, 700G 0", ty: "120O -.45, 340O 1.6, 385G 1.6, 550F -.35, 700G 0" },
+    truoc: { o: "10.5 7.5", tx: "120O -.2, 340O 1.25, 385G 1.25, 550F -.15, 700G 0", ty: "120O .2, 340O -1.75, 385G -1.75, 550F .15, 700G 0" },
+    sau: { o: "7 11", tx: "120O .2, 340O -1.25, 385G -1.25, 550F .15, 700G 0", ty: "120O -.2, 340O 1.6, 385G 1.6, 550F -.15, 700G 0" },
     goc: { o: "7 11", up: "sau", op: "0L 1, 145L 1, 146L 0, 553L 0, 554L 1" },
     nua1: nua(D1), nua2: nua(D2),
   }, { tron: true }),

@@ -12,10 +12,10 @@ export default {
   y: "Mũi tên co mình nhấc lên rồi rơi thẳng vào thư mục, thư mục lún nặng xuống rồi bật lại",
   spec: spec(900, {
     // Dấu nằm sát mép 18: lúc động giữ lùi vào 0,1 (0,13 px ở cỡ 24) để nét làm tròn của trình duyệt không lem ra ngoài khung.
-    ten: { o: "14.75 18", tx: "190O -.3, 230L -.3, 370F -.1, 897L -.1, 899L 0", ty: "190O -2.4, 230G -2.4, 370F -.12, 897L -.12, 899L 0", sy: "190O .78, 230G .78, 360F 1, 440O .8, 500G .82, 720G 1" },
-    than: { o: "9 16", ty: "365L 0, 450O 1.3, 660G -.2, 800G 0", sy: "365L 1, 450O .9, 660G 1.01, 820G 1", sx: "365L 1, 450O 1.03, 660G 1" },
-    lung: { o: "9 9", up: "than", sy: "365L 1, 470O 1.12, 680G 1" },
-    truoc: { o: "9 16", up: "than", sy: "365L 1, 470O .95, 680G 1" },
+    ten: { o: "14.75 18", tx: "190O -.3, 230L -.3, 370F -.1, 897L -.1, 899L 0", ty: "190O -2.4, 230G -2.4, 370F -.12, 897L -.12, 899L 0", sy: "190O .82, 230G .82, 360F 1, 440O .8, 500G .82, 720G 1" },
+    than: { o: "9 16", ty: "365L 0, 480O .8, 660G -.12, 800G 0", sy: "365L 1, 480O .94, 660G 1.01, 820G 1", sx: "365L 1, 480O 1.02, 660G 1" },
+    lung: { o: "9 9", up: "than", sy: "365L 1, 490O 1.08, 680G 1" },
+    truoc: { o: "9 16", up: "than", sy: "365L 1, 490O .97, 680G 1" },
   }, { tron: true }),
   ve: {
     outline: net("lung", LUNG) + net("truoc", TRUOC) + net("ten", TEN, 2),

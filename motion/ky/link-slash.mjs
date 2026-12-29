@@ -7,13 +7,13 @@ const A = "M4.06128 9.07039L3.29887 8.30799C1.91787 6.92699 1.91787 4.68899 3.29
 const B = "M13.9406 8.9296L14.703 9.69199C16.084 11.073 16.084 13.311 14.703 14.692L14.693 14.702C13.312 16.083 11.074 16.083 9.69302 14.702L7.51802 12.527C7.15382 12.1629 6.88572 11.7392 6.71362 11.2873", B2 = "C6.2311 10.0249 6.4993 8.5437 7.516 7.527 C7.78239 7.2617 8.06649 7.0539 8.36909 6.8934";
 const NEN = "M14.6892 9.66862L12.5298 7.5092C11.1486 6.12805 8.90935 6.12805 7.5282 7.5092C6.14704 8.89036 6.14704 11.1296 7.5282 12.5108L9.68761 14.6702C11.0688 16.0514 13.3081 16.0514 14.6892 14.6702C16.0704 13.2891 16.0704 11.0498 14.6892 9.66862Z";
 const xich = (c) => net("yenb", B, c) + net("mocb", B + B2, c, AN) + net("yena", A, c) + net("moca", A + A2, c, AN);
-const quat = (o, k, t) => { const d = (v) => (k * v).toFixed(2), tr = (v, w) => `40G 0, 190G ${d(0.3)}, ${t}L ${d(0.3)}, ${t + 130}O ${d(v)}, ${t + 160}L ${d(v)}, ${t + 330}G ${d(w)}, ${t + 460}G 0`; return { o, r: `40G 0, 190G 2, ${t}L 2, ${t + 130}O -20, ${t + 160}L -20, ${t + 330}G 2.5, ${t + 460}G 0`, tx: tr(-0.75, 0.1), ty: tr(-0.75, 0.1) }; };
+const quat = (o, k, t) => { const d = (v) => (k * v).toFixed(2), tr = (v, w) => `40G 0, 190G ${d(0.1)}, ${t}L ${d(0.1)}, ${t + 130}O ${d(v)}, ${t + 160}L ${d(v)}, ${t + 330}G ${d(w)}, ${t + 460}G 0`; return { o, r: `40G 0, 190G .5, ${t}L .5, ${t + 130}O -20, ${t + 160}L -20, ${t + 330}G 2.5, ${t + 460}G 0`, tx: tr(-0.75, 0.1), ty: tr(-0.75, 0.1) }; };
 const TA = V.xuong(11.3) + 6, TB = V.xuong(6.7) + 6, a = quat(OA, 1, TA), b = quat(OB, -1, TB);
 export default {
   y: "Vạch rút về góc cho hai mắt xích móc chặt vào nhau, rồi chém đứt cả hai móc, mỗi mắt quật ngược quanh đầu xa như chốt cài bung ra, rồi xoay về nằm yên",
   spec: spec(DUR, {
     vach: V.vach, a, b, yena: { ...a, op: V.op.yen }, yenb: { ...b, op: V.op.yen },
-    moca: V.noi(OA, "a", an(A, A2), 11.3, { thu: 60 }), mocb: V.noi(OB, "b", an(B, B2), 6.7, { thu: 45 }), khe: V.khe(OB, "b"),
+    moca: V.noi(OA, "a", an(A, A2), 11.3, { thu: 35 }), mocb: V.noi(OB, "b", an(B, B2), 6.7, { thu: 45 }), khe: V.khe(OB, "b"),
     // Mép nền khép theo đường nối hai đầu móc lúc mắt dưới bật ra, để không lòi một góc nhọn.
     vat: { o: "6.5 11.5", up: "b", r: `${TB}L 0, ${TB + 100}O 27, ${TB + 165}L 27, ${TB + 300}G 0`, op: `${TB}L 0, ${TB + 1}L 1, ${TB + 299}L 1, ${TB + 300}L 0` },
   }, { tron: true }),

@@ -47,11 +47,11 @@ const HO = NEN.map(([p, d]) => `<path data-part="${p}" fill="#000" stroke="#000"
 // [lúc, đường cong, đầu dải, đuôi]. Đầu dải chạm mép trên khung nên lúc động giữ lùi vào 0,1.
 const MOC = [[2, "L", 0.1, 0], [160, "O", 0.1, -1.2], [200, "G", 0.1, -1.2], [345, "F", 0.1, 0.85], [435, "O", 0.5, 2.5], [480, "G", 0.5, 2.5], [640, "G", 0.1, -0.6], [790, "G", 0.1, 0], [876, "L", 0.1, 0], [878, "L", 0, 0]];
 const theo = (f) => MOC.map(([t, e, a, b]) => `${t}${e} ${f(a, b).toFixed(4)}`).join(", ");
-const o = "14 3", HIEN = { op: "0L 0, .5L 1, 878.8L 1, 879.4L 0" }, dau = { o, ty: theo((a) => a) }, duoi = { o, ty: theo((a, b) => b) };
+const o = "14 3", HIEN = { op: "0L 0, 1L 1, 878.8L 1, 879.4L 0" }, dau = { o, ty: theo((a) => a) }, duoi = { o, ty: theo((a, b) => b) };
 export default {
   y: "Dải đánh dấu rụt đuôi lên rồi kéo tuột xuống dài ra, đuôi chữ V ấn vào khay làm khay lún, nắp hé, rồi dải co bật lên",
   spec: spec(880, {
-    yen: { o, op: "0L 1, .5L 0, 878.8L 0, 879.4L 1" },
+    yen: { o, op: "0L 1, 1L 0, 878.8L 0, 879.4L 1" },
     dau: { ...dau, ...HIEN }, duoi: { ...duoi, ...HIEN }, nua: { ...dau, d: theo((a, b) => 1 - (NGHI + b - a) / DAIN), ...HIEN },
     dau2: dau, duoi2: duoi, giua2: { o, ty: theo((a, b) => (a + b) / 2) },
     ...hop(345, { lun: 1.65 }),

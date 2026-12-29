@@ -1,33 +1,30 @@
-import { spec, net, mang, khoet, den, AN } from "./_dung.mjs";
+import { spec, net, mang, mo, AN } from "./_dung.mjs";
 const PHAI = "M9 1.75L11.24 6.29L16.25 7.017L12.625 10.551L13.481 15.54L9 13.185", TRAI = "M9 1.75L6.76 6.29L1.75 7.017L5.375 10.551L4.519 15.54L9 13.185", NUA = TRAI + "Z", TRUC = "M9 1.75V13.185";
 const KHOI = "M16.963,6.786c-.088-.271-.322-.469-.605-.51l-4.619-.671L9.673,1.418c-.254-.512-1.092-.512-1.346,0l-2.065,4.186-4.619,.671c-.283,.041-.518,.239-.605,.51-.089,.271-.015,.57,.189,.769l3.343,3.258-.789,4.601c-.048,.282,.067,.566,.299,.734,.229,.167,.536,.189,.789,.057l4.132-2.173,4.132,2.173c.109,.058,.229,.086,.349,.086,.155,0,.311-.048,.44-.143,.231-.168,.347-.452,.299-.734l-.789-4.601,3.343-3.258c.204-.199,.278-.498,.189-.769Zm-4.861,3.228c-.177,.172-.258,.42-.216,.664l.599,3.492-3.136-1.649c-.108-.057-.229-.086-.349-.086V3.445l1.567,3.177c.109,.221,.32,.375,.565,.41l3.506,.509-2.537,2.473Z";
-// Lòng rỗng bên trái (soi gương lòng bên phải): chỉ khoét lúc nửa đặc đã lật đi.
-const LONG = "M5.898 10.014c.177.172.258.42.216.664l-.599 3.492 3.136-1.649c.108-.057.229-.086.349-.086V3.445l-1.567 3.177c-.109.221-.32.375-.565.41l-3.506.509z";
-// Ruột nửa trái: mép giấu dưới nét viền 0,35 đơn vị, nên lúc khớp không hở sọc và lúc lật không thò ra ngoài sao.
-const RUOT = "M9 2.6L7.1 6.45L2.55 7.28L5.64 10.28L5.2 14.5L9 12.8";
 const KHOI2 = "M13.4814 16.29C13.3623 16.29 13.2421 16.2617 13.1328 16.2041L8.99999 14.0322L4.86718 16.2041C4.61428 16.3364 4.3076 16.314 4.0772 16.147C3.8467 15.979 3.73149 15.6944 3.77929 15.4131L4.5693 10.8125L1.2265 7.5542C1.0224 7.355 0.948197 7.0566 1.037 6.7852C1.1249 6.5137 1.3593 6.316 1.6425 6.2749L6.26159 5.6035L8.32699 1.418C8.58089 0.9063 9.41879 0.9063 9.67269 1.418L11.7381 5.6035L16.3572 6.2749C16.6404 6.3159 16.8748 6.5137 16.9627 6.7852C17.0516 7.0567 16.9773 7.355 16.7732 7.5542L13.4304 10.8125L14.2204 15.4131C14.2683 15.6943 14.153 15.979 13.9225 16.147C13.7916 16.2417 13.6367 16.29 13.4814 16.29Z", NUAT = "M9.00001 1.03419C8.72711 1.03419 8.45409 1.1621 8.32709 1.418L6.2617 5.6035L1.6426 6.2749C1.3594 6.3159 1.125 6.5137 1.0371 6.7852C0.948201 7.0567 1.0225 7.355 1.2266 7.5542L4.5694 10.8125L3.77941 15.4131C3.73151 15.6943 3.84681 15.979 4.07731 16.147C4.30781 16.314 4.61442 16.3365 4.86732 16.2041L9.0001 14.0322L9.00001 1.03419Z";
-// Nửa đặc lật quanh trục giữa. Viền sao luôn đứng yên đủ nét: chỉ ruột bên trong lật, nên không có hai nét chạy sát nhau.
-// Bản nét không có ruột: nét của nửa sao lật bên trong viền, chỉ hiện từ lúc đã rời hẳn viền (co dưới 0,74); trước đó và sau đó nó trùng viền.
-// D: lúc nửa đặc nằm sát viền (lệch dưới 4%) thì bản tô thay bằng mảng liền, để không hở sọc quanh ruột.
-const LAT = "161L 1, 401S -1, 425L -1, 641S 1", D = [185, 377, 448, 617], T = [230, 332, 487, 580];
-const bat = (...m) => `0L ${m[0] ? 0 : 1}, ` + m.filter((x) => x).map((t, i) => { const v = (i + (m[0] ? 0 : 1)) % 2; return `${t}L ${v}, ${t + 0.6}L ${1 - v}`; }).join(", ");
+// Hai nửa tách ở trục giữa: nửa phải của Fill (có lòng rỗng) và của Fill Duo.
+const PHAIT = "M9 1.034c.269 0 .546.128.673.384l2.065 4.187 4.619.671c.283.041.517.239.605.51.089.271.015.57-.189.769l-3.343 3.258.789 4.601c.048.282-.068.566-.299.734-.129.095-.285.143-.44.143-.12 0-.24-.028-.349-.086L9 14.032V12.437c.12 0 .241.029.349.086l3.136 1.649-.599-3.492c-.042-.244.039-.492.216-.664l2.537-2.473-3.506-.509c-.245-.035-.456-.189-.565-.41L9 3.445z";
+const PHAID = "M9 1.034C9.273 1.034 9.546 1.162 9.673 1.418L11.738 5.604L16.357 6.275C16.64 6.316 16.875 6.514 16.963 6.785C17.052 7.057 16.977 7.355 16.773 7.554L13.43 10.813L14.22 15.413C14.268 15.694 14.153 15.979 13.923 16.147C13.792 16.242 13.637 16.29 13.481 16.29C13.362 16.29 13.242 16.262 13.133 16.204L9 14.032Z";
+const NOI = "M8.4 2.2L9 1.2C9.18 1.2 9.3 1.35 9.3 1.6V13.95L9 14L8.4 14.2Z";
+const A = 20, B = 692, NGHI = `0L 1, ${A}L 1, ${A + 0.6}L 0, ${B}L 0, ${B + 0.6}L 1`, HIEN = `0L 0, ${A}L 0, ${A + 0.6}L 1, ${B}L 1, ${B + 0.6}L 0`;
+const o = "9 9.4", TT = "20L 0, 160O -.45, 185L -.45, 390O 1.6, 440L 1.6, 575F -.25, 690G 0", TP = "20L 0, 160O .3, 185L .3, 390O -.9, 440L -.9, 575F .15, 690G 0";
 export default {
-  y: "Sao nghiêng lấy đà, nửa đặc lật như cánh cửa quanh trục giữa sang bên kia làm sao ngả theo sức nặng, rồi lật về và sao đứng thẳng lại",
-  spec: spec(900, {
-    root: { o: "9 9.4", r: "150O -5, 190L -5, 430O 13, 460L 13, 690G -2.5, 840G 0" },
-    nua: { o: "9 9.4", sx: LAT },
-    ruot: { o: "9 9.4", sx: LAT, op: bat(D[0], D[3]) },
-    rong: { o: "9 9.4", op: bat(D[0], D[3]) },
-    kin: { o: "9 9.4", op: bat(D[1], D[2]) },
-    canh: { o: "9 9.4", sx: LAT, op: bat(...T) },
-    dau: { o: "9 9.4", op: bat(0, T[0], T[3]) },
-    sau: { o: "9 9.4", op: bat(T[0], T[3]) },
-    kia: { o: "9 9.4", op: bat(T[1], T[2]) },
+  y: "Hai nửa sao nhích ngược lấy đà, rồi trượt lệch dọc theo vết cắt giữa, nửa đặc tụt xuống nửa rỗng vọt lên, và đóng khớp lại phẳng như cũ",
+  spec: spec(860, {
+    root: { o, r: "20L 0, 160O -3, 185L -3, 390O 7, 440L 7, 590G -1.2, 760G 0" },
+    yen: { o, op: NGHI },
+    trai: { o, ty: TT },
+    phai: { o, ty: TP },
+    trait: { o, ty: TT, op: HIEN },
+    // Dải mỏng lót dưới chỗ hai nửa giáp nhau, ló sang phải 0,3 lúc trượt để không hở sọc.
+    noi: { o, ty: TT, op: `0L 0, ${A}L 0, ${A + 0.6}L 1, 765L 1, 766L 0`, tx: "20L -.4, 130G 0, 670L 0, 760G -.35" },
+    phait: { o, ty: TP, op: HIEN },
   }, { tron: true }),
   ve: {
-    outline: net("yen", PHAI, 2) + net("sau", TRAI, 2, AN) + net("kia", PHAI, 1, AN) + net("dau", NUA) + net("sau", TRUC, 1, AN) + net("canh", RUOT, 1, AN),
-    "outline-duo": mang("nua", RUOT + "Z", 2, 'opacity=".3"') + net("yen", PHAI) + net("yen", NUA),
-    fill: khoet(den("rong", LONG, AN), mang("yen", KHOI)) + mang("ruot", RUOT + "Z", 1, AN) + mang("kin", PHAI + "Z", 1, AN),
-    "fill-duo": mang("yen", KHOI2, 2, 'opacity=".4"') + mang("nua", NUAT),
+    // Mép cắt của nửa phải nằm trùng trục của nửa trái, chỉ lộ ra ở đoạn hai nửa lệch nhau.
+    outline: net("phait", TRUC, 2, AN) + net("phai", PHAI, 2) + net("trai", NUA),
+    "outline-duo": mang("trai", NUA, 2, 'opacity=".3"') + net("phait", TRUC, 1, AN) + net("phai", PHAI) + net("trai", NUA),
+    fill: mang("yen", KHOI) + mang("phait", PHAIT, 1, AN) + mang("trait", NUAT, 1, AN) + mang("noi", NOI, 1, AN),
+    "fill-duo": mang("yen", KHOI2, 2, 'opacity=".4"') + mo(0.4, mang("phait", PHAID, 2, AN)) + mang("trai", NUAT) + mang("noi", NOI, 1, AN),
   },
 };

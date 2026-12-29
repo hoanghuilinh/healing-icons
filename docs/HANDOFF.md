@@ -13,7 +13,7 @@ Trạng thái hiện tại và việc tiếp theo. Cập nhật cuối mỗi phi
 ### Animation: làm kỹ từng icon (đang làm, 29/12/2026)
 - Nhánh `claude/motion-theo-vat` (chưa PR, chưa vào `main`): phiên mới phải checkout nhánh này mới có skill, công cụ và 10 icon đã làm.
 - Cách làm: skill `.claude/skills/icon-motion/SKILL.md` mục 0; bài học và ý đã dùng: `nhat-ky.md` cùng thư mục.
-- Xong: 5 icon chuẩn (Linh duyệt); lượt 1 (house, gear, heart, envelope, magnifier) đã qua 3 lần soát độc lập, chờ Linh duyệt.
+- Xong, Linh duyệt: 5 icon chuẩn và lượt 1 (house, gear, heart, envelope, magnifier). Lượt 2 (user, calendar, camera, cloud, star) chờ Linh duyệt.
 - Lỗi có sẵn trên web đang chạy: rê chuột lại giữa chừng thì icon quay nhiều bị văng (157 trên 172 icon thử). Đã sửa ở `src/lib/motion-runtime.ts` trên nhánh này; cần gộp và phát hành gói npm mới tới người dùng, chờ Linh bảo. Đề xuất lượt 2: user, calendar, camera, cloud, star.
 - Trang so sánh: https://claude.ai/artifact/2aaSrXAb8XMQEpvMvJ44Mo, cách dựng ở `scripts/motion-compare/README.md`.
 - Còn lại: nối `motion/ky/` vào web, gói npm, Animated SVG, Lottie; thử Safari, Firefox.

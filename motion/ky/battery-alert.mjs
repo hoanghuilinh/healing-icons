@@ -9,7 +9,7 @@ const PINT = "M1 6.25C1 4.73203 2.23054 3.5 3.75 3.5H13.75C15.2695 3.5 16.5 4.73
 const PIND = "M3.75 3.5C2.23069 3.5 1 4.73128 1 6.25V11.75C1 13.2687 2.23069 14.5 3.75 14.5H13.75C15.2693 14.5 16.5 13.2687 16.5 11.75V6.25C16.5 4.73128 15.2693 3.5 13.75 3.5H3.75Z";
 const DUR = 900;
 // Tam giác đứng trên cạnh đáy nên lắc là đổi chân (CHAN là nửa bề rộng chân), như file-alert.
-const CHAN = 3.7, NGHIENG = track("r", "150O -5, 215L -5, 320F 0, 430O 11.5, 580S -5.2, 710S 2.2, 830S 0", DUR), NHAC = track("ty", "150O -.1, 215L -.1, 320F 0", DUR);
+const CHAN = 3.7, NGHIENG = track("r", "150O -5, 215L -5, 320F 0, 430O 11.5, 580S -4.4, 710S 2, 830S 0", DUR), NHAC = track("ty", "150O -.1, 215L -.1, 320F 0", DUR);
 // Mảng nhạt của pin vẽ đầy, chỉ một lỗ hở 1,5 đi theo biển: để thêm chỗ khuyết sẵn của hình gốc thì lúc lệch nhau thành hai mép lượn.
 const HO = (d, w) => den("dau", d, `stroke="#000" stroke-width="${w}" stroke-linejoin="round"`);
 const bien = (c) => net("dau", TAM, c) + net("than2", THAN, c) + mang("than2", CHAM, c), dac = (c) => khoet(netDen("than2", THANT) + den("than2", CHAMT), mang("dau", TAMT, c), "t");

@@ -9,8 +9,8 @@ export default {
   y: "Hai mắt xích dồn vào nhau cho chùng rồi giật căng ra hai đầu, mắt trong hích túi văng quanh tay cầm, quai chùng lại rồi túi rơi về kéo quai căng",
   spec: spec(880, {
     xich: { o: "13 14.5", r: "160O 7, 335F -10, 460L -9, 630G 2, 770G 0", tx: "160L 0, 335F -.08, 460L -.08, 630G 0", ty: "160O 0, 335F -.25, 460L -.25, 630G 0" },
-    m1: { o: "10.5 14.5", up: "xich", tx: "160O .36, 335F -.85, 460L -.8, 630G .12, 770G 0" },
-    m2: { o: "15.5 14.5", up: "xich", tx: "160O -.36, 335F .32, 460L .3, 630G -.12, 770G 0" },
+    m1: { o: "10.5 14.5", up: "xich", tx: "160O .24, 335F -.85, 460L -.8, 630G .12, 770G 0" },
+    m2: { o: "15.5 14.5", up: "xich", tx: "160O -.24, 335F .32, 460L .3, 630G -.12, 770G 0" },
     t1: { o: "12.5 14.5", up: "xich", tx: "160O .1, 335F -.72, 460L -.68, 630G .1, 770G 0" },
     t2: { o: "13.5 14.5", up: "xich", tx: "160O -.1, 335F .34, 460L .32, 630G 0" },
     ...duTui(285, { dai: 140, cong: "S" }),

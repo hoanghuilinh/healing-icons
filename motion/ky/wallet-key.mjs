@@ -5,8 +5,10 @@ import { vi, haMieng } from "./wallet-check.mjs";
 const tron = (r) => `M3.25 ${14.25 - r}a${r} ${r} 0 1 0 0 ${2 * r}a${r} ${r} 0 1 0 0-${2 * r}`, THAN = "M5.25 14.25H9.25", RANG = "M7.75 14.25V15.75";
 const chia = (c) => khoet(den("ruot", tron(1.25)), mang("vong", tron(2.75), c), "k") + net("chia", THAN, c) + net("rang", RANG, c);
 const DUR = 900, VAN = "325L 1, 430S .6, 465L .6, 590S 1", van = (f) => VAN.replace(/ ([\d.]+)(?=,|$)/g, (_, c) => ` ${f(+c).toFixed(3)}`);
+// Hai đĩa đi theo mũi chìa được 1/3 và 2/3 đường, lấp chỗ gãy giữa khoảng hở đang đi và chỗ khuyết sẵn; lúc nghỉ nằm lọt trong chỗ khuyết.
+const dia = (n, r) => den(n, `M9.25 ${14.25 - r}a${r} ${r} 0 1 0 0 ${2 * r}a${r} ${r} 0 1 0 0-${2 * r}`), theo = (f) => ({ o: "9.25 14.25", tx: `195L 0, 325F ${(0.12 * f).toFixed(3)}, 480L ${(0.12 * f).toFixed(3)}, 640G 0`, ty: `195L 0, 325F ${(-2.25 * f).toFixed(3)}, 480L ${(-2.25 * f).toFixed(3)}, 640G 0` });
 // Mảng dưới thân chìa cũng khoét theo, để lúc chìa hếch lên không sót mỏm nhọn giữa khoảng hở và chỗ khuyết cũ.
-const HO = den("chia", tron(4.15)) + netDen("chia", THAN, 3.9) + den("chia", "M3.5 14.25H11.2C11.17 14.95 11 15.45 10.64 16L10.6 17.1L9.3 18.8H3.5z");
+const HO = den("chia", tron(4.15)) + netDen("chia", THAN, 3.9) + den("chia", "M3.5 14.25H11.2C11.17 14.95 11 15.45 10.64 16L10.6 17.1L9.3 18.8H3.5z") + dia("h1", 2.15) + dia("h2", 2.05);
 export default {
   y: "Chìa khoá lùi ra chúi mũi, hếch lên đâm chéo tới khuy ví rồi vặn một nấc quanh thân, thân ví nén lại, tấm sau bật hé quanh nếp gấp trái rồi khép phập khi chìa về",
   spec: spec(DUR, {
@@ -14,6 +16,7 @@ export default {
     vong: { o: "3.25 14.25", up: "chia", sy: van((c) => (2 * c + 0.75) / 2.75) },
     ruot: { o: "3.25 14.25", up: "chia", sy: van((c) => (2 * c - 0.75) / 1.25) },
     rang: { o: "7.75 14.25", up: "chia", d: van((c) => (1 - c) * 1.5) },
+    h1: theo(0.35), h2: theo(0.7),
     ...haMieng(380),
   }, { tron: true }),
   ve: vi({

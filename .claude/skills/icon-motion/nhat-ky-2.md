@@ -95,3 +95,5 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Dấu rời động tác chính lúc vật đang ở đỉnh: giữ dấu nhỏ và cao thêm 20 đến 60 ms cho vật xuống trước, khe khỏi tụt dưới 1 (`box-2-plus`, `box-2-search`).
 - Vạch chém xong rồi hai nửa mới rơi (nửa trên cùng lúc chém xong, nửa dưới trễ 35 ms), không rơi trước (`phone-slash`).
 - Gốc hộp thẳng: `box-check.mjs` (`hopThang`, `batNap`, `TRON`, `DIA`); dấu tròn đừng nhấc quá 0,3 lúc hộp lún.
+- Nét nối hai vật tính bằng `khung(...)`: vật rơi đường F rất dốc ở cuối thì thêm mốc lấy mẫu dày quanh lúc chạm, nếu không đầu nét thò ra một khung (`connect-plus`).
+- Ô nhỏ nằm sát lỗ khoét: đặt gốc co về phía lỗ để hai khoảng trắng luôn liền nhau (`office-user`).

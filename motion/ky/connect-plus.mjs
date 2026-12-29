@@ -16,7 +16,7 @@ export default {
     cong: { o: "13 13", deu: 90, r: "140O -28, 175G -28, 390S 95, 440G 97, 560G 88.5, 700G 90", s: "140O .84, 175G .84, 320S 1.16, 400G 1.08, 445G 1.08, 580G .97, 710G 1", tx: "140O .6, 175G .6, 330S -.15, 580G 0", ty: "140O .6, 175G .6, 330S -.15, 580G 0" },
     tren: { o: "13 5", tx: DAY(0.55), ty: DAY(-1.65) },
     duoi: { o: "5 13", tx: DAY(-1.65), ty: DAY(0.55) },
-    day: khung(DUR, "9 9", undefined, (t) => { const u = tai(LEN, t), v = tai(DAT, t), s = 1 + (u + v) / 5.879, a = (1 + s) / 2, b = (1 - s) / 2, sx = Math.hypot(a, b); return { tx: (v - u) / 2, ty: (v - u) / 2, r: Math.atan2(b, a) * DO, k: Math.atan((b * (1 + s)) / s) * DO, sx, sy: s / sx }; }),
+    day: khung(DUR, "9 9", undefined, (t) => { const u = tai(LEN, t), v = tai(DAT, t), s = 1 + (u + v) / 5.879, a = (1 + s) / 2, b = (1 - s) / 2, sx = Math.hypot(a, b); return { tx: (v - u) / 2, ty: (v - u) / 2, r: Math.atan2(b, a) * DO, k: Math.atan((b * (1 + s)) / s) * DO, sx, sy: s / sx }; }, [255, 405, 455, 560, 570, 580, 588, 592, 595, 597, 598.5, 599.5, 600, 602, 605, 680, 800]),
     nut: { o: "5 5", tx: "310L 0, 460S -1.1, 500L -1.1, 650G .1, 800G 0", ty: "310L 0, 460S -1.1, 500L -1.1, 650G .1, 800G 0" },
   }, { tron: true }),
   ve: {

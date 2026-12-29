@@ -19,7 +19,7 @@ export default {
     dau: { o: "13.5 10.5", ty: "160G 1.15, 210G 1.15, 390G -.85, 450G -.85, 620O .1, 760G 0", tx: "160G -.4, 210G -.4, 390G .5, 450G .5, 620G 0" },
     vai: { o: "13.5 17", sy: "160G .9, 210G .9, 390G .93, 450G .93, 620O 1, 760G 1" },
     nha: { o: "3.25 16.25", r: "262L 0, 415S -4.5, 470L -4.5, 625F 0, 690O .9, 830G 0" },
-    ...Object.fromEntries(O.flatMap(([n, x, y], i) => { const t = 300 + i * 50; return [[n, x], TO[n] ?? [n, x]].map(([n, x]) => [n, { o: `${x} ${y}`, up: "nha", s: `${40 + i * 15}L 1, ${160 + i * 15}O .62, ${t}L .62, ${t + 110}O 1.13, ${t + 260}G 1` }]); })),
+    ...Object.fromEntries(O.flatMap(([n, x, y], i) => { const t = 300 + i * 50; return [[n, x], TO[n] ?? [n, x]].map(([n, x]) => [n, { o: `${x} ${n === "f1" ? 8 : y}`, up: "nha", s: `${40 + i * 15}L 1, ${160 + i * 15}O .62, ${t}L .62, ${t + 110}O 1.13, ${t + 260}G 1` }]); })),
   }, { tron: true }),
   ve: {
     outline: net("dat", DAT) + net("nha", NHA) + cuaSo((n, d) => net(n, d)) + nguoi(2),

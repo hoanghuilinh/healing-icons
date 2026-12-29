@@ -42,11 +42,12 @@ Trạng thái: giao (agent đang làm) > viết > soát > sửa > xong. Quy trì
 | 5/7 | box-heart, box-lock, box-minus, box-pin, box-plus | giao | |
 | 5/19 | volume-plus, volume-xmark, bolt-lightning-slash, camera-sparkle, circle-plus-minus | xong | thân loa chung `loa`, `mieng` ở volume-plus.mjs; circle-plus-minus dấu trừ co gần thành chấm ở 16 px khoảng 50 ms |
 | 5/9 | credit-card-heart, credit-card-lock, credit-card-minus, credit-card-pen, credit-card-plus | xong | thẻ chung `batThe`, `the`, `HO_TRON` ở credit-card-heart.mjs (bật 8 độ quanh góc dưới trái); khe 0,97 đến 0,99 ở lock, pen, plus |
-| 5/15 | house-user, office-user, battery-alert, brain-sparkle, connect-plus | viết, điều phối đã xem, chờ soát | battery-alert duo vẽ mảng đầy, lỗ đi theo biển (không dùng nền khoét sẵn), về mép phải ở 2 ms cuối; khe 0,91 |
+| 5/15 | house-user, office-user, battery-alert, brain-sparkle, connect-plus | xong | battery-alert duo vẽ mảng đầy, lỗ đi theo biển; về mép phải 0,22 ở 2 ms cuối, bỏ đi thì văng khung khi rê lại |
+| 5/13 | house-dots, house-link, house-minus, house-pen, house-pin | giao | |
 | 5/18 | music-note-2-sparkle, music-note-slash, music-note-sparkle, music-plus, volume-minus | xong | music-note-slash: vạch trượt dọc thân rồi chém, không rút ngắn; music-plus khe 0,73 (gốc 0,74) |
 | 5/17 | plug-3-sparkle, plug-sparkle, microphone-2-slash, microphone-slash, music-note-2-plus | xong | dấu `sparkle` ở hai icon plug thật ra là tia sét, dùng động từ `bolt`; hai mic: vạch rút sâu khoảng 200 ms, nửa trên vẫn bị cắt (như bell-slash) |
 | 5/16 | monitor-settings, phone-check, phone-dots, phone-plus, phone-slash | xong | ống nghe chung `veNghe`, `hichNghe` ở phone-check.mjs; phone-dots khe 0,94 tới chấm 1 (nghỉ 1,35) |
-| 5/3 | wallet-key, bag-alert, bag-check, bag-clock, bag-link | viết, điều phối đã xem, chờ soát | bag-clock 1.140 ms vì chờ kim, motion:ky lúc báo hở sọc lúc không ở Outline Duo 24 px (kết xuất); bag-link khe hai mắt lúc dồn 0,78 |
+| 5/3 | wallet-key, bag-alert, bag-check, bag-clock, bag-link | xong | bag-clock 1.140 ms vì chờ kim; motion:ky lúc báo lúc không "hở sọc" Outline Duo 24 px là nhiễu khử răng cưa (đo riêng 4 lần đều sạch); wallet-key Fill còn gai mép lỗ khoảng 0,15 lúc vặn |
 | 5/4 | bag-minus, bag-pen, bag-plus, bag-refresh, bag-search | viết, điều phối đã xem, chờ soát | khe 0,83 đến 0,93 thoáng qua ở pen, plus, refresh, search; bag-search: cán chạm mép 18 lúc về nghỉ, cần soát kỹ lúc rê lại |
 | 5/10 | credit-card-refresh, side-profile-question, signboard-check, truck-alert, truck-check | giao | |
 
@@ -57,6 +58,7 @@ Trạng thái: giao (agent đang làm) > viết > soát > sửa > xong. Quy trì
 - `_dung.mjs`: `net(..., 2, 'style="..."')` tạo hai thuộc tính `style`, trình duyệt bỏ cái sau. Phiên 2 không sửa, chỉ tránh.
 - `motion:ky` có lúc báo "hở sọc" giả ở Outline Duo 20 px (`globe`, `image`): cùng một bản, chạy lại thì đạt; người soát so ảnh thấy ảnh mẫu phóng 5 lần bị thiếu lớp. Gặp thì chạy lại một mình icon đó.
 - Ba icon `feather-*` có dữ liệu 31 đến 41 KB sau khi dựng (nhiều khớp, nhiều mốc). Khi nối vào web và gói npm nên tính đường cong lúc chạy hoặc giảm mốc.
+- `file-link` (đợt 2, phiên 1): hai mắt xích lúc dồn (150 ms) cách nhau 0,66, dưới 1; `bag-link` đã giảm `tx` lấy đà từ 0,36 xuống 0,24 thì còn 1,02. Tôi không sửa `file-link`.
 
 ## Hỏi Linh (hình gốc)
 - `hexagon-sparkle`: đốm lệch tâm vỏ lục giác (tâm đốm 10, 8; tâm vỏ 9, 9) ở cả 4 style. Đang giữ nguyên hình gốc.

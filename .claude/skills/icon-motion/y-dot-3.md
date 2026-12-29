@@ -1,6 +1,6 @@
 # Ý cho đợt 3 (viết từ hình thật, 29/12/2026)
 
-Dấu phụ dùng động từ chung (`dot-100.md` và `nhat-ky-2.md`) và là nhân vật chính. Phần dưới ghi cách **thân phản ứng** (mỗi thân một tính, chỉ một động tác nhỏ, đúng lúc dấu chạm) và chỗ cần chú ý.
+Dấu phụ dùng động từ chung (`dot-100.md`, `nhat-ky-2.md`, `dot-2.md`) và là nhân vật chính. Phần dưới ghi cách **thân phản ứng** (mỗi thân một tính, chỉ một động tác nhỏ, đúng lúc dấu chạm) và chỗ cần chú ý.
 
 **Tính của từng thân**
 - `users-*`: hai người, người sau chỉ là một cung đầu. Người trước nhích vai nhường hoặc giật, đầu người sau ló theo trễ 60 đến 80 ms (xem `users.mjs`, `user-*.mjs`).

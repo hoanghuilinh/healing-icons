@@ -11,9 +11,9 @@ const HO = [["sao", 2.8], ["than", 2.6]].map(([p, w]) => `<path data-part="${p}"
 export default {
   y: "Ngôi sao nhún xuống, nhảy chéo lên xoay đúng một cánh hích vali chao sang trái quanh quai xách, sao đáp lún nhẹ thì vali đu về, quai chùng xuống rồi bật lên",
   spec: spec(880, {
-    dau: { o: "13.5 17", tx: "150O .3, 180G .3, 300G -.15, 390G -1, 425G -1, 550G -.1, 700G 0", ty: "150O .5, 180G .5, 300O -.75, 420G -.6, 550F .35, 700O -.08, 820G 0", sx: "150O 1.02, 180G 1.02, 275O .83, 310L .83, 410G .94, 500G 1, 560G 1.03, 700O 1", sy: "150O .88, 180G .88, 275O .84, 310L .84, 410G .95, 500G 1, 560F .92, 700O 1" },
-    sao: { o: "13.5 13.485", up: "dau", deu: 72, r: "150O -6, 180G -6, 400S 56, 560G 75, 700O 71, 820G 72" },
-    ...chao(235, { dai: 165, giu: 40, ve: 180, cong: "S", nhac: 0.7 }),
+    dau: { o: "13.5 17", tx: "150O .4, 180G .4, 300G 0, 390G -.95, 425G -.95, 550G -.1, 700G 0", ty: "150O .45, 180G .45, 300O -.65, 420G -.85, 550F .35, 700O -.08, 820G 0", sx: "150O .99, 180G .99, 275O .83, 310L .83, 410G .9, 500G 1, 560G 1.03, 700O 1", sy: "150O .88, 180G .88, 275O .84, 310L .84, 410G .91, 500G 1, 560F .92, 700O 1" },
+    sao: { o: "13.5 13.485", up: "dau", deu: 72, r: "150O -5, 180G -5, 385S 56, 560G 75, 700O 71, 820G 72" },
+    ...chao(258, { dai: 137, giu: 45, ve: 180, cong: "S", nhac: 0.62 }),
   }, { tron: true }),
   ve: vali({
     mep: [8.86133, 8.6188], mepD: [8.86133, 8.63531], ho: HO, hoN: HO,

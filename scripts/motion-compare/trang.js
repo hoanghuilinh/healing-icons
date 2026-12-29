@@ -7,7 +7,7 @@ const val = (n) => $(`input[name=${n}]:checked`).value;
 const PER = 24, REST = 1100;
 const CHUAN = ["trash", "bell", "lock", "folder", "download", "house", "gear", "heart", "envelope", "magnifier",
   "user", "calendar", "camera", "cloud", "star", "key", "eye", "clock", "compass", "mug", "umbrella", "flag", "flame", "paper-plane", "rocket", "pencil", "scissors", "hourglass", "alarm-clock", "thumbs-up", "hand-wave", "link", "book-open", "chart-bar", "balloon"]; // Linh đã duyệt
-const LUOT = [[]]; // lượt đang chờ duyệt
+const LUOT = [["user-plus", "user-minus", "user-check", "user-xmark", "users", "user-pen", "user-search", "user-lock", "user-settings", "circle-user", "calendar-check", "calendar-plus", "calendar-xmark", "calendar-clock", "calendar-heart", "folder-open", "folder-plus", "folder-check", "folder-download", "folder-lock", "file", "file-plus", "file-check", "file-download", "file-search", "file-pen", "clipboard", "clipboard-check", "copy", "archive", "cloud-upload", "cloud-download", "cloud-bolt", "cloud-snow", "cloud-showers"]]; // lượt đang chờ duyệt
 const TEN = ["Đợt 100"];
 const KY = [...LUOT.slice().reverse().flat(), ...CHUAN]; // lượt chờ duyệt đứng đầu
 let dem = 0; // tên riêng cho mặt nạ của từng hình trên trang

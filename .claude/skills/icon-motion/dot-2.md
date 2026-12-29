@@ -36,6 +36,6 @@
 - Nhóm 2, 3: xong (soát độc lập; điều phối sửa `box-archive-2-download`, chỉnh nhẹ `clipboard-user`). Bảng dùng chung nằm trong `clipboard-user.mjs`; mẫu dấu `alert` ở `file-alert.mjs`. `clipboard-link` yếu nhất ở 16 px vì khung hết chỗ.
 - Nhóm 4 (file-*): xong. Mẫu dấu: `ban` ở `file-ban.mjs`, `bookmark` (`dai`) ở `file-bookmark.mjs`, `cloud` (`troi`) ở `file-cloud.mjs`. `ban` quay nửa vòng, không phải một phần tư, vì vạch chéo phải trùng hướng cũ. Dải đánh dấu ở `file-*` chỉ dài thêm được 0,7 vì chạm đáy khung; họ nào còn chỗ thì kéo dài 2 như `archive-bookmark`.
 - Nhóm 5, 6 (file-*): đã viết, đang soát. Mẫu dấu: `key` ở `file-key.mjs`, `play` ở `file-play.mjs`, `refresh` ở `file-refresh.mjs`, `shield` ở `file-shield.mjs`, `star` ở `file-star.mjs`.
-- Nhóm 8 (folder-*): đã viết, chờ soát cùng nhóm 7. Thân thư mục đủ 4 style (`thuMuc`) và cú hích (`hich`) ở `folder-bookmark.mjs`: sửa file này thì kiểm lại mọi folder-* nhập từ nó. Mẫu dấu `dots` (`baCham`) ở `folder-dots.mjs`.
-- Nhóm 7, 9: đang viết. Tiếp theo: nhóm 10.
+- Nhóm 7, 8 (file-*, folder-*): đã viết, đang soát. Thân thư mục đủ 4 style (`thuMuc`): `folder-bookmark.mjs` (nhóm 8 dùng) và `folder-bolt.mjs` (nhóm 7 dùng); sửa file nào thì kiểm lại các folder-* nhập từ nó. Mẫu dấu: `dots` (`baCham`) ở `folder-dots.mjs`, `bolt` (`danh`) ở `folder-bolt.mjs`.
+- Nhóm 9: đang viết. Tiếp theo: nhóm 10.
 - Bài học: đổi hình bằng `op` phải cách mốc trước ít nhất 1 ms (`0L 0, 1L 1`). Mốc cách dưới 0,5 ms bị bỏ khi lấy mẫu, nên hai hình mờ chồng nhau tới 16 ms.

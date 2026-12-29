@@ -1,0 +1,35 @@
+# Đợt 4 (phiên 1): 100 icon có dấu phụ, họ table, trash, window, filter, magnifier, link, calendar, input, shield, presentation, suitcase
+
+Đọc trước: luật họ hình ở đầu `dot-100.md`. Danh sách nhóm ở `ke-hoach.md`, mục "Đợt 4". Động từ dấu phụ: `dot-100.md`, `dot-2.md`. Ý viết từ hình thật, là điểm xuất phát; hình hợp hơn thì đổi và nói lý do.
+
+## Cách thân phản ứng (một động tác nhỏ, đúng lúc dấu chạm; giữ y như icon đã xong của họ)
+- `table-*`: như `table-download`, `table-lock`: đường kẻ dịch nhường chỗ ở phía dấu.
+- `window-*`: như `window-download`, `window-refresh`, `window-user`: thanh tiêu đề giữ, khung lún, hai chấm nháy lần lượt.
+- `calendar-*`: như `calendar-check`, `calendar-clock`, `calendar-heart`, `calendar-plus`: lịch đung đưa treo trên hai khoen.
+- `suitcase-*`: như `suitcase-refresh`, `suitcase-search`...: vali và quai theo tính đã đặt ở đó, quai theo trễ.
+- `magnifier-*`: như `magnifier-plus`, `magnifier-minus`: kính lia, dấu trong kính diễn khi kính dừng.
+- `filter-*`: như `filter`: phễu nén rồi nở, đáy phễu nhả. `filter-2-*` gọn hơn, thân vuông.
+- `link-*`: như `link`: hai mắt xích kéo nhau. `*-slash`: vạch chém, hai mắt văng nhẹ ra hai phía rồi khớp lại.
+- `input-password-*`: các chấm nhấp nhô như đang gõ, rồi dấu ở góc trả lời; mỗi dấu một kết quả (đúng gật, sai lắc ngang).
+- `shield-*`: như khiên ở `shield-user`: giơ lên chắn, dừng gấp; dấu ở trong chạy khi khiên đứng.
+- `presentation-screen-*`: bảng treo trên một điểm giữa cạnh trên, đung đưa quanh điểm đó; chân đứng yên hoặc rung nhẹ.
+- `bell-minus`, `clock-*`, `globe-*`, `lock-key`, `trash-*`, `image-*`: thân như `bell`, `clock`, `globe`, `lock`, `trash`, `image`.
+
+## Ý riêng
+- `table-user`: người trồi lên trước bảng, đường kẻ dạt.
+- `trash-slash`: vạch chém, nắp bật rồi sập. `trash-xmark`: nắp nhấc, dấu nhân rơi vào thùng và xoay, nắp đóng, thùng nhún.
+- `magnifier-alert`, `magnifier-check`, `magnifier-star`: dấu nằm ngay chỗ vành kính hở, nên dấu bật thì vành khép hoặc giật; `magnifier-check` nét tích vẽ xuyên ra ngoài vành. `magnifier-sparkle`: đốm bùng giữa kính như vừa soi thấy.
+- `broom-sparkle`: chổi quét một nhát theo cung, đốm loé sau vệt quét. `eraser-sparkle`: tẩy chà ngang trên đường kẻ, đốm bùng ở góc. `paintbrush-sparkle`: cọ quệt, đốm loé lần lượt.
+- `image-minus`, `image-plus`: núi trồi hoặc hụp, mặt trời nhích theo dấu.
+- `paragraph-check`: các dòng chữ chạy ra lần lượt rồi nét tích đóng. `text-a-sparkle`, `text-sparkle`: chữ nhún, đốm loé quanh lần lượt.
+- `calendar-dots`: ba chấm nhảy sóng. `calendar-pen`: bút viết một nét ở chỗ hở. `calendar-user`: người trồi lên.
+- `circle-dashed-clock`, `circle-dotted-clock`: vòng nhích đúng bước lặp theo nhịp kim. `clock-minus`, `clock-plus`: kim lùi hoặc tiến một nấc theo dấu.
+- `hourglass-clock`: đồng hồ cát lật nửa vòng (chỉ khi hình trùng lại), kim quét. `stopwatch-bolt`: nút bấm lún, tia sét giật. `hand-2-shield`: bàn tay đẩy tới, khiên giơ.
+- `lock-key`: chìa vặn, vòng khoá bật rồi sập. `scan-lock`: bốn góc khung khép lại quanh ổ khoá, vòng khoá sập.
+- `shield-alert`: khiên giơ, dấu than gõ. `shield-check`: khiên giơ, nét tích đóng. `shield-slash`: khiên bị chém, hai nửa rời nhẹ.
+- `globe-lock`, `globe-search`: kinh tuyến quay trong quả cầu, dấu ở góc chốt lại hoặc soi.
+- `lightbulb-sparkle` (trong bóng là tia sét): tia giật, bóng loé sáng (nở nhẹ), đui rung.
+- `presentation-screen-play`: tam giác lao tới, bảng đung đưa. `presentation-screen-link`: xích giật căng kéo góc bảng.
+
+## Tiến độ
+- Nhóm 1, 2: đang viết. Tiếp theo: nhóm 3.

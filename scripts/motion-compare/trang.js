@@ -6,8 +6,10 @@ const $ = (q) => document.querySelector(q);
 const val = (n) => $(`input[name=${n}]:checked`).value;
 const PER = 24, REST = 1100;
 const CHUAN = ["trash", "bell", "lock", "folder", "download", "house", "gear", "heart", "envelope", "magnifier"]; // Linh đã duyệt
-const LUOT = [[], ["user", "calendar", "camera", "cloud", "star"]]; // làm kỹ, mỗi lượt 5 icon
-const KY = [...LUOT.flat(), ...CHUAN]; // lượt chờ duyệt đứng đầu
+const LUOT = [[], ["user", "calendar", "camera", "cloud", "star"],
+  ["key", "eye", "clock", "compass", "mug", "umbrella", "flag", "flame", "paper-plane", "rocket", "pencil", "scissors", "hourglass", "alarm-clock", "thumbs-up", "hand-wave", "link", "book-open", "chart-bar", "balloon"]];
+const TEN = ["Lượt 1", "Lượt 2", "Đợt thử 20"];
+const KY = [...LUOT.slice().reverse().flat(), ...CHUAN]; // lượt chờ duyệt đứng đầu
 let dem = 0; // tên riêng cho mặt nạ của từng hình trên trang
 let all = [], list = [], shown = 0, turn = 0, busy = false;
 const packs = new Map();
@@ -58,7 +60,7 @@ function column(title, body, spec, text) {
 function card(i, cat) {
   const st = val("st"), c = el("section", "card"), h = el("header"), g = el("section", "grid grid-cols-2 gap-4");
   c.id = `i-${i.n}`;
-  const l = LUOT.findIndex((a) => a.includes(i.n)), t = el("span", "badge", CHUAN.includes(i.n) ? "Đã duyệt" : l < 0 ? "Bản nháp" : `Lượt ${l + 1}, chờ duyệt`);
+  const l = LUOT.findIndex((a) => a.includes(i.n)), t = el("span", "badge", CHUAN.includes(i.n) ? "Đã duyệt" : l < 0 ? "Bản nháp" : `${TEN[l]}, chờ duyệt`);
   if (!CHUAN.includes(i.n)) t.dataset.variant = l < 0 ? "outline" : "secondary";
   const a = el("div", "card-action");
   a.append(t);

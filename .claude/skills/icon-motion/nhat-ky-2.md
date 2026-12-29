@@ -76,3 +76,4 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Họ mũi tên vòng (`arrow-rotate-*`): nhập `quayVong`, `veVong`, `canh`, `doi` từ `arrow-rotate-anticlockwise-check.mjs`. Dấu slash trên vòng: vạch rút 0,4 cho vòng liền lại, vòng chạy thì vạch chém xuống trước mũi tên, vòng giật ngược.
 - Hình nghỉ so với SVG đã qua `normalizeSvg`: path thô trong `icons/` có khi lệch vài điểm ảnh ở hình ghép; `motion:ky` báo lệch thì lấy path đã chuẩn hoá.
 - Họ `message-*`: lắc quanh mũi đuôi, nhập `lacThan`, `bongBong` từ `message-check.mjs`.
+- Vật bị dấu hích chỉ bắt đầu nghiêng 45 đến 60 ms sau lúc dấu bung; dấu dùng đường S thì vật đừng dùng O, nếu không vật chạy trước dấu (`message-plus`, `-sparkle`, `-pen`). Soát mục này bằng cách so góc của vật với độ to của dấu tại cùng một mốc.

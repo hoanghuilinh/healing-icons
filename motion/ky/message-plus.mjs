@@ -8,8 +8,8 @@ export default {
   y: "Dấu cộng vặn ngược lấy đà, xoay bật một phần tư vòng hích bong bóng lắc quanh mũi đuôi như con lật đật rồi cả hai đứng yên",
   spec: spec(860, {
     cong: { o: "13.75 13.75", deu: 90, r: "140O -24, 170G -24, 390S 95, 440G 97, 550G 88.5, 690G 90", s: "140O .86, 170G .86, 300S 1.14, 385G 1.08, 440G 1.08, 570G .97, 710G 1", ty: "140O .35, 170G .35, 290G .3, 390G -.4, 440G -.4, 570G .12, 710G 0" },
-    goc: { o: "16.6 13", up: "than", ty: "200G 0, 340O -1.3, 440G -1.3, 600G 0" },
-    than: lacThan(200),
+    goc: { o: "16.6 13", up: "than", ty: "230G 0, 370O -1.3, 470G -1.3, 630G 0" },
+    than: lacThan(230),
   }, { tron: true }),
   ve: bongBong({
     khung: "M16.25 9.62671V4.25C16.25 3.146 15.355 2.25 14.25 2.25H3.75C2.645 2.25 1.75 3.146 1.75 4.25V11.25C1.75 12.354 2.645 13.25 3.75 13.25H5.75V16.25L8.29269 14.2158",

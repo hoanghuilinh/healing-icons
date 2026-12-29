@@ -53,45 +53,43 @@ function pivotOf(el: SVGElement, spec: KeyframeSpec): [number, number] {
 
 const running = new WeakMap<SVGSVGElement, Animation[]>();
 
-type Job = [SVGElement, Keyframe[], number, boolean];
+// Phần tử, các khung, trễ, có vẽ nét, khung ở mốc nối xong (chỉ dùng khi rê chuột lại, để lượt thường khớp Animated SVG).
+type Job = [SVGElement, Keyframe[], number, boolean, Keyframe | undefined];
 // Việc của từng phần tử (khung đã tính sẵn), giữ theo phần tử: rê chuột lại chỉ còn gọi animate.
 const jobsCache = new WeakMap<Element, { spec: KeyframeSpec; jobs: Job[] }>();
 function jobsFor(el: SVGGraphicsElement, spec: KeyframeSpec): Job[] {
   const part = el.getAttribute("data-part");
   const plan = planFor(spec, { part, color2: isColor2(el), bbox: () => el.getBBox(), opacity: baseOpacity(el), stroked: strokedShapes(el).length > 0 });
   if (!plan) return [];
-  const keep = samplesFor(spec, plan, part);
+  const { keep, moc } = samplesFor(spec, plan, part);
   const off = (t: number) => Math.min(1, t / spec.dur);
   const jobs: Job[] = [];
   if (plan.rootTf || plan.part || plan.op) {
-    const tfs = transformsOf(plan, keep);
-    const frames = keep.map((s, i) => {
+    const make = (list: Sample[]) => { const tfs = transformsOf(plan, list); return list.map((s, i) => {
       const f: Keyframe = { offset: off(s.t), transform: tfs[i] || "none" };
       if (plan.dSelf) f.strokeDashoffset = num(s.d ?? 0);
       if (plan.op) f.opacity = num(s.op ?? 1);
       return f;
-    });
-    jobs.push([el, frames, plan.lag, plan.dSelf]);
+    }); };
+    jobs.push([el, make(keep), plan.lag, plan.dSelf, moc && make([moc])[0]]);
   }
   if (plan.dShapes) {
-    const frames = keep.map((s) => ({ offset: off(s.t), strokeDashoffset: num(s.d ?? 0) }));
-    for (const sh of strokedShapes(el)) jobs.push([sh as SVGElement, frames, plan.lag, true]);
+    const make = (s: Sample) => ({ offset: off(s.t), strokeDashoffset: num(s.d ?? 0) });
+    for (const sh of strokedShapes(el)) jobs.push([sh as SVGElement, keep.map(make), plan.lag, true, moc && make(moc)]);
   }
   return jobs;
 }
 // Khung đã lấy mẫu và rút gọn, theo spec và bộ phận (không phụ thuộc gốc biến đổi): rê chuột lại khỏi tính lại.
-const sampled = new WeakMap<KeyframeSpec, Map<string, Sample[]>>();
+const sampled = new WeakMap<KeyframeSpec, Map<string, { keep: Sample[]; moc?: Sample }>>();
 function samplesFor(spec: KeyframeSpec, plan: Plan, part: string | null) {
   let m = sampled.get(spec);
   if (!m) sampled.set(spec, (m = new Map()));
   const key = `${part ?? ""}|${plan.dShapes}|${plan.baseOp}|${plan.reveal}`;
   let s = m.get(key);
   if (!s) {
-    // Giữ thêm khung ở mốc BLEND: khi rê chuột lại, mọi bộ phận nối xong cùng lúc nên không lệch nhau (mái và tường).
+    // Khung ở mốc nối xong: khi rê chuột lại, mọi bộ phận nối xong cùng lúc nên không lệch nhau (mái và tường).
     const all = samplePlan(plan, spec.dur), T = blendEnd(spec.dur), moc = all.find((x) => Math.abs(x.t - T) <= 0.5);
-    s = simplify(all);
-    if (moc && !s.includes(moc)) s = [...s, moc].sort((a, b) => a.t - b.t);
-    m.set(key, s);
+    m.set(key, (s = { keep: simplify(all), moc }));
   }
   return s;
 }
@@ -111,7 +109,7 @@ export function playKeyframes(svg: SVGSVGElement, spec: KeyframeSpec, iterations
   }
   prev.forEach((a) => a.cancel());
   const anims: Animation[] = [];
-  const run = (el: SVGElement, frames: Keyframe[], lag: number, dash: boolean) => {
+  const run = (el: SVGElement, frames: Keyframe[], lag: number, dash: boolean, moc?: Keyframe) => {
     el.style.transformBox = "view-box";
     el.style.transformOrigin = "0 0";
     if (dash) {
@@ -121,7 +119,8 @@ export function playKeyframes(svg: SVGSVGElement, spec: KeyframeSpec, iterations
     const from = iterations === 1 ? now.get(el) : undefined; // khung nối mượt chỉ đúng cho một lượt
     if (from) {
       // Bỏ các khung trong BLEND ms đầu, thay bằng dáng hiện tại: trình duyệt nội suy sang lượt mới.
-      const rest = frames.filter((f) => (f.offset as number) * spec.dur >= blendEnd(spec.dur) - 0.6);
+      const T = blendEnd(spec.dur), rest = frames.filter((f) => (f.offset as number) * spec.dur > T + 0.6);
+      if (moc) rest.unshift(moc);
       const keys = Object.keys(frames[0]).filter((k) => k !== "offset");
       const dau: Keyframe[] = [{ offset: 0, ...Object.fromEntries(keys.map((k) => [k, from[k]])) }];
       const toi = rest[0];
@@ -152,7 +151,7 @@ export function playKeyframes(svg: SVGSVGElement, spec: KeyframeSpec, iterations
   for (const el of movers(svg)) {
     let c = jobsCache.get(el);
     if (c?.spec !== spec) jobsCache.set(el, (c = { spec, jobs: jobsFor(el, spec) }));
-    for (const [target, frames, lag, dash] of c.jobs) run(target, frames, lag, dash);
+    for (const job of c.jobs) run(...job);
   }
   running.set(svg, anims);
   return true;

@@ -12,8 +12,9 @@ Trạng thái: giao (agent đang làm) > viết > soát > sửa > xong. Quy trì
 | 100/16 | check, xmark, plus, upload, refresh | xong | sửa số nhỏ sau soát, điều phối xem lại; plus xoay 180 độ thay vì 90 để màu hai nét trùng lúc nghỉ; refresh quay xong ở 72%; xmark lúc lấy đà vẫn hơi giống chữ V |
 | 100/17 | arrow-right, arrow-left, arrow-up, arrow-down, share-right | viết, điều phối đã xem, đang soát | share-right: quãng lùi vào khay 8,5 đơn vị, có thể quá dài; bốn mũi tên dùng chung hàm `muiTen` xuất từ arrow-right.mjs, 94 mốc mỗi track |
 | 100/18 | media-play, media-pause, volume-up, microphone, music | viết, điều phối đã xem, đang soát | microphone, music hai nhịp theo ý; volume-up sóng thu 0,6 khi ẩn hiện, một sóng luôn còn |
-| 100/19 | image, video, headphones, bookmark, tag | giao | |
+| 100/19 | image, video, headphones, bookmark, tag | viết, điều phối đã xem, chờ soát | bookmark lấy đà 2,4 lớn hơn đoạn vượt đích 0,75 vì hết khung; tag co ngang 0,68 lúc lật; video đèn 0,45 đến 1,5 |
 | 100/20 | pin, map, globe, car, lock-open | giao | |
+| 3/1 | users-plus, users-search, users-settings, users-shield, users-sparkle | giao | |
 
 ## Báo phiên 1
 - `user-minus` ghép dấu trừ từ hai nửa nét chồng nhau như lỗi vừa sửa ở `magnifier-minus` (giữa nét đậm hơn hai đầu ngay lúc nghỉ ở 16 px). Chưa đo, phiên 1 nên kiểm.

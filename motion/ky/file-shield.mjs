@@ -9,7 +9,7 @@ export const veKhien = (x, y, c) => mang("khien", NUA(x, y), c) + net("khien", K
 /** Khoảng hở 1,5 quanh khiên; bot: hẹp lại bao nhiêu. */
 export const hoKhien = (x, y, part = "khien", bot = 0) => den(part, KHIEN(x, y), `stroke="#000" stroke-width="${4.5 - 2 * bot}" stroke-linejoin="round"`);
 /** Khiên thu lùi và ngả ra sau, rồi giơ phắt lên dựng thẳng và dừng gấp lúc T, giữ thế chắn tới `giu`, hạ về chỗ. len: độ cao giơ lên. */
-export const gioKhien = (dur, x, y, T = 345, { len = 1.2, ngang = -0.6, giu = T + 170, to = 1.06 } = {}) => ({
+export const gioKhien = (dur, x, y, T = 345, { len = 1.0, ngang = -0.6, giu = T + 170, to = 1.06 } = {}) => ({
   o: `${x} ${y + 3.6}`,
   r: `150O 17, 190L 17, ${T}F -5, ${T + 70}O 1.5, ${T + 130}G 0`,
   s: `150O .8, 190L .8, ${T}F ${to}, ${giu}L ${to}, ${giu + 170}G .97, ${giu + 270}G 1`,
@@ -21,8 +21,8 @@ export default {
   y: "Khiên thu lùi ngả ra sau rồi giơ phắt lên chắn và dừng gấp, trang giấy rụt người ngả ra núp sau khiên, dòng chữ co lại, góc giấy gập hé lên, rồi khiên hạ về",
   spec: spec(DUR, {
     khien: gioKhien(DUR, 14.5, 10.75, T),
-    than: { o: "9 17", r: "298L 0, 395O -5.6, 515L -5.6, 680G 1, 810G 0", tx: "298L 0, 395O -.4, 515L -.4, 680G 0" },
-    ...gap(DUR, "305L 1, 415O .44, 520L .44, 690G 1.08, 810G 1"),
+    than: { o: "9 17", r: "325L 0, 420O -5.6, 515L -5.6, 680G 1, 810G 0", tx: "325L 0, 420O -.4, 515L -.4, 680G 0" },
+    ...gap(DUR, "332L 1, 440O .44, 520L .44, 690G 1.08, 810G 1"),
     chu2: { o: "5.75 9.75", up: "than", d: "250L 0, 345O .2, 515L .2, 680G 0" },
   }, { tron: true }),
   ve: ghep(trangCo({ mep: [7.8461, 8.94901], dai: [9.7662, 9.25, 9.25], ho: hoKhien(14.5, 10.75) + hoKhien(14.5, 10.75, "than", 0.12), chu2: "chu2" }), (c) => veKhien(14.5, 10.75, c)),

@@ -4,13 +4,13 @@ const VIEN = "M15.25 12.153V6.664C15.25 6.399 15.145 6.144 14.957 5.957L11.043 2
 const tron = (r) => `M11.25 ${15.25 - r}a${r} ${r} 0 1 0 0 ${2 * r}a${r} ${r} 0 1 0 0-${2 * r}`, THAN = "M13.25 15.25H17.25", RANG = "M15.75 15.25V16.75";
 // Mẫu dấu chìa khoá: vòng chìa là đĩa trừ lỗ, hai phần dẹt riêng nên lúc vặn quanh thân nét vẫn dày đúng 1,5 (c là cos góc vặn).
 const chia = (c) => khoet(den("ruot", tron(1.25)), mang("vong", tron(2.75), c), "k") + net("chia", THAN, c) + net("rang", RANG, c);
-const van = (f, moc = "300L 1, 410S .47, 445L .47, 570S 1") => moc.replace(/ ([\d.]+)(?=,|$)/g, (_, c) => ` ${f(+c).toFixed(3)}`);
+const van = (f, moc = "300L 1, 410S .6, 445L .6, 570S 1") => moc.replace(/ ([\d.]+)(?=,|$)/g, (_, c) => ` ${f(+c).toFixed(3)}`);
 // Khoảng hở 1,5 đi theo chìa, cộng góc khuyết vốn có của trang (đi theo trang, nhỏ hơn 0,15 để hai mép không chồng khít làm sậm nét).
 const HO = (y = 13) => den("than", tron(4.1) + `M11.25 ${y + 0.1}H19V19H8.5V17z`) + den("chia", tron(4.25)) + netDen("chia", THAN, 4.5);
 export default {
   y: "Chìa khoá lùi lại chúi mũi, cắm thẳng tới rồi vặn một nấc quanh thân, trang giấy giật nghiêng theo cú vặn, góc giấy gập hé lên",
   spec: spec(900, {
-    chia: { o: "11.25 15.25", tx: "2L -.1, 165O -1.4, 200L -1.4, 300F .05, 455L .05, 600G -.1, 897L -.1, 899L 0", ty: "2L -.1, 165O -1.3, 200L -1.3, 300F -.9, 455L -.9, 600G -.1, 897L -.1, 899L 0", r: "165O 14, 455L 14, 600G -2.5, 750G 0" },
+    chia: { o: "11.25 15.25", tx: "2L -.1, 165O -1.4, 200L -1.4, 300F -.1, 455L -.1, 600G -.1, 897L -.1, 899L 0", ty: "2L -.1, 165O -.5, 200L -.5, 300F -.5, 455L -.5, 600G -.1, 897L -.1, 899L 0", r: "165O 5.5, 455L 5.5, 600G -2.5, 750G 0" },
     vong: { o: "11.25 15.25", up: "chia", sy: van((c) => (2 * c + 0.75) / 2.75) },
     ruot: { o: "11.25 15.25", up: "chia", sy: van((c) => (2 * c - 0.75) / 1.25) },
     rang: { o: "15.75 15.25", up: "chia", d: van((c) => (1 - c) * 1.5) },

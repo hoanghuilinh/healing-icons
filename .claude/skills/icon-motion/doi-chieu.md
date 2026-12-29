@@ -27,7 +27,7 @@ Nguồn: https://github.com/pixilui/pixilui-icons/blob/main/skills/pixilui-icons
 | Khung 24, được tràn khung | 18, không tràn | Linh chốt |
 | Chỉ có nét, không mặt nạ, không `rect`, không vùng tô | 4 style, có mặt nạ | Bộ Healing có Fill và Duo |
 | Cách vẽ, cỡ hình, bo góc | Theo hình gốc Healing | Không vẽ lại icon |
-| Bốn đường cong | Thêm S (vào ra đều) cho vật đi vòng tròn hoặc răng lặp đều | GLIDE làm răng rung và vòng tròn bị gãy khúc; PixilUI cũng dùng ease-in-out và đường riêng cho `search`, `settings` |
+| Bốn đường cong | Thêm S (vào ra đều) cho vật đi vòng tròn hoặc răng lặp đều | GLIDE làm răng rung và vòng tròn bị gãy khúc; PixilUI cũng có ngoại lệ: `settings` dùng đường riêng khi rê chuột, vòng lặp của `search` dùng ease-in-out |
 | CSS keyframe trong từng SVG | Dữ liệu và Web Animations API | Kiến trúc của web Healing |
 
 ## Chưa làm

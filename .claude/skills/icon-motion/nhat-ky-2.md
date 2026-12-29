@@ -45,6 +45,11 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 | `arrow-*` thẳng, `share-right` | Nén như cung, đầu phóng trước, đuôi đuổi; mũi tên vọt khỏi miệng khay, khay giật lùi |
 | `media-play`, `media-pause` | Mũi nhọn lao trước, cạnh sau dồn theo; hai phím nhấn lần lượt |
 | `volume-up`, `microphone`, `music` | Loa giật, sóng bung; mic nhún trong giá võng; hai đầu nốt gõ lệch pha |
+| `image`, `video` | Mặt trời lặn sau núi rồi mọc theo cung; ống kính thụt vào rồi bật ra, đèn nháy |
+| `headphones`, `bookmark`, `tag` | Hai càng khép rồi giãn, đệm tai phồng; dải bị kéo xuống, đuôi V đung đưa; nhãn văng quanh lỗ xỏ kèm lật |
+| `pin`, `map`, `globe` | Nhổ lên cắm xuống lắc quanh mũi; ba tấm gập rồi mở lần lượt; kinh tuyến trôi ngang |
+| `car`, `lock-open` | Nhún giảm xóc, bánh bám đất, đèn loé; càng bật ngửa quanh chân còn cắm |
+| `users-shield`, `users-star`, `window-user` | Khiên giơ, hai người núp sau; sao nhảy xoay một cánh; người cúi rồi ngẩng, cửa sổ nhún |
 
 ## Bài học
 - Đo cả khe hở giữa hai phần lúc lấy đà, không chỉ lúc đỉnh: khe dưới 1 đơn vị là dính ở 16 px (`msgs`, `msg-writing`).
@@ -62,3 +67,6 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Nét tích chỉ rút khoảng 0,2: rút 0,36 trở lên thì hai nhánh bằng nhau, trông như trái tim (`chat-bubble-check`, `envelope-check`).
 - Dấu đồng hồ: thân chỉ phản ứng sau khi kim về đích và mặt đồng hồ giật, không trước.
 - Icon `users-*` sau này: để người phản ứng đúng với vật như `users-shield`, đừng dùng mãi "ngả 5 độ, dịch 0,8".
+- Vòng cong bị bẻ ở một khớp thì gãy góc: chia thành ba khớp, mỗi khớp một phần ba góc (`headphones`).
+- Hai đầu nét tròn chồng nhau tạo chấm đậm giữa cạnh: cắt đầu phẳng, chồng 0,5 (`bookmark`).
+- Kiểu "ấn xuống, đèn tắt, nẩy lên, đèn loé" đã có `camera`, `video`, `car`: không thêm icon thứ tư. Kiểu "lùi co, mũi lao trước, đuôi dồn" đã có họ mũi tên và `media-play`.

@@ -4,7 +4,7 @@ const KHOI = "M10 16.6704C9.2959 16.6704 8.5918 16.4023 8.0557 15.8662L2.3057 10
 const DUR = 880, cong = (e, x) => { const [x1, y1, x2, y2] = e.split(",").map(Number); let a = 0, b = 1; for (let i = 0; i < 30; i++) { const m = (a + b) / 2; if (3 * (1 - m) ** 2 * m * x1 + 3 * (1 - m) * m * m * x2 + m ** 3 < x) a = m; else b = m; } return 3 * (1 - a) ** 2 * a * y1 + 3 * (1 - a) * a * a * y2 + a ** 3; };
 const doc = (moc) => { const T = track("s", moc, DUR); return (t) => { if (t <= 0) return T[0][1]; const i = T.findIndex((m) => t <= m[0]), [a, u, e] = T[i - 1], [b, v] = T[i]; return u + (v - u) * (e ? cong(e, (t - a) / (b - a)) : 1); }; };
 // Nhãn lật quanh trục chéo đi qua lỗ xỏ (từ góc trên trái xuống dưới phải): bề ngang nhìn thấy còn f. Phép co theo trục chéo được đổi ra xoay, nghiêng, co hai trục.
-const F = doc("130S 1, 290S .68, 450S 1.04, 620S .9, 800S 1"), LUC = Array.from({ length: 54 }, (_, i) => (DUR * i) / 53), D = 180 / Math.PI;
+const F = doc("130S 1, 290S .8, 450S 1.03, 620S .93, 800S 1"), LUC = Array.from({ length: 54 }, (_, i) => (DUR * i) / 53), D = 180 / Math.PI;
 const ghi = (g) => LUC.map((t) => `${+t.toFixed(2)}L ${g(F(t)).toFixed(4)}`).join(", "), sx = (f) => Math.sqrt((1 + f * f) / 2);
 const lat = { r: ghi((f) => Math.atan((1 - f) / (1 + f)) * D), k: ghi((f) => Math.atan((1 - f * f) / (2 * f)) * D), sx: ghi(sx), sy: ghi((f) => f / sx(f)) };
 export default {

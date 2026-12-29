@@ -1,0 +1,136 @@
+// Trang so sánh animation: tải danh mục khi cần, chỉ chạy icon đang ở trên màn hình.
+import { playKeyframes } from "./motion-runtime.js";
+import { resolveSpec } from "./motion-presets.js";
+
+const $ = (q) => document.querySelector(q);
+const val = (n) => $(`input[name=${n}]:checked`).value;
+const PER = 24, REST = 1100;
+const CHUAN = ["trash", "bell", "lock", "folder", "download"]; // Linh đã duyệt
+const LUOT = [["house", "gear", "heart", "envelope", "magnifier"]]; // làm kỹ, mỗi lượt 5 icon
+const KY = [...CHUAN, ...LUOT.flat()];
+let dem = 0; // tên riêng cho mặt nạ của từng hình trên trang
+let all = [], list = [], shown = 0, turn = 0, busy = false;
+const packs = new Map();
+const pack = (c) => {
+  if (!packs.has(c)) {
+    const p = fetch(`d/${c}.json`).then((r) => { if (!r.ok) throw r.status; return r.json(); }).then((a) => new Map(a.map((i) => [i.n, i])));
+    p.catch(() => packs.delete(c));
+    packs.set(c, p);
+  }
+  return packs.get(c);
+};
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const svg = (body) => { const s = document.createElementNS("http://www.w3.org/2000/svg", "svg"); s.setAttribute("viewBox", "0 0 18 18"); s.setAttribute("aria-hidden", "true"); s.innerHTML = body.replaceAll("ID", `m${dem++}-`); return s; };
+
+// ---- chạy lặp cho cột đang nhìn thấy ----
+const loops = new Map();
+const play = (box) => {
+  clearTimeout(loops.get(box));
+  const { spec } = box._;
+  const rate = +val("td");
+  let ok = true;
+  for (const s of box.querySelectorAll("svg")) {
+    ok = playKeyframes(s, spec);
+    for (const a of s.getAnimations({ subtree: true })) a.playbackRate = rate;
+  }
+  if (ok) loops.set(box, setTimeout(() => play(box), spec.dur / rate + REST));
+};
+const stop = (box) => { clearTimeout(loops.get(box)); loops.delete(box); };
+const seen = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) play(e.target); else stop(e.target); }), { rootMargin: "40px" });
+
+function column(title, body, spec, text) {
+  const box = el("div", "flex flex-col gap-3 min-w-0");
+  const top = el("div", "flex items-center justify-between gap-2 min-h-6");
+  const small = el("span", "size-6 flex-none khung !outline-none");
+  const big = el("div", "khung w-full max-w-32 aspect-square");
+  const pad = el("div", "bg-muted rounded-2xl grid place-items-center p-6");
+  top.append(el("span", "text-sm font-medium", title), small);
+  pad.append(big);
+  box.append(top, pad, el("p", "text-sm text-muted-foreground", text));
+  if (body) {
+    small.append(svg(body));
+    big.append(svg(body));
+    box._ = { spec };
+    seen.observe(box);
+  }
+  return box;
+}
+function card(i, cat) {
+  const st = val("st"), c = el("section", "card"), h = el("header"), g = el("section", "grid grid-cols-2 gap-4");
+  c.id = `i-${i.n}`;
+  const l = LUOT.findIndex((a) => a.includes(i.n)), t = el("span", "badge", CHUAN.includes(i.n) ? "Đã duyệt" : l < 0 ? "Bản nháp" : `Lượt ${l + 1}, chờ duyệt`);
+  if (!CHUAN.includes(i.n)) t.dataset.variant = l < 0 ? "outline" : "secondary";
+  const a = el("div", "card-action");
+  a.append(t);
+  h.append(el("h2", "", i.n), a);
+  g.append(
+    column("Hiện tại", i.cu[st], resolveSpec(i.kc ?? undefined, i.n, cat, st, i.fit ?? undefined), i.tc),
+    column("Bản mới", i.moi?.[st], i.km, i.tm),
+  );
+  c.append(h, g);
+  return c;
+}
+
+async function more() {
+  if (busy || shown >= list.length) return;
+  busy = true;
+  const my = turn, part = list.slice(shown, shown + PER);
+  try {
+    const got = await Promise.all(part.map(async ([n, c]) => [(await pack(c)).get(n), c]));
+    if (my !== turn) return;
+    if (!shown) $("#ds").replaceChildren();
+    $("#ds").append(...got.map(([i, c]) => card(i, c)));
+    shown += part.length;
+    document.body.dataset.ok = shown;
+  } catch {
+    if (my === turn && !shown) $("#ds").replaceChildren(el("p", "text-muted-foreground", "Không tải được icon, hãy mở lại trang."));
+    return;
+  } finally {
+    if (my === turn) busy = false;
+  }
+  if ($("#cuoi").getBoundingClientRect().top < innerHeight + 600) more();
+}
+new IntersectionObserver((es) => { if (es[0].isIntersecting) more(); }, { rootMargin: "600px" }).observe($("#cuoi"));
+
+function render(keep) {
+  turn++;
+  busy = false;
+  for (const b of [...loops.keys()]) stop(b);
+  seen.disconnect();
+  const q = $("#tim").value.trim().toLowerCase().replace(/\s+/g, "-"), cat = $("#dm").value;
+  list = all.filter(([n, c, t]) => (!cat || c === cat) && (!q || n.includes(q) || (q.length > 2 && t.includes(q))));
+  if (q) list.sort((a, b) => (b[0].startsWith(q) ? 1 : 0) - (a[0].startsWith(q) ? 1 : 0));
+  shown = 0;
+  $("#dem").textContent = `${list.length.toLocaleString("vi-VN")} icon`;
+  if (!list.length) $("#ds").replaceChildren(el("p", "text-muted-foreground", "Không có icon nào khớp. Thử từ khác hoặc chọn Tất cả danh mục."));
+  else if (!keep && $("#ds").childElementCount > 1) scrollTo({ top: 0 });
+  more();
+}
+// Đổi style: vẽ lại đúng những thẻ đang có, giữ chỗ đang cuộn.
+async function restyle() {
+  const my = turn;
+  for (const c of [...$("#ds").querySelectorAll(":scope > .card")]) {
+    const n = c.id.slice(2), cat = all.find((a) => a[0] === n)[1], i = (await pack(cat)).get(n);
+    if (my !== turn) return;
+    c.querySelectorAll(".min-w-0").forEach((b) => { stop(b); seen.unobserve(b); });
+    c.replaceWith(card(i, cat));
+  }
+}
+const again = () => { for (const b of [...loops.keys()]) play(b); };
+
+const fromHash = () => { const h = location.hash.slice(1); if ([...$("#dm").options].some((o) => o.value === h)) $("#dm").value = h; };
+fetch("d/index.json").then((r) => r.json()).then(({ lab, icons }) => {
+  all = [...KY.map((n) => icons.find((i) => i[0] === n)), ...icons.filter((i) => !KY.includes(i[0])).sort((a, b) => a[1].localeCompare(b[1]) || a[0].localeCompare(b[0], "en", { numeric: true }))];
+  const count = {};
+  for (const [, c] of icons) count[c] = (count[c] ?? 0) + 1;
+  for (const c of Object.keys(count).sort()) $("#dm").add(new Option(`${lab[c] ?? c} (${count[c]})`, c));
+  fromHash();
+  render();
+  let t;
+  $("#tim").oninput = () => { clearTimeout(t); t = setTimeout(render, 180); };
+  $("#dm").onchange = () => { history.replaceState(null, "", `#${$("#dm").value}`); render(); };
+  addEventListener("hashchange", () => { fromHash(); render(); });
+  document.querySelectorAll("input[name=st]").forEach((e) => (e.onchange = restyle));
+  document.querySelectorAll("input[name=td]").forEach((e) => (e.onchange = again));
+  $("#lai").onclick = again;
+}).catch(() => $("#ds").replaceChildren(el("p", "text-muted-foreground", "Không tải được icon, hãy mở lại trang.")));

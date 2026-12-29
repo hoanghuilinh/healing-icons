@@ -5,28 +5,36 @@ description: Làm hoặc sửa chuyển động (animation) cho icon Healing Ico
 
 # Làm chuyển động cho icon Healing
 
-Đọc trước: `docs/HANDOFF.md`, [ho-vat.md](ho-vat.md) (công thức theo họ vật), [so-do.md](so-do.md) (số đo từ 1.490 icon). Bản gốc tiếng Anh: [pixilui/drawing.md](pixilui/drawing.md). Tra ý theo tên: `y-tuong.json`.
+Đọc trước: `docs/HANDOFF.md`, [nhat-ky.md](nhat-ky.md) (bài học, ý đã dùng), [ho-vat.md](ho-vat.md) (công thức theo họ vật), [so-do.md](so-do.md) (số đo từ 1.490 icon). Bản gốc tiếng Anh: [pixilui/drawing.md](pixilui/drawing.md). Tra ý theo tên: `y-tuong.json`.
 
 Linh chốt 29/12/2026: áp dụng cách làm này cho toàn bộ icon. Chỗ nào skill này khác `docs/motion-rules.md` thì theo skill này.
 
-## 0. Cách làm hiện hành (Linh chốt 29/12/2026): mỗi lượt 5 icon, làm kỹ
+## 0. Quy trình hiện hành (Linh chốt 29/12/2026): mỗi lượt 5 icon, làm kỹ
 
-Làm hàng loạt cho cả bộ đã thử và không đạt: Linh thấy kém 5 icon đầu. Toàn bộ `motion/vat/` là **bản nháp**. Bản chính nằm ở `motion/ky/<tên>.mjs`, tự tay làm từng icon, không giao agent làm hàng loạt, không chép số từ icon khác.
+Làm hàng loạt cả bộ đã thử và Linh thấy không đạt. Lớp `motion/vat/` là **bản nháp**. Bản chính là `motion/ky/<tên>.mjs`: tự tay làm từng icon, không giao agent làm hàng loạt, không chép số từ icon khác. Bài học và ý đã dùng của từng icon: [nhat-ky.md](nhat-ky.md), **đọc trước mỗi lượt, ghi thêm sau mỗi lượt**.
 
-1. **Tra trước khi viết**: `y-tuong.json` (theo tên), `ho-vat.md` (theo họ vật), file gốc PixilUI của mẫu gần nhất. Rồi đọc SVG cả 4 style, viết một câu tả vật làm việc của nó. Thử thay vật: nếu câu đó cũng đúng với một icon đã làm thì đổi ý (nhà bật mái giống thùng rác bật nắp: đã bị bỏ).
-2. Tách hình theo bộ phận thật của vật. **Hình lúc nghỉ phải trùng hình gốc**, nhưng cách dựng bên trong được đổi: nhà tách mái và tường; phong bì tách nắp, mép, thân. Bản tô cho hai mảng chồng mép nhau 0,5 đến 1 đơn vị để không hở chỉ.
-3. Dụng cụ ở `motion/ky/_dung.mjs`: `khoet` (mặt nạ, cho lỗ khoá, trục bánh răng, mũi tên khoét), `mo` (nhiều mảng mờ chung một lớp), `AN` (chi tiết chỉ hiện lúc động: vệt sáng, sóng đập), `spec` (mốc theo ms).
-4. `node --experimental-strip-types scripts/motion-vat/xem.ts <tên,tên> <thư mục>`: dải 12 khung x 4 style, kèm đo hình nghỉ và đo vượt khung. Có thêm ảnh `-24` ở cỡ 24 px. Xem từng khung cạnh dải của 5 icon chuẩn, nói ra chỗ yếu nhất, sửa, xem lại: ít nhất hai lượt cho **mỗi** icon, xem dày 24 khung ở **cả 4 style** (Duo hay lộ sợi hở ở nếp gấp mà Outline không thấy), thêm cỡ 16 và 20 px nền sáng, tối.
-5. Đặt cạnh 5 icon chuẩn (trash, bell, lock, folder, download) trên trang so sánh, cỡ lớn và 24 px. Chưa ngang thì làm lại. Chờ Linh duyệt rồi mới sang lượt sau.
+**Trước khi viết**
+1. Đọc `nhat-ky.md`. Tra `y-tuong.json` (theo tên), `ho-vat.md` (theo họ vật) và keyframe gốc PixilUI của mẫu gần nhất (repo PixilUI Icons công khai, tìm từ https://icons.pixilui.com/icons; chỉ lấy ý và nhịp).
+2. Đọc SVG cả 4 style. Viết một câu tả vật làm việc của nó.
+3. Phép thử thay vật: câu đó có đúng với icon nào trong `nhat-ky.md` không? Có thì đổi ý.
 
-Đã rút ra từ lượt 1 (làm hai lần):
-- Không thêm chi tiết để cho sinh động (sóng trong tim, vệt sáng trên kính): vật tự động là đủ.
-- Vật cứng không co cả khối (bánh răng). Muốn nén thì chỉ co đoạn giữa, giữ nguyên mái, nền, góc bo để nét không dày mỏng (nhà: mái, tường, nền).
-- Bánh răng 8 răng: chỉ quay nửa vòng, tối đa khoảng 13 độ mỗi khung hình (đường S, 450 ms). Đường G ở cùng thời gian lên tới 22,5 độ, đúng nửa răng, nên răng trông như rung tại chỗ. Vật lặp đều (răng, nan, cánh) phải tính số này: dưới một phần ba bước lặp.
-- Lật hay sập thì đoạn đổi chiều phải kéo ít nhất 5 đến 6 khung hình, ngắn hơn trông như nhảy hình.
-- Vật liền khối thì lúc nào cũng liền khối; tách đôi ở giữa động tác trông như hình vỡ.
+**Viết** (`motion/ky/<tên>.mjs`, mẫu gọn nhất: `heart.mjs`, đủ bộ phận nhất: `envelope.mjs`)
 
-Chưa làm: đưa `motion/ky/` vào web, gói npm, Animated SVG và Lottie (mỗi hình cần tên mặt nạ riêng).
+4. Tách theo bộ phận thật của vật. Được dựng lại bên trong, nhưng **hình lúc nghỉ phải trùng hình gốc**; không sửa file trong `icons/`. Hai mảng tô cạnh nhau chồng mép 0,5 đến 1 đơn vị.
+5. Dụng cụ ở `_dung.mjs`: `spec` (mốc theo ms, chữ O G F P S L là đường cong), `net`, `mang`, `mo` (nhiều mảng mờ chung một lớp, không sậm chỗ chồng), `khoet` + `den` (mặt nạ: lỗ khoá, lỗ bánh răng), `AN` (chi tiết chỉ hiện lúc động, hạn chế dùng).
+6. Style nào có nếp gấp hay gốc xoay ở chỗ khác thì đặt bộ phận riêng cho style đó (`napt`, `napd`, `gapd` ở phong bì), không ép dùng chung.
+
+**Rà soát, làm trọn trước khi gửi Linh**
+
+7. `npm run motion:ky -- <tên,tên> <thư mục ảnh>`: phải in "đạt". Lệnh đo ở cả 4 style: hình nghỉ, vượt khung, nhảy hình, rê chuột lại giữa chừng, chạy xong, giảm chuyển động.
+8. Mở **từng ảnh** và nhìn từng khung, cả 4 style: `<tên>.png` (24 khung), `<tên>-24.png` (24 px), `<tên>-nho.png` (16 và 20 px, nền sáng và tối). Tìm: khung như hình vỡ, sợi hở ở chỗ nối, nét dày mỏng bất thường, mảnh lòi ra, động tác không nhận ra ở cỡ nhỏ. Số đo "đạt" không thay được bước này.
+9. Đặt cạnh ảnh của 5 icon chuẩn (trash, bell, lock, folder, download). Nói ra chỗ yếu nhất của **mỗi** icon, sửa, chạy lại bước 7 và 8. Ít nhất hai lượt; sửa một style thì xem lại cả 4.
+10. Đưa lên trang so sánh (`scripts/motion-compare/README.md`), nhãn "Lượt N, chờ duyệt". Ghi `nhat-ky.md`, `docs/HANDOFF.md`, commit, push.
+
+**Báo Linh:** bảng icon và động tác, nói rõ đã kiểm gì ở style nào và chưa kiểm gì. Không nói "đã rà soát" hay "đạt" cho mục chưa làm. Chờ Linh duyệt rồi mới sang lượt sau.
+
+**Chưa kiểm được trong phiên cloud:** cảm giác khi chạy thật, Safari, Firefox.
+**Chưa làm:** nối `motion/ky/` vào web, gói npm, Animated SVG, Lottie. Mỗi hình trên trang cần tên mặt nạ riêng (chữ `ID` trong `ve` là chỗ giữ), và phần tử động có thể nằm trong `mask` hay `g[data-lop]` (`movers` ở `motion-runtime.ts` đã xử lý; `motion-export.ts`, `motion-css.ts`, `motion-lottie.ts` thì chưa).
 
 ## 1. Năm luật gốc
 
@@ -44,7 +52,7 @@ Chưa làm: đưa `motion/ky/` vào web, gói npm, Animated SVG và Lottie (mỗ
 | Bay ra rồi quay lại | Có | **Không.** Thay bằng: lùi lấy đà rồi lao tới và dừng gấp; hoặc nét tự xoá rồi vẽ lại (`d`) |
 | Style | Một (nét) | Bốn: outline, outline-duo, fill, fill-duo |
 | Trạng thái (`data-state`), lặp `data-working` | Có | Chưa làm; chỉ một lượt khi rê chuột |
-| Hình | Vẽ mới | **Không sửa hình gốc.** Chỉ gán bộ phận |
+| Hình | Vẽ mới | **Không sửa hình gốc**, hình lúc nghỉ phải trùng. Được dựng lại bên trong để từng bộ phận động riêng |
 
 **Cách tạo chỗ trong khung.** Hình Healing thường chạm 1 tới 17, chỉ còn khoảng 1 đơn vị mỗi bên. Muốn động tác lớn thì tạo chỗ ngay trong nhịp lấy đà:
 - Nén vật xuống đáy (`sy` 0,8 đến 0,88, gốc ở đáy): thùng rác, ổ khoá, hộp. Nắp hay càng có 2 đơn vị phía trên để bật mở.
@@ -81,19 +89,11 @@ Cùng một ý, cùng thời lượng ở cả bốn style. Chỉ khác cách g�
 2. Outline duo: lớp nền màu (`data-color="color-2"`, `data-stroke="none"`) đi cùng bộ phận nó tô.
 3. Fill và fill-duo có thể gộp nhiều bộ phận vào một khối. Chọn theo thứ tự:
    a. Bộ phận chính vẫn tách được: gán bình thường, chấp nhận mất chi tiết phụ.
-   b. Chi tiết là lỗ khoét (lỗ khoá, mũi tên trong khay): cần mặt nạ. Bộ máy chưa có; ghi vào danh sách chờ, tạm làm theo (a).
+   b. Chi tiết là lỗ khoét (lỗ khoá, mũi tên trong khay, lỗ bánh răng): dùng mặt nạ `khoet`, để lỗ động riêng trên khối đặc.
    c. Chỉ có một khối: cả khối làm phiên bản đơn giản của đúng ý đó (nén rồi bật, nghiêng quanh đúng gốc), không dùng mẫu chung.
 4. Nhìn lại chỗ nối giữa bộ phận động và đứng yên: không hở khe lúc nghỉ, không lòi nét phía sau.
 
-## 5. Quy trình một icon
-
-1. **Tra ý** trong `y-tuong.json` (tên icon > mẫu gần nhất và câu tả). Đây là gợi ý ghép tự động, sai thì bỏ. Sau đó xem họ vật ở `ho-vat.md`.
-2. **Viết câu tả** của icon Healing, theo đúng hình đang có.
-3. **Đếm phần tử** từng style, gán bộ phận (mục 7 bước 1).
-4. **Viết số** theo mục 3: bộ phận chính trước, phản ứng sau.
-5. **Xem 10 khung hình** của cả 4 style. Tự hỏi: có một khoảnh khắc lớn, rõ không? Đọc được ở 24 px không? Có khung nào trông như hình hỏng không? Có giống động tác icon khác không?
-6. **Nói ra chỗ yếu nhất, sửa, xem lại.** Ít nhất hai lượt.
-7. Chạy kiểm tra ở mục 7.
+## 5. Icon ghép
 
 **Icon ghép (vật + dấu)** như `folder-check`, `user-lock`: vật làm động tác ngắn của nó, dấu diễn trên đó, vật phản ứng khi dấu chạm. Không cho hai động tác lớn chạy cùng lúc.
 
@@ -106,22 +106,11 @@ Cùng một ý, cùng thời lượng ở cả bốn style. Chỉ khác cách g�
 
 ## 7. Kỹ thuật trong repo
 
-Bộ máy (`src/lib/motion-core.ts`) có: `tx ty r s sx sy` cho bộ phận và cả icon, `d` (vẽ nét), `op` (chỉ ở cả icon), gốc `vb x y` hoặc `fb x% y%`, `tint`, `styles`, `fit`. **Chưa có:** nghiêng xiên (skew, cần cho thư mục mở, cây trong gió), độ mờ riêng từng bộ phận, mặt nạ. Muốn thêm phải sửa đủ 4 nơi xuất (web, Animated SVG, Lottie, gói npm) và chạy `motion:verify`.
+Bộ máy (`src/lib/motion-core.ts`) có: `tx ty r s sx sy k op d` cho bộ phận và cả icon, `up` (bộ phận mang bộ phận khác, một cấp), gốc `vb x y` hoặc `fb x% y%`, `tint`, `styles`, `fit`, `spin`. Sửa bộ máy thì chạy `motion:verify` (sau `npm run build`).
 
-Các bước lệnh:
-1. Đếm phần tử từng style sau `npm run icons`:
-   `grep -oE '<(path|circle|line|rect|polyline|polygon|ellipse)\b' public/svg/<style>/<tên>.svg | wc -l`
-   rồi xem đường vẽ để biết phần tử thứ i là bộ phận nào. Fill thường gộp nhiều bộ phận vào một path: gán cho bộ phận chính, không tách path (tách path là việc của Linh trong Figma).
-2. Thêm `icon("<tên>", dur, root=..., parts=..., partMap=...)` vào `scripts/motion-springs/gen.py`, nhóm theo chủ đề, một dòng chú thích tiếng Việt mô tả vật động thế nào. Sửa con số `assert len(ICONS) == N`.
-3. `python3 scripts/motion-springs/gen.py` (ghi `motion/<tên>.json` và `motion/keyframes/springs.json`; không sửa tay hai file này).
-4. `npm run icons`, rồi `npm run motion:check`: phải "0 nghi gán sai nhãn". Lệch thì xem lại thứ tự phần tử; style gộp bộ phận thì gán cả path cho một bộ phận.
-5. `npm run motion:sheet -- <tên,tên> --styles outline,fill-duo --out reports/<tên>.png`, mở ảnh xem từng cột: hướng xoay đúng (SVG y hướng xuống, góc dương = xoay theo chiều kim đồng hồ), bộ phận đi theo trễ thấy rõ, khung cuối giống khung đầu, không cắt mép.
-6. `npm run motion:clip -- <tên,tên>`: 0 icon vượt khung.
-7. `npm run build` rồi `npm run motion:verify`: phải in "đạt" (web, Animated SVG, Lottie khớp nhau).
-8. `npm run lint`, `npm run typecheck`, PR nháp nhánh `claude/<chủ đề>`.
+Các lớp khi build: `auto` < `custom` < `inward` < `springs` < `remade` < `vat` (nháp, đè tất cả). `motion/ky/` chưa vào build. Cú pháp bản nháp: `cu-phap.md`. Trước khi commit: `npm run lint`, `npm run typecheck`.
 
-**Thứ tự ưu tiên khi build**
-Build gộp: `auto.json` (tự sinh cả khối) < `custom.json` (số đo Iconly) < `inward.json` (icon chạm mép, chỉ nhấn vào trong) < `springs.json` (làm tay). Icon có mẫu Iconly mức Sát nhất / Trung bình: bám sát nhịp, biên độ, easing của mẫu (quyết định 10/12/2026), file và đường vẽ Iconly không bao giờ vào repo. Icon khác: làm theo nguyên tắc mục 1.
+Không gộp vào `main` (Vercel tự deploy) cho tới khi Linh bảo.
 
 ## 8. Bản quyền
 

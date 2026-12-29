@@ -1,0 +1,42 @@
+# Nhật ký các lượt làm kỹ
+
+Đọc trước mỗi lượt để không lặp ý và không lặp lỗi. Cuối mỗi lượt ghi thêm: icon, ý, ý đã bỏ và lý do, bài học.
+
+## Ý đã dùng
+
+| Icon | Trạng thái | Động tác | Đã bỏ, vì sao |
+|---|---|---|---|
+| `trash` | Chuẩn, Linh duyệt | Thùng nén lấy đà, nắp bật quanh bản lề rồi sập, thùng lún | |
+| `bell` | Chuẩn, Linh duyệt | Đu quanh điểm treo, quả lắc đi trễ và văng xa hơn | |
+| `lock` | Chuẩn, Linh duyệt | Càng bật mở, lỗ khoá xoay 90 độ, sập lại | |
+| `folder` | Chuẩn, Linh duyệt | Mặt trước ngả ra (nghiêng xiên) rồi gập lại | |
+| `download` | Chuẩn, Linh duyệt | Mũi tên co lấy đà rồi rơi, khay lún đỡ | |
+| `house` | Lượt 1, chờ duyệt | Nhún, nhảy khỏi mặt đất, nền chạm trước, mái sụp theo, tường đẩy mái về | Mái bật nghiêng: trùng ý `trash`, giữa chừng như nhà vỡ đôi |
+| `gear` | Lượt 1, chờ duyệt | Vặn ngược một nấc, quay phắt nửa vòng, quá một chút rồi khớp lại, trục siết rồi nhả | Cả bánh co nhỏ: vật cứng không co. Quay bằng đường G: răng rung tại chỗ |
+| `heart` | Lượt 1, chờ duyệt | Bóp vặn lại, một nhịp mạnh, một nhịp nhẹ | Vòng sóng từ giữa ra: chi tiết thừa, mất nhịp đập, ăn mất mép ở bản tô |
+| `envelope` | Lượt 1, chờ duyệt | Nắp lật mở toang rồi sập, phong bì bẹp rồi bật lại | |
+| `magnifier` | Lượt 1, chờ duyệt | Đảo một vòng nhỏ để tìm, dừng gấp, phóng vào nhìn | Lia hai bên: như gạt nước. Vệt sáng trên kính: thừa |
+
+## Bài học
+
+**Ý**
+- Không thêm chi tiết cho sinh động. Vật tự động là đủ; công thức trong `ho-vat.md` thường đã đúng.
+- Vật liền khối thì lúc nào cũng liền khối, trừ khi vật thật mở ra được (nắp, càng khoá).
+
+**Hình**
+- Vật cứng không co cả khối. Muốn nén thì chỉ co đoạn giữa; mái, nền, góc bo giữ nguyên để nét không dày mỏng (`house`).
+- Nét bị co giãn thì độ dày cũng đổi: trục `gear` nảy quá 1,16 là nét thành cục.
+- Chi tiết mờ dần trông bẩn. Cho nó nhập vào nét rồi tắt.
+- Lật nắp: gốc lật đặt đúng chỗ nắp rộng nhất, riêng cho từng style, nếu không góc thân sẽ lòi ra. Mảnh nối phải thu về đúng nếp gấp, nếu không để lại một sợi mảnh (`envelope` Fill Duo).
+- Chỗ nối hai mảng tô chồng nhau có thể lệch 1 đến 2 mức xám trên 255: do làm tròn, không phải lỗi.
+
+**Nhịp**
+- Vật lặp đều (răng, nan, cánh): mỗi khung quay dưới một phần ba bước lặp. Bánh 8 răng: tối đa khoảng 13 độ mỗi khung, tức nửa vòng trong 450 ms bằng đường S.
+- Đoạn lật hay sập kéo ít nhất 5 đến 6 khung hình (khoảng 100 ms), nắp phong bì hiện là 170 ms.
+- Hai vật chạm nhau: vật bị chạm phản ứng đúng lúc chạm.
+
+**Rà soát** (các lần mình đã bỏ sót, Linh phải hỏi lại 4 lần)
+- Bỏ bước tra công thức nên 4 trên 5 ý phải làm lại.
+- Chỉ xem một lượt rồi để nguyên.
+- Xem dày Outline và Fill, xem thưa Duo: lỗi còn sót nằm đúng ở Fill Duo.
+- 12 khung là thưa: nhảy hình và răng rung chỉ lộ khi đo từng khung 60 fps.

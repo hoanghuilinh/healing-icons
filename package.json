@@ -18,6 +18,8 @@
     "search:check": "node --experimental-strip-types scripts/search-check.ts",
     "icons:spell": "node --experimental-strip-types scripts/icons-spell.ts",
     "icons:style-audit": "node --experimental-strip-types scripts/style-audit.ts",
+    "motion:ky": "node --experimental-strip-types --no-warnings scripts/motion-vat/xem.ts",
+    "motion:compare": "node --experimental-strip-types --no-warnings scripts/motion-compare/dung.ts",
     "motion:check": "node --experimental-strip-types scripts/motion-check.ts",
     "motion:verify": "node --experimental-strip-types scripts/motion-verify.ts",
     "packages:build": "node --experimental-strip-types scripts/packages-build.ts",

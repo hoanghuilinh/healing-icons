@@ -1,6 +1,8 @@
-// Xem icon làm kỹ (motion/ky/<tên>.mjs) bằng đúng engine của web: dải 12 khung lớn x 4 style, kèm hai phép đo:
-// hình lúc nghỉ phải trùng hình gốc, và không khung nào ra ngoài 18 x 18.
-//   node --experimental-strip-types scripts/motion-vat/xem.ts <tên,tên> <thư mục ảnh>
+// Xem và kiểm icon làm kỹ (motion/ky/<tên>.mjs) bằng đúng engine của web.
+//   npm run motion:ky -- <tên,tên> <thư mục ảnh>
+// Ảnh: <tên>.png (24 khung x 4 style, mỗi style 2 hàng), <tên>-24.png (12 khung ở 24 px), <tên>-nho.png (16 và 20 px, nền sáng rồi tối).
+// Đo ở cả 4 style: hình nghỉ và khung cuối trùng hình gốc; không ra ngoài 18 x 18; không nhảy hình giữa hai khung;
+// rê chuột lại giữa chừng không giật; chạy xong sạch; đứng yên khi máy giảm chuyển động.
 import nodeModule, { createRequire } from "node:module";
 import { readFileSync } from "node:fs";
 import http from "node:http";
@@ -36,10 +38,10 @@ await Promise.all(names.split(",").map(async (n) => {
   await p.evaluate(async ({ K, goc, STYLES }: { K: { spec: KeyframeSpec; ve: Record<string, string> }; goc: Record<string, string>; STYLES: string[] }) => {
     const { playKeyframes } = await import("/motion-runtime.js" as string) as typeof import("../../src/lib/motion-runtime.ts");
     let id = 0;
-    (window as unknown as { ve: unknown }).ve = (o: { px: number; pad: number; at: number[]; goc?: boolean }) => {
+    (window as unknown as { ve: unknown }).ve = (o: { px: number; pad: number; at: number[]; goc?: boolean; cot?: number }) => {
       document.body.innerHTML = `<style>svg{display:block;overflow:visible;--hi-c2:#2563eb}body{color:#111;background:#fff}.h{display:flex}.o{padding:${o.pad}px;flex:none}${o.pad < 9 ? ".o>svg{background:#f3f3f3}" : ""}</style>`;
       for (const s of STYLES) {
-        const h = document.createElement("div"); h.className = "h"; document.body.append(h);
+        const h = document.createElement("div"); h.className = "h"; if (o.cot) h.style.cssText = `flex-wrap:wrap;width:${o.cot * (o.px + 2 * o.pad)}px`; document.body.append(h);
         for (const u of o.goc ? [-1, ...o.at] : o.at) {
           const c = document.createElement("div"); c.className = "o"; h.append(c);
           c.innerHTML = `<svg width="${o.px}" height="${o.px}" viewBox="0 0 18 18">${u < 0 ? goc[s] : K.ve[s].replaceAll("ID", "k" + id++)}</svg>`;
@@ -52,8 +54,17 @@ await Promise.all(names.split(",").map(async (n) => {
       }
     };
   }, { K: { spec: K.spec, ve: K.ve }, goc, STYLES });
-  await p.evaluate("ve({px:95,pad:3,at:[0,.08,.16,.25,.34,.42,.5,.58,.65,.72,.82,1]})");
+  await p.setViewportSize({ width: 1212, height: 808 });
+  await p.evaluate("ve({px:95,pad:3,cot:12,at:Array.from({length:24},(_,i)=>i/23)})");
   await p.screenshot({ path: `${out}/${n}.png` });
+  const nho: Buffer[] = [];
+  await p.setViewportSize({ width: 12 * 26, height: 4 * 26 });
+  for (const [px, toi] of [[16, 0], [16, 1], [20, 0], [20, 1]]) {
+    await p.evaluate(`ve({px:${px},pad:${(26 - px) / 2},at:[0,.08,.16,.25,.34,.42,.5,.58,.65,.72,.82,1]});document.head.innerHTML='${toi ? "<style>body{background:#0a0a0a!important;color:#fafafa!important}.o>svg{background:none!important}</style>" : ""}'`);
+    nho.push(await p.screenshot());
+  }
+  await sharp({ create: { width: 624, height: 208, channels: 3, background: "#fff" } }).composite(nho.map((input, i) => ({ input, left: (i % 2) * 312, top: i > 1 ? 104 : 0 }))).png().toBuffer().then((f: Buffer) => sharp(f).resize({ width: 1248, kernel: "nearest" }).png().toFile(`${out}/${n}-nho.png`));
+  await p.evaluate("document.head.innerHTML=''");
   // Cỡ thật 24 px, phóng to 2 lần để đọc: động tác phải nhận ra được ở cỡ này
   await p.setViewportSize({ width: 12 * 30, height: 4 * 30 });
   await p.evaluate("ve({px:24,pad:3,at:[0,.08,.16,.25,.34,.42,.5,.58,.65,.72,.82,1]})");
@@ -69,6 +80,24 @@ await Promise.all(names.split(",").map(async (n) => {
     for (let i = 2; i < N + 2; i++) { let q = 0; for (let y = 0; y < w; y++) for (let x = 0; x < w; x++) if (x < pad || y < pad || x >= pad + px || y >= pad + px) q += at(i * w + x, j * w + y) / 255; if (q > ink) { ink = q; k = i - 1; } }
     if (ink > 1.5) { bad++; console.log(`${n} ${s}: vượt khung ở ${Math.round((k / N) * K.spec.dur)} ms (mực ${ink.toFixed(1)})`); }
   });
+  // Chạy lại giữa chừng, chạy xong, giảm chuyển động
+  const chay = async (giam: boolean) => p.evaluate(async ({ K, STYLES, giam }: { K: { spec: KeyframeSpec; ve: Record<string, string> }; STYLES: string[]; giam: boolean }) => {
+    const { playKeyframes } = await import("/motion-runtime.js" as string) as typeof import("../../src/lib/motion-runtime.ts");
+    document.body.innerHTML = STYLES.map((s) => `<svg width="180" height="180" viewBox="0 0 18 18">${K.ve[s].replaceAll("ID", "r" + s)}</svg>`).join("");
+    const vs = Array.from(document.querySelectorAll("svg")), an = (v: Element) => v.getAnimations({ subtree: true });
+    const dang = (v: Element) => Array.from(v.querySelectorAll("[data-part]")).flatMap((e) => { const m = new DOMMatrix(getComputedStyle(e).transform); return [m.a, m.b, m.c, m.d, m.e, m.f]; });
+    vs.forEach((v) => playKeyframes(v, K.spec));
+    if (giam) return vs.some((v) => an(v).length) ? ["vẫn chạy khi máy giảm chuyển động"] : [];
+    await new Promise((r) => setTimeout(r, K.spec.dur * 0.45));
+    const loi: string[] = [];
+    vs.forEach((v, i) => { const a = dang(v); playKeyframes(v, K.spec); an(v).forEach((x) => { x.pause(); x.currentTime = 0; }); const b = dang(v); if (a.some((x, k) => Math.abs(x - b[k]) > 0.05)) loi.push(`${STYLES[i]}: giật khi rê chuột lại`); an(v).forEach((x) => x.play()); });
+    await new Promise((r) => setTimeout(r, K.spec.dur + 300));
+    vs.forEach((v, i) => { if (an(v).length || Array.from(v.querySelectorAll("[data-part]")).some((e) => getComputedStyle(e).transform !== "none")) loi.push(`${STYLES[i]}: chạy xong chưa về hình nghỉ`); });
+    return loi;
+  }, { K: { spec: K.spec, ve: K.ve }, STYLES, giam });
+  const loi = await chay(false);
+  await p.emulateMedia({ reducedMotion: "reduce" });
+  for (const x of [...loi, ...await chay(true)]) { bad++; console.log(`${n} ${x}`); }
   await p.close();
 }));
 await b.close(); srv.close();

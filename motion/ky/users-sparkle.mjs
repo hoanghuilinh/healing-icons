@@ -5,10 +5,10 @@ const XOAY = "170O -15, 200G -15, 400S 97, 640G 88, 780G 90", DX = "290G 0, 450S
 export default {
   y: "Đốm sáng thu nhỏ xoay ngược rồi bùng lên xoay một phần tư vòng, người trước giật mình bật ngửa, người sau nhổm đầu trễ hơn, ánh sáng dịu thì cả hai về chỗ",
   spec: spec(860, {
-    dom: { o: "14 13.75", deu: 90, s: "170O .5, 200G .5, 300S .62, 450O 1.18, 490G 1.16, 640G .94, 780G 1", r: XOAY, tx: DX, ty: DY },
+    dom: { o: "14 13.75", deu: 90, s: "170O .5, 200G .5, 290S .7, 420S 1.18, 490G 1.16, 640G .94, 780G 1", r: XOAY, tx: DX, ty: DY },
     // Lỗ quanh đốm ở bản tô: đi theo đốm nhưng thu ít hơn, để lúc đốm nhỏ khe vẫn đủ rộng.
-    khe: { o: "14 13.75", deu: 90, s: "170O .72, 200G .72, 300S .78, 450O 1.18, 490G 1.16, 640G .94, 780G 1", r: XOAY, tx: DX, ty: DY },
-    truoc: { o: "7 16", tx: "255G 0, 420O -.7, 490G -.7, 660G .12, 790G 0", r: "255G 0, 420O -6, 490G -6, 660G 1, 790G 0" },
+    khe: { o: "14 13.75", deu: 90, s: "170O .72, 200G .72, 290S .82, 420S 1.18, 490G 1.16, 640G .94, 780G 1", r: XOAY, tx: DX, ty: DY },
+    truoc: { o: "7 16", tx: "262G 0, 420S -.7, 490G -.7, 660G .12, 790G 0", r: "262G 0, 420S -6, 490G -6, 660G 1, 790G 0" },
     vai: { o: "7 16", up: "truoc", sy: "270G 1, 435O 1.05, 490G 1.05, 660G .985, 790G 1" },
     dau1: { o: "7 4.75", up: "truoc", ty: "270G 0, 435O -.9, 490G -.9, 660G .1, 790G 0" },
     dau2: { o: "12 4.75", tx: "340G 0, 500O -.8, 510G -.8, 680G .1, 830G 0", ty: "340G 0, 500O -1.2, 540G -1.2, 720G .15, 840G 0" },

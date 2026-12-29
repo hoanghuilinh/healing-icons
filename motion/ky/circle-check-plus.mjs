@@ -11,9 +11,9 @@ export default {
   y: "Dấu cộng vặn ngược lấy đà, xoay bật một phần tư vòng hích vòng tròn lăn lùi lên góc trái, nét tích nảy theo trễ một nhịp rồi tất cả lăn về",
   spec: spec(860, {
     cong: { o: "14.75 14.25", deu: 90, r: "140O -24, 170G -24, 390S 95, 440G 97, 550G 88.5, 690G 90", s: "140O .86, 170G .86, 290S 1.18, 370G 1.04, 440G 1.04, 570G .97, 710G 1", tx: "140O -.1, 170G -.1, 270G -.55, 440G -.5, 570G -.2, 710G -.1, 854L -.1, 859L 0", ty: "140O .3, 170G .3, 270G -.1, 390G -.5, 440G -.5, 570G .1, 710G 0" },
-    vong: { o: "9 9", tx: "200G 0, 380O -.92, 440G -.92, 600G .1, 740G 0", ty: "200G 0, 380O -.92, 440G -.92, 600G .1, 740G 0" },
+    vong: { o: "9 9", tx: "216G 0, 388O -.92, 440G -.92, 600G .1, 740G 0", ty: "216G 0, 388O -.92, 440G -.92, 600G .1, 740G 0" },
     // Vòng tròn lăn thì chỉ nét tích cho thấy, nên nét tích xoay quanh tâm vòng, trễ hơn vòng một nhịp.
-    tich: { o: "9 9", up: "vong", r: "235G 0, 425O -15, 470G -15, 640G 2.5, 780G 0" },
+    tich: { o: "9 9", up: "vong", r: "250G 0, 430O -15, 470G -15, 640G 2.5, 780G 0" },
   }, { tron: true }),
   ve: {
     outline: net("vong", VONG) + net("tich", TICH) + net("cong", CONG, 2),

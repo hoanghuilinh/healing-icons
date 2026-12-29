@@ -29,6 +29,22 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 | `eye-slash` | Vạch rút lên, chém xuống, mắt sụp rồi mở |
 | `filter` | Miệng phễu há, chỗ phình chạy xuống vòi |
 | `sliders` | Hai núm trượt qua mặt nhau rồi về, thanh giật theo |
+| `envelope-open` | Lá thư vọt lên khỏi miệng phong bì, dừng, tụt vào, phong bì lún |
+| `paperclip` | Ngả nhẹ, xỏ chéo xuống giấy, lưỡi trong tới trễ, nẩy |
+| `inbox` | Khay rướn đón, miệng võng, lún, bật lại |
+| `cart-shopping` | Xe lùi, lao tới, phanh gấp chổng đuôi quanh bánh trước |
+| `bag-shopping` | Quai giật lên trước, túi theo sau, đu một vòng rồi đặt xuống |
+| `credit-card` | Thẻ quẹt theo cung xuống trái, vạch số trượt theo quán tính |
+| `wallet` | Khuy bật, hai tấm ví há miệng quanh nếp gấp trái rồi khép phập |
+| `gift` | Nắp nảy lên làm nơ rạp, sập xuống thì nơ bung |
+| `circle-check`, `-xmark`, `-plus` | Tích quất ra rồi vòng nở; hai nhát chém, vòng giật từng nhát; cộng xoay bật, vòng nở |
+| `circle-info` | Chấm chữ i nảy lên rơi xuống, chữ cúi chào |
+| `triangle-warning` | Biển tựa góc đáy ngả sang phải rồi sập, dấu than gõ |
+| `check`, `xmark`, `plus` | Vung đuôi tích; hai nét chém, nét sau đập nét trước; xoay nửa vòng |
+| `upload`, `refresh` | Nén trong khay rồi phóng, khay giật theo; hai mũi tên đuổi nhau trọn vòng |
+| `arrow-*` thẳng, `share-right` | Nén như cung, đầu phóng trước, đuôi đuổi; mũi tên vọt khỏi miệng khay, khay giật lùi |
+| `media-play`, `media-pause` | Mũi nhọn lao trước, cạnh sau dồn theo; hai phím nhấn lần lượt |
+| `volume-up`, `microphone`, `music` | Loa giật, sóng bung; mic nhún trong giá võng; hai đầu nốt gõ lệch pha |
 
 ## Bài học
 - Đo cả khe hở giữa hai phần lúc lấy đà, không chỉ lúc đỉnh: khe dưới 1 đơn vị là dính ở 16 px (`msgs`, `msg-writing`).

@@ -5,7 +5,7 @@ const KHOI = "M15.1 7.478L5.608 2.222C5.055 1.916 4.402 1.925 3.859 2.245C3.321 
 export default {
   y: "Tam giác lùi lại co mình lấy đà, mũi nhọn lao tới trước kéo thân dài ra, cạnh sau đuổi kịp và dồn vào khi phanh gấp",
   spec: spec(800, {
-    tam: { o: "3 9", tx: "170S -2.1, 230F -1.8, 320L -.7, 440O 1.2, 700G 0", sx: "170S .89, 320F 1.18, 440O .93, 700G 1", sy: "170S 1.04, 320F .92, 440O 1.03, 700G 1" },
+    tam: { o: "3 9", tx: "170S -2.1, 230F -1.8, 320L -.7, 365L -.2, 485O 1.2, 720G 0", sx: "170S .89, 320F 1.18, 365L 1.14, 485O .93, 720G 1", sy: "170S 1.04, 320F .92, 365L .94, 485O 1.03, 720G 1" },
   }),
   ve: {
     outline: net("tam", TAM),

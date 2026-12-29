@@ -20,13 +20,13 @@ Làm hàng loạt cả bộ đã thử và Linh thấy không đạt. Lớp `mot
 
 **Viết** (`motion/ky/<tên>.mjs`, mẫu gọn nhất: `heart.mjs`, đủ bộ phận nhất: `envelope.mjs`)
 
-4. Tách theo bộ phận thật của vật. Được dựng lại bên trong, nhưng **hình lúc nghỉ phải trùng hình gốc**; không sửa file trong `icons/`. Hai mảng tô cạnh nhau chồng mép 0,5 đến 1 đơn vị.
+4. Tách theo bộ phận thật của vật. Được dựng lại bên trong, nhưng **hình lúc nghỉ phải trùng hình gốc**; không sửa file trong `icons/`. Hai mảng tô cạnh nhau chồng ít nhất 2 đơn vị, phần chồng lùi vào 1 đơn vị so với cạnh ngoài.
 5. Dụng cụ ở `_dung.mjs`: `spec` (mốc theo ms, chữ O G F P S L là đường cong), `net`, `mang`, `mo` (nhiều mảng mờ chung một lớp, không sậm chỗ chồng), `khoet` + `den` (mặt nạ: lỗ khoá, lỗ bánh răng), `AN` (chi tiết chỉ hiện lúc động, hạn chế dùng).
 6. Style nào có nếp gấp hay gốc xoay ở chỗ khác thì đặt bộ phận riêng cho style đó (`napt`, `napd`, `gapd` ở phong bì), không ép dùng chung.
 
 **Rà soát, làm trọn trước khi gửi Linh**
 
-7. `npm run motion:ky -- <tên,tên> <thư mục ảnh>`: phải in "đạt". Lệnh đo ở cả 4 style: hình nghỉ, vượt khung, nhảy hình, rê chuột lại giữa chừng, chạy xong, giảm chuyển động.
+7. `npm run motion:ky -- <tên,tên> <thư mục ảnh>`: phải in "đạt". Lệnh đo ở cả 4 style: hình nghỉ, vượt khung, nhảy hình, sọc hở ở chỗ nối, rê chuột lại giữa chừng, chạy xong, giảm chuyển động.
 8. Mở **từng ảnh** và nhìn từng khung, cả 4 style: `<tên>.png` (24 khung), `<tên>-24.png` (24 px), `<tên>-nho.png` (16 và 20 px, nền sáng và tối). Tìm: khung như hình vỡ, sợi hở ở chỗ nối, nét dày mỏng bất thường, mảnh lòi ra, động tác không nhận ra ở cỡ nhỏ. Số đo "đạt" không thay được bước này.
 9. Đối chiếu từng dòng [doi-chieu.md](doi-chieu.md) (luật của PixilUI) với số của từng icon. Đặt cạnh ảnh của 5 icon chuẩn (trash, bell, lock, folder, download). Nói ra chỗ yếu nhất của **mỗi** icon, sửa, chạy lại bước 7 và 8. Ít nhất hai lượt; sửa một style thì xem lại cả 4.
 10. Đưa lên trang so sánh (`scripts/motion-compare/README.md`), nhãn "Lượt N, chờ duyệt". Ghi `nhat-ky.md`, `docs/HANDOFF.md`, commit, push.

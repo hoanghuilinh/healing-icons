@@ -2,7 +2,7 @@
 //   npm run motion:ky -- <tên,tên> <thư mục ảnh>
 // Ảnh: <tên>.png (24 khung x 4 style, mỗi style 2 hàng), <tên>-24.png (12 khung ở 24 px), <tên>-nho.png (16 và 20 px, nền sáng rồi tối).
 // Đo ở cả 4 style: hình nghỉ và khung cuối trùng hình gốc; không ra ngoài 18 x 18; không nhảy hình giữa hai khung;
-// rê chuột lại giữa chừng không giật; chạy xong sạch; đứng yên khi máy giảm chuyển động.
+// không hở sọc ở chỗ nối hai mảng (cỡ 16, 20, 24 px); rê chuột lại giữa chừng không giật; chạy xong sạch; đứng yên khi máy giảm chuyển động.
 import nodeModule, { createRequire } from "node:module";
 import { readFileSync } from "node:fs";
 import http from "node:http";
@@ -99,6 +99,37 @@ await Promise.all(names.split(",").map(async (n) => {
   await p.emulateMedia({ reducedMotion: "reduce" });
   for (const x of [...loi, ...await chay(true)]) { bad++; console.log(`${n} ${x}`); }
   await p.close();
+  // Sọc hở: so hình ở màn hình thường với chính nó vẽ nét gấp 8 lần, chỉ xét điểm nằm hẳn trong vùng đồng màu.
+  // Vài khung giữa lúc lật thì mắt không thấy, nên chỉ báo khi lệch trên 18/255 và kéo dài từ 6 khung (trong 30) trở lên.
+  const Z = 8, F = 30, O = 28, CO = [16, 20, 24];
+  const [thuong, net] = await Promise.all([1, Z].map(async (dpr) => {
+    const c = await b.newContext({ viewport: { width: F * O, height: 12 * O }, deviceScaleFactor: dpr }), q = await c.newPage();
+    await q.goto(`http://localhost:${(srv.address() as { port: number }).port}/`);
+    await q.evaluate(async ({ K, STYLES, CO, F, O }: { K: { spec: KeyframeSpec; ve: Record<string, string> }; STYLES: string[]; CO: number[]; F: number; O: number }) => {
+      const { playKeyframes } = await import("/motion-runtime.js" as string) as typeof import("../../src/lib/motion-runtime.ts");
+      document.body.innerHTML = "<style>div{position:absolute}svg{display:block;color:#000;--hi-c2:#000}</style>" + STYLES.flatMap((s) => CO.map((px) => [s, px] as const)).map(([s, px], j) => Array.from({ length: F }, (_, i) => `<div style="left:${i * O + 2}px;top:${j * O + 2}px"><svg data-i="${i}" width="${px}" height="${px}" viewBox="0 0 18 18">${K.ve[s].replaceAll("ID", `s${j}_${i}`)}</svg></div>`).join("")).join("");
+      document.querySelectorAll("svg").forEach((v) => { const i = +v.dataset.i!; if (!i) return; playKeyframes(v, K.spec); for (const a of v.getAnimations({ subtree: true })) { a.pause(); a.currentTime = Math.min((K.spec.dur * i) / (F - 1), K.spec.dur - 0.5); } });
+    }, { K: { spec: K.spec, ve: K.ve }, STYLES, CO, F, O });
+    const r = await sharp(await q.screenshot()).greyscale().raw().toBuffer({ resolveWithObject: true });
+    await c.close();
+    return r as { data: Buffer; info: { width: number; height: number } };
+  }));
+  const W = thuong.info.width, that = new Float32Array(W * thuong.info.height);
+  for (let i = 0; i < net.data.length; i++) that[Math.floor(i / net.info.width / Z) * W + Math.floor((i % net.info.width) / Z)] += net.data[i] / (Z * Z);
+  for (let j = 0; j < 12; j++) {
+    let nang = 0, khung = 0;
+    for (let i = 0; i < F; i++) {
+      let m = 0;
+      for (let y = j * O + 1; y < j * O + O - 1; y++) for (let x = i * O + 1; x < i * O + O - 1; x++) {
+        let lo = 255, hi = 0;
+        for (const k of [-W - 1, -W, -W + 1, -1, 0, 1, W - 1, W, W + 1]) { const v = that[y * W + x + k]; lo = Math.min(lo, v); hi = Math.max(hi, v); }
+        if (hi - lo <= 3 && lo < 250) m = Math.max(m, Math.abs(thuong.data[y * W + x] - that[y * W + x]));
+      }
+      if (m > 18) khung++;
+      nang = Math.max(nang, m);
+    }
+    if (khung >= 6) { bad++; console.log(`${n} ${STYLES[Math.floor(j / 3)]} ${CO[j % 3]}px: hở sọc ở chỗ nối, lệch ${nang.toFixed(0)}/255, ${khung}/${F} khung`); }
+  }
 }));
 await b.close(); srv.close();
 console.log(bad ? `${bad} lỗi` : "đạt");

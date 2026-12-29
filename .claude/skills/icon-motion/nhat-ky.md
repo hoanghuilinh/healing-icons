@@ -28,7 +28,9 @@
 - Nét bị co giãn thì độ dày cũng đổi: trục `gear` nảy quá 1,16 là nét thành cục.
 - Chi tiết mờ dần trông bẩn. Cho nó nhập vào nét rồi tắt.
 - Lật nắp: gốc lật đặt đúng chỗ nắp rộng nhất, riêng cho từng style, nếu không góc thân sẽ lòi ra. Mảnh nối phải thu về đúng nếp gấp, nếu không để lại một sợi mảnh (`envelope` Fill Duo).
-- Chỗ nối hai mảng tô chồng nhau có thể lệch 1 đến 2 mức xám trên 255: do làm tròn, không phải lỗi.
+- Hai mảng tô nối nhau phải chồng ít nhất 2 đơn vị, phần chồng lùi vào 1 đơn vị so với cạnh ngoài. Chồng 0,6 thì hở sọc mờ ở 16 đến 24 px trên màn hình thường (`house`, lệch 37/255); không lùi vào thì cạnh ngoài có khấc. Nhìn cỡ lớn không thấy lỗi này, `motion:ky` đã tự đo.
+- Miệng vật mở ra (phong bì Fill) cần một lớp lót riêng (`AN` + `op`), đừng kéo giãn nắp để lấp.
+- Track `s` lúc nghỉ là 1, `op` lúc nghỉ là 0: chi tiết không bắt đầu ở mức đó thì phải ghi mốc `0L`.
 
 **Nhịp**
 - Vật lặp đều (răng, nan, cánh): mỗi khung quay dưới một phần ba bước lặp. Bánh 8 răng: tối đa 15 độ mỗi khung, tức trọn vòng trong 680 ms bằng đường S.

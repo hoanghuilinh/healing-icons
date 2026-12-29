@@ -22,7 +22,8 @@ Trạng thái: giao (agent đang làm) > viết > soát > sửa > xong. Quy trì
 | 3/6 | feather-2-plus, feather-2-sparkle, feather-plus, message-check, message-clock | giao | |
 | 3/11 | pen-draw-sparkle, pen-plus, pen-sparkle, task-search, hexagon-sparkle | xong | pen-draw-sparkle bút xoay 42 độ; pen-sparkle đốm nhỏ phóng 1,25 đến 1,45 |
 | 3/12 | arrow-bold-right-sparkle, arrow-rotate-anticlockwise-check, arrow-rotate-anticlockwise-slash, arrow-rotate-anticlockwise-xmark, arrow-rotate-clockwise-plus | giao | |
-| 3/7 | message-heart, message-lock, message-pen, message-plus, message-sparkle | giao | |
+| 3/7 | message-heart, message-lock, message-pen, message-plus, message-sparkle | viết, điều phối đã xem, chờ soát | thân nhập `lacThan`, `bongBong` từ message-check.mjs (nhóm 6, đang làm); message-pen viết số thân riêng |
+| 3/8 | message-star, message-user, msg-check, msg-clock, msg-heart | giao | |
 
 ## Báo phiên 1
 - `user-minus` ghép dấu trừ từ hai nửa nét chồng nhau như lỗi vừa sửa ở `magnifier-minus` (giữa nét đậm hơn hai đầu ngay lúc nghỉ ở 16 px). Chưa đo, phiên 1 nên kiểm.

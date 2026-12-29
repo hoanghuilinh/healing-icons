@@ -7,7 +7,7 @@ const val = (n) => $(`input[name=${n}]:checked`).value;
 const PER = 24, REST = 1100;
 const CHUAN = ["trash", "bell", "lock", "folder", "download", "house", "gear", "heart", "envelope", "magnifier"]; // Linh đã duyệt
 const LUOT = [[], ["user", "calendar", "camera", "cloud", "star"]]; // làm kỹ, mỗi lượt 5 icon
-const KY = [...CHUAN, ...LUOT.flat()];
+const KY = [...LUOT.flat(), ...CHUAN]; // lượt chờ duyệt đứng đầu
 let dem = 0; // tên riêng cho mặt nạ của từng hình trên trang
 let all = [], list = [], shown = 0, turn = 0, busy = false;
 const packs = new Map();

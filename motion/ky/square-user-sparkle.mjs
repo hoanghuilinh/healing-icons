@@ -9,8 +9,8 @@ export default {
   y: "Đốm sáng làm đầu người thu nhỏ xoay ngược lấy đà, bùng to xoay một phần tư vòng, hai vai bị ép hụp xuống, khung vuông nảy lên rồi tất cả lắng về",
   spec: spec(DUR, {
     dom: { o: "9 7.729", up: "o", deu: 90, r: "165O -20, 195L -20, 430S 97, 590G 88.5, 740G 90", s: `165O .5, 195L .5, ${T}F 1, 425O 1.2, 470L 1.2, 635G .94, 780G 1`, ty: `165O .5, 195L .5, ${T}F 0, 425O .05, 470L .05, 640G 0` },
-    than: { o: "9 15", up: "o", ty: `${T}L 0, 445O .95, 485L .95, 665G -.2, 800G 0` },
-    o: { o: "9 9", ty: `${T}L 0, 440O -1.3, 480L -1.3, 650F .25, 790O 0` },
+    than: { o: "9 15", up: "o", ty: `${T}L 0, 445O .75, 485L .75, 665G -.17, 800G 0` },
+    o: { o: "9 9", ty: `${T}L 0, 440O -1.3, 480L -1.3, 650G .2, 790G 0` },
   }, { tron: true }),
   ve: {
     outline: nguoi(2) + net("o", o(6.25)) + mang("dom", DOM, 2),

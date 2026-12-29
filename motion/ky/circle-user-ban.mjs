@@ -8,6 +8,8 @@ const N1 = "M15.7898 6.4526C15.4231 5.4757 14.8537 4.6007 14.1265 3.8735", N2 = 
 // Nửa trên lấn qua đường chém 0,5 (khuất dưới vạch), nửa dưới lấn ngược lên 1,3, nên lúc liền không hở sọc.
 const CAT1 = den("tren", "M58.7 -40V58.7H-40z"), CAT2 = den("duoi", "M56.1 -40H-40V56.1z");
 const KHE = '<path data-part="vach" fill="none" stroke="#000" stroke-width="3.75" d="M17.7651 0.7651L0.7651 17.7651"/>', HO = den("ho", "M61.182 -40H-40V61.182z");
+// Mũi nhọn của mảng nhạt thò ra sau đầu nét vai lúc vai bị kéo đi: cắt sát đầu nét.
+const MUI = den("ho", "M5 11.5H9.35L8.95 12.9V15H5z");
 const hai = (tren, duoi, k = "") => khoet(CAT1, tren, "t" + k) + khoet(CAT2 + KHE + HO, duoi, "d" + k);
 // Nửa vành trên lấy đúng nét web đang vẽ (cung nửa vòng làm tròn số nên lệch 0,05 so với vành tròn đều).
 const VANH = "M1 9.0005C1 4.5823 4.5817 1.0005 9 1.0005C13.4183 1.0005 17 4.5823 17 9.0005C17 13.4187 13.4183 17.0005 9 17.0005C4.5817 17.0005 1 13.4187 1 9.0005ZM9 2.5005C5.4102 2.5005 2.5 5.4107 2.5 9.0005C2.5 12.5903 5.4102 15.5005 9 15.5005C12.5898 15.5005 15.5 12.5903 15.5 9.0005C15.5 5.4107 12.5898 2.5005 9 2.5005Z", VANH1 = "M4.404 13.596a6.5 6.5 0 0 1 9.192-9.192l1.06-1.06A8 8 0 0 0 3.343 14.657z";
@@ -32,7 +34,7 @@ export default {
     const to = (r, c, t) => hai(mang("dau1", DAUT, c), mang("dau2", DAUT, c) + khoet(ngoai(r, "duoi"), mang("than", t, c), "v"), "p");
     return {
       outline: vien(2),
-      "outline-duo": mo(0.3, hai(khoet(den("dau1", DAU), mang("tren", dia(7.25), 2), "e"), khoet(den("dau2", DAU) + den("than", THAN), mang("duoi", dia(7.25), 2), "f"))) + vien(1),
+      "outline-duo": mo(0.3, hai(khoet(den("dau1", DAU), mang("tren", dia(7.25), 2), "e"), khoet(den("dau2", DAU) + den("than", THAN) + MUI, mang("duoi", dia(7.25), 2), "f"))) + vien(1),
       fill: to(7.9, 2, THANT) + mang("tren", VANH1) + khoet(CAT2 + KHE + HO, mang("duoi", VANH, 1, 'fill-rule="evenodd"'), "g") + net("vach", VACH, 2),
       "fill-duo": mo(0.4, hai(mang("tren", dia(8), 2), mang("duoi", dia(8), 2))) + to(8, 1, THAND) + net("vach", VACH),
     };

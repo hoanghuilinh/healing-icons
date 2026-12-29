@@ -26,9 +26,9 @@ Trạng thái: giao (agent đang làm) > viết > soát > sửa > xong. Quy trì
 | 3/8 | message-star, message-user, msg-check, msg-clock, msg-heart | xong | msg-heart khe 0,97; sáu icon msg sau: dấu không phải đĩa r 4 thì truyền `giu` riêng (hình dấu thêm viền 2,9) cho `bongTron` |
 | 3/15 | circle-check-plus, circle-copy-plus, circle-dashed-check, circle-dashed-xmark, circle-info-sparkle | xong | circle-copy-plus dấu cộng tới đích ở 66%; vòng đứt chung (`vongDut`, `DUT`, bước 45 độ) ở circle-dashed-check.mjs |
 | 3/13 | arrow-rotate-clockwise-slash, cloud-refresh, refresh-anticlockwise-slash, refresh-clockwise-slash, reuse-plus | xong | reuse-plus mũi tên chạy nửa vòng khung vì hình đối xứng, dữ liệu dài; cloud-refresh mũi tên thu 0,88 lúc quay vì sát đáy |
-| 3/9 | msg-lock, msg-pen, msg-plus, msg-sparkle, msg-star | giao | |
+| 3/9 | msg-lock, msg-pen, msg-plus, msg-sparkle, msg-star | viết, điều phối đã xem, đang soát | msg-lock, msg-star khe có lúc 0,73 đến 0,8; nền Outline Duo dùng bản khoét sẵn thay cho `giu` |
 | 3/10 | msg-user, paper-plane-4-clock, paper-plane-4-link, paperclip-minus, paperclip-plus | giao | |
-| 3/14 | shuffle-sparkle, square-dashed-download, square-dashed-upload, window-download, window-refresh | viết, điều phối đã xem, chờ soát | bốn icon mới một lượt sửa; khung bốn góc chung (`khungBon`) ở square-dashed-download.mjs, cửa sổ chung (`cuaSo`) ở window-download.mjs |
+| 3/14 | shuffle-sparkle, square-dashed-download, square-dashed-upload, window-download, window-refresh | viết, điều phối đã xem, đang soát | bốn icon mới một lượt sửa; khung bốn góc chung (`khungBon`) ở square-dashed-download.mjs, cửa sổ chung (`cuaSo`) ở window-download.mjs |
 | 3/16 | clone-plus, clone-xmark, copies-plus, duplicate-plus, eye-2-slash | giao | |
 
 Còn lại của đợt 3 chưa giao: 17, 18, 19, 20 (ý ở `y-dot-3.md`). Sau đó đợt 5, 7...

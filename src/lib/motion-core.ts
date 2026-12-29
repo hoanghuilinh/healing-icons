@@ -31,6 +31,8 @@ export type KeyframeSpec = {
   else?: KeyframeSpec;
   /** Icon xoay trọn vòng để báo đang tải (loader): khi lặp thì quay đều, không nghỉ giữa hai lượt (22/12/2026). Một lượt (hover, click) vẫn theo easing của track. */
   spin?: boolean;
+  /** Hình được ghép từ nhiều mảnh hoặc đổi bộ phận giữa chừng (mắt nhắm, trang sách, sóng cờ): nối dáng ngang chừng sẽ rách hoặc nhoè, nên rê chuột lại lúc đang chạy thì để chạy nốt lượt đó. */
+  tron?: boolean;
 };
 
 /** Nghỉ giữa hai lượt khi chạy lặp (ms). */

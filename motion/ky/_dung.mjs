@@ -8,10 +8,10 @@ export const track = (key, s, dur) => {
   if (p.at(-1)[0] < dur) p.push([dur, p.at(-1)[1], "L"]);
   return p.map(([t, v], i) => [t, v, i < p.length - 1 ? CONG[p[i + 1][2]] : null]);
 };
-/** bp: { tên: { o: "x y", up?: "tên", r: "...", sy: "..." } }; root viết như một bộ phận. */
-export const spec = (dur, { root, ...bp }) => {
+/** bp: { tên: { o: "x y", up?: "tên", r: "...", sy: "..." } }; root viết như một bộ phận. them: { tron: true } khi hình ghép từ nhiều mảnh hay đổi bộ phận giữa chừng (rê chuột lại thì chạy nốt lượt). */
+export const spec = (dur, { root, ...bp }, them = {}) => {
   const f = ({ o, up, deu, ...k }) => ({ o: `vb ${o}`, ...(deu ? { deu: `${deu}` } : {}), ...(up ? { up } : {}), ...Object.fromEntries(Object.entries(k).map(([a, s]) => [a, track(a, s, dur)])) });
-  return { dur, kind: "ky", ...(root ? { root: f(root) } : {}), parts: Object.fromEntries(Object.entries(bp).map(([n, p]) => [n, f(p)])) };
+  return { dur, kind: "ky", ...them, ...(root ? { root: f(root) } : {}), parts: Object.fromEntries(Object.entries(bp).map(([n, p]) => [n, f(p)])) };
 };
 const NET = 'fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"';
 const m2 = (c) => (c === 2 ? 'data-color="color-2" ' : "");

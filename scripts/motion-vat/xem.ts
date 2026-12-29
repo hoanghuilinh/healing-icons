@@ -98,7 +98,7 @@ await Promise.all(names.split(",").map(async (n) => {
     document.querySelectorAll("svg").forEach((v) => {
       const an = () => v.getAnimations({ subtree: true });
       playKeyframes(v, K.spec); an().forEach((x) => (x.currentTime = LAI[+v.dataset.a!] * K.spec.dur));
-      playKeyframes(v, K.spec); an().forEach((x) => { x.pause(); x.currentTime = SAU[+v.dataset.c!]; });
+      playKeyframes(v, K.spec); an().forEach((x) => { x.pause(); x.currentTime = (K.spec.tron ? LAI[+v.dataset.a!] * K.spec.dur : 0) + SAU[+v.dataset.c!]; });
     });
   }, { K: { spec: K.spec, ve: K.ve }, STYLES, LAI, SAU, OL, LE });
   const lai = await p.screenshot({ path: `${out}/${n}-lai.png` });
@@ -120,7 +120,7 @@ await Promise.all(names.split(",").map(async (n) => {
     if (giam) return vs.some((v) => an(v).length) ? ["vẫn chạy khi máy giảm chuyển động"] : [];
     await new Promise((r) => setTimeout(r, K.spec.dur * 0.45));
     const loi: string[] = [];
-    vs.forEach((v, i) => { const a = dang(v); playKeyframes(v, K.spec); an(v).forEach((x) => { x.pause(); x.currentTime = 0; }); const b = dang(v); if ([0, 1, -1, 2, -2].every((n) => buoc(v, a, n).some((x, k) => Math.abs(x - b[k]) > 0.05))) loi.push(`${STYLES[i]}: giật khi rê chuột lại`); an(v).forEach((x) => x.play()); });
+    vs.forEach((v, i) => { if (K.spec.tron) { const t = an(v)[0], n = an(v).length, c = +t.currentTime!; playKeyframes(v, K.spec); if (an(v)[0] !== t || an(v).length !== n || +t.currentTime! < c) loi.push(`${STYLES[i]}: rê chuột lại không chạy nốt lượt`); return; } const a = dang(v); playKeyframes(v, K.spec); an(v).forEach((x) => { x.pause(); x.currentTime = 0; }); const b = dang(v); if ([0, 1, -1, 2, -2].every((n) => buoc(v, a, n).some((x, k) => Math.abs(x - b[k]) > 0.05))) loi.push(`${STYLES[i]}: giật khi rê chuột lại`); an(v).forEach((x) => x.play()); });
     // Máy bận thì hoạt cảnh kết thúc trễ: chờ thêm tối đa 2 giây.
     await new Promise((r) => setTimeout(r, K.spec.dur + 300));
     for (let k = 0; k < 20 && vs.some((v) => an(v).length); k++) await new Promise((r) => setTimeout(r, 100));

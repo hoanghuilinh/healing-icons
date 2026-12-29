@@ -43,6 +43,8 @@ function normalizePlugin(info: { viewBox?: string; colors: Set<string>; problems
             for (const k of ROOT_DROP) delete node.attributes[k];
             return;
           }
+          // SVGO bỏ đoạn dài 0 (h0) nhưng quên rằng lệnh s ngay sau dựa vào nó: đường thẳng phình thành cong (book-open).
+          if (node.attributes.d) node.attributes.d = node.attributes.d.replace(/([hv]-?0(?:\.0+)?)s\s*/g, "$1c0 0 ");
           const secondary = node.attributes["data-color"] === "color-2";
           for (const key of ["fill", "stroke", "stop-color"] as const) {
             const raw = node.attributes[key];

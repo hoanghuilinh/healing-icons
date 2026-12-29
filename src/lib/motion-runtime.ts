@@ -106,6 +106,7 @@ function samplesFor(spec: KeyframeSpec, plan: Plan, part: string | null) {
 export function playKeyframes(svg: SVGSVGElement, spec: KeyframeSpec, iterations = 1) {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
   const prev = running.get(svg) ?? [];
+  if (spec.tron && iterations === 1 && prev.some((a) => a.playState === "running")) return true;
   // Dáng hiện tại của từng phần tử đang chạy dở, để nối mượt.
   const now = new Map<Element, Keyframe>();
   for (const a of prev) {

@@ -14,6 +14,7 @@ Mỗi agent nhận 5 icon kèm ý. Người điều phối viết ý, gom, giao 
 - Mọi bộ phận chung một thời lượng 700 đến 1.000 ms và lắng xong gần cùng lúc.
 - Động tác chính: dịch từ 1,5 đơn vị, hoặc nghiêng từ 8 độ, hoặc trọn vòng. Phải nhận ra ở 16 px. Co giãn 0,8 đến 1,2 trừ phần hiện ra, biến mất hay lật.
 - Ba nhịp: lấy đà ngược chiều (10 đến 25%), một động tác lớn (đến khoảng 60%), lắng quá một lần rồi nghỉ. Vật bị chạm phản ứng đúng lúc chạm.
+- Hình ghép từ nhiều mảnh, hay đổi bộ phận bằng `op` giữa chừng: thêm `{ tron: true }` làm tham số thứ ba của `spec(...)`. Rê chuột lại lúc đang chạy thì chạy nốt lượt đó, không nối ngang (nối ngang làm rách, nhoè). Icon một khối thì không cần.
 - Không thêm chi tiết mà hình không có, trừ khi ý giao việc cho phép. Không khoét nét viền bằng mặt nạ. Hai mảng không dính thành khối ở một màu.
 - Bốn style cùng một động tác, đọc rõ như nhau.
 - Ý nghĩ từ hình Healing. Không mở SVG của PixilUI để lấy ý.

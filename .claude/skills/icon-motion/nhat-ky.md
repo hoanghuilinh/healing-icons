@@ -16,31 +16,31 @@
 | `heart` | Lượt 1, Linh duyệt | Bóp vặn lại, một nhịp mạnh, một nhịp nhẹ | Vòng sóng từ giữa ra: chi tiết thừa, mất nhịp đập, ăn mất mép ở bản tô |
 | `envelope` | Lượt 1, Linh duyệt | Nắp lật mở toang rồi sập, phong bì bẹp rồi bật lại | |
 | `magnifier` | Lượt 1, Linh duyệt | Đảo một vòng nhỏ để tìm, dừng gấp, phóng vào nhìn | Lia hai bên: như gạt nước. Vệt sáng trên kính: thừa |
-| `user` | Lượt 2, chờ duyệt | Nhún vai rụt cổ rồi ngẩng đầu, vai hạ; nét cằm trùng nét vai (như PixilUI), bản fill khoét vai theo đầu | Cả người cùng vươn, đầu lệch sang bên: mất nhịp ngược chiều của PixilUI |
-| `calendar` | Lượt 2, chờ duyệt | Vòng treo nhấc rồi sập, 5 chấm ngày bật ra lần lượt rồi thu lại (ý của PixilUI; chấm chỉ có lúc chạy) | Bóc tờ lịch: mép tờ dính viền thành mảng dày, ở 16 px chỉ là một vạch chéo |
-| `camera` | Lượt 2, chờ duyệt | Ấn xuống, màn trập khép và đèn tắt, đèn loé, máy giật lên | Thu nhỏ máy 0,94: yếu đi. Đèn to 1,7 lần: dính viền ở 16 px. Đèn 1,2 lần: không ra loé (nay 1,4) |
-| `cloud` | Lượt 2, chờ duyệt | Bẹp xuống đáy, phồng lên, nổi lên, trôi về (đúng ví dụ của PixilUI) | Gió đẩy nghiêng qua lại: rối |
-| `star` | Lượt 2, chờ duyệt | Nhún, nhảy lên xoay đúng một cánh (72 độ), đáp (đúng nhịp PixilUI) | Thu nhỏ 0,86 suốt động tác: yếu. Xoay trọn vòng: trùng `gear` |
-| `key` | Đợt thử 20, chờ duyệt | Chìa khoá lùi ra theo thân, cắm mạnh vào ổ, vặn một phần tư vòng quanh thân cho ổ khớp, vặn về rồi rút ra | Vặn đủ 180 độ, đổi bên răng: hai lần lật, bóng mờ khi rê chuột lại |
-| `eye` | Đợt thử 20, chờ duyệt | Mắt mở to rồi mí trên sụp xuống gặp mí dưới thành một vệt cong, bật mở to, con ngươi nhìn theo mí rồi về giữa | Khoét mỏng mí: nét thành sợi rồi dày lại |
-| `clock` | Đợt thử 20, chờ duyệt | Kim phút lùi lại rồi quét trọn một vòng, vừa qua số 12 thì kim giờ nhích từ 3 giờ sang 4 giờ, vỏ đồng hồ giật nhẹ theo tiếng tích |  |
-| `compass` | Đợt thử 20, chờ duyệt | La bàn bị hích một cái, kim văng khỏi hướng bắc, đung đưa qua lại nhỏ dần rồi chỉ đúng hướng cũ |  |
-| `mug` | Đợt thử 20, chờ duyệt | Cốc ngả nhẹ ra sau, được nhấc lên và nghiêng miệng về phía người uống, hạ xuống chạm mép đế, đứng phẳng rồi chao nhẹ một cái | Nhấc xong mới nghiêng: khựng 100 ms giữa hai động tác |
-| `umbrella` | Đợt thử 20, chờ duyệt | Ô khép lại lấy đà, rồi bật bung căng quá một chút, cán bị giật xuống và về chỗ | Cụp hẳn cho khe giữa khép kín: khe chớp đen ở 24 px |
-| `flag` | Đợt thử 20, chờ duyệt | Vải chùng xuống, gió thổi một làn sóng chạy từ cột ra mép ngoài, mép ngoài hất lên sau cùng rồi phẳng lại, cột đứng yên |  |
-| `flame` | Đợt thử 20, chờ duyệt | Lửa hơi thụp xuống ngả một bên rồi liếm vọt lên uốn sang bên kia, lõi lửa vươn theo sau và ngả ngược lại, chân lửa đứng yên | Ép xuống 0,75: thành củ hành |
-| `paper-plane` | Đợt thử 20, chờ duyệt | Máy bay giấy lùi lại ngóc mũi, phóng vụt theo đường bay rồi phanh gấp, mũi chúi đuôi hất lên và lướt về thăng bằng |  |
-| `rocket` | Đợt thử 20, chờ duyệt | Tên lửa ghì nặng xuống bệ, lửa tắt gần hết, rồi bùng ra đẩy cả khối vọt lên theo trục, hơi quá đà và về chỗ | Rung trước khi phóng: không thấy ở 16 px. Lửa dài 1,7 lần: nét lệch |
-| `pencil` | Đợt thử 20, chờ duyệt | Bút lùi về mép trái, viết một nét lượn sang phải, đuôi bút vung rộng hơn ngòi, rồi nhấc ngòi về chỗ | Nhấc bút khi mực chưa rút hết: sót một chấm |
-| `scissors` | Đợt thử 20, chờ duyệt | Kéo lùi ra và há rộng quanh chốt, lao tới cắt phập một nhát, mẩu giấy ở đường cắt gập xuống rồi bật lên | Giấy gập trước khi lưỡi chạm |
-| `hourglass` | Đợt thử 20, chờ duyệt | Đồng hồ cát nghiêng lấy đà, được nhấc lên lật đúng nửa vòng, quá một chút rồi đặt xuống mặt bàn, bẹp nhẹ và đứng yên | Co 0,88 khi lật: rê chuột lại văng khung 0,27; nay 0,84 |
-| `alarm-clock` | Đợt thử 20, chờ duyệt | Đồng hồ thu mình xuống rồi reo: rung gấp từ chân này sang chân kia, hai chuông thay nhau gõ vào |  |
-| `thumbs-up` | Đợt thử 20, chờ duyệt | Nắm tay nhún xuống lấy đà, rồi cả bàn tay hất mạnh lên, ngón cái duỗi thẳng dẫn đầu, giữ một nhịp rồi về chỗ | Lấy đà 13,5 độ mà bật lên có 7 độ: ngược lực |
-| `hand-wave` | Đợt thử 20, chờ duyệt | Bàn tay vẫy chào quanh cổ tay hai lượt, lượt sau nhỏ hơn, ngón tay mềm đi trễ sau lòng bàn tay |  |
-| `link` | Đợt thử 20, chờ duyệt | Hai mắt xích dồn lại cho chùng, giật thẳng ra hai phía tới khi móc nhau căng dây, rồi thả về chạm nhẹ và nằm yên | Giật hai lần: quá đích hai lần |
-| `book-open` | Đợt thử 20, chờ duyệt | Một trang giấy nhấc lên khỏi bên phải, dựng đứng trên gáy rồi ngả sang trái, bìa phải bật lên khi nhẹ đi, bìa trái oằn xuống khi trang giấy đáp |  |
-| `chart-bar` | Đợt thử 20, chờ duyệt | Hai cột cùng bị ấn xuống sát trục làm trục lún theo, rồi cột thấp vọt lên trước, cột cao vọt lên sau, vươn quá chiều cao một chút và cùng đứng yên | Cột chìm hẳn rồi mọc lại: giữa chừng không còn là biểu đồ |
-| `balloon` | Đợt thử 20, chờ duyệt | Bóng bay bị kéo trĩu xuống làm sợi dây gập sang bên, được buông thì vọt thẳng lên kéo dây căng theo, rồi chững lại, dây quật qua trễ hơn | Dây gập 66 độ: giống chữ Q |
+| `user` | Lượt 2, Linh duyệt | Nhún vai rụt cổ rồi ngẩng đầu, vai hạ; nét cằm trùng nét vai (như PixilUI), bản fill khoét vai theo đầu | Cả người cùng vươn, đầu lệch sang bên: mất nhịp ngược chiều của PixilUI |
+| `calendar` | Lượt 2, Linh duyệt | Vòng treo nhấc rồi sập, 5 chấm ngày bật ra lần lượt rồi thu lại (ý của PixilUI; chấm chỉ có lúc chạy) | Bóc tờ lịch: mép tờ dính viền thành mảng dày, ở 16 px chỉ là một vạch chéo |
+| `camera` | Lượt 2, Linh duyệt | Ấn xuống, màn trập khép và đèn tắt, đèn loé, máy giật lên | Thu nhỏ máy 0,94: yếu đi. Đèn to 1,7 lần: dính viền ở 16 px. Đèn 1,2 lần: không ra loé (nay 1,4) |
+| `cloud` | Lượt 2, Linh duyệt | Bẹp xuống đáy, phồng lên, nổi lên, trôi về (đúng ví dụ của PixilUI) | Gió đẩy nghiêng qua lại: rối |
+| `star` | Lượt 2, Linh duyệt | Nhún, nhảy lên xoay đúng một cánh (72 độ), đáp (đúng nhịp PixilUI) | Thu nhỏ 0,86 suốt động tác: yếu. Xoay trọn vòng: trùng `gear` |
+| `key` | Đợt thử 20, Linh duyệt | Chìa khoá lùi ra theo thân, cắm mạnh vào ổ, vặn một phần tư vòng quanh thân cho ổ khớp, vặn về rồi rút ra | Vặn đủ 180 độ, đổi bên răng: hai lần lật, bóng mờ khi rê chuột lại |
+| `eye` | Đợt thử 20, Linh duyệt | Mắt mở to rồi mí trên sụp xuống gặp mí dưới thành một vệt cong, bật mở to, con ngươi nhìn theo mí rồi về giữa | Khoét mỏng mí: nét thành sợi rồi dày lại |
+| `clock` | Đợt thử 20, Linh duyệt | Kim phút lùi lại rồi quét trọn một vòng, vừa qua số 12 thì kim giờ nhích từ 3 giờ sang 4 giờ, vỏ đồng hồ giật nhẹ theo tiếng tích |  |
+| `compass` | Đợt thử 20, Linh duyệt | La bàn bị hích một cái, kim văng khỏi hướng bắc, đung đưa qua lại nhỏ dần rồi chỉ đúng hướng cũ |  |
+| `mug` | Đợt thử 20, Linh duyệt | Cốc ngả nhẹ ra sau, được nhấc lên và nghiêng miệng về phía người uống, hạ xuống chạm mép đế, đứng phẳng rồi chao nhẹ một cái | Nhấc xong mới nghiêng: khựng 100 ms giữa hai động tác |
+| `umbrella` | Đợt thử 20, Linh duyệt | Ô khép lại lấy đà, rồi bật bung căng quá một chút, cán bị giật xuống và về chỗ | Cụp hẳn cho khe giữa khép kín: khe chớp đen ở 24 px |
+| `flag` | Đợt thử 20, Linh duyệt | Vải chùng xuống, gió thổi một làn sóng chạy từ cột ra mép ngoài, mép ngoài hất lên sau cùng rồi phẳng lại, cột đứng yên |  |
+| `flame` | Đợt thử 20, Linh duyệt | Lửa hơi thụp xuống ngả một bên rồi liếm vọt lên uốn sang bên kia, lõi lửa vươn theo sau và ngả ngược lại, chân lửa đứng yên | Ép xuống 0,75: thành củ hành |
+| `paper-plane` | Đợt thử 20, Linh duyệt | Máy bay giấy lùi lại ngóc mũi, phóng vụt theo đường bay rồi phanh gấp, mũi chúi đuôi hất lên và lướt về thăng bằng |  |
+| `rocket` | Đợt thử 20, Linh duyệt | Tên lửa ghì nặng xuống bệ, lửa tắt gần hết, rồi bùng ra đẩy cả khối vọt lên theo trục, hơi quá đà và về chỗ | Rung trước khi phóng: không thấy ở 16 px. Lửa dài 1,7 lần: nét lệch |
+| `pencil` | Đợt thử 20, Linh duyệt | Bút lùi về mép trái, viết một nét lượn sang phải, đuôi bút vung rộng hơn ngòi, rồi nhấc ngòi về chỗ | Nhấc bút khi mực chưa rút hết: sót một chấm |
+| `scissors` | Đợt thử 20, Linh duyệt | Kéo lùi ra và há rộng quanh chốt, lao tới cắt phập một nhát, mẩu giấy ở đường cắt gập xuống rồi bật lên | Giấy gập trước khi lưỡi chạm |
+| `hourglass` | Đợt thử 20, Linh duyệt | Đồng hồ cát nghiêng lấy đà, được nhấc lên lật đúng nửa vòng, quá một chút rồi đặt xuống mặt bàn, bẹp nhẹ và đứng yên | Co 0,88 khi lật: rê chuột lại văng khung 0,27; nay 0,84 |
+| `alarm-clock` | Đợt thử 20, Linh duyệt | Đồng hồ thu mình xuống rồi reo: rung gấp từ chân này sang chân kia, hai chuông thay nhau gõ vào |  |
+| `thumbs-up` | Đợt thử 20, Linh duyệt | Nắm tay nhún xuống lấy đà, rồi cả bàn tay hất mạnh lên, ngón cái duỗi thẳng dẫn đầu, giữ một nhịp rồi về chỗ | Lấy đà 13,5 độ mà bật lên có 7 độ: ngược lực |
+| `hand-wave` | Đợt thử 20, Linh duyệt | Bàn tay vẫy chào quanh cổ tay hai lượt, lượt sau nhỏ hơn, ngón tay mềm đi trễ sau lòng bàn tay |  |
+| `link` | Đợt thử 20, Linh duyệt | Hai mắt xích dồn lại cho chùng, giật thẳng ra hai phía tới khi móc nhau căng dây, rồi thả về chạm nhẹ và nằm yên | Giật hai lần: quá đích hai lần |
+| `book-open` | Đợt thử 20, Linh duyệt | Một trang giấy nhấc lên khỏi bên phải, dựng đứng trên gáy rồi ngả sang trái, bìa phải bật lên khi nhẹ đi, bìa trái oằn xuống khi trang giấy đáp |  |
+| `chart-bar` | Đợt thử 20, Linh duyệt | Hai cột cùng bị ấn xuống sát trục làm trục lún theo, rồi cột thấp vọt lên trước, cột cao vọt lên sau, vươn quá chiều cao một chút và cùng đứng yên | Cột chìm hẳn rồi mọc lại: giữa chừng không còn là biểu đồ |
+| `balloon` | Đợt thử 20, Linh duyệt | Bóng bay bị kéo trĩu xuống làm sợi dây gập sang bên, được buông thì vọt thẳng lên kéo dây căng theo, rồi chững lại, dây quật qua trễ hơn | Dây gập 66 độ: giống chữ Q |
 
 ## Bài học
 

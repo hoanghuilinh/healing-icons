@@ -5,10 +5,10 @@ import { resolveSpec } from "./motion-presets.js";
 const $ = (q) => document.querySelector(q);
 const val = (n) => $(`input[name=${n}]:checked`).value;
 const PER = 24, REST = 1100;
-const CHUAN = ["trash", "bell", "lock", "folder", "download", "house", "gear", "heart", "envelope", "magnifier"]; // Linh đã duyệt
-const LUOT = [[], ["user", "calendar", "camera", "cloud", "star"],
-  ["key", "eye", "clock", "compass", "mug", "umbrella", "flag", "flame", "paper-plane", "rocket", "pencil", "scissors", "hourglass", "alarm-clock", "thumbs-up", "hand-wave", "link", "book-open", "chart-bar", "balloon"]];
-const TEN = ["Lượt 1", "Lượt 2", "Đợt thử 20"];
+const CHUAN = ["trash", "bell", "lock", "folder", "download", "house", "gear", "heart", "envelope", "magnifier",
+  "user", "calendar", "camera", "cloud", "star", "key", "eye", "clock", "compass", "mug", "umbrella", "flag", "flame", "paper-plane", "rocket", "pencil", "scissors", "hourglass", "alarm-clock", "thumbs-up", "hand-wave", "link", "book-open", "chart-bar", "balloon"]; // Linh đã duyệt
+const LUOT = [[]]; // lượt đang chờ duyệt
+const TEN = ["Đợt 100"];
 const KY = [...LUOT.slice().reverse().flat(), ...CHUAN]; // lượt chờ duyệt đứng đầu
 let dem = 0; // tên riêng cho mặt nạ của từng hình trên trang
 let all = [], list = [], shown = 0, turn = 0, busy = false;

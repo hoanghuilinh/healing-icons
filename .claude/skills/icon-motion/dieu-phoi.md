@@ -1,6 +1,6 @@
 # Bản giao việc cho agent làm icon
 
-Mỗi agent nhận 5 icon kèm ý. Người điều phối viết ý, gom, giao agent khác soát, commit. Agent làm icon theo đúng bản này.
+Mỗi agent nhận 5 icon kèm ý (đợt đang làm: `dot-100.md`, đọc cả phần luật họ hình). Người điều phối viết ý, gom, giao agent khác soát, commit. Agent làm icon theo đúng bản này.
 
 ## Đọc trước, đọc hết
 1. `pixilui/drawing.md`: chuẩn duy nhất về chuyển động. Theo từng luật.
@@ -21,7 +21,7 @@ Mỗi agent nhận 5 icon kèm ý. Người điều phối viết ý, gom, giao 
 
 ## Làm và tự kiểm từng icon
 1. Đọc 4 SVG, tách bộ phận thật của vật, viết `motion/ky/<tên>.mjs` (có dòng `y` một câu tiếng Việt).
-2. `npm run -s motion:ky -- <tên,tên> <thư mục ảnh, đường dẫn tuyệt đối>`: phải in "đạt".
+2. `npm run -s motion:ky -- <tên,tên> <thư mục ảnh, đường dẫn tuyệt đối>`: phải in "đạt". Tối đa 5 icon mỗi lần.
 3. `NODE_PATH=$(npm root -g) node --no-warnings scripts/motion-vat/khung.cjs <tên,tên>`: mọi style "trong khung".
 4. Mở ảnh và nhìn từng khung: `<tên>.png`, `-nho`, `-mau`, `-lai`. Phóng to lúc nghi ngờ bằng `NODE_PATH=$(npm root -g) node --no-warnings scripts/motion-vat/phong.cjs <tên> <ms,ms,...> <ảnh.png>`.
 5. Nói ra chỗ yếu nhất của icon, sửa, chạy lại 2 đến 4. Ít nhất hai lượt cho mỗi icon.

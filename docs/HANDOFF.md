@@ -13,8 +13,8 @@ Trạng thái hiện tại và việc tiếp theo. Cập nhật cuối mỗi phi
 ### Animation: làm kỹ từng icon (đang làm, 29/12/2026)
 - Nhánh `claude/motion-theo-vat` (chưa PR, chưa vào `main`): phiên mới phải checkout nhánh này mới có skill, công cụ và 10 icon đã làm.
 - Cách làm: skill `.claude/skills/icon-motion/SKILL.md` mục 0; bài học và ý đã dùng: `nhat-ky.md` cùng thư mục.
-- Xong, Linh duyệt: 5 icon chuẩn và lượt 1 (house, gear, heart, envelope, magnifier). Lượt 2 (user, calendar, camera, cloud, star) chờ Linh duyệt.
-- Đợt thử 20 icon bằng nhiều agent (danh sách ở `nhat-ky.md`) đã xong, soát độc lập hai lần, đã lên trang so sánh, chờ Linh duyệt. Quy trình điều phối: `dieu-phoi.md`. Chuẩn duy nhất là `drawing.md`; icon PixilUI chỉ để tham khảo. Đo được: khoảng 11 phút agent mỗi icon, 3 agent song song. Linh muốn mỗi đợt 100 icon x 4 style (thư viện 3.503 icon).
+- Xong, Linh duyệt: 5 icon chuẩn và lượt 1 (house, gear, heart, envelope, magnifier). Lượt 2 (user, calendar, camera, cloud, star): Linh duyệt.
+- Đợt thử 20 icon bằng nhiều agent (danh sách ở `nhat-ky.md`) đã xong, soát độc lập hai lần, đã lên trang so sánh, Linh duyệt 29/12/2026 và cho làm đợt 100 icon đầu (theo họ hình, icon phổ biến trước). Quy trình điều phối: `dieu-phoi.md`. Chuẩn duy nhất là `drawing.md`; icon PixilUI chỉ để tham khảo. Đo được: khoảng 11 phút agent mỗi icon, 3 agent song song. Linh muốn mỗi đợt 100 icon x 4 style (thư viện 3.503 icon).
 - `book-open` Outline trên web đang sai gáy (SVGO bỏ đoạn `h0`), đã sửa ở `scripts/lib/svg-normalize.ts` trên nhánh này.
 - Lỗi có sẵn trên web đang chạy: rê chuột lại giữa chừng thì icon quay nhiều bị văng (157 trên 172 icon thử). Đã sửa ở `src/lib/motion-runtime.ts` trên nhánh này; cần gộp và phát hành gói npm mới tới người dùng, chờ Linh bảo.
 - Trang so sánh: https://claude.ai/artifact/2aaSrXAb8XMQEpvMvJ44Mo, cách dựng ở `scripts/motion-compare/README.md`.

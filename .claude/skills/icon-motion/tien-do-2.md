@@ -14,8 +14,9 @@ Trạng thái: giao (agent đang làm) > viết > soát > sửa > xong. Quy trì
 | 100/18 | media-play, media-pause, volume-up, microphone, music | xong | media-pause thanh còn 0,74 lúc nhấn; volume-up sóng thu 0,6 khi ẩn hiện; music đu hai nhịp |
 | 100/19 | image, video, headphones, bookmark, tag | viết, điều phối đã xem, đang soát | bookmark lấy đà 2,4 lớn hơn đoạn vượt đích 0,75 vì hết khung; tag co ngang 0,68 lúc lật; video đèn 0,45 đến 1,5 |
 | 100/20 | pin, map, globe, car, lock-open | viết, điều phối đã xem, đang soát | map: gập lấy đà gần bằng nhịp mở; globe: kinh tuyến sát mép thành mảng dày vài khung; car: đèn nháy 0,35 đến 1,25 |
-| 3/1 | users-plus, users-search, users-settings, users-shield, users-sparkle | giao | |
+| 3/1 | users-plus, users-search, users-settings, users-shield, users-sparkle | viết, điều phối đã xem, chờ soát | dùng chung `haiNguoi` ở users-plus.mjs; users-settings bánh quay xong ở 71% |
 | 3/2 | users-star, window-user, chat-bubble-check, chat-bubble-clock, chat-bubble-heart | giao | |
+| 3/3 | chat-bubble-lock, chat-bubble-pen, chat-bubble-plus, chat-bubble-sparkle, chat-bubble-star | giao | |
 
 ## Báo phiên 1
 - `user-minus` ghép dấu trừ từ hai nửa nét chồng nhau như lỗi vừa sửa ở `magnifier-minus` (giữa nét đậm hơn hai đầu ngay lúc nghỉ ở 16 px). Chưa đo, phiên 1 nên kiểm.

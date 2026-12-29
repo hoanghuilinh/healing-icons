@@ -54,3 +54,5 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Mốc bật tắt `op` cách nhau 1 ms phải tránh sát bội số 16,67 ms, nếu không nét mờ dần cả một khung (`arrow-right`).
 - Họ mũi tên thẳng: nhập `muiTen` từ `arrow-right.mjs`, chỉ đưa hướng và hình riêng.
 - Fill Duo hai nét khác độ đậm thì dấu cộng trần xoay 180 độ, không phải 90 (`plus`).
+- Mẫu dấu khiên: nhịp `khien` ở `users-shield.mjs`. Mẫu dấu sparkle: `users-sparkle.mjs`; ở bản tô, lỗ khoét quanh đốm là bộ phận riêng, chỉ thu 0,72 để khe không hẹp theo đốm. Họ `users-*` nhập `haiNguoi` từ `users-plus.mjs`: sửa hàm này thì kiểm lại cả họ.
+- `motion:ky` gộp 5 icon có lúc hết bộ nhớ khi hai agent khác cùng chạy: chạy 2 đến 3 icon một lần.

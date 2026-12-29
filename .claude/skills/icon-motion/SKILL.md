@@ -1,30 +1,95 @@
 ---
 name: icon-motion
-description: Làm hoặc sửa chuyển động (animation) cho icon Healing Icons: chọn bộ phận, gán data-part, viết keyframe lò xo, quy tắc "đi theo", kiểm tra bằng motion:check / motion:verify / motion:sheet. Dùng mỗi khi Linh nhờ làm, sửa, duyệt animation icon hoặc nhập icon mới cần chuyển động.
+description: Làm hoặc sửa chuyển động (animation) cho icon Healing Icons theo nguyên tắc "vật tự làm việc của nó" (học từ PixilUI Icons, MIT): viết ý, chọn bộ phận, ba nhịp, gán data-part, viết keyframe trong khung 18 x 18, đủ 4 style, kiểm tra. Dùng mỗi khi Linh nhờ làm, sửa, duyệt animation icon hoặc nhập icon mới cần chuyển động.
 ---
 
 # Làm chuyển động cho icon Healing
 
-Đọc `docs/HANDOFF.md` (quyết định đã chốt về animation) trước khi làm. Mọi số đo ở đây là của Healing, tự viết.
+Đọc trước: `docs/HANDOFF.md`, [ho-vat.md](ho-vat.md) (công thức theo họ vật), [so-do.md](so-do.md) (số đo từ 1.490 icon). Bản gốc tiếng Anh: [pixilui/drawing.md](pixilui/drawing.md). Tra ý theo tên: `y-tuong.json`.
 
-## 1. Nguyên tắc chuyển động
-1. **Chuyển động như vật thật.** Hỏi trước: vật này thật sự động thế nào? Chuông lắc quanh móc treo, cửa xoay quanh bản lề, cờ phất từ cán, mỏ neo rơi rồi lắc, búa lấy đà rồi gõ. Gốc xoay (`o`) đặt đúng chỗ vật bám vào (móc, bản lề, đế, lỗ treo), không đặt bừa ở tâm.
-2. **Lò xo, không easing cứng.** Bộ phận bị đẩy lệch rồi lò xo về. Dùng `kick` (lệch rồi về), `squash` (co giãn rồi về) trong `scripts/motion-springs/gen.py`; độ nảy chọn theo tên ở `motion/springs.json`:
-   - `snappy` 0,3: lật, trượt, thứ cứng.
-   - `bouncy` 0,5: bộ phận chính.
-   - `wobbly` 0,7: bộ phận treo, mềm, đi theo.
-   - `shake` 0,8: rung, va chạm (búa gõ, sấm).
-3. **Quy tắc "đi theo" (follow-through, Linh duyệt 15/12/2026).** Bộ phận gắn vào hoặc treo trên bộ phận chính (quả lắc chuông, cán ô, tay nắm cửa, lá cờ, chao đèn, đầu búa):
-   - bắt đầu trễ 40 đến 160 ms so với bộ phận chính (thường 60 đến 90 ms);
-   - biên độ lớn hơn bộ phận chính và nảy nhiều hơn (`wobbly` hoặc `shake`);
-   - vẫn kết thúc đúng tư thế nghỉ, cùng lúc hoặc sau bộ phận chính tối đa 100 ms.
-   Viết bằng `chase(leader, gain, dur, lag, rest, hz, damp, relative, scale)` trong `gen.py` (mô phỏng vật lý, Linh duyệt 15/12/2026): bộ phận là khối nặng gắn lò xo đuổi theo `gain x (leader - rest)` trễ `lag` ms, tự vượt đà và lắng, rồi đổi thành keyframe tại các điểm đổi chiều. Gợi ý: `hz` 2,4 đến 3,4 cho bộ phận treo (lắc chậm), 4 đến 4,5 cho bộ phận cứng (đầu búa); `damp` 0,25 đến 0,35. `rest=1` khi leader là scale; `scale=1` khi track trả về là scale; `relative=True` khi bộ phận đã mang chuyển động của leader (qua root hoặc cùng track) và chỉ cần phần cộng thêm (cờ, chao đèn, đầu búa). Xoay quanh một điểm khác gốc của mình: `turn_about()` đổi thành dịch `tx`, `ty`. `follow()` (canh tay) vẫn còn cho trường hợp đơn giản.
-4. **Ngắn, một lượt.** 600 đến 1.000 ms, không tự lặp (loop chỉ là lựa chọn của người dùng ở bản xuất). Mỗi lượt dừng đúng tư thế nghỉ: khung cuối phải giống hệt icon tĩnh (không xoay 180° với icon không đối xứng, không để bộ phận lệch).
-5. **Không ra khỏi khung.** viewBox 18 x 18: phần vượt ra bị cắt khi hiển thị. Linh không cho phép vượt khung dù chỉ một chút, không làm kiểu bay ra rồi quay lại, không dùng `overflow: visible` (15/12/2026). Đo bằng `npm run motion:clip -- <tên>` (phải 0 icon vượt khung); với icon làm tay thì sửa biên độ hoặc gốc xoay trong `gen.py`. Preset và icon tự sinh: `npm run motion:clip -- --fit` tự thu biên độ (`motion/fit.json`, trường `fit` của spec: xoay, dịch nhân fit; scale lệch khỏi 1 nhân fit; xoay trọn vòng thì giữ góc, thu nhỏ hình khi đang xoay, vì thu góc sẽ dừng ở tư thế nghiêng). Icon vẽ chạm mép (rộng hoặc cao đủ 18) thì thu tới 0,1 vẫn vượt: chuyển sang kiểu nhấn vào trong (scale 1 > 0,86 > 1, 650 ms) trong `motion/keyframes/inward.json`.
-6. **Lớp Duo.** Lớp màu phụ (`data-color="color-2"`) đi theo bộ phận nó tô; nếu không gắn bộ phận thì nhãn `tint` chạy theo `spec.tint`, trễ 50 ms.
-7. **Trợ năng.** `prefers-reduced-motion: reduce` luôn đứng yên (đã có sẵn ở runtime, không tắt).
+Linh chốt 29/12/2026: áp dụng cách làm này cho toàn bộ icon. Chỗ nào skill này khác `docs/motion-rules.md` thì theo skill này.
 
-## 2. Quy trình làm một icon
+## 1. Năm luật gốc
+
+1. **Vật tự làm việc của nó.** Viết một câu tả vật và việc nó làm trước khi viết số: "Nắp thùng rác bật mở rồi sập xuống". Không viết được câu này thì chưa làm. Bộ phận chính phải động; chỉ một chi tiết nhỏ nhúc nhích là chưa đủ; cả icon phóng to, mờ dần hay rung là lười.
+2. **Ba nhịp.** Lấy đà (ngược chiều, nhỏ) > làm (một động tác lớn, rõ) > lắng (lố một lần rồi nghỉ). Không nảy đi nảy lại; ngoại lệ là vật thật sự đu đưa (chuông, cây, lá cờ).
+3. **Vật bị chạm thì phản ứng, trễ một chút.** Rơi thì mặt đất lún, nắp sập thì thùng lún, đầu gật thì vai nhún. Đây là thứ làm chuyển động có trọng lượng.
+4. **Mỗi vật một ý.** Thử thay vật khác vào: nếu vẫn hợp thì đó chưa phải động tác của vật này. PixilUI có 1.448 cách tả khác nhau cho 1.490 icon.
+5. **Bắt đầu và kết thúc đúng hình tĩnh.** Khung cuối trùng khung đầu.
+
+## 2. Luật riêng của Healing (thắng PixilUI khi khác nhau)
+
+| Việc | PixilUI | Healing |
+|---|---|---|
+| Khung | 24, `overflow: visible` | 18, **không vượt khung dù một chút** |
+| Bay ra rồi quay lại | Có | **Không.** Thay bằng: lùi lấy đà rồi lao tới và dừng gấp; hoặc nét tự xoá rồi vẽ lại (`d`) |
+| Style | Một (nét) | Bốn: outline, outline-duo, fill, fill-duo |
+| Trạng thái (`data-state`), lặp `data-working` | Có | Chưa làm; chỉ một lượt khi rê chuột |
+| Hình | Vẽ mới | **Không sửa hình gốc.** Chỉ gán bộ phận |
+
+**Cách tạo chỗ trong khung.** Hình Healing thường chạm 1 tới 17, chỉ còn khoảng 1 đơn vị mỗi bên. Muốn động tác lớn thì tạo chỗ ngay trong nhịp lấy đà:
+- Nén vật xuống đáy (`sy` 0,8 đến 0,88, gốc ở đáy): thùng rác, ổ khoá, hộp. Nắp hay càng có 2 đơn vị phía trên để bật mở.
+- Thu cả vật 0,84 đến 0,9 quanh điểm treo khi đu đưa: chuông, túi.
+- Dồn chuyển động vào trong: mũi tên co lại rồi lao, thay vì đi xa.
+
+**Đổi số từ khung 24 sang 18:** quãng dịch nhân 0,75; góc, tỉ lệ, thời gian giữ nguyên; gốc xoay đặt lại theo hình Healing, không nhân 0,75.
+
+## 3. Thông số
+
+- **Thời lượng** 600 đến 1.200 ms, hay dùng nhất 850 đến 1.100. Mọi bộ phận dùng chung một thời lượng.
+- **Nhịp:** lấy đà xong khoảng 15 đến 25%, đỉnh động tác khoảng 25 đến 45%, giữ 10 đến 20% nếu cần đọc được tư thế (nắp đang mở), lắng tới 80 đến 100%.
+- **Biên độ (khung 18):** dịch 1,5 đến 6; nghiêng 8 đến 30 độ; hoặc xoay trọn vòng. Co giãn 0,8 đến 1,2, trừ khi bộ phận hiện ra hay biến mất. Phản ứng chỉ 0,4 đến 1 đơn vị.
+- **Giữ thể tích:** nén một trục thì phình trục kia (`sy` 0,88 đi với `sx` 1,05).
+- **Bốn đường cong**, đặt ở mốc bắt đầu đoạn:
+
+| Tên | Giá trị | Khi nào |
+|---|---|---|
+| OUT | `0.23,1,0.32,1` | Rời nhanh, đáp êm (mặc định) |
+| GLIDE | `0.45,0,0.2,1` | Trượt từ chỗ này sang chỗ kia, đu đưa |
+| FALL | `0.55,0,1,0.45` | Rơi, sập, lao đi |
+| POP | `0.34,1.56,0.64,1` | Bật ra, lố một chút |
+
+Lò xo `spring:bouncy` vẫn dùng được cho nhịp lắng, nhưng chỉ lố một lần. Rơi rồi chạm (FALL) phải nối ngay với phản ứng của vật bị chạm.
+
+- **Đi trễ:** bộ phận treo hoặc gắn vào trễ 40 đến 160 ms, biên độ lớn hơn. Nhiều phần giống nhau (cột, dòng chữ, chấm) thì lần lượt, cách nhau 60 đến 110 ms.
+- **Vẽ nét (`d`):** xoá từ đầu nét rồi vẽ lại từ đầu nét: `0 > -1`, nhảy sang `1`, rồi `1 > 0`. Vùng tô không vẽ nét được, bộ máy tự đổi thành hiện dần.
+
+## 4. Bốn style
+
+Cùng một ý, cùng thời lượng ở cả bốn style. Chỉ khác cách gán bộ phận.
+
+1. Outline là bản chuẩn: làm trước, thường có đủ bộ phận.
+2. Outline duo: lớp nền màu (`data-color="color-2"`, `data-stroke="none"`) đi cùng bộ phận nó tô.
+3. Fill và fill-duo có thể gộp nhiều bộ phận vào một khối. Chọn theo thứ tự:
+   a. Bộ phận chính vẫn tách được: gán bình thường, chấp nhận mất chi tiết phụ.
+   b. Chi tiết là lỗ khoét (lỗ khoá, mũi tên trong khay): cần mặt nạ. Bộ máy chưa có; ghi vào danh sách chờ, tạm làm theo (a).
+   c. Chỉ có một khối: cả khối làm phiên bản đơn giản của đúng ý đó (nén rồi bật, nghiêng quanh đúng gốc), không dùng mẫu chung.
+4. Nhìn lại chỗ nối giữa bộ phận động và đứng yên: không hở khe lúc nghỉ, không lòi nét phía sau.
+
+## 5. Quy trình một icon
+
+1. **Tra ý** trong `y-tuong.json` (tên icon > mẫu gần nhất và câu tả). Đây là gợi ý ghép tự động, sai thì bỏ. Sau đó xem họ vật ở `ho-vat.md`.
+2. **Viết câu tả** của icon Healing, theo đúng hình đang có.
+3. **Đếm phần tử** từng style, gán bộ phận (mục 7 bước 1).
+4. **Viết số** theo mục 3: bộ phận chính trước, phản ứng sau.
+5. **Xem 10 khung hình** của cả 4 style. Tự hỏi: có một khoảnh khắc lớn, rõ không? Đọc được ở 24 px không? Có khung nào trông như hình hỏng không? Có giống động tác icon khác không?
+6. **Nói ra chỗ yếu nhất, sửa, xem lại.** Ít nhất hai lượt.
+7. Chạy kiểm tra ở mục 7.
+
+**Icon ghép (vật + dấu)** như `folder-check`, `user-lock`: vật làm động tác ngắn của nó, dấu diễn trên đó, vật phản ứng khi dấu chạm. Không cho hai động tác lớn chạy cùng lúc.
+
+## 6. Tránh
+
+- Cùng một động tác cho cả họ mà không có lý do. Họ `circle-*` (127 icon) và `square-*` (117): khung chỉ phản ứng, **hình bên trong** mới là vật chính.
+- Phóng to tới mức nét dính thành cục đen; động tác quá nhỏ, không thấy ở 20 px.
+- Lật gương chữ, số, ký hiệu tiền ở tư thế dừng. Lật qua trục như đồng xu rồi về đúng mặt thì được.
+- Logo thương hiệu: không thêm động tác làm biến dạng logo.
+
+## 7. Kỹ thuật trong repo
+
+Bộ máy (`src/lib/motion-core.ts`) có: `tx ty r s sx sy` cho bộ phận và cả icon, `d` (vẽ nét), `op` (chỉ ở cả icon), gốc `vb x y` hoặc `fb x% y%`, `tint`, `styles`, `fit`. **Chưa có:** nghiêng xiên (skew, cần cho thư mục mở, cây trong gió), độ mờ riêng từng bộ phận, mặt nạ. Muốn thêm phải sửa đủ 4 nơi xuất (web, Animated SVG, Lottie, gói npm) và chạy `motion:verify`.
+
+Các bước lệnh:
 1. Đếm phần tử từng style sau `npm run icons`:
    `grep -oE '<(path|circle|line|rect|polyline|polygon|ellipse)\b' public/svg/<style>/<tên>.svg | wc -l`
    rồi xem đường vẽ để biết phần tử thứ i là bộ phận nào. Fill thường gộp nhiều bộ phận vào một path: gán cho bộ phận chính, không tách path (tách path là việc của Linh trong Figma).
@@ -36,14 +101,16 @@ description: Làm hoặc sửa chuyển động (animation) cho icon Healing Ico
 7. `npm run build` rồi `npm run motion:verify`: phải in "đạt" (web, Animated SVG, Lottie khớp nhau).
 8. `npm run lint`, `npm run typecheck`, PR nháp nhánh `claude/<chủ đề>`.
 
-## 3. Thứ tự ưu tiên nguồn chuyển động
+**Thứ tự ưu tiên khi build**
 Build gộp: `auto.json` (tự sinh cả khối) < `custom.json` (số đo Iconly) < `inward.json` (icon chạm mép, chỉ nhấn vào trong) < `springs.json` (làm tay). Icon có mẫu Iconly mức Sát nhất / Trung bình: bám sát nhịp, biên độ, easing của mẫu (quyết định 10/12/2026), file và đường vẽ Iconly không bao giờ vào repo. Icon khác: làm theo nguyên tắc mục 1.
 
-## 4. Tham khảo bên ngoài
-- File tham khảo để trong `references/` (không commit, không đưa vào build hay gói npm).
-- Jiggicons (`references/jiggicons/`, gói `jiggicons` bản miễn phí, cài 15/12/2026 để học): chỉ học nguyên tắc (chuyển động theo vật thật, lò xo, bộ phận đi theo bộ phận khác). Dữ liệu chuyển động và hình vẽ của họ thuộc điều khoản riêng: không chép số đo hay keyframe sang Healing.
+## 8. Bản quyền
 
-## 5. Những lỗi đã gặp
+- PixilUI Icons: MIT, Copyright (c) 2026 PixilUI. Được dùng, sửa, phân phối lại, kể cả trong gói npm, miễn là kèm dòng bản quyền và giấy phép: `THIRD_PARTY_NOTICES.md` ở gốc repo. Khi keyframe chuyển từ PixilUI vào `motion/` thì gói npm phát hành cũng phải kèm file này.
+- 163 logo của họ (`brand-*`) không thuộc MIT: không dùng.
+- Iconly, Jiggicons: vẫn chỉ tham khảo, không chép dữ liệu vào repo.
+
+## 9. Những lỗi đã gặp
 - Gốc xoay sai chiều làm bộ phận văng ra ngoài khung (pendulum 15/12/2026: quả phải cần góc dương để vào trong).
 - Xoay trọn vòng cả icon (spin): góc của hình vuông 16 x 16 ra tới bán kính 11,3, vượt khung 9; đừng thu góc (15/12/2026: 360 x 0,8 = 288°, icon dừng nghiêng).
 - Bộ phận ở mép icon (quả lắc trái) chỉ được lệch khoảng 5°: gain lớn làm văng khỏi khung, xem cột 380 ms trên `motion:sheet`.

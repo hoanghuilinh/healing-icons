@@ -27,11 +27,12 @@ Làm hàng loạt cả bộ đã thử và Linh thấy không đạt. Lớp `mot
 **Rà soát, làm trọn trước khi gửi Linh**
 
 7. `npm run motion:ky -- <tên,tên> <thư mục ảnh>`: phải in "đạt". Lệnh đo ở cả 4 style: hình nghỉ, vượt khung, nhảy hình, sọc hở ở chỗ nối, rê chuột lại giữa chừng, chạy xong, giảm chuyển động.
-8. Mở **từng ảnh** và nhìn từng khung, cả 4 style: `<tên>.png` (24 khung), `<tên>-24.png` (24 px), `<tên>-nho.png` (16 và 20 px, nền sáng và tối). Tìm: khung như hình vỡ, sợi hở ở chỗ nối, nét dày mỏng bất thường, mảnh lòi ra, động tác không nhận ra ở cỡ nhỏ. Số đo "đạt" không thay được bước này.
+8. Mở **từng ảnh** và nhìn từng khung, cả 4 style: `<tên>.png` (24 khung), `<tên>-24.png` (24 px), `<tên>-nho.png` (16 và 20 px, nền sáng và tối), `<tên>-mau.png` (**một màu**, đúng mặc định trên web), `<tên>-lai.png` (rê chuột lại giữa chừng). Tìm: khung như hình vỡ, sợi hở ở chỗ nối, nét dày mỏng bất thường, mảnh lòi ra, động tác không nhận ra ở cỡ nhỏ. Số đo "đạt" không thay được bước này.
 9. Đối chiếu từng dòng [doi-chieu.md](doi-chieu.md) (luật của PixilUI) với số của từng icon. Đặt cạnh ảnh của 5 icon chuẩn (trash, bell, lock, folder, download). Nói ra chỗ yếu nhất của **mỗi** icon, sửa, chạy lại bước 7 và 8. Ít nhất hai lượt; sửa một style thì xem lại cả 4.
-10. Đưa lên trang so sánh (`scripts/motion-compare/README.md`), nhãn "Lượt N, chờ duyệt". Ghi `nhat-ky.md`, `docs/HANDOFF.md`, commit, push.
+10. **Soát độc lập**: giao một agent mới (chỉ soát, không sửa), chỉ đưa hình, mã và luật (`pixilui/drawing.md`, luật khung 18, 4 style, 5 icon chuẩn), dặn không đọc `nhat-ky.md`, `doi-chieu.md`, lịch sử git, không nói đã sửa gì. Tự kiểm chứng từng lỗi nó báo rồi mới sửa. Sửa bất kỳ chỗ nào thì chạy lại từ bước 7.
+11. Đưa lên trang so sánh (`scripts/motion-compare/README.md`), nhãn "Lượt N, chờ duyệt". Ghi `nhat-ky.md`, `docs/HANDOFF.md`, commit, push.
 
-**Báo Linh:** bảng icon và động tác, nói rõ đã kiểm gì ở style nào và chưa kiểm gì. Không nói "đã rà soát" hay "đạt" cho mục chưa làm. Chờ Linh duyệt rồi mới sang lượt sau.
+**Báo Linh:** bảng icon và động tác, kèm bảng đã kiểm, chưa kiểm. Không nói "đã rà soát" hay "đạt" cho mục chưa làm. Chờ Linh duyệt rồi mới sang lượt sau.
 
 **Chưa kiểm được trong phiên cloud:** cảm giác khi chạy thật, Safari, Firefox.
 **Chưa làm:** nối `motion/ky/` vào web, gói npm, Animated SVG, Lottie. Mỗi hình trên trang cần tên mặt nạ riêng (chữ `ID` trong `ve` là chỗ giữ), và phần tử động có thể nằm trong `mask` hay `g[data-lop]` (`movers` ở `motion-runtime.ts` đã xử lý; `motion-export.ts`, `motion-css.ts`, `motion-lottie.ts` thì chưa).

@@ -1,8 +1,9 @@
 // Xem và kiểm icon làm kỹ (motion/ky/<tên>.mjs) bằng đúng engine của web.
 //   npm run motion:ky -- <tên,tên> <thư mục ảnh>
 // Ảnh: <tên>.png (24 khung x 4 style, mỗi style 2 hàng), <tên>-24.png (12 khung ở 24 px), <tên>-nho.png (16 và 20 px, nền sáng rồi tối).
+// và <tên>-mau.png (outline, fill một màu như mặc định trên web: phần màu 2 trùng màu chính).
 // Đo ở cả 4 style: hình nghỉ và khung cuối trùng hình gốc; không ra ngoài 18 x 18; không nhảy hình giữa hai khung;
-// không hở sọc ở chỗ nối hai mảng (cỡ 16, 20, 24 px); rê chuột lại giữa chừng không giật; chạy xong sạch; đứng yên khi máy giảm chuyển động.
+// không hở sọc ở chỗ nối hai mảng (cỡ 16, 20, 24, 48 px); rê chuột lại ở 9 thời điểm không giật, không văng khỏi khung; chạy xong sạch; đứng yên khi máy giảm chuyển động.
 import nodeModule, { createRequire } from "node:module";
 import { readFileSync } from "node:fs";
 import http from "node:http";
@@ -69,6 +70,11 @@ await Promise.all(names.split(",").map(async (n) => {
   await p.setViewportSize({ width: 12 * 30, height: 4 * 30 });
   await p.evaluate("ve({px:24,pad:3,at:[0,.08,.16,.25,.34,.42,.5,.58,.65,.72,.82,1]})");
   await sharp(await p.screenshot()).resize({ width: 720, kernel: "nearest" }).png().toFile(`${out}/${n}-24.png`);
+  // Một màu: mặc định trên web, chỗ dễ dính thành khối đặc nhất
+  await p.setViewportSize({ width: 1212, height: 808 });
+  await p.evaluate("ve({px:95,pad:3,cot:12,at:Array.from({length:24},(_,i)=>i/23)});document.head.innerHTML='<style>svg{--hi-c2:currentColor!important}</style>'");
+  await sharp(await p.screenshot()).toBuffer().then(async (f: Buffer) => sharp({ create: { width: 1212, height: 404, channels: 3, background: "#fff" } }).composite([{ input: await sharp(f).extract({ left: 0, top: 0, width: 1212, height: 202 }).toBuffer(), left: 0, top: 0 }, { input: await sharp(f).extract({ left: 0, top: 404, width: 1212, height: 202 }).toBuffer(), left: 0, top: 202 }]).png().toFile(`${out}/${n}-mau.png`));
+  await p.evaluate("document.head.innerHTML=''");
   const px = 54, pad = 18, w = px + 2 * pad;
   await p.setViewportSize({ width: w * (N + 2), height: w * 4 });
   await p.evaluate(`ve({px:${px},pad:${pad},goc:true,at:Array.from({length:${N + 1}},(_,i)=>i/${N})})`);
@@ -80,6 +86,25 @@ await Promise.all(names.split(",").map(async (n) => {
     for (let i = 2; i < N + 2; i++) { let q = 0; for (let y = 0; y < w; y++) for (let x = 0; x < w; x++) if (x < pad || y < pad || x >= pad + px || y >= pad + px) q += at(i * w + x, j * w + y) / 255; if (q > ink) { ink = q; k = i - 1; } }
     if (ink > 1.5) { bad++; console.log(`${n} ${s}: vượt khung ở ${Math.round((k / N) * K.spec.dur)} ms (mực ${ink.toFixed(1)})`); }
   });
+  // Rê chuột lại ở 9 thời điểm (cột nhóm 9), xem 8 khung trong 140 ms nối dáng: không khung nào ra ngoài
+  const LAI = Array.from({ length: 9 }, (_, i) => (i + 1) / 10), SAU = [0, 20, 40, 60, 80, 100, 120, 140];
+  await p.setViewportSize({ width: LAI.length * SAU.length * 48, height: 4 * 48 });
+  await p.evaluate(async ({ K, STYLES, LAI, SAU }: { K: { spec: KeyframeSpec; ve: Record<string, string> }; STYLES: string[]; LAI: number[]; SAU: number[] }) => {
+    const { playKeyframes } = await import("/motion-runtime.js" as string) as typeof import("../../src/lib/motion-runtime.ts");
+    document.body.innerHTML = "<style>div{position:absolute;padding:12px}svg{display:block;overflow:visible;color:#000}</style>" + STYLES.map((s, j) => LAI.flatMap((_, a) => SAU.map((_, c) => `<div style="left:${(a * SAU.length + c) * 48}px;top:${j * 48}px"><svg data-a="${a}" data-c="${c}" width="24" height="24" viewBox="0 0 18 18">${K.ve[s].replaceAll("ID", `l${j}_${a}_${c}`)}</svg></div>`)).join("")).join("");
+    document.querySelectorAll("svg").forEach((v) => {
+      const an = () => v.getAnimations({ subtree: true });
+      playKeyframes(v, K.spec); an().forEach((x) => (x.currentTime = LAI[+v.dataset.a!] * K.spec.dur));
+      playKeyframes(v, K.spec); an().forEach((x) => { x.pause(); x.currentTime = SAU[+v.dataset.c!]; });
+    });
+  }, { K: { spec: K.spec, ve: K.ve }, STYLES, LAI, SAU });
+  const lai = await p.screenshot({ path: `${out}/${n}-lai.png` });
+  const L = await sharp(lai).greyscale().raw().toBuffer({ resolveWithObject: true });
+  for (let j = 0; j < 4; j++) for (let a = 0; a < LAI.length; a++) {
+    let q = 0;
+    for (let c = 0; c < SAU.length; c++) for (let y = 0; y < 48; y++) for (let x = 0; x < 48; x++) if (x < 12 || y < 12 || x > 35 || y > 35) q += (255 - L.data[(j * 48 + y) * L.info.width + (a * SAU.length + c) * 48 + x]) / 255;
+    if (q > 2) { bad++; console.log(`${n} ${STYLES[j]}: rê chuột lại lúc ${Math.round(LAI[a] * K.spec.dur)} ms thì văng khỏi khung (mực ${q.toFixed(0)})`); }
+  }
   // Chạy lại giữa chừng, chạy xong, giảm chuyển động
   const chay = async (giam: boolean) => p.evaluate(async ({ K, STYLES, giam }: { K: { spec: KeyframeSpec; ve: Record<string, string> }; STYLES: string[]; giam: boolean }) => {
     const { playKeyframes } = await import("/motion-runtime.js" as string) as typeof import("../../src/lib/motion-runtime.ts");
@@ -99,11 +124,11 @@ await Promise.all(names.split(",").map(async (n) => {
   await p.emulateMedia({ reducedMotion: "reduce" });
   for (const x of [...loi, ...await chay(true)]) { bad++; console.log(`${n} ${x}`); }
   await p.close();
-  // Sọc hở: so hình ở màn hình thường với chính nó vẽ nét gấp 8 lần, chỉ xét điểm nằm hẳn trong vùng đồng màu.
+  // Sọc hở: so hình ở màn hình thường với chính nó vẽ nét gấp 5 lần, chỉ xét điểm nằm hẳn trong vùng đồng màu.
   // Vài khung giữa lúc lật thì mắt không thấy, nên chỉ báo khi lệch trên 18/255 và kéo dài từ 6 khung (trong 30) trở lên.
-  const Z = 8, F = 30, O = 28, CO = [16, 20, 24];
+  const Z = 5, F = 30, O = 52, CO = [16, 20, 24, 48], H = STYLES.length * CO.length;
   const [thuong, net] = await Promise.all([1, Z].map(async (dpr) => {
-    const c = await b.newContext({ viewport: { width: F * O, height: 12 * O }, deviceScaleFactor: dpr }), q = await c.newPage();
+    const c = await b.newContext({ viewport: { width: F * O, height: H * O }, deviceScaleFactor: dpr }), q = await c.newPage();
     await q.goto(`http://localhost:${(srv.address() as { port: number }).port}/`);
     await q.evaluate(async ({ K, STYLES, CO, F, O }: { K: { spec: KeyframeSpec; ve: Record<string, string> }; STYLES: string[]; CO: number[]; F: number; O: number }) => {
       const { playKeyframes } = await import("/motion-runtime.js" as string) as typeof import("../../src/lib/motion-runtime.ts");
@@ -116,7 +141,7 @@ await Promise.all(names.split(",").map(async (n) => {
   }));
   const W = thuong.info.width, that = new Float32Array(W * thuong.info.height);
   for (let i = 0; i < net.data.length; i++) that[Math.floor(i / net.info.width / Z) * W + Math.floor((i % net.info.width) / Z)] += net.data[i] / (Z * Z);
-  for (let j = 0; j < 12; j++) {
+  for (let j = 0; j < H; j++) {
     let nang = 0, khung = 0;
     for (let i = 0; i < F; i++) {
       let m = 0;
@@ -125,10 +150,19 @@ await Promise.all(names.split(",").map(async (n) => {
         for (const k of [-W - 1, -W, -W + 1, -1, 0, 1, W - 1, W, W + 1]) { const v = that[y * W + x + k]; lo = Math.min(lo, v); hi = Math.max(hi, v); }
         if (hi - lo <= 3 && lo < 250) m = Math.max(m, Math.abs(thuong.data[y * W + x] - that[y * W + x]));
       }
+      // Cỡ lớn: đường mảnh 1 đến 2 điểm (ở nét gấp 5) kẹp giữa hai vùng cùng màu là hai mảng chỉ chạm mép nhau.
+      if (CO[j % CO.length] === 48) {
+        const w = net.info.width, g = net.data;
+        const vet = (k: number, b: number) => { const t = g[k - 2 * b], d = g[k + 2 * b]; return t < 235 && Math.abs(t - d) < 4 && Math.abs(t - g[k - 3 * b]) < 4 && Math.abs(d - g[k + 3 * b]) < 4 && Math.abs(g[k] - t) > 12; };
+        // Đoạn liền dài nhất theo hàng hoặc cột: mũi nhọn của khe thật chỉ dài vài điểm, vệt hở thì dài.
+        let dem = 0;
+        for (const [b, buoc] of [[w, 1], [1, w]]) for (let u = 1; u < (O - 2) * Z; u++) { let dai = 0; for (let v = Z; v < (O - 1) * Z; v++) { const k = buoc === 1 ? (j * O * Z + Z + u) * w + i * O * Z + v : (j * O * Z + v) * w + i * O * Z + Z + u; dai = vet(k, b) ? dai + 1 : 0; dem = Math.max(dem, dai); } }
+        if (dem > 20) m = Math.max(m, 99); // đo thử: vệt hở 38 đến 41 điểm, khe thật dài nhất 15
+      }
       if (m > 18) khung++;
       nang = Math.max(nang, m);
     }
-    if (khung >= 6) { bad++; console.log(`${n} ${STYLES[Math.floor(j / 3)]} ${CO[j % 3]}px: hở sọc ở chỗ nối, lệch ${nang.toFixed(0)}/255, ${khung}/${F} khung`); }
+    if (khung >= 6) { bad++; console.log(`${n} ${STYLES[Math.floor(j / CO.length)]} ${CO[j % CO.length]}px: hở sọc ở chỗ nối, lệch ${nang.toFixed(0)}/255, ${khung}/${F} khung`); }
   }
 }));
 await b.close(); srv.close();

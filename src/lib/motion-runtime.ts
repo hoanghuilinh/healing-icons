@@ -16,6 +16,34 @@ export const isColor2 = (el: Element) => el.matches('[data-color="color-2"]') ||
 export const strokedShapes = (el: Element) =>
   [el, ...Array.from(el.querySelectorAll(SHAPES))].filter((s) => s.matches(SHAPES) && getComputedStyle(s).stroke !== "none");
 
+/**
+ * Dáng nằm giữa hai ma trận khi nối lượt đang dở vào lượt mới. Trình duyệt tự nội suy thì xoay quanh góc khung (0 0), nên vật
+ * đang quay bị văng đi. Ở đây tâm c của bộ phận đi thẳng từ chỗ cũ tới chỗ mới, còn góc quay đi theo đường ngắn nhất.
+ */
+export function mixPose(from: string, to: string, w: number, [cx, cy]: [number, number]) {
+  const [A, B] = [from, to].map((t) => new DOMMatrix(t));
+  const mix = (a: number, b: number) => a + (b - a) * w;
+  const L = [A, B].map((m) => ({ r: Math.atan2(m.b, m.a), sx: Math.hypot(m.a, m.b), det: m.a * m.d - m.b * m.c, k: m.a * m.c + m.b * m.d }));
+  let l = [mix(A.a, B.a), mix(A.b, B.b), mix(A.c, B.c), mix(A.d, B.d)];
+  // Cùng mặt thì tách góc, co giãn, nghiêng. Khác mặt (nắp đang lật) thì đi thẳng qua lúc dẹt.
+  if (L[0].det * L[1].det > 0 && L[0].sx > 1e-3 && L[1].sx > 1e-3) {
+    let dr = L[1].r - L[0].r;
+    dr -= 2 * Math.PI * Math.round(dr / (2 * Math.PI));
+    const r = L[0].r + dr * w, sx = mix(L[0].sx, L[1].sx), sy = mix(L[0].det / L[0].sx, L[1].det / L[1].sx), k = mix(L[0].k / L[0].sx, L[1].k / L[1].sx);
+    const [c, n] = [Math.cos(r), Math.sin(r)];
+    l = [sx * c, sx * n, k * c - sy * n, k * n + sy * c];
+  }
+  const x = mix(A.a * cx + A.c * cy + A.e, B.a * cx + B.c * cy + B.e), y = mix(A.b * cx + A.d * cy + A.f, B.b * cx + B.d * cy + B.f);
+  return `matrix(${[...l, x - l[0] * cx - l[2] * cy, y - l[1] * cx - l[3] * cy].map((v) => +v.toFixed(5)).join()})`;
+}
+/** Tâm để nối dáng: gốc xoay của bộ phận nếu ghi theo khung (vb), không thì tâm hình. */
+function pivotOf(el: SVGElement, spec: KeyframeSpec): [number, number] {
+  const m = /^vb (-?[\d.]+) (-?[\d.]+)$/.exec(spec.parts?.[el.getAttribute("data-part") ?? ""]?.o ?? "");
+  if (m) return [+m[1], +m[2]];
+  const b = (el as SVGGraphicsElement).getBBox();
+  return [b.x + b.width / 2, b.y + b.height / 2];
+}
+
 const running = new WeakMap<SVGSVGElement, Animation[]>();
 
 type Job = [SVGElement, Keyframe[], number, boolean];
@@ -82,7 +110,17 @@ export function playKeyframes(svg: SVGSVGElement, spec: KeyframeSpec, iterations
       // Bỏ các khung trong BLEND ms đầu, thay bằng dáng hiện tại: trình duyệt nội suy sang lượt mới.
       const rest = frames.filter((f) => (f.offset as number) * spec.dur >= BLEND);
       const keys = Object.keys(frames[0]).filter((k) => k !== "offset");
-      frames = [{ offset: 0, ...Object.fromEntries(keys.map((k) => [k, from[k]])) }, ...rest];
+      const dau: Keyframe[] = [{ offset: 0, ...Object.fromEntries(keys.map((k) => [k, from[k]])) }];
+      const toi = rest[0];
+      if (toi?.transform && from.transform !== toi.transform) {
+        const c = pivotOf(el, spec), N = 8, so = (k: string, w: number) => num(+(from[k] as string) + (+(toi[k] as string) - +(from[k] as string)) * w);
+        for (let i = 1; i < N; i++) {
+          const f: Keyframe = { offset: ((toi.offset as number) * i) / N, transform: mixPose(from.transform as string, toi.transform as string, i / N, c) };
+          for (const k of keys) if (k !== "transform") f[k] = so(k, i / N);
+          dau.push(f);
+        }
+      }
+      frames = [...dau, ...rest];
     }
     const a = el.animate(frames, { duration: spec.dur, delay: from ? 0 : lag, easing: "linear", fill: "backwards", iterations });
     const clean = () => {

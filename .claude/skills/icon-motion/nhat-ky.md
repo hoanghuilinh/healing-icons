@@ -29,7 +29,7 @@
 - Chi tiết mờ dần trông bẩn. Cho nó nhập vào nét rồi tắt.
 - Lật nắp: gốc lật đặt đúng chỗ nắp rộng nhất, riêng cho từng style, nếu không góc thân sẽ lòi ra. Mảnh nối phải thu về đúng nếp gấp, nếu không để lại một sợi mảnh (`envelope` Fill Duo).
 - Hai mảng tô nối nhau phải chồng ít nhất 2 đơn vị, phần chồng lùi vào 1 đơn vị so với cạnh ngoài. Chồng 0,6 thì hở sọc mờ ở 16 đến 24 px trên màn hình thường (`house`, lệch 37/255); không lùi vào thì cạnh ngoài có khấc. Nhìn cỡ lớn không thấy lỗi này, `motion:ky` đã tự đo.
-- Miệng vật mở ra (phong bì Fill) cần một lớp lót riêng (`AN` + `op`), đừng kéo giãn nắp để lấp.
+- Mặc định trên web, màu 2 trùng màu chính. Vật mở ra ở Fill phải chừa khoảng trống để thấy các mảng tách nhau; lót kín thì thành khối đặc (`envelope` Fill, soát độc lập tìm ra). Đừng chỉ xem ảnh có màu xanh.
 - Track `s` lúc nghỉ là 1, `op` lúc nghỉ là 0: chi tiết không bắt đầu ở mức đó thì phải ghi mốc `0L`.
 
 **Nhịp**
@@ -43,3 +43,4 @@
 - Xem dày Outline và Fill, xem thưa Duo: lỗi còn sót nằm đúng ở Fill Duo.
 - 12 khung là thưa: nhảy hình và răng rung chỉ lộ khi đo từng khung 60 fps.
 - Chưa đối chiếu từng con số với `pixilui/drawing.md` nên lệch 4 chỗ (co quá 0,8, quay nửa vòng, đường cong, mốc 60%). Từ nay làm theo `doi-chieu.md`.
+- Soát độc lập lượt 1 tìm ra 2 lỗi nặng mà mình không thấy: bánh răng văng khỏi trục khi rê chuột lại (lỗi bộ máy, đã sửa bằng `mixPose`), phong bì Fill thành khối đen.

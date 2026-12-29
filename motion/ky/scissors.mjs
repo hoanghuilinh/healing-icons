@@ -5,11 +5,11 @@ const EO = 'fill-rule="evenodd"';
 export default {
   y: "Kéo lùi ra và há rộng quanh chốt, lao tới cắt phập một nhát, mẩu giấy ở đường cắt gập xuống rồi bật lên",
   spec: spec(780, {
-    // Hai nửa kéo quay ngược chiều nhau quanh chốt, cùng đi theo keo.
-    keo: { o: "9.27 7.75", tx: "200G -1.3, 330F 1.1, 420G 1.1, 600G -.15, 730G 0" },
-    a: { o: "9.27 7.75", up: "keo", r: "200G 18, 330F -4, 420G -4, 600G 1, 730G 0" },
-    b: { o: "9.27 7.75", up: "keo", r: "200G -20, 330F 14, 420G 14, 600G -2.5, 730G 0" },
-    vach: { o: "16.25 7.75", r: "305G 0, 390O -24, 580G 6, 730G 0", ty: "305G 0, 390O .5, 580G -.15, 730G 0" },
+    // Lúc cắt cả kéo chúc xuống: lưỡi chạm đầu vạch rồi vạch mới gập. Hai nửa kéo quay ngược chiều nhau quanh chốt, cùng đi theo keo.
+    keo: { o: "9.27 7.75", tx: "190G -1.3, 320F 1, 410G 1, 600G -.15, 730G 0" },
+    a: { o: "9.27 7.75", up: "keo", r: "190G 18, 320F 6, 410G 6, 600G -1.5, 730G 0" },
+    b: { o: "9.27 7.75", up: "keo", r: "190G -20, 320F 24, 410G 24, 600G -2.5, 730G 0" },
+    vach: { o: "16.25 7.75", r: "317L 0, 375O -24, 420G -24, 590G 6, 730G 0", ty: "317L 0, 375O .7, 420G .7, 590G -.15, 730G 0" },
   }),
   ve: {
     outline: net("vach", VACH, 2) + net("a", CANH, 2) + net("a", VONG, 2) + net("b", LUOI) + net("b", VONG2),

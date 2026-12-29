@@ -1,28 +1,31 @@
 import { spec, net, mang, AN } from "./_dung.mjs";
 const TAY = "M13.953 7.578l1.109-1.109c.586-.586.586-1.536 0-2.121l-1.409-1.409c-.586-.586-1.536-.586-2.121 0l-1.109 1.109z", THAN = "M8.6544 5.8146 4.147 10.322c-.25.25-.429.562-.52.904L2.5 15.499l4.273-1.127c.342-.09.654-.27.904-.52l4.5074-4.5074", LOI = "M10.4044 7.5646 6.265 11.704";
 // Ngòi đi từ trái sang phải theo một gợn rưỡi; nét mực là đúng vết ngòi đi qua nên tính chung một công thức.
-const [T0, T1, N, GON] = [130, 540, 26, 1.5], n2 = (v) => +v.toFixed(2);
+const [T0, T1, N, GON] = [130, 525, 26, 1.5], n2 = (v) => +v.toFixed(2);
 const vet = Array.from({ length: N + 1 }, (_, i) => {
   const u = i / N, e = 0.65 * u + 0.35 * u * u * (3 - 2 * u), p = 2 * Math.PI * GON * e;
   return { t: Math.round(T0 + (T1 - T0) * u), x: 1.6 + 4.9 * e, y: 17.1 - (1.2 - 0.52 * e) * (1 - Math.cos(p)), r: 6 - 18 * Math.min(1, e * 1.25) + 2.5 * Math.sin(p) };
 });
 const dai = [0]; vet.slice(1).forEach((v, i) => dai.push(dai[i] + Math.hypot(v.x - vet[i].x, v.y - vet[i].y)));
 const moc = (f) => vet.map((v, i) => `${v.t}L ${n2(f(v, i))}`).join(", ");
-// Nét mực đi sau ngòi một chút (lui), viết xong thì cạn từ đầu nét trước khi bút quay về, để bút không đè lên mực.
-const muc = (lui) => ({ o: "2.5 15.5", d: `0L 1, ${moc((_, i) => 1 - Math.max(0, dai[i] - lui) / dai[N])}, 555L ${n2(lui / dai[N])}, 655G -1, 656L 1`, op: `${T0 - 1}L 0, ${T0}L 1, 654L 1, 655L 0` });
+// Nét mực đi sau ngòi một chút (lui). Viết xong bút còn tì tại chỗ, mực cạn từ đầu nét, giọt cuối co hẳn vào ngòi rồi bút mới nhấc đi.
+const muc = (lui) => {
+  const c = vet[dai.findIndex((x) => x >= dai[N] - lui)];
+  return { o: `${n2(c.x)} ${n2(c.y)}`, d: `0L 1, ${moc((_, i) => 1 - Math.max(0, dai[i] - lui) / dai[N])}, 530L ${n2(lui / dai[N])}, 600G ${n2(lui / dai[N] - 0.97)}`, s: "580L 1, 608L 0", op: `${T0 - 1}L 0, ${T0}L 1, 607L 1, 608L 0` };
+};
 const MUC = net("muc", "M" + vet.map((v) => `${n2(v.x)} ${n2(v.y)}`).join("L"), 1, AN);
 export default {
   y: "Bút lùi về mép trái, viết một nét lượn sang phải, đuôi bút vung rộng hơn ngòi, rồi nhấc ngòi về chỗ",
   spec: spec(940, {
     but: {
       o: "2.5 15.5",
-      tx: `${moc((v) => v.x - 2.5).replace("L", "O")}, 580G 3.95, 760G -.35, 900G 0`,
-      ty: `${moc((v) => v.y - 15.5).replace("L", "O")}, 580G .3, 690G -.4, 780G .3, 900G 0`,
-      r: `${moc((v) => v.r).replace("L", "O")}, 580G -12, 760G 2, 900G 0`,
+      tx: `${moc((v) => v.x - 2.5).replace("L", "O")}, 608G 3.85, 770G -.35, 900G 0`,
+      ty: `${moc((v) => v.y - 15.5).replace("L", "O")}, 608G .3, 645G .3, 715G -.35, 790G .3, 900G 0`,
+      r: `${moc((v) => v.r).replace("L", "O")}, 608G -12.2, 770G 2, 900G 0`,
     },
     muc: muc(0.6),
     mucd: muc(1.3),
-  }),
+  }, { tron: true }),
   ve: {
     outline: MUC + net("but", TAY, 2) + net("but", THAN) + net("but", LOI),
     "outline-duo": MUC + mang("but", TAY, 2, 'opacity=".3"') + net("but", TAY) + net("but", THAN) + net("but", LOI),

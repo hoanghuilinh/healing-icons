@@ -3,10 +3,10 @@ const T = "M4.75 2.25c0 3.86.557 5.456 2.46 6.75-1.903 1.294-2.46 2.89-2.46 6.75
 const DE1 = "M3.75 1.5h10.5a.75.75 0 0 1 0 1.5H3.75a.75.75 0 0 1 0-1.5", DE2 = "M3.75 15h10.5a.75.75 0 0 1 0 1.5H3.75a.75.75 0 0 1 0-1.5";
 export default {
   y: "Đồng hồ cát nghiêng lấy đà, được nhấc lên lật đúng nửa vòng, quá một chút rồi đặt xuống mặt bàn, bẹp nhẹ và đứng yên",
-  // Hình trùng lại sau nửa vòng nên lật đúng 180 độ, rê chuột lại nối theo nửa vòng gần nhất (deu). Góc đế xa tâm 9,3 nên lúc quay ngang vật bẹp còn .9 cho vừa khung.
+  // Hình trùng lại sau nửa vòng nên lật đúng 180 độ, rê chuột lại nối theo nửa vòng gần nhất (deu). Góc đế xa tâm 9,3 nên lúc quay ngang vật bẹp còn .84: vừa khung cả khi rê chuột lại.
   // Tâm co ở giữa: bẹp .9 đi cùng ty .75 để đế không rời mặt bàn.
   spec: spec(840, {
-    than: { o: "9 9", deu: 180, r: "140G -13, 480S 188, 590G 180", ty: "140G .75, 250G 0, 380G 0, 480O -1, 590F .75, 760G 0", sy: "140G .88, 390G .88, 480G .95, 510G .95, 590F .9, 760G 1", sx: "140G 1.04, 370G 1, 510G 1, 590F 1.05, 760G 1" },
+    than: { o: "9 9", deu: 180, r: "140G -13, 480S 188, 590G 180", ty: "140G .7, 250G 0, 380G 0, 480O -1, 590F .75, 760G 0", sy: "140G .84, 390G .84, 480G .95, 510G .95, 590F .9, 760G 1", sx: "510G 1, 590F 1.05, 760G 1" },
   }),
   ve: {
     outline: net("than", T) + net("than", P) + net("than", D1, 2) + net("than", D2, 2),

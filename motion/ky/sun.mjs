@@ -11,7 +11,7 @@ const tias = (c) => TIA.map(([d], i) => net(`t${i}`, d, c)).join("");
 export default {
   y: "Mặt trời thu mình, tám tia co lại thành chấm nắng sát đĩa, rồi phóng ra lần lượt quanh vòng theo chiều kim đồng hồ, đĩa bừng lên theo",
   spec: spec(900, {
-    dia: { o: "9 9", s: "170G .85, 230G .85, 420G .88, 560O 1.07, 700G .985, 830G 1" },
+    dia: { o: "9 9", s: "170G .85, 230G .85, 420G .88, 560O 1.05, 700G .985, 830G 1" },
     ...Object.fromEntries(TIA.map((v, i) => [`t${i}`, tia(v, i)])),
   }),
   ve: {

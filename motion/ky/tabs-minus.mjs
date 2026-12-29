@@ -13,7 +13,7 @@ export default {
     tru: { o: "14.75 14.25", tx: theo((a, b) => b - 17.25), d: theo((a, b) => 1 - (b - a) / DAI), op: `0L 0, 1L 1, ${DUR - 1.4}L 1, ${DUR - 0.7}L 0` },
     yen: { o: "14.75 14.25", op: `0L 1, 1L 0, ${DUR - 1.4}L 0, ${DUR - 0.7}L 1` },
     than: { o: "9 15", tx: `${T}L 0, ${T + 110}O -1.25, ${T + 170}L -1.25, 660G .15, 790G 0` },
-    ...the(DUR, `0L 0`, `${T}L 0, ${T + 160}F 4, ${T + 225}L 4, 725O -.35, 840G 0`),
+    ...the(DUR, `0L 0`, `${T}L 0, ${T + 160}F 4, ${T + 245}L 4, 725G -.35, 840G 0`),
   }, { tron: true }),
   ve: veTabs(VIEN, (c) => net("yen", YEN, c) + net("tru", DONG, c, AN), netDen("yen", YEN, 4.5) + netDen("tru", DONG, 4.5, AN) + netDen("than", YEN, 4.46)),
 };

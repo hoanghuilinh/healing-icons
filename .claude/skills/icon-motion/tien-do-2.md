@@ -43,7 +43,8 @@ Trạng thái: giao (agent đang làm) > viết > soát > sửa > xong. Quy trì
 | 5/19 | volume-plus, volume-xmark, bolt-lightning-slash, camera-sparkle, circle-plus-minus | xong | thân loa chung `loa`, `mieng` ở volume-plus.mjs; circle-plus-minus dấu trừ co gần thành chấm ở 16 px khoảng 50 ms |
 | 5/9 | credit-card-heart, credit-card-lock, credit-card-minus, credit-card-pen, credit-card-plus | xong | thẻ chung `batThe`, `the`, `HO_TRON` ở credit-card-heart.mjs (bật 8 độ quanh góc dưới trái); khe 0,97 đến 0,99 ở lock, pen, plus |
 | 5/15 | house-user, office-user, battery-alert, brain-sparkle, connect-plus | xong | battery-alert duo vẽ mảng đầy, lỗ đi theo biển; về mép phải 0,22 ở 2 ms cuối, bỏ đi thì văng khung khi rê lại |
-| 5/13 | house-dots, house-link, house-minus, house-pen, house-pin | giao | |
+| 5/13 | house-dots, house-link, house-minus, house-pen, house-pin | viết, điều phối đã xem, chờ soát | nhà khuyết chung `nhaKhuyet`, `hichNha` ở house-link.mjs; house-pen: hình gốc Fill lố khung 0,011 nên `khung.cjs` báo ở 0 ms |
+| 5/8 | box-search, box-shield, box-sparkle, credit-card-alert, credit-card-check | giao | |
 | 5/18 | music-note-2-sparkle, music-note-slash, music-note-sparkle, music-plus, volume-minus | xong | music-note-slash: vạch trượt dọc thân rồi chém, không rút ngắn; music-plus khe 0,73 (gốc 0,74) |
 | 5/17 | plug-3-sparkle, plug-sparkle, microphone-2-slash, microphone-slash, music-note-2-plus | xong | dấu `sparkle` ở hai icon plug thật ra là tia sét, dùng động từ `bolt`; hai mic: vạch rút sâu khoảng 200 ms, nửa trên vẫn bị cắt (như bell-slash) |
 | 5/16 | monitor-settings, phone-check, phone-dots, phone-plus, phone-slash | xong | ống nghe chung `veNghe`, `hichNghe` ở phone-check.mjs; phone-dots khe 0,94 tới chấm 1 (nghỉ 1,35) |
@@ -62,3 +63,4 @@ Trạng thái: giao (agent đang làm) > viết > soát > sửa > xong. Quy trì
 
 ## Hỏi Linh (hình gốc)
 - `hexagon-sparkle`: đốm lệch tâm vỏ lục giác (tâm đốm 10, 8; tâm vỏ 9, 9) ở cả 4 style. Đang giữ nguyên hình gốc.
+- `house-pen` Fill: đáy bút ở y 18,011, lố khung 0,011 (mắt không thấy); giữ nguyên.

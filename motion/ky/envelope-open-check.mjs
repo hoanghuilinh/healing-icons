@@ -24,7 +24,7 @@ export default {
   }, { tron: true }),
   ve: {
     outline: net("nap", NAP) + net("than", THAN) + dau(2),
-    "outline-duo": khoet(HO, mang("than", NEN, 2, 'opacity=".3"')) + net("nap", NAP) + net("than", THAN) + dau(1),
+    "outline-duo": khoet(HO.replace("8.8a5.2 5.2 0 1 0 0 10.4 5.2 5.2 0 0 0 0-10.4", "8.55a5.45 5.45 0 1 0 0 10.9 5.45 5.45 0 0 0 0-10.9"), mang("than", NEN, 2, 'opacity=".3"')) + net("nap", NAP) + net("than", THAN) + dau(1),
     fill: net("nap", NAP) + khoet(HO, mang("than", THANT)) + dau(2),
     "fill-duo": khoet(HO, mang("than", THAND, 2, 'opacity=".4"')) + mang("napd", NAPD) + dau(1),
   },

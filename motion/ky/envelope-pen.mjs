@@ -6,7 +6,7 @@ const BUTT = "M17.3669 10.9824L17.1992 10.8147L17.0315 10.647C16.3713 9.98541 15
 const [T0, T1, N] = [150, 510, 24], n2 = (v) => +v.toFixed(2);
 const vet = Array.from({ length: N + 1 }, (_, i) => {
   const u = i / N, e = 0.6 * u + 0.4 * u * u * (3 - 2 * u);
-  return { t: Math.round(T0 + (T1 - T0) * u), x: 10.1 + 2.45 * e, y: 17 - (0.55 - 0.35 * e) * (1 - Math.cos(2 * Math.PI * 1.5 * e)), r: 10 - 28 * Math.min(1, e * 1.1) };
+  return { t: Math.round(T0 + (T1 - T0) * u), x: 10.1 + 2.45 * e, y: 17 - 0.5 * (1 - Math.cos(2 * Math.PI * e)), r: 10 - 28 * Math.min(1, e * 1.1) };
 });
 const dai = [0]; vet.slice(1).forEach((v, i) => dai.push(dai[i] + Math.hypot(v.x - vet[i].x, v.y - vet[i].y)));
 const moc = (f) => vet.map((v, i) => `${v.t}${i ? "L" : "O"} ${n2(f(v, i))}`).join(", "), lui = 0.5, het = 1 - lui / dai[N];
@@ -26,7 +26,7 @@ hich.than.r = hich.than.r.replace("-4,", "-5,").replace("-3.8", "-4.8");
 export default {
   y: "Bút viết một nét gợn dưới phong bì, đuôi bút dựng lên hích phong bì ngả ra, nắp thư hé, rồi bút nhấc về chỗ và phong bì rơi về khép lại",
   spec: spec(900, {
-    but: { o: "11 17", tx: `${moc((v) => v.x - 11)}, 580G 1.55, 730G -.15, 850G 0`, ty: `${moc((v) => v.y - 17)}, 580G -.3, 640G -.25, 760G .1, 850G 0`, r: `${moc((v) => v.r)}, 580G -18, 740G 1, 850G 0` },
+    but: { o: "11 17", tx: `${moc((v) => v.x - 11)}, 580G 1.55, 730G -.15, 850G 0`, ty: `${moc((v) => v.y - 17)}, 580G 0, 640G -.25, 760G .1, 850G 0`, r: `${moc((v) => v.r)}, 580G -18, 740G 1, 850G 0` },
     muc: { o: "13.8 15.75", d: `0L 1, ${moc((_, i) => 1 - Math.max(0, dai[i] - lui) / dai[N])}, 525L ${n2(1 - Math.max(0, dai[N] - lui) / dai[N])}, 592G ${n2(-het)}`, op: `${T0 - 1}L 0, ${T0}L 1, 591L 1, 592L 0` },
     ...hich, napg: { ...hich.napd, o: "9 5.25" },
   }, { tron: true }),

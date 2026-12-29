@@ -19,13 +19,16 @@ Trạng thái: giao (agent đang làm) > viết > soát > sửa > xong. Quy trì
 | 3/3 | chat-bubble-lock, chat-bubble-pen, chat-bubble-plus, chat-bubble-sparkle, chat-bubble-star | xong | chat-bubble-pen: mẩu mực cuối còn cục nhỏ ở ngòi lúc 575 đến 591 ms; star nhảy 1,2 vì chật |
 | 3/4 | chat-bubble-user, envelope-alert, envelope-ban, envelope-clock, envelope-heart | xong | thân phong bì chung ở envelope-ban.mjs, đã bỏ gờ nắp ở Fill (cả envelope-check, envelope-plus); envelope-ban mở vạch 90 độ bằng cú sập, coi là hai nửa như `lock`; envelope-alert khe đỉnh với nắp 0,77 (nghỉ 0,93) |
 | 3/5 | envelope-minus, envelope-open-check, envelope-open-heart, envelope-pen, envelope-sparkle | xong | envelope-pen quãng viết ngắn, khe bút với thân 0,90 (nghỉ 1,5); envelope-open-check gật quanh góc dưới phải; envelope-open-heart đỉnh chỉ cao hơn chỗ nghỉ 0,4 |
-| 3/6 | feather-2-plus, feather-2-sparkle, feather-plus, message-check, message-clock | viết, điều phối đã xem, chờ soát | lông uốn theo khớp (`uon` ở feather-2-plus.mjs), dữ liệu 31 đến 41 KB mỗi icon, nặng gấp 5 lần icon thường; message ngả 6 độ vì hết chỗ |
+| 3/6 | feather-2-plus, feather-2-sparkle, feather-plus, message-check, message-clock | viết, điều phối đã xem, đang soát | lông uốn theo khớp (`uon` ở feather-2-plus.mjs), dữ liệu 31 đến 41 KB mỗi icon, nặng gấp 5 lần icon thường; message ngả 6 độ vì hết chỗ |
 | 3/11 | pen-draw-sparkle, pen-plus, pen-sparkle, task-search, hexagon-sparkle | xong | pen-draw-sparkle bút xoay 42 độ; pen-sparkle đốm nhỏ phóng 1,25 đến 1,45 |
 | 3/12 | arrow-bold-right-sparkle, arrow-rotate-anticlockwise-check, arrow-rotate-anticlockwise-slash, arrow-rotate-anticlockwise-xmark, arrow-rotate-clockwise-plus | xong | vòng quay dùng chung (`quayVong`, `veVong`) ở arrow-rotate-anticlockwise-check.mjs; quay xong ở 65%; cánh mũi tên ngắn lại 24% lúc quay để không ra khung |
 | 3/7 | message-heart, message-lock, message-pen, message-plus, message-sparkle | xong | thân nhập `lacThan`, `bongBong` từ message-check.mjs; message-heart nét ngang dày hơn nét dọc chút lúc đập |
-| 3/8 | message-star, message-user, msg-check, msg-clock, msg-heart | giao | |
+| 3/8 | message-star, message-user, msg-check, msg-clock, msg-heart | viết, điều phối đã xem, đang soát | thân tròn chung (`lanThan`, `bongTron`) ở msg-check.mjs; msg-clock 1.080 ms; họ msg đọc nhẹ hơn ở 16 px |
 | 3/15 | circle-check-plus, circle-copy-plus, circle-dashed-check, circle-dashed-xmark, circle-info-sparkle | giao | |
 | 3/13 | arrow-rotate-clockwise-slash, cloud-refresh, refresh-anticlockwise-slash, refresh-clockwise-slash, reuse-plus | giao | |
+
+Còn lại của đợt 3 chưa giao: 9, 10, 14, 16, 17, 18, 19, 20 (ý ở `y-dot-3.md`). Sau đó đợt 5, 7...
+Hạn mức: 19:27 UTC 29/12 có cảnh báo gần hết (chưa vượt), đặt lại lúc 20:30 UTC. Không giao nhóm mới tới lúc đó, chỉ để việc đang chạy làm nốt.
 
 ## Báo phiên 1
 - `user-minus` ghép dấu trừ từ hai nửa nét chồng nhau như lỗi vừa sửa ở `magnifier-minus` (giữa nét đậm hơn hai đầu ngay lúc nghỉ ở 16 px). Chưa đo, phiên 1 nên kiểm.

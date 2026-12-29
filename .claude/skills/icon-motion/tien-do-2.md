@@ -18,8 +18,9 @@ Trạng thái: giao (agent đang làm) > viết > soát > sửa > xong. Quy trì
 | 3/2 | users-star, window-user, chat-bubble-check, chat-bubble-clock, chat-bubble-heart | xong | dùng bản đã thử và kiểm của người soát; chat-bubble-clock 1.050 ms vì kim đủ vòng; window-user hai chấm nháy ngoài mức co giãn, người nhích 0,18 về chỗ ở cuối |
 | 3/3 | chat-bubble-lock, chat-bubble-pen, chat-bubble-plus, chat-bubble-sparkle, chat-bubble-star | viết, điều phối đã xem, đang soát | star nhảy 1,2 vì chật; thân nhập từ chat-bubble-check.mjs |
 | 3/4 | chat-bubble-user, envelope-alert, envelope-ban, envelope-clock, envelope-heart | viết, điều phối đã xem, đang soát | thân phong bì chung (`phongBi`, `biHich`) ở envelope-ban.mjs; envelope-alert chỉ lắc một bên, khe đỉnh với nắp 0,67 (nghỉ 0,93) |
-| 3/5 | envelope-minus, envelope-open-check, envelope-open-heart, envelope-pen, envelope-sparkle | giao | |
+| 3/5 | envelope-minus, envelope-open-check, envelope-open-heart, envelope-pen, envelope-sparkle | viết, điều phối đã xem, chờ soát | envelope-open-check gật quanh góc dưới phải (góc trái thì cạnh chạm dấu); envelope-open-heart tim nằm sau mép thư khi tụt, thân lún hai lần |
 | 3/6 | feather-2-plus, feather-2-sparkle, feather-plus, message-check, message-clock | giao | |
+| 3/11 | pen-draw-sparkle, pen-plus, pen-sparkle, task-search, hexagon-sparkle | giao (làm trước vì không cần thân chung) | |
 
 ## Báo phiên 1
 - `user-minus` ghép dấu trừ từ hai nửa nét chồng nhau như lỗi vừa sửa ở `magnifier-minus` (giữa nét đậm hơn hai đầu ngay lúc nghỉ ở 16 px). Chưa đo, phiên 1 nên kiểm.

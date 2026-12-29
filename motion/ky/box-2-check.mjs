@@ -20,8 +20,8 @@ export const hopCheo = ({ x = 0, phai, day, truoc = 16.156, to, bangT, matP, ho 
   };
 };
 /** Hộp bị dấu hích lúc T: vật cứng, xô nghiêng quanh góc đáy trái `do_` độ (bên phải nhấc khỏi đất), rơi phịch xuống, nẩy khẽ một cái; băng dính trên nắp trượt trễ dọc mép nắp theo quán tính lúc hộp khựng lại (hai đầu luôn nằm trên mép).
- * x như hopCheo; tx: dời phải để góc trái không ra ngoài khung (x = 0 cần khoảng .12). */
-export const xoHop = (T, { x = 0, do_ = 3.7, tx = 0.12, nhac = 0.45, dai = 130, giu = 45, roi = 130, cong = "O", truot = 0.7 } = {}) => {
+ * x như hopCheo; tx: dời phải để góc trái không ra ngoài khung (x = 0 cần khoảng .24). */
+export const xoHop = (T, { x = 0, do_ = 4.6, tx = 0.24, nhac = 0.52, dai = 130, giu = 45, roi = 130, cong = "O", truot = 0.7 } = {}) => {
   const a = T + dai, b = a + giu, c = b + roi, d = c + 75, e = d + 75, A = so(truot * 0.914), B = so(truot * 0.406);
   return {
     hop: { o: `${so(x + 1.7)} 13.4`, r: `${T}L 0, ${a}${cong} ${-do_}, ${b}L ${-do_}, ${c}F 0, ${d}O ${-do_ * 0.22}, ${e}F 0`, tx: `${T}L 0, ${a}${cong} ${tx}, ${b}L ${tx}, ${c}F 0`, ty: `${T}L 0, ${a}${cong} ${-nhac}, ${b}L ${-nhac}, ${c}F 0` },
@@ -44,7 +44,7 @@ const ranh = `<path data-part="tich" fill="none" stroke="#000" stroke-width="1.5
 export default {
   y: "Dấu thụt xuống rút ngắn nét tích, bật lên vẽ vụt nét tích ra, hích hộp nghiêng nhấc một bên quanh góc đáy rồi rơi phịch xuống, băng dính trên nắp trượt trễ theo đà",
   spec: spec(900, {
-    dau: { o: "14 14", s: "150O .86, 190G .86, 400O 1, 640G .98, 780G 1", r: "150O -18, 190G -18, 400O 9, 460G 9, 640G -1, 780G 0", tx: "2L -.12, 898.6L -.12, 899.3L 0", ty: "2L -.12, 150O .4, 190G .4, 400O -.8, 460G -.8, 640G -.12, 898.6L -.12, 899.3L 0" },
+    dau: { o: "14 14", s: "150O .86, 190G .86, 400O .955, 460G .955, 640G .98, 780G 1", r: "150O -18, 190G -18, 400O 9, 460G 9, 640G -1, 780G 0", tx: "2L -.12, 898.6L -.12, 899.3L 0", ty: "2L -.12, 150O .4, 190G .4, 400O -.8, 460G -.8, 640G -.12, 898.6L -.12, 899.3L 0" },
     tich: { o: "14 14", up: "dau", d: "150O .2, 190G .2, 400G 0" },
     ...xoHop(240),
   }, { tron: true }),

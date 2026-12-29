@@ -6,8 +6,8 @@ const TRU = "M17.25 13.25H12.25";
 export default {
   y: "Dấu trừ co ngắn về giữa rồi kéo dài bật ra hai phía, hích hộp nghiêng nhấc một bên quanh góc đáy rồi rơi phịch xuống, băng dính trên nắp trượt trễ theo đà",
   spec: spec(860, {
-    tru: { o: "14.75 13.25", d: "160O .52, 200G .52, 390O 0", tx: "160O -1.3, 200G -1.3, 390O -.3, 450G -.3, 620G 0", sx: "200G 1, 390O 1.06, 450G 1.06, 620G .98, 740G 1", ty: "160O .35, 200G .35, 410O -.85, 460G -.85, 620G .08, 740G 0" },
-    ...xoHop(250, { x: 1, do_: 4.8, tx: 0, nhac: 0.2 }),
+    tru: { o: "14.75 13.25", d: "160O .52, 200G .52, 390O 0", tx: "160O -1.3, 200G -1.3, 390O -.27, 470G -.27, 640G 0", sx: "200G 1, 390O 1.06, 450G 1.06, 620G .98, 740G 1", ty: "160O .35, 200G .35, 410O -.85, 460G -.85, 620G .08, 740G 0" },
+    ...xoHop(250, { x: 1, do_: 6, tx: -.12, nhac: 0.3 }),
   }, { tron: true }),
   ve: hopCheo({
     x: 1, phai: 10.25, truoc: 16.069, day: "C8.853 16.185 9.148 16.185 9.406 16.07L10.4138 15.6219",

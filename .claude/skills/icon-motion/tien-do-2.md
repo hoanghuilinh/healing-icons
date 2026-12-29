@@ -29,11 +29,12 @@ Trạng thái: giao (agent đang làm) > viết > soát > sửa > xong. Quy trì
 | 3/9 | msg-lock, msg-pen, msg-plus, msg-sparkle, msg-star | xong | dùng bản thử của người soát, khe từ 1,01; msg-pen vết mực ngắn, ở một màu dính ngòi |
 | 3/10 | msg-user, paper-plane-4-clock, paper-plane-4-link, paperclip-minus, paperclip-plus | xong | paper-plane-4-clock 1.120 ms, phóng xong ở 69% vì chờ kim; khe hai mắt xích lúc chùng 0,75 (nếp chung họ link) |
 | 3/17 | gear-3-sparkle, grid-check, grid-circle-plus, grid-dots, grid-plus | viết, điều phối đã xem, đang soát | ba ô chung (`veBaO`, `datO`) ở grid-plus.mjs |
-| 3/18 | grid-search, grid-sparkle, hexagon-check, square-dashed-minus, square-dashed-plus | giao | |
+| 3/18 | grid-search, grid-sparkle, hexagon-check, square-dashed-minus, square-dashed-plus | viết, điều phối đã xem, chờ soát | hexagon-check vỏ bật trước lúc tích chạm đích 60 ms vì khe gốc chỉ 0,76 |
 | 3/14 | shuffle-sparkle, square-dashed-download, square-dashed-upload, window-download, window-refresh | xong | khung bốn góc chung (`khungBon`) ở square-dashed-download.mjs, cửa sổ chung (`cuaSo`) ở window-download.mjs |
 | 3/16 | clone-plus, clone-xmark, copies-plus, duplicate-plus, eye-2-slash | xong | eye-2-slash rút vạch 0,3 để không thành mắt mở; eye-slash lùi mí cho đồng nhịp; copies-plus khe giữa các tờ 0,41 (gốc 0,54) |
 | 3/19 | square-grid-dots, stack-2-plus, stack-3-plus, stack-x-plus, stack-y-plus | viết, điều phối đã xem, đang soát | stack-x, stack-y vạch dạt dưới 1,5 vì sát mép; họ stack dùng chung ở stack-2-plus.mjs |
 | 3/20 | table-cols-minus, table-cols-plus, table-download, table-lock, table-rows-minus | giao | |
+| 5/1 | suitcase-refresh, suitcase-search, suitcase-settings, suitcase-shield, suitcase-sparkle | giao | |
 
 Đợt 3 đã giao hết. Ý đợt 5 ở `y-dot-5.md`, giao tiếp ngay khi có chỗ trống.
 

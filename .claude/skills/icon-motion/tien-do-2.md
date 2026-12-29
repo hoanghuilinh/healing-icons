@@ -24,7 +24,7 @@ Trạng thái: giao (agent đang làm) > viết > soát > sửa > xong. Quy trì
 | 3/12 | arrow-bold-right-sparkle, arrow-rotate-anticlockwise-check, arrow-rotate-anticlockwise-slash, arrow-rotate-anticlockwise-xmark, arrow-rotate-clockwise-plus | xong | vòng quay dùng chung (`quayVong`, `veVong`) ở arrow-rotate-anticlockwise-check.mjs; quay xong ở 65%; cánh mũi tên ngắn lại 24% lúc quay để không ra khung |
 | 3/7 | message-heart, message-lock, message-pen, message-plus, message-sparkle | xong | thân nhập `lacThan`, `bongBong` từ message-check.mjs; message-heart nét ngang dày hơn nét dọc chút lúc đập |
 | 3/8 | message-star, message-user, msg-check, msg-clock, msg-heart | viết, điều phối đã xem, đang soát | thân tròn chung (`lanThan`, `bongTron`) ở msg-check.mjs; msg-clock 1.080 ms; họ msg đọc nhẹ hơn ở 16 px |
-| 3/15 | circle-check-plus, circle-copy-plus, circle-dashed-check, circle-dashed-xmark, circle-info-sparkle | giao | |
+| 3/15 | circle-check-plus, circle-copy-plus, circle-dashed-check, circle-dashed-xmark, circle-info-sparkle | viết, chờ soát | circle-copy-plus dấu cộng tới đích ở 66%; vòng đứt chung (`vongDut`, `DUT`, bước 45 độ) ở circle-dashed-check.mjs |
 | 3/13 | arrow-rotate-clockwise-slash, cloud-refresh, refresh-anticlockwise-slash, refresh-clockwise-slash, reuse-plus | giao | |
 
 Còn lại của đợt 3 chưa giao: 9, 10, 14, 16, 17, 18, 19, 20 (ý ở `y-dot-3.md`). Sau đó đợt 5, 7...

@@ -16,8 +16,8 @@ Trạng thái: giao (agent đang làm) > viết > soát > sửa > xong. Quy trì
 | 100/20 | pin, map, globe, car, lock-open | xong | globe yếu nhất ở 16 px, kinh tuyến dồn mép thành viền dày vài khung; car đèn nháy 0,35 đến 1,25; map gập còn 60% bề ngang |
 | 3/1 | users-plus, users-search, users-settings, users-shield, users-sparkle | xong | dùng bản đã thử và kiểm của người soát; dùng chung `haiNguoi` ở users-plus.mjs; đốm sparkle thu 0,5 (chấp nhận cho cả họ, ánh sáng tắt rồi bùng); bánh răng xong ở 71% |
 | 3/2 | users-star, window-user, chat-bubble-check, chat-bubble-clock, chat-bubble-heart | xong | dùng bản đã thử và kiểm của người soát; chat-bubble-clock 1.050 ms vì kim đủ vòng; window-user hai chấm nháy ngoài mức co giãn, người nhích 0,18 về chỗ ở cuối |
-| 3/3 | chat-bubble-lock, chat-bubble-pen, chat-bubble-plus, chat-bubble-sparkle, chat-bubble-star | viết, điều phối đã xem, chờ soát | star nhảy 1,2 vì chật; thân nhập từ chat-bubble-check.mjs |
-| 3/4 | chat-bubble-user, envelope-alert, envelope-ban, envelope-clock, envelope-heart | giao | |
+| 3/3 | chat-bubble-lock, chat-bubble-pen, chat-bubble-plus, chat-bubble-sparkle, chat-bubble-star | viết, điều phối đã xem, đang soát | star nhảy 1,2 vì chật; thân nhập từ chat-bubble-check.mjs |
+| 3/4 | chat-bubble-user, envelope-alert, envelope-ban, envelope-clock, envelope-heart | viết, điều phối đã xem, đang soát | thân phong bì chung (`phongBi`, `biHich`) ở envelope-ban.mjs; envelope-alert chỉ lắc một bên, khe đỉnh với nắp 0,67 (nghỉ 0,93) |
 | 3/5 | envelope-minus, envelope-open-check, envelope-open-heart, envelope-pen, envelope-sparkle | giao | |
 | 3/6 | feather-2-plus, feather-2-sparkle, feather-plus, message-check, message-clock | giao | |
 

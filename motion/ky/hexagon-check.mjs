@@ -9,9 +9,9 @@ const vo = net("tren", TREN, 1, PHANG) + net("day", DAY, 1, PHANG) + mang("day",
 export default {
   y: "Nét tích nhấc lên rút đuôi, ấn khuỷu xuống làm lục giác nhún nén lên hai cạnh đáy, đuôi tích quất ra tới đích thì lục giác bật cao lên rồi đứng yên",
   spec: spec(820, {
-    tich: { o: "8 11.75", d: "140O .27, 215L .27, 350S 0", r: "140O -9, 215F 3, 350S 3, 430O 5, 610G -1, 750G 0", tx: "140O .2, 215F 0, 420O -.3, 610G 0", ty: "140O -.7, 215F .9, 292L 1.15, 422O -.8, 600G .1, 740G 0" },
-    tren: { o: "9 9", ty: "205L 0, 262O 1.6, 288L 1.6, 418O -1.05, 455L -1.05, 620G .08, 750G 0" },
-    day: { o: "9 9", ty: "205L 0, 262O .6, 288L .6, 418O -1.05, 455L -1.05, 620G .08, 750G 0" },
+    tich: { o: "8 11.75", d: "140O .27, 215L .27, 350S 0", r: "140O -9, 215F 3, 350S 3, 430O 5, 610G -1, 750G 0", tx: "140O .2, 215F 0, 420O -.3, 610G 0", ty: "140O -.7, 215F .9, 328L 1.15, 445O -.8, 600G .1, 740G 0" },
+    tren: { o: "9 9", ty: "205L 0, 262O 1.6, 325L 1.6, 442O -1.05, 475L -1.05, 620G .08, 750G 0" },
+    day: { o: "9 9", ty: "205L 0, 262O .6, 325L .6, 442O -1.05, 475L -1.05, 620G .08, 750G 0" },
   }, { tron: true }),
   ve: {
     outline: vo + net("tich", TICH, 2),

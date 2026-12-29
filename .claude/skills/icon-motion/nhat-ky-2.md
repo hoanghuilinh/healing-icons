@@ -85,3 +85,5 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Track `d` trên path nhiều đoạn làm mất đầu nét tròn khi d = 0: tách đoạn cần rút thành nét riêng (`paper-plane-4-link`).
 - Vạch slash rút lên quá nhiều làm icon đọc ngược nghĩa (mắt mở): vạch phải luôn cắt qua phần chính của vật. Vật sụp sau khi vạch chém tới, không trước (`eye-2-slash`, `eye-slash`).
 - Phản ứng do cú nện xuống thì canh theo quãng đi xuống của dấu, không theo góc xoay (`paperclip-plus`).
+- Họ `table-*`: đường kẻ là thứ chuyển động; khung `than` dùng đường S, cùng mốc với đường kẻ khi dấu bung bằng đường F, nếu không khung vượt dấu. Nhập hàm gốc theo loại bảng (xem `tien-do-2.md`, 3/20).
+- Họ `stack-*`: nhập từ `stack-2-plus.mjs`. Họ `grid-*` ba ô: `veBaO`, `datO` ở `grid-plus.mjs`. Khung đứt bốn góc: `khungBon` ở `square-dashed-download.mjs`. Cửa sổ: `cuaSo`, `chamNhay` ở `window-download.mjs`.

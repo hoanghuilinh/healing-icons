@@ -1,10 +1,10 @@
 import { spec, net, mang } from "./_dung.mjs";
 const THAN = "M7.99998 15.25H11.993C12.63 15.25 13.098 14.665 12.97 14.041C12.683 12.643 12.458 10.94 12.458 9C12.458 7.644 12.568 5.913 12.972 3.949C13.099 3.331 12.626 2.75 11.996 2.75H4.00399C3.37299 2.75 2.90099 3.331 3.02799 3.949C3.43199 5.913 3.54198 7.644 3.54198 9C3.54198 10.94 3.31698 12.643 3.02998 14.041C2.90198 14.665 3.36998 15.25 4.00698 15.25H7.99998Z", QUAI = "M12.821 4.75H15.25C15.802 4.75 16.25 5.198 16.25 5.75V7.25C16.25 8.907 14.907 10.25 13.25 10.25H12.49";
 export default {
-  y: "Cốc được nhấc lên, nghiêng miệng về phía người uống nhấp một ngụm, hạ xuống chạm mép đế trước rồi đứng phẳng, lún nhẹ",
-  // Gốc ở mặt bàn (giữa đế). "coc" xoay quanh mép đế trái: đế chạm bàn ở mép đó trước rồi cả cốc mới đứng phẳng.
-  spec: spec(1000, {
-    root: { o: "8 16", ty: "140O .4, 330O -1.65, 430G -1.22, 540G -1.5, 620G -1.6, 780F -.5, 860F 0", tx: "140O 0, 330O .8, 540G 4.2, 620G 4.5, 780F 0", r: "140O 5, 330O -5, 540G -29, 620G -31, 780F -6, 860F 0", sy: "780G 1, 870O .94, 990G 1", sx: "780G 1, 870O 1.02, 990G 1" },
+  y: "Cốc ngả nhẹ ra sau, được nhấc lên và nghiêng miệng về phía người uống, hạ xuống chạm mép đế, đứng phẳng rồi chao nhẹ một cái",
+  // Gốc ở mặt bàn (giữa đế). Cốc cứng nên không nén: chỉ lật quanh mép đế. ty bù cho góc để mép đang chạm luôn nằm đúng mặt bàn.
+  spec: spec(950, {
+    root: { o: "8 16", r: "140O 5, 430G -28, 510G -30, 640F -6, 700F 0, 780O 2.5, 890G 0", ty: "140O -.4, 430G -1.4, 510G -1.45, 640F -.5, 700F 0, 780O -.2, 890G 0", tx: "140G 0, 430G 4.2, 510G 4.5, 640F 0" },
   }),
   ve: {
     outline: net("coc", QUAI, 2) + net("coc", THAN),

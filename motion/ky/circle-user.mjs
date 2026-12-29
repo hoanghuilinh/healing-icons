@@ -8,7 +8,7 @@ const nguoi = (c) => khoet(NGOAI(7.25), net("than", THAN, c), "a") + net("dau", 
 export default {
   y: "Người thụp xuống trong vòng tròn rồi trồi lên quá một chút, đầu tới sau vai, vòng tròn bị hích nhẹ lên rồi cả hai yên vị",
   spec: spec(860, {
-    than: { o: "9 17", ty: "150G 3.2, 200G 3.2, 440O -1.6, 500G -1.6, 660G .25, 790G 0" },
+    than: { o: "9 17", ty: "150G 2.2, 200G 2.2, 440O -1.6, 500G -1.6, 660G .25, 790G 0" },
     dau: { o: "9 7.75", up: "than", ty: "200G .2, 290O .35, 480O -.5, 530G -.5, 690G .15, 810G 0" },
     vong: { o: "9 9", ty: "150G .5, 230G .5, 460O -.8, 520G -.8, 680G .15, 800G 0" },
   }, { tron: true }),

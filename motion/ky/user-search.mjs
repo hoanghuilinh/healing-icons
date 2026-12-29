@@ -13,8 +13,8 @@ export default {
   y: "Kính lúp lia một vòng qua người để tìm, kính vòng lên ngang mặt thì người ngả ra nhường, kính về chỗ thì đứng thẳng lại",
   spec: spec(940, {
     kinh: { o: "13 13", tx: `${moc((v) => v.x)}, 690G .15, 820G 0`, ty: `${moc((v) => v.y)}, 690O .2, 820G 0`, r: "130O -10, 290G 42, 380G 34, 590G -8, 710G 2, 820G 0", s: "130O .9, 300G 1, 590G 1.06, 700G .98, 820G 1" },
-    vai: { o: "9 17", tx: "190G 0, 370O -.9, 470G -.9, 680G .1, 820G 0", r: "190G 0, 370O -4, 470G -4, 680G .8, 820G 0" },
-    dau: { o: "9 4.5", tx: "190G 0, 370O -2.5, 470G -2.5, 680G .3, 820G 0", ty: "190G 0, 370O .4, 470G .4, 680G -.1, 820G 0" },
+    vai: { o: "9 17", tx: "260G 0, 420O -.9, 500G -.9, 680G .1, 820G 0", r: "260G 0, 420O -4, 500G -4, 680G .8, 820G 0" },
+    dau: { o: "9 4.5", tx: "260G 0, 420O -2.5, 500G -2.5, 680G .3, 820G 0", ty: "260G 0, 420O .4, 500G .4, 680G -.1, 820G 0" },
   }),
   ve: {
     outline: net("vai", VAI) + net("dau", DAU) + PHU(2),

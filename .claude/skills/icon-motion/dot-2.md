@@ -1,0 +1,37 @@
+# Đợt 2 (phiên 1): 100 icon có dấu phụ, họ archive, clipboard, file, folder, text, user, users
+
+Đọc trước: luật họ hình ở đầu `dot-100.md`. Danh sách nhóm ở `ke-hoach.md`, mục "Đợt 2". Ý là điểm xuất phát, hình thật hợp hơn thì đổi và nói lý do.
+
+## Cách thân phản ứng, giữ y như icon gốc của họ
+- `archive-*`: như `archive.mjs`: khay lún và nắp nhấc hé một chút khi dấu chạm. Không bật nắp trọn.
+- `clipboard-*`: như `clipboard-check.mjs`: bảng nghiêng, kẹp nảy.
+- `file-*`: dùng chung trang giấy trong `file.mjs`, như `file-plus`, `file-check`, `file-search`, `file-pen`: trang ngả, góc gập hé.
+- `folder-*`: như `folder-plus`, `folder-check`, `folder-download`: nắp hé hoặc cả thư mục gật.
+- `user-*`: như `user-plus`, `user-check`, `user-lock`, `user-search`: vai ngả, đầu nối theo sau.
+- `users-*`: người trước phản ứng như `user-*`, người sau trễ hơn 60 đến 90 ms, yếu hơn.
+- `text-*`, `square-dashed-text-*`: khung nén nhẹ, các dòng chữ dồn sang nhường chỗ dấu.
+
+## Động từ dấu phụ
+Đã có ở `dot-100.md`: plus, minus, check, xmark, search, pen, lock, clock, heart, download. Phiên 2 đặt, dùng y vậy:
+- `settings` bánh răng quay một nấc lớn hay trọn vòng rồi khựng (`user-settings`); `sparkle` thu còn 0,5 rồi bùng, xoay một phần tư vòng; `star` nhún, nhảy xoay 72 độ, đáp; `shield` lùi rồi giơ lên chắn, dừng gấp, thân núp sau; `user` đầu cúi rồi ngẩng, vai hạ khi đầu lên; `alert` dấu than gõ xuống, tam giác lắc quanh đáy; `ban` vạch chéo xoay một phần tư vòng sập vào vị trí chặn, vòng giật; `link` hai mắt xích dồn vào rồi giật căng; `refresh` lùi lấy đà rồi quay trọn vòng; `slash` vạch chém dọc theo chính nó, vật khựng.
+Đặt mới ở đợt này:
+- `bookmark` dải kéo xuống dài ra rồi co bật lên, đuôi chữ V tới sau; `cloud` phồng bên này rồi bên kia, trôi ngang một đoạn; `key` chìa cắm tới rồi vặn một nấc, thân giật khi vặn; `play` tam giác lùi rồi lao tới theo mũi nhọn; `bolt` rút lên rồi đánh xuống, giật thêm một cái nhỏ; `dots` ba chấm nhảy lần lượt như sóng; `pin` nhấc lên rồi cắm xuống, rung quanh mũi.
+
+## Ý riêng cho icon không theo khuôn
+- `archive-sparkle`, `file-sparkle`, `folder-sparkle`, `user-sparkle`: đốm bùng, thân né nhẹ.
+- `box-archive-download`: mũi tên rơi, nắp hộp ngoài nhún; `box-archive-2-download`: mũi tên ở trong hộp rơi xuống đáy, hai nắp bập bênh hé ra.
+- `clipboard-slash`: vạch chém dọc, bảng khựng, kẹp nảy. `clipboard-user`: người trong bảng cúi rồi ngẩng, bảng ngả theo.
+- `folder-dots`: ba chấm nhảy sóng, thư mục hé nắp theo chấm cuối.
+- `square-dashed-text-*`: khung nét đứt nở ra rồi siết lại khi dấu bật.
+- `tabs-plus`, `tabs-minus`: tab nhấc lên như mở thêm, `minus` thì tab tụt xuống.
+- `circle-dotted-user`: vòng chấm quay một nấc trong lúc người trồi lên; `hexagon-user`, `shield-user`: khung giật lên khi người ngẩng, mỗi khung một tính (lục giác xoay một nấc, khiên giơ lên chắn); `circle-user-*`: dấu dẫn, người trong vòng phản ứng như `circle-user` thu nhỏ.
+- `people-alert`: dấu than gõ, hai người giật ra hai bên.
+- `side-profile-heart`, `side-profile-sparkle`: đầu gật tới, tim đập hoặc đốm loé bên trong trễ theo.
+- `square-user-*`: dấu ở góc dẫn, người trong khung ngẩng nhìn lên phía dấu.
+- `user-laptop-sparkle`: máy tính mở nắp, đốm loé lần lượt, đầu cúi nhìn.
+- `users-*`: dấu dẫn, hai người đáp lần lượt.
+
+## Tiến độ
+- Nhóm 1 (archive): đã viết, đang soát cùng nhóm 10 đợt 100. Khay dùng chung nằm trong `archive-bookmark.mjs`.
+- Nhóm 3 (clipboard-*, file-alert): đã viết, chờ soát cùng nhóm 4. Bảng dùng chung nằm trong `clipboard-user.mjs`; mẫu dấu `alert` ở `file-alert.mjs`.
+- Nhóm 2 (archive còn lại), nhóm 4 (file-*): đang viết. Tiếp theo: nhóm 5.

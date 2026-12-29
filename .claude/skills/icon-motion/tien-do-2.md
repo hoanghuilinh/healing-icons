@@ -35,10 +35,10 @@ Trạng thái: giao (agent đang làm) > viết > soát > sửa > xong. Quy trì
 | 3/19 | square-grid-dots, stack-2-plus, stack-3-plus, stack-x-plus, stack-y-plus | xong | stack-x, stack-y yếu nhất: vạch dạt 1,1 đến 1,3 vì mép khung chỉ còn 0,5, viền mỏng đi 9% lúc nén; square-grid-dots khe khung với chấm trên 0,98 lúc 260 ms |
 | 3/20 | table-cols-minus, table-cols-plus, table-download, table-lock, table-rows-minus | xong | gốc họ bảng: cột `keDoc`, `haiCot` ở table-cols-plus.mjs, hàng `keNgang`, `haiHang` ở table-rows-minus.mjs, tiêu đề `keChu`, `bangDau` ở table-download.mjs, dấu trừ `truCo` ở table-cols-minus.mjs; table-cols-minus khe 0,97 |
 | 5/1 | suitcase-refresh, suitcase-search, suitcase-settings, suitcase-shield, suitcase-sparkle | xong | thân chung `vali`, `chao` ở suitcase-refresh.mjs, ngả 4,5 độ vì sát mép trái; suitcase-settings nhẹ nhất họ |
-| 5/2 | suitcase-star, suitcase-user, wallet-2-check, wallet-2-key, wallet-check | giao | |
+| 5/2 | suitcase-star, suitcase-user, wallet-2-check, wallet-2-key, wallet-check | viết, điều phối đã xem, đang soát | suitcase-star khe 0,75; ví chung ở wallet-check.mjs (`vi`), wallet-2-check.mjs (`vi2`) |
 | 5/20 | clapperboard-play, cloud-play, dark-mode-sparkle, eye-sparkle, film-play | xong | film-play lỗ phim chạy hai bước, ở 16 px chủ yếu đọc nút phát; dark-mode-sparkle có khoảng 117 ms nửa tối ở bên kia; phản ứng phụ xong sau 60% |
 | 5/5 | bag-user, bag-xmark, box-2-check, box-2-clock, box-2-minus | giao | |
-| 5/19 | volume-plus, volume-xmark, bolt-lightning-slash, camera-sparkle, circle-plus-minus | viết, điều phối đã xem, chờ soát | thân loa chung `loa`, `mieng` ở volume-plus.mjs |
+| 5/19 | volume-plus, volume-xmark, bolt-lightning-slash, camera-sparkle, circle-plus-minus | viết, điều phối đã xem, đang soát | thân loa chung `loa`, `mieng` ở volume-plus.mjs |
 | 5/18 | music-note-2-sparkle, music-note-slash, music-note-sparkle, music-plus, volume-minus | giao | |
 
 Đợt 3 đã xong đủ 100 icon. Ý đợt 5 ở `y-dot-5.md`, giao tiếp ngay khi có chỗ trống.

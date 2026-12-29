@@ -6,7 +6,7 @@ const HO = den("dau", MAYT, 'stroke="#000" stroke-width="3" stroke-linejoin="rou
 /** Mây dùng chung cho các họ (folder-cloud, user-cloud...): gốc ở giữa đáy phẳng. Bẹp xuống nghiêng về bên phải, phồng sang trái nổi lên, rồi lắc sang phải và đậu xuống. Đáy và mép phải chạm 18 nên lúc động giữ lùi vào 0,12 đến 0,2. */
 export const troi = (dur, o) => ({
   o, k: "150O -4, 175L -4, 420G 9, 600G -4, 770G 0", sx: "150O 1.03, 175L 1.03, 420G .98, 600G 1.02, 770G 1", sy: "150O .87, 175L .87, 420G 1.05, 600G .97, 770G 1",
-  tx: `2L -.15, 150O -.64, 175L -.64, 420G -.8, 600G -.64, 770G -.12, ${dur - 1.4}L -.12, ${dur - 0.7}L 0`, ty: `2L -.12, 150O -.2, 175L -.2, 420G -1.2, 600G -.32, 770G -.2, ${dur - 1.4}L -.2, ${dur - 0.7}L 0`,
+  tx: `2L -.15, 150O -.64, 175L -.64, 420G -.8, 600G -.64, 770G -.15, ${dur - 1.4}L -.15, ${dur - 0.7}L 0`, ty: `2L -.12, 150O -.2, 175L -.2, 420G -1.2, 600G -.32, 770G -.15, ${dur - 1.4}L -.15, ${dur - 0.7}L 0`,
 });
 export default {
   y: "Mây bẹp xuống nghiêng một bên, phồng sang bên kia rồi nổi lên trôi vào trang giấy, đẩy trang ngả ra, lắc nhẹ rồi đậu lại chỗ cũ",

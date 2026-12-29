@@ -32,8 +32,8 @@ export default {
   y: "Dải đánh dấu cuộn đuôi rụt lên rồi thả tuột xuống, đuôi chữ V chạm đáy hích thư mục nảy góc hé nắp, dải căng dài hết cỡ rồi co lại, nắp khép lại",
   spec: spec(DUR, {
     ...hich(T),
-    // Như file-bookmark, chỉ khác đầu dải: lưng thư mục ở ngay phía trên nên lấy đà chỉ nhấc 0,38 (khe trên 0,6), góc thư mục nảy lên rồi mới căng dài hết cỡ. Đáy và mép phải dải chạm 18: lúc động giữ lùi vào 0,12.
-    ...D.bp(DUR, [[2, "L", 0, -0.12], [160, "O", -0.38, -2.4], [185, "G", -0.38, -2.4], [T, "F", -0.38, -0.12], [T + 85, "O", -0.9, -0.12], [T + 215, "G", 0.05, -0.75], [700, "G", -0.12, -0.12], [878.6, "L", -0.12, -0.12], [879.3, "L", 0, 0]], "2L -.2, 878.6L -.2, 879.3L 0"),
+    // Như file-bookmark, chỉ khác đầu dải: lưng thư mục ở ngay phía trên nên lấy đà chỉ nhấc 0,2, góc thư mục nảy lên rồi mới căng dài hết cỡ. Đáy và mép phải dải chạm 18: lúc động giữ lùi vào 0,12.
+    ...D.bp(DUR, [[2, "L", 0, -0.11], [160, "O", -0.2, -1.75], [185, "G", -0.2, -1.75], [T, "F", -0.2, -0.11], [T + 85, "O", -0.9, -0.11], [T + 215, "G", 0.05, -0.75], [700, "G", -0.11, -0.11], [878.6, "L", -0.11, -0.11], [879.3, "L", 0, 0]], "2L -.11, 878.6L -.11, 879.3L 0"),
   }, { tron: true }),
   ve: thuMuc({
     lung: 8.25, vai: "M15.679 8.25C15.456 7.389 14.681 6.75 13.75 6.75", day: 9.75, ho: D.ho,

@@ -5,9 +5,9 @@ const KHOI2 = "M3 7.75C3 4.11929 5.59535 1 9 1C12.4047 1 15 4.11929 15 7.75C15 1
 export default {
   y: "Bóng bay bị kéo trĩu xuống làm sợi dây gập sang bên, được buông thì vọt thẳng lên kéo dây căng theo, rồi chững lại, dây quật qua trễ hơn",
   spec: spec(960, {
-    bong: { o: "9 8", ty: "70L 0, 212S 1.6, 430G -.85, 690S -.1, 960S 0", tx: "200S -.35, 430G .8, 690S -.3, 880S 0", r: "200S -7, 430G 11, 690S -5, 880S 0" },
+    bong: { o: "9 8", ty: "60L 0, 205S 1.2, 430O -.85, 690S -.1, 960S 0", tx: "200S -.35, 420G .8, 690S -.3, 880S 0", r: "200S -7, 420G 11, 690S -5, 880S 0" },
     // Dây buộc ở núm: gập sang bên khi bóng hạ, thẳng ra khi bóng vọt lên, rồi quật qua trễ hơn bóng.
-    day: { o: "9.03 13.75", up: "bong", r: "180S -66, 245L -64, 395G 6, 480S 20, 650S -26, 800S 9, 920S 0", sy: "110S .8, 250L .82, 390G 1.08, 520S 1, 690S .9, 880L .94, 960S 1" },
+    day: { o: "9.03 13.75", up: "bong", r: "190S -34, 225L -34, 380G 8, 480S 20, 650S -26, 800S 9, 920S 0", sy: "130S .78, 225L .78, 390G 1.06, 520S 1, 690S .9, 880L .94, 960S 1" },
   }),
   ve: {
     outline: net("day", DAY, 2) + net("bong", BONG) + net("bong", SANG, 2),

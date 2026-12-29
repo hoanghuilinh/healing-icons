@@ -1,0 +1,89 @@
+# Nhật ký phiên 2
+
+Ý đã dùng, bài học, động từ dấu phụ mới. Đọc cùng `nhat-ky.md`.
+
+## Động từ dấu phụ mới (dùng chung mọi họ)
+Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở `dot-100.md` thì giữ nguyên (plus, minus, check, xmark, search, pen, lock, clock, heart, download).
+- `check`: nét tích rút còn khoảng một phần ba rồi vẽ ra, không để mặt dấu trống trơn (`envelope-check.mjs`; `folder-check` của phiên 1 còn có lúc trống).
+- `settings` (bánh răng): quay một nấc lớn rồi khựng, như `user-settings.mjs`.
+- `sparkle`: đốm thu nhỏ còn khoảng 0,5, bùng lên xoay một phần tư vòng (đốm 4 cánh trùng hình), quá một chút rồi yên. Nhiều đốm thì loé lần lượt.
+- `star`: nhún, nhảy lên xoay đúng một cánh (72 độ), đáp.
+- `shield`: khiên lùi rồi giơ lên chắn (dịch tới, nghiêng nhẹ), dừng gấp như đỡ đòn, thân núp sau khiên.
+- `user` (dấu người): đầu cúi rồi ngẩng, vai hạ khi đầu lên, như `user.mjs` thu nhỏ.
+- `alert` (tam giác, dấu than): dấu than gõ xuống, tam giác lắc quanh đáy.
+- `ban`: vạch chéo xoay một phần tư vòng rồi sập vào vị trí chặn, vòng giật.
+- `link`: hai mắt xích dồn vào rồi giật căng.
+- `refresh`: mũi tên vòng lùi lấy đà rồi quay trọn vòng, quá một chút.
+- `slash`: vạch chém từ trên xuống dưới dọc theo chính nó, vật khựng lại khi bị chém.
+- `upload`: ngược của `download`: nén xuống rồi phóng lên, vật giật theo.
+
+## Ý đã dùng
+| Icon | Động tác |
+|---|---|
+| `msg` | Bong bóng thu về mũi đuôi, bật lên quanh đuôi như vừa gửi |
+| `msgs` | Bong bóng sau rướn lên nói, bong bóng trước thu mình rồi bật nghiêng đáp |
+| `chat-bubble` | Thân há cao, bành thấp theo nhịp nói, đuôi đứng yên; góc và cạnh tách riêng nên nét không đổi độ dày |
+| `msg-writing` | Ba chấm chùng rồi nảy lần lượt, bong bóng chao theo |
+| `phone` | Ống nghe reo hai hồi, có quãng nằm yên ở giữa |
+| `magnifier-plus` / `-minus` | Kính áp vào, dấu cộng xoay bật / kính lùi xa, dấu trừ co rồi kéo |
+| `eye-slash` | Vạch rút lên, chém xuống, mắt sụp rồi mở |
+| `filter` | Miệng phễu há, chỗ phình chạy xuống vòi |
+| `sliders` | Hai núm trượt qua mặt nhau rồi về, thanh giật theo |
+| `envelope-open` | Lá thư vọt lên khỏi miệng phong bì, dừng, tụt vào, phong bì lún |
+| `paperclip` | Ngả nhẹ, xỏ chéo xuống giấy, lưỡi trong tới trễ, nẩy |
+| `inbox` | Khay rướn đón, miệng võng, lún, bật lại |
+| `cart-shopping` | Xe lùi, lao tới, phanh gấp chổng đuôi quanh bánh trước |
+| `bag-shopping` | Quai giật lên trước, túi theo sau, đu một vòng rồi đặt xuống |
+| `credit-card` | Thẻ quẹt theo cung xuống trái, vạch số trượt theo quán tính |
+| `wallet` | Khuy bật, hai tấm ví há miệng quanh nếp gấp trái rồi khép phập |
+| `gift` | Nắp nảy lên làm nơ rạp, sập xuống thì nơ bung |
+| `circle-check`, `-xmark`, `-plus` | Tích quất ra rồi vòng nở; hai nhát chém, vòng giật từng nhát; cộng xoay bật, vòng nở |
+| `circle-info` | Chấm chữ i nảy lên rơi xuống, chữ cúi chào |
+| `triangle-warning` | Biển tựa góc đáy ngả sang phải rồi sập, dấu than gõ |
+| `check`, `xmark`, `plus` | Vung đuôi tích; hai nét chém, nét sau đập nét trước; xoay nửa vòng |
+| `upload`, `refresh` | Nén trong khay rồi phóng, khay giật theo; hai mũi tên đuổi nhau trọn vòng |
+| `arrow-*` thẳng, `share-right` | Nén như cung, đầu phóng trước, đuôi đuổi; mũi tên vọt khỏi miệng khay, khay giật lùi |
+| `media-play`, `media-pause` | Mũi nhọn lao trước, cạnh sau dồn theo; hai phím nhấn lần lượt |
+| `volume-up`, `microphone`, `music` | Loa giật, sóng bung; mic nhún trong giá võng; hai đầu nốt gõ lệch pha |
+| `image`, `video` | Mặt trời lặn sau núi rồi mọc theo cung; ống kính thụt vào rồi bật ra, đèn nháy |
+| `headphones`, `bookmark`, `tag` | Hai càng khép rồi giãn, đệm tai phồng; dải bị kéo xuống, đuôi V đung đưa; nhãn văng quanh lỗ xỏ kèm lật |
+| `pin`, `map`, `globe` | Nhổ lên cắm xuống lắc quanh mũi; ba tấm gập rồi mở lần lượt; kinh tuyến trôi ngang |
+| `car`, `lock-open` | Nhún giảm xóc, bánh bám đất, đèn loé; càng bật ngửa quanh chân còn cắm |
+| `users-shield`, `users-star`, `window-user` | Khiên giơ, hai người núp sau; sao nhảy xoay một cánh; người cúi rồi ngẩng, cửa sổ nhún |
+
+## Bài học
+- Đo cả khe hở giữa hai phần lúc lấy đà, không chỉ lúc đỉnh: khe dưới 1 đơn vị là dính ở 16 px (`msgs`, `msg-writing`).
+- Nét ghép hai nửa chồng nhau làm giữa nét đậm hơn ngay lúc nghỉ (`magnifier-minus`): lúc nghỉ phải là một nét liền.
+- Hai lớp cùng bị khoét quanh một vạch phải khoét cùng độ rộng, nếu không lòi mảnh lưỡi liềm (`eye-slash` Fill Duo).
+- Khung chật (vòng tròn chạm 1 tới 17): vòng nở trước, dấu to lên sau, để đầu dấu không chạm vòng (`circle-check`).
+- Mốc bật tắt `op` cách nhau 1 ms phải tránh sát bội số 16,67 ms, nếu không nét mờ dần cả một khung (`arrow-right`).
+- Họ mũi tên thẳng: nhập `muiTen` từ `arrow-right.mjs`, chỉ đưa hướng và hình riêng.
+- Fill Duo hai nét khác độ đậm thì dấu cộng trần xoay 180 độ, không phải 90 (`plus`).
+- Mẫu dấu khiên: nhịp `khien` ở `users-shield.mjs`. Mẫu dấu sparkle: `users-sparkle.mjs`; ở bản tô, lỗ khoét quanh đốm là bộ phận riêng, chỉ thu 0,72 để khe không hẹp theo đốm. Họ `users-*` nhập `haiNguoi` từ `users-plus.mjs`: sửa hàm này thì kiểm lại cả họ.
+- `motion:ky` gộp 5 icon có lúc hết bộ nhớ khi hai agent khác cùng chạy: chạy 2 đến 3 icon một lần.
+- Họ `chat-bubble-*`: thân bật ngửa 6 độ quanh đỉnh đuôi, nhập `batThan`, `bongBong` từ `chat-bubble-check.mjs`; ngả chiều kia thì đầu nét phải chạm dấu.
+- Ở bản tô, lỗ khoét chỉ đi theo dấu thì mép thân lòi mũi nhọn khi dấu nhỏ hay nhảy: thêm một lỗ đi theo thân, hẹp hơn 0,3 (`chat-bubble-plus`, `-sparkle`, `-star`).
+- Dấu xoay bật to: cho to nhất lúc đang chéo góc, về góc thẳng còn khoảng 1,08, để không dính hai đầu nét của thân.
+- Nét tích chỉ rút khoảng 0,2: rút 0,36 trở lên thì hai nhánh bằng nhau, trông như trái tim (`chat-bubble-check`, `envelope-check`).
+- Dấu đồng hồ: thân chỉ phản ứng sau khi kim về đích và mặt đồng hồ giật, không trước.
+- Icon `users-*` sau này: để người phản ứng đúng với vật như `users-shield`, đừng dùng mãi "ngả 5 độ, dịch 0,8".
+- Vòng cong bị bẻ ở một khớp thì gãy góc: chia thành ba khớp, mỗi khớp một phần ba góc (`headphones`).
+- Hai đầu nét tròn chồng nhau tạo chấm đậm giữa cạnh: cắt đầu phẳng, chồng 0,5 (`bookmark`).
+- Kiểu "ấn xuống, đèn tắt, nẩy lên, đèn loé" đã có `camera`, `video`, `car`: không thêm icon thứ tư. Kiểu "lùi co, mũi lao trước, đuôi dồn" đã có họ mũi tên và `media-play`.
+- Họ `envelope-*`: nhập `phongBi`, `biHich`, `HO_TRON` từ `envelope-ban.mjs`: ngả 4 độ quanh góc dưới trái, nắp hé trễ 40 ms. Mẫu dấu ban: vạch mở như thanh chắn rồi sập, vòng giật.
+- Bản tô có phần tĩnh nằm dưới một bộ phận co giãn (nắp thư): phần tĩnh phải thu gọn hẳn vào trong, nếu không lòi gờ khi nắp hé (`envelope-check` Fill).
+- Đo khe bằng `khe.cjs` trong thư mục nháp không tính mặt nạ, nên dấu người và vai báo sai; tính tay theo lỗ khoét.
+- Họ mũi tên vòng (`arrow-rotate-*`): nhập `quayVong`, `veVong`, `canh`, `doi` từ `arrow-rotate-anticlockwise-check.mjs`. Dấu slash trên vòng: vạch rút 0,4 cho vòng liền lại, vòng chạy thì vạch chém xuống trước mũi tên, vòng giật ngược.
+- Hình nghỉ so với SVG đã qua `normalizeSvg`: path thô trong `icons/` có khi lệch vài điểm ảnh ở hình ghép; `motion:ky` báo lệch thì lấy path đã chuẩn hoá.
+- Họ `message-*`: lắc quanh mũi đuôi, nhập `lacThan`, `bongBong` từ `message-check.mjs`.
+- Vật bị dấu hích chỉ bắt đầu nghiêng 45 đến 60 ms sau lúc dấu bung; dấu dùng đường S thì vật đừng dùng O, nếu không vật chạy trước dấu (`message-plus`, `-sparkle`, `-pen`). Soát mục này bằng cách so góc của vật với độ to của dấu tại cùng một mốc.
+- Họ `circle-dashed-*`: nhập `vongDut` hoặc `DUT` từ `circle-dashed-check.mjs`, quay đúng bội số 45 độ, khai `deu: 45`, dưới 15 độ mỗi khung.
+- Họ `msg-*`: thân tròn lăn quanh tâm, nhập `lanThan`, `bongTron` từ `msg-check.mjs`; dấu phải nhấc khoảng 1,2 cùng lúc để đầu nét không chạm.
+- `up` chỉ đi một cấp: bộ phận cháu không theo ông, phải tự ghi số.
+- Vật bị hích khởi động đúng lúc vẫn có thể chạy vượt dấu giữa chừng: so phần trăm quãng đi của hai bên ở vài mốc, vật không được đi trước dấu (`msg-plus`, `msg-sparkle`).
+- Outline Duo: có sẵn mảng nền đã khoét trong SVG gốc thì dùng nó, đi theo thân; khoét lại bằng mặt nạ dễ lòi vệt xám ở đầu nét ngay lúc nghỉ (`msg-heart`).
+- Track `d` trên path nhiều đoạn làm mất đầu nét tròn khi d = 0: tách đoạn cần rút thành nét riêng (`paper-plane-4-link`).
+- Vạch slash rút lên quá nhiều làm icon đọc ngược nghĩa (mắt mở): vạch phải luôn cắt qua phần chính của vật. Vật sụp sau khi vạch chém tới, không trước (`eye-2-slash`, `eye-slash`).
+- Phản ứng do cú nện xuống thì canh theo quãng đi xuống của dấu, không theo góc xoay (`paperclip-plus`).
+- Họ `table-*`: đường kẻ là thứ chuyển động; khung `than` dùng đường S, cùng mốc với đường kẻ khi dấu bung bằng đường F, nếu không khung vượt dấu. Nhập hàm gốc theo loại bảng (xem `tien-do-2.md`, 3/20).
+- Họ `stack-*`: nhập từ `stack-2-plus.mjs`. Họ `grid-*` ba ô: `veBaO`, `datO` ở `grid-plus.mjs`. Khung đứt bốn góc: `khungBon` ở `square-dashed-download.mjs`. Cửa sổ: `cuaSo`, `chamNhay` ở `window-download.mjs`.

@@ -19,19 +19,19 @@ const XOAY = "155G -22, 175L -22, 390S 95, 435G 96, 560G 88.5, 700G 90", TOD = "
 const [X, S] = [XOAY, TOD].map((s) => doc(s, DUR)), rad = Math.PI / 180;
 const NEP = doc(`${T}L 0, 370G .05, 450L .05, 600G 0`, DUR);
 const CON = (t) => { const g = X(t) * rad, s = S(t), vuon = s * (2.5 * Math.max(Math.abs(Math.cos(g)), Math.abs(Math.sin(g))) + 0.75), n = Math.sin(2 * g) ** 2, yen = t < 0.5 || t > DUR - 1; return { tx: -0.7 * n - NEP(t), ty: yen ? 0 : Math.min(0.5 * n, 17.87 - 14.75 - vuon) }; };
-// Vali bị hất tung nghiêng lên, đáp xuống nhún nhẹ trên đáy (sy quanh tâm nên ty bù cho đáy đứng yên).
-const THAN = { o: "9 10", r: `${T}L 0, ${T + 155}O -6, ${T + 190}L -6, ${T + 335}S .8, ${T + 460}G 0`, tx: `${T}L 0, ${T + 155}O -.4, ${T + 190}L -.4, ${T + 335}S 0`, ty: `${T}L 0, ${T + 155}O -1.25, ${T + 190}L -1.25, ${T + 335}S .3, ${T + 385}G .42, ${T + 520}G 0`, sy: `${T + 280}L 1, ${T + 385}S .93, ${T + 520}G 1` };
+// Vali bị hất tung theo một vòng cung: góc phải bật lên trước, sang đỉnh thì góc trái lên theo, rồi đáp phẳng một lần, nhún nhẹ trên đáy (sy quanh tâm nên ty bù cho đáy đứng yên).
+const THAN = { o: "9 10", r: `${T}L 0, ${T + 85}O -4, ${T + 215}S 5.5, ${T + 335}S 0`, tx: `${T}L 0, ${T + 170}G -.4, ${T + 335}S 0`, ty: `${T}L 0, ${T + 140}O -.85, ${T + 335}S .06, ${T + 385}O .36, ${T + 510}G 0`, sy: `${T + 325}L 1, ${T + 385}O .94, ${T + 510}G 1` };
 const NUA = [1, 2, 3], TRON = "M13.25 11.65a3.1 3.1 0 1 0 0 6.2a3.1 3.1 0 1 0 0-6.2";
 // Đĩa trơn (dia) nở theo dấu lúc xoay, che các khía giữa bốn cánh để mép vali không gồ ghề; lúc nghỉ nằm lọt trong chỗ khuyết.
 const HO = [["cong", 4.2], ...NUA.map((i) => [`ho${i}`, 4.1])].map(([p, w]) => netDen(p, CONG, w)).join("") + den("dia", TRON);
 export default {
-  y: "Dấu cộng thu lại vặn ngược lấy đà rồi xoay bật một phần tư vòng, cánh dấu hất cả vali tung nghiêng khỏi mặt đất, quai rớt lại phía sau, vali đáp xuống nhún nhẹ và quai bật lên",
+  y: "Dấu cộng thu lại vặn ngược lấy đà rồi xoay bật một phần tư vòng, cánh dấu hất vali tung lên một vòng cung: góc phải bật trước, góc trái theo sau, rồi vali đáp phẳng nhún nhẹ và quai bật lên",
   spec: spec(DUR, {
     cong: { ...khung(DUR, "13.25 14.75", undefined, CON, [1, DUR - 2, DUR - 0.9]), deu: 90, r: XOAY, s: TOD },
     ...Object.fromEntries(NUA.map((i) => [`ho${i}`, giuaDang(DUR, [13.25, 14.75], THAN, { o: "13.25 14.75", f: CON }, i / 4)])),
-    dia: { o: "13.25 14.75", up: "ho2", s: `190L 1, 320S 1.48, 450L 1.48, 620G 1` },
+    dia: { o: "13.25 14.75", up: "ho2", s: `185L 1, 265S 1.52, 330S 1.57, 460L 1.57, 630G 1` },
     than: THAN,
-    quai: { o: "9 4", up: "than", ty: `${T}L 0, ${T + 155}O 1.2, ${T + 200}L 1.2, ${T + 335}S .5, ${T + 380}G 1, ${T + 530}G -.25, ${T + 630}G 0` },
+    quai: { o: "9 4", up: "than", ty: `${T}L 0, ${T + 110}O .7, ${T + 200}L .65, ${T + 325}S .1, ${T + 390}O .5, ${T + 520}G -.2, ${T + 625}G 0` },
   }, { tron: true }),
   ve: vali({
     mep: [11.8071, 7.7959], ho: HO, hoN: HO,

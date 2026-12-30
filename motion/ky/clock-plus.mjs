@@ -6,7 +6,7 @@ import { deu, quay } from "./circle-dashed-clock.mjs";
 const CONG = "M13.75 11.25V16.25M16.25 13.75H11.25", muot = (u) => u * u * (3 - 2 * u);
 const DUR = 990, T = 275, KIM = quay([[0, 0], [T, 0, muot], [695, 368, (u) => deu(u, 0.27)], [835, 360, muot]]);
 const DAY = `${T}L 0, 440S -.94, 535L -.94, 700G .12, 850G 0`, XOAY = "140O -26, 180L -26, 450G 95, 610G 88.5, 750G 90", TO = "140O .84, 180L .84, 295S .95, 375S 1.17, 445S .98, 600G .98, 740G 1";
-// Bản Fill: rãnh kim phút đi ngang dấu cộng thì ngắn lại vừa đủ để còn cách khoảng hở của dấu 0,6 (các bản kia kim giữ nguyên dài).
+// Ba bản có khoảng hở: kim phút đi ngang dấu cộng thì ngắn lại vừa đủ để còn cách khoảng hở của dấu 0,6 (bản Outline kim giữ nguyên dài).
 const [D, X, S] = [DAY, XOAY, TO].map((k) => doc(k, DUR)), rad = Math.PI / 180;
 const thu = (t) => {
   const g = KIM(t) * rad, o = 9 + D(t), k = S(t), x0 = X(t) * rad, xa = (r) => Math.min(...[0, 90].map((h) => {
@@ -26,7 +26,8 @@ export default {
   }, { tron: true }),
   ve: matDongHo({
     vien: "M16.2206 9.5833C16.2361 9.3902 16.25 9.1968 16.25 9C16.25 4.9958 13.004 1.75 9 1.75C4.996 1.75 1.75 4.9958 1.75 9C1.75 13.0042 4.996 16.25 9 16.25C9.197 16.25 9.3903 16.2361 9.5831 16.2207",
-    nen: "M9 13.75C9 12.5093 10.0093 11.5 11.25 11.5H11.5V11.25C11.5 10.0093 12.5093 9 13.75 9C14.5241 9 15.2032 9.39432 15.6051 9.99204C16.3777 9.99204 16.25 9.47282 16.25 9C16.25 4.9958 13.0041 1.75 9 1.75C4.9959 1.75 1.75 4.9958 1.75 9C1.75 13.0042 4.996 16.25 9 16.25C9.4582 16.25 9.98103 16.25 9.98103 15.5976C9.38945 15.1949 9 14.5193 9 13.75Z",
-    ho: netDen("dau", CONG, 4.5), hoNen: netDen("dau", CONG, 4.2), phutTo: "phutTo",
+    // Nền chỉ cắt một dây cung nối hai đầu vỏ (nằm khuất trong khoảng hở); chỗ khuyết do khoảng hở đi theo dấu khoét ra, nên mặt đồng hồ dạt đi mà kim vẫn cách khoảng hở.
+    nen: "M16.2206 9.5833C16.2361 9.3902 16.25 9.1968 16.25 9C16.25 4.9958 13.004 1.75 9 1.75C4.996 1.75 1.75 4.9958 1.75 9C1.75 13.0042 4.996 16.25 9 16.25C9.197 16.25 9.3903 16.2361 9.5831 16.2207Z",
+    ho: netDen("dau", CONG, 4.5), phutTo: "phutTo",
   }, (c) => net("dau", CONG, c)),
 };

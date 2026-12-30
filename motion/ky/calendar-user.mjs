@@ -11,9 +11,9 @@ const DUR = 900, T = 312;
 export default {
   y: "Người rụt vai cúi thấp rồi đứng phắt dậy, đầu đội tờ lịch tung lên dọc hai khoen treo, tờ lịch rơi về đè đầu người nhún xuống một cái rồi cả hai đứng yên",
   spec: spec(DUR, {
-    dau: { o: "14.5 10.5", ty: `165O 1.3, 220L 1.3, 385G -1, 455L -1, 650S .85, 805G 0`, tx: "165O -.3, 220L -.3, 385G 0" },
-    vai: { o: "14.5 17", sy: "165O 1.03, 220L 1.03, 385G .86, 455L .86, 660S .93, 805G 1", sx: "165O .96, 220L .96, 385G 1.02, 455L 1.02, 660S 1.02, 805G 1", ty: "165O .35, 220L .35, 385G 0" },
+    dau: { o: "14.5 10.5", ty: `165O 1.3, 220L 1.3, 385G -.8, 455L -.8, 650S .85, 805G 0`, tx: "165O -.3, 220L -.3, 385G 0" },
+    vai: { o: "14.5 17", sy: "165O 1.03, 220L 1.03, 385G .95, 455L .95, 660S .93, 805G 1", sx: "165O .96, 220L .96, 385G 1.02, 455L 1.02, 660S 1.02, 805G 1", ty: "165O .35, 220L .35, 385G 0" },
     ...nhac(DUR, { xuong: `${T}L 0, ${T + 130}O -.95, ${T + 160}L -.95, 650S .55, 805G 0`, goc: `${T}L 0, ${T + 130}O -3.4, ${T + 160}L -3.4, 650S .8, 805G 0`, ngang: `${T}L 0, ${T + 130}O -.3, ${T + 160}L -.3, 650S .08, 800G 0` }),
   }, { tron: true }),
-  ve: lich({ day: 8.8921, to: TO, ho: vien("dau", DAU) + vien("vai", VAI) + den("dau", "M12.5 10.5H18V14.1H12.5z") }, nguoi),
+  ve: lich({ day: 8.8921, to: TO, ho: vien("dau", DAU) + vien("vai", VAI) + den("dau", "M14.5 10.5H18V14.1H14.5z") }, nguoi),
 };

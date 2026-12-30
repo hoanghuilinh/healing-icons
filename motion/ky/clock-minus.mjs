@@ -3,14 +3,14 @@ import { khung, netDen } from "./file.mjs";
 import { dauTru } from "./filter-minus.mjs";
 import { quay } from "./circle-dashed-clock.mjs";
 // ---- Mặt đồng hồ khuyết góc dưới phải, dùng chung cho clock-*: vỏ ("vo"), kim phút ("phut") và kim giờ ("gio") gắn ở tâm 9 9, khai up: "vo". ----
-const PHUT = "M9 9V4.75", GIO = "M9 9L5.75 11.25", kim = (c) => net("gio", GIO, c) + net("phut", PHUT, c);
+const PHUT = "M9 9V4.75", GIO = "M9 9L5.75 11.25", kim = (c, phut = "phut") => net("gio", GIO, c) + net(phut, PHUT, c);
 const DIA = "M9 1a8 8 0 1 0 0 16a8 8 0 1 0 0-16";
-/** Bốn style. vien: cung vỏ hở của SVG gốc outline; nen: mảng nền của SVG gốc outline-duo; ho: khoảng hở 1,5 quanh dấu, đi theo dấu (chuỗi hình đen); hoNen: như ho nhưng hẹp hơn một chút vì nền đã khuyết sẵn; phutTo: tên bộ phận riêng cho rãnh kim phút ở bản Fill, khi rãnh phải ngắn lại để không thông vào khoảng hở; dau(màu, style): hình dấu. */
+/** Bốn style. vien: cung vỏ hở của SVG gốc outline; nen: mảng nền của SVG gốc outline-duo; ho: khoảng hở 1,5 quanh dấu, đi theo dấu (chuỗi hình đen); hoNen: như ho nhưng hẹp hơn một chút vì nền đã khuyết sẵn; phutTo: tên bộ phận riêng cho kim phút ở ba bản có khoảng hở (Outline Duo, Fill, Fill Duo), khi kim phải ngắn lại để không chạm khoảng hở; dau(màu, style): hình dấu. */
 export const matDongHo = ({ vien, nen, ho, hoNen = ho, phutTo = "phut" }, dau) => ({
   outline: net("vo", vien) + kim(2) + dau(2, "outline"),
-  "outline-duo": khoet(hoNen, mang("vo", nen, 2, 'opacity=".3"'), "n") + net("vo", vien) + kim(1) + dau(1, "outline-duo"),
+  "outline-duo": khoet(hoNen, mang("vo", nen, 2, 'opacity=".3"'), "n") + net("vo", vien) + kim(1, phutTo) + dau(1, "outline-duo"),
   fill: khoet(ho + netDen("gio", GIO) + netDen(phutTo, PHUT), mang("vo", DIA), "f") + dau(2, "fill"),
-  "fill-duo": khoet(ho, mang("vo", DIA, 2, 'opacity=".4"'), "d") + kim(1) + dau(1, "fill-duo"),
+  "fill-duo": khoet(ho, mang("vo", DIA, 2, 'opacity=".4"'), "d") + kim(1, phutTo) + dau(1, "fill-duo"),
 });
 
 // ---- clock-minus ----

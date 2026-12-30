@@ -103,3 +103,5 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Gốc nhà khuyết góc: `house-link.mjs` (`nhaKhuyet`, `hichNha`; tổng các mốc phải nhỏ hơn thời lượng). Khoảng 10 icon house-* sau phải đổi `do_`, `dai`, `giu` theo tính của dấu, vài icon dùng cách khác (lùn xuống như `house-minus`, nhấc cả nhà như `house-plus`) để không lặp.
 - Dấu chui vào lòng vật (kính vào nhà, xe) mà mặt Fill khoét sẵn: thêm một vạt nối từ đúng hai điểm chỗ khuyết cắt vách và đáy tới dấu, đi theo dấu; mép trơn, lúc nghỉ không lộ (`house-search`, `truck-search`, `house-cloud`).
 - Họ nhà đã có đủ kiểu: nhấc một bên (link, pen, pin, dots, bookmark), kích lên (settings), hé soi (search), cúi núp (shield), phồng mái (sparkle), nảy (star), xô phải (alert), đổi chân (bolt), bồng bềnh (cloud), lùn (minus).
+- Hai mảng Fill Duo khác độ mờ kề nhau cùng động (bảng chữ A): kéo mảng sau chui dưới mảng trước rồi khoét theo mảng trước, hết khe hình nêm (`signboard-check`).
+- Gốc xe tải: `truck-check.mjs` (`xeTai`, `nhunXe`, mặc định lún 1,45). Gốc trụ: `database-check.mjs` (`tru`, `songTru`, `batTang`).

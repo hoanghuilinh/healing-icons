@@ -50,16 +50,17 @@ Trạng thái: giao (agent đang làm) > viết > soát > sửa > xong. Quy trì
 | 5/16 | monitor-settings, phone-check, phone-dots, phone-plus, phone-slash | xong | ống nghe chung `veNghe`, `hichNghe` ở phone-check.mjs; phone-dots khe 0,94 tới chấm 1 (nghỉ 1,35) |
 | 5/3 | wallet-key, bag-alert, bag-check, bag-clock, bag-link | xong | bag-clock 1.140 ms vì chờ kim; motion:ky lúc báo lúc không "hở sọc" Outline Duo 24 px là nhiễu khử răng cưa (đo riêng 4 lần đều sạch); wallet-key Fill còn gai mép lỗ khoảng 0,15 lúc vặn |
 | 5/4 | bag-minus, bag-pen, bag-plus, bag-refresh, bag-search | xong | bag-search: ở 1 ms cuối cán về chạm mép 18 như hình gốc, mực 0,66 (ngưỡng 0,6); 930 ms đạt vì phép đo không lấy mẫu mốc đó, 910, 920, 940 thì báo |
-| 5/10 | credit-card-refresh, side-profile-question, signboard-check, truck-alert, truck-check | viết, điều phối đã xem, chờ soát | xe chung `xeTai`, `nhunXe` ở truck-check.mjs (bóp ngang 1,3 đến 2% vì xe rộng kín khung); truck-check Outline Duo lúc báo hở sọc lúc không |
+| 5/10 | credit-card-refresh, side-profile-question, signboard-check, truck-alert, truck-check | xong | xe chung `xeTai`, `nhunXe` ở truck-check.mjs; truck-alert khe biển và thùng 0,93 (đổi lấy xe nhún rõ hơn); side-profile-question Fill nhẹ nhất ở 16 px; truck-check Outline Duo báo hở sọc 1 trên 32 lần chạy (chưa rõ nguyên nhân) |
+| 5/11 | truck-clock, truck-heart, truck-pen, truck-pin, truck-refresh | giao | |
 | 5/14 | house-search, house-settings, house-shield, house-sparkle, house-star | xong | house-shield nhà cúi núp thay vì nhấc |
-| 7/8 | mobile-heart, ranking-star, watch-2-heart, bomb-sparkle, gem-sparkle | giao | |
-| 7/1 | code-dots, database-check, database-cloud, database-key, database-lock | giao | |
+| 7/8 | mobile-heart, ranking-star, watch-2-heart, bomb-sparkle, gem-sparkle | chưa làm | |
+| 7/1 | code-dots, database-check, database-cloud, database-key, database-lock | viết, chờ soát | trụ chung `tru`, `songTru` ở database-check.mjs; database-cloud chưa đo lại nhịp trụ so với mây, vành dưới ngắn lúc 360 đến 460 ms |
 | 5/12 | truck-search, house-alert, house-bolt, house-bookmark, house-cloud | xong | house-cloud nhà bồng bềnh trên mây; house-alert xô phải trước để khác house-bolt; truck-search nhẹ hơn họ ở 16 px, nhập truck-check.mjs |
 
 Đợt 3 đã xong đủ 100 icon. Ý đợt 5 ở `y-dot-5.md`, đợt 7 ở `y-dot-7.md`, giao tiếp ngay khi có chỗ trống.
 
 ## Mốc dừng (30/12/2026)
-Phiên 1 chuyển lời Linh: làm đủ 100 nhóm (mỗi phiên 50) rồi tạm nghỉ cho Linh kiểm tra, duyệt xong mới làm tiếp. Phần phiên 2: xong nốt đợt 5 (còn nhóm 10, 11). Nhóm 7/1 và 7/8 đã giao trước khi nhận tin: chỉ lấy bản đầu, ghi "viết, chờ soát", chưa soát. Không giao thêm nhóm nào của đợt 7.
+Phiên 1 chuyển lời Linh: làm đủ 100 nhóm (mỗi phiên 50) rồi tạm nghỉ cho Linh kiểm tra, duyệt xong mới làm tiếp. Phần phiên 2: xong nốt đợt 5 (còn nhóm 10, 11). Nhóm 7/1 đã giao trước khi nhận tin: chỉ lấy bản đầu, ghi "viết, chờ soát", chưa soát. Nhóm 7/8 vừa giao thì dừng, chưa có file nào. Không giao thêm nhóm nào của đợt 7.
 
 ## Báo phiên 1
 - `user-minus` ghép dấu trừ từ hai nửa nét chồng nhau như lỗi vừa sửa ở `magnifier-minus` (giữa nét đậm hơn hai đầu ngay lúc nghỉ ở 16 px). Chưa đo, phiên 1 nên kiểm.

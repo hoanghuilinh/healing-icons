@@ -101,3 +101,5 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Vật lắc quá đà gặp dấu đang về: dấu về muộn hơn hoặc giảm độ chùng của vật, khe từ 0,83 lên 1,0 (`bag-pen`, `bag-refresh`).
 - Fill: vật động mà mặt đã khoét sẵn CỘNG lỗ đi theo dấu thì sinh mẩu nhọn rời. Vẽ nguyên vật, chỉ một lỗ đi theo dấu, miễn hình nghỉ vẫn khớp (`credit-card-alert`).
 - Gốc nhà khuyết góc: `house-link.mjs` (`nhaKhuyet`, `hichNha`; tổng các mốc phải nhỏ hơn thời lượng). Khoảng 10 icon house-* sau phải đổi `do_`, `dai`, `giu` theo tính của dấu, vài icon dùng cách khác (lùn xuống như `house-minus`, nhấc cả nhà như `house-plus`) để không lặp.
+- Dấu chui vào lòng vật (kính vào nhà, xe) mà mặt Fill khoét sẵn: thêm một vạt nối từ đúng hai điểm chỗ khuyết cắt vách và đáy tới dấu, đi theo dấu; mép trơn, lúc nghỉ không lộ (`house-search`, `truck-search`, `house-cloud`).
+- Họ nhà đã có đủ kiểu: nhấc một bên (link, pen, pin, dots, bookmark), kích lên (settings), hé soi (search), cúi núp (shield), phồng mái (sparkle), nảy (star), xô phải (alert), đổi chân (bolt), bồng bềnh (cloud), lùn (minus).

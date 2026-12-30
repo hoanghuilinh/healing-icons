@@ -7,7 +7,7 @@ const THAN = "M9 7.25V10.25", CHAM = "M9 14a1 1 0 1 0 0-2a1 1 0 0 0 0 2Z", THAND
 const T = 300;
 // Cú nện dội lên: mái nảy khỏi vách 0,95 rồi sập, vách co giãn đúng quãng đó.
 const CAO = [[T + 45, "L", 0], [T + 130, "O", -0.95], [T + 165, "L", -0.95], [T + 270, "F", 0], [T + 335, "O", 0.5], [T + 460, "G", 0]];
-const XO = `${T + 45}L 0, ${T + 165}S 7, ${T + 315}S -3.6, ${T + 470}G 0`;
+const XO = `${T + 45}L 0, ${T + 165}S -7, ${T + 315}S 3.6, ${T + 470}G 0`;
 const nha = (o, k = {}) => ({ o, up: "nha", ...k });
 export default {
   y: "Dấu than rút lên sát mái rồi gõ mạnh xuống sàn, mái nhà giật nảy khỏi vách, cả nhà xô nghiêng sang một bên rồi bên kia quanh mặt đất và đứng yên",

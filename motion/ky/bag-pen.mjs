@@ -7,7 +7,7 @@ const BUTD = "M14.3006 10.8887C14.9839 10.2053 16.092 10.2053 16.7754 10.8887L16
 const [T0, T1, N] = [150, 510, 24], n2 = (v) => +v.toFixed(2);
 const vet = Array.from({ length: N + 1 }, (_, i) => {
   const u = i / N, e = 0.6 * u + 0.4 * u * u * (3 - 2 * u);
-  return { t: Math.round(T0 + (T1 - T0) * u), x: 10.12 + 2.38 * e, y: 17.1 - 0.32 * (1 - Math.cos(2 * Math.PI * e ** 1.5)), r: 7 - 25 * e };
+  return { t: Math.round(T0 + (T1 - T0) * u), x: 10.36 + 2.3 * e, y: 17.1 - 0.32 * (1 - Math.cos(2 * Math.PI * e ** 1.5)), r: 5 - 23 * e };
 });
 const dai = [0]; vet.slice(1).forEach((v, i) => dai.push(dai[i] + Math.hypot(v.x - vet[i].x, v.y - vet[i].y)));
 const moc = (f) => vet.map((v, i) => `${v.t}${i ? "L" : "O"} ${n2(f(v, i))}`).join(", "), lui = 0.5, het = 1 - lui / dai[N];
@@ -20,12 +20,12 @@ const ve = (d) => tuiXach({
   toD: "M12.6675 4C14.1045 4 15.2815 5.08 15.4065 6.512L15.6118 8.87699C14.7556 8.85767 13.8933 9.17469 13.2399 9.82804L10.0787 12.9892C9.83721 13.2307 9.65386 13.524 9.54255 13.8469L8.62175 16.5178C8.56706 16.6764 8.53094 16.8384 8.51276 17.001H4.6815C3.9125 17.001 3.1735 16.676 2.6545 16.109C2.1355 15.542 1.8755 14.778 1.9425 14.012L2.5945 6.512C2.7185 5.08 3.8965 4 5.3335 4H12.6675Z",
 }, (c, s) => (/fill/.test(s) ? mang("but", d, c) : (c === 1 ? mang("but", BUT, 2, 'opacity=".3"') : "") + net("but", BUT, c)));
 // Đuôi bút dựng sát vai phải nên túi nhấc cao hơn anh em, quai bớt tụt để lòng quai vẫn hở.
-const hich = duTui(205, { do_: 5.8, dai: 325, giu: 30, ve: 190, nhac: 1.3, cong: "S" });
+const hich = duTui(205, { do_: 5.8, dai: 320, giu: 35, ve: 190, nhac: 1.45, cong: "S" });
 hich.quai.ty = hich.quai.ty.replaceAll(".35", ".1");
 export default {
   y: "Bút viết một nét gợn dưới đáy túi, đuôi bút dựng lên hích túi văng quanh tay cầm làm quai chùng, rồi bút nhấc về chỗ và túi rơi về kéo quai căng, đáy túi mềm quật theo sau",
   spec: spec(900, {
-    but: { o: "10.75 17.25", tx: `${moc((v) => v.x - 10.75)}, 580G 1.5, 705G -.1, 850G 0`, ty: `2L -.1, ${moc((v) => v.y - 17.25)}, 580G -.1, 640G -.3, 760G -.1, 897L -.1, 899L 0`, r: `${moc((v) => v.r)}, 580G -17, 710G .5, 850G 0`, s: "150O .94, 540L .94, 720G 1" },
+    but: { o: "10.75 17.25", tx: `${moc((v) => v.x - 10.75)}, 580G 1.7, 715G .22, 860G 0`, ty: `2L -.1, ${moc((v) => v.y - 17.25)}, 580G -.1, 640G -.3, 760G -.1, 897L -.1, 899L 0`, r: `${moc((v) => v.r)}, 580G -17, 720G -.6, 860G 0`, s: "150O .94, 540L .94, 720G 1" },
     muc: { o: "11.5 16.6", d: `0L 1, ${moc((_, i) => 1 - Math.max(0, dai[i] - lui) / dai[N])}, 525L ${n2(1 - Math.max(0, dai[N] - lui) / dai[N])}, 592G ${n2(-het)}`, op: `${T0 - 1}L 0, ${T0}L 1, 591L 1, 592L 0` },
     ...hich,
   }, { tron: true }),

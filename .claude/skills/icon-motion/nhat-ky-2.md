@@ -97,3 +97,5 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Gốc hộp thẳng: `box-check.mjs` (`hopThang`, `batNap`, `TRON`, `DIA`); dấu tròn đừng nhấc quá 0,3 lúc hộp lún.
 - Nét nối hai vật tính bằng `khung(...)`: vật rơi đường F rất dốc ở cuối thì thêm mốc lấy mẫu dày quanh lúc chạm, nếu không đầu nét thò ra một khung (`connect-plus`).
 - Ô nhỏ nằm sát lỗ khoét: đặt gốc co về phía lỗ để hai khoảng trắng luôn liền nhau (`office-user`).
+- Dấu cộng xoay trước nền Outline Duo khoét sẵn: lúc chéo góc cánh đè lên nền xám, phải khoét thêm theo dấu `khoet(HO, nen, "n")` (`bag-plus`, `box-plus`; `box-2-plus` không có nền ở đó nên không cần).
+- Vật lắc quá đà gặp dấu đang về: dấu về muộn hơn hoặc giảm độ chùng của vật, khe từ 0,83 lên 1,0 (`bag-pen`, `bag-refresh`).

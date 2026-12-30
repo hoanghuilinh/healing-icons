@@ -4,11 +4,14 @@ import { tuiXach, duTui } from "./bag-user.mjs";
 // Hai bản tô dùng đúng hình dấu gốc (nét ghép lệch mép một chút).
 const LAIT = "M17.5 11.25C17.5 10.8358 17.1642 10.5 16.75 10.5C16.3358 10.5 16 10.8358 16 11.25V11.6276C15.4334 11.2322 14.7442 11 14 11C12.0668 11 10.5 12.5668 10.5 14.5C10.5 16.4332 12.0668 18 14 18C15.003 18 15.9088 17.5765 16.5455 16.9017C16.8298 16.6004 16.816 16.1257 16.5147 15.8415C16.2134 15.5572 15.7387 15.571 15.4545 15.8723C15.0892 16.2595 14.573 16.5 14 16.5C12.8952 16.5 12 15.6048 12 14.5C12 13.3952 12.8952 12.5 14 12.5C14.5065 12.5 14.9697 12.6885 15.3228 13H14.25C13.8358 13 13.5 13.3358 13.5 13.75C13.5 14.1642 13.8358 14.5 14.25 14.5H16.75C17.1642 14.5 17.5 14.1642 17.5 13.75V11.25Z";
 const DUR = 900, T = 545, X = 14, Y = 14.5;
+// Lúc túi rơi về, đầu nét vai hạ sát mũi tên: túi chùng xuống ít hơn anh em.
+const hich = duTui(210, { dai: 345, giu: 25, ve: 150, nhac: 1.1, cong: "S" });
+hich.tui.ty = hich.tui.ty.replace("F .2,", "F .06,");
 export default {
   y: "Mũi tên vòng thu lại lùi lấy đà rồi quay trọn một vòng, cuốn túi văng dần sang trái quanh tay cầm, mũi tên khớp lại thì túi rơi về kéo quai căng, đáy túi mềm quật theo sau",
   spec: spec(DUR, {
     lai: quayLai(DUR, X, Y, T, { da: 12 }),
-    ...duTui(210, { dai: 345, giu: 25, ve: 150, nhac: 1.1, cong: "S" }),
+    ...hich,
   }, { tron: true }),
   ve: tuiXach({
     mep: ["14.8541 8.8281", 8.5244], ho: hoLai(X, Y, "lai", 0.15),

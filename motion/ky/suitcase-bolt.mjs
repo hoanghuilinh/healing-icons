@@ -1,7 +1,8 @@
-import { spec, net, mang, den } from "./_dung.mjs";
+import { spec, net, mang, den, track } from "./_dung.mjs";
 import { danh } from "./folder-bolt.mjs";
 import { vali } from "./suitcase-refresh.mjs";
-import { giua, chuan } from "./suitcase-alert.mjs";
+import { tai } from "./file.mjs";
+import { giua, chuan, noi, noiHo, dat } from "./suitcase-alert.mjs";
 const SET = "M15.417 13.75H12.75L15 10.25L14.083 13.25H16.75L14.5 16.75Z";
 const SETT = "M17.4082 12.8906c-.1318-.2407-.3838-.3906-.6582-.3906h-1.6533l.6201-2.0308c.1104-.3584-.0615-.7422-.4014-.8999-.3379-.1548-.7432-.0405-.9463.2749l-2.25 3.5c-.1484.231-.1592.5244-.0273.7651s.3838.3906.6582.3906h1.6533l-.6201 2.0308c-.1104.3584.0615.7422.4014.8999.1016.0469.209.0693.3154.0693.248 0 .4893-.1235.6309-.3442l2.25-3.5c.1484-.231.1592-.5244.0273-.7651Z";
 // Fill: hình đã chuẩn hoá của web.
@@ -12,12 +13,14 @@ const SETD = danh(DUR, 14.75, 17, T, { rx: -1.3, ry: -2.1, ng: -8, le: 0 });
 // Vali bị sét hất trượt ngang; quai theo quán tính ở lại rồi quật theo, mỗi nhát một lần, nhát sau nhẹ hơn.
 const THAN_VALI = { o: "2.5 16", tx: `${T}L 0, ${T + 85}O -.66, ${B}G -.15, ${B + 80}O -.5, ${B + 230}G .1, ${B + 310}G 0`, r: `${T}L 0, ${T + 85}O -1.3, ${B}F 0, ${B + 80}O -.8, ${B + 210}G 0` };
 const nua = (w) => giua(DUR, [14.75, 13.5], THAN_VALI, SETD, w);
-const NUA = [1, 2, 3, 4, 5, 6, 7, 8], HO = [["set", 4.15], ...NUA.map((i) => [`ho${i}`, 4.15])].map(([p, w]) => den(p, "M12.75 13.75L15 10.25L16.75 13.25L14.5 16.75L15.417 13.75Z", `stroke="#000" stroke-width="${w}" stroke-linejoin="round"`)).join("");
+const NUA = [1, 2, 3, 4, 5, 6, 7, 8], HO = [["set", 4.15], ...NUA.map((i) => [`ho${i}`, 4.15])].map(([p, w]) => den(p, "M12.75 13.75L15 10.25L16.75 13.25L14.5 16.75L15.417 13.75Z", `stroke="#000" stroke-width="${w}" stroke-linejoin="round"`)).join("") + noiHo("bac");
+// Lúc sét rút lên: nối phẳng góc trái với mũi dưới của khoảng hở, chỗ gặp đáy vali không còn bậc.
+const [RS, XS, YS, SS] = ["r", "tx", "ty", "sy"].map((k) => { const m = track(k, SETD[k], DUR); return (t) => tai(m, t); }), bac = noi(DUR, (t) => { const o = [14.75, 17], p = { r: RS(t), tx: XS(t), ty: YS(t), sy: SS(t) }; return [dat([12.75, 13.75], o, p), 1.9, dat([14.5, 16.75], o, p), 1.98, 0.9 * (1 - Math.min(1, -YS(t) / 1.4))]; });
 export default {
   y: "Tia sét rút lên ngả ra sau rồi đánh xuống một nhát mạnh, thêm một nhát nhẹ, mỗi nhát hất vali trượt ngang sang trái, quai xách bị bỏ lại rồi quật theo",
   spec: spec(DUR, {
     set: SETD, ...Object.fromEntries(NUA.map((i) => [`ho${i}`, nua(i / 9)])),
-    than: THAN_VALI,
+    bac, than: THAN_VALI,
     quai: { o: "9 5", up: "than", k: `${T}L 0, ${T + 70}O -15, ${B}G 6, ${B + 75}O -8, ${B + 215}G 2.5, ${B + 310}G 0` },
   }, { tron: true }),
   // Vai vali của riêng hình này được web chuẩn hoá thành cung 2,753.

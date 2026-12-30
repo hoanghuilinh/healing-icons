@@ -50,7 +50,7 @@ Trạng thái: giao (agent đang làm) > viết > soát > sửa > xong. Quy trì
 | 5/16 | monitor-settings, phone-check, phone-dots, phone-plus, phone-slash | xong | ống nghe chung `veNghe`, `hichNghe` ở phone-check.mjs; phone-dots khe 0,94 tới chấm 1 (nghỉ 1,35) |
 | 5/3 | wallet-key, bag-alert, bag-check, bag-clock, bag-link | xong | bag-clock 1.140 ms vì chờ kim; motion:ky lúc báo lúc không "hở sọc" Outline Duo 24 px là nhiễu khử răng cưa (đo riêng 4 lần đều sạch); wallet-key Fill còn gai mép lỗ khoảng 0,15 lúc vặn |
 | 5/4 | bag-minus, bag-pen, bag-plus, bag-refresh, bag-search | viết, điều phối đã xem, chờ soát | khe 0,83 đến 0,93 thoáng qua ở pen, plus, refresh, search; bag-search: cán chạm mép 18 lúc về nghỉ, cần soát kỹ lúc rê lại |
-| 5/10 | credit-card-refresh, side-profile-question, signboard-check, truck-alert, truck-check | giao | |
+| 5/10 | credit-card-refresh, side-profile-question, signboard-check, truck-alert, truck-check | viết, điều phối đã xem, chờ soát | xe chung `xeTai`, `nhunXe` ở truck-check.mjs (bóp ngang 1,3 đến 2% vì xe rộng kín khung); truck-check Outline Duo lúc báo hở sọc lúc không |
 
 Đợt 3 đã xong đủ 100 icon. Ý đợt 5 ở `y-dot-5.md`, giao tiếp ngay khi có chỗ trống.
 

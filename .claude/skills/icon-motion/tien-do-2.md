@@ -39,7 +39,7 @@ Trạng thái: giao (agent đang làm) > viết > soát > sửa > xong. Quy trì
 | 5/20 | clapperboard-play, cloud-play, dark-mode-sparkle, eye-sparkle, film-play | xong | film-play lỗ phim chạy hai bước, ở 16 px chủ yếu đọc nút phát; dark-mode-sparkle có khoảng 117 ms nửa tối ở bên kia; phản ứng phụ xong sau 60% |
 | 5/5 | bag-user, bag-xmark, box-2-check, box-2-clock, box-2-minus | xong | túi chung `tuiXach`, `duTui` ở bag-user.mjs; hộp chéo chung `hopCheo`, `xoHop` ở box-2-check.mjs (nghiêng 4,6 độ, dấu chỉ lên cỡ 0,955 lúc hích); box-2-minus khe 0,93 |
 | 5/6 | box-2-plus, box-2-search, box-alert, box-check, box-clock | xong | hộp thẳng chung `hopThang`, `batNap` ở box-check.mjs (dấu tròn đừng nhấc quá 0,3 lúc hộp lún); box-clock dài 1.180 ms vì chờ kim |
-| 5/7 | box-heart, box-lock, box-minus, box-pin, box-plus | xong | box-plus Outline Duo thêm lỗ khoét đi theo dấu; box-pin nhấc chỉ 0,6 vì sát hộp, đọc bằng độ nghiêng; box-lock khe chân càng và thân khoá 0,24 đến 0,44 lúc mở |
+| 5/7 | box-heart, box-lock, box-minus, box-pin, box-plus | xong | box-plus Outline Duo thêm lỗ khoét đi theo dấu; box-pin nhấc chỉ 0,6 vì sát hộp, đọc bằng độ nghiêng; box-lock đã nới khe càng (0,24 thành 0,59 đến 0,75), khe càng và hộp 0,95 lúc mở |
 | 5/19 | volume-plus, volume-xmark, bolt-lightning-slash, camera-sparkle, circle-plus-minus | xong | thân loa chung `loa`, `mieng` ở volume-plus.mjs; circle-plus-minus dấu trừ co gần thành chấm ở 16 px khoảng 50 ms |
 | 5/9 | credit-card-heart, credit-card-lock, credit-card-minus, credit-card-pen, credit-card-plus | xong | thẻ chung `batThe`, `the`, `HO_TRON` ở credit-card-heart.mjs (bật 8 độ quanh góc dưới trái); khe 0,97 đến 0,99 ở lock, pen, plus |
 | 5/15 | house-user, office-user, battery-alert, brain-sparkle, connect-plus | xong | battery-alert duo vẽ mảng đầy, lỗ đi theo biển; về mép phải 0,22 ở 2 ms cuối, bỏ đi thì văng khung khi rê lại |
@@ -70,6 +70,7 @@ Duyệt xong thì làm tiếp: soát nhóm 7/1 (bản đầu đã có), rồi nh
 - Ba icon `feather-*` có dữ liệu 31 đến 41 KB sau khi dựng (nhiều khớp, nhiều mốc). Khi nối vào web và gói npm nên tính đường cong lúc chạy hoặc giảm mốc.
 - `file-link` (đợt 2, phiên 1): hai mắt xích lúc dồn (150 ms) cách nhau 0,66, dưới 1; `bag-link` đã giảm `tx` lấy đà từ 0,36 xuống 0,24 thì còn 1,02. Tôi không sửa `file-link`.
 - **Gốc của "hở sọc" chập chờn** (`truck-clock`, `truck-check`, có thể cả các icon báo giả trước đó): ảnh mẫu phóng 5 lần của `motion:ky` tốn quá nhiều bộ nhớ, Chromium bỏ vẽ một số lớp (mất đồng hồ, thùng xe), nên nét có thật bị coi là lệch. Chạy `truck-clock` báo 9 trên 21 lần; thêm `args: ["--force-gpu-mem-available-mb=2048"]` vào `chromium.launch` của `scripts/motion-vat/xem.ts` trên bản sao thì 0 trên 15. Ô trống trong ảnh mẫu còn bị bỏ qua, nên hở thật có thể lọt: sửa công cụ rồi nên chạy lại cả bộ. Phiên 2 không sửa công cụ.
+- Nới khe càng khoá theo góp ý phiên 1 (30/12): `box-lock`, `credit-card-lock`, `message-lock`, `msg-lock`, `chat-bubble-lock`, `table-lock`, `database-lock`. Khe lúc mở từ dưới 0,45 (có cái âm) lên 0,59 đến 0,99. `user-lock` (0,62 lúc rộng nhất, 0,40 lúc 370 ms) là của phiên 1, chưa sửa.
 
 ## Hỏi Linh (hình gốc)
 - `hexagon-sparkle`: đốm lệch tâm vỏ lục giác (tâm đốm 10, 8; tâm vỏ 9, 9) ở cả 4 style. Đang giữ nguyên hình gốc.

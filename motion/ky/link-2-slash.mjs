@@ -38,7 +38,7 @@ export const chemXich = (dur, rut, a, b) => {
   const D = track("d", d, dur), X = track("tx", doc(1), dur), mui = (t) => 2 + 14 * tai(D, t) + tai(X, t), tim = (x, tu, den, len) => { let t = tu; while (t < den && (len ? mui(t) < x : mui(t) > x)) t++; return t; };
   // Lúc mũi vạch đi qua hoành độ x: khi rút lên và khi chém xuống.
   const len = (x) => tim(x, 20, a, true), xuong = (x) => tim(x, a, b, false);
-  const op = { yen: `0L 1, 1L 0, ${dur - 2}L 0, ${dur - 1}L 1`, dong: `0L 0, 1L 1, ${dur - 2}L 1, ${dur - 1}L 0` };
+  const op = { yen: `0L 1, 1L 0, ${dur - 3}L 0, ${dur - 2}L 1`, dong: `0L 0, 1L 1, ${dur - 3}L 1, ${dur - 2}L 0` };
   return {
     op, vach: { o: "9 9", d, tx: doc(1), ty: doc(-1) }, len, xuong,
     /** Khe hở đi theo nửa xích up, dài ngắn cùng vạch. */

@@ -13,12 +13,12 @@ const cungTron = (a, b) => `M${diem(a)}${Array.from({ length: Math.round((b - a)
  * ve(màu, goc): goc là mảng gốc của bản tô, dùng lúc nghỉ; nếu mảng gốc liền cả cán thì thêm can(màu) để vẽ cán lúc động. */
 export const vanhHo = (dur, id, dau, cuoi, moDau = "0L 0", moCuoi = "0L 0", up = "kinh") => {
   const [a, b] = [moDau, moCuoi].map((s) => track("d", s, dur)), P = cungTron(dau, dau + DAI);
-  const hien = `0L 0, 1L 1, ${dur - 2}L 1, ${dur - 1}L 0`;
+  const hien = `0L 0, 1L 1, ${dur - 3}L 1, ${dur - 2}L 0`;
   return {
     bp: {
       [id]: { ...khung(dur, "7.75 7.75", up, (t) => ({ r: tai(a, t), d: Math.max(0, 1 - (cuoi - dau - tai(a, t) - tai(b, t)) / DAI) / 1.01 })), op: hien },
       [id + "c"]: { o: "7.75 7.75", up, op: hien },
-      [id + "0"]: { o: "7.75 7.75", up, op: `0L 1, 1L 0, ${dur - 2}L 0, ${dur - 1}L 1` },
+      [id + "0"]: { o: "7.75 7.75", up, op: `0L 1, 1L 0, ${dur - 3}L 0, ${dur - 2}L 1` },
     },
     ve: (c, goc) => (goc ? mang(id + "0", goc, c) : net(id + "0", `M${diem(dau)}A5.5 5.5 0 ${cuoi - dau > 180 ? 1 : 0} 1 ${diem(cuoi)}`, c)) + net(id, P, c, AN),
     can: (c) => net(id + "c", CAN, c, AN),

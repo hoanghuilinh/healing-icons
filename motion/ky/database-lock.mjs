@@ -8,8 +8,8 @@ const DUR = 880;
 export default {
   y: "Càng khoá bật mở làm sóng truyền từ đáy trụ lên: vành dưới, vành giữa rồi mặt đĩa nhấc lên, càng sập xuống khoá lại thì cả ba tầng đặt xuống lần lượt",
   spec: spec(DUR, {
-    khoa: { o: "14.25 17", tx: "2L -.1, 60G -.25, 440L -.25, 520O -.4, 570L -.4, 700G -.25, 800G -.1, 878L -.1, 879L 0", ty: "120O .4, 370L .4, 455F .5, 530O .5, 700G 0", sy: "120O .87, 270O 1, 455L 1, 530O .85, 570G .87, 710G 1" },
-    cang: { o: "15.75 12.75", up: "khoa", r: "120G 0, 300P 37, 370G 35, 455F 0" },
+    khoa: { o: "14.25 17", tx: "2L -.1, 60G -.25, 440L -.25, 520O -.4, 570L -.4, 700G -.25, 800G -.1, 878L -.1, 879L 0", ty: "120G .4, 290O .75, 370L .75, 455F .5, 530O .5, 700G 0", sy: "120O .87, 270O 1, 455L 1, 530O .85, 570G .87, 710G 1" },
+    cang: { o: "15.75 12.75", up: "khoa", r: "120G 0, 300P 39, 370L 38.5, 455F 0", ty: "120G 0, 290O -.45, 370L -.45, 455F 0" },
     ...songTru(DUR, 170, { giu: 50 }),
   }, { tron: true }),
   ve: tru({

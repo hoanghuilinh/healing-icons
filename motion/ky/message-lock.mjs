@@ -2,13 +2,13 @@ import { spec, net, mang } from "./_dung.mjs";
 import { lacThan, bongBong } from "./message-check.mjs";
 const KHOA = "M16.25 12.75H12.25C11.6977 12.75 11.25 13.1977 11.25 13.75V15.25C11.25 15.8023 11.6977 16.25 12.25 16.25H16.25C16.8023 16.25 17.25 15.8023 17.25 15.25V13.75C17.25 13.1977 16.8023 12.75 16.25 12.75Z", CANG = "M12.75 12.75V11.25C12.75 10.422 13.422 9.75 14.25 9.75C15.078 9.75 15.75 10.422 15.75 11.25V12.75";
 const KHOAT = "M12.25 12h4A1.75 1.75 0 0 1 18 13.75v1.5A1.75 1.75 0 0 1 16.25 17h-4a1.75 1.75 0 0 1-1.75-1.75v-1.5A1.75 1.75 0 0 1 12.25 12";
-const LUI = "2L -.15, 60G -.25, 440L -.25, 520O -.4, 570L -.4, 700G -.25, 800G -.15, 878L -.15, 879L 0";
+const LUI = "2L -.13, 60G -.25, 440L -.25, 520O -.4, 570L -.4, 700G -.25, 800G -.13, 878L -.13, 879L 0";
 export default {
   y: "Càng khoá bật mở hích bong bóng nghiêng quanh mũi đuôi, rồi càng sập xuống khoá lại, bong bóng lắc trả qua bên kia và khoá lún một nhịp",
   spec: spec(880, {
     // Khoá sát mép 18: lúc động giữ lùi vào trong, nhất là khi thân khoá bẹp phình ngang.
-    khoa: { o: "14.25 17", tx: LUI, ty: "120O 0, 290O -.1, 370G -.1, 455F .35, 530O .35, 680G 0", sy: "120O .87, 270O 1, 455L 1, 530O .85, 570G .87, 710G 1" },
-    cang: { o: "15.75 12.75", up: "khoa", r: "120G 0, 300P 31, 370G 29, 455F 0" },
+    khoa: { o: "14.25 17", tx: LUI, ty: "120O 0, 290O .35, 370L .35, 455F .35, 530O .35, 680G 0", sy: "120O .87, 270O 1, 455L 1, 530O .85, 570G .87, 710G 1" },
+    cang: { o: "15.75 12.75", up: "khoa", r: "120G 0, 300P 38, 370L 38, 440F 0", ty: "120G 0, 290O -.3, 370L -.3, 440F 0" },
     than: lacThan(155),
   }, { tron: true }),
   ve: bongBong({

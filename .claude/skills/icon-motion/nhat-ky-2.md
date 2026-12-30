@@ -105,3 +105,4 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Họ nhà đã có đủ kiểu: nhấc một bên (link, pen, pin, dots, bookmark), kích lên (settings), hé soi (search), cúi núp (shield), phồng mái (sparkle), nảy (star), xô phải (alert), đổi chân (bolt), bồng bềnh (cloud), lùn (minus).
 - Hai mảng Fill Duo khác độ mờ kề nhau cùng động (bảng chữ A): kéo mảng sau chui dưới mảng trước rồi khoét theo mảng trước, hết khe hình nêm (`signboard-check`).
 - Gốc xe tải: `truck-check.mjs` (`xeTai`, `nhunXe`, mặc định lún 1,45). Gốc trụ: `database-check.mjs` (`tru`, `songTru`, `batTang`).
+- Khoá lúc mở: đầu càng trái phải cách thân khoá từ 0,6. Xoay 31 độ thì gần như chạm (khe 3 x sin góc - 1,5); dùng 38 đến 39 độ và nhấc càng 0,3 đến 0,45, hạ thân khoá cùng lượng để giữ khe với vật. Đáy chạm mép 18 thì xoay 45 đến 50 độ, không nhấc (`msg-lock`, `box-lock`).

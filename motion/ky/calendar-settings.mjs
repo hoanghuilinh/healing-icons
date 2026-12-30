@@ -9,16 +9,16 @@ const DUR = 960, [T0, T1, A, B, N, H] = [110, 625, -16, 366, 24, 0.15];
 const toc = (u) => (u < H ? (u * u) / (2 * H) : u > 1 - H ? 1 - H - ((1 - u) * (1 - u)) / (2 * H) : u - H / 2) / (1 - H);
 const quay = Array.from({ length: N }, (_, i) => { const u = (i + 1) / N; return `${Math.round(T0 + (T1 - T0) * u)}L ${(A + (B - A) * toc(u)).toFixed(1)}`; }).join(", ");
 const LAN = "2L -.13, 200L -.13, 380G -.25, 560G -.25, 720G -.13, 800L -.13, 957G -.1, 959L 0";
-// Răng ở phía dưới bên trái đi sang trái và lên, đúng chỗ đầu nét đáy tờ lịch, nên gạt chân tờ lịch ra từng nấc như bánh cóc: ba nấc, mỗi nấc nghỉ một nhịp, khớp xong thì buông.
-const NAC = (k) => `185L 0, 285S ${k / 3}, 315L ${k / 3}, 415S ${(2 * k) / 3}, 445L ${(2 * k) / 3}, 545S ${k}, 630L ${k}, 770S ${-0.16 * k}, 890S 0`;
+// Răng ở phía dưới bên trái đi sang trái và lên, đúng chỗ đầu nét đáy tờ lịch, nên gạt chân tờ lịch ra từng nấc như bánh cóc: hai nấc dứt khoát, giữa hai nấc nghỉ hẳn một nhịp, khớp xong thì buông.
+const NAC = (k) => `215L 0, 300O ${k / 2}, 420L ${k / 2}, 505O ${k}, 630L ${k}, 770S ${-0.16 * k}, 890S 0`;
 // Hai đĩa phụ nằm giữa bánh răng và chỗ khuyết của tờ lịch đang vênh ra, để mép tờ lịch liền một đường.
-const DIA = (p) => den(p, "M14 9.15a4.85 4.85 0 1 0 0 9.7a4.85 4.85 0 1 0 0-9.7"), giua = (f) => ({ o: "14 14", tx: NAC(-1.1 * f), ty: NAC(-0.1 * f) });
+const DIA = (p) => den(p, "M14 9.15a4.85 4.85 0 1 0 0 9.7a4.85 4.85 0 1 0 0-9.7"), giua = (f) => ({ o: "14 14", tx: NAC(-1.25 * f), ty: NAC(-0.1 * f) });
 export default {
-  y: "Bánh răng vặn ngược lấy đà rồi quay trọn một vòng, răng gạt chân tờ lịch vênh ra từng nấc một như bánh cóc, bánh khớp lại thì tờ lịch buông về chỗ",
+  y: "Bánh răng vặn ngược lấy đà rồi quay trọn một vòng, răng gạt chân tờ lịch vênh ra hai nấc dứt khoát như bánh cóc, bánh khớp lại thì tờ lịch buông về chỗ",
   spec: spec(DUR, {
     rang: { o: "14 14", r: `${T0}O ${A}, ${quay}, 760G 360`, s: "110O .9, 150L .9, 390G 1, 560G 1, 700G .98, 820G 1", tx: LAN, ty: LAN },
     g1: giua(1 / 3), g2: giua(2 / 3),
-    ...nhac(DUR, { xuong: NAC(-0.45), goc: NAC(4.2), ngang: NAC(-0.35) }),
+    ...nhac(DUR, { xuong: NAC(-0.45), goc: NAC(4.8), ngang: NAC(-0.35) }),
   }, { tron: true }),
   // Chỗ khuyết có múi răng nằm yên trên tờ lịch; đĩa trơn đi theo bánh nên mép không rung theo răng.
   ve: lich({ canh: 8.3223, day: 8.3222, to: TO, ho: DIA("rang") + DIA("g1") + DIA("g2") }, (c, s) => (/fill/.test(s) ? mang("rang", RANGT, c) : net("rang", RANG, c) + net("rang", VANH, c))),

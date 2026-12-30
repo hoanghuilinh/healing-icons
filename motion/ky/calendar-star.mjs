@@ -8,8 +8,8 @@ const DIA = den("dia", "M14 10.985a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5");
 export default {
   y: "Sao nhún xuống rồi nhảy lên xoay đúng một cánh, tờ lịch mất chỗ tựa nên đu vào khoảng trống sao vừa bỏ lại, sao đáp xuống thì hích tờ lịch văng ngược ra rồi đu về",
   spec: spec(DUR, {
-    ...nhaySao(DUR, 14, Y, T, { cao: 1.6, ngang: -0.3 }),
-    dia: { o: "14 13.485", up: "nhay", s: `190L 1, 265O 2.02, ${T - 110}L 2.02, ${T + 60}G 1` },
+    ...nhaySao(DUR, 14, Y, T, { cao: 1.3, ngang: -0.3 }),
+    dia: { o: "14 13.485", up: "nhay", s: `170L 1, 245S 2.2, ${T - 110}L 2.2, ${T + 60}G 1` },
     ...treo(DUR, { goc: `195L 0, 390S -3.2, ${T}L -3.2, ${T + 105}O 3, ${T + 125}L 3, 790S -.5, 870S 0`, ngang: `195L 0, 390S -.15, ${T}L -.15, ${T + 105}O -.45, ${T + 125}L -.45, 790S 0`, xuong: `${T}L 0, ${T + 105}O -.1, 790S 0` }),
   }, { tron: true }),
   ve: lich({ day: 9.036, to: TO, ho: hoSao(14, Y) + DIA }, (c, s) => veSao(14, Y, c, s)),

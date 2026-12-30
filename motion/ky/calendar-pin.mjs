@@ -5,10 +5,10 @@ import { lich, treo } from "./calendar-alert.mjs";
 const TO = "m9.5,13.5c0-2.7568,2.2432-5,5-5,.7118,0,1.3864.1545,2,.4238v-3.4238H1.5v8.25c0,1.5186,1.2307,2.75,2.75,2.75h6.1942c-.5432-.8276-.9442-1.8289-.9442-3Z";
 const DUR = 900, T = 350, X = 14.5, Y = 17.25, DO = 180 / Math.PI;
 // Mũi ghim và mép phải chạm 18: lúc động giữ lùi vào 0,12, chỉ hai đầu lượt mới về đúng chỗ.
-const G0 = camGhim(DUR, X, Y, T, { cao: 1.6 }), GT = Object.fromEntries(["r", "sx", "sy", "tx", "ty"].map((k) => [k, track(k, G0[k], DUR)]));
+const G0 = camGhim(DUR, X, Y, T, { cao: 1.1 }), GT = Object.fromEntries(["r", "sx", "sy", "tx", "ty"].map((k) => [k, track(k, G0[k], DUR)]));
 const ghim = (t) => { const v = Object.fromEntries(Object.keys(GT).map((k) => [k, tai(GT[k], t)])), yen = t < 0.5 || t > DUR - 0.8; return { ...v, tx: yen ? 0 : v.tx, ty: v.ty - (yen ? 0 : 0.12) }; };
 // Ghim cắm giữ chặt góc dưới phải: tờ lịch rung quanh đúng mũi ghim, đầu trên lắc ngang kéo hai khoen nghiêng theo.
-const R = track("r", `${T}L 0, ${T + 75}O 2.8, ${T + 95}L 2.8, ${T + 215}S -2.2, ${T + 335}S 1, ${T + 440}S 0`, DUR);
+const R = track("r", `${T}L 0, ${T + 75}O 2.8, ${T + 95}L 2.8, ${T + 235}S -1.2, ${T + 365}S 0`, DUR);
 const quanh = (t) => { const a = tai(R, t) / DO, dx = 9 - X, dy = 3.25 - Y; return { goc: a * DO, ngang: dx * Math.cos(a) - dy * Math.sin(a) - dx, xuong: dx * Math.sin(a) + dy * Math.cos(a) - dy }; };
 // Ba lỗ khoét nằm đều giữa chỗ khuyết sẵn của tờ lịch và ghim, để mép tờ lịch liền một đường lúc ghim nhấc lên hay lún xuống; càng gần ghim càng rộng bằng khoảng hở của ghim.
 const giua = (f) => khung(DUR, `${X} ${Y}`, undefined, (t) => {
@@ -17,7 +17,7 @@ const giua = (f) => khung(DUR, `${X} ${Y}`, undefined, (t) => {
 }, [1, T, DUR - 1.4, DUR - 0.7]);
 const chu = (k) => Array.from({ length: DUR / 10 + 1 }, (_, i) => `${i * 10}L ${quanh(i * 10)[k].toFixed(4)}`).join(", ");
 export default {
-  y: "Ghim nhấc lên ngả ra rồi cắm phập vào góc lịch, góc bị ghim giữ chặt nên cả tờ lịch rung lắc quanh mũi ghim, hai khoen nghiêng theo rồi tắt dần",
+  y: "Ghim nhấc lên ngả ra rồi cắm phập vào góc lịch, góc bị ghim giữ chặt nên cả tờ lịch lắc quanh mũi ghim, hai khoen nghiêng theo rồi đứng yên",
   spec: spec(DUR, {
     ghim: khung(DUR, `${X} ${Y}`, undefined, ghim, [1, T, DUR - 1.4, DUR - 0.7]),
     noi1: giua(0.25), noi2: giua(0.5), noi3: giua(0.75),

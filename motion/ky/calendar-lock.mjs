@@ -9,14 +9,14 @@ const ho = (p, d, w) => netDen(p, d, w).replace('fill="none"', 'fill="#000"');
 const HO = ho("cang", CANG, 4.3) + ho("khoa", KHOA, 4.3);
 const DUR = 900, T = 465;
 export default {
-  y: "Càng khoá bật mở, ổ khoá nhấc lên làm tờ lịch chùng lỏng trên hai khoen, rồi khoá sập mạnh xuống và siết tờ lịch giật căng lên",
+  y: "Càng khoá bật mở, ổ khoá nhấc lên, rồi khoá sập mạnh xuống và siết tờ lịch giật căng lên trên hai khoen",
   spec: spec(DUR, {
     // Đáy và mép phải khoá chạm 18: lúc động giữ lùi vào 0,12.
     khoa: { o: "14.25 18", tx: `2L -.12, 60G -.22, 740G -.22, 800G -.12, 898.6L -.12, 899.3L 0`, ty: `2L -.12, 120G -.2, 290O -.7, 375L -.7, ${T}F -.35, ${T + 70}O -.4, ${T + 225}G -.32, 830G -.12, 898.6L -.12, 899.3L 0`, sy: `120O .87, 270O 1, ${T}L 1, ${T + 70}O .85, ${T + 225}P 1` },
     cang: { o: "15.75 13.75", up: "khoa", r: `110G 0, 285P 32, 375L 32, ${T}F 0`, ty: `110G 0, 285O -.22, 375L -.22, ${T}F 0` },
     ...nhac(DUR, {
-      xuong: `215L 0, 330G .45, 385L .45, ${T}G .5, ${T + 95}O -.9, ${T + 125}L -.9, ${T + 265}G .2, ${T + 375}G 0`,
-      goc: `215L 0, 330G -1.4, ${T}L -1.4, ${T + 95}O 2.6, ${T + 125}L 2.6, ${T + 265}G -.7, ${T + 375}G 0`,
+      xuong: `${T}L 0, ${T + 95}O -.9, ${T + 125}L -.9, ${T + 265}G .2, ${T + 375}G 0`,
+      goc: `${T}L 0, ${T + 95}O 2.6, ${T + 125}L 2.6, ${T + 265}G -.7, ${T + 375}G 0`,
       ngang: `${T}L 0, ${T + 95}O -.3, ${T + 125}L -.3, ${T + 265}G 0`,
     }),
   }, { tron: true }),

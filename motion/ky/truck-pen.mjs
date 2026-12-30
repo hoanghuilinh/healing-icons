@@ -8,7 +8,7 @@ const BUTD = "M4.30169 .64243C4.98508-.04097 6.09316-.04097 6.77655 .64243L7.112
 const [T0, T1, N] = [150, 510, 24], n2 = (v) => +v.toFixed(2);
 const vet = Array.from({ length: N + 1 }, (_, i) => {
   const u = i / N, e = 0.6 * u + 0.4 * u * u * (3 - 2 * u);
-  return { t: Math.round(T0 + (T1 - T0) * u), x: 0.85 + 2.4 * e, y: 7.2 + 1.3 * e * (2 - e) - 0.24 * (1 - Math.cos(2 * Math.PI * e)), r: 2 - 16 * Math.min(1, e * 1.1) };
+  return { t: Math.round(T0 + (T1 - T0) * u), x: 0.85 + 2.4 * e, y: 7.2 + 1.3 * e * (2 - e) - 0.24 * (1 - Math.cos(2 * Math.PI * e)), r: 5 - 19 * Math.min(1, e * 1.1) };
 });
 const dai = [0]; vet.slice(1).forEach((v, i) => dai.push(dai[i] + Math.hypot(v.x - vet[i].x, v.y - vet[i].y)));
 const moc = (f) => vet.map((v, i) => `${v.t}${i ? "L" : "O"} ${n2(f(v, i))}`).join(", "), lui = 0.5, het = 1 - lui / dai[N];
@@ -23,16 +23,16 @@ const ve = xeTai({
 }, (c, s) => (/fill/.test(s) ? mang("but", s === "fill" ? BUTT : BUTD, c) : (s === "outline-duo" ? mang("but", BUT, 2, 'opacity=".3"') : "") + net("but", BUT, c)));
 // Thân bút hạ vào lòng thùng xe nên nền nhạt Outline Duo cũng hở theo bút.
 ve["outline-duo"] = ve["outline-duo"].replace(/<g data-lop="" opacity="0\.3">.*?<\/g>/, (g) => khoet(lo(BUTT), g, "n"));
-const xe = nhunXe(165, { v: 0.5, lun: 1.5, chui: 1.6, nay: 0.3, dai: 340, giu: 70, ve: 130 });
+const xe = nhunXe(195, { v: 0.5, lun: 1.5, chui: 1.6, nay: 0.3, dai: 345, giu: 35, ve: 130 });
 // Xe bị ghì lâu nên buồng lái về đúng tầm thùng xe trong lúc giữ, đáy xe không gãy bậc.
-xe.cabin.ty = "165L 0, 245S -.4, 520G 0, 595L 0, 660S .25, 760G -.12, 880G 0";
+xe.cabin.ty = "195L 0, 285S -.4, 520G 0, 595L 0, 660S .25, 760G -.12, 880G 0";
 // Nóc xe ngả ra xa thân bút trong lúc viết.
-xe.than.k = "165L 0, 465S -5, 575L -5, 705G 0";
-xe.than.sx = "2L .987, 165L .987, 465S .968, 575L .968, 705G .985, 898L .987, 899.3L 1";
+xe.than.k = "195L 0, 495S -5, 575L -5, 705G 0";
+xe.than.sx = "2L .987, 195L .987, 495S .968, 575L .968, 705G .985, 898L .987, 899.3L 1";
 export default {
   y: "Bút tì xuống viết một nét gợn trên thùng xe, xe trĩu dần dưới ngòi bút, bút nhấc về chỗ thì xe được thả, nẩy lên quá một chút rồi đứng yên, bánh bám đất",
   spec: spec(900, {
-    but: { o: ".75 7", tx: `2L .12, ${moc((v) => v.x - 0.75)}, 540L 2.48, 660G .12, 897L .12, 899L 0`, ty: `2L .12, ${moc((v) => v.y - 7)}, 540L 1.5, 690G .12, 897L .12, 899L 0`, r: `${moc((v) => v.r)}, 545L -13, 700G 1, 850G 0` },
+    but: { o: ".75 7", tx: `2L .12, ${moc((v) => v.x - 0.75)}, 540L 2.48, 660G .12, 897L .12, 899L 0`, ty: `2L .12, ${moc((v) => v.y - 7)}, 540L 1.5, 690G .12, 897L .12, 899L 0`, s: `130O .84, 170L .84, 460G 1`, r: `${moc((v) => v.r)}, 545L -13, 700G 1, 850G 0` },
     muc: { o: "2.6 8", d: `0L 1, ${moc((_, i) => 1 - Math.max(0, dai[i] - lui) / dai[N])}, 525L ${n2(1 - Math.max(0, dai[N] - lui) / dai[N])}, 575G ${n2(-het)}`, op: `${T0 - 1}L 0, ${T0}L 1, 574L 1, 575L 0` },
     ...xe,
   }, { tron: true }),

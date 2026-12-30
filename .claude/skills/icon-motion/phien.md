@@ -26,3 +26,6 @@ Lấy đà mạnh hơn động tác chính; động tác chính xong sau 60 đ�
 - Không dùng dấu gạch ngang dài ở bất kỳ đâu.
 - Trước mỗi nhóm mới, xem `get_session` (không tham số): `rate_limit_info.isUsingOverage` là true thì không giao thêm việc, vì phần đó có thể tính tiền ngoài gói; ghi tiến độ và chờ lần đặt lại. Hết hạn mức giữa chừng: khi được đánh thức thì đọc file tiến độ và `git log`, làm tiếp chỗ dở.
 - Ghi tiến độ sau từng nhóm để phiên khác hoặc lần sau tiếp được.
+
+## Mốc dừng đang có hiệu lực (Linh, 30/12/2026)
+Làm đủ 100 nhóm rồi tạm nghỉ để Linh kiểm tra; Linh duyệt mới làm tiếp theo lộ trình. 100 nhóm = 50 nhóm mỗi phiên: phiên 1 là đợt 100 nhóm 1 đến 10, đợt 2, đợt 4; phiên 2 là đợt 100 nhóm 11 đến 20, đợt 3, đợt 5. Không giao nhóm của đợt 6, đợt 7 trước khi Linh duyệt.

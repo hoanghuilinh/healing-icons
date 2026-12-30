@@ -1,0 +1,38 @@
+# Đợt 6 (phiên 1): 100 icon có dấu phụ, họ image, crosshairs, earth, map, pin, square-chart, thời tiết, bookmark, heart, label, star, tag, brackets
+
+Đọc trước: luật họ hình ở đầu `dot-100.md`. Danh sách nhóm ở `ke-hoach.md`, mục "Đợt 6". Động từ dấu phụ: `dot-100.md`, `dot-2.md`; bài học: cuối `dot-2.md`. Ý viết từ hình thật, là điểm xuất phát; hình hợp hơn thì đổi và nói lý do.
+
+## Cách thân phản ứng (một động tác nhỏ, đúng lúc dấu chạm)
+- `earth-*`: quả cầu có lục địa, hở góc dưới phải. Vỏ giữ, lục địa trôi ngang trong vỏ (cắt theo vỏ) rồi hãm; như `globe-lock`, `globe-search`. Lục địa không được lố ra ngoài vỏ hay dính dấu.
+- `map-*`: tờ bản đồ gấp ba, hở góc dưới phải. Nếp gấp gợn hoặc tờ giấy nhún như `map`; mười sáu icon cùng thân nên hướng nhún theo dấu (nặng thì sụp góc phải, kéo thì giật về phía dấu, nhẹ thì chỉ gợn mép trên).
+- `pin-*`: ghim đứng trên mũi nhọn, xoay hoặc nảy quanh mũi như `pin`; lỗ tròn đi theo thân. Loại dấu nằm trong ghim (`check`, `minus`, `plus`): dấu diễn chính, ghim nảy theo.
+- `square-chart-*`: ba cột trong khung vuông, hở góc trên phải. Cột cao thấp lần lượt như một nhịp số liệu, khung chỉ nhún; cột không chạm khung.
+- `bookmark-*`: dải đánh dấu treo ở mép trên, đuôi chữ V rung; như `bookmark`.
+- `heart-*`, `heart-2-*`: đập như `heart`, `heart-plus`: phồng một nhịp quanh đáy tim. Hai họ gần giống hình: cùng ý nhưng không chép y số, xem riêng từng hình.
+- `label-*`, `label-3-*`: nhãn cứng, đu quanh lỗ xỏ dây (`label`), hoặc trượt theo mũi nhọn (`label-3`, không có lỗ).
+- `star-*`: như `star`: xoay nảy quanh tâm sao.
+- `tag-*`: đu quanh lỗ xỏ dây như `tag`.
+- `window-bookmark`, `window-heart`: như `window-download`, `window-shield`: thanh tiêu đề giữ, hai chấm nháy lần lượt.
+- `*-slash`: vạch chỉ chạy theo chính nó; thân bị chém, hai nửa rời nhẹ rồi khớp. Xem `bell-slash`, `file-slash`, `shield-slash`, `cloud-*`.
+
+## Ý riêng
+- `image-sparkle`: đốm ở chỗ mặt trời bùng, núi sáng theo (trồi nhẹ). `photo-minus`, `photo-plus`: như `image-minus`, `image-plus` (thân gần giống, xem có dùng lại được `veTranh` không).
+- `scissors-sparkle`: kéo khép một nhát cắt, đốm loé ở đầu nhát cắt. `square-dashed-sparkle`: bốn góc khung khép vào rồi nở, đốm lớn bùng, đốm nhỏ loé sau.
+- `square-plus-minus`: cộng và trừ đổi vai (cộng nhích xuống, trừ nhích lên rồi về), hoặc cộng xoay một phần tư còn trừ chạy ngang; ô vuông nhún. Không để cộng thành dấu nhân lâu quá 50 ms.
+- `crosshairs-slash`, `crosshairs-2-slash`: tâm ngắm xoay tìm rồi khoá, vạch chém, tâm ngắm giật lệch rồi về.
+- `earth-alert`: dấu than gõ, quả cầu rung. `earth-check`: nét tích ngắn ở mép dưới. `earth-lock`, `earth-pin` (ghim cắm), `earth-search` (kính lia), `earth-shield` (khiên giơ).
+- `map-download`: mũi tên rơi xuống, tờ giấy sụp theo. `map-pin`: ghim cắm vào bản đồ, giấy lún. `map-pen`: bút vạch một đường ngắn. `map-link`: xích kéo mép giấy. `map-refresh`, `map-settings`: xoay. `map-xmark`: lắc ngang từ chối.
+- `pin-slash`, `pin-tack-slash`: ghim bị chém. `route-alert`: vòng tròn trên đường ngang; dấu than gõ, hai đoạn đường hai bên bị đẩy ra rồi về. `plane-slash`: máy bay nghiêng cánh định bay lên thì vạch chém.
+- `square-chart-pen`: bút kéo cột cao lên. `square-chart-search`: kính lia, cột dưới kính nhấp nhô. `square-chart-minus`, `-plus`: cột hạ hoặc dâng.
+- `bolt-slash`: tia giật rồi bị chém, như `bolt-lightning-slash`. `cloud-slash`: mây trôi bị chặn.
+- `moon-cloud`, `sun-cloud`: mây trôi ngang phía trước, trăng đu hoặc mặt trời nhô lên và tia loé lần lượt. `moon-cloud-bolt`, `sun-cloud-bolt`: mây dồn, tia sét giật xuống, trăng hoặc mặt trời loé. `rainbow-cloud`: ba cung cầu vồng vẽ ra lần lượt từ mây (cung dài: chia khúc bằng `chia`).
+- `heart-sparkle`, `heart-2-sparkle`: tim đập, ba đốm loé lần lượt. `heart-user`, `heart-2-user`, `star-user`: người trồi lên như `folder-user`.
+- `label-info`: chữ i nhún trong đĩa. `tag-check`, `label-3-check`: đĩa tích đóng xuống, nhãn đu.
+- `book-settings`: bánh răng trên bìa sách quay một nấc răng, bìa hé. `button-plus`: nút lún như bị bấm, dấu cộng xoay.
+- `brackets-curly-dots`, `brackets-square-dots`: ba chấm nhảy sóng, hai ngoặc bị đẩy ra nhẹ; hai icon phải khác nhau (nhọn thì giãn, vuông thì kẹp). `brackets-curly-sparkle`: hai ngoặc khép lấy đà rồi bật mở, đốm bùng.
+
+## Cỡ dấu và mép khung
+Nhiều dấu nằm sát mép dưới hoặc mép phải 18 (`map-*`, `pin-*`, `earth-*`): lúc động giữ lùi vào 0,12 đến 0,15, về êm trong 100 ms cuối.
+
+## Tiến độ
+Chưa nhóm nào bắt đầu. Trước nhóm đầu: gộp nhánh `claude/motion-phien-2`, chạy `giat.cjs` cho icon mới gộp.

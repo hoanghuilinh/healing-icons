@@ -12,13 +12,13 @@ const day = (p, d) => netDen(p, d, 4.3).replace('fill="none"', 'fill="#000"'), H
 const khoa = (c, s) => (s === "outline-duo" ? mang("khoa", KHOA, 2, 'opacity=".3"') : "") + net("cang", CANG, c) + (s.startsWith("fill") ? mang("khoa", KHOAT, c) : net("khoa", KHOA, c));
 const DUR = 900, T = 465;
 export default {
-  y: "Càng khoá bật mở làm khiên nhổm lên, rồi khoá sập mạnh xuống góc khiên, cú sập giật khiên ngả ngược ra sau quanh ổ khoá, khoá ghì khiên dựng thẳng lại",
+  y: "Càng khoá bật mở làm khiên nhổm lên, rồi khoá sập mạnh xuống góc khiên, cú sập kéo khiên ngả chúi về phía ổ khoá, rồi khiên dựng thẳng lại",
   spec: spec(DUR, {
     // Khoá chạm mép phải nên lúc động giữ lùi vào 0,12.
-    khoa: { o: "14.25 17", tx: `2L -.12, ${DUR - 100}L -.12, ${DUR - 2}G -.1, ${DUR - 1}L 0`, ty: `125O .25, 155L .25, 300O -.3, ${T - 80}L -.3, ${T}F .3, ${T + 90}L .3, 700G 0`, sy: `125O .9, 155L .9, 290O 1, ${T}L 1, ${T + 70}O .84, ${T + 90}L .84, 720P 1` },
-    cang: { o: "15.75 12.75", up: "khoa", r: `135L 0, 310P 30, ${T - 80}G 29, ${T}F 0` },
+    khoa: { o: "14.25 17", tx: `2L -.12, ${DUR - 100}L -.12, ${DUR - 2}G -.1, ${DUR - 1}L 0`, ty: `125O .25, 155L .25, 300O 0, ${T - 80}L 0, ${T}F .3, ${T + 90}L .3, 700G 0`, sy: `125O .9, 155L .9, 290O 1, ${T}L 1, ${T + 70}O .84, ${T + 90}L .84, 720P 1` },
+    cang: { o: "15.75 12.75", up: "khoa", r: `135L 0, 310P 38, ${T - 95}G 37, ${T}F 0`, ty: `135L 0, 290O -.5, ${T - 95}L -.5, ${T}F 0` },
     // Càng bật mở thì khiên được nhả, nhấc lên chừa chỗ cho càng; khoá sập thì kéo xuống.
-    khien: { o: "14.25 14.5", ty: `165L 0, 325O -.7, ${T - 80}L -.7, ${T}F 0`, r: `${T}L 0, ${T + 95}O -8.5, ${T + 120}L -8.5, 725G 1.4, 840G 0` },
+    khien: { o: "14.25 14.5", ty: `165L 0, 300O -.9, ${T - 80}L -.9, ${T}F 0`, r: `${T}L 0, ${T + 95}O 8.5, ${T + 120}L 8.5, 725G -1.4, 840G 0` },
   }, { tron: true }),
   ve: thanKhien({ vien: VIEN, nen: NEN, to: TO, toD: TOD, ho: HO }, khoa),
 };

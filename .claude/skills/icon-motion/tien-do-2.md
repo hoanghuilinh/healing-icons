@@ -51,7 +51,7 @@ Trạng thái: giao (agent đang làm) > viết > soát > sửa > xong. Quy trì
 | 5/3 | wallet-key, bag-alert, bag-check, bag-clock, bag-link | xong | bag-clock 1.140 ms vì chờ kim; motion:ky lúc báo lúc không "hở sọc" Outline Duo 24 px là nhiễu khử răng cưa (đo riêng 4 lần đều sạch); wallet-key Fill còn gai mép lỗ khoảng 0,15 lúc vặn |
 | 5/4 | bag-minus, bag-pen, bag-plus, bag-refresh, bag-search | xong | bag-search: ở 1 ms cuối cán về chạm mép 18 như hình gốc, mực 0,66 (ngưỡng 0,6); 930 ms đạt vì phép đo không lấy mẫu mốc đó, 910, 920, 940 thì báo |
 | 5/10 | credit-card-refresh, side-profile-question, signboard-check, truck-alert, truck-check | xong | xe chung `xeTai`, `nhunXe` ở truck-check.mjs; truck-alert khe biển và thùng 0,93 (đổi lấy xe nhún rõ hơn); side-profile-question Fill nhẹ nhất ở 16 px; truck-check Outline Duo báo hở sọc 1 trên 32 lần chạy (chưa rõ nguyên nhân) |
-| 5/11 | truck-clock, truck-heart, truck-pen, truck-pin, truck-refresh | giao | |
+| 5/11 | truck-clock, truck-heart, truck-pen, truck-pin, truck-refresh | viết, điều phối đã xem, chờ soát | truck-clock: motion:ky lúc đạt lúc báo hở sọc Outline Duo 24 px (7/30 khung, ngưỡng 6), đang tìm gốc; dài 1.180 ms vì chờ kim |
 | 5/14 | house-search, house-settings, house-shield, house-sparkle, house-star | xong | house-shield nhà cúi núp thay vì nhấc |
 | 7/8 | mobile-heart, ranking-star, watch-2-heart, bomb-sparkle, gem-sparkle | chưa làm | |
 | 7/1 | code-dots, database-check, database-cloud, database-key, database-lock | viết, chờ soát | trụ chung `tru`, `songTru` ở database-check.mjs; database-cloud chưa đo lại nhịp trụ so với mây, vành dưới ngắn lúc 360 đến 460 ms |

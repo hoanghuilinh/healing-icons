@@ -25,10 +25,12 @@ export default {
     day: { o: "9 16", up: "than", op: MO },
     nap: { o: LE, up: "than", r: HE }, cat: { o: LE, up: "than", r: HE, ty: `${M}L 0, ${M + 70}O -.45, ${T - 45}L -.45, ${T}F 0` },
     napm: { o: LE, up: "than", r: HE, op: MO },
+    // Chỉ bản Outline: mép dưới của nắp vẽ dài ra từ bản lề khi nắp nhấc, rút hết về bản lề trước khi sập.
+    mep: { o: LE, up: "than", r: HE, d: `0L 1, ${M + 10}L 1, 300O 0, 425L 0, ${T - 5}S 1`, op: `0L 0, ${M + 10}L 0, ${M + 11}L 1, ${T - 7}L 1, ${T - 6}L 0` },
     quai: { o: LE, up: "than", r: HE, ty: `${M}L 0, 330O .6, 400L .55, ${T}F 0, ${T + 85}O .75, ${T + 105}L .75, ${T + 245}G -.12, 860G 0` },
   }, { tron: true }),
   ve: {
-    outline: vien + net("cang", CANG, 2) + net("khoa", KHOA, 2),
+    outline: vien + net("mep", `M1.75 ${Y}H10.6`, 1, AN) + net("cang", CANG, 2) + net("khoa", KHOA, 2),
     "outline-duo": hai(NEN, 2, 0.3, "a") + mang("khoa", KHOA, 2, 'opacity=".3"') + vien + net("cang", CANG) + net("khoa", KHOA),
     fill: hai(TO, 1, 0, "f") + mang("quai", QUAIT) + net("cang", CANG, 2) + mang("khoa", KHOAT, 2),
     "fill-duo": hai(TO, 2, 0.4, "g") + khoet(den("nap", "M1 4H17V10.5H1z"), mang("quai", QUAID), "q") + net("cang", CANG) + mang("khoa", KHOAT),

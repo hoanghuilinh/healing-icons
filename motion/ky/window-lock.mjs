@@ -18,7 +18,7 @@ const khoa = (c, to) => net("cang", CANG, c) + (to ? mang("khoa", KHOAT, c) : ne
 const TRUOT = `140L 0, 300O -.8, ${T - 60}L -.8, ${T}F -.2, ${T + 85}O 1.3, ${T + 110}L 1.3, ${T + 245}G -.2, ${T + 360}G 0`, dai = (h) => TRUOT.replace(/ (-?[\d.]+)(?=,|$)/g, (_, v) => ` ${(1 - v / h).toFixed(4)}`);
 const LIEN = "M16.25 7.75V4.75C16.25 3.65 15.355 2.75 14.25 2.75H3.75C2.645 2.75 1.75 3.65 1.75 4.75V13.25C1.75 14.35 2.645 15.25 3.75 15.25H7.75", TO = "M14.25 2H3.75C2.233 2 1 3.23 1 4.75V8H17V4.75C17 3.23 15.767 2 14.25 2Z";
 const vien = net("nghi", LIEN) + mang("day", DAY, 1, AN) + doc("canh", 4.75) + mang("dau", DAU, 1, AN) + net("khung", VACH) + cham(4.25) + cham(6.75);
-const CHAY = `0L 0, 1L 1, ${DUR - 2}L 1, ${DUR - 1}L 0`, NGHI = `0L 1, 1L 0, ${DUR - 2}L 0, ${DUR - 1}L 1`;
+const CHAY = `0L 0, 1L 1, ${DUR - 3}L 1, ${DUR - 2}L 0`, NGHI = `0L 1, 1L 0, ${DUR - 3}L 0, ${DUR - 2}L 1`;
 export default {
   y: "Càng khoá bật mở thì cửa sổ được nhả, đầu cửa sổ trượt hé lên, rồi càng khoá sập mạnh xuống kéo đầu cửa sổ sập theo như cửa trượt đóng lại, nảy về chỗ, hai chấm trên thanh tiêu đề nháy lần lượt",
   spec: spec(DUR, {

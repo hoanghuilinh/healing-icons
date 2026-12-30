@@ -32,9 +32,9 @@ export const dauTru = (dur, y, moc) => {
   const DAI = 8, YEN = `M16.25 ${y}H11.25`, DONG = `M17.25 ${y}H${17.25 - DAI}`, theo = (f) => moc.map(([t, e, a, b]) => `${t}${e} ${f(a, b).toFixed(4)}`).join(", ");
   const di = { o: `13.75 ${y}`, tx: `0L ${(moc[0][3] - 17.25).toFixed(4)}, ` + theo((a, b) => b - 17.25), d: `0L ${(1 - (moc[0][3] - moc[0][2]) / DAI).toFixed(4)}, ` + theo((a, b) => 1 - (b - a) / DAI) };
   return {
-    // lo: khoảng hở, luôn mở sẵn (chỉ khoét phần đang động) nên lúc đổi hình không bị lấp trong 1 ms.
+    // lo (hoLuon): khoảng hở luôn mở sẵn, chỉ dùng cho mặt nạ của phần đang động, nên lúc đổi hình không bị lấp trong 1 ms.
     bp: { lo: di, tru: { ...di, op: `0L 0, 1L 1, ${dur - 2}L 1, ${dur - 1}L 0` }, yen: { o: `13.75 ${y}`, op: `0L 1, 1L 0, ${dur - 2}L 0, ${dur - 1}L 1` } },
-    ve: (c) => net("yen", YEN, c) + net("tru", DONG, c, AN), ho: netDen("lo", DONG, 4.5),
+    ve: (c) => net("yen", YEN, c) + net("tru", DONG, c, AN), ho: netDen("tru", DONG, 4.5, AN), hoLuon: netDen("lo", DONG, 4.5),
   };
 };
 /** Bốn style. goc: hình gốc { vien, nen, khoi, khoiD }; n, f: khung khớp của bản nét và bản tô; fd: khung khớp riêng của fill-duo; ho: khoảng hở quanh dấu (mặt nạ), chỉ cắt phần đang động vì hình gốc đã khuyết sẵn. */
@@ -68,7 +68,7 @@ export const pheu = (dur, { r = "0L 0", ngang = "0L 0", doc: dc = "0L 0", mieng 
   const f = khungKhop(dur, "f", { khop: { M: [15.25, 2.75], A: [2.75, 2.75], B: bF, C: cF, D: dF, E: [10.25, 9.68] }, canh: [...canh, ["M", "E"], ["E", "D"]], ruot: ruot(bF, cF, dF) }, dat);
   // Hình gốc fill-duo có cổ cao hơn và đáy dốc hơn fill một chút.
   const fd = khungKhop(dur, "d", { khop: { M: [15.25, 2.75], A: [2.75, 2.75], ...KHOPD }, canh: [...canh, ["M", "E"], ["E", "D"]], ruot: ruot(KHOPD.B, KHOPD.C, KHOPD.D) }, dat);
-  return { bp: { nghi: nghi(dur), ...n.bp, ...f.bp, ...fd.bp }, ve: vePheu(GOC, n, f, dau.ho, dau.ve, fd) };
+  return { bp: { nghi: nghi(dur), ...n.bp, ...f.bp, ...fd.bp }, ve: vePheu(GOC, n, f, dau.hoLuon, dau.ve, fd) };
 };
 
 const DUR = 880;

@@ -17,60 +17,71 @@ const cao = (a, h) => {
   }
   khop.set(k, ry); return ry;
 };
-/** Điểm giữa nét kinh tuyến a chạm vùng trống đầu tiên khi đi từ cực trên xuống; null: không chạm trước khi tới cực dưới. */
-const cham = (a, vung) => { let f = -Math.PI / 2; const v = (g) => vung(9 + a * Math.cos(g), 9 + R * Math.sin(g)); for (let i = 1; i <= 180; i++) { const g = -Math.PI / 2 + (i * Math.PI) / 180; if (v(g) < 0) { let lo = f, hi = g; for (let j = 0; j < 20; j++) { const m = (lo + hi) / 2; if (v(m) < 0) hi = m; else lo = m; } return [9 + a * Math.cos(lo), 9 + R * Math.sin(lo), ((Math.atan2(R * Math.cos(lo), -a * Math.sin(lo)) * 180) / Math.PI - 90) * Math.min(1, Math.max(0, 6.6 - R * Math.sin(lo)))]; } f = g; } return null; };
+/** Góc (độ, -90 là cực trên, 90 là cực dưới) nơi đường giữa kinh tuyến a chạm vùng trống lần đầu khi đi từ trên xuống; 90 nếu không chạm. */
+const cham = (a, vung) => { const v = (g) => vung(9 + a * Math.cos((g * Math.PI) / 180), 9 + R * Math.sin((g * Math.PI) / 180)); for (let g = -89; g <= 90; g++) if (v(g) < 0) { let lo = g - 1, hi = g; for (let j = 0; j < 20; j++) { const m = (lo + hi) / 2; if (v(m) < 0) hi = m; else lo = m; } return lo; } return 90; };
+/** Giữ góc quay không đổi quá nhanh: trung bình của lượt bám xuôi và lượt bám ngược, mỗi ms tối đa m độ. */
+const ham = (r, m) => { const bam = (x) => { let y = x[0]; return x.map((v) => (y += Math.max(-m, Math.min(m, v - y)))); }, xuoi = bam(r), nguoc = bam([...r].reverse()).reverse(); return r.map((_, i) => (xuoi[i] + nguoc[i]) / 2); };
 /** Các bộ phận của cầu quay. q: track số nấc đã quay, đi từ 0 tới 2 (trái sang phải) hoặc tới -2; up: bộ phận mang cả quả cầu;
  * vung(t)(x, y): khoảng cách từ điểm tới mép vùng mà ĐƯỜNG GIỮA nét phải dừng (âm là trong vùng). Trả thêm "nghi": hình lúc nghỉ, tắt trong lúc chạy. */
 export const quayCau = (dur, q, up, vung) => {
-  const n = Math.round(dur * 0.06), DEU = Array.from({ length: n + 1 }, (_, i) => (dur * i) / n), huong = Math.sign(tai(q, dur)), chay = `0L 0, 1L 1, ${dur - 2}L 1, ${dur - 1}L 0`;
-  const bp = { nghi: { o: "9 9", up, op: `0L 1, 1L 0, ${dur - 2}L 0, ${dur - 1}L 1` }, dia: { o: "9 9", up, op: chay } };
+  const n = Math.round(dur * 0.06), DEU = Array.from({ length: n + 1 }, (_, i) => (dur * i) / n), huong = Math.sign(tai(q, dur)), chay = `0L 0, 1L 1, ${dur - 3}L 1, ${dur - 2}L 0`;
+  const bp = { nghi: { o: "9 9", up, op: `0L 1, 1L 0, ${dur - 3}L 0, ${dur - 2}L 1` }, dia: { o: "9 9", up, op: chay } };
+  // Màn che cả ba kinh tuyến lúc nghỉ: mở ngay trong ms đầu, đóng trong ms áp chót, nên chúng hiện trước khi hình nghỉ tắt và tắt sau khi hình nghỉ hiện. Các mảnh trong mặt nạ không mờ dần ở hai đầu.
+  bp.kin = { o: "9 9", op: `0L 1, 1.1L 0, ${dur - 2}L 0, ${dur - 0.9}L 1` };
+  // Bật tắt theo f, mỗi lần 1,1 ms, không kèm mốc nào khác.
+  const tat = (f) => { const m = [`0L ${+f(0)}`]; let cuoi = 0; for (let t = 0; t < dur - 4; t++) if (f(t) !== f(t + 1) && t > cuoi) { m.push(`${t}L ${+f(t)}`, `${t + 1.1}L ${+f(t + 1)}`); cuoi = t + 1.1; } return m.join(", "); };
   [0.5, -0.5, -1.5].forEach((u0, i) => {
     // Ba kinh tuyến cách nhau một nấc nối vòng: khuất hẳn sau mép này (quá 1,38) thì tắt và hiện lại từ mép kia.
     const u = (t) => { const x = u0 + tai(q, t); const b = huong * 0.1; return x - 3 * Math.round((x - b) / 3); }, a = (t) => xa(u(t));
     // Lúc một mép nét đi qua trục thì mảng che đổi bên: phải có mốc đúng lúc đó, nếu không nét rách đôi giữa hai khung.
     const LUC = [...DEU], tim = (f) => { for (let t = 0; t < dur; t++) { if (f(t) !== f(t + 1)) { let lo = t, hi = t + 1; for (let j = 0; j < 20; j++) { const m = (lo + hi) / 2; if (f(lo) !== f(m)) hi = m; else lo = m; } LUC.push(lo, hi + 0.61); } } };
     for (const x of [H, -H]) tim((t) => a(t) > x); tim((t) => Math.abs(u(t)) > 1.38); tim((t) => Math.abs(u(t)) > 1.4); tim((t) => Math.abs(a(t)) < H - 0.25); tim((t) => u(t) > 1.2); tim((t) => u(t) < -1.2);
-    // Nét vừa chạm hay vừa rời vùng trống thì nửa mặt phẳng cắt bật tắt trong 1 ms, không mờ dần qua cả khung.
-    const cat = (t) => (Math.abs(u(t)) < 1.38 ? cham(Math.max(-R, Math.min(R, a(t))), vung(t)) : null);
+    // Chỗ nét dừng (độ) theo từng ms. Vùng trống lướt qua thì chỗ dừng đổi hẳn sang nơi khác, nên rút trước và mọc sau từ từ, tối đa 1 độ mỗi ms, không bao giờ lấn vào vùng trống.
+    const thay = (t) => Math.abs(u(t)) < 1.38, chan = (t) => Math.max(-R, Math.min(R, a(t))), dung = [], xoay = [];
     if (vung) {
-      tim((t) => !cat(t));
-      // Kinh tuyến lướt qua góc vùng trống thì chỗ dừng đổi hẳn sang nơi khác: tìm đúng lúc đó để đầu nét nhảy trong 1 ms, không trôi qua lòng cầu.
-      const xaNhau = (x, y) => (x && y ? Math.hypot(x[0] - y[0], x[1] - y[1]) : 0);
-      for (let t = 0, x = cat(0); t < dur; t++) { const y = cat(t + 1); if (xaNhau(x, y) > 0.7) { let lo = t, hi = t + 1; for (let j = 0; j < 12; j++) { const m = (lo + hi) / 2, z = cat(m); if (xaNhau(cat(lo), z) < xaNhau(z, cat(hi))) lo = m; else hi = m; } LUC.push(lo, hi + 0.61); } x = y; }
-      // Đầu nét chạy nhanh dọc kinh tuyến thì chia nhỏ mốc, nếu không chấm tròn đi thẳng và lệch khỏi nét.
-      for (let i = 0; i < n; i++) { const [x, y] = [cat(DEU[i]), cat(DEU[i + 1])]; if ((x || y) && (!x || !y || Math.hypot(x[0] - y[0], x[1] - y[1]) > 0.8)) for (let k = 1; k < 8; k++) LUC.push(DEU[i] + ((DEU[i + 1] - DEU[i]) * k) / 8); }
+      for (let t = 0; t <= dur; t++) dung.push(thay(t) ? cham(chan(t), vung(t)) : 999);
+      for (let t = 1; t <= dur; t++) dung[t] = Math.min(dung[t], dung[t - 1] + 1);
+      for (let t = dur - 1; t >= 0; t--) dung[t] = Math.min(dung[t], dung[t + 1] + 1);
+      // Nhát cắt vuông góc với nét.
+      for (let t = 0; t <= dur; t++) { const g = (Math.min(90, dung[t]) * Math.PI) / 180, x = chan(t); xoay.push((Math.atan2(R * Math.cos(g), -x * Math.sin(g)) * 180) / Math.PI - 90); }
+      xoay.splice(0, dur + 1, ...ham(xoay, 1.1));
     }
-    // Đổi từ hình nghỉ sang hình quay và ngược lại trong đúng 1 ms ở hai đầu.
-    LUC.sort((x, y) => x - y); for (let k = LUC.length - 1; k > 0; k--) if (LUC[k] - LUC[k - 1] < 0.6 || LUC[k] > dur - 3 && k < LUC.length - 1) LUC.splice(k, 1); LUC.splice(1, 0, 1); LUC.splice(-1, 0, dur - 2, dur - 1);
+    const giuaMs = (m, t) => { const i = Math.min(dur - 1, Math.floor(t)); return m[i] + (m[i + 1] - m[i]) * (t - i); };
+    const cat = (t) => { const g = Math.min(90, giuaMs(dung, t)); return [9 + chan(t) * Math.cos((g * Math.PI) / 180), 9 + R * Math.sin((g * Math.PI) / 180), giuaMs(xoay, t)]; }, coCat = (t) => thay(t) && giuaMs(dung, t) < 89.9;
+    if (vung) {
+      tim(coCat);
+      // Đầu nét đang chạy thì chia nhỏ mốc để chấm tròn và nhát cắt bám đúng đường cong.
+      for (let i = 0; i < n; i++) { const [x, y] = [cat(DEU[i]), cat(DEU[i + 1])]; if (thay(DEU[i]) && Math.hypot(x[0] - y[0], x[1] - y[1]) > 0.5) for (let k = 1; k < 4; k++) LUC.push(DEU[i] + ((DEU[i + 1] - DEU[i]) * k) / 4); }
+    }
+    LUC.sort((x, y) => x - y); for (let k = LUC.length - 1; k > 0; k--) if (LUC[k] - LUC[k - 1] < 0.6) LUC.splice(k, 1);
     const ghi = (f) => LUC.map((t) => `${so(t)}L ${so(f(t))}`).join(", "), c = (h) => ghi((t) => cao(Math.min(R + 3, Math.abs(a(t))), h) / 8);
     // Tắt bật bằng mặt nạ, không động vào hình: ít lớp hoạt cảnh hơn. Lúc khuất cũng tắt nên đổi mép không ai thấy.
     if (up) bp.d = { o: "9 9", up, tx: "0L 0" };
-    const op = ghi((t) => (t > 0.5 && t < dur - 1.5 && Math.abs(u(t)) < 1.38 ? 1 : 0));
+    const op = tat((t) => Math.abs(u(t)) < 1.38);
     bp["p" + i] = { o: "9 9", up, sx: ghi((t) => Math.max(0, a(t) + H) / 8), sy: c(H), op };
     bp["q" + i] = { o: "9 9", up, sx: ghi((t) => Math.min(0, a(t) - H) / 8), sy: c(H), op };
     // Mảng đen che lòng phải tắt sau và bật trước mảng trắng, nếu không lòng cầu loé xám một khung.
-    bp["l" + i] = { o: "9 9", up, sx: ghi((t) => { const x = a(t); return (Math.sign(x) * Math.max(0, Math.abs(x) - H)) / 8; }), sy: c(-H), op: ghi((t) => (t > 0.5 && t < dur - 1.5 && Math.abs(u(t)) < 1.4 ? 1 : 0)) };
-    bp["g" + i] = { o: "9 9", up, op: ghi((t) => (t > 0.5 && t < dur - 1.5 && Math.abs(a(t)) < H - 0.25 ? 1 : 0)) };
+    bp["l" + i] = { o: "9 9", up, sx: ghi((t) => { const x = a(t); return (Math.sign(x) * Math.max(0, Math.abs(x) - H)) / 8; }), sy: c(-H), op: tat((t) => Math.abs(u(t)) < 1.4) };
+    bp["g" + i] = { o: "9 9", up, op: tat((t) => Math.abs(a(t)) < H - 0.25) };
     if (vung) {
-      const m = LUC.map(cat), gan = m.map((x, j) => x ?? m.slice(j).find(Boolean) ?? m.slice(0, j).reverse().find(Boolean) ?? [9, 9, 0]);
-      const v = (k, g) => LUC.map((t, j) => `${so(t)}L ${so(gan[j][k] - g)}`).join(", ");
-      bp["dau" + i] = { o: "9 9", up, tx: v(0, 9), ty: v(1, 9), r: v(2, 0), op: LUC.map((t, j) => `${so(t)}L ${m[j] && t > 0.5 && t < dur - 1.5 ? 1 : 0}`).join(", ") };
+      const v = (k, g) => ghi((t) => cat(t)[k] - g);
+const nua = { o: "9 9", up, tx: v(0, 9), ty: v(1, 9), r: v(2, 0) }, bat = tat(coCat);
+      bp["cat" + i] = { ...nua, op: bat };
+      bp["dau" + i] = { ...nua, op: (coCat(0) ? `0L 0, 1.1L 1${bat.slice(4)}` : bat) + (coCat(dur) ? `, ${dur - 2}L 1, ${dur - 0.9}L 0` : "") };
     }
   });
-  // Đầu dưới của vành: kinh tuyến chụm về cực không được lòi qua đầu nét này.
-  if (vung) { const c = DEU.map((t) => cham(-R, vung(t)) ?? [9, 9 + R]), v = (k) => DEU.map((t, j) => `${so(t)}L ${so(c[j][k] - 9)}`).join(", "); bp.chan = { o: "9 9", up, tx: v(0), ty: v(1), op: chay }; }
   return bp;
 };
 const NUA = "M9 1A8 8 0 0 1 9 17H8.4V1Z", TRONG = "M9 1.6A7.4 7.4 0 0 1 9 16.4A7.4 7.4 0 0 1 9 1.6Z";
 export const DIA = "M9 1A8 8 0 0 1 9 17A8 8 0 0 1 9 1Z";
-const trang = (p, m) => `<path data-part="${p}" fill="${m}" d="${m === "#fff" ? NUA : "M9 1A8 8 0 0 1 9 17H-60V1Z"}" ${AN}/>`;
+const trang = (p, m) => `<path data-part="${p}" fill="${m}" d="${m === "#fff" ? NUA : "M9 1A8 8 0 0 1 9 17H-900V1Z"}"/>`;
 /** Các kinh tuyến lúc quay. d: vùng nằm trong vành (mặc định) hoặc cả đĩa (DIA) khi không có vành; dau: dừng ở vùng trống bằng đầu nét tròn (cắt vuông góc với nét rồi thêm một chấm). */
-export const veKinh = (c, { d = TRONG, dau = false } = {}) => [0, 1, 2].map((i) => `<mask id="IDk${i}" maskUnits="userSpaceOnUse" x="0" y="0" width="18" height="18">${trang("p" + i, "#fff")}${trang("q" + i, "#fff")}<path data-part="g${i}" fill="#fff" d="M8.9 1H9.1V17H8.9Z" ${AN}/>${trang("l" + i, "#000")}${dau ? den("dau" + i, "M-6 9H24V34H-6Z", AN) + den("chan", "M9 7.6H30V34H9Z", AN) : ""}<path data-part="d" fill="#000" fill-rule="evenodd" d="M-9-9H27V27H-9Z${d}"/></mask><g data-lop="" mask="url(#IDk${i})">${mang("x", "M0 0H18V18H0Z", c)}</g>` + (dau ? mang("dau" + i, "M9 8.25a.75.75 0 1 0 0 1.5a.75.75 0 1 0 0-1.5", c, AN) : "")).join("");
+export const veKinh = (c, { d = TRONG, dau = false } = {}) => [0, 1, 2].map((i) => `<mask id="IDk${i}" maskUnits="userSpaceOnUse" x="0" y="0" width="18" height="18">${trang("p" + i, "#fff")}${trang("q" + i, "#fff")}<path data-part="g${i}" fill="#fff" d="M8.9 1H9.1V17H8.9Z"/>${trang("l" + i, "#000")}${dau ? den("cat" + i, "M-6 9H24V34H-6Z") : ""}<path data-part="d" fill="#000" fill-rule="evenodd" d="M-9-9H27V27H-9Z${d}"/>${den("kin", "M-9-9H27V27H-9Z")}</mask><g data-lop="" mask="url(#IDk${i})">${mang("x", "M0 0H18V18H0Z", c)}</g>` + (dau ? mang("dau" + i, "M9 8.25a.75.75 0 1 0 0 1.5a.75.75 0 1 0 0-1.5", c, AN) : "")).join("");
 /** Nét đi theo các điểm diem, dừng ngay trước vùng trống lúc t (vẽ bằng d nên đầu nét luôn tròn): trả về { d: đường vẽ, bp: bộ phận }. Chỉ hiện lúc chạy. */
 export const netCat = (dur, diem, vung, up) => {
   const dai = [0]; for (let i = 1; i < diem.length; i++) dai.push(dai[i - 1] + Math.hypot(diem[i][0] - diem[i - 1][0], diem[i][1] - diem[i - 1][1]));
   const n = Math.round(dur * 0.06), toi = (t) => { const v = vung(t); for (let i = 1; i < diem.length; i++) { const b = v(...diem[i]); if (b < 0) { const a = Math.max(0, v(...diem[i - 1])); return dai[i - 1] + ((dai[i] - dai[i - 1]) * a) / (a - b); } } return dai.at(-1); };
-  return { d: "M" + diem.map((p) => p.map(so).join(" ")).join("L"), bp: { o: "9 9", up, d: Array.from({ length: n + 1 }, (_, i) => (dur * i) / n).map((t) => `${so(t)}L ${so((1 - toi(t) / dai.at(-1)) / 1.01)}`).join(", "), op: `0L 0, 1L 1, ${dur - 2}L 1, ${dur - 1}L 0` } };
+  return { d: "M" + diem.map((p) => p.map(so).join(" ")).join("L"), bp: { o: "9 9", up, d: Array.from({ length: n + 1 }, (_, i) => (dur * i) / n).map((t) => `${so(t)}L ${so((1 - toi(t) / dai.at(-1)) / 1.01)}`).join(", "), op: `0L 0, 1L 1, ${dur - 3}L 1, ${dur - 2}L 0` } };
 };
 /** Dời ngang cả nhóm (quả cầu có tâm lệch 9). */
 export const doi = (dx, k) => `<g data-lop="" transform="translate(${dx} 0)">${k}</g>`;

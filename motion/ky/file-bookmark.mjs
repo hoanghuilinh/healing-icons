@@ -19,7 +19,7 @@ export const dai = (x, y) => {
     bp: (dur, moc, tx) => {
       const theo = (f) => moc.map(([t, e, a, b]) => `${t}${e} ${f(a, b).toFixed(4)}`).join(", "), o = `${x} ${y}`, op = (a, b) => `0L ${a}, 1L ${b}, ${dur - 1.4}L ${b}, ${dur - 0.7}L ${a}`;
       const p = (f, them) => ({ o, tx, ty: theo(f), ...them }), H = { op: op(0, 1) }, dau = (a) => a, duoi = (a, b) => b, giua = (a, b) => (a + b) / 2;
-      return { yen: { o, op: op(1, 0) }, dau: p(dau, H), duoi: p(duoi, H), nua: p(dau, { ...H, d: theo((a, b) => 1 - (NGHI + b - a) / DAIN) }), dau2: p(dau), duoi2: p(duoi), giua2: p(giua), dau2b: p(dau, H), duoi2b: p(duoi, H), giua2b: p(giua, H) };
+      return { yen: { o, op: op(1, 0) }, dau: p(dau, H), duoi: p(duoi, H), nua: p(dau, { ...H, d: (moc[0][0] ? `0L ${(1 - NGHI / DAIN).toFixed(4)}, ` : "") + theo((a, b) => 1 - (NGHI + b - a) / DAIN) }), dau2: p(dau), duoi2: p(duoi), giua2: p(giua), dau2b: p(dau, H), duoi2b: p(duoi, H), giua2b: p(giua, H) };
     },
   };
 };

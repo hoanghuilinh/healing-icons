@@ -100,3 +100,5 @@
 - Dấu ở góc chạm mép khung: lúc động giữ lùi vào 0,12 đến 0,15 tới tận ms cuối.
 - `xem.ts` từng báo "hở sọc" giả và bỏ qua ô trắng vì Chromium hết bộ nhớ đồ hoạ; đã thêm tham số khi mở trình duyệt. Thấy báo lạ thì phóng to ảnh trước, không nới ngưỡng.
 - Sửa file dùng chung (`suitcase-alert`, `filter-minus`, `presentation-screen-check`, `tabs-plus`, `_dung`) thì đo lại mọi icon nhập từ nó.
+- `calendar-bookmark` bị báo "văng khỏi khung (mực 2,2)" khi rê chuột lại lúc 858 ms: báo giả, chỉ là viền mờ một phần tám điểm ảnh ở ms cuối do trình duyệt vẽ theo lớp. Đã phóng to xem.
+- `hoLuon` của `dauTru` chỉ dùng cho mặt nạ của phần đang động (phễu); mặt nạ khoét cả hình nghỉ (`bell-minus`, `clock-minus`) thì dùng `ho`.

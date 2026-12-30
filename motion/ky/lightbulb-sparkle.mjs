@@ -10,11 +10,11 @@ const NEN = "M7.922 1.863C11.154 1.188 14 3.637 14 6.75C14 8.701 12.88 10.387 11
 // Bầu tô đặc; phần dưới 13 là lưỡi nằm khuất dưới đui.
 const bau = (luoi) => `M7.769 1.129C11.475 .355 14.75 3.17 14.75 6.75C14.75 8.827 13.646 10.641 12 11.651V13${luoi}H6V11.651C4.068 10.465 2.892 8.171 3.35 5.661C3.765 3.419 5.594 1.584 7.769 1.129Z`;
 const goc = "M12.626 2.286C11.274 1.188 9.504 .767 7.769 1.128C5.542 1.593 3.767 3.414 3.352 5.659C2.908 8.058 3.964 10.409 6.001 11.651V14.25C6.001 15.767 7.235 17 8.751 17H9.251C10.768 17 12.001 15.767 12.001 14.25V11.651C13.709 10.609 14.751 8.771 14.751 6.75C14.751 5.011 13.976 3.384 12.626 2.286ZM10.5 14.25C10.5 14.939 9.939 15.5 9.25 15.5H8.75C8.061 15.5 7.5 14.939 7.5 14.25V13H10.5Z";
-const NGHI = `0L 1, 1L 0, ${DUR - 2}L 0, ${DUR - 1}L 1`, CHAY = `0L 0, 1L 1, ${DUR - 2}L 1, ${DUR - 1}L 0`;
+const NGHI = `0L 1, 1L 0, ${DUR - 3}L 0, ${DUR - 2}L 1`, CHAY = `0L 0, 1L 1, ${DUR - 3}L 1, ${DUR - 2}L 0`;
 const ngoai = net("nghi", LIEN) + net("bauv", BAU, 1, AN) + net("duiv", DUI, 1, AN);
 const phong = (n) => `150O ${1 - 0.05 * n}, 230L ${1 - 0.05 * n}, ${T}L ${1 - 0.05 * n}, ${T + 85}O ${1 + 0.07 * n}, ${T + 185}G ${1 - 0.02 * n}, ${T + 270}O ${1 + 0.035 * n}, ${T + 400}G ${1 - 0.005 * n}, ${T + 490}G 1`;
 const BD = { o: "9 13.25", r: `150O -2.5, 230L -2.5, ${T}L -2, ${T + 90}O 5, ${T + 205}G -2.5, ${T + 330}G 1.2, ${T + 440}G 0`, sx: phong(1), sy: phong(1) };
-const DD = { o: "9 13.25", up: "bau", ty: `${T}L 0, ${T + 55}O .5, ${T + 90}L .45, ${T + 200}G 0, ${T + 275}O .2, ${T + 390}G 0`, r: `${T}L 0, ${T + 60}O -4, ${T + 150}G 3, ${T + 250}G -1.5, ${T + 360}G 0` };
+const DD = { o: "9 13.25", up: "bau", ty: `${T}L 0, ${T + 55}O .5, ${T + 90}L .45, ${T + 200}G 0, ${T + 275}O .2, ${T + 390}G 0`, r: `${T}L 0, ${T + 60}O -3, ${T + 150}G 2.4, ${T + 250}G -1.2, ${T + 360}G 0` };
 export default {
   y: "Tia sét trong bóng đèn rút lên ngả ra sau, bóng thu lại tối đi, rồi sét đánh thẳng xuống cổ đèn, bầu đèn bừng phồng ra, đui bị dội xuống lắc lập bập, sét chớp thêm một nhịp nhẹ rồi đèn đứng yên",
   spec: spec(DUR, {
@@ -27,6 +27,6 @@ export default {
     outline: ngoai + net("set", SET, 2),
     "outline-duo": mang("nen", NEN, 2, 'opacity=".3"') + ngoai + net("set", SET),
     fill: khoet(den("set", SETT), mang("nghi", goc) + mang("bauv", bau("V13.6H10.5V13H7.5V13.6"), 1, AN)) + mang("duiv", "M6 12.8H6.35V11.6H7.15V12.8H7.5V14.25C7.5 14.939 8.061 15.5 8.75 15.5H9.25C9.939 15.5 10.5 14.939 10.5 14.25V12.8H10.85V11.6H11.65V12.8H12V14.25C12 15.767 10.767 17 9.25 17H8.75C7.233 17 6 15.767 6 14.25Z", 1, AN),
-    "fill-duo": mang("nen", bau("V13.6H6V13"), 2, 'opacity=".4"') + mang("dui", "M12 13V14.25C12 15.769 10.769 17 9.25 17H8.75C7.231 17 6 15.769 6 14.25V13Z") + mang("set", SETT),
+    "fill-duo": mang("nen", bau("V13.95H6V13"), 2, 'opacity=".4"') + mang("dui", "M12 13V14.25C12 15.769 10.769 17 9.25 17H8.75C7.231 17 6 15.769 6 14.25V13Z") + mang("set", SETT),
   },
 };

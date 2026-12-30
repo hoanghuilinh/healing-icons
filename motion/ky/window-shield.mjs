@@ -9,12 +9,12 @@ const tron = (x, y) => `M${x} ${y - 1}a1 1 0 1 0 0 2a1 1 0 1 0 0-2`, lo = (p, x,
 const cham = (x) => mang(`c${x < 5 ? 1 : 2}`, `M${x} 4.5a.75.75 0 1 0 0 1.5a.75.75 0 1 0 0-1.5`);
 const DUR = 880, T = 345, G = T + 170, X = 14, Y = 10.75;
 // Lúc nghỉ là nét liền và mảng liền của hình gốc ("nghi"); các phần chồng nhau chỉ hiện lúc chạy để mép không có khấc.
-const LIEN = "M16.25 7.75V4.75C16.25 3.65 15.355 2.75 14.25 2.75H3.75C2.645 2.75 1.75 3.65 1.75 4.75V13.25C1.75 14.35 2.645 15.25 3.75 15.25H8.2612", CHAY = `0L 0, 1L 1, ${DUR - 2}L 1, ${DUR - 1}L 0`, NGHI = `0L 1, 1L 0, ${DUR - 2}L 0, ${DUR - 1}L 1`;
+const LIEN = "M16.25 7.75V4.75C16.25 3.65 15.355 2.75 14.25 2.75H3.75C2.645 2.75 1.75 3.65 1.75 4.75V13.25C1.75 14.35 2.645 15.25 3.75 15.25H8.2612", CHAY = `0L 0, 1L 1, ${DUR - 3}L 1, ${DUR - 2}L 0`, NGHI = `0L 1, 1L 0, ${DUR - 3}L 0, ${DUR - 2}L 1`;
 const THAN = "V13.25C1 14.768 2.231 16 3.75 16H8.25C8.664 16 9 15.66 9 15.25C9 14.84 8.664 14.5 8.25 14.5H3.75C3.059 14.5 2.5 13.94 2.5 13.25V8";
-const vien = net("nghi", LIEN) + net("nghi", "M1.75 7.75H16.25") + mang("trai", TRAI, 1, AN) + giua(2, 1.5) + giua(7, 1.5, 2.2) + mang("canh", PHAI, 1, AN) + cham(4.25) + cham(6.75);
+const vien = net("nghi", LIEN) + net("nghi", "M1.75 7.75H16.25") + mang("trai", TRAI, 1, AN) + giua(2, 1.5) + giua(7, 1.5, 1.6) + mang("canh", PHAI, 1, AN) + cham(4.25) + cham(6.75);
 const khien = (c) => mang("khien", NUA(X, Y), c) + net("khien", KHIEN(X, Y), c);
-const KHEP = `${T - 15}L 0, ${T + 95}O -2.3, ${G}L -2.3, ${G + 175}G .25, ${G + 290}G 0`, ngan = KHEP.replace(/ (-?[\d.]+)(?=,|$)/g, (_, v) => ` ${(1 + v / DAI).toFixed(4)}`);
-const NHAC = `${T - 15}L 0, ${T + 95}O -.6, ${G}L -.6, ${G + 170}G .12, ${G + 285}G 0`;
+const KHEP = `${T}L 0, ${T + 95}O -2.3, ${G}L -2.3, ${G + 175}G .25, ${G + 290}G 0`, ngan = KHEP.replace(/ (-?[\d.]+)(?=,|$)/g, (_, v) => ` ${(1 + v / DAI).toFixed(4)}`);
+const NHAC = `${T}L 0, ${T + 95}O -.6, ${G}L -.6, ${G + 170}G .12, ${G + 285}G 0`;
 export default {
   y: "Khiên thu nhỏ ngả ra sau rồi giơ phắt lên chắn và dừng gấp, cửa sổ khép cánh lại quanh bản lề bên trái để núp sau khiên, khiên hạ về thì cánh cửa sổ mở ra, hai chấm trên thanh tiêu đề nháy lần lượt",
   spec: spec(DUR, {

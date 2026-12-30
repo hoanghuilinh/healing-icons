@@ -89,3 +89,14 @@
 - Thử rê chuột lại thưa (mỗi 42 ms) để lọt `hourglass`; nay 39 thời điểm.
 - Mỗi lúc chỉ chạy tối đa 3 agent có trình duyệt; chạy thêm lệnh kiểm hàng loạt cùng lúc thì hết giờ chụp ảnh (không phải lỗi icon).
 - `motion:ky` chạy tối đa 5 icon mỗi lần, nhiều hơn thì trình duyệt sập vì hết bộ nhớ.
+
+**100 nhóm đầu, phần phiên 1 (30/12/2026)**
+- Đổi giữa hình nghỉ (`yen`) và hình động trong 1 ms bằng cách cùng mờ dần: khung hình rơi đúng lúc đó thấy nét nhạt đi (102 trên 540 icon). Nay `_dung.mjs` tự để phần kia hiện đủ rồi mới tắt phần này. Đo bằng `nhoe.cjs <tên,tên>`: không in gì là sạch; icon khởi động nhanh có thể in 0,4 đến 0,8 ở mốc 2 ms, không phải nhoè.
+- Hai mảng mờ (nghỉ và động) phải nằm trong cùng một `mo(...)`: cùng hiện 1 ms mà ở hai lớp riêng thì chỗ chồng sậm lên (`bookmark`, `tabs-plus`, `map`).
+- Khoảng hở trong mặt nạ chỉ khoét phần động thì để mở sẵn, không gắn `op` cùng dấu, nếu không 1 ms đầu phần động lấp kín chỗ khuyết (`filter-minus`, bộ phận `lo`).
+- `d` và `tx` của nét chỉ hiện lúc động: ghi mốc `0L` bằng giá trị thật. Bắt đầu ở 2 ms thì trước đó `d` là 0, tức nét dài hết cỡ, nháy một khung (`calendar-minus`, `archive-bookmark`).
+- Dấu trừ: lúc nghỉ là một nét gốc, lúc động là một nét dài vẽ bao nhiêu dài bấy nhiêu. Không ghép hai nửa.
+- Ổ khoá: càng mở khoảng 38 đến 45 độ, đầu càng cách thân ít nhất 0,6, đo cả lúc thân đang nảy chứ không chỉ lúc mở hết.
+- Dấu ở góc chạm mép khung: lúc động giữ lùi vào 0,12 đến 0,15 tới tận ms cuối.
+- `xem.ts` từng báo "hở sọc" giả và bỏ qua ô trắng vì Chromium hết bộ nhớ đồ hoạ; đã thêm tham số khi mở trình duyệt. Thấy báo lạ thì phóng to ảnh trước, không nới ngưỡng.
+- Sửa file dùng chung (`suitcase-alert`, `filter-minus`, `presentation-screen-check`, `tabs-plus`, `_dung`) thì đo lại mọi icon nhập từ nó.

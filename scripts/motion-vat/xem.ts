@@ -20,7 +20,7 @@ const STYLES = ["outline", "outline-duo", "fill", "fill-duo"];
 const js = (f: string) => stripTypeScriptTypes(readFileSync(path.join(ROOT, "src/lib", f + ".ts"), "utf8")).replace(/from "\.\/([a-z-]+)(\.ts)?"/g, 'from "./$1.js"').replace(/import SPRINGS from .*;/, "const SPRINGS={};");
 const srv = http.createServer((q, r) => { const m = /\/(motion-[a-z]+)\.js/.exec(q.url!); r.setHeader("content-type", m ? "text/javascript" : "text/html"); r.end(m ? js(m[1]) : "<!doctype html><body style='margin:0'>"); });
 await new Promise<void>((d) => srv.listen(0, d));
-const b = await chromium.launch();
+const b = await chromium.launch({ args: ["--force-gpu-mem-available-mb=2048"] });
 let bad = 0;
 await Promise.all(names.split(",").map(async (n) => {
   const { default: K } = await import(path.join(ROOT, "motion/ky", n + ".mjs"));

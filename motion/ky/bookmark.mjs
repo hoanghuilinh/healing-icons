@@ -10,7 +10,7 @@ const CHE = den("ghim", "M-9-9H27V7.9H-9z"), KEO = [[170, "O", -2.4], [210, "L",
 const ve = { up: "duoi", sy: "170O .84, 230L .84, 430O 1.16, 640G .9, 800G 1", k: "210G 0, 390G 13, 600G -12, 800G 0" }, hien = { op: "0L 0, 1L 1, 805L 1, 806L 0" };
 const CUT = AN + ' style="stroke-linecap:butt"'; // hai đầu nối cắt phẳng, chỉ chồng 0,5
 const net3 = net("lien", DAI) + net("dau", DAU, 1, CUT) + net("canh", CT, 1, CUT) + net("canh", CP, 1, CUT) + net("ve", VE, 1, AN);
-const khoi = (op) => { const k = mang("dau", DAUK, op ? 2 : 1, AN) + khoet(CHE + den("vek", VEK), mang("khoi", DUOIK, op ? 2 : 1, AN)); return op ? mo(op, k) : k; };
+const khoi = (op) => { const k = mang("dau", DAUK, op ? 2 : 1, AN) + khoet(CHE + den("vek", VEK), mang("khoi", DUOIK, op ? 2 : 1, AN)); return op ? mo(op, mang("lien", KHOI, 2), k) : k; };
 export default {
   y: "Dải đánh dấu co lên lấy đà, bị kéo tuột xuống dài ra và lệch sang bên, rồi thả cho rút về, đuôi chữ V đung đưa trễ, mép trên ghim yên",
   spec: spec(840, {
@@ -26,8 +26,8 @@ export default {
   }, { tron: true }),
   ve: {
     outline: net3,
-    "outline-duo": mang("lien", DAI, 2, 'opacity=".3"') + mo(0.3, mang("dau", "M3.75 9.1V3.75C3.75 2.645 4.645 1.75 5.75 1.75H12.25C13.355 1.75 14.25 2.645 14.25 3.75V9.1z", 2, AN) + khoet(CHE + den("vet", VET), mang("khoi", "M3.75 4.5H14.25V16.25H3.75z", 2, AN))) + net3,
+    "outline-duo": mo(0.3, mang("lien", DAI, 2), mang("dau", "M3.75 9.1V3.75C3.75 2.645 4.645 1.75 5.75 1.75H12.25C13.355 1.75 14.25 2.645 14.25 3.75V9.1z", 2, AN) + khoet(CHE + den("vet", VET), mang("khoi", "M3.75 4.5H14.25V16.25H3.75z", 2, AN))) + net3,
     fill: mang("lien", KHOI) + khoi(),
-    "fill-duo": mang("lien", KHOI, 2, 'opacity=".4"') + khoi(0.4),
+    "fill-duo": khoi(0.4),
   },
 };

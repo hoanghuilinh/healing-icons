@@ -30,9 +30,11 @@ export const nghi = (dur) => ({ o: "9 9", op: `0L 1, 1L 0, ${dur - 2}L 0, ${dur 
 /** Dấu trừ như file-minus: lúc nghỉ là nét gốc; lúc động là một nét dài đi từ phải sang trái, vẽ bao nhiêu dài bấy nhiêu. moc: [lúc, đường cong, đầu trái, đầu phải]. */
 export const dauTru = (dur, y, moc) => {
   const DAI = 8, YEN = `M16.25 ${y}H11.25`, DONG = `M17.25 ${y}H${17.25 - DAI}`, theo = (f) => moc.map(([t, e, a, b]) => `${t}${e} ${f(a, b).toFixed(4)}`).join(", ");
+  const di = { o: `13.75 ${y}`, tx: `0L ${(moc[0][3] - 17.25).toFixed(4)}, ` + theo((a, b) => b - 17.25), d: `0L ${(1 - (moc[0][3] - moc[0][2]) / DAI).toFixed(4)}, ` + theo((a, b) => 1 - (b - a) / DAI) };
   return {
-    bp: { tru: { o: `13.75 ${y}`, tx: theo((a, b) => b - 17.25), d: theo((a, b) => 1 - (b - a) / DAI), op: `0L 0, 1L 1, ${dur - 2}L 1, ${dur - 1}L 0` }, yen: { o: `13.75 ${y}`, op: `0L 1, 1L 0, ${dur - 2}L 0, ${dur - 1}L 1` } },
-    ve: (c) => net("yen", YEN, c) + net("tru", DONG, c, AN), ho: netDen("tru", DONG, 4.5, AN),
+    // lo: khoảng hở, luôn mở sẵn (chỉ khoét phần đang động) nên lúc đổi hình không bị lấp trong 1 ms.
+    bp: { lo: di, tru: { ...di, op: `0L 0, 1L 1, ${dur - 2}L 1, ${dur - 1}L 0` }, yen: { o: `13.75 ${y}`, op: `0L 1, 1L 0, ${dur - 2}L 0, ${dur - 1}L 1` } },
+    ve: (c) => net("yen", YEN, c) + net("tru", DONG, c, AN), ho: netDen("lo", DONG, 4.5),
   };
 };
 /** Bốn style. goc: hình gốc { vien, nen, khoi, khoiD }; n, f: khung khớp của bản nét và bản tô; fd: khung khớp riêng của fill-duo; ho: khoảng hở quanh dấu (mặt nạ), chỉ cắt phần đang động vì hình gốc đã khuyết sẵn. */

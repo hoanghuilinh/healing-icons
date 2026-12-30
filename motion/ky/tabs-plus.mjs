@@ -11,14 +11,13 @@ export const the = (dur, ta, tb) => {
 };
 /** Bốn style: vien là nét thân, dau(màu) là dấu phụ, ho là khoảng hở 1,5 quanh dấu (đi theo dấu). */
 export const veTabs = (vien, dau, ho) => {
-  const sau = (y, hinh) => khoet(den("than", `M-9 ${y}H27V27H-9z`), hinh, "s");
+  const sau = (y, hinh, id = "s") => khoet(den("than", `M-9 ${y}H27V27H-9z`), hinh, id);
   const day = (c) => net("tab", DAY, c) + net("tab", VACH, c) + sau(6.25, net("ta", TA, c, AN) + net("tb", TB, c, AN));
-  const tam = (c, d, op) => mo(op, mang(c, d, 2, AN));
   return {
     outline: day(1) + net("than", vien) + dau(2),
     "outline-duo": khoet(ho, mang("than", NEN, 2, 'opacity=".3"'), "n") + day(1) + net("than", vien) + dau(1),
     fill: day(2) + khoet(ho, mang("than", KHOI), "f") + dau(2),
-    "fill-duo": mang("tab", "M16.5 4.75A2.75 2.75 0 0 0 13.75 2H11.5V8H16.5Z", 2, 'opacity=".2"') + mang("tab", "M11.5 2H6V8H11.5Z", 2, 'opacity=".4"') + sau(6.9, tam("tb", "M11.5 11V2H13.75a2.75 2.75 0 0 1 2.75 2.75V11Z", 0.2) + tam("ta", "M6 11V2H11.5V11Z", 0.4)) + khoet(ho, mang("than", KHOID), "f") + dau(1),
+    "fill-duo": mo(0.2, mang("tab", "M16.5 4.75A2.75 2.75 0 0 0 13.75 2H11.5V8H16.5Z", 2), sau(6.9, mang("tb", "M11.5 11V2H13.75a2.75 2.75 0 0 1 2.75 2.75V11Z", 2, AN), "s2")) + mo(0.4, mang("tab", "M11.5 2H6V8H11.5Z", 2), sau(6.9, mang("ta", "M6 11V2H11.5V11Z", 2, AN))) + khoet(ho, mang("than", KHOID), "f") + dau(1),
   };
 };
 const VIEN = "M15.75 8.92297V6.25H6.75V2.75H4.25a2 2 0 0 0-2 2V13.25a2 2 0 0 0 2 2H9.42281", CONG = "M14.75 11.75V16.75M17.25 14.25H12.25", DUR = 880, T = 290;

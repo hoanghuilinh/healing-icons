@@ -34,7 +34,7 @@ export default {
   }, { tron: true }),
   ve: {
     outline: net("kinh", CAN) + V.ve(1) + sao(2),
-    "outline-duo": mang("nen0", NGHI, 2, 'opacity=".3"') + `<g data-lop="" opacity=".3">${khoet(den("ho", SAOT, VIENHO) + den("cat", CATN), mang("nen", NEN, 2, AN), "n")}</g>` + mang("sao", SAO, 2, 'opacity=".3"') + net("kinh", CAN) + V.ve(1) + sao(1),
+    "outline-duo": `<g data-lop="" opacity=".3">${mang("nen0", NGHI, 2)}${khoet(den("ho", SAOT, VIENHO) + den("cat", CATN), mang("nen", NEN, 2, AN), "n")}</g>` + mang("sao", SAO, 2, 'opacity=".3"') + net("kinh", CAN) + V.ve(1) + sao(1),
     fill: mang("vanh0", KINHT) + net("nen", CAN, 1, AN) + net("vanh", /data-part="vanh".*? d="(.*?)"/.exec(V.ve(1))[1], 1, AN) + mang("sao", SAOT, 2),
     "fill-duo": khoet(HO + den("catd", CATD) + den("vat", VAT), mang("kinh", MAT, 2, 'opacity=".4"'), "d") + mang("kinh", CAND) + mang("sao", SAOT),
   },

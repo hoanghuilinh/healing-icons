@@ -6,6 +6,19 @@ export const track = (key, s, dur) => {
   const p = s.split(",").map((x) => { const m = /^\s*([\d.]+)([OGFPSL]?)\s+(-?[\d.]+)\s*$/.exec(x); if (!m) throw Error(`mốc "${x}" sai`); return [+m[1], +m[3], m[2] || "G"]; });
   if (p[0][0] > 0) p.unshift([0, rest, "G"]);
   if (p.at(-1)[0] < dur) p.push([dur, p.at(-1)[1], "L"]);
+  const doiMoc = [];
+  // Đổi giữa hình nghỉ và hình động trong 1 ms: phần sắp ẩn ở lại thêm 1 ms (sát cuối lượt thì phần sắp hiện tới sớm 1 ms), để không có khung nào cả hai cùng mờ.
+  if (key === "op") p.forEach(([t0, v0], i) => {
+    const b = p[i + 1];
+    if (!b || v0 === b[1] || b[0] - t0 > 1) return;
+    const het = b[0] + 1 > dur, doi = v0 > b[1] ? (het ? 0 : 1) : het ? -1 : 0;
+    if (doi) doiMoc.push([i, doi]);
+  });
+  for (const [i, d] of doiMoc.reverse()) {
+    const v = p[i][1];
+    p[i][0] += d; p[i + 1][0] += d;
+    if (i === 0) p.unshift([0, v, "L"]);
+  }
   return p.map(([t, v], i) => [t, v, i < p.length - 1 ? CONG[p[i + 1][2]] : null]);
 };
 /** bp: { tên: { o: "x y", up?: "tên", r: "...", sy: "..." } }; root viết như một bộ phận. them: { tron: true } khi hình ghép từ nhiều mảnh hay đổi bộ phận giữa chừng (rê chuột lại thì chạy nốt lượt). */

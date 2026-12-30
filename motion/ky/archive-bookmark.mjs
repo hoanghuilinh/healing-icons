@@ -52,7 +52,7 @@ export default {
   y: "Dải đánh dấu rụt đuôi lên rồi kéo tuột xuống dài ra, đuôi chữ V ấn vào khay làm khay lún, nắp hé, rồi dải co bật lên",
   spec: spec(880, {
     yen: { o, op: "0L 1, 1L 0, 878.8L 0, 879.4L 1" },
-    dau: { ...dau, ...HIEN }, duoi: { ...duoi, ...HIEN }, nua: { ...dau, d: theo((a, b) => 1 - (NGHI + b - a) / DAIN), ...HIEN },
+    dau: { ...dau, ...HIEN }, duoi: { ...duoi, ...HIEN }, nua: { ...dau, d: `0L ${(1 - NGHI / DAIN).toFixed(4)}, ` + theo((a, b) => 1 - (NGHI + b - a) / DAIN), ...HIEN },
     dau2: dau, duoi2: duoi, giua2: { o, ty: theo((a, b) => (a + b) / 2) },
     ...hop(345, { lun: 1.65 }),
   }, { tron: true }),

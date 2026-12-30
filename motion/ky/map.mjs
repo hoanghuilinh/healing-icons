@@ -57,6 +57,6 @@ export default {
     "outline-duo": mo(0.3, mang("yen", NENY, 2), mang("n0", NEN[0], 2, AN), mang("n2", NEN[1], 2, AN)) + nep(1) + net("yen", VIEN) + canh(),
     fill: [1, 2, 1].map((c, i) => mang("yen", TF[i], c) + mang("f" + i, TF[i], c, AN)).join(""),
     // 0,4 = 0,2 phủ thêm 0,25: ba tấm chung một lớp nền nên chỗ nối không hở sọc.
-    "fill-duo": mang("yen", TD[1], 2, 'opacity=".2"') + mo(0.4, mang("yen", TD[0] + TD[2], 2)) + mo(0.2, ...[0, 1, 2].map((i) => mang("d" + i, TD[i], 2, AN))) + mo(0.25, mang("d0", TD[0], 2, AN), mang("d2", TD[2], 2, AN)),
+    "fill-duo": mo(0.2, mang("yen", TD.join(""), 2), ...[0, 1, 2].map((i) => mang("d" + i, TD[i], 2, AN))) + mo(0.25, mang("yen", TD[0] + TD[2], 2), mang("d0", TD[0], 2, AN), mang("d2", TD[2], 2, AN)),
   },
 };

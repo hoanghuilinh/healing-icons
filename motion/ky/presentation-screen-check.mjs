@@ -37,7 +37,7 @@ const chan = (c) => CHAN.map((p, i) => net(`n${i + 1}`, noi(p), c) + net(`c${i +
  * ho(style): hình đen khoét cả ba mảng (khoảng hở đi theo dấu ở góc); lo: hình đen chỉ khoét ở Fill (dấu trong lòng bảng); loN: chỉ khoét nền outline-duo. dau(màu, style): dấu vẽ đè lên; vienVe: tự vẽ viền. */
 export const veBang = ({ vien = VIEN, nen = VIEN, to = TO, toD = TO, kim = true, dong, ho = () => "", lo = "", loN = "", vienVe = () => net("bang", vien) }, dau = () => "") => {
   const num = (y) => (kim ? net("kim", `M9 ${y}V2.75`) : "");
-  const tam = (d, nguyen, c, mo = "") => (dong ? mang("tamy", d, c, mo) + `<g data-lop="" ${mo}>${mang("tamd", nguyen, c, AN)}</g>` : mang("bang", d, c, mo));
+  const tam = (d, nguyen, c, mo = "") => (dong ? `<g data-lop="" ${mo}>${mang("tamy", d, c)}${mang("tamd", nguyen, c, AN)}</g>` : mang("bang", d, c, mo));
   return {
     outline: chan(2) + vienVe() + num(1.5) + dau(2, "outline"),
     "outline-duo": khoet(ho("outline-duo") + loN, tam(nen, dong?.[0], 2, 'opacity=".3"'), "n") + chan(1) + vienVe() + num(1.5) + dau(1, "outline-duo"),
@@ -47,8 +47,9 @@ export const veBang = ({ vien = VIEN, nen = VIEN, to = TO, toD = TO, kim = true,
   };
 };
 /** Hai bộ phận đi theo bảng để đổi giữa mảng gốc (tamy, lúc nghỉ) và mảng nguyên tấm (tamd, lúc động). */
+// Tấm nguyên hiện sau và tắt trước khoảng hở 1 ms, để góc khuyết không bị lấp lúc đổi hình.
 export const hinhNguyen = (dur) => ({
-  tamy: { o: "9 1.5", up: "bang", op: `0L 1, 1L 0, ${dur - 2}L 0, ${dur - 1}L 1` }, tamd: { o: "9 1.5", up: "bang", op: `0L 0, 1L 1, ${dur - 2}L 1, ${dur - 1}L 0` },
+  tamy: { o: "9 1.5", up: "bang", op: `0L 1, 1L 1, 2L 0, ${dur - 4}L 0, ${dur - 3}L 1` }, tamd: { o: "9 1.5", up: "bang", op: `0L 0, 1L 0, 2L 1, ${dur - 3}L 1, ${dur - 2}L 0` },
 });
 
 // ---- presentation-screen-check ----

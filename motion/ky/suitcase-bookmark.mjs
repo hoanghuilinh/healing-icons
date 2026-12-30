@@ -8,7 +8,7 @@ export default {
   y: "Dải đánh dấu cuộn đuôi rụt lên rồi thả tuột xuống, sức nặng của nó kéo vali sệ xuống khỏi quai xách làm hai chân quai căng dài, rồi dải co lên và vali nẩy về",
   spec: spec(DUR, {
     // [lúc, đường cong, đầu dải, đuôi]. Đầu nét vai phải ở ngay trên dải nên đầu dải chỉ nhấc 0,3; lúc vali sệ thì cả dải xuống theo. Đáy dải ở 17,5 nên còn chỗ thả thêm 0,38. Mép phải chạm 18: giữ lùi vào 0,12.
-    ...D.bp(DUR, [[2, "L", 0, 0], [150, "O", -0.3, -2.2], [185, "L", -0.3, -2.2], [T, "F", -0.3, 0.36], [T + 105, "O", 0.6, 0.38], [T + 145, "L", 0.6, 0.38], [T + 285, "G", -0.12, -0.75], [T + 430, "G", 0, 0]], "2L -.12, 878.6L -.12, 879.3L 0"),
+    ...D.bp(DUR, [[0, "L", 0, 0], [150, "O", -0.3, -2.2], [185, "L", -0.3, -2.2], [T, "F", -0.3, 0.36], [T + 105, "O", 0.6, 0.38], [T + 145, "L", 0.6, 0.38], [T + 285, "G", -0.12, -0.75], [T + 430, "G", 0, 0]], "2L -.12, 878.6L -.12, 879.3L 0"),
     than: { o: "9 4", ty: `${T}L 0, ${T + 110}O 1.15, ${T + 145}L 1.15, ${T + 290}G -.22, ${T + 420}G 0` },
     hom: { o: "9 4", ty: `150O -.15, 185L -.15, ${T}F -.15, ${T + 107}O .87, ${T + 145}L .87, ${T + 288}G -.17, ${T + 425}G 0` },
     quai: { o: "9 4", ty: `${T}L 0, ${T + 110}O .15, ${T + 150}L .15, ${T + 320}G -.3, ${T + 450}G 0` },

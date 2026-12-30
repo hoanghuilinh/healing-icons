@@ -4,7 +4,7 @@ import { khung, tai } from "./file.mjs";
 // Hai cánh trước xoè quanh mép miệng hộp. Độ dài và hướng nhìn thấy của cánh tính theo góc bung: 0 là hình nghỉ, âm là bung rũ xuống, dương là nhấc lên.
 // Mỗi cánh gồm hai cạnh bên (quay và dài ngắn dọc thân), mép ngoài (chỉ trượt) nên nét luôn đủ dày; mặt cánh (mảng) xiên theo.
 const DUR = 900, H = [5.75, 2.5], O0 = [-2.5, 3], RAD = Math.PI / 180;
-const BUNG = track("r", "150O 13, 215L 13, 410S -24, 455G -24, 610G 6, 770G 0", DUR);
+const BUNG = track("r", "150O 13, 240L 13, 415S -16, 460G -16, 610G 5, 770G 0", DUR);
 const canh = (t) => { const a = tai(BUNG, t) * RAD; return [O0[0] * Math.cos(a), O0[1] * Math.cos(a) - 4 * Math.sin(a)]; };
 /** Ma trận [[a, c], [b, d]] thành góc quay, xiên, co. ben = -1: soi gương cho cánh phải. */
 const tach = ([a, b, c, d], ben) => { const sx = Math.hypot(a, b), sy = (a * d - b * c) / sx; return { r: (ben * Math.atan2(b, a)) / RAD, k: (ben * Math.atan((a * c + b * d) / sx / sy)) / RAD, sx, sy }; };
@@ -38,7 +38,7 @@ export default {
   spec: spec(DUR, {
     dom: { o: "9 2.4811", deu: 90, ty: "150O 2.45, 190L 2.45, 340S .5, 430L .45, 620G .1, 897L .1, 899L 0", s: "150O .5, 190L .5, 375S 1.14, 430G 1.11, 610G .95, 770G 1", r: "150O -20, 190L -20, 370S 95, 430L 95, 600G 88, 770G 90" },
     c1: { o: "4.25 1.75", ...loe(330, .5) }, c2: { o: "13.75 1.75", ...loe(410, -.5) },
-    than: { o: "9 16.9", ty: "240L 0, 400S .75, 450G .75, 600G -.15, 740G 0" },
+    than: { o: "9 16.9", ty: "245L 0, 405S .75, 450G .75, 600G -.15, 740G 0" },
     ...boCanh("t", 1), ...boCanh("p", -1),
   }, { tron: true }),
   ve: {

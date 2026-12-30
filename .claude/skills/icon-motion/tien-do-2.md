@@ -43,16 +43,19 @@ Trạng thái: giao (agent đang làm) > viết > soát > sửa > xong. Quy trì
 | 5/19 | volume-plus, volume-xmark, bolt-lightning-slash, camera-sparkle, circle-plus-minus | xong | thân loa chung `loa`, `mieng` ở volume-plus.mjs; circle-plus-minus dấu trừ co gần thành chấm ở 16 px khoảng 50 ms |
 | 5/9 | credit-card-heart, credit-card-lock, credit-card-minus, credit-card-pen, credit-card-plus | xong | thẻ chung `batThe`, `the`, `HO_TRON` ở credit-card-heart.mjs (bật 8 độ quanh góc dưới trái); khe 0,97 đến 0,99 ở lock, pen, plus |
 | 5/15 | house-user, office-user, battery-alert, brain-sparkle, connect-plus | xong | battery-alert duo vẽ mảng đầy, lỗ đi theo biển; về mép phải 0,22 ở 2 ms cuối, bỏ đi thì văng khung khi rê lại |
-| 5/13 | house-dots, house-link, house-minus, house-pen, house-pin | viết, điều phối đã xem, chờ soát | nhà khuyết chung `nhaKhuyet`, `hichNha` ở house-link.mjs; house-pen: hình gốc Fill lố khung 0,011 nên `khung.cjs` báo ở 0 ms |
-| 5/8 | box-search, box-shield, box-sparkle, credit-card-alert, credit-card-check | viết, điều phối đã xem, chờ soát | box-sparkle: hình chỉ có hai cánh trước; khe cánh và đáy thùng 0,32 lúc cánh rũ; credit-card-alert Outline Duo khoét theo lòng biển |
+| 5/13 | house-dots, house-link, house-minus, house-pen, house-pin | xong | nhà khuyết chung `nhaKhuyet`, `hichNha` ở house-link.mjs; house-pen: hình gốc Fill lố khung 0,011 nên `khung.cjs` báo ở 0 ms |
+| 5/8 | box-search, box-shield, box-sparkle, credit-card-alert, credit-card-check | xong | box-sparkle: hình chỉ có hai cánh trước, khe cánh và đáy thùng 0,62 lúc rũ (gốc 1); credit-card-alert Fill vẽ nguyên thẻ, một lỗ đi theo biển |
 | 5/18 | music-note-2-sparkle, music-note-slash, music-note-sparkle, music-plus, volume-minus | xong | music-note-slash: vạch trượt dọc thân rồi chém, không rút ngắn; music-plus khe 0,73 (gốc 0,74) |
 | 5/17 | plug-3-sparkle, plug-sparkle, microphone-2-slash, microphone-slash, music-note-2-plus | xong | dấu `sparkle` ở hai icon plug thật ra là tia sét, dùng động từ `bolt`; hai mic: vạch rút sâu khoảng 200 ms, nửa trên vẫn bị cắt (như bell-slash) |
 | 5/16 | monitor-settings, phone-check, phone-dots, phone-plus, phone-slash | xong | ống nghe chung `veNghe`, `hichNghe` ở phone-check.mjs; phone-dots khe 0,94 tới chấm 1 (nghỉ 1,35) |
 | 5/3 | wallet-key, bag-alert, bag-check, bag-clock, bag-link | xong | bag-clock 1.140 ms vì chờ kim; motion:ky lúc báo lúc không "hở sọc" Outline Duo 24 px là nhiễu khử răng cưa (đo riêng 4 lần đều sạch); wallet-key Fill còn gai mép lỗ khoảng 0,15 lúc vặn |
 | 5/4 | bag-minus, bag-pen, bag-plus, bag-refresh, bag-search | xong | bag-search: ở 1 ms cuối cán về chạm mép 18 như hình gốc, mực 0,66 (ngưỡng 0,6); 930 ms đạt vì phép đo không lấy mẫu mốc đó, 910, 920, 940 thì báo |
 | 5/10 | credit-card-refresh, side-profile-question, signboard-check, truck-alert, truck-check | viết, điều phối đã xem, chờ soát | xe chung `xeTai`, `nhunXe` ở truck-check.mjs (bóp ngang 1,3 đến 2% vì xe rộng kín khung); truck-check Outline Duo lúc báo hở sọc lúc không |
+| 5/14 | house-search, house-settings, house-shield, house-sparkle, house-star | viết, điều phối đã xem, chờ soát | house-shield nhà cúi núp thay vì nhấc; house-search Fill góc đáy cạnh cán kính hơi nhọn |
+| 7/1 | code-dots, database-check, database-cloud, database-key, database-lock | giao | |
+| 5/12 | truck-search, house-alert, house-bolt, house-bookmark, house-cloud | viết, điều phối đã xem, chờ soát | house-cloud nét đáy rút theo mây; truck-search nhập truck-check.mjs, file đó đổi thì kiểm lại |
 
-Đợt 3 đã xong đủ 100 icon. Ý đợt 5 ở `y-dot-5.md`, giao tiếp ngay khi có chỗ trống.
+Đợt 3 đã xong đủ 100 icon. Ý đợt 5 ở `y-dot-5.md`, đợt 7 ở `y-dot-7.md`, giao tiếp ngay khi có chỗ trống.
 
 ## Báo phiên 1
 - `user-minus` ghép dấu trừ từ hai nửa nét chồng nhau như lỗi vừa sửa ở `magnifier-minus` (giữa nét đậm hơn hai đầu ngay lúc nghỉ ở 16 px). Chưa đo, phiên 1 nên kiểm.

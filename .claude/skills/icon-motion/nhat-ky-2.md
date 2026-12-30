@@ -87,3 +87,15 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Phản ứng do cú nện xuống thì canh theo quãng đi xuống của dấu, không theo góc xoay (`paperclip-plus`).
 - Họ `table-*`: đường kẻ là thứ chuyển động; khung `than` dùng đường S, cùng mốc với đường kẻ khi dấu bung bằng đường F, nếu không khung vượt dấu. Nhập hàm gốc theo loại bảng (xem `tien-do-2.md`, 3/20).
 - Họ `stack-*`: nhập từ `stack-2-plus.mjs`. Họ `grid-*` ba ô: `veBaO`, `datO` ở `grid-plus.mjs`. Khung đứt bốn góc: `khungBon` ở `square-dashed-download.mjs`. Cửa sổ: `cuaSo`, `chamNhay` ở `window-download.mjs`.
+- Vạch slash trên vật tròn nhỏ (đầu nốt, con ngươi): rút 0,3 đến 0,5 thì đầu vạch dừng trong lòng tròn, đọc ra "@". Rút tối đa mức vạch vẫn cắt trọn, hoặc không rút mà trượt cả vạch dọc thân rồi chém (`music-note-slash`).
+- Gốc đợt 5: vali `suitcase-refresh.mjs`, ví `wallet-check.mjs` và `wallet-2-check.mjs`, túi `bag-user.mjs`, hộp chéo `box-2-check.mjs`, loa `volume-plus.mjs`, nốt `music-note-2-sparkle.mjs`.
+- Vật tụt vào giá (mic) thì nghiêng ra xa nhánh giá bên kia vạch, đừng nghiêng vào: khe nhìn thấy 0,71 thành 1,44 (`microphone-slash`).
+- Mẩu nét ngắn bị vạch chặn thành lỗ tam giác nhỏ thì tách riêng, chỉ dịch 0,3 để lỗ không khép (`microphone-2-slash`).
+- Gốc: thẻ `credit-card-heart.mjs` (`batThe`, `the`), ống nghe `phone-check.mjs` (`veNghe`, `hichNghe`).
+- Dấu rời động tác chính lúc vật đang ở đỉnh: giữ dấu nhỏ và cao thêm 20 đến 60 ms cho vật xuống trước, khe khỏi tụt dưới 1 (`box-2-plus`, `box-2-search`).
+- Vạch chém xong rồi hai nửa mới rơi (nửa trên cùng lúc chém xong, nửa dưới trễ 35 ms), không rơi trước (`phone-slash`).
+- Gốc hộp thẳng: `box-check.mjs` (`hopThang`, `batNap`, `TRON`, `DIA`); dấu tròn đừng nhấc quá 0,3 lúc hộp lún.
+- Nét nối hai vật tính bằng `khung(...)`: vật rơi đường F rất dốc ở cuối thì thêm mốc lấy mẫu dày quanh lúc chạm, nếu không đầu nét thò ra một khung (`connect-plus`).
+- Ô nhỏ nằm sát lỗ khoét: đặt gốc co về phía lỗ để hai khoảng trắng luôn liền nhau (`office-user`).
+- Dấu cộng xoay trước nền Outline Duo khoét sẵn: lúc chéo góc cánh đè lên nền xám, phải khoét thêm theo dấu `khoet(HO, nen, "n")` (`bag-plus`, `box-plus`; `box-2-plus` không có nền ở đó nên không cần).
+- Vật lắc quá đà gặp dấu đang về: dấu về muộn hơn hoặc giảm độ chùng của vật, khe từ 0,83 lên 1,0 (`bag-pen`, `bag-refresh`).

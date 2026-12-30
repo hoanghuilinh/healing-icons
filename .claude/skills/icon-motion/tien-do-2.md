@@ -34,10 +34,23 @@ Trạng thái: giao (agent đang làm) > viết > soát > sửa > xong. Quy trì
 | 3/16 | clone-plus, clone-xmark, copies-plus, duplicate-plus, eye-2-slash | xong | eye-2-slash rút vạch 0,3 để không thành mắt mở; eye-slash lùi mí cho đồng nhịp; copies-plus khe giữa các tờ 0,41 (gốc 0,54) |
 | 3/19 | square-grid-dots, stack-2-plus, stack-3-plus, stack-x-plus, stack-y-plus | xong | stack-x, stack-y yếu nhất: vạch dạt 1,1 đến 1,3 vì mép khung chỉ còn 0,5, viền mỏng đi 9% lúc nén; square-grid-dots khe khung với chấm trên 0,98 lúc 260 ms |
 | 3/20 | table-cols-minus, table-cols-plus, table-download, table-lock, table-rows-minus | xong | gốc họ bảng: cột `keDoc`, `haiCot` ở table-cols-plus.mjs, hàng `keNgang`, `haiHang` ở table-rows-minus.mjs, tiêu đề `keChu`, `bangDau` ở table-download.mjs, dấu trừ `truCo` ở table-cols-minus.mjs; table-cols-minus khe 0,97 |
-| 5/1 | suitcase-refresh, suitcase-search, suitcase-settings, suitcase-shield, suitcase-sparkle | viết, điều phối đã xem, chờ soát | thân chung `vali`, `chao` ở suitcase-refresh.mjs; khe refresh 0,98 lúc 650 ms |
-| 5/2 | suitcase-star, suitcase-user, wallet-2-check, wallet-2-key, wallet-check | giao | |
-| 5/20 | clapperboard-play, cloud-play, dark-mode-sparkle, eye-sparkle, film-play | giao (làm trước vì không cần thân chung) | |
-| 5/19 | volume-plus, volume-xmark, bolt-lightning-slash, camera-sparkle, circle-plus-minus | giao | |
+| 5/1 | suitcase-refresh, suitcase-search, suitcase-settings, suitcase-shield, suitcase-sparkle | xong | thân chung `vali`, `chao` ở suitcase-refresh.mjs, ngả 4,5 độ vì sát mép trái; suitcase-settings nhẹ nhất họ |
+| 5/2 | suitcase-star, suitcase-user, wallet-2-check, wallet-2-key, wallet-check | xong | ví chung ở wallet-check.mjs (`vi`, `haMieng`, `dongDau`), wallet-2-check.mjs (`vi2`, `batKhuy`) |
+| 5/20 | clapperboard-play, cloud-play, dark-mode-sparkle, eye-sparkle, film-play | xong | film-play lỗ phim chạy hai bước, ở 16 px chủ yếu đọc nút phát; dark-mode-sparkle có khoảng 117 ms nửa tối ở bên kia; phản ứng phụ xong sau 60% |
+| 5/5 | bag-user, bag-xmark, box-2-check, box-2-clock, box-2-minus | xong | túi chung `tuiXach`, `duTui` ở bag-user.mjs; hộp chéo chung `hopCheo`, `xoHop` ở box-2-check.mjs (nghiêng 4,6 độ, dấu chỉ lên cỡ 0,955 lúc hích); box-2-minus khe 0,93 |
+| 5/6 | box-2-plus, box-2-search, box-alert, box-check, box-clock | xong | hộp thẳng chung `hopThang`, `batNap` ở box-check.mjs (dấu tròn đừng nhấc quá 0,3 lúc hộp lún); box-clock dài 1.180 ms vì chờ kim |
+| 5/7 | box-heart, box-lock, box-minus, box-pin, box-plus | xong | box-plus Outline Duo thêm lỗ khoét đi theo dấu; box-pin nhấc chỉ 0,6 vì sát hộp, đọc bằng độ nghiêng; box-lock khe chân càng và thân khoá 0,24 đến 0,44 lúc mở |
+| 5/19 | volume-plus, volume-xmark, bolt-lightning-slash, camera-sparkle, circle-plus-minus | xong | thân loa chung `loa`, `mieng` ở volume-plus.mjs; circle-plus-minus dấu trừ co gần thành chấm ở 16 px khoảng 50 ms |
+| 5/9 | credit-card-heart, credit-card-lock, credit-card-minus, credit-card-pen, credit-card-plus | xong | thẻ chung `batThe`, `the`, `HO_TRON` ở credit-card-heart.mjs (bật 8 độ quanh góc dưới trái); khe 0,97 đến 0,99 ở lock, pen, plus |
+| 5/15 | house-user, office-user, battery-alert, brain-sparkle, connect-plus | xong | battery-alert duo vẽ mảng đầy, lỗ đi theo biển; về mép phải 0,22 ở 2 ms cuối, bỏ đi thì văng khung khi rê lại |
+| 5/13 | house-dots, house-link, house-minus, house-pen, house-pin | viết, điều phối đã xem, chờ soát | nhà khuyết chung `nhaKhuyet`, `hichNha` ở house-link.mjs; house-pen: hình gốc Fill lố khung 0,011 nên `khung.cjs` báo ở 0 ms |
+| 5/8 | box-search, box-shield, box-sparkle, credit-card-alert, credit-card-check | viết, điều phối đã xem, chờ soát | box-sparkle: hình chỉ có hai cánh trước; khe cánh và đáy thùng 0,32 lúc cánh rũ; credit-card-alert Outline Duo khoét theo lòng biển |
+| 5/18 | music-note-2-sparkle, music-note-slash, music-note-sparkle, music-plus, volume-minus | xong | music-note-slash: vạch trượt dọc thân rồi chém, không rút ngắn; music-plus khe 0,73 (gốc 0,74) |
+| 5/17 | plug-3-sparkle, plug-sparkle, microphone-2-slash, microphone-slash, music-note-2-plus | xong | dấu `sparkle` ở hai icon plug thật ra là tia sét, dùng động từ `bolt`; hai mic: vạch rút sâu khoảng 200 ms, nửa trên vẫn bị cắt (như bell-slash) |
+| 5/16 | monitor-settings, phone-check, phone-dots, phone-plus, phone-slash | xong | ống nghe chung `veNghe`, `hichNghe` ở phone-check.mjs; phone-dots khe 0,94 tới chấm 1 (nghỉ 1,35) |
+| 5/3 | wallet-key, bag-alert, bag-check, bag-clock, bag-link | xong | bag-clock 1.140 ms vì chờ kim; motion:ky lúc báo lúc không "hở sọc" Outline Duo 24 px là nhiễu khử răng cưa (đo riêng 4 lần đều sạch); wallet-key Fill còn gai mép lỗ khoảng 0,15 lúc vặn |
+| 5/4 | bag-minus, bag-pen, bag-plus, bag-refresh, bag-search | xong | bag-search: ở 1 ms cuối cán về chạm mép 18 như hình gốc, mực 0,66 (ngưỡng 0,6); 930 ms đạt vì phép đo không lấy mẫu mốc đó, 910, 920, 940 thì báo |
+| 5/10 | credit-card-refresh, side-profile-question, signboard-check, truck-alert, truck-check | viết, điều phối đã xem, chờ soát | xe chung `xeTai`, `nhunXe` ở truck-check.mjs (bóp ngang 1,3 đến 2% vì xe rộng kín khung); truck-check Outline Duo lúc báo hở sọc lúc không |
 
 Đợt 3 đã xong đủ 100 icon. Ý đợt 5 ở `y-dot-5.md`, giao tiếp ngay khi có chỗ trống.
 
@@ -46,6 +59,8 @@ Trạng thái: giao (agent đang làm) > viết > soát > sửa > xong. Quy trì
 - `_dung.mjs`: `net(..., 2, 'style="..."')` tạo hai thuộc tính `style`, trình duyệt bỏ cái sau. Phiên 2 không sửa, chỉ tránh.
 - `motion:ky` có lúc báo "hở sọc" giả ở Outline Duo 20 px (`globe`, `image`): cùng một bản, chạy lại thì đạt; người soát so ảnh thấy ảnh mẫu phóng 5 lần bị thiếu lớp. Gặp thì chạy lại một mình icon đó.
 - Ba icon `feather-*` có dữ liệu 31 đến 41 KB sau khi dựng (nhiều khớp, nhiều mốc). Khi nối vào web và gói npm nên tính đường cong lúc chạy hoặc giảm mốc.
+- `file-link` (đợt 2, phiên 1): hai mắt xích lúc dồn (150 ms) cách nhau 0,66, dưới 1; `bag-link` đã giảm `tx` lấy đà từ 0,36 xuống 0,24 thì còn 1,02. Tôi không sửa `file-link`.
 
 ## Hỏi Linh (hình gốc)
 - `hexagon-sparkle`: đốm lệch tâm vỏ lục giác (tâm đốm 10, 8; tâm vỏ 9, 9) ở cả 4 style. Đang giữ nguyên hình gốc.
+- `house-pen` Fill: đáy bút ở y 18,011, lố khung 0,011 (mắt không thấy); giữ nguyên.

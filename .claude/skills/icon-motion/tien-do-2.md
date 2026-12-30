@@ -53,7 +53,7 @@ Trạng thái: giao (agent đang làm) > viết > soát > sửa > xong. Quy trì
 | 5/10 | credit-card-refresh, side-profile-question, signboard-check, truck-alert, truck-check | viết, điều phối đã xem, chờ soát | xe chung `xeTai`, `nhunXe` ở truck-check.mjs (bóp ngang 1,3 đến 2% vì xe rộng kín khung); truck-check Outline Duo lúc báo hở sọc lúc không |
 | 5/14 | house-search, house-settings, house-shield, house-sparkle, house-star | viết, điều phối đã xem, chờ soát | house-shield nhà cúi núp thay vì nhấc; house-search Fill góc đáy cạnh cán kính hơi nhọn |
 | 7/1 | code-dots, database-check, database-cloud, database-key, database-lock | giao | |
-| 5/12 | truck-search, house-alert, house-bolt, house-bookmark, house-cloud | giao | |
+| 5/12 | truck-search, house-alert, house-bolt, house-bookmark, house-cloud | viết, điều phối đã xem, chờ soát | house-cloud nét đáy rút theo mây; truck-search nhập truck-check.mjs, file đó đổi thì kiểm lại |
 
 Đợt 3 đã xong đủ 100 icon. Ý đợt 5 ở `y-dot-5.md`, đợt 7 ở `y-dot-7.md`, giao tiếp ngay khi có chỗ trống.
 

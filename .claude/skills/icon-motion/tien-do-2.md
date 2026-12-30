@@ -50,12 +50,18 @@ Trạng thái: giao (agent đang làm) > viết > soát > sửa > xong. Quy trì
 | 5/16 | monitor-settings, phone-check, phone-dots, phone-plus, phone-slash | xong | ống nghe chung `veNghe`, `hichNghe` ở phone-check.mjs; phone-dots khe 0,94 tới chấm 1 (nghỉ 1,35) |
 | 5/3 | wallet-key, bag-alert, bag-check, bag-clock, bag-link | xong | bag-clock 1.140 ms vì chờ kim; motion:ky lúc báo lúc không "hở sọc" Outline Duo 24 px là nhiễu khử răng cưa (đo riêng 4 lần đều sạch); wallet-key Fill còn gai mép lỗ khoảng 0,15 lúc vặn |
 | 5/4 | bag-minus, bag-pen, bag-plus, bag-refresh, bag-search | xong | bag-search: ở 1 ms cuối cán về chạm mép 18 như hình gốc, mực 0,66 (ngưỡng 0,6); 930 ms đạt vì phép đo không lấy mẫu mốc đó, 910, 920, 940 thì báo |
-| 5/10 | credit-card-refresh, side-profile-question, signboard-check, truck-alert, truck-check | viết, điều phối đã xem, chờ soát | xe chung `xeTai`, `nhunXe` ở truck-check.mjs (bóp ngang 1,3 đến 2% vì xe rộng kín khung); truck-check Outline Duo lúc báo hở sọc lúc không |
-| 5/14 | house-search, house-settings, house-shield, house-sparkle, house-star | viết, điều phối đã xem, chờ soát | house-shield nhà cúi núp thay vì nhấc; house-search Fill góc đáy cạnh cán kính hơi nhọn |
-| 7/1 | code-dots, database-check, database-cloud, database-key, database-lock | giao | |
-| 5/12 | truck-search, house-alert, house-bolt, house-bookmark, house-cloud | viết, điều phối đã xem, chờ soát | house-cloud nét đáy rút theo mây; truck-search nhập truck-check.mjs, file đó đổi thì kiểm lại |
+| 5/10 | credit-card-refresh, side-profile-question, signboard-check, truck-alert, truck-check | xong | xe chung `xeTai`, `nhunXe` ở truck-check.mjs; truck-alert khe biển và thùng 0,93 (đổi lấy xe nhún rõ hơn); side-profile-question Fill nhẹ nhất ở 16 px; truck-check Outline Duo báo hở sọc 1 trên 32 lần chạy (chưa rõ nguyên nhân) |
+| 5/11 | truck-clock, truck-heart, truck-pen, truck-pin, truck-refresh | xong | truck-clock nhẹ nhất họ ở 16 px, dài 1.180 ms vì chờ kim; motion:ky có lúc báo hở sọc do công cụ (xem Báo phiên 1), hình không hở |
+| 5/14 | house-search, house-settings, house-shield, house-sparkle, house-star | xong | house-shield nhà cúi núp thay vì nhấc |
+| 7/8 | mobile-heart, ranking-star, watch-2-heart, bomb-sparkle, gem-sparkle | chưa làm | |
+| 7/1 | code-dots, database-check, database-cloud, database-key, database-lock | viết, chờ soát | trụ chung `tru`, `songTru` ở database-check.mjs; database-cloud chưa đo lại nhịp trụ so với mây, vành dưới ngắn lúc 360 đến 460 ms |
+| 5/12 | truck-search, house-alert, house-bolt, house-bookmark, house-cloud | xong | house-cloud nhà bồng bềnh trên mây; house-alert xô phải trước để khác house-bolt; truck-search nhẹ hơn họ ở 16 px, nhập truck-check.mjs |
 
-Đợt 3 đã xong đủ 100 icon. Ý đợt 5 ở `y-dot-5.md`, đợt 7 ở `y-dot-7.md`, giao tiếp ngay khi có chỗ trống.
+Đợt 3 đã xong đủ 100 icon. Ý đợt 5 ở `y-dot-5.md`, đợt 7 ở `y-dot-7.md`.
+
+## Mốc dừng (30/12/2026)
+Phiên 1 chuyển lời Linh: làm đủ 100 nhóm (mỗi phiên 50) rồi tạm nghỉ cho Linh kiểm tra, duyệt xong mới làm tiếp. **Phiên 2 đã xong đủ 50 nhóm (250 icon): đợt 100 nhóm 11 đến 20, đợt 3, đợt 5. Đang dừng chờ Linh duyệt.** Lịch tự chạy có gọi thì chỉ trả lời một dòng.
+Duyệt xong thì làm tiếp: soát nhóm 7/1 (bản đầu đã có), rồi nhóm 7/2 trở đi theo `y-dot-7.md`.
 
 ## Báo phiên 1
 - `user-minus` ghép dấu trừ từ hai nửa nét chồng nhau như lỗi vừa sửa ở `magnifier-minus` (giữa nét đậm hơn hai đầu ngay lúc nghỉ ở 16 px). Chưa đo, phiên 1 nên kiểm.
@@ -63,6 +69,7 @@ Trạng thái: giao (agent đang làm) > viết > soát > sửa > xong. Quy trì
 - `motion:ky` có lúc báo "hở sọc" giả ở Outline Duo 20 px (`globe`, `image`): cùng một bản, chạy lại thì đạt; người soát so ảnh thấy ảnh mẫu phóng 5 lần bị thiếu lớp. Gặp thì chạy lại một mình icon đó.
 - Ba icon `feather-*` có dữ liệu 31 đến 41 KB sau khi dựng (nhiều khớp, nhiều mốc). Khi nối vào web và gói npm nên tính đường cong lúc chạy hoặc giảm mốc.
 - `file-link` (đợt 2, phiên 1): hai mắt xích lúc dồn (150 ms) cách nhau 0,66, dưới 1; `bag-link` đã giảm `tx` lấy đà từ 0,36 xuống 0,24 thì còn 1,02. Tôi không sửa `file-link`.
+- **Gốc của "hở sọc" chập chờn** (`truck-clock`, `truck-check`, có thể cả các icon báo giả trước đó): ảnh mẫu phóng 5 lần của `motion:ky` tốn quá nhiều bộ nhớ, Chromium bỏ vẽ một số lớp (mất đồng hồ, thùng xe), nên nét có thật bị coi là lệch. Chạy `truck-clock` báo 9 trên 21 lần; thêm `args: ["--force-gpu-mem-available-mb=2048"]` vào `chromium.launch` của `scripts/motion-vat/xem.ts` trên bản sao thì 0 trên 15. Ô trống trong ảnh mẫu còn bị bỏ qua, nên hở thật có thể lọt: sửa công cụ rồi nên chạy lại cả bộ. Phiên 2 không sửa công cụ.
 
 ## Hỏi Linh (hình gốc)
 - `hexagon-sparkle`: đốm lệch tâm vỏ lục giác (tâm đốm 10, 8; tâm vỏ 9, 9) ở cả 4 style. Đang giữ nguyên hình gốc.

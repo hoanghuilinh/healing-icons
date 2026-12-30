@@ -1,7 +1,7 @@
 import { spec, net, mang, mo, khoet, den, track } from "./_dung.mjs";
 import { khung, tai } from "./file.mjs";
 // Chân cổ đứng yên, đầu gật quanh chỗ cổ nối với sọ. Hai nét cổ (cot trái, cop phải) nghiêng và dài ngắn theo đúng đầu nét của sọ nên chỗ nối không hở, không lồi.
-const DUR = 880, GAT = track("r", "150G 2.5, 240L 2.5, 410S -9, 460L -9, 640G 1.6, 780G 0", DUR), DICH = track("tx", "240L 0, 410S .3, 460L .3, 640G 0", DUR), OX = 8.4, OY = 13.8;
+const DUR = 880, GAT = track("r", "150G 3.5, 240L 3.5, 410S -13, 460L -13, 640G 2.2, 780G 0", DUR), DICH = track("tx", "240L 0, 410S .5, 460L .5, 640G 0", DUR), OX = 8.4, OY = 13.8;
 const co = (x, y) => khung(DUR, `${x} 16.25`, undefined, (t) => { const g = (tai(GAT, t) * Math.PI) / 180, a = x - OX, b = y - OY, dx = a * Math.cos(g) - b * Math.sin(g) + tai(DICH, t) - a, h = 16.25 - OY - (a * Math.sin(g) + b * Math.cos(g)); return { k: (-Math.atan(dx / h) * 180) / Math.PI, sy: h / (16.25 - y) }; });
 const DAU = "M11.25 13.75H12.889C13.938 13.75 14.808 12.94 14.884 11.894L14.996 10.351L16.5 9.75L15 7.75C15 4.014 11.585 1.075 7.707 1.885C5.441 2.358 3.61 4.19 3.136 6.455C2.541 9.301 3.976 11.873 6.25 13.055";
 const CO = net("cot", "M6.25 16.25V13.055") + net("cop", "M11.25 16.25V13.75"), NENCO = "M6.25 16.5V12H11.25V16.5Z";

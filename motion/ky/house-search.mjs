@@ -9,19 +9,19 @@ const DUR = 930, T0 = 130, T1 = 580, [DX, DY] = [-3.4, -2.8], L = Math.hypot(DX,
 const tam = (t) => { const u = Math.min(1, Math.max(0, (t - T0) / (T1 - T0))), e = 0.5 * u + 0.5 * u * u * (3 - 2 * u), a = (1 - Math.cos(2 * Math.PI * e)) / 2, w = RONG * a ** 3 * Math.sin(2 * Math.PI * e), nep = t < 2 ? -0.08 * t : t >= DUR - 1 ? 0 : -0.16; return { tx: nep + DX * a - (DY / L) * w, ty: nep + DY * a + (DX / L) * w }; };
 const lia = khung(DUR, "14 14", undefined, tam, [2, DUR - 3, DUR - 1]);
 delete lia.up;
-// Hai lỗ ở một phần ba và hai phần ba quãng đường nối lỗ quanh kính với chỗ khuyết sẵn, để mép nhà trơn, không có ngạnh.
-const phan = (k) => ({ ...lia, ...Object.fromEntries(["tx", "ty"].map((c) => [c, lia[c].replace(/L (-?[\d.]+)/g, (_, x) => `L ${(x * k).toFixed(4)}`)])) });
+// Vạt nối lỗ quanh kính ra ngoài nhà: hai cạnh xuất phát đúng hai điểm chỗ khuyết cắt vách và đáy, nên lúc nghỉ nằm trọn trong phần đã khuyết, lúc động mép vẫn trơn và góc nhà tù như hình gốc.
+const VAT = "M14 14L15.933 10.104L26 13.4V25.4H17L10.758 16.9z";
 export default {
   y: "Kính lúp chui vào lòng nhà lia một vòng để tìm, nhà từ từ nghiêng nhấc một bên lên cho soi, kính lùi ra thì nhà đặt xuống lún một nhịp",
   spec: spec(DUR, {
     kinh: { ...lia, r: "130O -8, 330G 9, 580G 0, 680G -3, 820G 0", s: "130O .86, 280G .86, 460L .86, 580G 1, 680G .95, 820G 1" },
     quang: { o: "14 14", up: "kinh", s: "130L 1, 250G .95, 460L .95, 600G 1" },
-    lo1: phan(1 / 3), lo2: phan(2 / 3),
+    vat: { ...lia, s: "130O .86, 250G .82, 460L .82, 580G 1" },
     // Nhấc chậm và thấp, giữ lâu cho kính soi.
     ...hichNha(190, { do_: 4.6, dai: 210, giu: 65, roi: 150, lun: 0.955, lang: 240 }),
   }, { tron: true }),
   ve: nhaKhuyet({
-    mep: [8.917, 9.27661], ho: den("quang", dia(4.35)) + netDen("quang", CAN, 4.3) + den("lo1", dia(4.3)) + den("lo2", dia(4.3)),
+    mep: [8.917, 9.27661], ho: den("quang", dia(4.35)) + netDen("quang", CAN, 4.3) + den("vat", VAT),
     nen: "L15.0977 9.63486C14.7463 9.54683 14.3786 9.5001 14 9.5001C11.5144 9.5001 9.5 11.5145 9.5 14.0001C9.50001 14.6816 9.65179 15.3275 9.92285 15.9063L4.75 16.2501",
     to: "V9.96762C15.3975 9.66829 14.7185 9.5 14 9.5C11.5144 9.5 9.5 11.5144 9.5 14C9.5 15.1526 9.93314 16.2039 10.6456 17",
   }, (c, s) => (/fill/.test(s) ? mang("kinh", KINHT, c, 'fill-rule="evenodd"') : net("kinh", KINH, c) + net("kinh", CAN, c))),

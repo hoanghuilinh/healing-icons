@@ -10,7 +10,7 @@ export default {
   spec: spec(DUR, {
     // Răng chạm mép 18 bốn phía: lúc quay thu 0,95 và nép vào 0,14 tới sát lúc hết.
     rang: { o: "14 14", r: `${T0}O ${A}, ${quay}, 760G 360`, s: "110O .88, 150L .88, 330G .95, 600G .95, 740G .94, 860G 1", tx: "2L -.14, 957L -.14, 959L 0", ty: "2L -.14, 957L -.14, 959L 0" },
-    ...hichNha(170, { do_: 7, dai: 450, giu: 10, roi: 115, lun: 0.93, lang: 210 }),
+    ...hichNha(170, { do_: 7, dai: 470, giu: 5, roi: 110, lun: 0.94, lang: 200 }),
   }, { tron: true }),
   ve: nhaKhuyet({
     mep: [8.03081, 8.7158], ho: den("rang", "M14 9.1a4.9 4.9 0 1 0 0 9.8a4.9 4.9 0 1 0 0-9.8"),

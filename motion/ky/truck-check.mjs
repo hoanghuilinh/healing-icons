@@ -29,7 +29,7 @@ export const xeTai = ({ v = 0, vD = v, noc, vai, nen, to, toD = to, ho, hoD = ho
 /** Xe bị dấu ấn xuống lúc T (45 đến 60 ms sau khi dấu bung): thùng sau lún sâu trên giảm xóc, đầu xe lún ít hơn, buồng lái trễ 40 ms, rồi nẩy lên quá một chút và yên. Bánh bè nhẹ, không rời đất.
  * lun: độ lún (đơn vị); chui: đuôi xe chúc xuống bao nhiêu độ; nay: nẩy quá; v như xeTai; het: thời lượng của icon (xe rộng kín khung nên lúc chạy bóp ngang 1,3 % cho mép khỏi nhoè ra ngoài).
  * ruon: độ rướn tới (0 đến 1, cho pin, clock): sau khi lún, hai bánh lăn tới và nóc xe đổ về trước rồi lùi về. Thân xe rộng kín khung nên chỉ nghiêng xiên quanh ngang hông, không dịch. */
-export const nhunXe = (T, { v = 0, lun = 1.15, chui = 1.8, nay = 0.45, dai = 150, giu = 15, ve = 165, ruon = 0, het = 900 } = {}) => {
+export const nhunXe = (T, { v = 0, lun = 1.45, chui = 1.8, nay = 0.5, dai = 150, giu = 15, ve = 165, ruon = 0, het = 900 } = {}) => {
   const a = T + dai, b = a + giu, c = b + ve, d = c + 140;
   const banh = { o: `9 ${16.5 + v}`, sy: `${T}L 1, ${a}S .94, ${b}L .94, ${c}G 1.02, ${d}G 1`, ...(ruon ? { tx: `${T}L 0, ${a}S ${n(-0.35 * ruon)}, ${c}G ${n(1.1 * ruon)}, ${c + 40}L ${n(1.1 * ruon)}, ${d + 60}G 0` } : {}) };
   return {

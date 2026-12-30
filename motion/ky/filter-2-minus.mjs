@@ -27,7 +27,7 @@ export const pheu2 = (dur, { mieng = "0L 0", ha = "0L 0", vai = "0L 0", co = "0L
     return [x - B(t), y + U(t)];
   };
   const n = khungKhop(dur, "n", hinh([7.5, 9], [7.5, 16.25], false), dat), f = khungKhop(dur, "f", hinh([7.75, 9.216], [7.75, 16.25], true), dat);
-  return { bp: { nghi: nghi(dur), ...n.bp, ...f.bp }, ve: vePheu(GOC, n, f, dau.hoLuon, dau.ve) };
+  return { bp: { nghi: nghi(dur), ...n.bp, ...f.bp }, ve: vePheu(GOC, n, f, dau.hoLuon ?? dau.ho, dau.ve) };
 };
 
 const DUR = 860;

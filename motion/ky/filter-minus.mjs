@@ -68,7 +68,7 @@ export const pheu = (dur, { r = "0L 0", ngang = "0L 0", doc: dc = "0L 0", mieng 
   const f = khungKhop(dur, "f", { khop: { M: [15.25, 2.75], A: [2.75, 2.75], B: bF, C: cF, D: dF, E: [10.25, 9.68] }, canh: [...canh, ["M", "E"], ["E", "D"]], ruot: ruot(bF, cF, dF) }, dat);
   // Hình gốc fill-duo có cổ cao hơn và đáy dốc hơn fill một chút.
   const fd = khungKhop(dur, "d", { khop: { M: [15.25, 2.75], A: [2.75, 2.75], ...KHOPD }, canh: [...canh, ["M", "E"], ["E", "D"]], ruot: ruot(KHOPD.B, KHOPD.C, KHOPD.D) }, dat);
-  return { bp: { nghi: nghi(dur), ...n.bp, ...f.bp, ...fd.bp }, ve: vePheu(GOC, n, f, dau.hoLuon, dau.ve, fd) };
+  return { bp: { nghi: nghi(dur), ...n.bp, ...f.bp, ...fd.bp }, ve: vePheu(GOC, n, f, dau.hoLuon ?? dau.ho, dau.ve, fd) };
 };
 
 const DUR = 880;

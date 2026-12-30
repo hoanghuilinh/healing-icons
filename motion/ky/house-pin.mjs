@@ -6,7 +6,7 @@ const GIOTT = "M14.5 10C12.5703 10 11 11.5703 11 13.5C11 16.1543 14.0107 17.8369
 const DUR = 900, T = 410, V = -0.14;
 // Ghim nhổ lên quanh tâm đầu ghim (mũi văng sang trái) rồi cắm xuống; gốc của bộ phận là mũi ghim nên phần nhổ đổi sang dịch mũi. V: lùi khỏi mép 18 tới sát lúc hết.
 const NGHIENG = track("r", `95G 0, 265S 26, 315L 26, ${T}F 0`, DUR), NGANG = track("tx", `2L ${V}, 95L ${V}, 265S -.4, 315L -.4, ${T}F ${V}, 897L ${V}, 899L 0`, DUR), CAO = track("ty", `2L ${V}, 95L ${V}, 265S -1.35, 315L -1.35, ${T}F ${V}, 897L ${V}, 899L 0`, DUR);
-const LAC = track("r", `${T + 20}L 0, ${T + 110}G -6, ${T + 230}G 2.5, ${T + 370}G 0`, DUR), NEN = track("sy", `95O .9, 235O 1, ${T}L 1, ${T + 85}O .86, ${T + 215}G 1.01, ${T + 320}G 1`, DUR);
+const LAC = track("r", `${T + 20}L 0, ${T + 110}G -4, ${T + 230}G 2.5, ${T + 370}G 0`, DUR), NEN = track("sy", `95O .9, 235O 1, ${T}L 1, ${T + 85}O .86, ${T + 215}G 1.01, ${T + 320}G 1`, DUR);
 const dau = khung(DUR, "14.5 18", undefined, (t) => { const n = tai(NGHIENG, t), a = (n * Math.PI) / 180, l = tai(LAC, t); return { r: n + l, sy: tai(NEN, t), tx: tai(NGANG, t) - 4.5 * Math.sin(a) - 0.09 * Math.max(0, l), ty: tai(CAO, t) + 4.5 * (Math.cos(a) - 1) }; }, [2, 897, 899]);
 export default {
   y: "Ghim được nhổ lên nghiêng mũi sang bên, kéo một bên nhà nhấc khỏi mặt đất, rồi ghim cắm phập xuống, nhà đập xuống theo lún một nhịp, ghim lắc quanh mũi nhọn",

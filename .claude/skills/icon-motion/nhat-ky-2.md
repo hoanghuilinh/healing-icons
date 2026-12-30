@@ -99,3 +99,5 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Ô nhỏ nằm sát lỗ khoét: đặt gốc co về phía lỗ để hai khoảng trắng luôn liền nhau (`office-user`).
 - Dấu cộng xoay trước nền Outline Duo khoét sẵn: lúc chéo góc cánh đè lên nền xám, phải khoét thêm theo dấu `khoet(HO, nen, "n")` (`bag-plus`, `box-plus`; `box-2-plus` không có nền ở đó nên không cần).
 - Vật lắc quá đà gặp dấu đang về: dấu về muộn hơn hoặc giảm độ chùng của vật, khe từ 0,83 lên 1,0 (`bag-pen`, `bag-refresh`).
+- Fill: vật động mà mặt đã khoét sẵn CỘNG lỗ đi theo dấu thì sinh mẩu nhọn rời. Vẽ nguyên vật, chỉ một lỗ đi theo dấu, miễn hình nghỉ vẫn khớp (`credit-card-alert`).
+- Gốc nhà khuyết góc: `house-link.mjs` (`nhaKhuyet`, `hichNha`; tổng các mốc phải nhỏ hơn thời lượng). Khoảng 10 icon house-* sau phải đổi `do_`, `dai`, `giu` theo tính của dấu, vài icon dùng cách khác (lùn xuống như `house-minus`, nhấc cả nhà như `house-plus`) để không lặp.

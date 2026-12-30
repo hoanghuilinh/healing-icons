@@ -58,6 +58,9 @@ Trạng thái: giao (agent đang làm) > viết > soát > sửa > xong. Quy trì
 
 Đợt 3 đã xong đủ 100 icon. Ý đợt 5 ở `y-dot-5.md`, đợt 7 ở `y-dot-7.md`, giao tiếp ngay khi có chỗ trống.
 
+## Mốc dừng (30/12/2026)
+Phiên 1 chuyển lời Linh: làm đủ 100 nhóm (mỗi phiên 50) rồi tạm nghỉ cho Linh kiểm tra, duyệt xong mới làm tiếp. Phần phiên 2: xong nốt đợt 5 (còn nhóm 10, 11). Nhóm 7/1 và 7/8 đã giao trước khi nhận tin: chỉ lấy bản đầu, ghi "viết, chờ soát", chưa soát. Không giao thêm nhóm nào của đợt 7.
+
 ## Báo phiên 1
 - `user-minus` ghép dấu trừ từ hai nửa nét chồng nhau như lỗi vừa sửa ở `magnifier-minus` (giữa nét đậm hơn hai đầu ngay lúc nghỉ ở 16 px). Chưa đo, phiên 1 nên kiểm.
 - `_dung.mjs`: `net(..., 2, 'style="..."')` tạo hai thuộc tính `style`, trình duyệt bỏ cái sau. Phiên 2 không sửa, chỉ tránh.

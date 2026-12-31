@@ -5,7 +5,7 @@ Khung 24 x 24. Trạng thái: giao > viết > soát > sửa > xong. Quy trình: 
 | Nhóm | Icon | Trạng thái | Lệch luật, ghi chú |
 |---|---|---|---|
 | 8/1 | note, note-2, note-3, note-4, notes | xong (soát độc lập, bốn icon đã sửa soát hai lần) | note-3: mép ngoài gợn khoảng 0,05 lúc góc cuộn, 24 px không thấy, từ khoảng 100 px thấy nhẹ; khe chữ tới góc 0,74 (trong khung); giấy trong khung nghiêng 5 độ, góc cuộn là động tác chính. notes trong khung mỗi tờ đi 1 đến 1,85 vì sát mép; notes tự do cú nảy sau chạm hơi mạnh. note-2 gần ý `file-pen` nhưng không có bút |
-| 8/2 | page, page-2, report-file, square-dashed-text, tabs | sửa, đang soát lần hai | |
+| 8/2 | page, page-2, report-file, square-dashed-text, tabs | soát hai lần; bốn icon xong, page-2 đang sửa mép phải nháy một khung lúc mở và khép | khe của tabs chưa đo |
 | 8/3 | address-book, child, child-head, circle-user-sparkle-2, contacts | soát xong lần một, đang sửa | |
 | 8/4 | crowd, doctor, house-user-2, id-badge, id-badge-2 | viết; làm lại house-user-2 vì trùng ý `house-user`, xong thì soát cả nhóm | |
 

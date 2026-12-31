@@ -152,3 +152,6 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Con trỏ bấm: con trỏ co ít (0,92), giấy co ít hơn nữa (0,88); cả hai cùng co hơn 0,85 thì đọc ra cả icon co lại (`file-pointer`).
 - Nhánh cây rụt lấy đà: rụt ngắn, chừa khúc cong, vật ở đầu nhánh dời theo; rụt hết thì không còn ra cây (`file-tree`).
 - Ô nhỏ (răng khoá) bị vật khác che dần: còn dưới 0,5 đơn vị thì ẩn hẳn, tránh sợi mảnh chớp (`file-zip`).
+- Mắt nhắm: giữ dày từ khoảng 0,9 đơn vị (sy .47), mỏng hơn thì mất ở 16 px (`finder`).
+- Nét bật tắt lấy mẫu mỗi 17 ms bị nội suy độ mờ: viết `op` riêng bật tắt trong 1 ms khi nét đã co hết (`folder-3`).
+- Nét cong ghép nhiều khúc gối nhau đậm hơn nét gốc: cho khúc cụt đầu, gối khoảng 0,1 (`finder`).

@@ -18,8 +18,8 @@ const dac = (k, c) => vien(k, (n, d) => net(n, d, c)) + mang(k + "ruot", BUC[k].
 export default {
   y: "Ba bục lún xuống, bục trái, bục phải rồi bục giữa trồi lên lần lượt, bục giữa hất ngôi sao tung lên xoay một cánh, sao rơi xuống được bục giữa lún đỡ rồi cùng nâng về chỗ",
   spec: spec(1000, {
-    ...buc({ t: "150G 1.5, 180L 1.5, 300O -.7, 450G .15, 560G 0", p: "165G 2.2, 235L 2.2, 365O -.5, 520G .15, 630G 0", g: "180G 2.7, 285L 2.7, 425O -.7, 520G -.5, 640G .15, 700O 1.5, 840G -.2, 940G 0" }),
-    sao: { o: "12 3.87", deu: 72, ty: "180G 3.7, 280L 3.7, 435O .12, 510L .12, 640F 1.2, 700O 2, 850G .12, 998L .12, 1000L 0", r: "280L 0, 640S 72", s: "180G 1, 280L 1, 420S .97, 560S .97, 650S 1" },
+    ...buc({ t: "150G 1.5, 180L 1.5, 300O -.25, 450G .1, 560G 0", p: "165G 1.4, 250L 1.4, 385O -.5, 520G .15, 630G 0", g: "180G 2.1, 285L 2.1, 425O -.7, 520G -.5, 640G .15, 700O 1.5, 840G -.2, 940G 0" }),
+    sao: { o: "12 3.87", deu: 72, ty: "180G 3.2, 280L 3.2, 435O .12, 510L .12, 640F 1.2, 700O 2, 850G .12, 998L .12, 1000L 0", r: "280L 0, 640S 72", s: "180G 1, 280L 1, 420S .97, 560S .97, 650S 1" },
   }, { tron: true }),
   ve: {
     outline: vien("t") + vien("p") + vien("g") + mang("sao", SAO, 2),

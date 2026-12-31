@@ -1,6 +1,7 @@
 import { spec, net, mang, khoet, den, track, AN } from "./_dung.mjs";
 import { khung, tai } from "./file.mjs";
 import { chia } from "./link-2-slash.mjs";
+import { theo } from "./pin-pen.mjs";
 const NGOI = chia("M16.4533 5.544L17.4133 4.584C18.0613 3.936 19.112 3.936 19.76 4.584L20.9333 5.7573C21.4893 6.3133 22.3427 6.392 22.9827 5.9933");
 const VO = "M16.9328 11.7247C16.8285 10.8719 16.5856 10.0631 16.224 9.32 16.936 8.6093 17.2893 8.2547 18.0013 7.5427 17.66 6.9627 17.144 6.2187 16.3853 5.4747 15.6933 4.796 15.008 4.3227 14.4587 4L12.6813 5.7773C11.6693 5.284 10.536 5 9.3347 5 5.0987 5 1.6667 8.432 1.6667 12.6667 1.6667 16.9013 5.0987 20.3333 9.3333 20.3333 9.9151 20.3333 10.4801 20.2664 11.024 20.1424";
 const NEN = "M16.384 5.4747C17.1427 6.2187 17.6587 6.9627 18 7.5427 17.7476 7.7951 17.5403 8.0026 17.346 8.1969 16.9924 8.5509 16.6823 8.8613 16.2227 9.32 16.6815 10.2611 16.9592 11.307 16.9959 12.415 17.0007 12.5609 16.8959 12.6927 16.75 12.6927 15.9023 12.6927 14.5824 13.1607 14.1373 14.486L13.8909 15.2256 13.1556 15.4707C12.069 15.8328 11.332 16.8503 11.332 18 11.332 18.5728 11.515 19.1128 11.8329 19.5552 12.1899 20.052 9.5559 20.3333 9.3333 20.3333 5.0987 20.3333 1.6667 16.9013 1.6667 12.6667 1.6667 8.432 5.0987 5 9.3333 5 10.5347 5 11.668 5.284 12.68 5.7773L14.4573 4C15.0067 4.3227 15.692 4.796 16.384 5.4747Z";
@@ -14,18 +15,23 @@ const DIEM = (() => {
   const D = [0]; P.forEach((p, i) => i && D.push(D[i - 1] + Math.hypot(p[0] - P[i - 1][0], p[1] - P[i - 1][1])));
   return (x) => { const s = Math.min(1, Math.max(0, x)) * D.at(-1), i = Math.max(1, D.findIndex((v) => v >= s)), k = (s - D[i - 1]) / (D[i] - D[i - 1] || 1); return P[i].map((v, j) => P[i - 1][j] + (v - P[i - 1][j]) * k); };
 })();
-/** Ngòi cháy ngắn lại (chay: phần đã cháy), tia lửa bám đúng đầu ngòi; s, r, op của tia viết như thường. */
-export const ngoiChay = (dur, chay, { op, ...k }) => {
-  const T = track("d", chay, dur);
-  return { ngoi: { o: "16.4533 5.544", up: "than", d: chay }, tia: { ...khung(dur, `${GOC[0]} ${GOC[1]}`, "than", (t) => { const [x, y] = DIEM(1 - tai(T, t)); return { tx: x - GOC[0], ty: y - GOC[1] }; }), ...k, op } };
+/** Ngòi cháy ngắn lại (chay: phần đã cháy). Tia lửa đi trước đầu ngòi hơn 1 đơn vị và xoay theo hướng ngòi, một cánh chỉ về ngòi nên không dính thành cục hay chừa kẽ trắng. s: cỡ tia; than: bộ phận thân, có thì tia tự nhỏ lại khi gần mép phải khung. */
+export const ngoiChay = (dur, chay, { op, s }, than) => {
+  const T = track("d", chay, dur), S = track("s", s, dur), M = than && theo(dur, than);
+  const tia = khung(dur, `${GOC[0]} ${GOC[1]}`, "than", (t) => {
+    const u = Math.min(1, 1.17 - tai(T, t)), [x, y] = DIEM(u), [a, b] = DIEM(u - 0.04), [c, d] = DIEM(u - 0.12);
+    const m = M && M(t), co = m ? Math.max(0.05, (23.75 - m([x, y])[0]) / 3.45 / m.s) : 9;
+    return { tx: x - GOC[0], ty: y - GOC[1], r: (Math.atan2(b - d, a - c) * 180) / Math.PI, s: Math.min(co, tai(S, t)) };
+  });
+  return { ngoi: { o: "16.4533 5.544", up: "than", d: chay }, tia: { ...tia, op } };
 };
 const lo = den("nho", NHO) + den("cham", CHAM), tia = (c) => mang("tia", TIA, c, AN);
-const DUR = 1000;
+const DUR = 1000, THAN = { o: "9.3333 12.6667", s: "150O .95, 400S 1.1, 480S .9, 500L .9, 610O 1, 780G .98, 900G 1", tx: "150O -.12, 400S .6, 480S .6, 610O 0, 790G -.2, 930G 0", ty: "150O .6, 400S .4, 480S 1.9, 500L 1.9, 610O -1.6, 645L -1.6, 800F .5, 920G 0", r: "150O 2, 400S 4, 480S 6, 500L 6, 610O -8, 645L -8, 810G 1.5, 920G 0" };
 export default {
   y: "Tia lửa bén vào đầu ngòi rồi cháy lùi về phía quả bom, bom căng phồng dần rồi nén rúm lại, tia lửa chớp tắt và đốm lớn nổ bung cạnh bom, hất bom giật ngả lùi lên phía trái rồi rơi về, ngòi mọc lại",
   spec: spec(DUR, {
-    than: { o: "9.3333 12.6667", s: "150O .95, 400S 1.1, 480S .9, 500L .9, 610O 1, 780G .98, 900G 1", tx: "150O -.12, 400S .6, 480S .6, 610O 0, 790G -.2, 930G 0", ty: "150O .6, 400S .4, 480S 1.9, 500L 1.9, 610O -1.6, 645L -1.6, 800F .5, 920G 0", r: "150O 2, 400S 4, 480S 6, 500L 6, 610O -8, 645L -8, 810G 1.5, 920G 0" },
-    ...ngoiChay(DUR, "70L 0, 450S .66, 640L .66, 890G 0", { op: "0L 0, 20L 0, 21L 1, 530L 1, 531L 0", s: "0L .22, 130L .22, 260S .72, 320S .58, 380S .68, 450S .5, 485O .85, 530F .1", r: "20L -30, 450S 60, 530S 100" }),
+    than: THAN,
+    ...ngoiChay(DUR, "40L 0, 430S .6, 640L .6, 890G 0", { op: "0L 0, 20L 0, 21L 1, 530L 1, 531L 0", s: "0L .22, 60L .22, 200S .66, 320S .52, 380S .62, 450S .48, 485O .55, 530F .1" }, THAN),
     lon: { o: "16.6667 18", deu: 90, s: "160O .8, 465G .5, 480L .5, 605S 1.22, 655L 1.22, 800G .94, 920G 1", r: "160L 0, 470G -28, 485L -28, 690S 95, 820G 89, 930G 90", tx: "486L 0, 605S 2.6, 660L 2.6, 830G 0", ty: "486L 0, 605S .3, 655L .3, 810G 0" },
     nho: { o: "9.8333 10.8333", up: "than", deu: 90, s: "400G .7, 510L .7, 640S 1.25, 690L 1.25, 830G .95, 940G 1", r: "400G -20, 500L -20, 710S 95, 840G 90" },
     cham: { o: "7 15.6667", up: "than", s: "420G .7, 545L .7, 680S 1.35, 720L 1.35, 860G .95, 950G 1" },

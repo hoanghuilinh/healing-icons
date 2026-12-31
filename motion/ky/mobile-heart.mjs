@@ -7,8 +7,8 @@ export default {
   y: "Tim trong màn hình bóp lại rồi đập bung một nhịp mạnh, điện thoại bị giật nghiêng rồi rung lắc qua lại nhỏ dần như vừa có thông báo, nằm yên",
   // Máy quay quanh tâm nên góc không ra khỏi khung dù nghiêng 14 độ. Rung nhỏ dần là việc của máy khi có thông báo, không phải nảy thừa.
   spec: spec(900, {
-    than: { o: "12 12", r: "150O 5, 185L 5, 295S -14, 400S 10, 500S -6, 595S 3, 700S -1, 800S 0" },
-    tim: { o: "12 12.4", up: "than", s: "140O .78, 165L .78, 265O 1.3, 325L 1.3, 480G .92, 640G 1.03, 780G 1" },
+    than: { o: "12 12", r: "150O 5, 185L 5, 295S -14, 400S 10, 500S -6, 595S 3, 720S 0" },
+    tim: { o: "12 12.4", up: "than", s: "140O .78, 165L .78, 265O 1.24, 325L 1.24, 480G .92, 640G 1.03, 780G 1" },
   }),
   ve: {
     outline: mang("tim", TIM, 2) + net("than", MAY) + net("than", TAI),

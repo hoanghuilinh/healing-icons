@@ -6,10 +6,10 @@ const GOD = "M1.8634 10C1.5791 9.357 1.605 8.6204 1.9273 8H22.0731C22.3949 8.619
 // Nếp cắt bên trái gồm hai đoạn gặp nhau ở gờ ngang: khi viên ngọc nghiêng, điểm gặp trượt theo gờ (xiên quanh đỉnh trên và mũi dưới), mặt giữa hẹp rồi rộng như ngọc xoay mặt.
 const ngoai = `<path data-part="than" fill="#000" fill-rule="evenodd" d="M-54-54h132v132h-132zM-10 3.332H34V10L22.2 10L13.8761 21.0671C12.9722 22.2669 11.1952 22.3096 10.2283 21.1961L10.0961 21.0301L1.8 10H-10Z"/>`;
 const DO = 180 / Math.PI, doi = (s, f) => s.split(",").map((x) => x.replace(/(-?[\d.]+)\s*$/, (v) => +f(+v).toFixed(4))).join(", ");
-/** Nếp cắt trái trượt x đơn vị dọc gờ (dương là sang phải); mặt khoét ở Fill đi theo. */
-export const matCat = (x) => ({
+/** Nếp cắt trái trượt x đơn vị dọc gờ (dương là sang phải); mặt khoét ở Fill đi theo ít hơn (hệ số fill), để lỗ trên không giãn quá 1,3 thành nắp hộp. */
+export const matCat = (x, fill = 0.45) => ({
   n1: { o: "10.5067 4.3333", up: "than", k: doi(x, (v) => Math.atan(v / 4.6667) * DO) }, n2: { o: "11.6867 20.964", up: "than", k: doi(x, (v) => -Math.atan(v / 11.964) * DO) },
-  giua: { o: "14.5773 10", up: "than", sx: doi(x, (v) => 1 - v / 5.1573), k: doi(x, (v) => -Math.atan((2.5786 * v) / 5.1573 / 8.54) * DO) }, trai: { o: "4.5533 8", up: "than", sx: doi(x, (v) => 1 + v / 2.9147) },
+  giua: { o: "14.5773 10", up: "than", sx: doi(x, (v) => 1 - (fill * v) / 5.1573), k: doi(x, (v) => -Math.atan((2.5786 * fill * v) / 5.1573 / 8.54) * DO) }, trai: { o: "4.5533 8", up: "than", sx: doi(x, (v) => 1 + (fill * v) / 2.9147) },
 });
 const nep = net("n1", "M10.5067 4.3333L8.076 9") + net("n2", "M8.076 9L11.6867 20.964") + net("than", PHAI);
 export default {

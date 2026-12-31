@@ -14,17 +14,17 @@ export const tungXu = (dur, bay, quay, [than, dau]) => {
   return spec(dur, {
     xu: xu((w) => w / 5), ho: xu((w) => (w + 1.1) / 6.1), long: xu((w) => khep((w - 2.5) / 2.5, 0.14)), so: xu((w, c) => khep((c - 0.3) / 0.7, 0.28)),
     than1: { o: "5.2 17.4", ...than }, dau1: { o: "7 7", up: "than1", ...dau }, than2: { o: "18.8 17.4", ...lat(than) }, dau2: { o: "17 7", up: "than2", ...lat(dau) },
-  });
+  }, { tron: true });
 };
 const SO = "M12 17.3333V19.3333", soDen = `<path data-part="so" d="${SO}" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round"/>`;
 const xuNet = (c) => khoet(den("long", tron(12, O, 3)), mang("xu", tron(12, O, 5), c)) + net("so", SO, c), nguoi = net("dau1", D1) + net("than1", TRAI) + net("than2", PHAI) + net("dau2", D2);
 // Bản tô: vai hai người luôn chừa một vành 1,1 quanh đồng xu đang bay, hẹp hơn khe lúc nghỉ.
 const HO = den("ho", tron(12, O, 6.1));
 export default {
-  y: "Đồng xu lún xuống rồi dựng cạnh bắn vụt lên giữa hai người, hai người ngả ra nhường chỗ ngước nhìn, xu rơi dựng cạnh xuống đất rồi ngả phẳng sang mặt kia, hai người giật nảy, chúi vào xem",
-  spec: tungXu(920, "110O .5, 165L .5, 370O -6.4, 410L -6.4, 550F .2, 590O -.4, 640F 0", "105L 0, 235S 80, 390S 102, 540S 88, 670S 180", [
-    { r: "90L 0, 150G 1.5, 300O -9, 450L -9, 660G 2, 740L 2, 890G 0", tx: "90L 0, 150G -.2, 300O 0, 450L 0, 660G -.25, 740L -.25, 890G 0", sy: "555L 1, 615O .95, 760G 1" },
-    { tx: "160L 0, 310O -.4, 450L -.4, 670G .15, 750L .15, 890G 0", ty: "555L 0, 630O .3, 760G 0" }]),
+  y: "Đồng xu lún xuống rồi bật lên giữa hai người, lật một mặt trên đường bay và mở tròn mặt ở đỉnh, hai người ngả hẳn ra nhường chỗ, xu vừa rơi vừa lật nốt rồi nằm phẳng, hai người giật nảy, chúi vào xem",
+  spec: tungXu(920, "100O .5, 145L .5, 345O -4.7, 400L -4.7, 530F .2, 570O -.4, 620F 0", "110L 0, 320S 180, 410L 180, 620S 360", [
+    { r: "80L 0, 130G 1.5, 280O -24, 430L -24, 630G 2, 720L 2, 890G 0", tx: "80L 0, 130G -.2, 280O .3, 430L .3, 630G -.25, 720L -.25, 890G 0", sx: "80L 1, 280O .92, 430L .92, 630G 1", sy: "535L 1, 595O .95, 740G 1" },
+    { tx: "130L 0, 280O 2.4, 430L 2.4, 640G .15, 730L .15, 890G 0", ty: "535L 0, 610O .3, 740G 0" }]),
   ve: {
     outline: nguoi + xuNet(2),
     "outline-duo": mang("xu", tron(12, O, 4), 2, 'opacity=".3"') + nguoi + xuNet(1),

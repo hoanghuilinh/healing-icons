@@ -41,7 +41,7 @@ const DAYD = "M16.8243 15.4909L13 12.5111V9C13 8.4479 12.5521 8 12 8S11 8.4479 1
 const DUR = 900;
 export default {
   y: "Ba chấm bị ba dây rút dồn sát vào nút, rồi nút bật nhả lần lượt chấm trên, chấm phải, chấm trái văng ra hết dây, nút giật ngược mỗi lần nhả, dây kéo chấm về chỗ",
-  spec: spec(DUR, donBat(DUR, { vao: 2.6, ra: 1.2, T: [265, 345, 425], het: 850, nut: 0.75 }), { tron: true }),
+  spec: spec(DUR, donBat(DUR, { vao: 2.2, ra: 1.2, T: [265, 345, 425], het: 850, nut: 0.75 }), { tron: true }),
   ve: {
     outline: veDays(2) + cham((n, i) => net(n, tron(TAM[i], 3))),
     "outline-duo": mo(0.3, cham((n, i) => mang(n, tron(TAM[i], 3), 2))) + veDays(1) + cham((n, i) => net(n, tron(TAM[i], 3))),

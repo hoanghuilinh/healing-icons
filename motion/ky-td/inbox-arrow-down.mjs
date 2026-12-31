@@ -1,12 +1,12 @@
 import { spec } from "./_td.mjs";
 import goc, { khayHop } from "../ky/inbox-arrow-down.mjs";
 export default {
-  y: "Mũi tên nhấc cao hẳn khỏi hộp, hai vách khay xoè rộng đón, rồi mũi tên rơi thẳng xuống đáy khay, miệng khay võng trĩu như tấm lưới kéo hai vách chụm sát, cả khay lún bẹp; miệng bật ngược lên tung mũi tên nẩy một nhịp rồi nằm yên",
+  y: "Cả hộp khuỵu xuống rồi nhún bật khỏi chỗ, tung mũi tên lên cao, miệng khay nhướn theo và hai vách xoè rộng đón; hộp rơi xuống trước, mũi tên lao theo cắm vào khay làm miệng võng, hai vách chụm lại, cả khay lún bẹp; miệng bật ngược lên hất mũi tên nẩy một nhịp rồi nằm yên",
   spec: spec(1000, {
-    ten: { o: "12 11", ty: "190S -6.5, 235L -6.5, 375F 1.3, 465O 4.6, 505L 4.6, 650O -2, 675L -2, 800F .4, 920G 0", sx: "150S .86, 260L .86, 370F .96, 465O 1.04, 640G .97, 800G 1", sy: "190O .92, 235L .92, 365F 1.14, 465O .84, 505L .84, 640O 1.06, 800G .96, 920G 1" },
+    ten: { o: "12 11", ty: "90S 1, 225O -5.6, 265L -5.6, 385F 1, 465O 4.2, 505L 4.2, 650O -1.9, 675L -1.9, 800F .4, 920G 0", sx: "90S 1, 215O .88, 265L .88, 375F .96, 465O 1.04, 640G .97, 800G 1", sy: "90S .92, 215O 1.04, 265L 1, 375F 1.12, 465O .86, 505L .86, 640O 1.06, 800G .96, 920G 1" },
     ...khayHop({
-      khay: { ty: "190O -.6, 330L -.6, 355F 0, 450O 2, 505L 2, 640O -1, 780F .3, 900G 0", sy: "355L 1, 450O .88, 505L .88, 640O 1.05, 780F .97, 900G 1", sx: "365L 1, 465O 1.05, 505L 1.05, 640O .98, 780F 1.01, 900G 1" }, mieng: "190O -.6, 365L -.6, 465O 2.6, 505L 2.6, 620O -1.6, 770G .6, 910G 0",
-      vach: "130O -10, 360L -10, 475O 7, 510L 7, 640O -8, 785L -8, 900S 0",
+      khay: { ty: "90S .5, 220O -3, 260L -3, 375F .3, 460O 1.8, 505L 1.8, 640O -1, 780F .3, 900G 0", sy: "90S .88, 210O 1.07, 260L 1.05, 375F 1, 460O .86, 505L .86, 640O 1.06, 780F .97, 900G 1", sx: "90S 1.04, 210O .97, 365L .98, 465O 1.06, 505L 1.06, 640O .98, 780F 1.01, 900G 1" }, mieng: "90S .3, 225O -.9, 365L -.9, 465O 1.7, 505L 1.7, 620O -1.4, 770G .5, 910G 0",
+      vach: "90S -3, 215O -10, 385L -10, 480O 6, 510L 6, 640O -8, 785L -8, 900S 0",
     }),
   }, { tron: true }),
   ve: goc.ve,

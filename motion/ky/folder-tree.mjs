@@ -16,7 +16,7 @@ export const cayBia = (dur, { nhanh1, nhanh2, to1, to2, cay: c = {} }) => {
 const nhanh = (c) => net("goc", G1, c) + net("goc", G2, c) + net("n1", chia(N1), c, AN) + net("n2", chia(N2), c, AN);
 const DUR = 900;
 export default {
-  y: "Hai nhánh rụt về thân cây, hai tấm bìa xẹp xuống theo, rồi nhánh trên mọc ra thọc vào mép làm bìa thứ nhất bật hé lên quanh góc đáy phải như cái nắp và sập xuống, nhánh dưới chạy tới bật nắp bìa thứ hai",
+  y: "Hai nhánh rụt về thân cây, hai tấm bìa xẹp xuống theo, rồi nhánh trên mọc ra thọc vào mép hích bìa thứ nhất nghiêng lên quanh góc đáy phải rồi sập xuống, nhánh dưới chạy tới hích nghiêng bìa thứ hai",
   spec: spec(DUR, {
     ...cayBia(DUR, {
       nhanh1: "170S -2, 205L -2, 325F 0, 385O 1.8, 430L 1.8, 580G -.25, 700G 0", nhanh2: "190S -2, 290L -2, 440F 0, 500O 1.8, 545L 1.8, 695G -.25, 810G 0",

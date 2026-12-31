@@ -2,7 +2,7 @@ import { spec } from "./_td.mjs";
 import goc, { cayBia } from "../ky/folder-tree.mjs";
 const DUR = 1040;
 export default {
-  y: "Cả cây lún xuống, hai nhánh rụt về, hai tấm bìa xẹp lép, rồi thân cây vươn lên bắn nhánh trên ra, nắp bìa thứ nhất bật tung khỏi chỗ, chưa kịp sập thì nhánh dưới đã bật nắp bìa thứ hai, mỗi nắp rơi xuống bẹp ra rồi phồng lại",
+  y: "Cả cây lún xuống, hai nhánh rụt về, hai tấm bìa xẹp lép, rồi thân cây vươn lên bắn nhánh trên ra, bìa thứ nhất bị hích nghiêng hẳn quanh góc đáy phải, chưa kịp sập thì nhánh dưới đã hích tới bìa thứ hai, mỗi bìa sập xuống bẹp ra rồi phồng lại",
   spec: spec(DUR, {
     ...cayBia(DUR, {
       cay: { ty: "190S 1.4, 230L 1.4, 370F -1.2, 480G -1, 580S .5, 740G 0" },

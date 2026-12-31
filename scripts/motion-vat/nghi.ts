@@ -4,11 +4,13 @@
 // node --experimental-strip-types --no-warnings scripts/motion-vat/nghi.ts <tên,tên | tat-ca> [--tu-do] [--goc <thư mục repo khác>]
 import { readFileSync, readdirSync } from "node:fs";
 import http from "node:http";
-import { createRequire, stripTypeScriptTypes } from "node:module";
+import nodeModule, { createRequire } from "node:module";
 import path from "node:path";
 import sharp from "sharp";
 import { normalizeSvg } from "../lib/svg-normalize.ts";
 
+// Kiểu của @types/node trong repo chưa có hàm này.
+const { stripTypeScriptTypes } = nodeModule as unknown as { stripTypeScriptTypes: (s: string) => string };
 const { chromium } = createRequire(import.meta.url)("playwright");
 const a = process.argv.slice(2), TD = a.includes("--tu-do"), ROOT = a.includes("--goc") ? a[a.indexOf("--goc") + 1] : path.resolve(import.meta.dirname, "../..");
 const DIR = path.join(ROOT, TD ? "motion/ky-td" : "motion/ky"), STYLES = ["outline", "outline-duo", "fill", "fill-duo"], PX = 360, O = 372;

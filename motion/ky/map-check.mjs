@@ -65,17 +65,18 @@ const D = [M0 + "V18.6L9.9 18.65V4L8.2513 2.85Z", "M15.7573 5.2803V5.4L17.2 6.4V
  * khuyet: góc khuyết của hình gốc ở outline-duo, khuyetT ở hai bản tô (khuyetD nếu fill-duo khác fill): đường khép kín bao trọn góc dưới phải ra ngoài khung, đi theo từng tấm giấy.
  * rutDay: đặt true khi spec có rut.day, để nền outline-duo rút theo đầu nét ở đáy.
  * rutT: đặt true khi dấu nhọn (mũi tên) nhấc lên để lại mẩu giấy nhọn ở mép phải hai bản tô.
+ * choTrai: đặt true khi khoảng hở của dấu lấn sang trái quá x = 9,9, để nó khoét cả lưỡi tấm trái (map-link).
  * nep: tung độ viền góc khuyết ở nếp gấp phải (x = 15,667).
  * ho: khoảng hở đi theo dấu (mặt nạ của dấu, nhỏ hơn góc khuyết khoảng 0,6), hoT cho hai bản tô; dau(màu, style): hình dấu.
  * Tên bộ phận đã dùng, dấu đừng đặt trùng: yen, giay và mọi tên bắt đầu bằng b (bc, bl, br: góc và nếp; bt, bd: mép trên, dưới; bh: đầu nét hở; bm: tấm; bk, bj: khoảng rút). */
-export const veBanDo = ({ phai, day, nep, khuyet, khuyetT = khuyet, khuyetD = khuyetT, ho, hoT = ho, rutDay = false, rutT = false }, dau) => {
+export const veBanDo = ({ phai, day, nep, khuyet, khuyetT = khuyet, khuyetD = khuyetT, ho, hoT = ho, rutDay = false, rutT = false, choTrai = false }, dau) => {
   const n = (p, d) => net(p, d, 1, AN), rut = (len, p = "bk") => den(p, `M30 ${r4(phai + len)}H21.2L18 ${r4(phai + len + 2.6)}V30H30Z`), bkT = rutT ? rut(1.62, "bkt") : "", q = (a) => a.map(r4).join(" ");
   // Lúc nghỉ là một nét liền như hình gốc; lúc động là các đoạn nối đầu tròn.
   const B = q(cuoiDay(day)), bj = rutDay ? den("bj", `M${r4(day + 1.02)} 40V${r4(cuoiDay(day)[1] - 0.3)}L${day + 3} ${r4(cuoiDay(day)[1] - 3.9)}H30V40Z`) : "";
   const vien = net("yen", `M21.6667 ${phai}V${CP}C21.6667 5.8093 20.8773 5.1761 ${q(T3)}L${q(T2[1])}C15.7987 6.304 15.54 6.2881 ${q(T2[0])}L${q(T1[1])}C8.46 3.7132 8.2013 3.696 ${q(T1[0])}L${q(T0)}C2.7667 4.9053 2.3333 5.4467 2.3333 6.0707V17.3373C2.3333 18.1908 3.1227 18.824 ${q(D0)}L${q(D1[0])}C8.2013 17.6961 8.46 17.712 ${q(D1[1])}L${B}`) + n("bc0", `M${q(D0)}C3.1227 18.824 2.3333 18.1908 2.3333 17.3373V6.0707C2.3333 5.4467 2.7667 4.9053 ${q(T0)}`) + n("bt0", `M${q(T0)}L${q(T1[0])}`) + n("bl1", `M${q(T1[0])}C8.0786 3.7237 8.2065 3.7141 8.3333 3.7227`) + n("br1", `M8.3333 3.7227C8.4575 3.7312 8.5806 3.7571 ${q(T1[1])}`) + n("bt1", `M${q(T1[1])}L${q(T2[0])}`) + n("bl2", `M${q(T2[0])}C15.4194 6.2442 15.5425 6.2698 15.6667 6.2781`) + n("br2", `M15.6667 6.2781C15.7935 6.2865 15.9214 6.2769 ${q(T2[1])}`) + n("bt2", `M${q(T2[1])}L${q(T3)}`) + n("bc3", `M${q(T3)}C20.8773 5.1761 21.6667 5.8093 21.6667 ${CP}`) + n("bh", `M21.6667 ${CP}V${phai}`)
     + n("bd0", `M${q(D0)}L${q(D1[0])}`) + n("bl1", `M${q(D1[0])}C8.0786 17.7232 8.2065 17.7136 8.3333 17.722`) + n("br1", `M8.3333 17.722C8.4575 17.7303 8.5806 17.7559 ${q(D1[1])}`) + n("bd1", `M${q(D1[1])}L${B}`);
   // Mỗi tấm mang góc khuyết của chính nó, nên lúc gập mép khuyết vẫn liền qua nếp.
-  const lop = (P, c, k, h, id, cac = [0, 1, 2]) => cac.map((i) => (i ? khoet(den("bm" + i, k) + h, mang("bm" + i, P[i].replace("{A}", r4(nep - 1)).replace("{B}", r4(nep - 0.1)), c), id + i) : mang("bm0", P[0], c))).join("");
+  const lop = (P, c, k, h, id, cac = [0, 1, 2]) => cac.map((i) => (i ? khoet(den("bm" + i, k) + h, mang("bm" + i, P[i].replace("{A}", r4(nep - 1)).replace("{B}", r4(nep - 0.1)), c), id + i) : choTrai ? khoet(h, mang("bm0", P[0], c), id + 0) : mang("bm0", P[0], c))).join("");
   return {
     outline: vien + dau(2, "outline"),
     "outline-duo": mo(0.3, lop(N, 2, khuyet, ho + rut(0.95) + bj, "n")) + vien + dau(1, "outline-duo"),

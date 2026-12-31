@@ -130,3 +130,6 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Chi tiết chạm vạch: xem cả thân nghiêng và dạt trước khi hạ góc của riêng chi tiết đó (`bug-slash`).
 - Đuôi, vòi cụp quá khoảng 40 độ thì còn mẩu cụt (`dog-slash`).
 - **Luật 31/12/2026 (Linh chốt, phiên A báo): bản tự do ra ngoài tối đa 4,0 đơn vị mỗi phía, nhắm 3,5.** Đã hạ: `database-search` 5,7 còn 3,8, `database-pen` 4,3 còn 3,8, `window-link` 4,7 còn 3,7, `balloon-heart` 4,3 còn 3,4, `dog-slash` 5,0 còn 3,8.
+- Lỗ khoét trong bản tô trượt theo phối cảnh: giãn quá khoảng 1,3 lần là đổi hẳn hình (viên ngọc thành cái hộp), dù nét ở bản viền trượt nhiều hơn vẫn ổn (`gem-sparkle`).
+- Các bậc cao thấp cùng lún: giữ chênh lệch từ 1 đơn vị trở lên ở mọi lúc, không thì nhập khối (`ranking-star`).
+- Tia lửa cháy theo ngòi: cho đi trước đầu ngòi khoảng 1,3 đơn vị, nằm ngay trên đầu ngòi là dính cục ở một màu (`bomb-sparkle`).

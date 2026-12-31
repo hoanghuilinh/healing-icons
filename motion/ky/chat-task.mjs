@@ -17,11 +17,11 @@ export const conTro = (dur, { nhay, tach, keo, xa, phai = 0, ha = 0, up = "bong"
   };
 };
 export default {
-  y: "Con trỏ nháy hai nhịp trong lúc dấu nhắc lùi lại, rồi dấu nhắc giật lên một dòng, con trỏ quét dài ra thành cả dòng lệnh dưới chân nó, bong bóng chúi về trước theo cú giật, dòng thu về và dấu nhắc rơi lại chỗ cũ",
-  spec: spec(920, {
-    bong: { o: "12 12", r: "300L 0, 435O 8, 545G 7, 700G -2.5, 810G .6, 900G 0", tx: "300L 0, 435O .9, 545G .9, 700G -.2, 810G 0" },
-    nhac: { o: "9.3333 12.3333", up: "bong", tx: "60G 0, 270S -1, 300L -1, 440O 1.5, 545G 1.5, 690G -.2, 830G 0", ty: "300L 0, 440O -2.7, 545G -2.7, 690F .5, 830G 0" },
-    ...conTro(920, { nhay: [[50, 120], [190, 260]], tach: 280, keo: [[325, "L", 0], [490, "O", 1], [550, "G", 1], [710, "G", -0.04], [840, "G", 0]], xa: 5.5, phai: 0.3, ha: 0.75 }),
+  y: "Con trỏ nháy hai nhịp trong lúc dấu nhắc lùi lại, rồi dấu nhắc giật lên một dòng, con trỏ dài gấp đôi thành dòng lệnh vừa gõ, bong bóng chúi về trước theo cú giật, dòng thu về và dấu nhắc rơi lại chỗ cũ",
+  spec: spec(840, {
+    bong: { o: "12 12", r: "205L 0, 340O 8, 470G 7, 625G -2.5, 735G .6, 820G 0", tx: "205L 0, 340O .9, 470G .9, 625G -.2, 735G 0" },
+    nhac: { o: "9.3333 12.3333", up: "bong", tx: "180S -1, 205L -1, 345O .4, 470G .4, 615G -.2, 755G 0", ty: "205L 0, 345O -2.3, 470G -2.3, 615F .5, 755G 0" },
+    ...conTro(840, { nhay: [[15, 70], [125, 180]], tach: 200, keo: [[230, "L", 0], [395, "O", 1], [475, "G", 1], [635, "G", -0.04], [765, "G", 0]], xa: 2.7, phai: 0.7, ha: 0.4 }),
   }, { tron: true }),
   ve: {
     outline: veNhac(2) + net("bong", BONG),

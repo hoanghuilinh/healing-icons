@@ -116,3 +116,4 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Hai mảng của một vật dạt ngang lệch nhau trên 20 ms thì thành vật trông xiên: 5 đến 7 ms là đủ mềm.
 - Bản tô: đừng để lỗ đi theo dấu và lỗ giữ chỗ cũ chồng nhau (gai, mép răng sò, mảng trống khi dấu đi xa). Vẽ mảng đủ rồi để một lỗ của dấu tự cắt, hoặc kéo dài lỗ dưới dấu (`design-file-download`, `database-search`, `database-pen`).
 - Kính lúp: cán lệch dáng nghỉ không quá 15 độ, đứng thẳng là đọc ra ghim bản đồ (`database-search`).
+- Mắt xích lúc dồn: khe hai nửa từ 0,8 trở lên, đo từ 60 ms đầu; hẹp hơn thì một màu thành cục ở 24 px (`window-link`).

@@ -162,3 +162,5 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Vật rơi vào hộp: hộp và vật cùng nhảy thì đọc ra hộp nhảy; hộp phải xuống trước vật thấy rõ, khe vẫn giữ dưới 4 (`inbox-arrow-down`).
 - Đóng dấu: dấu phải to nhất lúc nhấc, bẹp lúc chạm, giấy khựng cùng lúc; to nhất sau cú đóng thì chỉ thấy giấy lắc (`license`).
 - Mốc bật tắt `op` đặt đúng lưới 60 khung mỗi giây, không thì nét mờ một khung; hai bộ nét thay nhau giữa lượt phải lấy mẫu cùng lưới, không thì hình đôi (`arrow-dashed-rotate-anticlockwise`).
+- Xung chạy dọc mũi tên: đừng ngắt thân, icon trông như gãy đôi; kể bằng góc võng và nhánh quất (`arrow-corner-up-right`).
+- Hai mũi cụp vào nhau: khe từ 1,5 trở lên, dưới mức đó ở 16 px hai ngạnh dính thành tam giác (`arrow-corner-*`).

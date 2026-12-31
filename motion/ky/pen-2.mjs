@@ -8,14 +8,14 @@ const KHOID = "M15.2129 3.7893 4.8009 14.2013C3.6502 15.3533 2.9329 18.7427 2.67
 const MANHF = "M13.35 6.3L15.379 6.464L17.535 8.62L17.7 10.65L15.5 12.85L11.15 8.5Z", MANHD = "M14.0627 5.896L18.0808 9.9606L15.4 12.6L11.4 8.6Z";
 // Gốc xoay là giữa chiều dài bút, nên lật nửa vòng thì đầu tẩy tới đúng chỗ của ngòi.
 export const GIUA = "11.58 12.42";
-const DUR = 1000;
+const DUR = 1050;
 /** Dời dọc thân bút: f nhân dãy mốc cho trục ngang và trục dọc. */
 export const doc2 = (s) => ({ tx: s, ty: s.split(",").map((m) => { const [a, b] = m.trim().split(" "); return `${a} ${-b}`; }).join(", ") });
 export default {
   y: "Bút lật nửa vòng cho đầu tẩy chúc xuống nện một cái, khớp kim loại xô dồn về phía tẩy, rồi lật nốt nửa vòng cho ngòi chấm xuống đúng chỗ cũ",
   spec: spec(DUR, {
-    but: { o: GIUA, deu: 360, r: `105S -8, ${lon(105, -8, 318, 183)}, 365O 180, 405L 180, ${lon(405, 180, 618, 363)}, 725G 359, 830G 360`, s: "110S .98, 160L .95, 270L .95, 330G 1, 405L 1, 450L .95, 560L .95, 620G 1", ...doc2("110S .5, 295L .7, 350F -.8, 395L -.8, 500S .5, 580L .6, 640F -.6, 760G .15, 880G 0") },
-    khop: { o: GIUA, up: "but", ...doc2("312L 0, 368F 1.05, 410L 1.05, 540O -.2, 640L -.2, 690O -.7, 820G 0") },
+    but: { o: GIUA, deu: 360, r: `105S -8, ${lon(105, -8, 318, 183)}, 365O 180, 455L 180, ${lon(455, 180, 668, 363)}, 775G 359, 880G 360`, s: "110S .98, 160L .95, 270L .95, 330G 1, 455L 1, 500L .95, 610L .95, 670G 1", ...doc2("110S .5, 295L .7, 350F -1.1, 440L -1.1, 550S .5, 630L .6, 690F -.6, 810G .15, 930G 0") },
+    khop: { o: GIUA, up: "but", ...doc2("312L 0, 368F .8, 455L .8, 590O -.2, 690L -.2, 740O -.7, 870G 0") },
   }, { tron: true }),
   ve: {
     outline: net("khop", VACH, 2) + net("but", VIEN),

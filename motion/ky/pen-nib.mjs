@@ -17,26 +17,29 @@ export const tachNgoi = (dur, { muc, tach, lo, het, root, de }) => {
     root: { o: "12 21.6667", ...root }, yen: { o: "12 12", op: op.yen }, de: { o: "12 21.6667", ...de }, lo: { o: "12 12.6667", s: lo },
     t: { o: "7.968 19.6667", r: am, op: op.dong }, p: { o: "16.0333 19.6667", r: tach, op: op.dong },
     kt: { o: "12 12", up: "t", d: `0L ${k0}, ${dk}` }, kp: { o: "12 12", up: "p", d: `0L ${k0}, ${dk}` }, ranh: { o: "12 12", d: `0L ${((1 - LR / TR) / 1.01).toFixed(4)}, ${dr}` }, lien: { o: "12 12", op: `0L 0, 1L 1, ${het}L 1, ${het + 1}L 0` }, va: { o: "12 12", op: op.dong },
+    chom: { o: "12 12", ty: `0L .5, 20L .5, 95G 0, ${het - 45}L 0, ${het}G .5`, op: `0L 0, 1L 1, ${het}L 1, ${het + 1}L 0` },
   };
 };
-const VA = "M10.1 13.2H13.9L15.6 14.8L16.8 20.5H7.2L8.4 14.8Z";
+const VA = "M9.4 13H14.6L15.6 14.8L16.8 20.5H7.2L8.4 14.8Z";
 const khe = net("yen", KHE) + net("kt", KHE + DU, 1, AN) + net("kp", KHE + DU, 1, AN);
 // Bản đặc: khe là khoảng trống. Lúc mực rút về lỗ, cả ngòi là một khối liền (lien) và khe là một rãnh khoét ngắn dần; mực ra tới đầu ngòi thì đổi sang hai cánh rời.
 const RANH = "M12 12.6667V-.5";
-const dac = (yen, lien, t, p, c) => mang("yen", yen, c) + khoet(den("lo", LO), khoet(netDen("ranh", RANH + DU2), mang("lien", lien, c, AN), "r") + mang("va", VA, c, AN) + mang("t", t, c, AN) + mang("p", p, c, AN), "f");
+const dac = (yen, lien, t, p, c, chom = "") => mang("yen", yen, c) + khoet(den("lo", LO), khoet(netDen("ranh", RANH + DU2), mang("lien", lien, c, AN) + chom, "r") + mang("va", VA, c, AN) + mang("t", t, c, AN) + mang("p", p, c, AN), "f");
 const LF = `M12 1.4C11.64 1.4 11.3 1.4587 11 1.6187${FT.slice(10, FT.indexOf("H"))}H16.9801L19.9294 13.5947C20.2654 12.8627 20.1974 11.992 19.7507 11.3227L13.664 2.2027C13.4933 1.9467 13.26 1.7574 13 1.6187C12.7 1.4587 12.36 1.4 12 1.4Z`;
 const LD = "M12 1.75C11.3 1.75 10.68 1.69 10.3362 2.2035L4.2496 11.3235C3.7992 11.9981 3.732 12.8568 4.0698 13.5931L7.0597 20.0849H16.9416L19.9311 13.5928C20.2699 12.8569 20.2019 11.9962 19.7516 11.322L13.6636 2.2034C13.32 1.69 12.7 1.75 12 1.75Z";
+// Chỏm tròn của ngòi Fill Duo: khe còn đủ thì nằm chìm trong ngòi (hai mép khe gốc bo tròn), mực rút đi thì nhô lên cho đầu ngòi liền và tròn.
+const CHOM = "M12 1.4C11.32 1.4 10.7 1.65 10.3362 2.2035L9.6 3.3H14.4L13.6636 2.2034C13.3 1.65 12.68 1.4 12 1.4Z";
 const DUR = 900;
 export default {
   y: "Ngòi lún xuống đế, mực trong khe rút về tụ to ở lỗ, rồi ngòi ấn vọt lên, mực chạy ngược ra đầu ngòi tách hai cánh choãi rộng, rồi hai cánh sập khép bóp lỗ xẹp lại vì đã nhả mực",
   spec: spec(DUR, tachNgoi(DUR, {
-    muc: "170S .92, 205L .92, 285G 0", het: 279, tach: "279L 0, 390O 9, 445L 9, 560F 0", lo: "170S 1.32, 205L 1.32, 385G 1.12, 445L 1.12, 570F .82, 690O 1.1, 800G 1",
+    muc: "170S .92, 205L .92, 285G 0", het: 279, tach: "279L 0, 390O 9, 445L 9, 560F 0", lo: "170S 1.32, 205L 1.32, 330G .95, 390L 1, 445L 1, 535F .8, 565L .8, 690O 1.1, 800G 1",
     root: { ty: "170S .9, 205L .9, 370O -.6, 440L -.55, 560F .6, 700G -.15, 840G 0" }, de: { ty: "205L 0, 370O .5, 440L .5, 560F 0", sx: "170S 1.03, 205L 1.03, 370O .94, 440L .94, 560F 1.05, 700G 1" },
   }), { tron: true }),
   ve: {
     outline: net("yen", KHE, 2) + net("kt", KHE + DU, 2, AN) + net("kp", KHE + DU, 2, AN) + net("yen", VIEN) + net("t", CT, 1, AN) + net("p", CP, 1, AN) + net("de", DE) + mang("lo", LO, 2),
     "outline-duo": mo(0.3, mang("yen", VIEN, 2) + mang("va", "M10.4 12.7H13.6L15.4 14.8L15.8 19.6667H8.2L8.6 14.8Z", 2, AN) + mang("t", CT + "H12.15V19.6667Z", 2, AN) + mang("p", CP + "H11.85V19.6667Z", 2, AN)) + khe + net("yen", VIEN) + net("t", CT, 1, AN) + net("p", CP, 1, AN) + net("de", DE) + mang("lo", LO),
     fill: dac(KHOI, LF, FT, FP, 1) + mang("de", DEF, 2),
-    "fill-duo": mo(0.4, dac(KHOID, LD, DT, DP, 2)) + mang("de", DED),
+    "fill-duo": mo(0.4, dac(KHOID, LD, DT, DP, 2, mang("chom", CHOM, 2, AN))) + mang("de", DED),
   },
 };

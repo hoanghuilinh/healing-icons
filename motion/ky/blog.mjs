@@ -31,13 +31,13 @@ const lo = chu((n, d) => netDen(n.replace("m", "l"), d, 2, AN)), khe = `<path da
 export default {
   y: "Bút nhấc lên chúi ngòi vào trang, các dòng cũ trôi lên một nấc như bảng tin, bút kéo ra một dòng mới ở dưới cùng rồi về chỗ, dòng ngắn cũ dài thêm cho trọn bài",
   spec: vietBai({
-    troi: "85L 0, 330S -5, 560L -5, 760G -3.9, 880G -4",
+    troi: "85L 0, 330S -5, 510L -5, 680G -3.9, 800G -4",
     dau: { ty: "50L 0, 215S -1.6", d: "50L 0, 185S .95", sy: "150L 1, 215S .2", op: "0L 0, 1L 1, 215L 1, 216L 0" },
-    rut: "10L 0, 240S .1, 590L .1, 800G 0",
-    T0: 325, muc: [["326L", 7.6667], ["560S", 9], ["600L", 9.1], ["770G", 11.1], ["860G", 11]],
-    gian: `0L ${NGAN}, 630L ${NGAN}, 790O 0`,
-    but: { tx: "70O .3, 310S -3.2, 330L -3.2, 565S -1.4, 590L -1.35, 770G .1, 880G 0", ty: "70O .2, 310S -5.2, 565L -5.2, 780G .2, 880G 0", r: "70O -4, 310S 24, 330L 24, 565S 6, 780G -3, 880G 0" },
-    trang: { r: "60L 0, 320S -1.5, 565S 1, 780G 0" },
+    rut: "10L 0, 240S .1, 520L .1, 720G 0",
+    T0: 325, muc: [["326L", 7.6667], ["520S", 9], ["600L", 10.4], ["685G", 11.1], ["800G", 11]],
+    gian: `0L ${NGAN}, 570L ${NGAN}, 710O 0`,
+    but: { tx: "70O .3, 310S -3.2, 330L -3.2, 520S -1.5, 685G .1, 800G 0", ty: "70O .2, 310S -5.2, 510L -5.2, 685G .2, 800G 0", r: "70O -4, 310S 24, 330L 24, 520S 6, 690G -3, 810G 0" },
+    trang: { r: "60L 0, 320S -1.5, 520S 1, 700G 0" },
   }),
   ve: {
     outline: net("yen", KHUNG) + net("vien", chia(KHUNG), 1, AN) + net3 + net("but", BUT, 2),

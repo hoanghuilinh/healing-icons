@@ -53,6 +53,10 @@
 - **8/12, khung ngắm:** giãn rồi bóp hai lần đọc thành phập phồng. Một cú sập duy nhất, lúc người đã đứng yên.
 - **8/12, người sau dạt ra:** chỗ vốn bị che lộ ra thành khuyết. Dạt ít, nghiêng ít, để người trước bước mạnh hơn.
 
+- **8/19, nhảy rồi rơi:** đầu và thân phải chạm đất gần cùng lúc (trễ dưới 10 ms); đầu còn lơ lửng khi thân đã đứng thì trông như lìa cổ. Đo khe đầu với thân cả lúc rơi, không chỉ lúc bật.
+- **8/19, co giãn chồng:** cỡ cha nhân cỡ con mới là cỡ nhìn thấy. Tính tích, giữ trong 0,85 đến 1,2.
+- **8/19, vẽ dòng trên trang có khoét chỗ bút:** đầu dòng lùi sau ngòi ít nhất nửa viền khoét cộng nét, và dừng trước mép trang; dòng phải xong trước 72%.
+
 ## Ý đã dùng
 | Icon | Động tác |
 |---|---|
@@ -126,3 +130,8 @@
 | `user-gallery` | bốn chấm xoay nửa vòng, đầu ngó sang |
 | `user-globe` | cầu quay hai nấc kinh tuyến, người rướn cổ nhìn theo |
 | `user-group` | người giữa lùi rồi bước lên, hai người sau dạt ra |
+| `users-flag` | cờ tụt dọc cán rồi kéo vụt lên, hai người cúi rồi ngẩng chào |
+| `users-separation` | vách cuộn lên, hai người ghé đầu, vách sập làm hai người bật ra |
+| `users-shaking-hands` | hai bàn tay nhấc, giật xuống, lắc trả; khuỷu gập, người nhún |
+| `at-sign` | đuôi cuộn ngược còn nửa vòng rồi quăng ra ôm trọn chữ a |
+| `blog` | dòng cũ trôi lên một nấc, bút kéo ra dòng mới ở dưới |

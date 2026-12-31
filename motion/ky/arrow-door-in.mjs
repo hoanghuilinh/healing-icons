@@ -49,8 +49,8 @@ const DUR = 960;
 export default {
   y: "Mũi tên rụt lại, cánh cửa hé khép như nín thở rồi bung mở toang quanh bản lề, mũi tên khép cánh lách qua khung vào hẳn bên trong, cánh cửa đuổi khép lại đẩy mũi tên ra, chao nhẹ rồi yên",
   spec: spec(DUR, {
-    ...tenKeo(DUR, TEN, { mui: "160S -1.8, 230L -1.8, 390F 5, 430O 5.5, 510L 5.5, 680G -.6, 820G 0", duoi: "1L .13, 40L .12, 270L .12, 415F 4, 460O 4.6, 520L 4.6, 700G .12, 959L .12, 960L 0", cup: "200L 0, 300S 15, 560L 15, 680S 0" }),
-    ...cua(DUR, { canh: "160S 13.3, 200L 13.3, 330O 17.5, 520L 17.5, 700G 14, 850G 15.6653", rut: "215L 0, 285S .7, 570L .7, 690S 0" }),
+    ...tenKeo(DUR, TEN, { mui: "160S -1.5, 205L -1.5, 390F 5, 430O 5.5, 510L 5.5, 680G -.6, 820G 0", duoi: "1L .13, 40L .12, 250L .12, 415F 4, 460O 4.6, 520L 4.6, 700G .12, 959L .12, 960L 0", cup: "200L 0, 300S 15, 560L 15, 680S 0" }),
+    ...cua(DUR, { canh: "160S 13.3, 215L 13.3, 340O 17.5, 520L 17.5, 700G 14, 850G 15.6653", rut: "215L 0, 285S .7, 570L .7, 690S 0" }),
   }, { tron: true }),
   ve: (() => {
     const Y = "M20.724 3.5307 16.296 6.276C15.904 6.5187 15.6653 6.948 15.6653 7.4093V16.592C15.6653 17.0533 15.904 17.4813 16.296 17.7253L20.7253 20.472", kh = net("k1", K1) + net("k2", K2), vien = vienCanh(CUA, Y), ruot = (c) => ruotCanh(CUA, c);

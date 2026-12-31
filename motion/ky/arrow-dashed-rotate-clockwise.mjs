@@ -9,16 +9,16 @@ const O = "12 12", RAD = Math.PI / 180;
 /** Bốn toa kể từ đuôi đầu tàu: [đầu xa, đầu gần đuôi] theo góc của O_DUT, rồi khe tới toa trước. */
 const TOA = O_DUT.slice(0, 4).reverse().map(([a, b], i, m) => ({ a, b, dai: a - b, khe: b - (i ? m[i - 1][0] : DUOI - 360) }));
 const KHE = 0.24, NGAN = 0.28;
-/** cuoi: góc đi tới của toa cuối; don: bốn dãy mốc 0 (giãn như lúc nghỉ) tới 1 (dồn chặt), từ toa sát đuôi trở đi; vang: bốn dãy mốc toa văng ra khỏi đường ray (đơn vị); s: cỡ cả vòng; canh: hai cánh mũi ngắn đi; het: lúc đổi về hình nghỉ. */
+/** cuoi: góc đi tới của toa cuối; don: bốn dãy mốc 0 (giãn như lúc nghỉ) tới 1 (dồn chặt), từ toa sát đuôi trở đi; vang: bốn dãy mốc toa văng ra khỏi đường ray (đơn vị, tới 2 thì nền tròn vẫn phồng kịp mà không lòi ra ngoài đầu tàu); s: cỡ cả vòng; canh: hai cánh mũi ngắn đi; het: lúc đổi về hình nghỉ. */
 export const doanTau = (dur, { cuoi, don, vang, s, canh: c, het, root }) => {
-  const C = doc("tx", cuoi, dur), B = don.map((m) => doc("tx", m, dur)), V = vang?.map((m) => doc("tx", m, dur)), op = doi(het);
+  const C = doc("tx", cuoi, dur), B = don.map((m) => doc("tx", m, dur)), V = vang?.map((m) => doc("tx", m, dur)), op = doi(het), S = doc("s", s, dur);
   const hut = (t, n) => TOA.slice(0, n).reduce((x, e, j) => x + B[j](t) * (KHE * e.khe + NGAN * e.dai), 0), dau = (t) => C(t) - hut(t, 4);
   const toa = (j) => { const { a, b, khe } = TOA[j]; return [`toa${j}`, { ...khung(dur, O, undefined, (t) => {
     const lui = hut(t, j) + B[j](t) * KHE * khe, r = dau(t) + lui, g = (180 - (a + b) / 2 + r) * RAD, v = V ? V[j](t) : 0;
     return { tx: v * Math.cos(g), ty: v * Math.sin(g), r, d: (-B[j](t) * NGAN) / 1.01 };
   }), s, op: op.dong }]; };
   const quay = khung(dur, O, undefined, (t) => ({ r: dau(t) }));
-  return spec(dur, { ...(root ? { root: { o: O, ...root } } : {}), nen: { o: O, s }, yen: { o: O, s, op: op.yen }, cung: { ...quay, s, op: op.dong }, canh: { ...quay, s, d: c, op: op.dong }, ...Object.fromEntries([0, 1, 2, 3].map(toa)) }, { tron: true });
+  return spec(dur, { ...(root ? { root: { o: O, ...root } } : {}), nen: V ? khung(dur, O, undefined, (t) => ({ s: S(t) * (1 + Math.max(0, ...V.map((v) => v(t) - 0.95)) / 9.6667) })) : { o: O, s }, yen: { o: O, s, op: op.yen }, cung: { ...quay, s, op: op.dong }, canh: { ...quay, s, d: c, op: op.dong }, ...Object.fromEntries([0, 1, 2, 3].map(toa)) }, { tron: true });
 };
 const DAU = "M21.504 4.4067L20.96 8.3333L17.0347 7.7907", DUR = 1000;
 const DUT = ["M20.668 16.2813c.5533-1.1173.8947-2.348.9787-3.6373", "M15.02 21.184c1.248-.4093 2.3733-1.06 3.328-1.8933", "M4.6947 18.332c-.8173-.9413-1.4587-2.0467-1.8653-3.272", "M11.3987 21.6493c-1.3107-.08-2.564-.4267-3.6987-.9907"];

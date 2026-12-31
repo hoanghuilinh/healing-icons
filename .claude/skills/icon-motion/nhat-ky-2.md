@@ -135,3 +135,5 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Tia lửa cháy theo ngòi: cho đi trước đầu ngòi khoảng 1,3 đơn vị, nằm ngay trên đầu ngòi là dính cục ở một màu (`bomb-sparkle`).
 - Hai vật vốn chồng nhau: hoặc luôn chồng, hoặc tách hẳn từ 1 đơn vị; lưng chừng là khe sợi tóc nhấp nháy (`image-depth-sparkle`).
 - Giấy cắm trong khay mà nghiêng quá 8 độ thì chân giấy thò khỏi mép khay: dời ngang bù và thu ngang nhẹ (`archive-content-2`).
+- Bản tô: hai khe trắng (quanh kẹp và quanh mũi tên) đừng để chạm nhau, phần giữa thành mảnh rời. Bỏ hẳn khe quanh kẹp, chỉ để lòng kẹp lắc là đủ đọc (`clipboard-arrow-in`).
+- Dòng chữ rút lấy đà: rút êm và tối đa khoảng 0,65; rút 0,85 trong 50 ms đọc ra là bị xoá (`clipboard-content`).

@@ -1,35 +1,33 @@
 import { spec, track, net, den, AN } from "./_dung.mjs";
 import { khung, tai } from "./file.mjs";
-import { doi } from "./chat-bubble-forward.mjs";
 import { DU, daiDu, yenDong } from "./chats.mjs";
 import { theoXien } from "./envelope-arrow-right.mjs";
 import { thanNe, veThanNe } from "./message.mjs";
-// Cán lúc động là một nét dài gắn vào mũi, vẽ bao nhiêu dài bấy nhiêu: đầu rụt vào thì cán ngắn lại chứ không đâm sang đuôi bong bóng, đầu phóng ra thì cán tới sau.
+// Cán lúc động là một nét dài gắn vào mũi, vẽ bao nhiêu dài bấy nhiêu: rụt vào thì cán co lại một chút (không dưới 75%), phóng ra thì đuôi cán tới sau.
 const DAU = "M19 14.3333L22.3333 17.6667L19 21", CANY = "M22.3333 17.6667H15.6667", CAN = `M22.3333 17.6667H8${DU}`, LC = 14.3333 + daiDu([8, 17.6667]), O = "19 17.6667";
 const ten = (f) => f("ten", DAU, "") + f("cany", CANY, "") + f("can", CAN, AN);
 const lo = (w) => (p, d, a = "") => `<path data-part="${p}" fill="none" stroke="#000" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" d="${d}" ${a}/>`;
 // Lỗ: một đi theo mũi tên, một nằm dưới cạnh phải đi theo thân (hẹp hơn chút để hình nghỉ không đổi), nhờ vậy góc thân không mọc gai mà giữ đúng miệng khuyết của hình gốc.
-// Mũi tên rụt vào thì thêm `ranh` (quãng ngạnh trên vừa quét qua) và `lap` (khoảng giữa đuôi cán với ngạnh dưới, lúc nghỉ nép trọn trong lỗ mũi tên) để miệng lõm vào liền một đường, không còn mẩu nhọn giữa các lỗ.
-const RANH = `M19 14.3333H31${DU}`, LR = 12 + daiDu([31, 14.3333]);
-const HO = ten(lo(6)) + lo(6)("ranh", RANH, AN) + lo(6)("lap", "M19 21V16") + lo(5.8)("goc", "M20.5 15.8333L24 19.3333") + den("goc", "M19 14.4H28V28H19Z");
+// Mũi tên rụt vào thì `goc` lui xuống, `mieng` dâng lên thay: mép trên ngang ngắn, góc phải thân bo tròn 1, nối vào cạnh xiên của lỗ mũi tên. Lúc nghỉ `mieng` nằm trọn trong lỗ mũi tên.
+const MIENG = "M17 16.4H21.6667C22.2189 16.4 22.6667 15.9523 22.6667 15.4H30V34H17Z", DANG = 3.6;
+const HO = ten(lo(6)) + den("mieng", MIENG) + lo(5.8)("goc", "M20.5 15.8333L24 19.3333") + den("goc", "M19 14.4H28V28H19Z");
 const KHUC = [[15.6667, 17.6667], [22.3333, 17.6667], [19, 14.3333], [22.3333, 17.6667], [19, 21]];
 /** ten: chuyển động của đầu mũi tên; cuoi: đuôi cán dời ngang mấy đơn vị (cán dài ngắn theo hiệu hai đầu); than: bong bóng quanh chóp đuôi. lanh: đầu mũi tên ra xa 1 đơn vị thì góc thân lành lại mấy đơn vị; hep: hai nét viền mọc thêm tối đa mấy đơn vị. */
 export const luon = (dur, { ten: t0, cuoi, than, hep = [2.6, 9], lanh = 0 }) => {
   const T = { o: O, ...t0 }, M = theoXien(dur, T), X = track("tx", T.tx, dur), E = track("tx", cuoi, dur), dai = (t) => tai(X, t) - tai(E, t), op = yenDong(dur);
   return {
     ten: T, cany: { o: O, up: "ten", op: op.yen }, can: { ...khung(dur, O, "ten", (t) => ({ d: (1 - (6.6667 + dai(t)) / LC) / 1.01 })), op: op.dong },
-    ranh: { ...khung(dur, O, "ten", (t) => ({ d: (1 - Math.max(0.001, -1.9 * tai(X, t)) / LR) / 1.01 })), op: op.dong }, lap: khung(dur, O, "ten", (t) => ({ tx: Math.max(0, 1.5 + 0.6 * Math.min(0, tai(X, t))) })),
-    goc: { o: "20 14", up: "than", tx: doi(T.tx, (v) => Math.max(0, v) * lanh) },
+    ...Object.fromEntries([["goc", 2], ["mieng", -DANG]].map(([p, y]) => [p, khung(dur, "20 14", "than", (t) => ({ tx: Math.max(0, tai(X, t)) * lanh, ty: y * Math.min(1, Math.max(0, -tai(X, t) / 2.5)) }))])),
     ...thanNe(dur, { than: { o: "7.6667 21.6667", ...than }, vat: (t) => KHUC.map(([x, y], i) => [i ? x : x - dai(t), y]).map(M(t)), tren: [21.6667, 11.3731], duoi: [11.7372, 18.4105], hep }),
   };
 };
 const DUR = 860;
 // Mũi chạm gần mép 24 nên lúc động giữ lùi .16.
 export default {
-  y: "Mũi tên rụt đầu thẳng vào trong bong bóng như rùa rụt cổ, đẩy bong bóng lùi lại, khựng một nhịp rồi phóng thẳng ra khỏi góc, đuôi tới sau, bong bóng bị kéo chúi theo rồi bật về",
+  y: "Mũi tên rút cả mình vào sâu trong bong bóng như chui về hang, đẩy bong bóng lùi lại, khựng một nhịp rồi phóng thẳng ra khỏi góc, đuôi tới sau, bong bóng bị kéo chúi theo rồi bật về",
   spec: spec(DUR, luon(DUR, {
-    ten: { tx: "30L 0, 235S -5, 300L -5, 385F -.16, 480L -.16, 600G -.9, 740G -.16, 856L -.16, 859L 0", r: "385L 0, 450O -4, 600G 2, 740G 0" },
-    cuoi: "30L 0, 235S -1.1, 340L -1.1, 460O -.16, 505L -.16, 630G -.9, 760G -.16, 856L -.16, 859L 0",
+    ten: { tx: "30L 0, 235S -5.2, 300L -5.2, 385F -.16, 480L -.16, 600G -.9, 740G -.16, 856L -.16, 859L 0", ty: "30L 0, 235S -2, 300L -2, 385F 0", r: "30L 0, 235S 7, 300L 7, 385F 0, 450O -4, 600G 2, 740G 0" },
+    cuoi: "30L 0, 235S -3.6, 312L -3.6, 397F -.16, 505L -.16, 630G -.9, 760G -.16, 856L -.16, 859L 0",
     than: { r: "50L 0, 250S -3, 310L -3, 455O 4, 500L 4, 640G -2, 790G 0", tx: "50L 0, 250S .3, 310L .3, 455O -.3, 500L -.3, 640G 0" },
   }), { tron: true }),
   ve: veThanNe({

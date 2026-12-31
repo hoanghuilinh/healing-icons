@@ -24,16 +24,19 @@ export const thoi = ({ s, r, tx = "0L 0", ty = "0L 0", ...nguoi }) => {
 const LONG = den("long", BONG, 'stroke="#fff" stroke-width="2" stroke-linejoin="round"');
 const vo = (c) => net("yen", BONG, c) + khoet(LONG, mang("vo", KHOI, c, AN), "v");
 export default {
-  y: "Người ngả ra sau hít một hơi làm bong bóng xẹp về chóp đuôi, rồi chúi tới nói, bong bóng phồng vụt ra từ đuôi to hết cỡ, rung một cái rồi yên",
+  y: "Người ngả ra sau hít một hơi làm bong bóng xẹp về chóp đuôi, rồi chúi tới nói, bong bóng phồng vụt ra từ đuôi to quá cỡ một chút, rung một cái rồi yên",
   spec: thoi({
-    s: "210G .5, 270L .5, 490O .985, 610G .88, 750G .988, 896L .988, 899L 1", r: "210G -14, 270L -14, 490O 0, 610G -2, 750G 0",
-    vai: { o: "6.068 22.3333", tx: "2L .1, 898L .1, 899L 0", k: "200O 14, 245L 14, 400G -13, 480L -13, 680G 3, 800G 0", sy: "200O 1.1, 245L 1.1, 400G .92, 480L .92, 680G 1.02, 800G 1", sx: "200O .92, 245L .92, 400G .97, 480L .97, 680G .98, 810G 1" },
-    dau: { o: "6.068 11.6667", tx: "200O -2, 250L -2, 410G .65, 490L .65, 690G -.2, 810G 0", ty: "200O -.4, 250L -.4, 410G .4, 490L .4, 690G -.1, 810G 0" },
+    // Người thu nhẹ và bong bóng lùi vào trong lúc lấy đà, nhờ vậy bong bóng phồng được quá cỡ gốc mà vẫn trong khung. Vai chủ yếu xoay, ít xô, để nét đều.
+    s: "190G .66, 220L .66, 440O 1.05, 500L 1.05, 630G .95, 760G .988, 896L .988, 899L 1", r: "190G -14, 220L -14, 440O 0", tx: "190G -.5, 220L -.5, 440O -.72, 500L -.72, 640G 0", ty: "190G 0, 220L 0, 440O .15, 500L .15, 640G 0",
+    vai: { o: "6.068 22.3333", tx: "2L .15, 180O .1, 215L .1, 390G .15, 500L .15, 680G .1, 898L .1, 899L 0", r: "180O -7, 215L -7, 390G 7, 500L 7, 680G -1.5, 810G 0", k: "180O 3, 215L 3, 390G -3, 500L -3, 680G 0", s: "180O .95, 500L .95, 690G 1" },
+    // Thân tô đặc (Fill, Fill Duo) không có nét để dày mỏng: xô quanh đáy, cạnh dưới luôn phẳng; cùng mốc với vai nét.
+    vaiDac: { o: "6.068 22.3333", tx: "2L .15, 180O .2, 215L .2, 390G .15, 500L .15, 680G .1, 898L .1, 899L 0", k: "180O 14, 215L 14, 390G -13, 500L -13, 680G 3, 810G 0", sx: "180O .95, 500L .95, 690G 1", sy: "180O 1.03, 215L 1.03, 390G .92, 500L .92, 680G 1.01, 810G 1" },
+    dau: { o: "6.068 11.6667", tx: "180O -2, 220L -2, 400G .1, 500L .1, 690G -.2, 810G 0", ty: "180O .3, 220L .3, 400G .75, 500L .75, 690G -.05, 810G 0", s: "180O .95, 500L .95, 690G 1" },
   }),
   ve: {
     outline: vo(2) + net("vai", VAI) + net("dau", tron(6.068, 11.6667, 2.6667)),
     "outline-duo": mang("bong", BONG, 2, 'opacity=".3"') + vo(1) + net("vai", VAI) + net("dau", tron(6.068, 11.6667, 2.6667)),
-    fill: mang("bong", KHOI, 2) + mang("vai", VAIT) + mang("dau", tron(6.068, 11.6667, 3.6667)),
-    "fill-duo": mang("bong", KHOID, 2, 'opacity=".4"') + mang("vai", VAID) + mang("dau", tron(6.068, 12.3404, 3)),
+    fill: mang("bong", KHOI, 2) + mang("vaiDac", VAIT) + mang("dau", tron(6.068, 11.6667, 3.6667)),
+    "fill-duo": mang("bong", KHOID, 2, 'opacity=".4"') + mang("vaiDac", VAID) + mang("dau", tron(6.068, 12.3404, 3)),
   },
 };

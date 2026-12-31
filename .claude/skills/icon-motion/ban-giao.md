@@ -32,11 +32,8 @@ Báo giả đã biết: năm `*-bookmark` báo "văng khỏi khung" lúc 858 ms 
 
 Lệnh thêm từ 31/12/2026: `nghi.ts` (hình nghỉ ở cỡ lớn, phải "đạt"), `tran.cjs` (bản tự do ra ngoài bao xa, tối đa 6), `TD=1` cho `giat`, `nhoe`, `phong`, `--tu-do` cho `motion:ky`, `dai.py` (ghép dải để nhìn).
 
-## Trang so sánh trên tài khoản mới
-Trang cũ riêng tư của tài khoản cũ, tài khoản mới không mở được. Phiên A tạo một trang mới, riêng tư, một lần:
-1. `scripts/motion-compare/lay-cu.sh <cu>` rồi `npm run -s motion:compare -- <cu> <ra>`.
-2. Thêm mỗi đợt xong thành một mảng trong `LUOT` và tên trong `TEN` ở `trang.js`.
-3. Thử bằng `thu.mjs`, rồi tạo artifact từ thư mục `<ra>` (`publish_files`). Ghi link mới vào `scripts/motion-compare/README.md`. Các lần sau chỉ gửi file đổi vào đúng trang đó.
+## Trang duyệt cho Linh
+Một artifact chia theo đợt, có nút Đạt / Cần sửa. Cách dựng, cập nhật, đọc kết quả: `scripts/motion-compare/README.md`, mục "Trang duyệt". Chỉ phiên A cập nhật.
 
 ## Ghi nhớ của Linh (tài khoản mới không có sẵn)
 - Trả lời tiếng Việt, ngắn; không dùng dấu gạch ngang dài (U+2014) ở bất kỳ đâu. Người chưa nêu đại từ thì gọi trung tính.

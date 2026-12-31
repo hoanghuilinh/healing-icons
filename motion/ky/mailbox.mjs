@@ -30,7 +30,7 @@ const DUR = 960;
 export default {
   y: "Cờ gạt sập xuống ngang hông thùng, khe thư há to nuốt lá thư, rồi cờ bật phắt dựng đứng lên báo có thư, giật cả thùng lắc trên đầu cột rồi yên",
   spec: spec(DUR, gatCo(DUR, {
-    co: { r: "250S 90, 325L 90, 505S -3, 560L -3, 700G 3, 840G 0", ty: "2L .16, 957L .16, 958L 0", tx: "60L 0, 150S -.55, 250L -.4, 325L -.4, 390L -.55, 500O 0" },
+    co: { r: "250S 86, 325L 86, 505S -3, 560L -3, 700G 3, 840G 0", ty: "2L .16, 90L .16, 235S .95, 340L .95, 460O .16, 957L .16, 958L 0", tx: "60L 0, 150S -.55, 250L -.4, 325L -.4, 390L -.55, 500O 0" },
     hop: { r: "60L 0, 240S -1.5, 280G -1.5, 435L -1.2, 550O 4, 575L 4, 690G -2, 840G 0", ty: "435L 0, 520O .3, 575L .3, 700G 0" },
     khe: "200L 0, 300O .9, 360L .9, 440G 0, 520O .6, 640G 0",
   }), { tron: true }),

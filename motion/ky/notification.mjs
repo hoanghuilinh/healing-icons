@@ -8,7 +8,10 @@ import { theoXien } from "./envelope-arrow-right.mjs";
 import { doc, tach } from "../ky-td/_td.mjs";
 const C = [19.3333, 4.6667], GOC = [3, 21], ch = chamBao(C), s2 = (p) => p.join(" ");
 const TO = "M19.6667 11.658V18.3333C19.6667 19.8067 18.4733 21 17 21H5.6667C4.1933 21 3 19.8067 3 18.3333V7C3 5.5267 4.1933 4.3333 5.6667 4.3333H12.342";
-const TREN = "M3 12.6667V7C3 5.5267 4.1933 4.3333 5.6667 4.3333H17C18.4733 4.3333 19.6667 5.5267 19.6667 7V11", DUOI = "M3 12.6667V18.3333C3 19.8067 4.1933 21 5.6667 21H17C18.4733 21 19.6667 19.8067 19.6667 18.3333V7C19.6667 5.5267 18.4733 4.3333 17 4.3333H12";
+// Hai nét viền cùng đi từ giữa góc bo dưới trái, chỗ nối nằm trên cung nên không lộ mấu.
+const TREN = "M3.7808 20.2192C3.2983 19.7367 3 19.07 3 18.3333V7C3 5.5267 4.1933 4.3333 5.6667 4.3333H17C18.4733 4.3333 19.6667 5.5267 19.6667 7V11", DUOI = "M3.7808 20.2192C4.2633 20.7017 4.93 21 5.6667 21H17C18.4733 21 19.6667 19.8067 19.6667 18.3333V7C19.6667 5.5267 18.4733 4.3333 17 4.3333H12";
+// Ô dẹp theo đường chéo thì góc dưới trái mảnh đi: miếng đệm nấp dưới nét, trồi vào trong góc theo độ dẹp để nét luôn từ 1,75.
+const DEM = "M4 16.9Q4 20 7.1 20L5.6667 21L3 18.3333Z";
 const TOD = "M17 3.3333H5.6667A3.6667 3.6667 0 0 0 2 7V18.3333A3.6667 3.6667 0 0 0 5.6667 22H17A3.6667 3.6667 0 0 0 20.6667 18.3333V7A3.6667 3.6667 0 0 0 17 3.3333Z";
 /** Chấm phồng đẩy méo ô. vao: chấm đi vào theo đường chéo mấy đơn vị (âm là ra góc trên phải); R: bán kính chấm (3 là nghỉ, vòng luôn dày 2); ep, phinh: ô co theo đường chéo tới chấm và phình theo đường chéo kia; doi: cả ô dời theo đường chéo về góc dưới trái. */
 export const phongDay = (dur, { vao, R, ep, phinh, doi, khe = 1.5, hep = [3, 4] }) => {
@@ -18,12 +21,13 @@ export const phongDay = (dur, { vao, R, ep, phinh, doi, khe = 1.5, hep = [3, 4] 
   delete to.up;
   const M = theoXien(dur, to), vat = (t) => { const { tx, ty } = tam(t), r = f.R(t); return Array.from({ length: 41 }, (_, i) => { const g = (i * Math.PI) / 20; return [C[0] + tx + r * Math.cos(g), C[1] + ty + r * Math.sin(g)]; }); };
   const canh = (d, dau, xa) => { const { kenh } = netNe(dur, { d, dau, M, vat, khe, xa: () => xa }); return { ...khung(dur, s2(GOC), "to", (t) => ({ d: kenh(t) })), op: op.dong }; };
-  const bp = { to, yen: { o: s2(GOC), up: "to", op: op.yen }, tren: canh(TREN, [12.342, 4.3333], hep[0]), duoi: canh(DUOI, [19.6667, 11.658], hep[1]),
+  const dem = { ...khung(dur, s2(GOC), "to", (t) => { const an = 0.45 * (1 - Math.min(1, Math.max(0, (1 - f.ep(t)) / 0.16))); return { tx: -an, ty: an }; }), op: op.dong };
+  const bp = { to, dem, yen: { o: s2(GOC), up: "to", op: op.yen }, tren: canh(TREN, [12.342, 4.3333], hep[0]), duoi: canh(DUOI, [19.6667, 11.658], hep[1]),
     bao: { ...cham((r) => r / 3), op: op.yen }, ngoai: { ...cham((r) => (r + 1) / 4), op: op.dong }, trong: cham((r) => (r - 1) / 2), dac: { ...cham((r) => (r + 0.3333) / 3.3333), op: op.dong }, dacd: { ...cham((r) => r / 3), op: op.dong }, ho: cham((r) => (r + 2) / 5) };
   for (const k in bp) if (!bp[k].up) delete bp[k].up;
   return bp;
 };
-const vien = net("yen", TO) + net("tren", chia(TREN) + DU, 1, AN) + net("duoi", chia(DUOI) + DU, 1, AN);
+const vien = net("yen", TO) + net("tren", chia(TREN) + DU, 1, AN) + net("duoi", chia(DUOI) + DU, 1, AN) + mang("dem", DEM, 1, AN);
 const vong = (c) => khoet(den("trong", tron(C, 2)), mang("ngoai", tron(C, 4), c, AN), "v");
 const DUR = 900;
 export default {

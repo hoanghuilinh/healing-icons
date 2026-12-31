@@ -6,8 +6,8 @@ const DUR = 900;
 export default {
   y: "Máy bay giấy đứng trên hai góc cánh như bệ phóng: mũi lún xuống, hai chân doãi ra, bật thẳng đứng lên thon người lại như tên lửa, rồi đáp xuống hai chân nhún một nhịp",
   spec: spec(DUR, mayGiay(DUR, MAY,
-    { o: "12 12", ty: "170S 2.7, 195L 2.7, 370O -.9, 430L -.9, 560F .5, 640O 1.1, 800G 0" },
-    khep(DUR, { w: "170S 1.1, 195L 1.1, 370O .74, 430L .74, 560F .97, 640O 1.05, 800G 1", q: "170S -2.4, 195L -2.4, 370O .2, 430L .2, 560F 0, 640O -.7, 800G 0", c: "170S -1.6, 195L -1.6, 370O -1, 430L -1, 560F 0, 640O -.4, 800G 0" }),
+    { o: "12 12", ty: "170S 3.1, 195L 3.1, 370O -1.75, 430L -1.75, 560F .5, 640O 1.1, 800G 0" },
+    khep(DUR, { w: "170S 1.1, 195L 1.1, 370O .67, 430L .67, 560F .97, 640O 1.05, 800G 1", q: "170S -2.8, 195L -2.8, 370O .2, 430L .2, 560F 0, 640O -.7, 800G 0", c: "170S -1.9, 195L -1.9, 370O -1, 430L -1, 560F 0, 640O -.4, 800G 0" }),
   ), { tron: true }),
   ve: veMay(MAY, {
     gap: "M12 11.4853V17.3427", ran: "M12 12.1521V23",

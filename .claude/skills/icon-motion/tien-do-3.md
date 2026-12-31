@@ -8,7 +8,7 @@ Khung 24 x 24. Trạng thái: giao > viết > soát > sửa > xong. Quy trình: 
 | 8/2 | page, page-2, report-file, square-dashed-text, tabs | xong (soát hai lần; page-2 sửa nốt mép phải sau lần hai, chỉ mình phiên C xem lại) | page-2: hai góc phải gợn rất nhẹ quanh lúc mở và khép, chỉ thấy khi phóng to; `-lai` của page-2 mới xem 1 trong 7 khung mỗi lần rê. khe của tabs chưa đo |
 | 8/3 | address-book, child, child-head, circle-user-sparkle-2, contacts | xong (soát hai lần; child-head sửa nốt gờ chân tóc sau lần hai, chỉ mình phiên C xem lại) | contacts trong khung: khe vạch tới thẻ 0,74, vai tới khung thẻ 0,71, ở 16 px Outline Duo gần nhoè. circle-user-sparkle-2 không có lấy đà ngược riêng. child tự do ra ngoài 4,2 |
 | 8/4 | crowd, doctor, house-user-2, id-badge, id-badge-2 | xong (doctor và crowd soát hai lần; doctor trong khung sửa nốt nhịp thu và khe mũ sau lần hai, chỉ mình phiên C xem lại) | doctor: động tác chính xong ở 67%, bản tự do ra ngoài 4,3, ở 16 px khe mũ của Outline, Outline Duo còn mảnh. crowd trong khung: người giữa nhổm thấp hơn hai người ngoài. house-user-2 trong khung nhà chỉ chao 4,5 độ, phần "ngó" khó thấy. id-badge trong khung thu 0,87 ngay đầu lượt. id-badge-2 mép dây có khấc rất nhỏ ở cỡ nhỏ, chưa nhìn trên web thật |
-| 8/5 | interview, membership, msg-bubble-user, octagon-user, people | đang viết | |
+| 8/5 | interview, membership, msg-bubble-user, octagon-user, people | viết xong, đang soát lần một | |
 | 8/6 | people-2, people-3, people-roof, people-roof-2, person | đang viết | |
 | 8/7 | person-dress, person-arrow-down, person-arrow-up, person-dress-arrow-down, person-dress-arrow-up | đang viết | |
 

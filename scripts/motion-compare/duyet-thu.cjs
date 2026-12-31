@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports */
 // Thử trang duyệt với kho lưu giả: node scripts/motion-compare/duyet-thu.cjs <thư mục trang> <thư mục ảnh>
 const { chromium } = require("playwright"), http = require("http"), fs = require("fs"), [D, A] = process.argv.slice(2);
 const s = http.createServer((q, r) => { const f = D + (q.url === "/" ? "/index.html" : q.url.split("?")[0]); if (!fs.existsSync(f)) { r.statusCode = 404; return r.end(); } r.setHeader("content-type", f.endsWith("js") ? "text/javascript" : f.endsWith("json") ? "application/json" : "text/html"); r.end(fs.readFileSync(f)); });

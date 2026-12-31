@@ -69,12 +69,12 @@ export const nghieng = (phi, venh = 24) => { const D = Math.PI / 180, c = Math.c
 
 export const MAY = docMay("M21.2627 3.64L15.724 20.8707C15.5347 21.4613 14.7333 21.5493 14.4213 21.012L10.2093 13.7907L2.988 9.5787C2.452 9.2653 2.5386 8.4653 3.1293 8.276L20.36 2.7373C20.916 2.5587 21.4413 3.084 21.2627 3.64Z");
 const DUR = 960;
-const PHI = doc("r", "165S -20, 190L -20, 420S 40, 480L 40, 700S -12, 870S 0", DUR), DUOI = doc("r", "165S .3, 420S -.9, 480L -.9, 700S .3, 870S 0", DUR);
+const PHI = doc("r", "165S -20, 190L -20, 420S 36, 470L 36, 700S -12, 870S 0", DUR), DUOI = doc("r", "165S .3, 420S -.9, 480L -.9, 700S .3, 870S 0", DUR);
 export default {
   y: "Máy bay giấy chao cánh sang phải lấy đà rồi nghiêng hẳn cánh trái lượn gắt một đường vòng cung ngóc mũi lên trời, đổi cánh vòng trở lại, chao nhẹ rồi bay thẳng đúng hướng cũ",
   // Quay quanh tâm đường tròn đi qua mũi và hai góc cánh: dời tâm đó vào giữa khung thì quay bao nhiêu cũng vừa.
   spec: spec(DUR, mayGiay(DUR, MAY,
-    { o: "13.6 10.4", tx: "165S -1.2, 420S .9, 480L .9, 700S -.4, 870S 0", ty: "165S .7, 420S 1.55, 480L 1.55, 700S .5, 870S 0", r: "165S 13, 190L 13, 420S -50, 480L -50, 700S 8, 870S 0" },
+    { o: "13.6 10.4", tx: "165S -1.2, 420S .9, 480L .9, 700S -.4, 870S 0", ty: "165S .7, 420S 1.55, 480L 1.55, 700S .5, 870S 0", r: "165S 13, 190L 13, 420S -54, 470L -54, 700S 8, 870S 0" },
     (t) => { const w = nghieng(PHI(t)); return { w, c: DUOI(t), h: Math.min(1, ...w) ** 0.5 }; },
   ), { tron: true }),
   ve: veMay(MAY, {

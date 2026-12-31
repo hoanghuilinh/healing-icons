@@ -14,11 +14,11 @@ export const quangDuoi = ({ rut, rutMoc, ca, a }) => {
   return spec(DUR, { ca: ca_, duoi: { o: "12 11.8333", up: "ca", d: rut, op: dong }, moc: { o: "12 11.8333", up: "ca", d: rutMoc, op: dong }, yen: { ...ca_, op: yen }, a: { o: "15.6667 11.8333", up: "ca", ...a }, aT: { o: "15.6667 11.8333", up: "ca", ...a, op: dong }, dung: { o: "12 11.8333", up: "ca", op: dong } }, { tron: true });
 };
 export default {
-  y: "Đuôi vòng cuộn ngược về sát chữ a, chữ a bẹp lại như lò xo bị nén, rồi quăng đuôi ra chạy vút một vòng ôm quanh mình, chữ a phình lên theo đà rồi yên",
+  y: "Đuôi vòng cuộn ngược về còn nửa vòng, chữ a ép nhẹ vào nét đứng, rồi quăng đuôi ra chạy vút ôm trọn quanh mình, chữ a phình lên theo đà rồi yên",
   spec: quangDuoi({
-    rut: "40L 0, 250S .52, 290L .52, 590S 0", rutMoc: "40L 0, 250S .63, 290L .63, 590S 0",
+    rut: "40L 0, 250S .45, 290L .45, 590S 0", rutMoc: "40L 0, 250S .545, 290L .545, 590S 0",
     ca: { r: "250S 14, 290L 14, 600S -9, 760G 2.5, 890G 0", s: "250S .97, 600L .95, 800G 1" },
-    a: { sx: "250S .84, 290L .84, 470O 1.08, 600L 1.07, 760G .97, 880G 1", sy: "250S .92, 290L .92, 470O 1.1, 600L 1.08, 760G .98, 880G 1" },
+    a: { sx: "250S .89, 290L .89, 470O 1.08, 600L 1.07, 760G .97, 880G 1", sy: "250S .92, 290L .92, 470O 1.1, 600L 1.08, 760G .98, 880G 1" },
   }),
   ve: {
     outline: net("a", A, 2) + net("yen", DUOI) + net("duoi", CHAY, 1, AN),

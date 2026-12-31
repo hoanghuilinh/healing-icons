@@ -40,7 +40,7 @@ const nguoiTo = (c, i) => { const g = i === 1 ? (d) => d : guong; return mang("y
 export default {
   y: "Hai người bắt tay thật chặt: hai bàn tay nhấc lên rồi giật mạnh xuống, lắc trả lên một cái nhẹ hơn, khuỷu tay gập duỗi, hai người chúi và nhún theo nhịp tay, đầu gật trễ",
   spec: batTay({
-    tay: "170O -1.7, 215L -1.7, 390S 2, 550S -1.5, 700S .5, 850G 0", sat: "150O .15, 850L .15, 960G 0",
+    tay: "170O -1.7, 215L -1.7, 390S 1.9, 550S -1.5, 700S .5, 850G 0", sat: "150O .15, 850L .15, 960G 0",
     nga: "180O -3, 225L -3, 405S 4.2, 570S -2.5, 740S 1, 880G 0", nhun: "180O -.5, 225L -.5, 400S 1.8, 565S -.5, 740S .15, 880G 0",
     dauX: "215L 0, 450S .3, 620S -.2, 780G 0", dauY: "240L 0, 455S .45, 620S -.1, 780G 0",
   }),

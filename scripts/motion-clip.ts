@@ -1,4 +1,4 @@
-// Tìm icon mà chuyển động vượt ra ngoài khung 18 x 18 (bị cắt khi hiển thị). Chạy sau npm run icons.
+// Tìm icon mà chuyển động vượt ra ngoài khung 24 x 24 (bị cắt khi hiển thị). Chạy sau npm run icons.
 //   npm run motion:clip                 mọi icon, 4 style; ghi reports/motion-clip.json và in tóm tắt
 //   npm run motion:clip -- bell,umbrella   chỉ vài icon
 //   npm run motion:clip -- --fit        sửa: icon bị cắt được thu biên độ (motion/fit.json) theo nấc 0,9 / 0,8 / 0,65 / 0,5 /
@@ -12,6 +12,7 @@ import { existsSync, readFileSync, writeFileSync, readdirSync, mkdirSync } from 
 import { execSync } from "node:child_process";
 import { createRequire } from "node:module";
 import path from "node:path";
+import { FRAME } from "../src/lib/icon-types.ts";
 import { INWARD_VARIANTS, inwardVariant } from "./lib/inward.ts";
 
 const require = createRequire(import.meta.url);
@@ -20,9 +21,9 @@ const sharp = require("sharp");
 const ROOT = path.resolve(import.meta.dirname, "..");
 const DIR = path.join(ROOT, "public/svg-animated");
 const STYLES = ["outline", "outline-duo", "fill", "fill-duo"];
-const U = 2; // px mỗi đơn vị viewBox
-const M = 6; // lề (đơn vị)
-const CELL = (18 + 2 * M) * U;
+const U = 1.5; // px mỗi đơn vị viewBox (icon 36 px)
+const M = 8; // lề (đơn vị)
+const CELL = (FRAME + 2 * M) * U;
 const COLS = 40;
 // Không cho vượt khung (Linh, 15/12/2026): khung trùng mép điểm ảnh nên không cần dung sai; MIN_INK lọc răng cưa.
 const TOL = 0; // px
@@ -46,9 +47,9 @@ for (let b = 0; b < items.length; b += BATCH) {
   const page = await browser.newPage({ viewport: { width: COLS * CELL, height: rows * CELL }, deviceScaleFactor: 1 });
   const cells = part
     .map(({ n, s }, i) => {
-      const svg = readFileSync(path.join(DIR, s, `${n}.svg`), "utf8").replace('width="24" height="24"', `width="${18 * U}" height="${18 * U}"`);
+      const svg = readFileSync(path.join(DIR, s, `${n}.svg`), "utf8").replace('width="24" height="24"', `width="${FRAME * U}" height="${FRAME * U}"`);
       // Ô ngoài cắt theo ô (overflow hidden): icon văng xa không lấn sang ô bên cạnh làm đo sai.
-      return `<div style="position:absolute;left:${(i % COLS) * CELL}px;top:${Math.floor(i / COLS) * CELL}px;width:${CELL}px;height:${CELL}px;overflow:hidden"><div style="position:absolute;left:${M * U}px;top:${M * U}px;width:${18 * U}px;height:${18 * U}px">${svg}</div></div>`;
+      return `<div style="position:absolute;left:${(i % COLS) * CELL}px;top:${Math.floor(i / COLS) * CELL}px;width:${CELL}px;height:${CELL}px;overflow:hidden"><div style="position:absolute;left:${M * U}px;top:${M * U}px;width:${FRAME * U}px;height:${FRAME * U}px">${svg}</div></div>`;
     })
     .join("");
   await page.setContent(`<style>body{margin:0;background:#fff;color:#000;--hi-c2:#000}svg{overflow:visible;display:block}</style>${cells}`);
@@ -69,7 +70,7 @@ for (let b = 0; b < items.length; b += BATCH) {
     const { data, info } = await sharp(png).greyscale().raw().toBuffer({ resolveWithObject: true });
     part.forEach(({ n, s }, i) => {
       const x0 = (i % COLS) * CELL, y0 = Math.floor(i / COLS) * CELL;
-      const lo = M * U - TOL, hi = (M + 18) * U + TOL;
+      const lo = M * U - TOL, hi = (M + FRAME) * U + TOL;
       let ink = 0, far = 0;
       const sides = { left: 0, right: 0, top: 0, bottom: 0 };
       for (let y = 0; y < CELL; y++) {

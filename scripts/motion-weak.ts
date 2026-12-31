@@ -18,7 +18,8 @@ const sharp = require("sharp");
 const ROOT = path.resolve(import.meta.dirname, "..");
 const KF = path.join(ROOT, "motion/keyframes");
 const MIN = 1;
-const U = 4, CELL = 18 * U, COLS = 30, BATCH = 600;
+const CELL = 72, // px mỗi icon
+   COLS = 30, BATCH = 600;
 
 const FIX = process.argv.includes("--fix");
 const si = process.argv.indexOf("--styles");

@@ -9,7 +9,7 @@ import path from "node:path";
 const ROOT = path.join(import.meta.dirname, "..");
 const sharp = createRequire(import.meta.url)("sharp");
 const STYLES = ["outline", "outline-duo", "fill", "fill-duo"];
-const LIMIT = 2.5; // đơn vị viewBox (lưới 18)
+const LIMIT = 3.34; // đơn vị viewBox (khung 24)
 const PX = 72;
 // Lệch do hình vẽ khác nhau giữa các style, không phải gán sai nhãn (đã xem tận mắt).
 const KNOWN: Record<string, string> = {
@@ -35,7 +35,7 @@ async function centroid(svg: string, part: string): Promise<[number, number] | n
     sy += Math.floor(i / info.width) * a;
     n += a;
   }
-  const k = 18 / PX;
+  const k = 24 / PX;
   return n ? [(sx / n) * k, (sy / n) * k] : null;
 }
 

@@ -41,7 +41,7 @@ export function createIcon(name, body, spec, displayName) {
           xmlns: "http://www.w3.org/2000/svg",
           width: props.size,
           height: props.size,
-          viewBox: "0 0 18 18",
+          viewBox: "0 0 24 24",
           "data-icon": name,
           ...(props.title ? { role: "img", "aria-label": props.title } : { "aria-hidden": "true" }),
           style: { ...(props.color ? { color: props.color } : {}), ...(props.secondaryColor ? { "--hi-c2": props.secondaryColor } : {}) },

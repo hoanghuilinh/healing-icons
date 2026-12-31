@@ -1,4 +1,5 @@
 import { UI_ICON_BODIES, type UiIconName } from "@/generated/ui-icons";
+import { VIEW_BOX } from "@/lib/icon-types";
 import { cn } from "@/lib/utils";
 
 /**
@@ -8,7 +9,7 @@ import { cn } from "@/lib/utils";
 export function UiIcon({ name, className, ...props }: { name: UiIconName } & React.SVGProps<SVGSVGElement>) {
   return (
     <svg
-      viewBox="0 0 18 18"
+      viewBox={VIEW_BOX}
       aria-hidden="true"
       focusable="false"
       data-icon={name}

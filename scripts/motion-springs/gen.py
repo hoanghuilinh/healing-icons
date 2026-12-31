@@ -2,7 +2,10 @@
 # Ghi motion/<tên>.json (partMap: phần tử thứ i của file gốc thuộc bộ phận nào) và motion/keyframes/springs.json
 # (track từng bộ phận). Build gộp: auto.json < custom.json < springs.json. Chạy: python3 scripts/motion-springs/gen.py
 # Easing "spring:<tên>" đổi thành lò xo theo motion/springs.json lúc build: Linh chỉnh độ nảy ở đó, cả 30 icon đổi theo.
-import json, os
+import json, os, sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "lib"))
+from frame24 import to24  # số trong file này theo khung 18, nhân 4/3 lúc ghi
 
 ROOT = os.path.join(os.path.dirname(__file__), "..", "..")
 E, EI, EO = "0.33,0,0.67,1", "0.33,0,0.83,0.83", "0.17,0,0.67,1"
@@ -32,7 +35,7 @@ def icon(name, dur, parts=None, root=None, tint=None, lag2=False, partMap=None):
     if parts: spec["parts"] = parts
     if tint: spec["tint"] = tint
     if lag2: spec["lag2"] = True
-    ICONS[name] = (spec, partMap)
+    ICONS[name] = (to24(spec), partMap)
 
 # Thao tác
 icon("plus", 750, root={"o": C, "r": [[0, 0, BO], [750, 90, None]]},

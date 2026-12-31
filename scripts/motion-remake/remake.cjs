@@ -13,8 +13,8 @@ const OUT = path.join(ROOT, "motion/keyframes/remade.json");
 // Mỗi kênh: giá trị nghỉ, thang để so độ lệch, bước làm tròn.
 const CH = {
   r: { rest: 0, scale: 20, step: 0.5 },
-  tx: { rest: 0, scale: 1.5, step: 0.05 },
-  ty: { rest: 0, scale: 1.5, step: 0.05 },
+  tx: { rest: 0, scale: 2, step: 0.05 },
+  ty: { rest: 0, scale: 2, step: 0.05 },
   sx: { rest: 1, scale: 0.4, step: 0.01 },
   sy: { rest: 1, scale: 0.4, step: 0.01 },
   d: { rest: 0, scale: 0.4, step: 0.01 }, // dashoffset: 0 là nét vẽ đủ (1 là ẩn hết)

@@ -176,6 +176,8 @@ S["user"] = {"dur": 1000, "src": "user (3986)", "root": {"o": "vb 9 16.5",
   "head": {"o": "fb 50% 100%", "r": k((183,0),(500,10),(633,10),(800,0))},
 }, "tint": "body"}
 
+S = {name: to24(spec) for name, spec in S.items()}  # số viết ở trên theo khung 18
+
 def sample(spec, dur):
     """Trả về list (pct, css) cho một phần."""
     frames = []

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { CATEGORY_COUNT, CONTAINER, TOTAL_ICONS } from "@/lib/site";
+import { VIEW_BOX } from "@/lib/icon-types";
 import { getIcon, getRecentlyAdded } from "@/lib/icons.server";
 import { TOTAL_25D } from "@/lib/icons-25d";
 import { TOTAL_3D, img3dPath, type Style3d } from "@/lib/icons-3d";
@@ -33,7 +34,7 @@ const SHOW_25D = ["rocket", "camera", "backpack", "orange-turntable", "armchair"
 const FEATURES: { icon: UiIconName; title: string; text: string }[] = [
   { icon: "layers", title: "Four styles", text: "Outline, Outline Duo, Fill and Fill Duo share the same names, so switching style is one word." },
   { icon: "palette", title: "Recolor with CSS", text: "Icons use currentColor. Duo styles add a second tone you can set with one CSS variable." },
-  { icon: "shapes", title: "One consistent grid", text: "Drawn on an 18px grid with a 1.5px stroke and rounded joins, so icons sit well together." },
+  { icon: "shapes", title: "One consistent grid", text: "Built on a 24px grid with a 2px stroke and rounded joins, so icons sit well together." },
   { icon: "sparkle", title: "Free for everything", text: "MIT licensed. Use the icons in personal and commercial work, no attribution required." },
 ];
 
@@ -128,7 +129,7 @@ export default function HomePage() {
                     title={icon.n}
                     className="flex aspect-square items-center justify-center rounded-2xl bg-muted/60 outline-none transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring"
                   >
-                    <svg viewBox="0 0 18 18" width={28} height={28} aria-hidden="true" dangerouslySetInnerHTML={{ __html: body }} />
+                    <svg viewBox={VIEW_BOX} width={28} height={28} aria-hidden="true" dangerouslySetInnerHTML={{ __html: body }} />
                     <span className="sr-only">{icon.n}</span>
                   </Link>
                 </li>

@@ -1,8 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { StyleId } from "@/lib/icon-types";
-import { STYLES, STYLE_LABELS } from "@/lib/icon-types";
+import { STYLES, STYLE_LABELS, VIEW_BOX, type StyleId } from "@/lib/icon-types";
 import { loadKeyframes, playKeyframes, type KeyframeSpec } from "@/lib/motion-keyframes";
 import { specFor } from "@/lib/motion-play";
 import { SegmentedControl } from "@/components/SegmentedControl";
@@ -60,7 +59,7 @@ export function MotionShowcase({ icons }: { icons: { n: string; b: Partial<Recor
               <svg
                 key={style}
                 data-name={icon.n}
-                viewBox="0 0 18 18"
+                viewBox={VIEW_BOX}
                 className="size-16 overflow-visible"
                 aria-hidden="true"
                 dangerouslySetInnerHTML={{ __html: body }}

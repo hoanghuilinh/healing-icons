@@ -3,8 +3,9 @@
 
 import { createHash } from "node:crypto";
 import { optimize, type CustomPlugin } from "svgo";
+import { FRAME } from "../../src/lib/icon-types.ts";
+import { parsePathData, stringifyPathData, type PathItem } from "./svg-scale.ts";
 
-export const VIEWBOX = "0 0 18 18";
 const BLACK = new Set(["black", "#000", "#000000"]);
 const FORBIDDEN = new Set(["script", "foreignObject", "iframe", "object", "embed", "image"]);
 const ROOT_DROP = ["width", "height", "x", "y", "xmlns:xlink", "version", "style", "class", "id", "xml:space", "enable-background"];
@@ -165,8 +166,82 @@ const bakeTransformsPlugin: CustomPlugin = {
   }),
 };
 
+// Dọn đường sau khi SVGO làm tròn 3 số lẻ (31/12/2026, khung 24 có nhiều số 1/3):
+// - Hình tròn vẽ bằng hai cung nửa vòng: bán kính tròn lên chút xíu (7,334 thay vì 7,3335) là tâm lệch gần 0,1 đơn vị.
+//   Tròn xuống thì trình duyệt tự nới vừa đúng nửa vòng, tâm về đúng chỗ.
+// - Cung lẻ gần nửa vòng: tâm rất nhạy với cách làm tròn, không đoán được, nên báo lại để cả icon giữ 4 (cung nhỏ) hoặc 5 số lẻ.
+// - Mảng tô dài dưới 0,01 (không nhìn thấy, sót từ Figma): bỏ, để số mảng của hình không đổi theo cách làm tròn.
+function tidyPath(d: string, filled: boolean, info: { precision: number; need: number }): string | null {
+  const items = parsePathData(d);
+  let x = 0, y = 0, x0 = 0, y0 = 0, changed = false;
+  const subs: { items: PathItem[]; from: [number, number]; size: number }[] = [];
+  // Hai cung liền nhau, cung sau quay về điểm đầu của cung trước: đúng một hình tròn.
+  const pair = (i: number, j: number) => {
+    const [p, q] = [items[i], items[j]];
+    return p?.command === "a" && q?.command === "a" && Math.abs(p.args[5] + q.args[5]) < 0.003 && Math.abs(p.args[6] + q.args[6]) < 0.003;
+  };
+  for (const [i, it] of items.entries()) {
+    const { command: c, args: a } = it;
+    const rel = c === c.toLowerCase(), C = c.toUpperCase();
+    if (C === "Z") {
+      subs.at(-1)?.items.push(it);
+      [x, y] = [x0, y0];
+      continue;
+    }
+    const [ox, oy] = rel ? [x, y] : [0, 0];
+    const nx = C === "V" ? x : ox + a.at(C === "H" ? -1 : -2)!;
+    const ny = C === "H" ? y : oy + a.at(-1)!;
+    if (C === "A") {
+      const chord = Math.hypot(nx - x, ny - y);
+      const spare = a[0] * 2 - chord, unit = 10 ** info.precision;
+      if (a[0] === a[1] && chord > 0.5 && Math.abs(spare) < 0.02) {
+        if (pair(i, i + 1) || pair(i - 1, i)) {
+          if (spare > 0) {
+            a[0] = a[1] = Math.floor((chord * unit) / 2 + 1e-6) / unit;
+            changed = true;
+          }
+        } else info.need = Math.max(info.need, a[0] > 1.5 ? 5 : 4);
+      }
+    }
+    if (C === "M") {
+      subs.push({ items: [it], from: [nx, ny], size: 0 });
+      [x0, y0] = [nx, ny];
+    } else {
+      const s = subs.at(-1)!;
+      s.items.push(it);
+      const ctrl = C === "C" || C === "S" || C === "Q" ? a : C === "A" ? [nx - ox, ny - oy, 2 * a[0] * a[3] + nx - ox, ny - oy] : [];
+      for (let i = 0; i < ctrl.length; i += 2) s.size = Math.max(s.size, Math.abs(ox + ctrl[i] - s.from[0]), Math.abs(oy + ctrl[i + 1] - s.from[1]));
+      s.size = Math.max(s.size, Math.abs(nx - s.from[0]), Math.abs(ny - s.from[1]));
+    }
+    [x, y] = [nx, ny];
+  }
+  // Bỏ một mảng thì mảng sau (m tương đối) mất điểm tựa: chỉ bỏ khi mọi mảng còn lại mở đầu bằng M tuyệt đối.
+  const keep = filled ? subs.filter((s) => s.size >= 0.01) : subs;
+  if (keep.length < subs.length) {
+    if (!keep.length) return "";
+    keep.forEach((s) => (s.items[0] = { command: "M", args: [...s.from, ...s.items[0].args.slice(2)] }));
+    changed = true;
+  }
+  return changed ? stringifyPathData({ pathData: keep.flatMap((s) => s.items), precision: info.precision }) : null;
+}
+const tidyPathsPlugin = (info: { precision: number; need: number }): CustomPlugin => ({
+  name: "healingTidyPaths",
+  fn: () => ({
+    element: {
+      enter(node, parent) {
+        const a = node.attributes;
+        if (node.name !== "path" || !a.d) return;
+        const filled = a.fill !== "none" && !/fill:none/.test(a.style ?? "") && !(a.stroke && a.stroke !== "none") && !/(^|;)stroke:/.test(a.style ?? "");
+        const d = tidyPath(a.d, filled, info);
+        if (d === "") parent.children = parent.children.filter((c) => c !== node);
+        else if (d) a.d = d;
+      },
+    },
+  }),
+});
+
 // Figma bật Clip content thì bọc cả icon trong <g clip-path="url(#clip0_..)"> với <clipPath> là một
-// <rect> đúng bằng khung 18 x 18 (16/12/2026: Linh bật cho mọi component để thấy phần lố khung khi vẽ).
+// <rect> đúng bằng khung (18 trong Figma, 24 sau khi đổi khung) (16/12/2026: Linh bật cho mọi component để thấy phần lố khung khi vẽ).
 // viewBox đã cắt đúng khung đó nên lớp bọc thừa: gỡ ra để cấu trúc phần (animation) giữ như cũ.
 type XNode = { type: string; name?: string; attributes?: Record<string, string>; children?: XNode[] };
 const unwrapFrameClipPlugin: CustomPlugin = {
@@ -184,7 +259,7 @@ const unwrapFrameClipPlugin: CustomPlugin = {
           const kids = (n.children ?? []).filter((c) => c.type === "element");
           const r = kids[0]?.attributes ?? {};
           const zero = (v?: string) => !v || Number(v) === 0;
-          if (kids.length === 1 && kids[0].name === "rect" && Number(r.width) === 18 && Number(r.height) === 18 && zero(r.x) && zero(r.y) && !r.transform)
+          if (kids.length === 1 && kids[0].name === "rect" && Number(r.width) === FRAME && Number(r.height) === FRAME && zero(r.x) && zero(r.y) && !r.transform)
             full.add(n.attributes.id);
         });
         if (!full.size) return;
@@ -207,14 +282,16 @@ const unwrapFrameClipPlugin: CustomPlugin = {
   }),
 };
 
-// SVGO đổi đường cong gần tròn thành cung (makeArcs); với vài icon cung mới phình ra ngoài khung 18 x 18.
+// SVGO đổi đường cong gần tròn thành cung (makeArcs); với vài icon cung mới phình ra ngoài khung.
 const NO_ARCS = new Set(["user-bubble-check"]);
 
 /** Tối ưu và chuẩn hoá SVG. Ném lỗi nếu không đọc được. */
-export function normalizeSvg(source: string, name: string): Normalized {
+export function normalizeSvg(source: string, name: string, precision = 3): Normalized {
+  const tidy = { precision, need: precision };
   const info = { viewBox: undefined as string | undefined, colors: new Set<string>(), problems: [] as string[] };
   const { data } = optimize(source, {
     multipass: true,
+    floatPrecision: precision,
     plugins: [
       unwrapFrameClipPlugin,
       normalizePlugin(info),
@@ -235,11 +312,13 @@ export function normalizeSvg(source: string, name: string): Normalized {
         },
       },
       bakeTransformsPlugin,
+      tidyPathsPlugin(tidy),
       "removeDimensions",
       "removeScripts",
       { name: "prefixIds", params: { prefix: name, delim: "-", prefixClassNames: false } },
     ],
   });
+  if (precision === 3 && tidy.need > 3) return normalizeSvg(source, name, tidy.need);
   const body = data.replace(/^<svg[^>]*>/, "").replace(/<\/svg>\s*$/, "");
   return { body, viewBox: info.viewBox, colors: [...info.colors], problems: info.problems };
 }

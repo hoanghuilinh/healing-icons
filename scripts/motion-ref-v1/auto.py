@@ -5,6 +5,8 @@
 # scripts/references-match (WORK, mặc định /tmp/hl-match). Ra: motion/keyframes/auto.json.
 #   python3 scripts/motion-ref-v1/auto.py
 import json, math, os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "lib"))
+from frame24 import to24
 from unflip import no_flip, unflip
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -130,7 +132,7 @@ def build(feat):
         root["s"] = k((t0, 1, EO), (t0 + 0.3 * d, mx, sp("wobbly")), (t1, 1)); kind = "pop"
     if not kind: return None
     dur = max(p[0] for kk, v in root.items() if kk != "o" for p in v)
-    return {"dur": int(dur), "kind": kind, "root": root}
+    return to24({"dur": int(dur), "kind": kind, "root": root})  # số trong hàm này theo khung 18
 
 if __name__ == "__main__":
     idx = {a["id"]: a for a in json.load(open(os.path.join(REF, "index.json")))}

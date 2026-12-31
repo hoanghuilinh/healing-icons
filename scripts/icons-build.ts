@@ -19,8 +19,8 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { strToU8, zipSync } from "fflate";
-import { VIEWBOX, normalizeSvg } from "./lib/svg-normalize.ts";
-import { STYLES, STYLE_LABELS, type IconMeta, type StyleId } from "../src/lib/icon-types.ts";
+import { normalizeSvg } from "./lib/svg-normalize.ts";
+import { STYLES, STYLE_LABELS, VIEW_BOX, type IconMeta, type StyleId } from "../src/lib/icon-types.ts";
 import { UI_ICONS } from "./ui-icons.ts";
 import { attr, bboxOf, parseSvgBody, serialize, setAttr, strokedShapes } from "../src/lib/svg-node.ts";
 import { lottieOf } from "../src/lib/motion-lottie.ts";
@@ -50,8 +50,8 @@ const categoryLabels = readJson<Record<string, string>>("data/categories.json", 
 function optimizeSvg(source: string, name: string, file: string) {
   const r = normalizeSvg(source, name);
   for (const m of r.problems) issues.push({ level: "error", file: rel(file), message: m });
-  if (r.viewBox !== VIEWBOX) {
-    issues.push({ level: "error", file: rel(file), message: `viewBox là "${r.viewBox ?? "(không có)"}", cần "${VIEWBOX}"` });
+  if (r.viewBox !== VIEW_BOX) {
+    issues.push({ level: "error", file: rel(file), message: `viewBox là "${r.viewBox ?? "(không có)"}", cần "${VIEW_BOX}"` });
   }
   if (r.colors.length) {
     issues.push({ level: "warning", file: rel(file), message: `Có màu khác đen, giữ nguyên: ${r.colors.join(", ")}` });
@@ -242,7 +242,7 @@ for (const icon of sorted) {
     if (!body) continue;
     writeFileSync(
       path.join(svgDir, style, `${icon.name}.svg`),
-      `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 18 18">${body}</svg>\n`,
+      `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="${VIEW_BOX}">${body}</svg>\n`,
     );
   }
 }
@@ -273,7 +273,7 @@ for (const icon of sorted) {
     }));
     const cls = `hi-${icon.name}-${style}`;
     const css = animationCss(els, spec, cls, "loop");
-    const out = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 18 18" class="${cls}">${serialize(kids)}<style>${css}</style></svg>\n`;
+    const out = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="${VIEW_BOX}" class="${cls}">${serialize(kids)}<style>${css}</style></svg>\n`;
     animBytes += out.length;
     writeFileSync(path.join(animDir, style, `${icon.name}.svg`), out);
   }
@@ -303,7 +303,7 @@ writeFileSync(
   JSON.stringify({
     name: "Healing Icons",
     license: "MIT",
-    viewBox: "0 0 18 18",
+    viewBox: VIEW_BOX,
     styles: STYLES,
     svg: "https://healing-icons.vercel.app/svg/{style}/{name}.svg",
     animatedSvg: "https://healing-icons.vercel.app/svg-animated/{style}/{name}.svg",

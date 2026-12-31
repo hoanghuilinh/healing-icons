@@ -207,7 +207,7 @@ function build(name, ref, data) {
   const restLeaves = [...Array(nL).keys()].filter((l) => restF[l]);
   if (!restLeaves.length) throw new Error("mẫu không có path hiện ở khung cuối");
   const world = (e, P) => P.map((p) => ap(e.m, p));
-  // Căn khung Iconly (512) vào khung Healing (18) theo hộp bao của Outline.
+  // Căn khung Iconly (512) vào khung Healing (24) theo hộp bao của Outline.
   const ib = bbox(restLeaves.flatMap((l) => world(restF[l], restF[l].pts)));
   const hb = bbox(healing.outline.flatMap((e) => e.pts));
   const k = Math.max(hb[2] - hb[0], hb[3] - hb[1]) / Math.max(ib[2] - ib[0], ib[3] - ib[1]);
@@ -221,7 +221,7 @@ function build(name, ref, data) {
     const subs = R.sub.length > 1 ? R.sub.map((sp, s) => ({ l, s, id: `l${l}s${s}`, H: world(R, sp).map(toH) })) : [];
     // Đoạn con trùm gần hết path (vòng ngoài) thì bỏ đơn vị cả path, để mọi style cùng gán vào đoạn con đó.
     const wb = bbox(whole.H);
-    const covered = subs.some((u) => bbox(u.H).every((v, i) => Math.abs(v - wb[i]) < 0.3));
+    const covered = subs.some((u) => bbox(u.H).every((v, i) => Math.abs(v - wb[i]) < 0.4));
     if (!covered) units.push(whole);
     units.push(...subs);
   }
@@ -343,7 +343,7 @@ function build(name, ref, data) {
     if (e0 && dist(e0.pts[0], u.H[0]) > dist(e0.pts[0], u.H[u.H.length - 1])) tr.d = tr.d.map(([t, v]) => [t, -v]);
     const spec = { o: `vb ${o[0].toFixed(2)} ${o[1].toFixed(2)}` };
     const ident = { r: 0, tx: 0, ty: 0, sx: 1, sy: 1, d: 0 };
-    const TOL = { r: 0.3, tx: 0.01, ty: 0.01, sx: 0.003, sy: 0.003, d: 0.004 };
+    const TOL = { r: 0.3, tx: 0.013, ty: 0.013, sx: 0.003, sy: 0.003, d: 0.004 };
     // Góc cuối đưa về 0 (xoay đủ vòng).
     const endR = tr.r[tr.r.length - 1][1], turns = Math.round(endR / 360) * 360;
     if (turns) tr.r = tr.r.map(([t, v]) => [t, +(v - turns).toFixed(2)]);

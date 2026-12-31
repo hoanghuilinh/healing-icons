@@ -17,7 +17,7 @@ const cells = names.map((n, i) => {
   const x = (i % COLS) * W, y = Math.floor(i / COLS) * H;
   const body = ol.map((e, k) => `<g color="${COLORS[k % 10]}" style="--hi-c2:${COLORS[k % 10]}">${serialize([e.node]).replaceAll("var(--hi-c2,currentColor)", COLORS[k % 10]).replaceAll("currentColor", COLORS[k % 10])}</g>`).join("");
   const dots = ol.map((_, k) => `<text x="${4 + (k % 16) * 9}" y="${H - 6 - (ol.length > 16 && k < 16 ? 9 : 0)}" font-size="10" font-weight="700" fill="${COLORS[k % 10]}">${k % 10}</text>`).join("");
-  return `<g transform="translate(${x},${y})"><rect width="${W}" height="${H}" fill="#fff" stroke="#ddd"/><text x="4" y="11" font-size="${n.length > 24 ? 8 : 10}" fill="#111">${n}</text><svg x="13" y="15" width="124" height="124" viewBox="0 0 18 18"><rect width="18" height="18" fill="#f6f6f6"/>${body}</svg>${dots}</g>`;
+  return `<g transform="translate(${x},${y})"><rect width="${W}" height="${H}" fill="#fff" stroke="#ddd"/><text x="4" y="11" font-size="${n.length > 24 ? 8 : 10}" fill="#111">${n}</text><svg x="13" y="15" width="124" height="124" viewBox="0 0 24 24"><rect width="24" height="24" fill="#f6f6f6"/>${body}</svg>${dots}</g>`;
 });
 const h = Math.ceil(names.length / COLS) * H;
 await sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${COLS * W}" height="${h}" font-family="DejaVu Sans, sans-serif">${cells.join("")}</svg>`)).png().toFile(file);

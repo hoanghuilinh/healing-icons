@@ -1,7 +1,7 @@
 "use client";
 
 import { useIconBody } from "@/lib/icon-data";
-import type { StyleId } from "@/lib/icon-types";
+import { VIEW_BOX, type StyleId } from "@/lib/icon-types";
 import { cn } from "@/lib/utils";
 
 /** Vẽ một icon của thư viện (tự tải dữ liệu danh mục khi cần). Màu theo `color` của phần tử cha. */
@@ -24,7 +24,7 @@ export function IconGlyph({
   }
   return (
     <svg
-      viewBox="0 0 18 18"
+      viewBox={VIEW_BOX}
       width={size}
       height={size}
       aria-hidden="true"

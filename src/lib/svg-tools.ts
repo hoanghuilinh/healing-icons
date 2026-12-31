@@ -1,6 +1,7 @@
 // Ghép SVG hoàn chỉnh, chuyển sang JSX, PNG, data URI và tải file.
 
 import type { CSSProperties } from "react";
+import { FRAME, VIEW_BOX } from "./icon-types.ts";
 
 /** Bảng màu cho icon. Đây là dữ liệu xuất ra file SVG của người dùng (cần mã màu thật),
  *  không phải màu giao diện, nên được phép dùng hex. "default" (tên hiển thị Black) giữ currentColor: đen ở nền sáng, sáng ở nền tối. */
@@ -41,16 +42,16 @@ export const tintAttrs = (c: IconColor) =>
 export const PNG_DEFAULT_COLOR = "#171717";
 
 export function buildSvg(body: string, opts: { size?: number; color?: string | null } = {}) {
-  const size = opts.size ?? 18;
+  const size = opts.size ?? FRAME;
   const inner = opts.color ? body.replaceAll("currentColor", opts.color) : body;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 18 18">${inner}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="${VIEW_BOX}">${inner}</svg>`;
 }
 
 /** Gộp nhiều icon thành một SVG sprite: mỗi icon là một `<symbol id="hi-<tên>">`, dùng bằng `<svg><use href="#hi-<tên>"/></svg>`. */
 export function buildSprite(items: { name: string; body: string; color?: string | null }[]) {
   const symbols = items.map(({ name, body, color }) => {
     const inner = color ? body.replaceAll("currentColor", color) : body;
-    return `  <symbol id="hi-${name}" viewBox="0 0 18 18">${inner}</symbol>`;
+    return `  <symbol id="hi-${name}" viewBox="${VIEW_BOX}">${inner}</symbol>`;
   });
   return `<svg xmlns="http://www.w3.org/2000/svg" style="display:none">\n${symbols.join("\n")}\n</svg>`;
 }
@@ -78,7 +79,7 @@ export const componentName = (name: string) => {
 
 /** Component React chép-dán được. */
 export function svgToJsx(name: string, body: string, opts: { size?: number; color?: string | null; root?: string } = {}) {
-  const root = opts.root ?? 'viewBox="0 0 18 18"';
+  const root = opts.root ?? `viewBox="${VIEW_BOX}"`;
   const jsxBody = body
     .replace(/\s([a-zA-Z:-]+)="([^"]*)"/g, (_, attr: string, value: string) =>
       attr === "style" ? ` style=${styleToObject(value)}` : ` ${camel(attr)}="${value}"`,
@@ -87,7 +88,7 @@ export function svgToJsx(name: string, body: string, opts: { size?: number; colo
   const color = opts.color ? ` color="${opts.color}"` : "";
   return `export function ${componentName(name)}(props: React.SVGProps<SVGSVGElement>) {
   return (
-    <svg xmlns="http://www.w3.org/2000/svg" width={${opts.size ?? 18}} height={${opts.size ?? 18}} ${root}${color} {...props}>
+    <svg xmlns="http://www.w3.org/2000/svg" width={${opts.size ?? FRAME}} height={${opts.size ?? FRAME}} ${root}${color} {...props}>
       ${jsxBody}
     </svg>
   );

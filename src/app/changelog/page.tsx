@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { CONTAINER } from "@/lib/site";
+import { VIEW_BOX } from "@/lib/icon-types";
 import { getChangelog, getIcon } from "@/lib/icons.server";
 import { CodeCopy } from "@/components/CodeCopy";
 
@@ -24,7 +25,7 @@ function IconTiles({ names }: { names: string[] }) {
             title={icon.n}
             className="flex aspect-square items-center justify-center rounded-xl bg-muted/60 outline-none transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring"
           >
-            <svg viewBox="0 0 18 18" width={22} height={22} aria-hidden="true" dangerouslySetInnerHTML={{ __html: icon.b.outline ?? Object.values(icon.b)[0]! }} />
+            <svg viewBox={VIEW_BOX} width={22} height={22} aria-hidden="true" dangerouslySetInnerHTML={{ __html: icon.b.outline ?? Object.values(icon.b)[0]! }} />
             <span className="sr-only">{icon.n}</span>
           </Link>
         </li>

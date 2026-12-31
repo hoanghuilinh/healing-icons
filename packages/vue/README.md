@@ -40,11 +40,15 @@ Other attributes (`class`, `style`, `@click`, `aria-*`) are passed to the `<svg>
 | `size` | `24` | Width and height (number or CSS length) |
 | `color` | `currentColor` | Icon color |
 | `secondary-color` | `color` | Color of the secondary layer of duo icons |
-| `stroke-width` | icon's own | Stroke width of stroked icons, in viewBox units (18-unit grid) |
+| `stroke-width` | icon's own | Stroke width of stroked icons, in viewBox units (24-unit grid, 2 by default) |
 | `title` |  | Accessible label; without it the icon is `aria-hidden` |
 | `animate` | `"none"` | `"hover"`, `"click"`, `"mount"` (once when shown) or `"loop"` (rests 1.2 s between runs; `loader` icons spin without a pause) |
 
 To play on your own trigger, take a template ref and call `play()`.
+
+## Upgrading from 1.x
+
+2.0 moves every icon from an 18 x 18 grid to 24 x 24. Names, imports and rendered sizes stay the same. If you pass `stroke-width`, multiply it by 4/3 (1.5 becomes 2).
 
 ## Upgrading from 0.x
 
@@ -61,6 +65,11 @@ Use animation sparingly: an empty state, a success message, a feature card. Keep
 icons.
 
 ## Changelog
+
+### 2.0.0
+
+- Breaking: every icon is now on a 24 x 24 grid (`viewBox="0 0 24 24"`) with a 2-unit stroke, scaled evenly from the 18 x 18 grid and 1.5 stroke. Shapes, motion, names, imports and rendered sizes stay the same.
+- If you pass `stroke-width`, multiply it by 4/3 (1.5 becomes 2).
 
 ### 1.0.13
 

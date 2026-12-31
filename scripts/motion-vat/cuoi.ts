@@ -23,7 +23,7 @@ for (const n of names) {
     const off = last.some((x) => x && (x.m.some((v, i) => Math.abs(v - [1, 0, 0, 1, 0, 0][i]) > 0.004) || Math.abs(x.d ?? 0) > 0.004));
     if (!off) continue;
     drawn++;
-    const draw = (end: boolean) => sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="90" height="90" viewBox="0 0 18 18"><rect width="18" height="18" fill="#fff"/>${els.map((e, i) => `<g ${end && last[i] ? `transform="matrix(${last[i]!.m.join(" ")})"` : ""}>${serialize([e.node]).replaceAll("var(--hi-c2,currentColor)", "#1d4ed8").replaceAll("currentColor", "#000")}</g>`).join("")}</svg>`)).greyscale().raw().toBuffer();
+    const draw = (end: boolean) => sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="90" height="90" viewBox="0 0 24 24"><rect width="24" height="24" fill="#fff"/>${els.map((e, i) => `<g ${end && last[i] ? `transform="matrix(${last[i]!.m.join(" ")})"` : ""}>${serialize([e.node]).replaceAll("var(--hi-c2,currentColor)", "#1d4ed8").replaceAll("currentColor", "#000")}</g>`).join("")}</svg>`)).greyscale().raw().toBuffer();
     const [a, b] = await Promise.all([draw(false), draw(true)]);
     let d = 0;
     for (let i = 0; i < a.length; i++) if (Math.abs(a[i] - b[i]) > 70) d++;

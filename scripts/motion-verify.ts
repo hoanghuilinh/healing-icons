@@ -1,5 +1,5 @@
 // Kiểm tra chuyển động trên bản build (out/): ba nơi chạy cùng dữ liệu phải ra cùng hình.
-//   1. Web (playKeyframes, Web Animations API) so với Animated SVG (CSS ở tab Animated): toạ độ 5 điểm của khung 18x18
+//   1. Web (playKeyframes, Web Animations API) so với Animated SVG (CSS ở tab Animated): toạ độ 5 điểm của khung 24 x 24
 //      và độ mờ của từng phần tử con, mỗi 37 ms. Lệch tối đa cho phép 0,05 đơn vị viewBox.
 //   2. Lottie cố định (/lottie/, chạy bằng lottie-web) so với Animated SVG cố định (/svg-animated/): tỉ lệ điểm ảnh lệch
 //      ở 8 thời điểm. Trung vị phải dưới 0,5%, từng file dưới 25% (lottie-web giữ độ dày nét khi phóng không đều: envelope).
@@ -94,7 +94,7 @@ async function webCheck(names: string[]) {
           const a = Array.from(prev.children), b = Array.from(exp.children).filter((e) => e.tagName !== "style");
           a.forEach((el, i) => {
             const m1 = mat(el), m2 = mat(b[i]);
-            for (const [x, y] of [[0, 0], [18, 0], [0, 18], [18, 18], [9, 9]]) {
+            for (const [x, y] of [[0, 0], [24, 0], [0, 24], [24, 24], [12, 12]]) {
               const p1 = m1.transformPoint({ x, y }), p2 = m2.transformPoint({ x, y });
               w = Math.max(w, Math.hypot(p1.x - p2.x, p1.y - p2.y));
             }

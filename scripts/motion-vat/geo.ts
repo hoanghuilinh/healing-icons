@@ -53,7 +53,7 @@ export function iou(a: B, b: B) {
   const d = Math.hypot(a.x + a.width / 2 - b.x - b.width / 2, a.y + a.height / 2 - b.y - b.height / 2);
   return i / (area(a) + area(b) - i || 1) + 0.15 / (1 + d);
 }
-/** Gốc biến đổi: b t l r c bl br tl tr theo hộp của bộ phận, hoặc "x,y" toạ độ khung 18. */
+/** Gốc biến đổi: b t l r c bl br tl tr theo hộp của bộ phận, hoặc "x,y" toạ độ khung 24. */
 export function originAt(o: string, b: B): string | null {
   const m = /^(-?[\d.]+),(-?[\d.]+)$/.exec(o);
   if (m) return `vb ${m[1]} ${m[2]}`;
@@ -85,12 +85,12 @@ export function overflowOf(els: El[], spec: KeyframeSpec): number {
   for (const e of els) {
     const f = framesOf(e, spec);
     if (!f) continue;
-    const b = boxHull(e), base = Math.max(0, -b.x, -b.y, b.x + b.width - 18, b.y + b.height - 18);
+    const b = boxHull(e), base = Math.max(0, -b.x, -b.y, b.x + b.width - 24, b.y + b.height - 24);
     for (const { m, op } of f.frames) {
       if (op !== null && op < 0.02) continue;
       for (const [x, y] of e.hull) {
         const X = m[0] * x + m[2] * y + m[4], Y = m[1] * x + m[3] * y + m[5];
-        worst = Math.max(worst, -X - base, -Y - base, X - 18 - base, Y - 18 - base);
+        worst = Math.max(worst, -X - base, -Y - base, X - 24 - base, Y - 24 - base);
       }
     }
   }

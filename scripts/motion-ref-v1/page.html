@@ -61,7 +61,7 @@ const grid = document.getElementById("grid");
 grid.innerHTML = Object.entries(D).map(([n, d]) => `
 <section class="card">
   <div><h2>${n}</h2><div class="src">Học theo: <b>${d.src}</b> · ${d.tier} · ${d.dur} ms</div></div>
-  <div class="tiles">${Object.entries(d.b).map(([s, b]) => `<button class="tile" data-n="${n}" aria-label="Chạy ${n} ${ST[s]}"><svg viewBox="0 0 18 18" class="mi" data-icon="${n}" aria-hidden="true"><g data-root>${b}</g></svg><small>${ST[s]}</small></button>`).join("")}</div>
+  <div class="tiles">${Object.entries(d.b).map(([s, b]) => `<button class="tile" data-n="${n}" aria-label="Chạy ${n} ${ST[s]}"><svg viewBox="0 0 24 24" class="mi" data-icon="${n}" aria-hidden="true"><g data-root>${b}</g></svg><small>${ST[s]}</small></button>`).join("")}</div>
   <div class="rev" data-n="${n}"><button data-v="ok" aria-pressed="${R[n]?.v === "ok"}">Ổn</button><button data-v="fix" aria-pressed="${R[n]?.v === "fix"}">Cần sửa</button><input placeholder="Ghi chú" value="${(R[n]?.t || "").replace(/"/g, "&quot;")}" aria-label="Ghi chú ${n}"></div>
 </section>`).join("");
 for (const [n, d] of Object.entries(D)) for (const p of d.dash) document.querySelectorAll(`.mi[data-icon="${n}"] [data-part="${p}"]`).forEach((el) => { el.setAttribute("pathLength", "1"); el.style.strokeDasharray = "1 1"; });

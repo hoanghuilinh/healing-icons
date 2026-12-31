@@ -1,7 +1,7 @@
 // motion/vat/*.txt -> motion/keyframes/vat.json (keyframe) và motion/vat-map.json (gán bộ phận từng style).
 //   npm run motion:vat                 mọi icon trong motion/vat
 //   npm run motion:vat -- food weather chỉ các file này (phần còn lại giữ nguyên)
-// Tự tạo chỗ trong khung 18 x 18: chuyển động vượt khung thì thu cả icon nhẹ trong lúc động (tới 0,8), vẫn vượt mới giảm biên độ.
+// Tự tạo chỗ trong khung 24 x 24: chuyển động vượt khung thì thu cả icon nhẹ trong lúc động (tới 0,8), vẫn vượt mới giảm biên độ.
 import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { parseVat, toSpec, CURVES, type Raw } from "./dsl.ts";
@@ -19,7 +19,7 @@ const all = only.length > 0 && !TMP;
 const out: Record<string, KeyframeSpec> = all ? read("motion/keyframes/vat.json") : {};
 const maps: Record<string, Record<string, (string | null)[]>> = all ? read("motion/vat-map.json") : {};
 const errors: string[] = [], notes: string[] = [];
-const LIM = 0.02;
+const LIM = 0.027;
 
 const scaleTrack = (k: string, tr: Track, a: number): Track => {
   if (k === "d" || k === "op") return tr;
@@ -49,7 +49,7 @@ function solve(raw: Raw, icon: IconEls, base: KeyframeSpec): KeyframeSpec {
   let best = base;
   if (worst0 > LIM) {
     const cand: [number, number, number, string][] = [];
-    const os = base.root ? [""] : ["vb 9 9", "vb 9 17", "vb 9 1", "vb 1 9", "vb 17 9", "vb 9 13", "vb 9 5"];
+    const os = base.root ? [""] : ["vb 12 12", "vb 12 22.667", "vb 12 1.333", "vb 1.333 12", "vb 22.667 12", "vb 12 17.333", "vb 12 6.667"];
     for (const a of [1, 0.92, 0.84, 0.76, 0.68, 0.6, 0.5, 0.4, 0.3]) for (const m of [1, 0.96, 0.92, 0.88, 0.84, 0.8, 0.76]) for (const o of m < 1 ? os : [""]) cand.push([(1 - a) * 1.2 + (1 - m), a, m, o]);
     cand.sort((x, y) => x[0] - y[0]);
     const hit = cand.find(([, a, m, o]) => over(main, build(a, m, o)) <= LIM);
@@ -117,7 +117,7 @@ for (const f of files) {
     for (const s of STYLES) for (const [k, idx] of Object.entries(raw.over[s] ?? {})) if (!boxes[k] && icon[s] && idx.every((i) => icon[s]![i])) boxes[k] = union(idx.map((i) => icon[s]![i].box));
     for (const k of Object.keys(raw.parts)) if (k === "tint") errors.push(`${raw.name}: "tint" là tên dành riêng của engine, đổi tên bộ phận`);
     const whole = union(ol.map((e) => e.box));
-    const origin = (o: string, b: B) => originAt(o, b) ?? (errors.push(`${raw.name}: gốc "${o}" sai`), "vb 9 9");
+    const origin = (o: string, b: B) => originAt(o, b) ?? (errors.push(`${raw.name}: gốc "${o}" sai`), "vb 12 12");
     let root: PartSpec | undefined;
     for (const [k, p] of Object.entries(raw.parts)) {
       if (k === "root") root = toSpec(p, origin(p.origin, whole), raw.dur);

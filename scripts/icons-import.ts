@@ -6,6 +6,7 @@
 // Ghi thật sau khi đã xem báo cáo:
 //   npm run icons:import -- <thư mục hoặc file .zip> --apply
 //
+// Khung 18 x 18 (cách Linh vẽ trong Figma) tự nhân 4/3 thành 24 x 24, nét 1,5 thành 2 (31/12/2026); khung 24 giữ nguyên.
 // So sánh SVG SAU khi chuẩn hoá (cùng cách với build) nên khác biệt do Figma xuất
 // (id, kích thước, khoảng trắng) không bị tính là "vẽ lại".
 // Báo cáo: reports/import-report.md (commit cùng thay đổi) và reports/import-preview.html
@@ -15,11 +16,12 @@ import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, wr
 import os from "node:os";
 import path from "node:path";
 import { unzipSync } from "fflate";
-import { STYLES, STYLE_LABELS as STYLE_LABEL, type StyleId } from "../src/lib/icon-types.ts";
-import { VIEWBOX, bodyHash, normalizeSvg } from "./lib/svg-normalize.ts";
+import { FRAME, STYLES, STYLE_LABELS as STYLE_LABEL, VIEW_BOX, type StyleId } from "../src/lib/icon-types.ts";
+import { bodyHash, normalizeSvg } from "./lib/svg-normalize.ts";
+import { toFrame } from "./lib/svg-scale.ts";
 import { suggestWord, unknownWords } from "./lib/spelling.ts";
 import { GAP_LABEL, GAP_LIMIT, styleGaps, type Gaps } from "./lib/style-gaps.ts";
-import { measureBounds, overflow, shifted, type Box } from "./lib/svg-bounds.ts";
+import { measureBounds, overflow, OVER, shifted, type Box } from "./lib/svg-bounds.ts";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const ICONS_DIR = path.join(ROOT, "icons");
@@ -109,6 +111,7 @@ const emptyInFigma = new Set(JSON.parse(readFileSync(path.join(ROOT, "data/figma
 type Item = { style: StyleId; category: string; name: string; raw: string; body: string; from: string };
 const notes: string[] = [];
 const problems: string[] = [];
+let rescaled = 0;
 const incoming = new Map<string, Item>(); // khoá: style/name
 
 for (const styleFolder of dirs(styleRoot)) {
@@ -146,10 +149,11 @@ for (const styleFolder of dirs(styleRoot)) {
         problems.push(`Trùng tên \`${name}\` trong style ${style}: \`${incoming.get(key)!.from}\` và \`${relFrom}\` (giữ file đầu)`);
         continue;
       }
-      const raw = readFileSync(full, "utf8");
       try {
+        const { svg: raw, from } = toFrame(readFileSync(full, "utf8"));
+        if (from && from !== FRAME) rescaled++;
         const n = normalizeSvg(raw, name);
-        if (n.viewBox !== VIEWBOX) problems.push(`viewBox \`${n.viewBox ?? "(không có)"}\` (cần ${VIEWBOX}): \`${relFrom}\``);
+        if (n.viewBox !== VIEW_BOX) problems.push(`viewBox \`${n.viewBox ?? "(không có)"}\` (cần 0 0 18 18 hoặc ${VIEW_BOX}): \`${relFrom}\``);
         for (const p of n.problems) problems.push(`${p}: \`${relFrom}\``);
         if (n.colors.length) problems.push(`Có màu khác đen (${n.colors.join(", ")}), website không đổi được màu: \`${relFrom}\``);
         for (const p of duoProblems(raw, style)) problems.push(`${p}: \`${relFrom}\``);
@@ -241,15 +245,16 @@ for (const [key, oldHash] of Object.entries(pending)) {
 }
 
 // ---- Hình ra ngoài khung, style bị dịch lệch (đo trong Chromium; máy không có Playwright thì bỏ qua) ----
-// Lố dưới 0,05 đơn vị là sai số đường cong khi xuất, không báo.
+// Số đo báo theo px ở khung 18 của Figma để Linh sửa ngay được. Lố dưới 0,05 px là sai số đường cong khi xuất, không báo.
 const geometry: string[] = [];
 const bounds = await measureBounds([...incoming].map(([key, i]) => ({ key, body: i.body })));
 if (!bounds) notes.push("Không có Playwright nên chưa đo hình ra ngoài khung (cài: npm i -g playwright)");
 else {
-  const fmt = (b: Box) => b.map((v) => +v.toFixed(2)).join(", ");
+  const px = (v: number) => +((v * 18) / FRAME).toFixed(2);
+  const fmt = (b: Box) => b.map(px).join(", ");
   for (const [key, item] of incoming) {
     const b = bounds.get(key);
-    if (b && overflow(b) > 0.05) geometry.push(`Hình ra ngoài khung 18 x 18 (${+overflow(b).toFixed(2)} đơn vị, khung bao ${fmt(b)}): \`${item.from}\``);
+    if (b && overflow(b) > OVER) geometry.push(`Hình ra ngoài khung (${px(overflow(b))} px ở khung 18 của Figma, khung bao ${fmt(b)}): \`${item.from}\``);
   }
   for (const name of new Set([...incoming.values()].map((i) => i.name))) {
     const have = STYLES.filter((s) => bounds.has(`${s}/${name}`));
@@ -259,7 +264,7 @@ else {
       // Chỉ báo style lệch khỏi số đông (dời chỗ so với ít nhất 2 style khác, hoặc chỉ có 2 style cùng kích thước).
       if (off.length >= 2 || (off.length === 1 && have.length === 2)) {
         const [dx, dy] = off[0][1]!;
-        geometry.push(`\`${name}\` ${STYLE_LABEL[s]} dời chỗ (x ${dx > 0 ? "+" : ""}${dx}, y ${dy > 0 ? "+" : ""}${dy}) so với ${off.map(([t]) => STYLE_LABEL[t]).join(", ")}: cùng hình, kiểm tra vị trí lớp Vector trong Figma`);
+        geometry.push(`\`${name}\` ${STYLE_LABEL[s]} dời chỗ (x ${dx > 0 ? "+" : ""}${px(dx)}, y ${dy > 0 ? "+" : ""}${px(dy)} px ở khung 18 của Figma) so với ${off.map(([t]) => STYLE_LABEL[t]).join(", ")}: cùng hình, kiểm tra vị trí lớp Vector trong Figma`);
       }
     }
   }
@@ -371,6 +376,7 @@ const lines: string[] = [
   "| | Số lượng |",
   "|---|---|",
   `| Icon (tên) trong nguồn | ${newNames.size} |`,
+  `| File khung 18 tự đổi thành 24 | ${rescaled} |`,
   `| Icon mới hoàn toàn | ${brandNew.length} |`,
   `| Icon bị xoá hoàn toàn | ${gone.length} |`,
   `| File SVG mới (theo style) | ${added.length} |`,
@@ -417,7 +423,7 @@ mkdirSync(path.join(ROOT, "reports"), { recursive: true });
 writeFileSync(path.join(ROOT, "reports/import-report.md"), lines.join("\n"));
 
 // Xem trước HTML: icon vẽ lại (cũ / mới) và icon mới.
-const svg = (body: string) => `<svg viewBox="0 0 18 18" width="36" height="36">${body}</svg>`;
+const svg = (body: string) => `<svg viewBox="${VIEW_BOX}" width="36" height="36">${body}</svg>`;
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 const card = (label: string, inner: string) => `<figure>${inner}<figcaption>${esc(label)}</figcaption></figure>`;
 const html = `<!doctype html><meta charset="utf-8"><title>Xem trước nhập icon</title>

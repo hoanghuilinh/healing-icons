@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { VIEW_BOX } from "@/lib/icon-types";
 import { createIcon, type HealingIcon, type IconAnimation } from "@/lib/icon-component";
 import { loadKeyframes } from "@/lib/motion-keyframes";
 import { Button } from "@/components/ui/button";
@@ -45,7 +46,7 @@ export function PackagesDemo({ icons, lang }: { icons: DemoIcon[]; lang: "en" | 
                   className={i.mode === "click" || i.mode === "hover" ? "cursor-pointer" : undefined}
                 />
               ) : (
-                <svg viewBox="0 0 18 18" width={40} height={40} aria-hidden dangerouslySetInnerHTML={{ __html: i.body }} />
+                <svg viewBox={VIEW_BOX} width={40} height={40} aria-hidden dangerouslySetInnerHTML={{ __html: i.body }} />
               )}
             </div>
             <code className="font-mono text-xs text-foreground">animate=&quot;{i.mode}&quot;</code>

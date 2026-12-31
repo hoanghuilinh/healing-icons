@@ -20,7 +20,7 @@ const svg = Object.fromEntries(STYLES.map((s) => [s, Object.fromEntries(names.fl
   return existsSync(f) ? [[n, readFileSync(f, "utf8")]] : [];
 }))]));
 const data = JSON.stringify({ names, var: variant, cat: Object.fromEntries(names.map((n) => [n, category.get(n) ?? ""])), labels, svg }).replaceAll("</", "<\\/");
-const intro = `${names.length} icon vẽ sát mép, nhấn vào trong nên không bao giờ vượt khung 18 x 18. Icon nào chưa đẹp, ghi tên icon kèm nhận xét.`;
+const intro = `${names.length} icon vẽ sát mép, nhấn vào trong nên không bao giờ vượt khung 24 x 24. Icon nào chưa đẹp, ghi tên icon kèm nhận xét.`;
 const html = readFileSync(path.join(ROOT, "scripts/motion-inward-page/template.html"), "utf8").replace("__INTRO__", intro).replace("__DATA__", () => data);
 mkdirSync(path.join(ROOT, "reports"), { recursive: true });
 writeFileSync(path.join(ROOT, "reports/inward-review.html"), html);

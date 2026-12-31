@@ -13,7 +13,7 @@ const C = ({ children }: { children: React.ReactNode }) => <code className="font
 const Code = ({ children, vi }: { children: string; vi?: boolean }) => <CodeCopy code={children} lang={vi ? "vi" : "en"} />;
 
 const total = TOTAL_ICONS.toLocaleString("en-US");
-const SPRITE = `<!-- once, right after <body> -->\n<svg xmlns="http://www.w3.org/2000/svg" style="display:none">\n  <symbol id="hi-star" viewBox="0 0 18 18">...</symbol>\n  <symbol id="hi-heart" viewBox="0 0 18 18">...</symbol>\n</svg>\n\n<!-- anywhere -->\n<svg width="24" height="24" class="icon"><use href="#hi-star" /></svg>`;
+const SPRITE = `<!-- once, right after <body> -->\n<svg xmlns="http://www.w3.org/2000/svg" style="display:none">\n  <symbol id="hi-star" viewBox="0 0 24 24">...</symbol>\n  <symbol id="hi-heart" viewBox="0 0 24 24">...</symbol>\n</svg>\n\n<!-- anywhere -->\n<svg width="24" height="24" class="icon"><use href="#hi-star" /></svg>`;
 const CSS = `.icon {\n  color: #059669;      /* main color */\n  --hi-c2: #34D399;    /* second tone in Duo styles */\n}`;
 const REACT = `<StarIcon className="size-5 text-amber-500" aria-label="Favorite" />`;
 const INSTALL = `npm i @healing-icons/react    # React 18+\nnpm i @healing-icons/vue      # Vue 3.3+\nnpm i @healing-icons/svelte   # Svelte 5`;
@@ -37,7 +37,7 @@ const PROPS: Record<DocsLang, [string, string, string][]> = {
     ["size", "24", "Width and height in px"],
     ["color", "currentColor", "Main color"],
     ["secondaryColor", "color", "Second tone in Duo styles (--hi-c2)"],
-    ["strokeWidth", "1.5", "Stroke width, Outline styles"],
+    ["strokeWidth", "2", "Stroke width, Outline styles"],
     ["title", "", "Accessible name; without it the icon is hidden from screen readers"],
     ["animate", "\"none\"", "\"hover\", \"click\", \"mount\", \"loop\" or \"none\""],
   ],
@@ -45,7 +45,7 @@ const PROPS: Record<DocsLang, [string, string, string][]> = {
     ["size", "24", "Rộng và cao (px)"],
     ["color", "currentColor", "Màu chính"],
     ["secondaryColor", "color", "Tông thứ hai ở style Duo (--hi-c2)"],
-    ["strokeWidth", "1.5", "Độ dày nét, style Outline"],
+    ["strokeWidth", "2", "Độ dày nét, style Outline"],
     ["title", "", "Tên cho trình đọc màn hình; không có thì icon bị ẩn khỏi trình đọc"],
     ["animate", "\"none\"", "\"hover\", \"click\", \"mount\", \"loop\" hoặc \"none\""],
   ],
@@ -110,7 +110,7 @@ const UPGRADE: Record<DocsLang, { head: [string, string]; rows: [React.ReactNode
       [<C key="a">@healing-icons/react/outline/BellIcon</C>, <C key="b">@healing-icons/react/outline/bell</C>],
       [<><C>HealingIconsProvider</C>, <C>createHealingIcons</C></>, "Removed: pass props, or wrap the icon in your own component"],
       [<><C>DynamicIcon</C>, <C>/dynamic</C></>, <>Removed: import icons by name, or fetch <C>/svg/&lt;style&gt;/&lt;name&gt;.svg</C></>],
-      [<C key="a">absoluteStrokeWidth</C>, <>Removed: <C>strokeWidth</C> is in viewBox units (18), so use <C>px × 18 / size</C></>],
+      [<C key="a">absoluteStrokeWidth</C>, <>Removed: <C>strokeWidth</C> is in viewBox units (24), so use <C>px × 24 / size</C></>],
       [<><C>strokeWidth=&quot;2&quot;</C> (string)</>, <><C>strokeWidth={2}</C> (number)</>],
       [<>Types <C>Icon</C>, <C>IconName</C>, <C>IconStyle</C></>, <><C>HealingIcon</C>; the name list is in <C>/icons.json</C></>],
     ],
@@ -124,7 +124,7 @@ const UPGRADE: Record<DocsLang, { head: [string, string]; rows: [React.ReactNode
       [<C key="a">@healing-icons/react/outline/BellIcon</C>, <C key="b">@healing-icons/react/outline/bell</C>],
       [<><C>HealingIconsProvider</C>, <C>createHealingIcons</C></>, "Đã bỏ: truyền props, hoặc bọc icon trong component riêng của bạn"],
       [<><C>DynamicIcon</C>, <C>/dynamic</C></>, <>Đã bỏ: import icon theo tên, hoặc tải <C>/svg/&lt;style&gt;/&lt;tên&gt;.svg</C></>],
-      [<C key="a">absoluteStrokeWidth</C>, <>Đã bỏ: <C>strokeWidth</C> tính theo viewBox (18), nên dùng <C>px × 18 / size</C></>],
+      [<C key="a">absoluteStrokeWidth</C>, <>Đã bỏ: <C>strokeWidth</C> tính theo viewBox (24), nên dùng <C>px × 24 / size</C></>],
       [<><C>strokeWidth=&quot;2&quot;</C> (chuỗi)</>, <><C>strokeWidth={2}</C> (số)</>],
       [<>Kiểu <C>Icon</C>, <C>IconName</C>, <C>IconStyle</C></>, <><C>HealingIcon</C>; danh sách tên ở <C>/icons.json</C></>],
     ],
@@ -206,9 +206,9 @@ const CONTENT: Record<DocsLang, { title: string; lead: string; onPage: string; s
         title: "Size and stroke",
         body: (
           <p>
-            Icons are drawn on an 18 × 18 grid with a 1.5px stroke, rounded caps and rounded joins. They look sharpest at 18px and
-            its multiples, and work well from 16px to 48px. Change the size with the width and height attributes; the viewBox stays{" "}
-            <C>0 0 18 18</C>.
+            Icons sit on a 24 × 24 grid with a 2px stroke, rounded caps and rounded joins. They work well from 16px and look sharpest
+            at 36px and 48px. Change the size with the width and height attributes; the viewBox stays{" "}
+            <C>0 0 24 24</C>.
           </p>
         ),
       },
@@ -272,11 +272,15 @@ const CONTENT: Record<DocsLang, { title: string; lead: string; onPage: string; s
       },
       {
         id: "upgrade",
-        title: "Upgrading from 0.x",
+        title: "Upgrading",
         body: (
           <>
             <p>
-              1.0 is a new API with motion built in. Imports such as <C>{'import { BellIcon } from "@healing-icons/react"'}</C> keep working; the rest changes as below. Update the package
+              <strong className="font-medium text-foreground">From 1.x to 2.0:</strong> every icon moves from an 18 × 18 grid to 24 × 24. Names, imports and rendered sizes stay the same. If you pass{" "}
+              <C>strokeWidth</C>, multiply it by 4/3 (<C>1.5</C> becomes <C>2</C>). If you wrap our SVG markup yourself, change the viewBox to <C>0 0 24 24</C> and copy the markup again.
+            </p>
+            <p>
+              <strong className="font-medium text-foreground">From 0.x:</strong> 1.0 is a new API with motion built in. Imports such as <C>{'import { BellIcon } from "@healing-icons/react"'}</C> keep working; the rest changes as below. Update the package
               with <C>npm i @healing-icons/react@latest</C> (or <C>vue</C>, <C>svelte</C>).
             </p>
             <UpgradeTable lang="en" />
@@ -396,8 +400,8 @@ const CONTENT: Record<DocsLang, { title: string; lead: string; onPage: string; s
         title: "Kích thước và nét",
         body: (
           <p>
-            Icon vẽ trên lưới 18 × 18, nét 1.5px, đầu nét và góc nối bo tròn. Icon sắc nét nhất ở 18px và các bội số, dùng tốt từ 16px
-            đến 48px. Đổi kích thước bằng thuộc tính width và height; viewBox giữ nguyên <C>0 0 18 18</C>.
+            Icon nằm trên lưới 24 × 24, nét 2px, đầu nét và góc nối bo tròn. Icon dùng tốt từ 16px và sắc nét nhất ở 36px và
+            48px. Đổi kích thước bằng thuộc tính width và height; viewBox giữ nguyên <C>0 0 24 24</C>.
           </p>
         ),
       },
@@ -461,11 +465,15 @@ const CONTENT: Record<DocsLang, { title: string; lead: string; onPage: string; s
       },
       {
         id: "upgrade",
-        title: "Nâng cấp từ 0.x",
+        title: "Nâng cấp",
         body: (
           <>
             <p>
-              1.0 là API mới, có sẵn chuyển động. Dòng import như <C>{'import { BellIcon } from "@healing-icons/react"'}</C> vẫn chạy; phần còn lại đổi như bảng dưới. Cập nhật gói bằng{" "}
+              <strong className="font-medium text-foreground">Từ 1.x lên 2.0:</strong> mọi icon chuyển từ lưới 18 × 18 sang 24 × 24. Tên, dòng import và cỡ hiển thị giữ nguyên. Nếu bạn truyền{" "}
+              <C>strokeWidth</C>, hãy nhân 4/3 (<C>1.5</C> thành <C>2</C>). Nếu bạn tự bọc phần thân SVG, đổi viewBox thành <C>0 0 24 24</C> và chép lại phần thân.
+            </p>
+            <p>
+              <strong className="font-medium text-foreground">Từ 0.x:</strong> 1.0 là API mới, có sẵn chuyển động. Dòng import như <C>{'import { BellIcon } from "@healing-icons/react"'}</C> vẫn chạy; phần còn lại đổi như bảng dưới. Cập nhật gói bằng{" "}
               <C>npm i @healing-icons/react@latest</C> (hoặc <C>vue</C>, <C>svelte</C>).
             </p>
             <UpgradeTable lang="vi" />

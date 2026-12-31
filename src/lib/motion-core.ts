@@ -24,7 +24,7 @@ export type KeyframeSpec = {
   tint?: string;
   lag2?: boolean;
   draw?: boolean;
-  /** Thu biên độ (0 đến 1) để chuyển động không ra khỏi khung 18 x 18: xoay, dịch nhân fit; scale lệch khỏi 1 nhân fit. motion/fit.json, npm run motion:clip. */
+  /** Thu biên độ (0 đến 1) để chuyển động không ra khỏi khung 24 x 24: xoay, dịch nhân fit; scale lệch khỏi 1 nhân fit. motion/fit.json, npm run motion:clip. */
   fit?: number;
   /** Chỉ dùng spec này ở các style này (kiểu nhấn chỉ ở style bị yếu, 17/12/2026); style khác dùng `else` (keyframe thấp hơn lúc gộp) hoặc preset, kèm hệ số fit của icon. */
   styles?: string[];
@@ -315,7 +315,7 @@ export function samplePlan(plan: Plan, dur: number): Sample[] {
   });
 }
 
-const TOL = { t: 0.01, r: 0.3, s: 0.003, d: 0.004, op: 0.01 };
+const TOL = { t: 0.0133, r: 0.3, s: 0.003, d: 0.004, op: 0.01 };
 const tolOf = [TOL.r, TOL.t, TOL.t, TOL.s, TOL.s, TOL.r];
 function straight(fr: Sample[], i: number, j: number) {
   const a = fr[i],

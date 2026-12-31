@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import Link from "next/link";
+import { VIEW_BOX } from "@/lib/icon-types";
 import { loadKeyframes, playKeyframes, keyframesFor } from "@/lib/motion-keyframes";
 
 // Trang chủ, mục "In motion": 6 icon có keyframe riêng. Chạy lần lượt một lượt khi cuộn tới (tải keyframe lúc đó),
@@ -45,7 +46,7 @@ export function HomeMotion({ icons }: { icons: { n: string; body: string }[] }) 
           >
             <svg
               data-name={icon.n}
-              viewBox="0 0 18 18"
+              viewBox={VIEW_BOX}
               className="size-12 overflow-visible"
               aria-hidden="true"
               dangerouslySetInnerHTML={{ __html: icon.body }}

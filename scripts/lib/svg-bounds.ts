@@ -1,8 +1,12 @@
-// Đo khung bao hình vẽ (đơn vị viewBox 18 x 18) của icon đã chuẩn hoá, trong Chromium (Playwright).
+// Đo khung bao hình vẽ (đơn vị viewBox 24 x 24) của icon đã chuẩn hoá, trong Chromium (Playwright).
 // Tính cả transform và nửa nét stroke. Dùng cho icons:import: báo hình ra ngoài khung và style bị dịch lệch
 // (Linh, 16/12/2026: 14 file Fill lệch 0,5 nên lố khung, chỉ thấy khi làm animation).
 import { createRequire } from "node:module";
 
+import { FRAME } from "../../src/lib/icon-types.ts";
+
+/** Lố khung từ mức này trở lên mới tính (0,05 px ở khung 18 của Figma); thấp hơn là sai số đường cong khi xuất. */
+export const OVER = 0.067;
 export type Box = [number, number, number, number];
 const require = createRequire(import.meta.url);
 
@@ -19,14 +23,14 @@ export async function measureBounds(items: { key: string; body: string }[]): Pro
   const browser = await chromium.launch();
   const page = await browser.newPage();
   const out = new Map<string, Box>();
-  const S = 100; // px mỗi đơn vị
+  const S = 75; // px mỗi đơn vị
   for (let i = 0; i < items.length; i += 400) {
     const batch = items.slice(i, i + 400);
     const res: (Box | null)[] = await page.evaluate(
-      ({ bodies, S }: { bodies: string[]; S: number }) => {
+      ({ bodies, S, F }: { bodies: string[]; S: number; F: number }) => {
         document.body.style.margin = "0";
         return bodies.map((body) => {
-          document.body.innerHTML = `<svg viewBox="0 0 18 18" width="${18 * S}" height="${18 * S}" style="overflow:visible;position:absolute;left:${5 * S}px;top:${5 * S}px">${body}</svg>`;
+          document.body.innerHTML = `<svg viewBox="0 0 ${F} ${F}" width="${F * S}" height="${F * S}" style="overflow:visible;position:absolute;left:${5 * S}px;top:${5 * S}px">${body}</svg>`;
           const svg = document.body.firstElementChild as SVGSVGElement;
           const o = svg.getBoundingClientRect();
           let b: number[] | null = null;
@@ -42,17 +46,17 @@ export async function measureBounds(items: { key: string; body: string }[]): Pro
           return b && (b.map((v) => Math.round(v * 1000) / 1000) as [number, number, number, number]);
         });
       },
-      { bodies: batch.map((x) => x.body), S },
+      { bodies: batch.map((x) => x.body), S, F: FRAME },
     );
     res.forEach((r, j) => r && out.set(batch[j].key, r));
   }
   // Khung bao cộng nửa nét ở cả hai chiều nên phóng đại ở nét chéo / cung: icon nghi lố khung thì vẽ ra
-  // điểm ảnh (40 px mỗi đơn vị, trừ 1 px viền khử răng cưa: nét chạm đúng mép như hand-check không bị tính là lố) và lấy khoảng cách mực xa nhất ngoài khung làm số đo thật.
-  const suspects = items.filter((x) => out.has(x.key) && overflow(out.get(x.key)!) > 0.05);
+  // điểm ảnh (30 px mỗi đơn vị, trừ 1 px viền khử răng cưa: nét chạm đúng mép như hand-check không bị tính là lố) và lấy khoảng cách mực xa nhất ngoài khung làm số đo thật.
+  const suspects = items.filter((x) => out.has(x.key) && overflow(out.get(x.key)!) > OVER);
   for (const x of suspects) {
-    const far: number = await page.evaluate(async (body: string) => {
-      const P = 40, M = 4, W = (18 + 2 * M) * P;
-      const src = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${-M} ${-M} ${18 + 2 * M} ${18 + 2 * M}" width="${W}" height="${W}" style="color:#000">${body}</svg>`;
+    const far: number = await page.evaluate(async ({ body, F }: { body: string; F: number }) => {
+      const P = 30, M = 5, W = (F + 2 * M) * P;
+      const src = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${-M} ${-M} ${F + 2 * M} ${F + 2 * M}" width="${W}" height="${W}" style="color:#000">${body}</svg>`;
       const img = new Image();
       img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(src);
       await img.decode();
@@ -65,25 +69,25 @@ export async function measureBounds(items: { key: string; body: string }[]): Pro
       for (let y = 0; y < W; y++)
         for (let x = 0; x < W; x++) {
           if (d[(y * W + x) * 4 + 3] < 128) continue;
-          const u = Math.max(M * P - x, x + 1 - (M + 18) * P, M * P - y, y + 1 - (M + 18) * P);
+          const u = Math.max(M * P - x, x + 1 - (M + F) * P, M * P - y, y + 1 - (M + F) * P);
           if (u > 1) far = Math.max(far, (u - 1) / P);
         }
       return far;
-    }, x.body);
+    }, { body: x.body, F: FRAME });
     const b = out.get(x.key)!;
     // Giữ khung bao nhưng kẹp phần lố về đúng số đo điểm ảnh.
-    out.set(x.key, [Math.max(b[0], -far), Math.max(b[1], -far), Math.min(b[2], 18 + far), Math.min(b[3], 18 + far)]);
+    out.set(x.key, [Math.max(b[0], -far), Math.max(b[1], -far), Math.min(b[2], FRAME + far), Math.min(b[3], FRAME + far)]);
   }
   await browser.close();
   return out;
 }
 
-/** Phần lố ra ngoài khung 18 x 18 lớn nhất (đơn vị viewBox), 0 nếu nằm trọn. */
-export const overflow = (b: Box) => Math.max(0, -b[0], -b[1], b[2] - 18, b[3] - 18);
+/** Phần lố ra ngoài khung 24 x 24 lớn nhất (đơn vị viewBox), 0 nếu nằm trọn. */
+export const overflow = (b: Box) => Math.max(0, -b[0], -b[1], b[2] - FRAME, b[3] - FRAME);
 
-/** Cùng kích thước hình (sai số 0,02) nhưng dịch chỗ từ 0,25 trở lên: dấu hiệu dời nhầm vị trí khi vẽ. */
+/** Cùng kích thước hình (sai số 0,027) nhưng dịch chỗ từ 0,33 trở lên: dấu hiệu dời nhầm vị trí khi vẽ. */
 export function shifted(a: Box, b: Box): [number, number] | null {
-  const same = Math.abs(a[2] - a[0] - (b[2] - b[0])) < 0.02 && Math.abs(a[3] - a[1] - (b[3] - b[1])) < 0.02;
+  const same = Math.abs(a[2] - a[0] - (b[2] - b[0])) < 0.027 && Math.abs(a[3] - a[1] - (b[3] - b[1])) < 0.027;
   const dx = Math.round((a[0] - b[0]) * 100) / 100, dy = Math.round((a[1] - b[1]) * 100) / 100;
-  return same && (Math.abs(dx) >= 0.25 || Math.abs(dy) >= 0.25) ? [dx, dy] : null;
+  return same && (Math.abs(dx) >= 0.33 || Math.abs(dy) >= 0.33) ? [dx, dy] : null;
 }

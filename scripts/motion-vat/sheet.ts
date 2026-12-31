@@ -38,7 +38,7 @@ const rows = names.map((n) => {
         }
         return serialize([node]);
       }).join("");
-      return `<td class="${s}"><svg width="${S}" height="${S}" viewBox="0 0 18 18">${body}</svg></td>`;
+      return `<td class="${s}"><svg width="${S}" height="${S}" viewBox="0 0 24 24">${body}</svg></td>`;
     });
   });
   return `<tr><th>${n}</th>${cells.join("")}</tr>`;

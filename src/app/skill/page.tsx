@@ -51,7 +51,7 @@ export default function SkillPage() {
         <h1 className="text-4xl font-semibold tracking-tight">AI skill</h1>
         <p className="text-lg text-muted-foreground">
           A skill file that teaches Claude and other coding agents to pick icons from the {total} Healing Icons, fetch the SVG and use it the right way:
-          inline, <code className="font-mono text-base text-foreground">currentColor</code>, sized on the 18px grid, with accessible labels.
+          inline, <code className="font-mono text-base text-foreground">currentColor</code>, sized on the 24px grid, with accessible labels.
           It also covers the {count25d.total} icons in 2.5D and {count3d.total} in 3D for illustrations.
         </p>
       </header>

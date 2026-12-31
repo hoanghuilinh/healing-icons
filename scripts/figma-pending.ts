@@ -6,6 +6,7 @@ import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { bodyHash, normalizeSvg } from "./lib/svg-normalize.ts";
+import { toFrame } from "./lib/svg-scale.ts";
 
 const FILE = path.resolve(import.meta.dirname, "../data/figma-pending.json");
 const [rev, ...keys] = process.argv.slice(2);
@@ -23,7 +24,7 @@ for (const key of keys) {
   if (!find(now)) throw new Error(`Không có icon ${key} trong icons/`);
   if (key in pending) continue; // giữ dấu của hình cũ nhất: đó là hình Figma đang có
   const old = find(files);
-  pending[key] = old ? bodyHash(normalizeSvg(git("show", `${rev}:${old}`), name).body) : null; // null: Figma chưa có icon này
+  pending[key] = old ? bodyHash(normalizeSvg(toFrame(git("show", `${rev}:${old}`)).svg, name).body) : null; // null: Figma chưa có icon này
 }
 writeFileSync(FILE, JSON.stringify(Object.fromEntries(Object.entries(pending).sort()), null, 1) + "\n");
 console.log(`icons:pending: ${Object.keys(pending).length} icon chờ sửa trong Figma`);

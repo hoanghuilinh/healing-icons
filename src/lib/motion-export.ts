@@ -2,6 +2,7 @@
 // Dùng chung lõi với website (motion-core.ts): cùng spec, cùng lấy mẫu và rút gọn khung, nên chạy y hệt.
 // Phần tử có cùng chuỗi khung (ví dụ chuyển động cả khối) dùng chung một @keyframes; lớp trễ dùng animation-delay.
 // CSS sinh ở motion-css.ts (không cần DOM, build dùng để tạo /svg-animated/); animatedSvg là bản cho trình duyệt.
+import { FRAME, VIEW_BOX } from "./icon-types.ts";
 import type { KeyframeSpec } from "./motion-core";
 import { animationCss, type ExportEl, type Trigger } from "./motion-css";
 import { baseOpacity, isColor2, loadKeyframes, strokedShapes } from "./motion-keyframes";
@@ -25,9 +26,9 @@ export function animatedSvg(body: string, spec: KeyframeSpec, opts: { id: string
   const cls = `hi-${opts.id}`.replace(/[^a-zA-Z0-9_-]/g, "-");
   const NS = "http://www.w3.org/2000/svg";
   const host = document.createElementNS(NS, "svg");
-  host.setAttribute("viewBox", "0 0 18 18");
-  host.setAttribute("width", "18");
-  host.setAttribute("height", "18");
+  host.setAttribute("viewBox", VIEW_BOX);
+  host.setAttribute("width", String(FRAME));
+  host.setAttribute("height", String(FRAME));
   host.style.cssText = "position:absolute;left:-9999px;top:0;visibility:hidden";
   host.innerHTML = body;
   document.body.appendChild(host);
@@ -48,7 +49,7 @@ export function animatedSvg(body: string, spec: KeyframeSpec, opts: { id: string
     const css = animationCss(els, spec, cls, opts.trigger);
     let inner = host.innerHTML;
     if (opts.color) inner = inner.replaceAll("currentColor", opts.color);
-    return `<svg xmlns="${NS}" width="${size}" height="${size}" viewBox="0 0 18 18" class="${cls}">${inner}<style>${css}</style></svg>`;
+    return `<svg xmlns="${NS}" width="${size}" height="${size}" viewBox="${VIEW_BOX}" class="${cls}">${inner}<style>${css}</style></svg>`;
   } finally {
     host.remove();
   }

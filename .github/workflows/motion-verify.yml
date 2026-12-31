@@ -1,6 +1,6 @@
 # Kiểm tra chuyển động (npm run motion:verify) cho mọi PR có sửa phần chuyển động hoặc icon:
 # web so với Animated SVG và Lottie so với Animated SVG trên bản build; rồi build 3 gói npm và cài thử (packages:smoke).
-# Lỗi thì PR có dấu đỏ. Đo vượt khung 18 x 18 (motion:clip) trên icon PR đổi hình hoặc chuyển động.
+# Lỗi thì PR có dấu đỏ. Đo vượt khung 24 x 24 (motion:clip) trên icon PR đổi hình hoặc chuyển động.
 # Tiết kiệm phút Actions: smoke chỉ chạy khi PR đổi phần gói npm; đẩy commit mới thì huỷ lượt cũ.
 name: Motion verify
 

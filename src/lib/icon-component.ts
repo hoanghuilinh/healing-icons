@@ -15,7 +15,7 @@ export type IconProps = Omit<SVGProps<SVGSVGElement>, "ref" | "color"> & {
   color?: string;
   /** Màu lớp phụ của icon Duo. Mặc định theo color. */
   secondaryColor?: string;
-  /** Độ dày nét (đơn vị viewBox 18) của icon có nét. */
+  /** Độ dày nét (đơn vị viewBox 24, mặc định 2) của icon có nét. */
   strokeWidth?: number;
   /** Nhãn cho trình đọc màn hình; không có thì icon được ẩn (aria-hidden). */
   title?: string;
@@ -64,7 +64,7 @@ export function createIcon(name: string, body: string, spec: KeyframeSpec, displ
       xmlns: "http://www.w3.org/2000/svg",
       width: size,
       height: size,
-      viewBox: "0 0 18 18",
+      viewBox: "0 0 24 24",
       "data-icon": name,
       ...(title ? { role: "img", "aria-label": title } : { "aria-hidden": true }),
       ...rest,

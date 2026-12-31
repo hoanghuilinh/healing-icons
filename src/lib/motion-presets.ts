@@ -58,9 +58,9 @@ const NAME_RULES: [RegExp, SharedPreset][] = [
 
 /** Hướng trượt (đơn vị viewBox) theo từ chỉ hướng trong tên, cho preset slide. */
 const DIRECTIONS: [RegExp, [number, number]][] = [
-  [/(^|-)(up|top|upload|north)(-|$)/, [0, -3.4]],
-  [/(^|-)(down|bottom|download|south)(-|$)/, [0, 3.4]],
-  [/(^|-)(left|back|previous|prev|west|undo)(-|$)/, [-3.4, 0]],
+  [/(^|-)(up|top|upload|north)(-|$)/, [0, -4.533]],
+  [/(^|-)(down|bottom|download|south)(-|$)/, [0, 4.533]],
+  [/(^|-)(left|back|previous|prev|west|undo)(-|$)/, [-4.533, 0]],
 ];
 
 export type PresetChoice = { preset: SharedPreset; dx?: number; dy?: number };
@@ -70,7 +70,7 @@ export function presetFor(name: string, category: string, style: IconStyle): Pre
   // draw cần nét: Fill / Fill Duo không có stroke nên dùng pulse.
   if (preset === "draw" && (style === "fill" || style === "fill-duo")) preset = "pulse";
   if (preset !== "slide") return { preset };
-  const dir = DIRECTIONS.find(([re]) => re.test(name))?.[1] ?? [3.4, 0];
+  const dir = DIRECTIONS.find(([re]) => re.test(name))?.[1] ?? [4.533, 0];
   return { preset, dx: dir[0], dy: dir[1] };
 }
 
@@ -88,7 +88,7 @@ export function presetSpec(c: PresetChoice): KeyframeSpec {
   return s;
 }
 function makePreset(c: PresetChoice): KeyframeSpec {
-  const o = "vb 9 9";
+  const o = "vb 12 12";
   const base = { kind: c.preset, lag2: true };
   switch (c.preset) {
     case "bounce":
@@ -100,7 +100,7 @@ function makePreset(c: PresetChoice): KeyframeSpec {
     case "rotate":
       return { ...base, dur: 850, root: { o, r: at([[0, 0, sp("snappy")], [850, 360, null]]) } };
     case "slide": {
-      const dx = c.dx ?? 3.4, dy = c.dy ?? 0;
+      const dx = c.dx ?? 4.533, dy = c.dy ?? 0;
       const go = (v: number) => at([[0, 0, EI], [220, v, null], [226, -v, sp("snappy")], [650, 0, null]]);
       return { ...base, dur: 650, root: { o, tx: go(dx), ty: go(dy), op: at([[0, 1, EI], [220, 0, null], [226, 0, EO], [420, 1, null]]) } };
     }

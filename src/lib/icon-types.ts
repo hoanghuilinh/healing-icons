@@ -1,5 +1,9 @@
 // Kiểu dữ liệu icon dùng chung cho script build và website.
 
+/** Cạnh khung vẽ của mọi icon 2D (31/12/2026: đổi từ 18 sang 24, nét 1,5 thành 2). */
+export const FRAME = 24;
+export const VIEW_BOX = "0 0 24 24";
+
 export const STYLES = ["outline", "outline-duo", "fill", "fill-duo"] as const;
 export type StyleId = (typeof STYLES)[number];
 

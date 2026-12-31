@@ -1,14 +1,14 @@
 // Kiểu nhấn vào trong (motion/keyframes/inward.json): icon vẽ sát mép chỉ thu nhỏ, về 1 không nảy quá,
-// nên không bao giờ vượt khung 18 x 18 (17/12/2026). Dùng chung cho motion:clip --fit và motion:inward-page.
+// nên không bao giờ vượt khung 24 x 24 (17/12/2026). Dùng chung cho motion:clip --fit và motion:inward-page.
 const E = "0.33,0,0.67,1";
 const O = "0.2,0,0,1";
 
 export const INWARD_VARIANTS = {
-  press: { dur: 650, kind: "press", src: "inward", root: { o: "vb 9 9", s: [[0, 1, E], [150, 0.84, O], [650, 1, null]] } },
-  tilt: { dur: 750, kind: "press", src: "inward", root: { o: "vb 9 9", s: [[0, 1, E], [150, 0.84, E], [350, 0.9, E], [750, 1, null]], r: [[0, 0, E], [150, -8, E], [350, 4, E], [750, 0, null]] } },
-  squash: { dur: 700, kind: "press", src: "inward", root: { o: "vb 9 18", sx: [[0, 1, E], [150, 0.94, O], [700, 1, null]], sy: [[0, 1, E], [150, 0.84, O], [700, 1, null]] } },
+  press: { dur: 650, kind: "press", src: "inward", root: { o: "vb 12 12", s: [[0, 1, E], [150, 0.84, O], [650, 1, null]] } },
+  tilt: { dur: 750, kind: "press", src: "inward", root: { o: "vb 12 12", s: [[0, 1, E], [150, 0.84, E], [350, 0.9, E], [750, 1, null]], r: [[0, 0, E], [150, -8, E], [350, 4, E], [750, 0, null]] } },
+  squash: { dur: 700, kind: "press", src: "inward", root: { o: "vb 12 24", sx: [[0, 1, E], [150, 0.94, O], [700, 1, null]], sy: [[0, 1, E], [150, 0.84, O], [700, 1, null]] } },
   // Nhấn rồi gật hai nhịp (người, tay, giao tiếp): góc nhỏ khi đã thu nhỏ nên vẫn trong khung.
-  nod: { dur: 900, kind: "press", src: "inward", root: { o: "vb 9 9", s: [[0, 1, E], [150, 0.84, E], [600, 0.88, O], [900, 1, null]], r: [[0, 0, E], [150, -7, E], [300, 6, E], [450, -4, E], [600, 2, E], [900, 0, null]] } },
+  nod: { dur: 900, kind: "press", src: "inward", root: { o: "vb 12 12", s: [[0, 1, E], [150, 0.84, E], [600, 0.88, O], [900, 1, null]], r: [[0, 0, E], [150, -7, E], [300, 6, E], [450, -4, E], [600, 2, E], [900, 0, null]] } },
 } as const;
 
 export type InwardVariant = keyof typeof INWARD_VARIANTS;

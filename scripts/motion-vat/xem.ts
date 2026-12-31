@@ -2,7 +2,7 @@
 //   npm run motion:ky -- <tên,tên> <thư mục ảnh>
 // Ảnh: <tên>.png (24 khung x 4 style, mỗi style 2 hàng), <tên>-24.png (12 khung ở 24 px), <tên>-nho.png (16 và 20 px, nền sáng rồi tối).
 // và <tên>-mau.png (outline, fill một màu như mặc định trên web: phần màu 2 trùng màu chính).
-// Đo ở cả 4 style: hình nghỉ và khung cuối trùng hình gốc; không ra ngoài 18 x 18; không nhảy hình giữa hai khung;
+// Đo ở cả 4 style: hình nghỉ và khung cuối trùng hình gốc; không ra ngoài 24 x 24; không nhảy hình giữa hai khung;
 // không hở sọc ở chỗ nối hai mảng (cỡ 16, 20, 24, 48 px); rê chuột lại ở 19 thời điểm không giật, không văng khỏi khung; chạy xong sạch; đứng yên khi máy giảm chuyển động.
 import nodeModule, { createRequire } from "node:module";
 import { readFileSync } from "node:fs";
@@ -35,7 +35,7 @@ await Promise.all(names.split(",").map(async (n) => {
   p.on("pageerror", (e: Error) => console.log(n, e.message));
   await p.goto(`http://localhost:${(srv.address() as { port: number }).port}/`);
   const goc = Object.fromEntries(STYLES.map((s) => [s, normalizeSvg(readFileSync(path.join(ROOT, "icons", s, categoryOf.get(n)!, n + ".svg"), "utf8"), n).body]));
-  // Đo: mỗi khung vẽ có lề 6 đơn vị; 40 khung mỗi style
+  // Đo: mỗi khung vẽ có lề 8 đơn vị; 40 khung mỗi style
   const N = 44;
   await p.evaluate(async ({ K, goc, STYLES }: { K: { spec: KeyframeSpec; ve: Record<string, string> }; goc: Record<string, string>; STYLES: string[] }) => {
     const { playKeyframes } = await import("/motion-runtime.js" as string) as typeof import("../../src/lib/motion-runtime.ts");
@@ -46,7 +46,7 @@ await Promise.all(names.split(",").map(async (n) => {
         const h = document.createElement("div"); h.className = "h"; if (o.cot) h.style.cssText = `flex-wrap:wrap;width:${o.cot * (o.px + 2 * o.pad)}px`; document.body.append(h);
         for (const u of o.goc ? [-1, ...o.at] : o.at) {
           const c = document.createElement("div"); c.className = "o"; h.append(c);
-          c.innerHTML = `<svg width="${o.px}" height="${o.px}" viewBox="0 0 18 18">${u < 0 ? goc[s] : K.ve[s].replaceAll("ID", "k" + id++)}</svg>`;
+          c.innerHTML = `<svg width="${o.px}" height="${o.px}" viewBox="0 0 24 24">${u < 0 ? goc[s] : K.ve[s].replaceAll("ID", "k" + id++)}</svg>`;
           if (u < 0) continue;
           const v = c.firstElementChild as SVGSVGElement;
           if (u === 0) continue;
@@ -76,12 +76,12 @@ await Promise.all(names.split(",").map(async (n) => {
   await p.evaluate("ve({px:95,pad:3,cot:12,at:Array.from({length:24},(_,i)=>i/23)});document.head.innerHTML='<style>svg{--hi-c2:currentColor!important}</style>'");
   await sharp(await p.screenshot()).toBuffer().then(async (f: Buffer) => sharp({ create: { width: 1212, height: 404, channels: 3, background: "#fff" } }).composite([{ input: await sharp(f).extract({ left: 0, top: 0, width: 1212, height: 202 }).toBuffer(), left: 0, top: 0 }, { input: await sharp(f).extract({ left: 0, top: 404, width: 1212, height: 202 }).toBuffer(), left: 0, top: 202 }]).png().toFile(`${out}/${n}-mau.png`));
   await p.evaluate("document.head.innerHTML=''");
-  const px = 54, pad = 18, w = px + 2 * pad;
+  const px = 72, pad = 24, w = px + 2 * pad; // 3 điểm ảnh mỗi đơn vị: số lẻ thì mép nhoè khác nhau, báo lệch sai
   await p.setViewportSize({ width: w * (N + 2), height: w * 4 });
   await p.evaluate(`ve({px:${px},pad:${pad},goc:true,at:Array.from({length:${N + 1}},(_,i)=>i/${N})})`);
   const { data, info } = await sharp(await p.screenshot()).greyscale().raw().toBuffer({ resolveWithObject: true });
   const at = (x: number, y: number) => 255 - data[y * info.width + x];
-  // deu: hình đều (sao 5 cánh) kết thúc ở một bước lặp, trùng hình gốc nhưng răng cưa mép khác đi: cho lệch tối đa 0,15 đơn vị ở mép.
+  // deu: hình đều (sao 5 cánh) kết thúc ở một bước lặp, trùng hình gốc nhưng răng cưa mép khác đi: cho lệch tối đa 0,2 đơn vị ở mép.
   const nguong = (i: number) => (Object.values(K.spec.parts as Record<string, { deu?: string }>).some((x) => x.deu) && i > 1 ? 115 : 40);
   STYLES.forEach((s, j) => {
     for (const i of [1, N + 1]) { let d = 0; for (let y = 0; y < w; y++) for (let x = 0; x < w; x++) if (Math.abs(at(x, j * w + y) - at(i * w + x, j * w + y)) > nguong(i)) d++; if (d > 12) { bad++; console.log(`${n} ${s}: ${i === 1 ? "hình nghỉ" : "khung cuối"} lệch hình gốc ${d} điểm ảnh`); } }
@@ -90,11 +90,11 @@ await Promise.all(names.split(",").map(async (n) => {
     if (ink > 1.5) { bad++; console.log(`${n} ${s}: vượt khung ở ${Math.round((k / N) * K.spec.dur)} ms (mực ${ink.toFixed(1)})`); }
   });
   // Rê chuột lại ở 9 thời điểm (cột nhóm 9), xem 8 khung trong 140 ms nối dáng: không khung nào ra ngoài
-  const LAI = Array.from({ length: 39 }, (_, i) => (i + 1) / 40), SAU = [20, 45, 70, 90, 110, 140, 180], OL = 56, LE = 8;
+  const LAI = Array.from({ length: 39 }, (_, i) => (i + 1) / 40), SAU = [20, 45, 70, 90, 110, 140, 180], OL = 56, LE = 4; // 48 điểm ảnh, 2 mỗi đơn vị
   await p.setViewportSize({ width: LAI.length * SAU.length * OL, height: 4 * OL });
   await p.evaluate(async ({ K, STYLES, LAI, SAU, OL, LE }: { K: { spec: KeyframeSpec; ve: Record<string, string> }; STYLES: string[]; LAI: number[]; SAU: number[]; OL: number; LE: number }) => {
     const { playKeyframes } = await import("/motion-runtime.js" as string) as typeof import("../../src/lib/motion-runtime.ts");
-    document.body.innerHTML = "<style>div{position:absolute;padding:" + LE + "px}svg{display:block;overflow:visible;color:#000}</style>" + STYLES.map((s, j) => LAI.flatMap((_, a) => SAU.map((_, c) => `<div style="left:${(a * SAU.length + c) * OL}px;top:${j * OL}px"><svg data-a="${a}" data-c="${c}" width="${OL - 2 * LE}" height="${OL - 2 * LE}" viewBox="0 0 18 18">${K.ve[s].replaceAll("ID", `l${j}_${a}_${c}`)}</svg></div>`)).join("")).join("");
+    document.body.innerHTML = "<style>div{position:absolute;padding:" + LE + "px}svg{display:block;overflow:visible;color:#000}</style>" + STYLES.map((s, j) => LAI.flatMap((_, a) => SAU.map((_, c) => `<div style="left:${(a * SAU.length + c) * OL}px;top:${j * OL}px"><svg data-a="${a}" data-c="${c}" width="${OL - 2 * LE}" height="${OL - 2 * LE}" viewBox="0 0 24 24">${K.ve[s].replaceAll("ID", `l${j}_${a}_${c}`)}</svg></div>`)).join("")).join("");
     document.querySelectorAll("svg").forEach((v) => {
       const an = () => v.getAnimations({ subtree: true });
       playKeyframes(v, K.spec); an().forEach((x) => (x.currentTime = LAI[+v.dataset.a!] * K.spec.dur));
@@ -111,7 +111,7 @@ await Promise.all(names.split(",").map(async (n) => {
   // Chạy lại giữa chừng, chạy xong, giảm chuyển động
   const chay = async (giam: boolean) => p.evaluate(async ({ K, STYLES, giam }: { K: { spec: KeyframeSpec; ve: Record<string, string> }; STYLES: string[]; giam: boolean }) => {
     const { playKeyframes } = await import("/motion-runtime.js" as string) as typeof import("../../src/lib/motion-runtime.ts");
-    document.body.innerHTML = STYLES.map((s) => `<svg width="180" height="180" viewBox="0 0 18 18">${K.ve[s].replaceAll("ID", "r" + s)}</svg>`).join("");
+    document.body.innerHTML = STYLES.map((s) => `<svg width="180" height="180" viewBox="0 0 24 24">${K.ve[s].replaceAll("ID", "r" + s)}</svg>`).join("");
     const vs = Array.from(document.querySelectorAll("svg")), an = (v: Element) => v.getAnimations({ subtree: true });
     const dang = (v: Element) => Array.from(v.querySelectorAll("[data-part]")).flatMap((e) => { const m = new DOMMatrix(getComputedStyle(e).transform); return [m.a, m.b, m.c, m.d, m.e, m.f]; });
     // Hình đều: dáng quay thêm n bước quanh tâm thì mắt không thấy khác, nên so với bước gần nhất.
@@ -139,7 +139,7 @@ await Promise.all(names.split(",").map(async (n) => {
     await q.goto(`http://localhost:${(srv.address() as { port: number }).port}/`);
     await q.evaluate(async ({ K, STYLES, CO, F, O }: { K: { spec: KeyframeSpec; ve: Record<string, string> }; STYLES: string[]; CO: number[]; F: number; O: number }) => {
       const { playKeyframes } = await import("/motion-runtime.js" as string) as typeof import("../../src/lib/motion-runtime.ts");
-      document.body.innerHTML = "<style>div{position:absolute}svg{display:block;color:#000;--hi-c2:#000}</style>" + STYLES.flatMap((s) => CO.map((px) => [s, px] as const)).map(([s, px], j) => Array.from({ length: F }, (_, i) => `<div style="left:${i * O + 2}px;top:${j * O + 2}px"><svg data-i="${i}" width="${px}" height="${px}" viewBox="0 0 18 18">${K.ve[s].replaceAll("ID", `s${j}_${i}`)}</svg></div>`).join("")).join("");
+      document.body.innerHTML = "<style>div{position:absolute}svg{display:block;color:#000;--hi-c2:#000}</style>" + STYLES.flatMap((s) => CO.map((px) => [s, px] as const)).map(([s, px], j) => Array.from({ length: F }, (_, i) => `<div style="left:${i * O + 2}px;top:${j * O + 2}px"><svg data-i="${i}" width="${px}" height="${px}" viewBox="0 0 24 24">${K.ve[s].replaceAll("ID", `s${j}_${i}`)}</svg></div>`).join("")).join("");
       document.querySelectorAll("svg").forEach((v) => { const i = +v.dataset.i!; if (!i) return; playKeyframes(v, K.spec); for (const a of v.getAnimations({ subtree: true })) { a.pause(); a.currentTime = Math.min((K.spec.dur * i) / (F - 1), K.spec.dur - 0.5); } });
     }, { K: { spec: K.spec, ve: K.ve }, STYLES, CO, F, O });
     const r = await sharp(await q.screenshot()).greyscale().raw().toBuffer({ resolveWithObject: true });

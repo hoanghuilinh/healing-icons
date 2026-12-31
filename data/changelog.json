@@ -1,5 +1,19 @@
 [
   {
+    "date": "2026-12-31",
+    "title": "24 × 24 grid: npm packages 2.0.0",
+    "summary": "Every 2D icon moves from an 18 × 18 grid with a 1.5px stroke to 24 × 24 with a 2px stroke, scaled evenly, so shapes and motion look the same. SVG, sprite, Lottie and code snippets now use viewBox 0 0 24 24. If you pass strokeWidth in the npm packages, multiply it by 4/3 (1.5 becomes 2).",
+    "added": [],
+    "redrawn": [],
+    "removed": [],
+    "links": [
+      {
+        "label": "Upgrade guide",
+        "href": "/docs/#upgrade"
+      }
+    ]
+  },
+  {
     "date": "2026-12-23",
     "title": "988 icons in 3D",
     "summary": "Friendly 3D characters in two styles, Clay and Armor. Rotate any icon in the browser and download a transparent PNG at the angle you picked, up to 1024px. Symbols and accessibility icons also come in a front view that sits well next to text. The 2.5D and 3D sets now use the same categories as the 2D set.",

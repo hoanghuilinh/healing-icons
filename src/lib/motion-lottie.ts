@@ -1,13 +1,14 @@
 // Xuất Lottie JSON (bodymovin 5) từ SVG đã build và spec chuyển động, không cần DOM.
 // Mỗi phần tử con của <svg>: một null layer mang chuyển động cả khối (root) và một shape layer mang chuyển động
-// bộ phận và độ mờ (Lottie không truyền opacity qua parent), cùng nằm dưới null layer phóng 400% (khung 18 thành 72 px). Transform của Lottie (vị trí, gốc, xoay,
+// bộ phận và độ mờ (Lottie không truyền opacity qua parent), cùng nằm dưới null layer phóng 300% (khung 24 thành 72 px). Transform của Lottie (vị trí, gốc, xoay,
 // co giãn) trùng đúng cách website ghép transform, nên chuyển động giống hệt. Vẽ nét (d) thành Trim Paths.
 // Khung hình lấy từ lõi (samplePlan, 60 fps), ghép thành đoạn easing bezier của Lottie (xem animated()).
+import { FRAME } from "./icon-types.ts";
 import { loopSpec, pauseOf, planFor, samplePlan, type KeyframeSpec, type Sample } from "./motion-core.ts";
 import { attr, bboxOf, parseSvgBody, strokedShapes, type XNode } from "./svg-node.ts";
 
 const FR = 60;
-const SCALE = 4; // 18 đơn vị viewBox thành 72 px
+const SCALE = 3; // 24 đơn vị viewBox thành 72 px
 
 type Num2 = [number, number];
 const r3 = (n: number) => Math.round(n * 1000) / 1000;
@@ -390,7 +391,7 @@ function animated(times: number[], vals: number[][], tol: number) {
   return { a: 1, k };
 }
 // Sai số cho phép theo đơn vị của từng thuộc tính Lottie.
-const TOL = { p: 0.005, s: 0.15, r: 0.15, o: 0.5, trim: 0.2 };
+const TOL = { p: 0.0067, s: 0.15, r: 0.15, o: 0.5, trim: 0.2 };
 const toFrame = (ms: number) => (ms / 1000) * FR;
 
 function ks(o: Num2 | null, samples: Sample[], key: "root" | "up" | "part", lag: number, opacity: boolean) {
@@ -483,8 +484,8 @@ export function lottieOf(body: string, spec: KeyframeSpec, opts: { name: string;
     fr: FR,
     ip: 0,
     op,
-    w: 18 * SCALE,
-    h: 18 * SCALE,
+    w: FRAME * SCALE,
+    h: FRAME * SCALE,
     nm: opts.name,
     ddd: 0,
     assets: [],

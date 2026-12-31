@@ -121,7 +121,8 @@ if (apply && lines.length) {
   // Nhiều bản trong cùng một ngày gộp thành một mục "npm packages A to B" (22/12/2026), icon đổi chỉ ghi số lượng cho gọn.
   const at = log.findIndex((e) => e.title === entry.title);
   const top = log.find((e) => /^npm packages \d/.test(String(e.title)));
-  if (at >= 0) log[at] = { ...entry, date: log[at].date }; // giữ ngày cũ: PR đã ghi sẵn thì sau merge không sinh thêm commit
+  if (log.some((e) => e.title !== entry.title && String(e.title).includes(entry.title))) console.log("Changelog web đã có bản này (mục viết tay).");
+  else if (at >= 0) log[at] = { ...entry, date: log[at].date }; // giữ ngày cũ: PR đã ghi sẵn thì sau merge không sinh thêm commit
   else if (top && String(top.title).endsWith(` to ${next}`)) console.log("Changelog web đã có bản này.");
   else if (top && top.date === entry.date) {
     const short = lines

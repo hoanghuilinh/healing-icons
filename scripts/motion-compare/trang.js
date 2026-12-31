@@ -28,7 +28,7 @@ const pack = (c) => {
   return packs.get(c);
 };
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
-const svg = (body) => { const s = document.createElementNS("http://www.w3.org/2000/svg", "svg"); s.setAttribute("viewBox", "0 0 18 18"); s.setAttribute("aria-hidden", "true"); s.innerHTML = body.replaceAll("ID", `m${dem++}-`); return s; };
+const svg = (body) => { const s = document.createElementNS("http://www.w3.org/2000/svg", "svg"); s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("aria-hidden", "true"); s.innerHTML = body.replaceAll("ID", `m${dem++}-`); return s; };
 
 // ---- chạy lặp cho cột đang nhìn thấy ----
 const loops = new Map();

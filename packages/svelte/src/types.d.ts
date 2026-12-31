@@ -10,7 +10,7 @@ export interface IconProps extends Omit<SVGAttributes<SVGSVGElement>, "color"> {
   color?: string;
   /** Color of the secondary layer of duo icons. Default: color. */
   secondaryColor?: string;
-  /** Stroke width of stroked icons, in viewBox units (18-unit grid). */
+  /** Stroke width of stroked icons, in viewBox units (24-unit grid, 2 by default). */
   strokeWidth?: number;
   /** Accessible label; without it the icon is aria-hidden. */
   title?: string;

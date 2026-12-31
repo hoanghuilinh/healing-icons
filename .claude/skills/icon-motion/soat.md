@@ -2,7 +2,7 @@
 
 Đọc `pixilui/drawing.md` và `doi-chieu.md`. KHÔNG đọc `nhat-ky*.md`, `dot-*.md`, `tien-do*.md`, lịch sử git.
 
-Mỗi icon có hai bản: `motion/ky/<tên>.mjs` (không gì vượt khung 24 x 24) và `motion/ky-td/<tên>.mjs` (tự do: ra ngoài khung tối đa 6 đơn vị mỗi phía, thường từ 4 trở xuống; vật luôn còn nhìn thấy, không bay mất). Hình lúc nghỉ trùng `icons/<style>/<danh mục>/<tên>.svg`, đủ 4 style.
+Mỗi icon có hai bản: `motion/ky/<tên>.mjs` (không gì vượt khung 24 x 24) và `motion/ky-td/<tên>.mjs` (tự do: ra ngoài khung tối đa 4 đơn vị mỗi phía, khi làm nhắm khoảng 3,5; vật luôn còn nhìn thấy, không bay mất). Hình lúc nghỉ trùng `icons/<style>/<danh mục>/<tên>.svg`, đủ 4 style.
 
 ## Nhìn và đo
 - Ảnh có sẵn trong thư mục được giao: `<tên>.png` (24 khung x 4 style, mỗi style 2 hàng: Outline, Outline Duo, Fill, Fill Duo), `-24`, `-nho` (16, 20 px), `-mau` (một màu, đúng mặc định trên web), `-lai` (rê chuột lại; ảnh rất dài, cắt ra xem từng đoạn). Mở bằng Read, nhìn từng khung cả 4 style, cả hai bản.

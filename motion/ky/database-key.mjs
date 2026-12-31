@@ -5,8 +5,8 @@ import { tru, batTang } from "./database-check.mjs";
 const tron = (r) => `M15 ${19 - r}a${r} ${r} 0 1 0 0 ${2 * r}a${r} ${r} 0 1 0 0-${2 * r}`, THAN = "M17.6667 19H23", RANG = "M21 19V21";
 const chia = (c) => khoet(den("ruot", tron(1.6667)), mang("vong", tron(3.6667), c), "k") + net("chia", THAN, c) + net("rang", RANG, c);
 const DUR = 900, van = (f) => "265L 1, 415S .62, 455L .62, 550S 1".replace(/ ([\d.]+)(?=,|$)/g, (_, c) => ` ${f(+c).toFixed(3)}`);
-/** Trụ bị chìa mở khoá: vành dưới, vành giữa, mặt đĩa nấc lên lần lượt từ lúc T, cách nhau `tre`, mỗi nấc `len` ms, cao theo `cao`; tới lúc `sap` thì cả ba cùng sập xuống một lượt trong `roi` ms, dằn thêm `dan` rồi yên. */
-export const nacTru = (dur, T, { cao = [2, 1.7333, 1.4], tre = 50, len = 60, sap = 465, roi = 90, dan = [0, 0.3333, 0.6667], lang = 170 } = {}, them = {}) =>
+/** Trụ bị chìa mở khoá: vành dưới, vành giữa, mặt đĩa nấc lên lần lượt từ lúc T, cách nhau `tre`, mỗi nấc `len` ms, cao theo `cao` (vành dưới và giữa đừng quá 1,28 để khe tới tầng trên chưa nấc còn từ 1,5); tới lúc `sap` thì cả ba cùng sập xuống một lượt trong `roi` ms, dằn thêm `dan` rồi yên. */
+export const nacTru = (dur, T, { cao = [1.2, 1.2667, 1.4], tre = 50, len = 60, sap = 465, roi = 90, dan = [0, 0.3333, 0.6667], lang = 170 } = {}, them = {}) =>
   batTang(dur, ...cao.map((h, i) => { const a = T + i * tre; return `${a}L 0, ${a + len}O ${-h}, ${sap}L ${-h}, ${sap + roi}F 0` + (dan[i] ? `, ${sap + roi + 50}O ${dan[i]}, ${sap + roi + 50 + lang}G 0` : ""); }), them);
 // Chìa lùi vào chỗ hở của trụ: hai vành rút đầu nét lại đúng quãng đó, chìa đâm tới thì vươn ra theo.
 const rut = (d) => ({ d: `150O ${d}, 180L ${d}, 265F 0` });

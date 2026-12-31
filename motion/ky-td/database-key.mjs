@@ -13,7 +13,7 @@ export default {
     vong: { o: "15 19", up: "chia", sy: ghi((t) => (2 * rong(t) + 0.75) / 2.75, DUR) },
     ruot: { o: "15 19", up: "chia", sy: ghi((t) => (2 * rong(t) - 0.75) / 1.25, DUR) },
     rang: { o: "21 19", up: "chia", sy: ghi(c, DUR) },
-    ...nacTru(DUR, 310, { cao: [1.6, 2.6, 4.8], tre: 55, len: 75, sap: 525, roi: 105, dan: [0, 0.4, 0.9333] }, { day: rut(0.32), giua: rut(0.22) }),
+    ...nacTru(DUR, 310, { cao: [1.2, 1.2667, 4.6], tre: 55, len: 75, sap: 525, roi: 105, dan: [0, 0.4, 0.9333] }, { day: rut(0.32), giua: rut(0.22) }),
   }, { tron: true }),
   ve: goc.ve,
 };

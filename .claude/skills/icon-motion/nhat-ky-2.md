@@ -108,3 +108,9 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Hai mảng Fill Duo khác độ mờ kề nhau cùng động (bảng chữ A): kéo mảng sau chui dưới mảng trước rồi khoét theo mảng trước, hết khe hình nêm (`signboard-check`).
 - Gốc xe tải: `truck-check.mjs` (`xeTai`, `nhunXe`, mặc định lún 1,45). Gốc trụ: `database-check.mjs` (`tru`, `songTru`, `batTang`).
 - Khoá lúc mở: đầu càng trái phải cách thân khoá từ 0,6. Xoay 31 độ thì gần như chạm (khe 3 x sin góc - 1,5); dùng 38 đến 39 độ và nhấc càng 0,3 đến 0,45, hạ thân khoá cùng lượng để giữ khe với vật. Đáy chạm mép 18 thì xoay 45 đến 50 độ, không nhấc (`msg-lock`, `box-lock`).
+
+**Đợt 7 (31/12/2026, số theo khung 24, mỗi icon hai bản)**
+- Họ cùng thân: dấu khác nhau chưa đủ. Ở bản tự do thân là phần động lớn nhất, nên cùng một sóng thì mọi icon trông như một. Giao ý phản ứng của thân riêng cho từng icon ngay từ đầu (`database-*`: check sóng dâng, cloud dạt ngang, key nấc từng tầng rồi sập, lock bung rồi sập).
+- Mây xiên `k` 8 đến 9 cộng bóp ngang là thành cục tròn như quả táo: giữ `k` từ 3 trở xuống, `sx` từ 1 trở lên (`database-cloud`).
+- Các tầng nhấc lần lượt: đo cả khe giữa các tầng, tầng dưới lên trước dễ đâm vào tầng trên (khe 0,48 lúc 400 ms ở `database-key`). Nhấc tầng dưới ít, tầng trên nhiều.
+- Hai mảng của một vật dạt ngang lệch nhau trên 20 ms thì thành vật trông xiên: 5 đến 7 ms là đủ mềm.

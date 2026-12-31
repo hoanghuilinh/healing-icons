@@ -39,6 +39,10 @@
 - **8/11, vật quay quanh đầu:** nửa vòng phía trước phải chậm và mỏng, chừa phần mặt dưới sáng; quay đều thì ở 24 px chỉ thấy mặt tối một nhịp. Đốm phản ứng tính theo góc của vành, không theo mốc giờ đoán trước.
 - **8/11, nét đầu nhường chỗ cho kính:** nét phải rút xong trước khi kính tới, rút vừa đủ khe. Rút dư (0,29) đầu trông khuyết, rút thiếu (0,15) thì chạm mắt kính: đo khe tới cả hai mắt, không chỉ mắt gần. `d` đặt trên mảng tô làm mảng nhạt đi, nên tách bộ phận.
 
+- **8/10, hai vật đổi chỗ:** cho đi nửa vòng quanh nhau, luôn thấy đủ hai vật. Lướt xuyên qua nhau rồi che bằng mặt nạ thì có khoảng 30 ms mất một người và để lại mẩu vụn.
+- **8/10, lỗ khoét ở mép thân:** kéo mép lỗ theo tiếp tuyến ra hẳn ngoài thân; dừng ngay ở mép thì thân nghiêng là lộ khấc bậc thang.
+- **8/10, mũ hất:** vành phải rời hẳn khỏi mặt (ngửa khoảng 36 độ, lùi ra sau); vành còn cắt ngang mặt thì ở 16 px thành hai vòng chồng.
+
 ## Ý đã dùng
 | Icon | Động tác |
 |---|---|
@@ -92,3 +96,8 @@
 | `user-crown` | vương miện sụp lệch che một bên mặt rồi được hất lại; tự do: nảy lên, rơi đội lệch |
 | `user-designer` | mũ xoay một vòng quanh đầu, vành quét tới đâu đốm loé tới đó |
 | `user-developer` | gõ hai nhịp, kính tụt hai nấc rồi được đẩy lên, hai ngoặc bung |
+| `user-arrow-left` | mũi tên lùi lấy đà rồi húc vào vai, người ngả |
+| `user-arrow-right` | người ngả lấy đà, mũi tên phóng ra kéo người chồm theo |
+| `user-bubble-check` | bong bóng bật ra, dấu tích vẽ, vai giãn nhẹ nhõm |
+| `user-cap` | đầu bị ấn, mũ hất ngửa ra sau hở trán, rồi chụp lại |
+| `user-change` | hai người đi nửa vòng quanh nhau, hai mũi tên xoay theo |

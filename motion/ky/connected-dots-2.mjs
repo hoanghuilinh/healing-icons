@@ -7,6 +7,8 @@ export const tron = ([x, y], r) => `M${n4(x - r)} ${y}a${r} ${r} 0 1 0 ${n4(2 * 
 /** Đường vẽ của dây lúc động: từ đầu s đi thẳng qua e tới hết độ dài toi, rồi thêm một khúc ngang không bao giờ vẽ tới, để nới khung bao (Chromium cắt mép nét đứt sát khung bao). */
 const DU = 4.5;
 export const duongDay = ([sx, sy], [ex, ey], toi) => { const l = Math.hypot(ex - sx, ey - sy), u = (ex - sx) / l, v = (ey - sy) / l; return `M${sx} ${sy}l${n4(u * toi)} ${n4(v * toi)}l${n4(-v * 1.5)} ${n4(u * 1.5)}l${n4(v * 3)} ${n4(-u * 3)}`; };
+/** Các mốc xen giữa hai khung hình: vật chạy vòng nhanh mà chỉ nối thẳng từng khung thì đầu dây trượt khỏi chỗ cắm. */
+const giua = (dur) => { const n = Math.round(dur * 0.06); return Array.from({ length: n }, (_, i) => +((dur * (i + 0.5)) / n).toFixed(2)); };
 /** Dây nối hai chấm, tính từng khung theo tâm hai chấm A(t), B(t): đầu dây luôn cắm vào chấm sâu đúng như hình gốc, dài ngắn bằng d nên nét không đổi độ dày.
  * s, e: hai đầu nét gốc; toi: độ dài lớn nhất dây có thể vươn tới; sang: [s, e, p] nếu cuối lượt dây nằm ở chỗ khác (s, e mới, p(t) từ 0 tới 1). */
 export const noiDay = (dur, A, B, s, e, toi, sang) => {
@@ -20,10 +22,10 @@ export const noiDay = (dur, A, B, s, e, toi, sang) => {
     let r = (Math.atan2(Q[1] - P[1], Q[0] - P[0]) - g0) * DO; if (t <= 0) cu = 0; r -= 360 * Math.round((r - cu) / 360); cu = r;
     return { tx: P[0] - s[0], ty: P[1] - s[1], r, d: (1 - Math.hypot(Q[0] - P[0], Q[1] - P[1]) / L) / 1.01 };
   };
-  return { ...khung(dur, s.join(" "), undefined, f), op: yenDong(dur).dong };
+  return { ...khung(dur, s.join(" "), undefined, f, giua(dur)), op: yenDong(dur).dong };
 };
 /** Bộ phận chấm: tâm nghỉ c, vị trí C(t). */
-export const chamDi = (dur, c, C) => khung(dur, c.join(" "), undefined, (t) => { const [x, y] = C(t); return { tx: x - c[0], ty: y - c[1] }; });
+export const chamDi = (dur, c, C) => khung(dur, c.join(" "), undefined, (t) => { const [x, y] = C(t); return { tx: x - c[0], ty: y - c[1] }; }, giua(dur));
 /** Bốn style của một mạng chấm và dây. cham: [tên, tâm], tâm và bán kính nét r; chamD: tâm và bán kính rd ở Fill Duo; day: [tên, s, e]; toi: như noiDay. */
 export const veMang = ({ cham, r, chamD, rd, day, toi }) => {
   const D = (c) => day.map(([n, s, e]) => net("yen", `M${s.join(" ")}L${e.join(" ")}`, c) + net(n, duongDay(s, e, toi), c, AN)).join(""), C = (f) => cham.map(([n, c]) => f(n, c)).join("");

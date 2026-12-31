@@ -15,7 +15,7 @@ const DUR = 880, ba = (f) => NGOAI.map((c, k) => f(`n${k}`, c)).join("");
 export default {
   y: "Ba chấm ngoài lùi ra rồi lần lượt chồm vào hích, chấm giữa như viên bi bắn vọt qua khe đối diện, bật về lại bị chấm kế hích sang khe khác, đủ ba cú thì nằm yên ở giữa",
   spec: spec(DUR, chuyenBi(DUR, {
-    T: [178, 333, 488], noi: 1.5, hich: [1.55, 1.6, 1.2], xa: 5, di: 90, ve: 76, lui: [5, 95],
+    T: [178, 333, 488], noi: 1.5, hich: [1.55, 1.6, 1.2], xa: 7, di: 90, ve: 76, lui: [5, 95],
   }), { tron: true }),
   ve: {
     outline: ba((n, c) => net(n, tron(c, 2.6667))) + mang("bi", tron(G, 2), 2),

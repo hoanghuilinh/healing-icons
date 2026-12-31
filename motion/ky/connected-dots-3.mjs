@@ -19,11 +19,11 @@ export const thuc = (dur, { nguon, tren, duoi, keoT = "10L 0", keoD = "10L 0" })
 };
 const DUR = 860;
 export default {
-  y: "Chấm nguồn lùi lấy đà rồi thúc chéo lên theo dây trên, chấm trên bị đẩy văng ra, nó đổi hướng thúc chéo xuống theo dây dưới, chấm dưới văng ra, rồi cả ba lần lượt trôi về chỗ",
+  y: "Chấm nguồn lùi lấy đà rồi thúc chéo lên làm dây trên bị dồn ngắn, chấm trên bật ra, nó lùi lại thúc chéo xuống mạnh hơn, chấm dưới văng xa hơn, rồi cả ba lần lượt trôi về chỗ",
   spec: spec(DUR, thuc(DUR, {
-    nguon: [[125, "O", -1.7, 0], [145, "L", -1.7, 0], [240, "F", 2.5, 0], [270, "L", 2.5, 0], [365, "S", 0, -1.1], [450, "F", 0, 2.5], [485, "L", 0, 2.5], [665, "G", -0.15, -0.15], [780, "G", 0, 0]],
-    tren: "125O -.5, 145L -.5, 205L -.5, 335O 3.5, 385L 3.5, 600G -.35, 730G 0",
-    duoi: "145L 0, 240S -.4, 415L -.4, 545O 3.5, 590L 3.5, 740G -.3, 840G 0",
+    nguon: [[125, "O", -1.7, 0], [145, "L", -1.7, 0], [240, "F", 1.7, 0], [270, "L", 1.7, 0], [365, "S", 0, -1.6], [450, "F", 0, 2.7], [485, "L", 0, 2.7], [665, "G", -0.15, -0.15], [780, "G", 0, 0]],
+    tren: "125O -.4, 145L -.4, 236L -.4, 340O 2.7, 380L 2.7, 590G -.3, 720G 0",
+    duoi: "145L 0, 240S -.4, 440L -.4, 550O 3.6, 595L 3.6, 740G -.3, 840G 0",
   }).bp, { tron: true }),
   ve: veMang({ cham: [["nguon", L], ["tren", T], ["duoi", D]], r: 3, chamD: [["nguon", LD], ["tren", TD], ["duoi", DD]], rd: 3.6667, day: [["dt", ...DT], ["dd", ...DD2]], toi: TOI }),
 };

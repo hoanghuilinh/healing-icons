@@ -7,10 +7,10 @@ export const HINH = {
 };
 const DUR = 860;
 export default {
-  y: "Mũi tên thu mình lao tới húc vào vạch, đầu mũi bẹp bè ra, vạch oằn cong ra sau, hai bên ghì nhau một nhịp rồi vạch thắng, bật mũi tên dội ngược về",
+  y: "Mũi tên co rút thân như lò xo rồi lao tới húc vào vạch, đầu mũi bẹp bè ra, vạch oằn cong ra sau, hai bên ghì nhau một nhịp rồi vạch thắng, bật mũi tên dội ngược về",
   spec: spec(DUR, {
     ...tenDam(DUR, HINH, {
-      mui: "150S -2.05, 185L -2.05, 280F 2.2, 330O 3.9, 420G 4.3, 520O -1.5, 560L -1.5, 740G 0", duoi: "150S -.9, 195L -.9, 335F 3.4, 420G 3.8, 530O -1, 570L -1, 750G 0",
+      mui: "150S -1.35, 185L -1.35, 280F 2.2, 330O 3.9, 420G 4.3, 520O -1.2, 560L -1.2, 740G 0", duoi: "150S 1.1, 195L 1.1, 335F 3.4, 420G 3.8, 530O -1, 570L -1, 750G 0",
       bep: "265L 0, 330O 1.9, 420G 2.1, 500O -.3, 640G 0", xoe: "270L 0, 335O 1, 420G 1.2, 510O -.3, 640G 0", cup: "185L 0, 260G .5, 335O -.9, 420G -1, 500O .8, 640G 0",
     }),
     ...vachCong(DUR, HINH, { di: "275L 0, 330O -.5, 420G -.6, 510S .3, 610G 0", vong: "275L 0, 330O 1.45, 420G 1.7, 510S -1.5, 595S .6, 675S -.25, 750S 0" }),

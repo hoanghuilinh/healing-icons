@@ -160,3 +160,5 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Đổi mực giữa hai vật bằng cách thu vào giữa rồi loang ra thì thành cái lỗ, đọc ra lỗi: đổi gọn trong 1 ms hoặc quét khoảng 50 ms (`folder-replace`).
 - Kiểu ảnh GIF: mỗi dáng giữ trọn 80 ms, đổi dáng trong 1 ms, chữ nhảy lần lượt thì đọc ra khung hình chứ không ra giật lỗi (`gif`).
 - Vật rơi vào hộp: hộp và vật cùng nhảy thì đọc ra hộp nhảy; hộp phải xuống trước vật thấy rõ, khe vẫn giữ dưới 4 (`inbox-arrow-down`).
+- Đóng dấu: dấu phải to nhất lúc nhấc, bẹp lúc chạm, giấy khựng cùng lúc; to nhất sau cú đóng thì chỉ thấy giấy lắc (`license`).
+- Mốc bật tắt `op` đặt đúng lưới 60 khung mỗi giây, không thì nét mờ một khung; hai bộ nét thay nhau giữa lượt phải lấy mẫu cùng lưới, không thì hình đôi (`arrow-dashed-rotate-anticlockwise`).

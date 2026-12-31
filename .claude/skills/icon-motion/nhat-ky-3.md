@@ -9,6 +9,13 @@
 - Tấm giấy bị hất quanh mép trên: mép dưới rủ xong rồi góc mới qua 0, nếu không tờ giấy trông như bị bóp dẹt (`note-4`).
 - Vạch là tờ giấy phía sau: tách xa quá khoảng 5 hoặc nghiêng quá 5 độ thì thành nắp bật (`notes`).
 - Dòng chữ gõ lại: giữ dòng đầu còn khoảng 40%, đừng để mặt giấy trống (`note`).
+- Vật mở ra lộ vật phía sau (`page-2`): vật trước chỉ được hẹp lại đúng lúc viền vật sau hiện, mảng nhạt bật tắt cùng mốc với viền; lệch một khung là mép ngoài nháy.
+- Đệm cạnh chữ đang bay (`report-file`): gạch co ngắn lúc chữ bật để giữ khe, dài đủ trước khi chữ đáp.
+- Vật trượt tới sát vạch ở mép khung (`contacts`): vạch dạt ra và thấp xuống, đừng để bị trùm mất; thẻ thu nhẹ khoảng 0,9 để có chỗ.
+- Đốm chạy trong khe khoét ở Fill Duo (`circle-user-sparkle-2`): đo cả đầu tới mép khuyết và đốm tới nền, bản nét đạt chưa chắc bản tô đạt.
+- Khớp tay chân ở bản tô (`child`): đầu chi chui sâu vào thân, cùng tâm khớp với bản nét, thì không gờ.
+- Tóc xoay quanh chân tóc (`child-head`): sửa gờ mép trong thì xem lại cả mép ngoài của đầu.
+- Trước khi viết ý phải tìm icon cùng họ đã làm trong `motion/ky/`: `house-user-2` phải làm lại vì trùng `house-user`.
 
 ## Ý đã dùng
 | Icon | Động tác |
@@ -18,3 +25,13 @@
 | `note-3` | Góc keo cuộn sâu vào giữa rồi miết phẳng |
 | `note-4` | Gió hất mép dưới, giấy đu quanh mép trên, hai dòng đi trễ |
 | `notes` | Tờ sau nhô lên, tờ trước tụt, rồi gõ xấp giấy cho bằng mép |
+| `page` | Khối ảnh tụt xuống rồi nhảy về góc trên, đẩy dòng ngắn dạt phải, dòng dài trượt trễ |
+| `page-2` | Trang trên lật quanh gáy trái rồi khép phập |
+| `report-file` | Chữ A nhảy lên, gạch chân quét ra đỡ rồi võng |
+| `square-dashed-text` | Bốn góc khung khép vào như máy quét, hai dòng chữ hiện theo, khung bật mở |
+| `tabs` | Hai thẻ phải thụt xuống rồi bật lên lần lượt như phím đàn |
+| `address-book` | Hai thẻ chữ cái bị ấn lút lần lượt, sổ chao quanh gáy theo từng cú |
+| `child` | Đòi bế: tay vung lên, chân đạp so le |
+| `child-head` | Mím miệng rồi há to cười, đầu lắc hai bên, lọn tóc nảy trễ |
+| `circle-user-sparkle-2` | Đốm kéo miệng hở chạy qua đỉnh đầu rồi vụt về bùng to, người ngoảnh theo |
+| `contacts` | Lướt danh thiếp: thẻ giữa trượt, hai vạch dạt và cao thấp theo |

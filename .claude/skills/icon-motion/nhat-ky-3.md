@@ -27,6 +27,9 @@
 - Người quay quanh trục dọc (`person`): thân ghép từ các đoạn nét chỉ dời và xoay (không bóp ngang), tay sau văng ra, tay trước ép sát, mũi chân nhô, đầu dịch theo vai; mốc đổi hình nghỉ sang hình ghép đặt lệch khung 60 fps.
 - Bản tự do tối đa 4 đơn vị: bị vượt thì hạ cả hình hoặc thu vật rồi đo lại khe (`interview` hạ bong bóng thì đuôi gần chạm mặt).
 - Máy thiếu bộ nhớ khi ba agent cùng mở trình duyệt với lệnh 5 icon: mỗi lệnh 1 đến 2 icon.
+- Vòng sóng mới (`side-profile-connection`) phải sinh cách mép chấm từ 0,8 rồi dày dần từ 0; mọc thẳng từ chấm thì thành cục hình nấm. Tính cả độ phồng của chấm vào khe. Vẽ sóng bằng đĩa trắng, đen trong một mặt nạ thì nét không đổi độ dày.
+- Mắt nhắm: `sy` khoảng 0,45 kèm `sx` 1,4; dưới mức đó bản Outline mất ở 24 px.
+- Hai vật sát hai mép muốn bật ra xa mà vẫn trong khung (`side-profile-2`): không gian chỉ có khi thu vật; ghi là ngoại lệ.
 
 ## Ý đã dùng
 | Icon | Động tác |
@@ -61,3 +64,8 @@
 | `people-roof` | Mái sập xuống che, hai người thụp đầu, mái nhấc lên |
 | `people-roof-2` | Người lớn nghiêng ôm người bé, mái ngả theo |
 | `person` | Quay người một vòng rồi nhún gối |
+| `side-profile` | Mắt liếc xuống rồi nhìn xa, cổ rướn, đầu ngẩng, chớp mắt |
+| `side-profile-2` | Hai mặt ghé sát, nhắm mắt, giật mình bật ra |
+| `side-profile-connection` | Sóng lan từ chấm, đầu trái gật rồi đầu phải gật |
+| `side-profile-headphones` | Lắc đầu theo nhạc hai nhịp, đệm tai phồng theo |
+| `social-distancing` | Mũi tên co rồi duỗi, đẩy hai người ra |

@@ -114,3 +114,5 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Mây xiên `k` 8 đến 9 cộng bóp ngang là thành cục tròn như quả táo: giữ `k` từ 3 trở xuống, `sx` từ 1 trở lên (`database-cloud`).
 - Các tầng nhấc lần lượt: đo cả khe giữa các tầng, tầng dưới lên trước dễ đâm vào tầng trên (khe 0,48 lúc 400 ms ở `database-key`). Nhấc tầng dưới ít, tầng trên nhiều.
 - Hai mảng của một vật dạt ngang lệch nhau trên 20 ms thì thành vật trông xiên: 5 đến 7 ms là đủ mềm.
+- Bản tô: đừng để lỗ đi theo dấu và lỗ giữ chỗ cũ chồng nhau (gai, mép răng sò, mảng trống khi dấu đi xa). Vẽ mảng đủ rồi để một lỗ của dấu tự cắt, hoặc kéo dài lỗ dưới dấu (`design-file-download`, `database-search`, `database-pen`).
+- Kính lúp: cán lệch dáng nghỉ không quá 15 độ, đứng thẳng là đọc ra ghim bản đồ (`database-search`).

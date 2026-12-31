@@ -58,6 +58,7 @@ Trạng thái: giao (agent đang làm) > viết > soát > sửa > xong. Quy trì
 | 7/8 | mobile-heart, ranking-star, watch-2-heart, bomb-sparkle, gem-sparkle | chưa làm | |
 | 7/1 | code-dots, database-check, database-cloud, database-key, database-lock | xong (hai bản; soát độc lập, cloud và key soát hai lần) | trụ chung `tru`, `songTru`, `batTang` ở database-check.mjs, `datTru` (trụ dạt ngang) ở database-cloud.mjs, `nacTru` (nấc từng tầng rồi sập) ở database-key.mjs, `GIAN` ở ky-td/database-check.mjs. Yếu: key trong khung nhấc thấp ở 24 px; key tự do quanh 360 và 575 ms chìa dẹt, răng gần mất 1 đến 2 khung, Fill Duo còn góc hơi nhọn; khe tự do vượt 3 thoáng qua (cloud 3,6; lock 4,0). Lần sửa số cuối điều phối xem ảnh, không soát lần ba |
 | 5/12 | truck-search, house-alert, house-bolt, house-bookmark, house-cloud | xong | house-cloud nhà bồng bềnh trên mây; house-alert xô phải trước để khác house-bolt; truck-search nhẹ hơn họ ở 16 px, nhập truck-check.mjs |
+| 7/2 | database-minus, database-pen, database-plus, database-search, design-file-download | xong (hai bản; soát hai lần) | `xepTru`, `ne` (nét tự né dấu) ở database-minus.mjs, `themTang` ở database-plus.mjs, `kinhTru` ở database-search.mjs; gốc họ design-file `veThietKe`, `neGiay`, `nayHinh` ở design-file-download.mjs. Yếu ở 16 px: nét mực của pen, ba hình của design-file. Search tự do ra ngoài 5,6 đơn vị (dưới 6). Khe tự do vượt 3 thoáng qua (plus 3,5; pen 3,6; search 3,65) |
 
 Đợt 3 đã xong đủ 100 icon. Ý đợt 5 ở `y-dot-5.md`, đợt 7 ở `y-dot-7.md`.
 

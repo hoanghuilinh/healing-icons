@@ -8,14 +8,14 @@ const chu = (f) => DONG.map(([n, d]) => f(n, d)).join("");
 export const goDong = (go, rut = 125) => Object.fromEntries(DONG.map(([n], i) => {
   const [a, b] = go[i], c = rut + 8 - i * 14;
   // Dòng đầu luôn còn một mẩu ở lề, nên trang không lúc nào trống trơn.
-  if (!i) return [n, { o: "6.6667 12", up: "giay", d: `15L 0, ${rut}G .82, ${a}L .82, ${b}S 0` }];
+  if (!i) return [n, { o: "6.6667 12", up: "giay", d: `15L 0, ${rut - 15}G .6, ${a}L .6, ${b}G 0` }];
   return [n, { o: "6.6667 12", up: "giay", d: `15L 0, ${c}G 1, ${a}L 1, ${b}S 0`, op: `0L 1, ${c - 8}L 1, ${c - 7}L 0, ${a + 2}L 0, ${a + 3}L 1` }];
 }));
 export default {
   y: "Giấy tụt xuống cho sạch trang, rồi nhích lên từng nấc như máy đánh chữ, mỗi nấc gõ ra một dòng",
   spec: spec(960, {
-    giay: { o: "12 12", ty: "140O 2.5, 245L 2.5, 300O .8, 400L .8, 455O -.9, 530L -.9, 600O -2.5, 640L -2.5, 800G .45, 920G 0" },
-    ...goDong([[130, 250], [285, 405], [440, 535]]),
+    giay: { o: "12 12", ty: "130O 1.8, 225L 1.8, 280O .2, 385L .2, 440O -1.3, 530L -1.3, 600O -2.5, 640L -2.5, 800G .45, 920G 0" },
+    ...goDong([[125, 225], [260, 385], [425, 530]]),
   }, { tron: true }),
   ve: {
     outline: net("giay", GIAY) + chu((n, d) => net(n, d, 2)),

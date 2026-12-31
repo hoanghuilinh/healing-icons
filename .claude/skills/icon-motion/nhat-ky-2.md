@@ -149,3 +149,6 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Hai tờ dỗ cho bằng đáy: phải có ít nhất khoảng 60 đến 90 ms hai đáy đứng ngang nhau trên mặt bàn; nẩy ngay thì đọc ra nhún so le (`files-2`).
 - Tờ sau có viền hở theo tờ trước: khi hai tờ tách hẳn thì khép thành tờ kín, đừng để viền rút còn cái móc (`files-2`).
 - khe.cjs in -0,06 ở mốc cuối là báo giả với icon có nét ẩn lúc nghỉ: bỏ mốc cuối.
+- Con trỏ bấm: con trỏ co ít (0,92), giấy co ít hơn nữa (0,88); cả hai cùng co hơn 0,85 thì đọc ra cả icon co lại (`file-pointer`).
+- Nhánh cây rụt lấy đà: rụt ngắn, chừa khúc cong, vật ở đầu nhánh dời theo; rụt hết thì không còn ra cây (`file-tree`).
+- Ô nhỏ (răng khoá) bị vật khác che dần: còn dưới 0,5 đơn vị thì ẩn hẳn, tránh sợi mảnh chớp (`file-zip`).

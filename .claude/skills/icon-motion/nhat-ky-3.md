@@ -49,6 +49,10 @@
 - **8/15, "vị trí":** bước qua lại trên đĩa đọc thành giữ thăng bằng; giậm chân đúng tâm rồi vành gợn ra SAU cú giậm thì đọc ra "chỗ này".
 - **8/15, vỗ, chạm:** vật phải tới sát 0,8 đến 1,0 rồi người mới bật, trễ 30 đến 50 ms; người né trước thì không còn là chạm (cũng gặp ở lông vũ 8/12).
 
+- **8/12, cầu quay:** kinh tuyến sát mép dồn với vành thành mảng đặc nên phải cất nét dần; nhưng Fill Duo không có vành, cất nét là chỉ còn dấu cộng. Đo diện tích mực mỗi 4 ms để bắt chỗ nhảy.
+- **8/12, khung ngắm:** giãn rồi bóp hai lần đọc thành phập phồng. Một cú sập duy nhất, lúc người đã đứng yên.
+- **8/12, người sau dạt ra:** chỗ vốn bị che lộ ra thành khuyết. Dạt ít, nghiêng ít, để người trước bước mạnh hơn.
+
 ## Ý đã dùng
 | Icon | Động tác |
 |---|---|
@@ -117,3 +121,8 @@
 | `user-phone` | ống nghe nhấc lên áp tai, người gật rồi gác máy |
 | `user-position` | người giậm chân đúng tâm, vành gợn ra rồi co về ôm chân |
 | `user-short-hair` | thổi phù chéo lên, mái tóc bay về một phía |
+| `user-feather` | lông vũ mềm vươn lên quẹt má hai cái, người nhột né ra |
+| `user-focus` | người bước trái rồi phải, khung ngắm đuổi theo rồi sập khoá, người giật mình |
+| `user-gallery` | bốn chấm xoay nửa vòng, đầu ngó sang |
+| `user-globe` | cầu quay hai nấc kinh tuyến, người rướn cổ nhìn theo |
+| `user-group` | người giữa lùi rồi bước lên, hai người sau dạt ra |

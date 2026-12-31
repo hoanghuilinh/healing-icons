@@ -2,7 +2,7 @@ import { spec } from "../ky-td/_td.mjs";
 import { lui, nguoi, tenDoc, veNguoi } from "./person-dress.mjs";
 const DUR = 1000;
 export default {
-  y: "Mũi tên rướn lên rồi rơi phịch xuống, luồng gió hất tà váy bên phải hất tung sang bên rồi thổi qua tà bên trái, người ngả ra sau, váy phập phồng rồi rủ xuống",
+  y: "Mũi tên rướn lên rồi rơi phịch xuống, luồng gió hất tà váy bên phải bay sang bên rồi thổi qua tà bên trái, người ngả ra sau, váy phập phồng rồi rủ xuống",
   spec: spec(DUR, {
     ...lui(DUR),
     ...tenDoc(DUR, 1, "130O -2.4, 180L -2.4, 330F 4.4, 390O 4.1, 470O 4.6, 700L 4.5, 910G 0", "130O -1.8, 190L -1.8, 370F 4.4, 470O 4.6, 700L 4.5, 910G 0", "60L 0, 230S .7, 720L .7, 900S 0"),

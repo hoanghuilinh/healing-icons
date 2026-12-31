@@ -43,3 +43,5 @@
 | 5 | xong hai bản, đã soát độc lập và sửa. Hàm chung: `envelope-arrow-right.mjs` (`phongBiNe`, `vePhongBi`, `theoXien`, `tenGian`, `keoThu`), `envelope-clip.mjs`, `envelope-content.mjs`, `embed.mjs` | envelope-feather Fill Duo còn mẩu nhỏ bên phải lông vài khung; envelope-content khó thấy nấc ở 16 px |
 | 3 | xong hai bản, đã soát độc lập và sửa. Hàm chung: `connected-dots.mjs` (`tron`, `veDay`, `dayNoi`, `donBat`) | compose-3 hai cái chấm khó thấy ở 16 px; hai icon lông vũ nhiều mẩu, 1.420 đến 1.710 mốc (feather-plus 1.127), chưa đo lại độ khựng lúc bắt đầu trên máy chậm |
 | 6 | xong hai bản, đã soát độc lập và sửa. language đổi ý: hai chữ chạy trọn vòng quanh nhau như đu quay. Hàm chung: `roiNay`, `reoThu`, `xapThu`, `hoiDap`, `vongChu` | envelope-phone rung nhỏ ở 16 px trong khung |
+| 7 | ĐANG VIẾT, `message.mjs` trong repo là bản nháp (nhóm 8 nhập hàm từ đó) | |
+| 8 | viết xong hai bản, đã xem ảnh, CHỜ SOÁT ĐỘC LẬP. clip, flag, quote nhập từ `message.mjs` (nhóm 7): nhóm 7 sửa thì đo lại cả ba. Hàm chung: `lonKep`, `lon`, `doiDong`, `keoCo`, `vungTen`, `haiGiot`, `giotRoi` | message-clip nhịp siết khó thấy ở 16 px |

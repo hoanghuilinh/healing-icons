@@ -37,4 +37,4 @@
 Nhiều dấu nằm sát mép dưới hoặc mép phải 18 (`map-*`, `pin-*`, `earth-*`): lúc động giữ lùi vào 0,12 đến 0,15, về êm trong 100 ms cuối.
 
 ## Tiến độ
-Chưa nhóm nào bắt đầu: chờ Linh duyệt sau mốc 100 nhóm (xem `phien.md`). Trước nhóm đầu: gộp nhánh `claude/motion-phien-2`, chạy `giat.cjs` cho icon mới gộp.
+Linh duyệt bắt đầu 31/12/2026, mỗi icon hai bản (`dieu-phoi.md`).

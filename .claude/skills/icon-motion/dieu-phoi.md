@@ -1,5 +1,7 @@
 # Bản giao việc cho agent làm icon
 
+> Từ đợt 6 (Linh duyệt 31/12/2026) mỗi icon có **hai bản**: bản trong khung `motion/ky/<tên>.mjs` và bản tự do `motion/ky-td/<tên>.mjs`. Khung 24 x 24, nét 2. File `motion/ky` đã ở khung 24; số trong nhật ký và phiếu ý viết trước ngày này theo khung 18 (quãng dịch, toạ độ nhân 4/3).
+
 Mỗi agent nhận 5 icon kèm ý (đợt đang làm: `dot-100.md`, đọc cả phần luật họ hình). Người điều phối viết ý, gom, giao agent khác soát, commit. Agent làm icon theo đúng bản này.
 
 ## Đọc trước, đọc hết
@@ -19,6 +21,14 @@ Mỗi agent nhận 5 icon kèm ý (đợt đang làm: `dot-100.md`, đọc cả 
 - Bốn style cùng một động tác, đọc rõ như nhau.
 - Ý nghĩ từ hình Healing. Không mở SVG của PixilUI để lấy ý.
 
+## Bản tự do (`motion/ky-td/<tên>.mjs`)
+Làm sau khi bản trong khung đã sạch. Đọc `motion/ky-td/_td.mjs` và `trash.mjs`, `star.mjs`, `gift.mjs`, `user-lock.mjs` cùng thư mục.
+- Dùng lại `ve` của bản trong khung (`import goc from "../ky/<tên>.mjs"`, `ve: goc.ve`), chỉ viết lại `spec` và câu `y`. Cùng ý, cùng câu chuyện; không phải chỉ nhân số lên, mà cho vật làm trọn động tác khi không còn vướng khung: nhấc cao, văng rộng, mở hẳn. Số trong `drawing.md` dùng thẳng: đi 2 đến 8 đơn vị, nghiêng 8 đến 30 độ hoặc trọn vòng, co giãn 0,8 đến 1,2.
+- Được tràn khung, nhiều nhất khoảng 8 đơn vị. Vật lúc nào cũng còn nhìn thấy, không bay mất rồi bay lại. Bỏ các mẹo lấy chỗ của bản trong khung (thu nhỏ, giữ lùi ở mép).
+- Mặt nạ (`khoet`) chỉ phủ từ -12 đến 36: phần động không ra quá vùng đó. Khoảng hở trong mặt nạ phải đi theo dấu như bản trong khung.
+- Vật vốn không cần chỗ (nét tự vẽ, kim quay tại chỗ) thì vẫn viết file, chỉ nới phần nào thật sự được lợi; nói rõ trong báo cáo.
+- Kiểm: `npm run -s motion:ky -- <tên,tên> <thư mục ảnh khác> --tu-do` phải in "đạt" (dòng "ra ngoài khung nhiều nhất" chỉ là số đo), rồi nhìn ảnh cả 4 style như bản trong khung.
+
 ## Làm và tự kiểm từng icon
 1. Đọc 4 SVG, tách bộ phận thật của vật, viết `motion/ky/<tên>.mjs` (có dòng `y` một câu tiếng Việt).
 2. `npm run -s motion:ky -- <tên,tên> <thư mục ảnh, đường dẫn tuyệt đối>`: phải in "đạt". Tối đa 5 icon mỗi lần.
@@ -28,7 +38,7 @@ Mỗi agent nhận 5 icon kèm ý (đợt đang làm: `dot-100.md`, đọc cả 
 4. Mở ảnh và nhìn từng khung: `<tên>.png`, `-nho`, `-mau`, `-lai`. Phóng to lúc nghi ngờ bằng `NODE_PATH=$(npm root -g) node --no-warnings scripts/motion-vat/phong.cjs <tên> <ms,ms,...> <ảnh.png>`.
 5. Nói ra chỗ yếu nhất của icon, sửa, chạy lại 2 đến 4. Ít nhất hai lượt cho mỗi icon.
 
-Chỉ tạo hoặc sửa file `motion/ky/<icon được giao>.mjs`. Cần đổi công cụ hay bộ máy thì báo, không tự sửa. Không commit. Chạy một lệnh trình duyệt mỗi lúc.
+Chỉ tạo hoặc sửa file `motion/ky/<icon được giao>.mjs` và `motion/ky-td/<icon được giao>.mjs`. Cần đổi công cụ hay bộ máy thì báo, không tự sửa. Không commit. Chạy một lệnh trình duyệt mỗi lúc.
 
-## Báo về, dưới 350 chữ
+## Báo về, dưới 400 chữ
 Mỗi icon: động tác cuối cùng và thời lượng; số lượt đã sửa; luật nào không theo trọn và vì sao; chỗ yếu nhất còn lại; mục nào chưa kiểm. Không ghi "đạt" cho việc chưa làm.

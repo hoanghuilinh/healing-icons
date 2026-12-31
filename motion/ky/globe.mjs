@@ -23,21 +23,21 @@ const LUC = Array.from({ length: 73 }, (_, i) => (DUR * i) / 72);
 const ghi = (f) => LUC.map((t) => `${so(t)}L ${so(f(t))}`).join(", ");
 const KT = [0.5, -0.5, -1.5, -2.5];
 const bo = (i) => {
-  const a = (t) => xa(KT[i] + tai(QUAY, t)), mep = (h, dau) => ({ o: "9 9", sx: ghi((t) => { const b = a(t) + h; return b * dau > 0 ? b / 8 : 0; }), sy: ghi((t) => { const x = a(t); return cao(Math.abs(x), Math.sign(x || 1) * h) / 8; }) });
-  return { ["pd" + i]: mep(H, 1), ["pa" + i]: mep(H, -1), ["qd" + i]: mep(-H, 1), ["qa" + i]: mep(-H, -1), ["g" + i]: { o: "9 9", sy: ghi((t) => 1), op: ghi((t) => (Math.abs(a(t)) < H - 0.1 ? 1 : 0)) } };
+  const a = (t) => xa(KT[i] + tai(QUAY, t)), mep = (h, dau) => ({ o: "12 12", sx: ghi((t) => { const b = a(t) + h; return b * dau > 0 ? b / 8 : 0; }), sy: ghi((t) => { const x = a(t); return cao(Math.abs(x), Math.sign(x || 1) * h) / 8; }) });
+  return { ["pd" + i]: mep(H, 1), ["pa" + i]: mep(H, -1), ["qd" + i]: mep(-H, 1), ["qa" + i]: mep(-H, -1), ["g" + i]: { o: "12 12", sy: ghi((t) => 1), op: ghi((t) => (Math.abs(a(t)) < H - 0.1 ? 1 : 0)) } };
 };
-const TRONG = "M9 1.6A7.4 7.4 0 0 1 9 16.4A7.4 7.4 0 0 1 9 1.6Z";
-const NUA = "M9 1A8 8 0 0 1 9 17H8.4V1Z", DIA = "M9 1A8 8 0 0 1 9 17A8 8 0 0 1 9 1Z", VO = "M9 16.25C13.0041 16.25 16.25 13.0041 16.25 9C16.25 4.99594 13.0041 1.75 9 1.75C4.99594 1.75 1.75 4.99594 1.75 9C1.75 13.0041 4.99594 16.25 9 16.25Z";
-const NGANG = "M9 12C13.0041 12 16.25 10.6569 16.25 9C16.25 7.34315 13.0041 6 9 6C4.99594 6 1.75 7.34315 1.75 9C1.75 10.6569 4.99594 12 9 12Z", DOC = "M9 16.25C10.6569 16.25 12 13.0041 12 9C12 4.99594 10.6569 1.75 9 1.75C7.34315 1.75 6 4.99594 6 9C6 13.0041 7.34315 16.25 9 16.25Z";
+const TRONG = "M12 2.1333A9.8666 9.8666 0 0 1 12 21.8667A9.8666 9.8666 0 0 1 12 2.1333Z";
+const NUA = "M12 1.3333A10.6666 10.6666 0 0 1 12 22.6667H11.2V1.3333Z", DIA = "M12 1.3333A10.6666 10.6666 0 0 1 12 22.6667A10.6666 10.6666 0 0 1 12 1.3333Z", VO = "M12 21.6667C17.3388 21.6667 21.6667 17.3388 21.6667 12C21.6667 6.6613 17.3388 2.3333 12 2.3333C6.6613 2.3333 2.3333 6.6613 2.3333 12C2.3333 17.3388 6.6613 21.6667 12 21.6667Z";
+const NGANG = "M12 16C17.3388 16 21.6667 14.2092 21.6667 12C21.6667 9.7909 17.3388 8 12 8C6.6613 8 2.3333 9.7909 2.3333 12C2.3333 14.2092 6.6613 16 12 16Z", DOC = "M12 21.6667C14.2092 21.6667 16 17.3388 16 12C16 6.6613 14.2092 2.3333 12 2.3333C9.7909 2.3333 8 6.6613 8 12C8 17.3388 9.7909 21.6667 12 21.6667Z";
 // Mảng trắng lấn qua trục một chút để hai nửa vòng nối liền ở cực. Mảng đen kéo dài hẳn qua phía không có nét, để không sót vệt mảnh ở trục giữa.
-const trang = (p, m) => `<path data-part="${p}" fill="${m}" d="${m === "#fff" ? NUA : "M9 1A8 8 0 0 1 9 17H-60V1Z"}"/>`;
-const kinh = (c, d) => KT.map((_, i) => `<mask id="IDk${i}" maskUnits="userSpaceOnUse" x="-9" y="-9" width="36" height="36">${trang("pd" + i, "#fff")}${trang("qa" + i, "#fff")}<path data-part="g${i}" fill="#fff" d="M8.9 1H9.1V17H8.9Z"/>${trang("qd" + i, "#000")}${trang("pa" + i, "#000")}</mask><g data-lop="" mask="url(#IDk${i})">${mang("dia", d, c, AN)}</g>`).join("");
+const trang = (p, m) => `<path data-part="${p}" fill="${m}" d="${m === "#fff" ? NUA : "M12 1.3333A10.6666 10.6666 0 0 1 12 22.6667H-80V1.3333Z"}"/>`;
+const kinh = (c, d) => KT.map((_, i) => `<mask id="IDk${i}" maskUnits="userSpaceOnUse" x="-12" y="-12" width="48" height="48">${trang("pd" + i, "#fff")}${trang("qa" + i, "#fff")}<path data-part="g${i}" fill="#fff" d="M11.8667 1.3333H12.1333V22.6667H11.8667Z"/>${trang("qd" + i, "#000")}${trang("pa" + i, "#000")}</mask><g data-lop="" mask="url(#IDk${i})">${mang("dia", d, c, AN)}</g>`).join("");
 const hinh = (c, d = TRONG) => net("ngang", NGANG, c) + net("yen", DOC, c) + kinh(c, d);
 export default {
   y: "Quả địa cầu bị kéo ngược một chút rồi quay vụt đi, kinh tuyến trôi từ mép này sang mép kia, quá đà nhẹ rồi dừng",
   spec: spec(DUR, {
-    yen: { o: "9 9", op: `0L 0, ${DUR - 1.2}L 0, ${DUR - 0.6}L 1` },
-    dia: { o: "9 9", op: `0L 1, ${DUR - 1.2}L 1, ${DUR - 0.6}L 0` },
+    yen: { o: "12 12", op: `0L 0, ${DUR - 1.2}L 0, ${DUR - 0.6}L 1` },
+    dia: { o: "12 12", op: `0L 1, ${DUR - 1.2}L 1, ${DUR - 0.6}L 0` },
     ...Object.assign({}, ...KT.map((_, i) => bo(i))),
   }, { tron: true }),
   ve: {

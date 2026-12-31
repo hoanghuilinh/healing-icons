@@ -1,24 +1,24 @@
 import { spec, net, mang, khoet, den, track } from "./_dung.mjs";
 import { khung, tai } from "./file.mjs";
 import { danh, veSet } from "./folder-bolt.mjs";
-const NHA = "M3.145 5.95L8.395 1.96C8.753 1.688 9.248 1.688 9.605 1.96L14.855 5.95C15.104 6.139 15.25 6.434 15.25 6.746V14.25C15.25 15.355 14.355 16.25 13.25 16.25H4.75C3.645 16.25 2.75 15.355 2.75 14.25V6.746C2.75 6.433 2.896 6.139 3.145 5.95Z";
-const NHAT = "M7.94127 1.3628C8.56694 .88743 9.4333 .886554 10.0591 1.36311L15.3088 5.35286C15.7448 5.68397 16 6.20006 16 6.74598V14.25C16 15.7692 14.7692 17 13.25 17H4.75C3.23079 17 2 15.7692 2 14.25V6.74598C2 6.19865 2.2559 5.68344 2.69155 5.35258L7.94127 1.3628Z";
-const SET = "M9.917 10.25H7L9 7L8.083 9.75H11L9 13L9.917 10.25Z";
+const NHA = "M4.1933 7.9333L11.1933 2.6133C11.6707 2.2507 12.3307 2.2507 12.8067 2.6133L19.8067 7.9333C20.1387 8.1853 20.3333 8.5787 20.3333 8.9947V19C20.3333 20.4733 19.14 21.6667 17.6667 21.6667H6.3333C4.86 21.6667 3.6667 20.4733 3.6667 19V8.9947C3.6667 8.5773 3.8613 8.1853 4.1933 7.9333Z";
+const NHAT = "M10.5884 1.8171C11.4226 1.1832 12.5777 1.1821 13.4121 1.8175L20.4117 7.1371C20.9931 7.5786 21.3333 8.2667 21.3333 8.9946V19C21.3333 21.0256 19.6923 22.6667 17.6667 22.6667H6.3333C4.3077 22.6667 2.6667 21.0256 2.6667 19V8.9946C2.6667 8.2649 3.0079 7.5779 3.5887 7.1368L10.5884 1.8171Z";
+const SET = "M13.2227 13.6667H9.3333L12 9.3333L10.7773 13H14.6667L12 17.3333L13.2227 13.6667Z";
 const DUR = 900, T = 325, HAI = T + 190;
 // Nhát đầu hất bên phải nhà lên quanh góc đáy trái, nhát hai hất bên trái quanh góc đáy phải. Âm là đứng trên góc trái, dương là góc phải.
 const LAC = track("r", `${T + 45}L 0, ${T + 135}O -6, ${T + 150}L -6, ${HAI + 45}F 0, ${HAI + 125}O 4.2, ${HAI + 235}F 0`, DUR), LUN = track("sy", `${HAI + 233}L 1, ${HAI + 285}O .95, ${HAI + 360}G 1`, DUR);
-const RONG = 12.5, sin = (r) => Math.sin((r * Math.PI) / 180);
-const S = danh(DUR, 9, 13, T, { rx: -0.25, ry: -2.1, ng: -8, le: 0 });
+const RONG = 16.6667, sin = (r) => Math.sin((r * Math.PI) / 180);
+const S = danh(DUR, 12, 17.3333, T, { rx: -0.3333, ry: -2.8, ng: -8, le: 0 });
 export default {
   y: "Tia sét rút lên sát mái rồi đánh thẳng xuống sàn, một bên nhà bị hất nảy lên, nhát thứ hai nhẹ hơn hất bên kia, nhà lập bập đổi chân rồi đứng yên",
   spec: spec(DUR, {
     set: S,
-    nha: khung(DUR, "2.75 17", undefined, (t) => { const r = tai(LAC, t); return { r, ty: r > 0 ? -RONG * sin(r) : 0, sy: tai(LUN, t) }; }),
+    nha: khung(DUR, "3.6667 22.6667", undefined, (t) => { const r = tai(LAC, t); return { r, ty: r > 0 ? -RONG * sin(r) : 0, sy: tai(LUN, t) }; }),
   }, { tron: true }),
   ve: {
     outline: net("nha", NHA) + veSet(SET, 2),
     "outline-duo": mang("nha", NHA, 2, 'opacity=".3"') + net("nha", NHA) + veSet(SET, 1),
-    fill: khoet(den("set", SET, 'stroke="#000" stroke-width="1.5" stroke-linejoin="round"'), mang("nha", NHAT)),
+    fill: khoet(den("set", SET, 'stroke="#000" stroke-width="2" stroke-linejoin="round"'), mang("nha", NHAT)),
     "fill-duo": mang("nha", NHAT, 2, 'opacity=".4"') + veSet(SET, 1),
   },
 };

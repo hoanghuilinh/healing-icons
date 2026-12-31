@@ -10,7 +10,7 @@ export const doc = (s, dur) => { const k = track("tx", s, dur); return (t) => ta
 export const khungKhop = (dur, id, { khop, canh, cung = [], ruot }, dat) => {
   const op = `0L 0, 1L 1, ${dur - 2}L 1, ${dur - 1}L 0`, bp = {}, P = (n, t) => dat(n, khop[n], t), T = Array.from({ length: Math.round(dur * 0.12) + 1 }, (_, i) => (dur * i) / Math.round(dur * 0.12));
   const nets = canh.map(([a, b], i) => {
-    const [x, y] = khop[a], [u, v] = khop[b], goc = Math.atan2(v - y, u - x), dai = Math.max(...T.map((t) => { const [p, q] = P(a, t), [r, s] = P(b, t); return Math.hypot(r - p, s - q); })) + 0.05, n = `${id}c${i}`;
+    const [x, y] = khop[a], [u, v] = khop[b], goc = Math.atan2(v - y, u - x), dai = Math.max(...T.map((t) => { const [p, q] = P(a, t), [r, s] = P(b, t); return Math.hypot(r - p, s - q); })) + 0.0667, n = `${id}c${i}`;
     bp[n] = { ...khung(dur, chuoi(khop[a]), undefined, (t) => { const [p, q] = P(a, t), [r, s] = P(b, t); return { tx: p - x, ty: q - y, r: ((((Math.atan2(s - q, r - p) - goc) * DO + 540) % 360) - 180), d: 1 - Math.hypot(r - p, s - q) / dai }; }), op };
     return (c) => net(n, `M${chuoi([x, y])}L${chuoi([x + Math.cos(goc) * dai, y + Math.sin(goc) * dai])}`, c, AN);
   });
@@ -26,15 +26,15 @@ export const khungKhop = (dur, id, { khop, canh, cung = [], ruot }, dat) => {
   });
   return { bp, net: (c) => [...nets, ...cungs].map((f) => f(c)).join(""), day: (c) => ruots.map((f) => f(c)).join("") };
 };
-export const nghi = (dur) => ({ o: "9 9", op: `0L 1, 1L 0, ${dur - 2}L 0, ${dur - 1}L 1` });
+export const nghi = (dur) => ({ o: "12 12", op: `0L 1, 1L 0, ${dur - 2}L 0, ${dur - 1}L 1` });
 /** Dấu trừ như file-minus: lúc nghỉ là nét gốc; lúc động là một nét dài đi từ phải sang trái, vẽ bao nhiêu dài bấy nhiêu. moc: [lúc, đường cong, đầu trái, đầu phải]. */
 export const dauTru = (dur, y, moc) => {
-  const DAI = 8, YEN = `M16.25 ${y}H11.25`, DONG = `M17.25 ${y}H${17.25 - DAI}`, theo = (f) => moc.map(([t, e, a, b]) => `${t}${e} ${f(a, b).toFixed(4)}`).join(", ");
-  const di = { o: `13.75 ${y}`, tx: `0L ${(moc[0][3] - 17.25).toFixed(4)}, ` + theo((a, b) => b - 17.25), d: `0L ${(1 - (moc[0][3] - moc[0][2]) / DAI).toFixed(4)}, ` + theo((a, b) => 1 - (b - a) / DAI) };
+  const DAI = 10.6667, YEN = `M21.6667 ${y}H15`, DONG = `M23 ${y}H${23 - DAI}`, theo = (f) => moc.map(([t, e, a, b]) => `${t}${e} ${f(a, b).toFixed(4)}`).join(", ");
+  const di = { o: `18.3333 ${y}`, tx: `0L ${(moc[0][3] - 23).toFixed(4)}, ` + theo((a, b) => b - 23), d: `0L ${(1 - (moc[0][3] - moc[0][2]) / DAI).toFixed(4)}, ` + theo((a, b) => 1 - (b - a) / DAI) };
   return {
     // lo (hoLuon): khoảng hở luôn mở sẵn, chỉ dùng cho mặt nạ của phần đang động, nên lúc đổi hình không bị lấp trong 1 ms.
-    bp: { lo: di, tru: { ...di, op: `0L 0, 1L 1, ${dur - 2}L 1, ${dur - 1}L 0` }, yen: { o: `13.75 ${y}`, op: `0L 1, 1L 0, ${dur - 2}L 0, ${dur - 1}L 1` } },
-    ve: (c) => net("yen", YEN, c) + net("tru", DONG, c, AN), ho: netDen("tru", DONG, 4.5, AN), hoLuon: netDen("lo", DONG, 4.5),
+    bp: { lo: di, tru: { ...di, op: `0L 0, 1L 1, ${dur - 2}L 1, ${dur - 1}L 0` }, yen: { o: `18.3333 ${y}`, op: `0L 1, 1L 0, ${dur - 2}L 0, ${dur - 1}L 1` } },
+    ve: (c) => net("yen", YEN, c) + net("tru", DONG, c, AN), ho: netDen("tru", DONG, 6, AN), hoLuon: netDen("lo", DONG, 6),
   };
 };
 /** Bốn style. goc: hình gốc { vien, nen, khoi, khoiD }; n, f: khung khớp của bản nét và bản tô; fd: khung khớp riêng của fill-duo; ho: khoảng hở quanh dấu (mặt nạ), chỉ cắt phần đang động vì hình gốc đã khuyết sẵn. */
@@ -47,33 +47,33 @@ export const vePheu = ({ vien, nen, khoi, khoiD }, n, f, ho, dau, fd = f) => ({
 
 // ---- Phễu miệng nhọn của filter-* ----
 const GOC = {
-  vien: "M10.905 8.7847L15.25 2.75H2.75L7.25 9V16.25L10.75 14.75",
-  nen: "M15.25 2.75L10.9756 8.90618C10.9756 8.90618 10.9756 9.30535 10.9756 9.51656C9.8624 9.6519 9 10.6002 9 11.75C9 12.8661 9.81215 13.8329 10.878 14.0137C11.0936 14.0503 10.7853 14.678 10.75 14.75L7.25 16.25V9L2.75 2.75H15.25Z",
-  khoi: "M2.75 2C2.46853 2 2.21075 2.15761 2.08245 2.40814C1.95414 2.65868 1.97693 2.95996 2.14144 3.18835L7 9.9334V16.0325C7 16.2894 7.13144 16.5284 7.34835 16.6659C7.56526 16.8035 7.83747 16.8205 8.0698 16.7109L10.5737 15.6387C10.8363 15.5149 11.0039 15.2507 11.0039 14.9603V13.9867C9.87702 13.8641 9 12.9095 9 11.75C9 10.5074 10.0074 9.5 11.25 9.5H11.3157L15.8587 3.18813C16.0231 2.95972 16.0458 2.65849 15.9175 2.40802C15.7892 2.15755 15.5314 2 15.25 2H2.75Z",
-  khoiD: "M10.9975 13.986C9.87371 13.8605 9 12.9073 9 11.75C9 10.5663 9.91404 9.59612 11.0748 9.50672L15.848 3.203C16.02 2.976 16.049 2.671 15.922 2.416C15.796 2.161 15.535 2 15.251 2H2.74999C2.46499 2 2.20499 2.161 2.07899 2.416C1.95199 2.671 1.98099 2.976 2.15299 3.203L7.00099 9.602V16.25C7.00099 16.515 7.14099 16.761 7.36899 16.896C7.48699 16.966 7.61899 17 7.75099 17C7.87599 17 7.99999 16.969 8.11199 16.907L10.612 15.532C10.852 15.4 11.001 15.148 11.001 14.875L10.9975 13.986Z",
+  vien: "M14.54 11.7129L20.3333 3.6667H3.6667L9.6667 12V21.6667L14.3333 19.6667",
+  nen: "M20.3333 3.6667L14.6341 11.8749C14.6341 11.8749 14.6341 12.4071 14.6341 12.6887C13.1499 12.8692 12 14.1336 12 15.6667C12 17.1548 13.0829 18.4439 14.504 18.6849C14.7915 18.7337 14.3804 19.5707 14.3333 19.6667L9.6667 21.6667V12L3.6667 3.6667H20.3333Z",
+  khoi: "M3.6667 2.6667C3.2914 2.6667 2.9477 2.8768 2.7766 3.2109C2.6055 3.5449 2.6359 3.9466 2.8553 4.2511L9.3333 13.2445V21.3767C9.3333 21.7192 9.5086 22.0379 9.7978 22.2212C10.087 22.4047 10.45 22.4273 10.7597 22.2812L14.0983 20.8516C14.4484 20.6865 14.6719 20.3343 14.6719 19.9471V18.6489C13.1694 18.4855 12 17.2127 12 15.6667C12 14.0099 13.3432 12.6667 15 12.6667H15.0876L21.1449 4.2508C21.3641 3.9463 21.3944 3.5447 21.2233 3.2107C21.0523 2.8767 20.7085 2.6667 20.3333 2.6667H3.6667Z",
+  khoiD: "M14.6633 18.648C13.1649 18.4807 12 17.2097 12 15.6667C12 14.0884 13.2187 12.7948 14.7664 12.6756L21.1307 4.2707C21.36 3.968 21.3987 3.5613 21.2293 3.2213C21.0613 2.8813 20.7133 2.6667 20.3347 2.6667H3.6667C3.2867 2.6667 2.94 2.8813 2.772 3.2213C2.6027 3.5613 2.6413 3.968 2.8707 4.2707L9.3347 12.8027V21.6667C9.3347 22.02 9.5213 22.348 9.8253 22.528C9.9827 22.6213 10.1587 22.6667 10.3347 22.6667C10.5013 22.6667 10.6667 22.6253 10.816 22.5427L14.1493 20.7093C14.4693 20.5333 14.668 20.1973 14.668 19.8333L14.6633 18.648Z",
 };
 const canh = [["M", "A"], ["A", "B"], ["B", "C"], ["C", "D"]];
-const ruot = (b, c, d) => [[["A", "M", "B"], `M2.75 2.75H15.25L${18 - b[0]} ${b[1]}V${b[1] + 1.2}H${b[0]}V${b[1]}Z`], [["B", "C", "D"], `M${b[0]} ${b[1] - 1.5}H${18 - b[0]}V${d[1]}L${c[0]} ${c[1]}Z`]];
+const ruot = (b, c, d) => [[["A", "M", "B"], `M3.6667 3.6667H20.3333L${24 - b[0]} ${b[1]}V${b[1] + 1.6}H${b[0]}V${b[1]}Z`], [["B", "C", "D"], `M${b[0]} ${b[1] - 2}H${24 - b[0]}V${d[1]}L${c[0]} ${c[1]}Z`]];
 /** Khớp của fill-duo. */
-export const KHOPD = { B: [7.75, 9.348], C: [7.75, 16.25], D: [10.25, 14.875], E: [10.25, 9.348] };
+export const KHOPD = { B: [10.3333, 12.464], C: [10.3333, 21.6667], D: [13.6667, 19.8333], E: [13.6667, 12.464] };
 /** Phễu filter-*: chuyển động là track chữ: r lắc cả phễu quanh giữa miệng, ngang và doc dời cả phễu, mieng nở miệng ra mỗi bên, voi đẩy đáy vòi sang trái (vòi cong theo sau). dau: { ve(màu), ho }. */
 export const pheu = (dur, { r = "0L 0", ngang = "0L 0", doc: dc = "0L 0", mieng = "0L 0", voi = "0L 0" }, dau) => {
-  const [R, X, Y, M, V] = [r, ngang, dc, mieng, voi].map((s) => doc(s, dur)), TAM = [9, 4.5];
+  const [R, X, Y, M, V] = [r, ngang, dc, mieng, voi].map((s) => doc(s, dur)), TAM = [12, 6];
   const dat = (n, [x, y], t) => {
     const nx = n === "M" ? M(t) : n === "A" ? -M(t) : n === "C" || n === "D" ? -V(t) : 0, a = R(t) / DO, dx = x + nx - TAM[0], dy = y - TAM[1];
     return [TAM[0] + dx * Math.cos(a) - dy * Math.sin(a) + X(t), TAM[1] + dx * Math.sin(a) + dy * Math.cos(a) + Y(t)];
   };
-  const bN = [7.25, 9], cN = [7.25, 16.25], dN = [10.75, 14.75], bF = [7.75, 9.68], cF = [7.75, 16.03], dF = [10.25, 14.96];
-  const n = khungKhop(dur, "n", { khop: { M: [15.25, 2.75], A: [2.75, 2.75], B: bN, C: cN, D: dN, E: [10.905, 8.7847] }, canh: [...canh, ["M", "E"]], ruot: ruot(bN, cN, dN) }, dat);
-  const f = khungKhop(dur, "f", { khop: { M: [15.25, 2.75], A: [2.75, 2.75], B: bF, C: cF, D: dF, E: [10.25, 9.68] }, canh: [...canh, ["M", "E"], ["E", "D"]], ruot: ruot(bF, cF, dF) }, dat);
+  const bN = [9.6667, 12], cN = [9.6667, 21.6667], dN = [14.3333, 19.6667], bF = [10.3333, 12.9067], cF = [10.3333, 21.3733], dF = [13.6667, 19.9467];
+  const n = khungKhop(dur, "n", { khop: { M: [20.3333, 3.6667], A: [3.6667, 3.6667], B: bN, C: cN, D: dN, E: [14.54, 11.7129] }, canh: [...canh, ["M", "E"]], ruot: ruot(bN, cN, dN) }, dat);
+  const f = khungKhop(dur, "f", { khop: { M: [20.3333, 3.6667], A: [3.6667, 3.6667], B: bF, C: cF, D: dF, E: [13.6667, 12.9067] }, canh: [...canh, ["M", "E"], ["E", "D"]], ruot: ruot(bF, cF, dF) }, dat);
   // Hình gốc fill-duo có cổ cao hơn và đáy dốc hơn fill một chút.
-  const fd = khungKhop(dur, "d", { khop: { M: [15.25, 2.75], A: [2.75, 2.75], ...KHOPD }, canh: [...canh, ["M", "E"], ["E", "D"]], ruot: ruot(KHOPD.B, KHOPD.C, KHOPD.D) }, dat);
+  const fd = khungKhop(dur, "d", { khop: { M: [20.3333, 3.6667], A: [3.6667, 3.6667], ...KHOPD }, canh: [...canh, ["M", "E"], ["E", "D"]], ruot: ruot(KHOPD.B, KHOPD.C, KHOPD.D) }, dat);
   return { bp: { nghi: nghi(dur), ...n.bp, ...f.bp, ...fd.bp }, ve: vePheu(GOC, n, f, dau.hoLuon ?? dau.ho, dau.ve, fd) };
 };
 
 const DUR = 880;
-const tru = dauTru(DUR, 11.75, [[0, "L", 11.25, 16.25], [170, "O", 13.35, 14.65], [215, "L", 13.35, 14.65], [335, "F", 10.6, 16.9], [430, "O", 9.6, 17.05], [480, "L", 9.6, 17.05], [640, "G", 11.5, 16.1], [780, "G", 11.25, 16.25]]);
-const than = pheu(DUR, { r: "325L 0, 460O 6.5, 490L 6.5, 660G -1.2, 800G 0", voi: "335L 0, 500S .5, 640G -.15, 800G 0" }, tru);
+const tru = dauTru(DUR, 15.6667, [[0, "L", 15, 21.6667], [170, "O", 17.8, 19.5333], [215, "L", 17.8, 19.5333], [335, "F", 14.1333, 22.5333], [430, "O", 12.8, 22.7333], [480, "L", 12.8, 22.7333], [640, "G", 15.3333, 21.4667], [780, "G", 15, 21.6667]]);
+const than = pheu(DUR, { r: "325L 0, 460O 6.5, 490L 6.5, 660G -1.2, 800G 0", voi: "335L 0, 500S .6667, 640G -.2, 800G 0" }, tru);
 export default {
   y: "Dấu trừ co ngắn về giữa rồi kéo dài phóng ra gạt vào chân phễu, phễu lắc nghiêng quanh miệng, vòi văng sang bên rồi đung về đứng yên",
   spec: spec(DUR, { ...than.bp, ...tru.bp }, { tron: true }),

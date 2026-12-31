@@ -1,45 +1,45 @@
 flick-right 1000 tay=0 mui=1 cung=2 | Ngón tay búng quẹt sang phải, đường cong vẽ theo rồi mũi tên bật ra
-  tay 14,16: r -11@18G 17@40F 12@52 -3@70G 0@86S
+  tay 18.667,21.333: r -11@18G 17@40F 12@52 -3@70G 0@86S
   cung l: draw 16 48
-  mui 16,6: s 0@14F 0@36 1.25@52O 1@70S
+  mui 21.333,8: s 0@14F 0@36 1.25@52O 1@70S
   @fill-duo tay=1 cung=0
 hand-2-ban 1020 giua=0 nhan=1 ut=2 ban=3 cam=4 gach=5 | Bàn tay giơ phắt lên chặn lại, biển cấm xoay đóng dấu bên cạnh
-  ban 7,16: s .8@16G 1.02@32F .96@44O 1@60S; r -10@16G 4@32F 0@50S
+  ban 9.333,21.333: s .8@16G 1.02@32F .96@44O 1@60S; r -10@16G 4@32F 0@50S
   giua ban>b: theo
   nhan ban>b: theo
   ut ban>b: theo
   cam c: s 0@14F 0@30 1.12@48O .97@62S 1@76S
   gach cam>c: r -90@30 20@52O -6@66S 0@80S
 hand-check 1060 ban=0 vong=1 ngon=2 co=3 tick=4 | Lòng bàn tay nâng vòng tròn lên, dấu tích quẹt một phát rồi hạ êm
-  vong 11.5,4: ty .9@16G -.2@36O -.2@62 0@84G; r -60@16G 0@48O; s .85@16G 1@36O
-  tick 11.4,5.5: undraw 26 52; ty .9@16G -.2@36O -.2@62 0@84G; s 1@40 1.2@54O 1@72S
-  ban 1,16: r 3@16G -4@36O -3@62 0@84G
-  ngon 1,16: r 3@16G -4@36O -3@62 0@84G
-  co 1,16: r 1.5@16G -2@36O -1.5@62 0@84G
+  vong 15.333,5.333: ty 1.2@16G -.267@36O -.267@62 0@84G; r -60@16G 0@48O; s .85@16G 1@36O
+  tick 15.2,7.333: undraw 26 52; ty 1.2@16G -.267@36O -.267@62 0@84G; s 1@40 1.2@54O 1@72S
+  ban 1.333,21.333: r 3@16G -4@36O -3@62 0@84G
+  ngon 1.333,21.333: r 3@16G -4@36O -3@62 0@84G
+  co 1.333,21.333: r 1.5@16G -2@36O -1.5@62 0@84G
 hand-check-2 980 tick=0 vong=1 tay=2 | Ngón tay chạm vào vòng tròn, vòng lún xuống và dấu tích hiện nét
-  tay 14,16.8: tx .7@18G -.6@34F .2@50O 0@68S; ty .5@18G -.8@34F .1@50O 0@68S; r 6@18G -7@34F 1@52O 0@68S
+  tay 18.667,22.4: tx .933@18G -.8@34F .267@50O 0@68S; ty .667@18G -1.067@34F .133@50O 0@68S; r 6@18G -7@34F 1@52O 0@68S
   vong c: s 1.03@20 .82@38F 1.06@54P 1@72S
   tick c: undraw 34 62; s 1@50 1.2@62O 1@80S
 hand-holding-medicine 1100 ban=0 ngon=1 co=2 thuoc=3 khac=4 | Viên thuốc lộn một vòng trên không rồi rơi lại lòng bàn tay
-  thuoc 11.7,3.9: r 12@14G -360@54S -360@100; ty .6@14G -.4@34O 1.6@54F 0@76G; s .9@14 .84@34 .9@54 1@76
+  thuoc 15.6,5.2: r 12@14G -360@54S -360@100; ty .8@14G -.533@34O 2.133@54F 0@76G; s .9@14 .84@34 .9@54 1@76
   khac thuoc>c: theo
-  ban 1,16: r 2@14G -2@30O 0@50 5@58O -1@74S 0@88S
-  ngon 1,16: r 2@14G -2@30O 0@50 5@58O -1@74S 0@88S
-  co 1,16: r 1@14G -1@30O 0@50 2@58O 0@80S
+  ban 1.333,21.333: r 2@14G -2@30O 0@50 5@58O -1@74S 0@88S
+  ngon 1.333,21.333: r 2@14G -2@30O 0@50 5@58O -1@74S 0@88S
+  co 1.333,21.333: r 1@14G -1@30O 0@50 2@58O 0@80S
   @fill-duo thuoc=0,3 ban=1 co=2
 hand-pointer 960 ngona=0 ngonb=1 tay=2 | Ngón trỏ rướn lên rồi bấm xuống một phát chắc nịch, bật trở lại
-  root 9,16.5: sy 1.03@18G .8@34F .84@44 1.03@60P 1@76S; sx .98@18G 1.05@34F 1.04@44 .99@60 1@76; r 5@18G -3@34F -2@44 0@64S
-  ngona b: ty 0@26 .4@36F .3@46 0@62O
-  ngonb b: ty 0@28 .5@38F .4@48 0@64O
+  root 12,22: sy 1.03@18G .8@34F .84@44 1.03@60P 1@76S; sx .98@18G 1.05@34F 1.04@44 .99@60 1@76; r 5@18G -3@34F -2@44 0@64S
+  ngona b: ty 0@26 .533@36F .4@46 0@62O
+  ngonb b: ty 0@28 .667@38F .533@48 0@64O
 hands-heart 1060 trai=0 ngont=1 phai=2 ngonp=3 tim=4 | Hai bàn tay khum lại rồi mở ra nâng trái tim bay lên, tim đập
-  tim 9,5: ty 3.4@20G 0@42O; s .55@20G 1.12@42O .95@56S 1.06@68O 1@82S
-  trai 5,16: r 8@20G -5@42O 0@66S
-  ngont 5,16: r 8@20G -5@42O 0@66S
-  phai 13,16: r -8@20G 5@42O 0@66S
-  ngonp 13,16: r -8@20G 5@42O 0@66S
+  tim 12,6.667: ty 4.533@20G 0@42O; s .55@20G 1.12@42O .95@56S 1.06@68O 1@82S
+  trai 6.667,21.333: r 8@20G -5@42O 0@66S
+  ngont 6.667,21.333: r 8@20G -5@42O 0@66S
+  phai 17.333,21.333: r -8@20G 5@42O 0@66S
+  ngonp 17.333,21.333: r -8@20G 5@42O 0@66S
 press 960 nut=0 tay=1 | Ngón tay nhấc lên rồi ấn xuống nút, nút lún co rồi nẩy trả lại
-  tay 15,16.8: tx .8@20G -.5@36F -.4@48 .3@62O 0@78S; ty .8@20G -.5@36F -.4@48 .3@62O 0@78S; r 9@20G -4@36F -3@48 0@64O
-  nut 6.8,6.7: s 1.04@22G .78@38F .8@48 1.06@62P 1@78S
+  tay 20,22.4: tx 1.067@20G -.667@36F -.533@48 .4@62O 0@78S; ty 1.067@20G -.667@36F -.533@48 .4@62O 0@78S; r 9@20G -4@36F -3@48 0@64O
+  nut 9.067,8.933: s 1.04@22G .78@38F .8@48 1.06@62P 1@78S
 shaka-hand 1040 ban=0 ut=1 giua=2 tro=3 nhan=4 | Cổ tay lắc shaka thật nhanh, ngón cái ngón út vẫy trễ theo
-  root 9,10: r 16@14G -16@27S 16@40S -14@53S 9@66S -4@79S 0@91S; s .92@12G .92@70 1@86G
-  ut 12.5,12.2: r 0@16 8@31S -9@44S 8@57S -4@70S 0@84S
+  root 12,13.333: r 16@14G -16@27S 16@40S -14@53S 9@66S -4@79S 0@91S; s .92@12G .92@70 1@86G
+  ut 16.667,16.267: r 0@16 8@31S -9@44S 8@57S -4@70S 0@84S

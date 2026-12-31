@@ -2,17 +2,17 @@
 accessibility 1040 head=0 legl=1 legr=2 arms=3 hip=4 | Người nhảy dang chân kiểu bật nhảy tại chỗ, tay vung lên, đáp xuống nhún
   @fill head=0 man=1
   @fill-duo head=0 man=1
-  root 9,17: s .9@14 .9@60 1@80; ty 0@16 -1.4@34O 0@50F; sy 1@50 .93@56O 1@76S
-  legl 7.25,6.2: r 0@14 16@34O 0@52F
-  legr 10.75,6.2: r 0@14 -16@34O 0@52F
-  hip c: ty 0@14 -.4@34 0@52; sx 1@14 1.7@34O 1@52F
-  arms c: ty .5@14G -.5@34O 0@52F; r 0@52 5@60S -3@70S 0@82S
-  head c: ty .5@14G -.3@36O 0@54F
+  root 12,22.667: s .9@14 .9@60 1@80; ty 0@16 -1.867@34O 0@50F; sy 1@50 .93@56O 1@76S
+  legl 9.667,8.267: r 0@14 16@34O 0@52F
+  legr 14.333,8.267: r 0@14 -16@34O 0@52F
+  hip c: ty 0@14 -.533@34 0@52; sx 1@14 1.7@34O 1@52F
+  arms c: ty .667@14G -.667@34O 0@52F; r 0@52 5@60S -3@70S 0@82S
+  head c: ty .667@14G -.4@36O 0@54F
   man b: sy .9@14G 1.05@34O 1@50; sx 1.04@14G 1.02@34 1@50; r 0@50 4@60S -3@72S 0@84S
 audio-description 1060 box=0 d=1 a=2,3 | Bong bóng bật ra từ đuôi, chữ A rồi chữ D vang lên thành tiếng
   @fill box=2 d=0 a=1
   @fill-duo box=0 d=1 a=2
-  box 5,16: s .84@18G 1.02@38O .98@54S 1@70S
+  box 6.667,21.333: s .84@18G 1.02@38O .98@54S 1@70S
   a box>c: s 1@22 .8@30 1.2@44O 1@60S
   d box>c: s 1@34 .8@42 1.2@56O 1@72S
 closed-captions 1000 tv=0 c1=1 c2=2 | Hai chữ C lần lượt lật bật như bảng phụ đề đổi dòng
@@ -21,33 +21,33 @@ closed-captions 1000 tv=0 c1=1 c2=2 | Hai chữ C lần lượt lật bật như
   tv c: sy 1@34 .96@44O 1.01@60S 1@76S
   all c: sy .85@18G 1.03@36O .92@50S 1.01@64S 1@80S; sx 1.02@18G .98@36O 1.01@50 1@64
 deaf 1020 ear=0,1 slash=2 | Tai vểnh lên nghe ngóng rồi bị vạch chặn ngang, tai cụp lại
-  ear 9,16: r -8@16G -6@28 6@44O -2@62S 0@78S; sy 1.02@16G 1.02@30 .92@44O 1@66S
+  ear 12,21.333: r -8@16G -6@28 6@44O -2@62S 0@78S; sy 1.02@16G 1.02@30 .92@44O 1@66S
   slash c: undraw 22 46
 dog-leash 1080 dog=0,3 leash=1 belly=2 tail=4 | Chó vẫy đuôi mừng, dây dắt bị giật căng, đầu ngóc lên đòi đi
   @fill head=1 body=2 leash=0
   @fill-duo dog=0,2,3 leash=1
   dog bl: r 0@20 -4@36O -3@52 0@70G
   belly dog>c: theo
-  tail dog>3.8,6.7: r 0@4 24@14S -16@26S 22@38S -14@50S 14@62S 0@76S
-  leash 8.8,4.3: r -8@20G 14@38O -8@56S 3@70S 0@84S
-  head 13,8: r 4@20G -9@38O -7@52 0@70G
+  tail dog>5.067,8.933: r 0@4 24@14S -16@26S 22@38S -14@50S 14@62S 0@76S
+  leash 11.733,5.733: r -8@20G 14@38O -8@56S 3@70S 0@84S
+  head 17.333,10.667: r 4@20G -9@38O -7@52 0@70G
   body br: sy 1@20 1.03@36O 1@56; k 0@20 2@36O 0@60
 ear 980 lobe=0 inner=1 | Vành tai giật giật hai cái như tai thỏ bắt được tiếng động
-  lobe 8,16: r -12@16G 9@30S -9@44S 4@60S 0@76S
+  lobe 10.667,21.333: r -12@16G 9@30S -9@44S 4@60S 0@76S
   inner lobe>c: s 1@16 1.25@34O 1@56S
 ear-sound 1060 inner=0 lobe=1 near=2 far=3 | Sóng âm từ ngoài bay vào tai, tai nhận được thì phồng lên
-  far c: s 1@4 .2@16F 1.25@32O 1@50S; tx 0@4 -.4@16 .6@32O 0@50S
-  near c: s 1@12 .4@26F 1.12@44O 1@62S; tx 0@12 -1@26 .7@44O 0@62S
+  far c: s 1@4 .2@16F 1.25@32O 1@50S; tx 0@4 -.533@16 .8@32O 0@50S
+  near c: s 1@12 .4@26F 1.12@44O 1@62S; tx 0@12 -1.333@26 .933@44O 0@62S
   lobe bl: s 1@38 .93@46O 1.03@60O 1@78S; r 0@38 6@48O -2@64S 0@80S
   inner lobe>c: s 1@44 1.4@58O 1@76S
 escalator-down 1080 head=0 body=1 rail=2 arrow=3,4 | Người đứng trên thang cuốn từ trên trôi xuống, mũi tên chúi theo hướng đi
-  head c: tx 3@24G 0@58S; ty -2.4@24G .4@58S 0@70
-  body c: tx 3@24G 0@58S; ty -2.4@24G .4@58S 0@70
+  head c: tx 4@24G 0@58S; ty -3.2@24G .533@58S 0@70
+  body c: tx 4@24G 0@58S; ty -3.2@24G .533@58S 0@70
   rail c: s 1@56 .97@64O 1@82S
   arrow tr: s .6@20G 1.08@44F 1@62S
 escalator-up 1080 arrow=0,1 head=2 body=3 rail=4 | Người bước lên bậc dưới cùng rồi được thang đưa lên, mũi tên phóng lên góc
-  head c: tx -.6@16 2.6@52G 2.4@60 0@84G; ty 1.8@16G -2.2@52G -2@60 0@84G
-  body c: tx -.6@16 2.6@52G 2.4@60 0@84G; ty 1.8@16G -2.2@52G -2@60 0@84G
+  head c: tx -.8@16 3.467@52G 3.2@60 0@84G; ty 2.4@16G -2.933@52G -2.667@60 0@84G
+  body c: tx -.8@16 3.467@52G 3.2@60 0@84G; ty 2.4@16G -2.933@52G -2.667@60 0@84G
   arrow bl: s 1@14 .55@30G 1.08@52F 1@70S
 eye-dashed 1060 iris=0 dash=1-8 | Viền mắt nét đứt trôi vòng như đang quét, con ngươi co rồi giãn
   dash c: s 1.03@14G .84@34G 1.03@56O 1@74S
@@ -61,63 +61,63 @@ eye-sensor 1060 eye=0,1 far=2 near=3 | Mắt chớp một cái, sóng cảm bi�
 person-cane 1080 head=0 leg1=1 leg2=2 body=3,4 cane=5 | Người chống gậy dò đường: gậy vung ra gõ xuống, đầu gật theo nhịp
   @fill head=0 cane=1 man=2 leg2=3
   @fill-duo head=0 cane=1 man=2 leg2=3
-  cane 13.8,10.8: r 10@16G -20@34F 8@50S -12@64F 0@80S
-  head 8,5: r 0@30 10@42O 0@58G 6@68O 0@84S; tx 0@30 .4@42O 0@58
-  leg2 6,13.8: r 0@8 12@28G -4@50G 0@70S
-  leg1 7,8: r 0@8 -3@28G 3@50G 0@70S
-  body 8,16: r 0@8 2@34G -1@56S 0@72S
-  man 9,17: r -2@16G 3@36G -1@56S 0@74S
+  cane 18.4,14.4: r 10@16G -20@34F 8@50S -12@64F 0@80S
+  head 10.667,6.667: r 0@30 10@42O 0@58G 6@68O 0@84S; tx 0@30 .533@42O 0@58
+  leg2 8,18.4: r 0@8 12@28G -4@50G 0@70S
+  leg1 9.333,10.667: r 0@8 -3@28G 3@50G 0@70S
+  body 10.667,21.333: r 0@8 2@34G -1@56S 0@72S
+  man 12,22.667: r -2@16G 3@36G -1@56S 0@74S
 person-wheelchair 1060 head=0 arms=1 wheel=2 man=3 | Người đẩy mạnh bánh xe, chúi về trước vọt đi, bánh quay một vòng
   @fill wheel=0 head=1 man=2
   @fill-duo wheel=0 head=1 man=2
-  wheel 6.7,12.8: r -24@18G 370@58G 360@74S
-  man 9,15: r -3@18G 5@42F 0@68S
-  arms 9.5,6: r -18@18G 14@42F 0@66S
-  head c: tx -.8@18G 1.1@44F 0@68S; ty 0@18 .3@44 0@68
+  wheel 8.933,17.067: r -24@18G 370@58G 360@74S
+  man 12,20: r -3@18G 5@42F 0@68S
+  arms 12.667,8: r -18@18G 14@42F 0@66S
+  head c: tx -1.067@18G 1.467@44F 0@68S; ty 0@18 .4@44 0@68
 screen-reader 1060 page=0 spk=1 wave=2 l1=3 l2=4 | Từng dòng chữ được đọc lên, loa phập phồng, sóng âm phát ra hai nhịp
   l1 l: sx 1@4 .2@16F 1.06@34O 1@50S
   l2 l: sx 1@18 .2@32F 1.1@50O 1@66S
-  spk 7,13.3: s 1@14 .85@22 1.08@34O .9@46 1.08@58O 1@74S
+  spk 9.333,17.733: s 1@14 .85@22 1.08@34O .9@46 1.08@58O 1@74S
   wave l: s 1@14 .3@24F 1.1@38O .5@48 1.1@62O 1@78S
   page tl: s 1@22 .98@36 1@56
 screen-reader-2 1020 spk=0 iris=1 lid=2 wave=3 | Mắt khép mi nhường cho loa: loa phồng lên nói, sóng lan ra
   @fill spk=0 lid=1 wave=2
   @fill-duo lid=0 spk=1 iris=2 wave=3
-  lid 9,9: sy .55@22G .55@36 1.04@58O 1@76S
-  iris 9,9: sy .55@22G .55@36 1.04@58O 1@76S
-  spk 7,13.3: s .8@20G 1.1@38O 1@56S
-  wave l: s 1@8 0@22F 0@30 1.15@50O 1@68S; tx 0@8 -1@22 0@50O
+  lid 12,12: sy .55@22G .55@36 1.04@58O 1@76S
+  iris 12,12: sy .55@22G .55@36 1.04@58O 1@76S
+  spk 9.333,17.733: s .8@20G 1.1@38O 1@56S
+  wave l: s 1@8 0@22F 0@30 1.15@50O 1@68S; tx 0@8 -1.333@22 0@50O
 subtitles 1000 box=0 line=1 word=2 | Dòng phụ đề gõ chạy tới, chữ cuối bật ra, bong bóng rung nhẹ
   line l: sx 1@6 .1@20F 1.06@44O 1@60S
   word c: s 1@6 0@18F 0@42 1.5@58O 1@76S
-  box 5,16: r 0@50 -3@60O 1.5@74S 0@88S
-  all 5,16: r -4@18G 5@38O -2@56S 0@74S; s .92@18G 1@40
+  box 6.667,21.333: r 0@50 -3@60O 1.5@74S 0@88S
+  all 6.667,21.333: r -4@18G 5@38O -2@56S 0@74S; s .92@18G 1@40
 subtitles-2 1080 frame=0 a=1 b=2 c=4 d=3 | Hai dòng phụ đề cuộn: dòng dưới trồi lên thay dòng trên rồi trả chỗ
-  a c: ty 0@10 -3@36G -3@50 0@72G; op 1@14 0@34G 0@52 1@72G
-  b c: ty 0@10 -3@36G -3@50 0@72G; op 1@14 0@34G 0@52 1@72G
-  c c: ty .3@10 -3@36G -3@50 0@72G
-  d c: ty .3@10 -3@36G -3@50 0@72G
+  a c: ty 0@10 -4@36G -4@50 0@72G; op 1@14 0@34G 0@52 1@72G
+  b c: ty 0@10 -4@36G -4@50 0@72G; op 1@14 0@34G 0@52 1@72G
+  c c: ty .4@10 -4@36G -4@50 0@72G
+  d c: ty .4@10 -4@36G -4@50 0@72G
   frame c: s 1@30 .97@38O 1@58S
-  all c: sy .92@20G 1.02@38O 1@54S; ty .6@20G -.6@38O 0@56S
+  all c: sy .92@20G 1.02@38O 1@54S; ty .8@20G -.8@38O 0@56S
 tty 1060 phone=0 space=1 keys*=6,7,8,3,2,4,5 | Ống nghe lắc reo, các phím được gõ lách cách lần lượt
-  phone 9,6: r -7@10S 7@20S -6@30S 5@40S -3@50S 0@62S; s .94@10 .94@50 1@66
-  keys c: ty 0@8 .9@26O -.3@42O 0@58S; s 1@8 .6@26O 1.2@42O 1@58S; step 6
+  phone 12,8: r -7@10S 7@20S -6@30S 5@40S -3@50S 0@62S; s .94@10 .94@50 1@66
+  keys c: ty 0@8 1.2@26O -.4@42O 0@58S; s 1@8 .6@26O 1.2@42O 1@58S; step 6
   space c: sx 1@56 .6@66O 1.08@80O 1@94S
 view-minus-sign 1000 iris=0 lid=1 bar=2 | Dấu trừ rụt vào rồi bật ra, mắt nheo lại nhìn bớt đi
   @fill lid=0 bar=1
   @fill-duo lid=0 iris=1 bar=2
   bar r: sx .15@22F .15@32 1.15@50O 1@68S
-  lid 9,8.5: sy 1@12 .68@34G .7@46 1.02@66O 1@82S
-  iris 9,9: s 1@12 .7@34G .72@46 1.1@66O 1@82S
+  lid 12,11.333: sy 1@12 .68@34G .7@46 1.02@66O 1@82S
+  iris 12,12: s 1@12 .7@34G .72@46 1.1@66O 1@82S
 view-plus-sign 1040 iris=0 plus=1,3 lid=2 | Dấu cộng xoay vào chỗ, mắt mở to, con ngươi giãn ra nhìn thêm
   @fill lid=0 plus=1
   @fill-duo lid=0 iris=1 plus=2
   plus c: r -80@18G 10@42F 0@58S; s .7@18G 1.12@42O 1@58S
-  lid 9,8.5: sy .86@20G 1.07@48O 1@68S
-  iris c: s .8@20G 1.3@50O 1@70S; tx 0@28 .6@50O 0@70S; ty 0@28 .5@50O 0@70S
+  lid 12,11.333: sy .86@20G 1.07@48O 1@68S
+  iris c: s .8@20G 1.3@50O 1@70S; tx 0@28 .8@50O 0@70S; ty 0@28 .667@50O 0@70S
 voice-caption 1080 l3=0 l2=1 l1=2 stand=3,5 mic=4 | Micro phập phồng thu giọng, từng dòng chữ hiện ra theo lời
   mic b: sy .86@12G 1.1@24O .92@36S 1.08@50O .96@62S 1@76S; sx 1.05@12G .97@24O 1.03@36S .98@50 1@62
-  stand t: ty .3@12 0@24 .3@36 -.1@50 0@64
+  stand t: ty .4@12 0@24 .4@36 -.133@50 0@64
   l1 l: sx 1@6 .15@18F 1.03@40O 1@54S
   l2 l: sx 1@18 .15@30F 1.06@52O 1@66S
   l3 l: sx 1@30 .15@42F 1.08@64O 1@78S
@@ -126,5 +126,5 @@ voice-user 1040 b1=0 b2=1 b3=2 b4=3 head=4 body=5 | Các vạch âm thanh nhún 
   b2 c: sy .5@18S 1@34S .4@50S 1.02@68S 1@80S
   b3 c: sy 1.3@16S .5@32S 1.25@48S .8@62S 1@76S
   b4 c: sy .5@20S 1.05@36S .5@52S 1@72S
-  head b: ty 0@8 .4@16 -.6@30O 0@42 -.6@54O 0@68S; r 0@16 -8@30O 6@54O 0@70S
+  head b: ty 0@8 .533@16 -.8@30O 0@42 -.8@54O 0@68S; r 0@16 -8@30O 6@54O 0@70S
   body b: sy 1@8 .93@16 1.04@30O .96@42 1.04@54O 1@70S

@@ -26,7 +26,7 @@ export const spec = (dur, { root, ...bp }, them = {}) => {
   const f = ({ o, up, deu, ...k }) => ({ o: `vb ${o}`, ...(deu ? { deu: `${deu}` } : {}), ...(up ? { up } : {}), ...Object.fromEntries(Object.entries(k).map(([a, s]) => [a, track(a, s, dur)])) });
   return { dur, kind: "ky", ...them, ...(root ? { root: f(root) } : {}), parts: Object.fromEntries(Object.entries(bp).map(([n, p]) => [n, f(p)])) };
 };
-const NET = 'fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"';
+const NET = 'fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"';
 const m2 = (c) => (c === 2 ? 'data-color="color-2" ' : "");
 /** Nét, màu 1 hoặc 2. */
 export const net = (part, d, c = 1, them = "") => `<path ${m2(c)}data-part="${part}" ${NET} ${c === 2 ? 'style="stroke:var(--hi-c2,currentColor)"' : 'stroke="currentColor"'} d="${d}" ${them}/>`;
@@ -35,7 +35,7 @@ export const mang = (part, d, c = 1, them = "") => `<path ${m2(c)}data-part="${p
 /** Các mảng mờ chung một lớp: chồng mép lên nhau không bị sậm. */
 export const mo = (op, ...k) => `<g data-lop="" opacity="${op}">${k.join("")}</g>`;
 /** Khoét: phần trong lo biến mất khỏi hình. ID là chỗ giữ, nơi vẽ thay bằng tên riêng. */
-export const khoet = (lo, hinh, id = "") => `<mask id="ID${id}" maskUnits="userSpaceOnUse" x="-9" y="-9" width="36" height="36"><path fill="#fff" d="M-40-40h98v98h-98z"/>${lo}</mask><g data-lop="" mask="url(#ID${id})">${hinh}</g>`;
+export const khoet = (lo, hinh, id = "") => `<mask id="ID${id}" maskUnits="userSpaceOnUse" x="-12" y="-12" width="48" height="48"><path fill="#fff" d="M-54-54h132v132h-132z"/>${lo}</mask><g data-lop="" mask="url(#ID${id})">${hinh}</g>`;
 export const den = (part, d, them = "") => `<path data-part="${part}" fill="#000" d="${d}" ${them}/>`;
 /** Chi tiết chỉ hiện lúc động. */
 export const AN = 'data-an="" opacity="0"';

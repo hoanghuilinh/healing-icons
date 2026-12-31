@@ -13,10 +13,10 @@ export default {
   y: "Vòng nét đứt và kim ăn khớp như hai bánh răng: vặn ngược nhau lấy đà rồi kim quét trọn vòng tới trong khi vòng quay nửa vòng về phía kia, cùng khớp lại đúng 12 giờ và nảy một cái",
   spec: spec(DUR, {
     // Quay bốn nấc 45 độ là trùng hình cũ.
-    vong: { ...khung(DUR, "9 9", undefined, (t) => ({ r: VONG(t) })), deu: 45, s },
-    nen: { o: "9 9", s },
-    phut: khung(DUR, "9 9", undefined, (t) => ({ r: PHUT(t) })),
-    gio: { o: "9 9", r: "135O -26, 400L -26, 610S 7, 750G 0" },
+    vong: { ...khung(DUR, "12 12", undefined, (t) => ({ r: VONG(t) })), deu: 45, s },
+    nen: { o: "12 12", s },
+    phut: khung(DUR, "12 12", undefined, (t) => ({ r: PHUT(t) })),
+    gio: { o: "12 12", r: "135O -26, 400L -26, 610S 7, 750G 0" },
   }, { tron: true }),
-  ve: vongDut((c) => net("gio", "M9 9L12.25 11.25", c) + net("phut", "M9 4.75V9", c)),
+  ve: vongDut((c) => net("gio", "M12 12L16.3333 15", c) + net("phut", "M12 6.3333V12", c)),
 };

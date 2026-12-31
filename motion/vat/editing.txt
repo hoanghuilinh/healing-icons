@@ -1,23 +1,23 @@
 add-above 960 plus=0,1 lines*=2,3 | Dấu cộng nhấn xuống mở chỗ, đẩy hai dòng chữ lún rồi bật lên trên
-  plus c: ty -.5@16G 1.6@36F -.6@54O 0@72S; r 0@16 90@50O
-  lines b: ty 0@30 1@42O -.2@60S 0@76S; sx 1@32 1.06@42O 1@62S; step 5
+  plus c: ty -.667@16G 2.133@36F -.8@54O 0@72S; r 0@16 90@50O
+  lines b: ty 0@30 1.333@42O -.267@60S 0@76S; sx 1@32 1.06@42O 1@62S; step 5
 add-below 960 plus=0,1 lines*=2,3 | Dấu cộng chui từ dưới lên húc hai dòng chữ nảy lên
-  plus t: s .3@18G .3@24 1.15@42P 1@62S; ty 1.4@18 1.4@24 -.9@42F 0@62S
-  lines c: ty 0@34 -1.2@46O .2@62S 0@78S; r 0@34 -3@46O 1@62S 0@78S; step 5
+  plus t: s .3@18G .3@24 1.15@42P 1@62S; ty 1.867@18 1.867@24 -1.2@42F 0@62S
+  lines c: ty 0@34 -1.6@46O .267@62S 0@78S; r 0@34 -3@46O 1@62S 0@78S; step 5
 add-magic 1040 star=0 ring=1 plus=2,3 | Ngôi sao phép xoay bung, vòng tròn và dấu cộng nổ ra lần lượt
   star c: r -20@16G 90@44O; s .7@16G 1.05@44O 1@62S
   ring c: s 1@8 0@22F 0@34 1.2@50O 1@68S
   plus c: s 1@8 0@22F 0@46 1.2@62O 1@80S; r -90@22 -90@46 0@64O
 ball-crystal 1100 base=0 glint=1 dot=2 star=3 ball=4 shine=5 | Ánh sáng xoáy trong quả cầu, điềm báo loé lên rồi bụi sao bay ra
   ball b: s .97@20G 1.02@44S 1@64S
-  shine 9.2,8.4: r -20@16G 80@40S 0@66S
+  shine 12.267,11.2: r -20@16G 80@40S 0@66S
   glint c: s .3@20G 1.6@44O 1@64S; r 0@20 90@48O
   star c: s 1@8 0@22F 0@50 1.15@66O 1@84S; r 0@50 90@70O
   dot c: s 1@8 0@22F 0@42 1.5@56O 1@74S
   base b: sy .9@20G 1.03@44S 1@62S
 blockquote 1020 bar=4 short*=1,0 full*=3,2 | Vạch trích dẫn vươn cao đẩy hai dòng thụt vào bên phải
   bar b: sy .3@20G 1.12@42O 1@60S
-  short l: tx -3@18G -3@26 .5@48O 0@66S; step 8
+  short l: tx -4@18G -4@26 .667@48O 0@66S; step 8
   full l: sx .94@20G 1.02@46O 1@62S; step 4
 border-width 1060 thin=0 mid=1 thick=2 | Ba nét viền phồng dày lên lần lượt từ mảnh tới đậm
   thin c: sy .6@12G 1.7@26O 1@44S; sx .9@12G 1.02@26O 1@44S
@@ -25,8 +25,8 @@ border-width 1060 thin=0 mid=1 thick=2 | Ba nét viền phồng dày lên lần 
   thick c: sy 1@36 .55@46G 1.08@62O 1@80S; sx 1@36 .92@46G 1.02@62O 1@80S
 broom 1040 handle=1 head=2 band=0 | Chổi quét hai đường qua lại, cọng chổi quật trễ theo cán
   handle tr: r 9@18G -10@40S 7@60S -2@78S
-  head handle>8,8: r 6@22G -9@46S 5@66S 0@84S; sx 1@18 .92@40S 1@62S
-  band handle>8,8: r 6@22G -9@46S 5@66S 0@84S
+  head handle>10.667,10.667: r 6@22G -9@46S 5@66S 0@84S; sx 1@18 .92@40S 1@62S
+  band handle>10.667,10.667: r 6@22G -9@46S 5@66S 0@84S
   all tr: r 9@18G -10@40S 7@60S -2@78S
 broom-sparkle 1080 handle=0 head=1 band=2 big=3 small=4 dot=5 | Chổi hất mạnh một cái, bụi hoá thành lấp lánh
   handle tr: r -7@20G 9@40F 6@52 -2@68S 0@84S
@@ -37,12 +37,12 @@ broom-sparkle 1080 handle=0 head=1 band=2 big=3 small=4 dot=5 | Chổi hất m�
   dot c: s 1@6 0@20F 0@56 1.4@70O 1@88S
 chat-image 1040 frame=0 sun=1 mount=2 chat=3 | Bong bóng phồng lên gửi ảnh, tấm ảnh trồi ra sau lưng
   chat bl: s .86@18G 1.04@38O 1@56S; r 5@18G -4@38O 0@58S
-  frame 11,9: s 1@14 .7@28G 1.05@52O 1@70S; r 0@14 -8@28G 4@52O 0@72S
+  frame 14.667,12: s 1@14 .7@28G 1.05@52O 1@70S; r 0@14 -8@28G 4@52O 0@72S
   sun frame>c: s 1@28 .4@36 1.4@56O 1@74S
   mount frame>c: theo
 circle-dotted-image 1100 sun=10 mount=11 dots*=2,0,3,1,4,5,9,7,8,6 | Các chấm viền sáng lên chạy vòng từ trái sang, mặt trời mọc sau núi
   dots c: s 1@4 0@22F 1.5@46O 1@66S; step 4
-  sun c: ty 2.6@24G -.5@54O 0@72S; s .5@24G 1.1@54O 1@72S
+  sun c: ty 3.467@24G -.667@54O 0@72S; s .5@24G 1.1@54O 1@72S
   mount b: sy .9@24G 1.03@50O 1@66S
 circle-pencil 1000 pencil=0,1 ring=2 | Đầu bút chì nhô cao khỏi vòng tròn rồi thụt về, vòng bị đẩy căng
   pencil b: sy .72@20G 1.14@42O .97@60S 1@76S; sx 1.04@20G .95@42O 1@60S
@@ -50,22 +50,22 @@ circle-pencil 1000 pencil=0,1 ring=2 | Đầu bút chì nhô cao khỏi vòng tr
   all c: r -12@18G 14@40O -5@58S 0@76S; s .94@18G 1@40
 clear-text-formatting 1020 bar=0 stem=1,2 slash=3 | Vạch xoá chém chéo qua, chữ T giật sang hai bên
   slash c: draw 18 46
-  bar c: tx 0@36 -.7@48O .2@64S 0@80S; r 0@36 -5@48O 1@64S 0@80S
-  stem b: tx 0@36 .6@48O -.2@64S 0@80S
+  bar c: tx 0@36 -.933@48O .267@64S 0@80S; r 0@36 -5@48O 1@64S 0@80S
+  stem b: tx 0@36 .8@48O -.267@64S 0@80S
 clear-text-formatting-2 1000 tee=0,1 xl=2 xr=3 | Hai nét chéo quất lần lượt, chữ T giật mình co lại
   xl c: s 1@4 0@18F 0@24 1.15@38O 1@54S
   xr c: s 1@4 0@18F 0@40 1.15@54O 1@70S
-  tee 10,3: s 1@26 .95@36O 1@46 .93@56O 1@76S; r 0@26 -3@36O 0@46 3@56O 0@76S
+  tee 13.333,4: s 1@26 .95@36O 1@46 .93@56O 1@76S; r 0@26 -3@36O 0@46 3@56O 0@76S
 closing-quotation-mark 1000 right=0 left=1 | Hai dấu ngoặc rơi xuống đóng câu, dấu sau chạm muộn hơn
-  left t: ty -.8@18O 1@36F 0@54O; sy .92@18G 1.06@36F .95@50O 1@68S; r 5@18 0@36F
-  right t: ty -.8@28O 1@48F 0@66O; sy .92@28G 1.06@48F .95@62O 1@80S; r 5@28 0@48F
+  left t: ty -1.067@18O 1.333@36F 0@54O; sy .92@18G 1.06@36F .95@50O 1@68S; r 5@18 0@36F
+  right t: ty -1.067@28O 1.333@48F 0@66O; sy .92@28G 1.06@48F .95@62O 1@80S; r 5@28 0@48F
   all t: sy .86@18G 1.04@38F .96@54O 1@72S
 doodle 1100 line=0 | Nét vẽ tay ngoằn ngoèo tự chạy lại từ đầu tới cuối
   line c: draw 24 78; r 0@24 -3@50 2@78S 0@94S
 drop-cap 1040 cap=4,5 short*=3,2 full*=1,0 | Chữ hoa rơi phịch xuống đầu đoạn, các dòng dạt ra nhường chỗ
-  cap b: ty -.8@18O -.8@26 0@40F; sy .7@12G 1.06@22O 1@40 .84@48O 1@68P; sx 1.05@12 1@22 1@40 1.05@48O 1@68G
+  cap b: ty -1.067@18O -1.067@26 0@40F; sy .7@12G 1.06@22O 1@40 .84@48O 1@68P; sx 1.05@12 1@22 1@40 1.05@48O 1@68G
   short r: sx 1@38 .72@48O 1.02@66S 1@82S; step 3
-  full c: ty 0@38 .7@48O 0@68S; step 3
+  full c: ty 0@38 .933@48O 0@68S; step 3
 equation 1080 root=2 xa=0 xb=1 | Dấu căn vẽ một mạch từ trái, ẩn số x phía dưới bắt chéo hiện ra
   root c: draw 20 56
   xa c: s 1@4 0@18F 0@46 1.12@62O 1@80S; r -40@18 -40@46 0@64O
@@ -75,12 +75,12 @@ equation-2 980 frame=0 sigma=1 | Dấu tổng gom mọi thứ lại rồi bật 
   frame c: sy .96@20G 1.02@44O 1@60S
   all c: sy .82@20G 1.03@42O .98@58S 1@74S; sx 1.04@20G .98@42O 1@58S
 eraser 1020 body=1 band=2 line=0 | Cục tẩy chà qua chà lại, vạch dưới mòn đi rồi hiện lại
-  body 8,15.5: tx 1.6@16G -.6@30S 1.8@44S -.4@58S 0@74S; r 5@16G -4@30S 5@44S -2@58S 0@74S
+  body 10.667,20.667: tx 2.133@16G -.8@30S 2.4@44S -.533@58S 0@74S; r 5@16G -4@30S 5@44S -2@58S 0@74S
   band body>c: theo
   line r: sx 1@14 .5@30S .8@38 .3@50S 1@76O
-  all 8,15.5: tx 1.6@16G -.2@30S 1.8@44S -.1@58S 0@74S; r 5@16G -4@30S 5@44S -2@58S 0@74S
+  all 10.667,20.667: tx 2.133@16G -.267@30S 2.4@44S -.133@58S 0@74S; r 5@16G -4@30S 5@44S -2@58S 0@74S
 eraser-sparkle 1060 body=2 band=1 line=0 star=3 | Cục tẩy miết một đường dài, chỗ vừa sạch loé sáng
-  body bl: tx 2.6@34F 2.2@44 0@66G; r 4@16 -5@34F 0@60S
+  body bl: tx 3.467@34F 2.933@44 0@66G; r 4@16 -5@34F 0@60S
   band body>c: theo
   line r: sx 1@16 .25@34F .3@44 1@66G
   star c: s 1@6 0@20F 0@40 1.12@56O 1@74S; r 0@40 90@60O
@@ -91,24 +91,24 @@ face-minus 1040 face=4 eyes=1,2 mouth=0 minus=3 | Mặt cười cụp mắt hụ
   face c: r 0@16 -8@36O -7@48 3@66S 0@84S
 face-plus 1020 face=5 eyes=1,2 mouth=0 plus=3,4 | Dấu cộng xoay bật ra, mắt tròn xoe, miệng cười rộng hơn
   plus c: s .3@18G 1.12@40O 1@58S; r -90@18G 0@42O
-  eyes c: s 1@28 1.35@42O 1.3@54 1@72S; ty 0@28 -.5@42O 0@66S
+  eyes c: s 1@28 1.35@42O 1.3@54 1@72S; ty 0@28 -.667@42O 0@66S
   mouth t: sx 1@28 1.3@44O 1.25@56 1@76S; sy 1@28 1.35@44O 1.3@56 1@76S
   face c: r 0@20 6@42O -1@62S 0@78S
 face-search 1080 face=5 eyes=1,2 mouth=0 lens=3,4 | Kính lúp đảo quanh soi, đôi mắt liếc theo kính
-  lens c: tx -2.6@20G -3.6@36S -.8@52S 0@70S; ty .2@20G 2.6@36S 2.8@52S 0@70S; r -8@30S 6@52S 0@70S
-  eyes c: tx .7@20G -.5@38S .6@54S 0@74S; ty -.5@20G .3@38S .3@54S 0@74S
+  lens c: tx -3.467@20G -4.8@36S -1.067@52S 0@70S; ty .267@20G 3.467@36S 3.733@52S 0@70S; r -8@30S 6@52S 0@70S
+  eyes c: tx .933@20G -.667@38S .8@54S 0@74S; ty -.667@20G .4@38S .4@54S 0@74S
   mouth c: sx 1@20 .8@38O 1@66S
   face c: r 0@14 -3@36S 2@54S 0@74S
 fill 1080 bucket=2 level=1 drop=0 | Xô sơn nghiêng đổ, giọt sơn đọng lại rồi rơi xuống
-  bucket 9,9: r -6@14G 16@36G 13@52 -3@70S 0@86S
+  bucket 12,12: r -6@14G 16@36G 13@52 -3@70S 0@86S
   level bucket>c: r 0@14 -14@36G -10@52 4@70S 0@86S
-  drop t: s 1@6 0@18F 0@32 .8@46O 1@60; ty -.9@18 -.9@46 .2@60F 0@72O; sy 1@46 1.15@56 .85@66O 1@82S
+  drop t: s 1@6 0@18F 0@32 .8@46O 1@60; ty -1.2@18 -1.2@46 .267@60F 0@72O; sy 1@46 1.15@56 .85@66O 1@82S
 float-left 1020 box=4 short*=2,0 full*=3,1 | Khối ảnh trượt về lề trái, chữ dồn lại rồi chảy quanh nó
-  box l: tx 2.6@20G -.4@40F 0@56O; sx 1@20 1.05@30 .92@42O 1@60S
+  box l: tx 3.467@20G -.533@40F 0@56O; sx 1@20 1.05@30 .92@42O 1@60S
   short r: sx .4@20G .45@30 1.05@48O 1@66S; step 5
   full l: sx .96@20G 1.02@46O 1@62S
 float-right 1020 box=4 short*=2,0 full*=3,1 | Khối ảnh nảy sang lề phải như thả neo, chữ bên trái co rồi duỗi
-  box b: tx -2.4@22G 0@44F; ty 0@14 -.7@32O 0@44F; r -8@32O 0@44F; sy 1@44 .86@51O 1@70G
+  box b: tx -3.2@22G 0@44F; ty 0@14 -.933@32O 0@44F; r -8@32O 0@44F; sy 1@44 .86@51O 1@70G
   short l: sx .45@22G 1.04@48F 1@62O; step 6
   full r: sx .96@22G 1.02@48O 1@64S; step 4
 gradient-2 1080 frame=0 px*=1,3,4,7,2,8,6,5,9 | Các ô màu lấp dần từ góc đậm tới góc nhạt
@@ -117,16 +117,16 @@ gradient-2 1080 frame=0 px*=1,3,4,7,2,8,6,5,9 | Các ô màu lấp dần từ g�
   all c: s .88@20G 1.03@46O 1@64S; r -5@20G 4@46O 0@66S
 heading-1 980 aitch=0,1,2 num=3 | Chữ H lún xuống bắn số 1 vọt lên rồi rơi về hàng
   aitch b: sy .84@18G 1.04@34O 1@50 1@60 .97@66O 1@80S
-  num b: ty 0@18 -2.6@38O 0@58F; sy 1@18 1.08@30O 1@40 1@58 .84@66O 1@84G
+  num b: ty 0@18 -3.467@38O 0@58F; sy 1@18 1.08@30O 1@40 1@58 .84@66O 1@84G
 heading-2 1040 aitch=0,1,2 num=3 | Số 2 tự viết ra một nét cong rồi gạch chân
   num c: draw 20 58
   aitch b: r 0@14 -4@30O 2@56S 0@74S
 heading-3 1020 aitch=0,1,2 num=3 | Số 3 lăn từ chữ H ra ngoài như bánh xe, dừng và lắc
-  num b: tx -2.4@22G 0@46O; r -26@22G 12@46O -6@62S 2@76S 0@90S; s .7@22G 1@44O
-  aitch c: tx 0@14 .3@22 0@40O; sx 1@14 .92@24G 1@46O
+  num b: tx -3.2@22G 0@46O; r -26@22G 12@46O -6@62S 2@76S 0@90S; s .7@22G 1@44O
+  aitch c: tx 0@14 .4@22 0@40O; sx 1@14 .92@24G 1@46O
 heading-4 1000 aitch=0,1,2 num=3 | Số 4 cắm chân phập xuống, chữ H nảy lên theo
-  num b: ty -3.4@22O -3.4@30 0@44F; r 12@22O 10@30 0@44F; sy 1@44 .86@51O 1@72G
-  aitch b: ty 0@44 -1.2@56O 0@70F; sy 1@70 .93@76O 1@92G
+  num b: ty -4.533@22O -4.533@30 0@44F; r 12@22O 10@30 0@44F; sy 1@44 .86@51O 1@72G
+  aitch b: ty 0@44 -1.6@56O 0@70F; sy 1@70 .93@76O 1@92G
 heading-5 1040 aitch=0,1,2 num=3 | Số 5 đung đưa như móc treo dưới nét ngang trên cùng
   num t: r -12@16G 18@36S -11@54S 6@70S -2@84S
   aitch b: k 0@10 3@30S -2@50S 0@70S
@@ -135,17 +135,17 @@ heading-6 1020 aitch=0,1,2 loop=3 stem=4 | Bụng số 6 phồng tròn rồi x�
   stem bl: r 14@20G -10@42O 3@60S 0@76S; sy .85@20G 1.05@42O 1@60S
   aitch r: sx 1@28 .92@42O 1@62S
 highlighter 1020 tip=2 body=0 base=1 | Ngòi dạ quang ấn bẹt xuống rồi bật lên, thân bút phình theo
-  tip b: sy .55@22F .6@32 1.12@48O 1@66S; sx 1.15@22F 1.12@32 .95@48O 1@66S; ty 0@12 .5@22F .5@32 0@46O
+  tip b: sy .55@22F .6@32 1.12@48O 1@66S; sx 1.15@22F 1.12@32 .95@48O 1@66S; ty 0@12 .667@22F .667@32 0@46O
   body b: sy 1@12 .92@24O .93@32 1.03@48O 1@66S; sx 1@12 1.05@24O 1@48O
   base b: sx 1@14 1.04@24O 1@46O
   all b: sy .8@22F .82@32 1.04@48O 1@66S; sx 1.05@22F 1.04@32 .98@48O 1@66S
 highlighter-2 1100 grip=0 body=1 nib=3 wave=2 | Bút dạ quét ngang, vệt mực dày chạy ra phía dưới
-  body 8,10.6: tx -4@20G .8@52G 0@70S; r 8@20G -10@40S 6@60S 0@76S
+  body 10.667,14.133: tx -5.333@20G 1.067@52G 0@70S; r 8@20G -10@40S 6@60S 0@76S
   grip body>c: theo
   nib body>c: theo
   wave c: draw 20 64
 image 1040 mount=0 frame=1 sun=2 | Mặt trời chìm sau núi rồi mọc lên, núi nhô nhẹ
-  sun c: ty 3.6@22G 3.6@30 -.6@52O 0@70S; s .7@22G .7@30 1.15@52O 1@70S
+  sun c: ty 4.8@22G 4.8@30 -.8@52O 0@70S; s .7@22G .7@30 1.15@52O 1@70S
   mount b: sy .8@22G .82@30 1.08@50O 1@68S
   frame c: s .97@22G 1.01@50O 1@66S
 image-minus 1000 mount=0 sun=1 frame=2 minus=3 | Dấu trừ thụt vào kéo theo ánh sáng, ảnh tối lại rồi sáng
@@ -154,100 +154,100 @@ image-minus 1000 mount=0 sun=1 frame=2 minus=3 | Dấu trừ thụt vào kéo th
   mount b: sy 1@8 .7@28G .7@36 1.04@54O 1@70S
 image-plus 1020 mount=0 sun=1 plus=2,4 frame=3 | Dấu cộng xoay vào góc, mặt trời nhảy lên mừng, núi rung
   plus c: r -90@18G 0@44O; s .5@18G 1.14@42O 1@60S
-  sun c: ty 0@30 -1.4@44O 0@58F .3@66 0@80
+  sun c: ty 0@30 -1.867@44O 0@58F .4@66 0@80
   mount bl: r 0@36 -5@48O 3@62S 0@78S
   frame bl: r 0@20 -2@42O 1@60S 0@76S
 indent-decrease 980 chev=0 lines*=4,1 inner*=3,2 | Mũi nhọn huých sang trái, hai dòng giữa bị dồn về lề
-  chev r: tx .8@20G -1.4@38F -1@50 0@70G
+  chev r: tx 1.067@20G -1.867@38F -1.333@50 0@70G
   inner l: sx 1.12@20G .72@40F .78@52 1@72G; step 4
   lines l: sx 1@36 .97@46O 1@64S
 indent-decrease-2 1000 chev=0 lines*=4,3,2,1 | Mũi nhọn co lại rồi bật hút cả khối dòng xích về trái
-  chev c: sx .4@20G 1.3@38O 1@56S; tx 0@20 -.8@38O 0@60S
-  lines l: tx .9@20G -.5@42O 0@62S; step 5
+  chev c: sx .4@20G 1.3@38O 1@56S; tx 0@20 -1.067@38O 0@60S
+  lines l: tx 1.2@20G -.667@42O 0@62S; step 5
 indent-increase 980 chev=0 lines*=1,4 inner*=2,3 | Mũi nhọn thúc sang phải, hai dòng giữa bị đẩy thụt vào
-  chev l: tx -.6@20G 1.4@38F 1@50 0@70G
+  chev l: tx -.8@20G 1.867@38F 1.333@50 0@70G
   inner r: sx 1.14@20G .7@40F .76@52 1@72G; step 4
   lines r: sx 1@36 .97@46O 1@64S
 indent-increase-2 1000 chev=0 lines*=1,2,3,4 | Mũi nhọn gập lại rồi húc, từng dòng bật thụt vào như bàn phím đàn
   chev l: sx .35@18G 1.35@34F 1@52O
-  lines r: tx -1.2@20G .6@42O 0@60S; sx 1@20 .9@42O 1@60S; step 7
+  lines r: tx -1.6@20G .8@42O 0@60S; sx 1@20 .9@42O 1@60S; step 7
 letter-spacing 1000 aye=0,1 left=3 right=2 | Hai vạch ép sát chữ A rồi giãn ra, chữ A bị bóp rồi thở phào
-  left c: tx 1.6@24G -.5@46O 0@64S
-  right c: tx -1.6@24G .5@46O 0@64S
+  left c: tx 2.133@24G -.667@46O 0@64S
+  right c: tx -2.133@24G .667@46O 0@64S
   aye c: sx .86@24G 1.05@46O 1@64S
   all c: sx .82@24G 1.03@46O 1@64S
 line-dashed 960 dash*=0,1,2 | Ba nét đứt chạy đuổi sang phải như kim khâu
-  dash c: ty 0@8 -1.6@26O 0@42F .3@50 0@64; sx .6@14G 1.15@30O 1@50S; step 12
+  dash c: ty 0@8 -2.133@26O 0@42F .4@50 0@64; sx .6@14G 1.15@30O 1@50S; step 12
 line-height 1020 aye=0,1 top=2 bottom=3 | Hai vạch sập vào chữ A rồi nới giãn lên xuống
-  top c: ty 1.3@22F 1.2@32 -.4@50O 0@68S
-  bottom c: ty -1.3@22F -1.2@32 .4@50O 0@68S
+  top c: ty 1.733@22F 1.6@32 -.533@50O 0@68S
+  bottom c: ty -1.733@22F -1.6@32 .533@50O 0@68S
   aye c: sy 1@12 .84@24F .86@32 1.05@50O 1@68S
 line-spacing 1060 up=0 down=1 shaft=2 lines*=6,5,4,3 | Mũi tên hai đầu co rồi giãn, bốn dòng chữ dồn vào rồi toả ra
-  up c: ty 2.8@24G -.2@46O 0@62S
-  down c: ty -2.8@24G .2@46O 0@62S
+  up c: ty 3.733@24G -.267@46O 0@62S
+  down c: ty -3.733@24G .267@46O 0@62S
   shaft c: sy .6@24G 1.02@46O 1@62S
-  lines 13,9: sy .5@24G .5@28 1.03@48O 1@64S; step 3
+  lines 17.333,12: sy .5@24G .5@28 1.03@48O 1@64S; step 3
 link 1040 low=0 high=1 | Hai mắt xích bị kéo căng ngược nhau rồi giật khớp lại
-  low c: tx -.8@18G .5@36F .4@48 0@66S; ty -.8@18G .5@36F .4@48 0@66S; r 0@36 8@50 -4@66S 0@82S
-  high c: tx .8@18G -.5@36F -.4@48 0@66S; ty .8@18G -.5@36F -.4@48 0@66S; r 0@36 -8@50 4@66S 0@82S
+  low c: tx -1.067@18G .667@36F .533@48 0@66S; ty -1.067@18G .667@36F .533@48 0@66S; r 0@36 8@50 -4@66S 0@82S
+  high c: tx 1.067@18G -.667@36F -.533@48 0@66S; ty 1.067@18G -.667@36F -.533@48 0@66S; r 0@36 -8@50 4@66S 0@82S
 link-2 1000 left=0 right=1 mid=2 | Hai nửa khoá trượt vào nhau cạch một tiếng, chốt giữa bật dài
-  left l: tx 1.4@36F .8@46O 0@68S; sx 1.02@16 .88@36F 1@56O
-  right r: tx -1.4@36F -.8@46O 0@68S; sx 1.02@16 .88@36F 1@56O
+  left l: tx 1.867@36F 1.067@46O 0@68S; sx 1.02@16 .88@36F 1@56O
+  right r: tx -1.867@36F -1.067@46O 0@68S; sx 1.02@16 .88@36F 1@56O
   mid c: sx .7@20G .4@36F 1.25@52O 1@70S
 link-2-slash 1040 left=0,3 right=1,2 slash=4 | Vạch chém đứt mối khoá, hai nửa văng nghiêng rồi về chỗ
   slash c: draw 18 46
   left l: r 0@38 -8@50O -5@60 0@80G; sx 1@38 .94@50O 1@78G
   right r: r 0@38 -8@50O -5@60 0@80G; sx 1@38 .94@50O 1@78G
 link-3 1040 left=0 right=1 | Hai vòng lồng nhau trượt qua lại như trò ảo thuật
-  left c: tx 2.4@34S 2.2@46 -.2@66S 0@82S; ty .4@34S 0@66S
-  right c: tx -2.4@34S -2.2@46 .2@66S 0@82S; ty -.4@34S 0@66S
+  left c: tx 3.2@34S 2.933@46 -.267@66S 0@82S; ty .533@34S 0@66S
+  right c: tx -3.2@34S -2.933@46 .267@66S 0@82S; ty -.533@34S 0@66S
 link-4 1020 top=0 bottom=1 mid=2 | Hai đầu móc đứng tách ra, chốt giữa rung rồi hút khớp lại
-  top b: ty 1.2@20G -.2@36O -.2@46 .7@58F 0@74O
-  bottom t: ty -1.2@20G .2@36O .2@46 -.7@58F 0@74O
+  top b: ty 1.6@20G -.267@36O -.267@46 .933@58F 0@74O
+  bottom t: ty -1.6@20G .267@36O .267@46 -.933@58F 0@74O
   mid c: sy .4@20G 1.35@38O 1.3@46 .8@60F 1@78O
 link-4-slash 1040 top=0 bottom=1 slash=2 | Vạch chém chéo, hai nửa mắt xích trượt lệch theo vết cắt
   slash c: draw 18 46
-  top c: tx 0@36 .9@50O .8@60 0@80G; ty 0@36 -.3@50O 0@80G; r 0@36 7@50O 0@80G
-  bottom c: tx 0@36 -.9@50O -.8@60 0@80G; ty 0@36 .3@50O 0@80G; r 0@36 7@50O 0@80G
+  top c: tx 0@36 1.2@50O 1.067@60 0@80G; ty 0@36 -.4@50O 0@80G; r 0@36 7@50O 0@80G
+  bottom c: tx 0@36 -1.2@50O -1.067@60 0@80G; ty 0@36 .4@50O 0@80G; r 0@36 7@50O 0@80G
 link-5 1020 top=0 bottom=1 mid=2 | Hai mắt vuông siết vào nhau quanh chốt rồi xoay lắc
-  top c: tx 1.2@22G -.2@42O 0@60S; ty 1.2@22G -.2@42O 0@60S
-  bottom c: tx -1.2@22G .2@42O 0@60S; ty -1.2@22G .2@42O 0@60S
+  top c: tx 1.6@22G -.267@42O 0@60S; ty 1.6@22G -.267@42O 0@60S
+  bottom c: tx -1.6@22G .267@42O 0@60S; ty -1.6@22G .267@42O 0@60S
   mid c: s .4@22G 1.12@42O 1@60S
   root c: r -8@22G 10@44O -4@62S 0@80S
 link-5-slash 1060 top=1,2 bottom=0,3 slash=4 | Vạch cắt phập xuống, hai mắt xích rũ ra như đứt dây
   slash tr: s 1@4 0@18F 0@22 1@40F
-  top 5,5: r 0@38 -14@52O -9@62 0@82G
-  bottom 13,13: r 0@38 -14@52O -9@62 0@82G
+  top 6.667,6.667: r 0@38 -14@52O -9@62 0@82G
+  bottom 17.333,17.333: r 0@38 -14@52O -9@62 0@82G
 link-broken 1080 low=4 high=5 upr*=0,1 dnl*=2,3 | Mắt xích giằng nhau rồi bật đứt, mảnh vụn văng ra hai góc
-  low c: tx -.7@22G .4@38F .2@50 0@68S; ty -.7@22G .4@38F .2@50 0@68S
-  high c: tx .7@22G -.4@38F -.2@50 0@68S; ty .7@22G -.4@38F -.2@50 0@68S
-  upr 11,7: s 1@8 0@24F 0@34 1.04@52O 1@70S; step 4
-  dnl 7,11: s 1@8 0@24F 0@34 1.04@52O 1@70S; step 4
+  low c: tx -.933@22G .533@38F .267@50 0@68S; ty -.933@22G .533@38F .267@50 0@68S
+  high c: tx .933@22G -.533@38F -.267@50 0@68S; ty .933@22G -.533@38F -.267@50 0@68S
+  upr 14.667,9.333: s 1@8 0@24F 0@34 1.04@52O 1@70S; step 4
+  dnl 9.333,14.667: s 1@8 0@24F 0@34 1.04@52O 1@70S; step 4
 link-minus 1000 minus=0 low=1 high=2 | Dấu trừ rút gọn, mắt xích tuột nhẹ khỏi nhau rồi móc lại
   minus c: sx 1.05@10 .2@28G 1.15@48O 1@66S
-  low 10,10: r 0@14 -16@34G 5@56S 0@74S
-  high 8,8: r 0@14 9@34G -3@56S 0@74S
+  low 13.333,13.333: r 0@14 -16@34G 5@56S 0@74S
+  high 10.667,10.667: r 0@14 9@34G -3@56S 0@74S
 link-plus 1020 plus=0,1 low=2 high=3 | Dấu cộng xoay siết như cờ lê, hai mắt xích xiết chặt lại
   plus c: turn 180 18 54; s .8@18G 1.1@46O 1@66S
-  low c: tx 0@20 -.9@46O .1@64S 0@78S; ty 0@20 -.9@46O .1@64S 0@78S
-  high c: tx 0@20 .6@46O 0@66S; ty 0@20 .6@46O 0@66S
+  low c: tx 0@20 -1.2@46O .133@64S 0@78S; ty 0@20 -1.2@46O .133@64S 0@78S
+  high c: tx 0@20 .8@46O 0@66S; ty 0@20 .8@46O 0@66S
 link-slash 1040 low=0 high=1 slash=2 | Vạch vẽ dọc khe, đẩy hai mắt xích rời nhau hai phía
   slash c: undraw 18 48
-  low c: tx -.6@18G .4@48O .3@58 0@76G; ty -.6@18G .4@48O .3@58 0@76G; sx 1@34 .94@48O 1@74S
-  high c: tx .6@18G -.4@48O -.3@58 0@76G; ty .6@18G -.4@48O -.3@58 0@76G; sx 1@34 .94@48O 1@74S
+  low c: tx -.8@18G .533@48O .4@58 0@76G; ty -.8@18G .533@48O .4@58 0@76G; sx 1@34 .94@48O 1@74S
+  high c: tx .8@18G -.533@48O -.4@58 0@76G; ty .8@18G -.533@48O -.4@58 0@76G; sx 1@34 .94@48O 1@74S
 markdown 1000 frame=0 em=1 arrow=2,3 | Mũi tên giã xuống, chữ M giật nảy trong khung
-  arrow c: ty -1.3@20G 1.1@36F .8@48 0@66G; sy .85@20G 1.06@36F 1@52O
+  arrow c: ty -1.733@20G 1.467@36F 1.067@48 0@66G; sy .85@20G 1.06@36F 1@52O
   em b: sy 1@34 .84@42O 1.05@58S 1@74S
   frame b: sy 1@34 .95@42O 1@64S
   all b: sy .95@20G 1@34 .86@43O 1.02@60S 1@78S
 numbers 1040 one=1 two=0 | Số 1 nhảy lên đếm trước, số 2 nhảy theo đếm sau
-  one b: hop 2.6 12 42; r 0@12 -8@26O 0@42F
-  two b: hop 2.6 38 70; r 0@38 8@54O 0@70F
+  one b: hop 3.467 12 42; r 0@12 -8@26O 0@42F
+  two b: hop 3.467 38 70; r 0@38 8@54O 0@70F
 obj-add 980 tray=0 plus=1,2 | Dấu cộng rơi vào khay, khay võng xuống đón
-  plus c: ty -1.2@20O -1.2@26 2.4@42F .6@54 0@72O; r -90@20O -90@26 0@44F
+  plus c: ty -1.6@20O -1.6@26 3.2@42F .8@54 0@72O; r -90@20O -90@26 0@44F
   tray b: sy 1@40 .72@48O 1.04@66S 1@82S; sx 1@40 1.03@48O 1@66S
 obj-remove 980 tray=0 minus=1 | Dấu trừ được nhấc bổng khỏi khay, khay bật cao nhẹ nhõm
-  minus c: ty 2.2@20G 2.2@28 -1.8@46O -1.4@56 0@74G; sx .8@20G .8@28 1.1@46O 1@64S
+  minus c: ty 2.933@20G 2.933@28 -2.4@46O -1.867@56 0@74G; sx .8@20G .8@28 1.1@46O 1@64S
   tray b: sy .8@20G .8@28 1.12@44O .97@60S 1@76S
 opening-quotation-mark 1000 left=0 right=1 | Hai dấu ngoặc bật dựng từ đáy lên mở câu, dấu trái đi trước
   left b: sy .6@18G 1.05@36O .97@52S 1@68S; r 8@18G -3@36O 0@54S
@@ -259,25 +259,25 @@ ordered-list 1040 one=3 two=0 la=1 lb=2 | Số 1 gật gọi dòng đầu chạy
   two b: s 1@30 .7@40G 1.15@54O 1@70S
   lb l: sx 1@30 .1@46F 1.05@66O 1@82S
 ordered-list-2 1060 one=4 two=3 lines*=1,0,2 | Ba dòng trượt vào hàng, hai con số lăn tới đứng cạnh
-  lines r: tx .7@14G 0@34O; sx 1@6 .4@16G 1.04@42O 1@58S; step 9
-  one c: r -20@18G 10@38O -4@54S 0@70S; ty -.6@18 .3@38O 0@56S
-  two c: r 0@20 20@34G -10@54O 4@70S 0@86S; ty 0@20 .6@34 -.3@54O 0@72S
+  lines r: tx .933@14G 0@34O; sx 1@6 .4@16G 1.04@42O 1@58S; step 9
+  one c: r -20@18G 10@38O -4@54S 0@70S; ty -.8@18 .4@38O 0@56S
+  two c: r 0@20 20@34G -10@54O 4@70S 0@86S; ty 0@20 .8@34 -.4@54O 0@72S
 paintbrush-sparkle 1080 handle=0 brush=1 small=2 big=3 dot=4 | Cọ quệt một đường, lông cọ bẹt ra, màu bắn thành sao
-  handle 5,14: r 9@18G -12@40O 4@60S 0@78S
-  brush handle>5,14: sx 1@18 1.1@32 .92@44O 1@62S; k 0@18 8@36O -4@56S 0@74S
+  handle 6.667,18.667: r 9@18G -12@40O 4@60S 0@78S
+  brush handle>6.667,18.667: sx 1@18 1.1@32 .92@44O 1@62S; k 0@18 8@36O -4@56S 0@74S
   big c: s 1@6 0@20F 0@42 1.15@58O 1@76S; r 0@42 90@62O
   small c: s 1@6 0@20F 0@52 1.2@68O 1@86S
   dot c: s 1@6 0@20F 0@60 1.4@74O 1@90S
 paragraph 1060 up=0 down=1 | Hai móc của dấu tiết trượt vào nhau rồi giãn ra như khớp nối
-  up c: ty 1.6@24G -.2@46O 0@64S; r -8@24G 4@46O 0@66S
-  down c: ty -1.6@24G .2@46O 0@64S; r -8@24G 4@46O 0@66S
+  up c: ty 2.133@24G -.267@46O 0@64S; r -8@24G 4@46O 0@66S
+  down c: ty -2.133@24G .267@46O 0@64S; r -8@24G 4@46O 0@66S
 paragraph-add 1020 plus=0,1 full*=5,4 short*=3,2 | Dấu cộng chen vào, hai dòng ngắn dạt nép về lề
   plus c: s .3@20G 1.15@42O 1@60S; r -90@20G 0@44O
   short l: sx 1.15@20G .65@44O .7@54 1@74G; step 4
   full l: sx 1@34 .96@46O 1@64S; step 4
 paragraph-check 1020 check=4 full*=3,2 short*=1,0 | Các dòng được soát từ trên xuống rồi dấu tích quẹt một phát
-  full l: tx 0@6 .8@20O 0@36S; step 8
-  short l: tx 0@18 .8@32O 0@48S; step 8
+  full l: tx 0@6 1.067@20O 0@36S; step 8
+  short l: tx 0@18 1.067@32O 0@48S; step 8
   check c: draw 24 70; r 0@64 6@74O 0@90S
 paragraph-clear 1040 xa=4 xb=5 full*=3,2 short*=1,0 | Dấu xoá chém hai nhát, các dòng co rụt về lề
   xa c: s 1@4 0@16F 0@22 1.15@34O 1@50S
@@ -286,16 +286,16 @@ paragraph-clear 1040 xa=4 xb=5 full*=3,2 short*=1,0 | Dấu xoá chém hai nhát
   full l: sx 1@30 .8@52O .82@60 1@80G; step 4
 paragraph-spacing 1040 up=1 down=0 shaft=2 top=3 mid=5 bottom=4 | Mũi tên giãn ra hai đầu, chạm và đẩy đoạn trên đoạn dưới xa nhau
   shaft c: sy .45@22G 1.12@38F 1@56O
-  up c: ty 1.6@22G -.5@38F 0@56O
-  down c: ty -1.6@22G .5@38F 0@56O
-  top c: ty .9@22G -.5@44O 0@62S
-  mid c: ty -.9@22G .5@44O 0@62S
-  bottom c: ty -.5@24G .4@48O 0@66S
+  up c: ty 2.133@22G -.667@38F 0@56O
+  down c: ty -2.133@22G .667@38F 0@56O
+  top c: ty 1.2@22G -.667@44O 0@62S
+  mid c: ty -1.2@22G .667@44O 0@62S
+  bottom c: ty -.667@24G .533@48O 0@66S
 pilcrow 1000 bowl=2 left=0 right=1 | Dấu đoạn sải bước, hai chân đánh so le dưới nét ngang
   left t: r 12@20O -9@40S 5@58S 0@76S; sy .92@20O 1@40S
   right t: r -9@20O 12@40S -5@58S 0@76S; sy 1@20 .92@40O 1@58S
   bowl r: sx .94@20O 1.05@40O 1@60S
-  all b: hop 1.4 16 52
+  all b: hop 1.867 16 52
 pop-effect 1060 pa=3 oh=5 pb=4 sa=0 sb=1 dot=2 | Ba chữ P O P nổ bật lên lần lượt, tia sao bung sau cùng
   pa b: s 1@4 .5@16G 1.08@32O 1@50S; r 0@4 -10@16G 5@32O 0@52S
   oh b: s 1@14 .5@28G 1.12@44O 1@62S
@@ -309,21 +309,21 @@ post 1040 frame=0 dot=3 lines*=2,1 | Ảnh đại diện nảy ra trước, hai 
   frame b: sy .95@18G 1.02@42O 1@60S
   all b: sy .86@18G 1.04@40O 1@58S; r 0@18 3@40O 0@62S
 post-2 1060 avatar=2 lines*=0,1 | Vòng ảnh lăn trên dòng chữ sang phải rồi lăn về
-  avatar c: tx 5.4@42S 5@50 0@78S; r 180@42S 0@78S
-  lines c: ty 0@14 .4@30 0@50; sx 1@20 .97@42S 1@66S; step 6
+  avatar c: tx 7.2@42S 6.667@50 0@78S; r 180@42S 0@78S
+  lines c: ty 0@14 .533@30 0@50; sx 1@20 .97@42S 1@66S; step 6
 quote 1040 ml=4 mr=5 short*=3,2 full*=1,0 | Cặp ngoặc bật ra, lời trích chảy xuống từng dòng
   ml br: s .4@18G 1.1@36O 1@54S; r -12@18G 0@38O
   mr br: s 1@8 .4@24G 1.1@44O 1@62S; r 0@8 -12@24G 0@46O
   short l: sx 1@8 .1@24F .1@30 1.05@52O 1@68S; step 7
   full l: sx 1@12 .3@32F .3@40 1.02@64O 1@80S; step 7
 rename 1040 aye=0,1 cursor=2,3,4,5,6,7 | Con trỏ chữ lùi vào xoá chữ A rồi đẩy nó hiện lại
-  cursor c: tx .3@10 -5.6@30F -5.6@42 .3@62O 0@78S
+  cursor c: tx .4@10 -7.467@30F -7.467@42 .4@62O 0@78S
   aye l: sx 1@12 0@30F 0@42 1.05@62O 1@80S
 scribble 1080 line=0 | Nét gạch xoá quẹt nhanh qua lại rồi hiện đủ
-  line c: draw 22 60; tx 0@22 -.4@32 .4@42S -.3@52S 0@66S
+  line c: draw 22 60; tx 0@22 -.533@32 .533@42S -.4@52S 0@66S
 signature 1100 pen=2 clip=0 sign=1 | Bút rung cổ tay ký lượn sóng, chữ ký chạy ra bên cạnh
   sign c: draw 18 62
-  pen b: r -4@14G 8@26S -5@38S 7@50S -2@62S 0@78S; ty -.4@20S 0@30S -.4@42S 0@54S
+  pen b: r -4@14G 8@26S -5@38S 7@50S -2@62S 0@78S; ty -.533@20S 0@30S -.533@42S 0@54S
   clip pen>c: theo
 signature-2 1100 line=0 sign=1 | Dòng kẻ trải ra trước, chữ ký phóng lên trên dòng
   line l: sx 1@4 0@16F 1.03@36O 1@50S
@@ -345,35 +345,35 @@ square-dashed-image 1040 corners=0,1,2,3 mount=4 sun=5 | Bốn góc khung co và
   mount b: s 1@8 .4@24G .4@34 1.12@54O 1@72S
   sun c: s 1@8 0@22F 0@44 1.25@60O 1@78S
 square-streaming 1080 frame=0 play=1 left=3 right=2 knob=4 | Nút phát nhấn, đầu tua chạy theo dải rồi về mốc
-  knob c: tx -3.4@20G 2@52S 0@74S; sy 1.15@20 1@40
+  knob c: tx -4.533@20G 2.667@52S 0@74S; sy 1.15@20 1@40
   left l: sx .3@20G 1.5@52S 1@74S
   right r: sx 1.4@20G .3@52S 1@74S
   play c: s .75@16G 1.2@32O 1@50S
   all c: s .88@16G 1.04@34O 1@52S
 string-contains 1000 aa=0,1 bee=2,3 line=4 | Gạch dưới trải ra nhận diện, cặp chữ ab nhấc lên đúng chỗ khớp
   line c: sx .2@22G 1.03@44O 1@60S
-  aa b: ty 0@24 -1.2@42O 0@58F; sy 1@58 .9@64O 1@80G
-  bee b: ty 0@30 -.8@48O 0@64F; sy 1@64 .92@70O 1@86G
+  aa b: ty 0@24 -1.6@42O 0@58F; sy 1@58 .9@64O 1@80G
+  bee b: ty 0@30 -1.067@48O 0@64F; sy 1@64 .92@70O 1@86G
 string-does-not-contain 1000 aa=0,1 bee=2,3 line=4 | Gạch ngang xoá qua chữ, a và b dạt lên dạt xuống vì không khớp
   line l: sx 1@4 0@18F 0@22 1.02@42F 1@54O
-  aa c: ty 0@30 .8@42O -.2@60S 0@76S; r 0@30 -7@42O 2@60S 0@76S
-  bee c: ty 0@36 -.6@48O .2@66S 0@82S; r 0@36 6@48O -2@66S 0@82S
+  aa c: ty 0@30 1.067@42O -.267@60S 0@76S; r 0@30 -7@42O 2@60S 0@76S
+  bee c: ty 0@36 -.8@48O .267@66S 0@82S; r 0@36 6@48O -2@66S 0@82S
 string-ends-with 1020 aa=0,1 bee=2,3 hook=4 | Móc bên phải khép lại chặn cuối chuỗi, chữ b bị húc nghiêng
-  hook c: tx -2.4@20G .2@40F 0@54O; sx .8@20G 1@40F
+  hook c: tx -3.2@20G .267@40F 0@54O; sx .8@20G 1@40F
   bee bl: r 0@36 -8@46O 3@62S 0@78S
   aa bl: r 0@42 -4@52O 1@68S 0@84S
 string-starts-with 1020 aa=0,1 bee=2,3 hook=4 | Móc bên trái hất lên mở đầu chuỗi, chữ a nảy trước chữ b
-  hook r: sx .35@20G 1.02@40O 1@56S; ty 0@20 -.6@40O 0@54F
-  aa b: ty 0@30 -1.6@44O 0@58F; r 0@30 -8@44O 0@58F
-  bee b: ty 0@40 -.6@54O 0@68F
+  hook r: sx .35@20G 1.02@40O 1@56S; ty 0@20 -.8@40O 0@54F
+  aa b: ty 0@30 -2.133@44O 0@58F; r 0@30 -8@44O 0@58F
+  bee b: ty 0@40 -.8@54O 0@68F
 subscript 1000 ex=0,1 two=2 | Số 2 rơi tụt xuống chân chữ x và nảy nhẹ
-  two b: ty -6@22O -6@30 0@48F -1@58O 0@68F; s .8@22O .8@30 1@48; sy 1@66 .88@72O 1@88G
+  two b: ty -8@22O -8@30 0@48F -1.333@58O 0@68F; s .8@22O .8@30 1@48; sy 1@66 .88@72O 1@88G
   ex bl: r 0@46 -4@56O 1@72S 0@88S
 superscript 1000 ex=0,1 two=2 | Chữ x bập bênh, hất số 2 bay lên đỉnh
   ex b: r 7@18G -6@34O 2@52S 0@70S; sy .92@18G 1@34
-  two bl: ty 6@20G 6@26 0@44O; s .7@20G .7@26 1@44O; r 12@20 -8@44O 0@62S
+  two bl: ty 8@20G 8@26 0@44O; s .7@20G .7@26 1@44O; r 12@20 -8@44O 0@62S
 text 1000 stem=0 bar=1 | Nét ngang sập xuống đầu thân chữ T, thân lún rồi thẳng lại
-  bar c: ty .4@14G -.8@28O -.8@36 0@48F; r 0@14 -6@30O -5@36 0@48F
+  bar c: ty .533@14G -1.067@28O -1.067@36 0@48F; r 0@14 -6@30O -5@36 0@48F
   stem b: sy .92@14G .98@30 .98@48 .88@54O 1.02@70S 1@84S
   all b: sy .84@16G 1.05@36O .93@52F 1@74S; sx 1.05@16G .98@36O 1@56
 text-a 1020 leg=1 cross=0 | Hai chân chữ A choãi ra, nét ngang giãn theo rồi khép lại
@@ -386,28 +386,28 @@ text-a-sparkle 1060 aye=0,1 star=2 big=3 dot=4 | Chữ A phù phép vươn cao, 
   dot c: s 1@6 0@18F 0@52 1.4@66O 1@84S
 text-adjust 1060 aye=0,1 left=3 right=2 knob=4 | Kéo núm trượt sang phải thì chữ A to lên, kéo về thì nhỏ lại
   @fill-duo aye=0,1
-  knob c: tx -2.6@20G 1.4@48S 1.4@56 0@76S
+  knob c: tx -3.467@20G 1.867@48S 1.867@56 0@76S
   left l: sx .6@20G 1.2@48S 1.2@56 1@76S
   right r: sx 1.4@20G .6@48S .6@56 1@76S
-  aye 9,11: s .72@22G 1.08@50S 1.08@58 1@78S
+  aye 12,14.667: s .72@22G 1.08@50S 1.08@58 1@78S
 text-align-center 1000 lines*=1,2,0 | Ba dòng lệch hai bên tự tìm về trục giữa
-  lines c: tx -.9@18G .7@38S -.3@56S 0@72S; sx .7@18G 1.03@42O 1@58S; step 8
+  lines c: tx -1.2@18G .933@38S -.4@56S 0@72S; sx .7@18G 1.03@42O 1@58S; step 8
 text-align-center-2 1020 lines*=3,2,0,1 | Bốn dòng bóp vào trục giữa rồi bung đều hai bên
   lines c: sx .2@20G 1.05@44O 1@60S; step 6
 text-align-justify 1000 lines*=1,2,0 | Dòng chữ so le được kéo căng sát cả hai lề
   lines l: sx .5@22G 1.02@44F .98@54O 1@68S; step 9
 text-align-justify-2 1020 lines*=1,0,2,3 | Bốn dòng nén lại như lò xo rồi giãn kín khối, từ dưới lên
-  lines r: sx .62@20G 1.01@42O 1@56S; ty .4@20G -.3@42O 0@58S; step 6
+  lines r: sx .62@20G 1.01@42O 1@56S; ty .533@20G -.4@42O 0@58S; step 6
 text-align-left 1000 lines*=1,2,0 | Ba dòng trôi sang phải rồi lao về đập vào lề trái
-  lines l: tx 2.2@24G 0@42F; sx .85@24G 1@42F .9@49O 1@66S; step 6
+  lines l: tx 2.933@24G 0@42F; sx .85@24G 1@42F .9@49O 1@66S; step 6
 text-align-left-2 1060 lines*=3,2,0,1 | Gõ từng dòng từ trái sang như máy đánh chữ
   lines l: sx 1@3 0@14F 0@18 1@44L; step 13
 text-align-right 1000 lines*=0,2,1 | Ba dòng bị gió dồn từ trái sang, dừng khít lề phải từ dưới lên
-  lines r: tx -2@22G 0@44F; sx .8@22G 1.02@44F .92@51O 1@68S; step 7
+  lines r: tx -2.667@22G 0@44F; sx .8@22G 1.02@44F .92@51O 1@68S; step 7
 text-align-right-2 1060 lines*=3,2,0,1 | Bốn dòng rút ngắn về lề phải rồi chạy ngược ra bên trái
   lines r: sx 1.04@10 .1@26G 1.04@50O 1@66S; step 8
 text-area 1080 full*=3,2,0 last=1 | Chữ đầy khung tự cuộn lên, dòng cuối đang gõ dở chạy dài thêm
-  full c: ty .5@16G -.9@36O 0@56S; step 4
+  full c: ty .667@16G -1.2@36O 0@56S; step 4
   last l: sx 1@10 0@24F 0@32 1.9@62S 1@82S
 text-bg-color 1020 frame=0 aye=1,2 | Ô nền loang rộng ra sau chữ A, kéo chữ nổi bật lên theo
   frame c: s .72@22G 1.04@44O 1@60S
@@ -419,25 +419,25 @@ text-bold 1000 spine=2 top=0 low=1 | Chữ B phồng bụng trên rồi bụng d
   low l: sx 1@10 .7@26G 1.16@48O 1@68S
   all l: sx .82@18G 1.05@40O .98@58S 1@74S
 text-color 1040 aye=0,1 swatch=2 | Chữ A nhúng xuống thanh màu rồi bật lên
-  aye b: ty -.4@16O .9@34F -.8@50O 0@66F; sy 1.04@16O .9@36F 1.05@50O 1@68S
+  aye b: ty -.533@16O 1.2@34F -1.067@50O 0@66F; sy 1.04@16O .9@36F 1.05@50O 1@68S
   swatch c: sy 1@32 .78@40F 1.05@56S 1@72S; sx 1@32 1.02@40 1@56
 text-color-2 1040 drop=0 aye=1,2 | Giọt màu tụ lại to dần rồi rơi, chữ A nghiêng né
-  drop t: s .25@20G .25@26 1.02@50O 1@64; ty -.6@26 -.6@50 .2@60F 0@74O
+  drop t: s .25@20G .25@26 1.02@50O 1@64; ty -.8@26 -.8@50 .267@60F 0@74O
   aye b: r 0@36 -7@54O 3@70S 0@86S
 text-columns 1060 lcol*=3,2,0,1 rcol*=7,6,4,5 | Chữ chảy hết cột trái rồi tràn sang cột phải
   lcol l: sx 1@3 .1@14F 1.03@38O 1@52S; step 7
   rcol l: sx 1@3 .1@14F .1@46 1.03@66O 1@80S; step 6
 text-highlight 1060 pen=1,2,3 line=0 | Bút dạ nghiêng quét sang phải, vệt tô chạy dài theo đầu bút
-  pen 5,15: tx -1@18G 4@44G 3@54 0@74S; r 5@18G -8@44G 2@62S 0@78S
+  pen 6.667,20: tx -1.333@18G 5.333@44G 4@54 0@74S; r 5@18G -8@44G 2@62S 0@78S
   line l: sx 1@8 .1@18F 1.05@46G 1@62S
 text-highlight-2 1040 body=2 slot=1 tip=0 | Đầu dạ ấn bẹp xuống giấy, thân bút dồn theo rồi bật lên
   tip bl: s .7@24F .74@34 1.12@48O 1@64S
-  body bl: tx -.9@24F -.8@34 .5@48O 0@66S; ty .9@24F .8@34 -.5@48O 0@66S
+  body bl: tx -1.2@24F -1.067@34 .667@48O 0@66S; ty 1.2@24F 1.067@34 -.667@48O 0@66S
   slot body>c: s 1@24 .6@36 1.1@52O 1@68S
 text-highlight-3 1060 body=2 slot=1 tip=0 | Bút dạ tô đi tô lại hai đường chéo qua lại
   @fill body=0,1
   @fill-duo body=0,1,2
-  body bl: r -9@16G 8@32S -8@48S 5@62S 0@80S; tx .2@16 1.2@32S .2@48S .8@62S 0@80S
+  body bl: r -9@16G 8@32S -8@48S 5@62S 0@80S; tx .267@16 1.6@32S .267@48S 1.067@62S 0@80S
   slot body>c: theo
   tip body>c: theo
 text-input 1060 frame=0 cursor=1,2,3,4,5 | Con trỏ chữ nháy hai lần chờ gõ, ô nhập khẽ ấn xuống
@@ -446,7 +446,7 @@ text-input 1060 frame=0 cursor=1,2,3,4,5 | Con trỏ chữ nháy hai lần chờ
   all c: s .88@16G 1.03@36O .95@54S 1@74S
 text-italic 1020 stem=0 dot=1 base=2 | Chữ i ngả nghiêng về trước rồi bật lại, chấm văng theo trễ
   stem b: k 10@18G -12@40O 5@58S 0@76S
-  dot 8,15: r -7@18G 8@44O -4@62S 0@80S
+  dot 10.667,20: r -7@18G 8@44O -4@62S 0@80S
   base c: sx .8@18G 1.1@40O 1@60S
 text-lowercase 1040 aa=0,1 gee=2,3 | Chữ a thụp xuống thấp, chữ g đung đưa cái đuôi
   aa b: sy .7@20G 1.05@40O 1@58S; sx 1.06@20G .98@40O 1@58S
@@ -459,23 +459,23 @@ text-prompt 1060 lines*=2,1,0 spark=3 | Lời nhắc gõ xong ba dòng thì tia 
   spark c: s .5@20G .45@44 1.12@62O 1@78S; r 0@44 90@66O
 text-scale-x 1020 tee=0,1 lh=2 rh=3 shaft=4 | Mũi tên ngang kéo ra hai bên, chữ T rộng theo
   shaft c: sx .55@22G 1.02@44O 1@60S
-  lh c: tx 3@22G -.1@44O 0@60S
-  rh c: tx -3@22G .1@44O 0@60S
+  lh c: tx 4@22G -.133@44O 0@60S
+  rh c: tx -4@22G .133@44O 0@60S
   tee c: sx .8@24G 1.14@46O 1@64S
 text-scale-y 1020 tee=0,1 dh=2 uh=3 shaft=4 | Mũi tên dọc vươn lên xuống, chữ T cao theo
   shaft c: sy .55@22G 1.02@44O 1@60S
-  uh c: ty 3@22G -.1@44O 0@60S
-  dh c: ty -3@22G .1@44O 0@60S
+  uh c: ty 4@22G -.133@44O 0@60S
+  dh c: ty -4@22G .133@44O 0@60S
   tee b: sy .8@24G 1.14@46O 1@64S
 text-selection 1040 lines*=2,1,0 cursor=3 | Con trỏ kéo quét qua các dòng rồi nhấp một cái
-  cursor tl: tx .4@14G -3.4@30O .3@50S 0@64; ty -.3@14 -2.2@30O 0@50S; s 1@56 .84@64F 1.04@78O 1@90S
-  lines l: tx 0@24 .8@38O 0@56S; step 5
+  cursor tl: tx .533@14G -4.533@30O .4@50S 0@64; ty -.4@14 -2.933@30O 0@50S; s 1@56 .84@64F 1.04@78O 1@90S
+  lines l: tx 0@24 1.067@38O 0@56S; step 5
 text-size 1020 small=2,3 big=0,1 | Chữ nhỏ lớn vụt lên, chữ lớn thu lại nhường, rồi về cỡ cũ
   small b: s .85@14G 1.3@38O 1.25@50 1@70G
   big b: s 1@14 .72@38O .75@50 1@70G
 text-size-change 1040 tee=0,1 up=2 down=3 | Hai mũi nhọn bấm lên bấm xuống, chữ T cao thấp theo
-  up b: ty .5@12G -1@26O 0@42S; s 1@12 1.15@26O 1@42S
-  down t: ty 0@40 -.5@46G 1@58O 0@74S; s 1@44 1.15@58O 1@74S
+  up b: ty .667@12G -1.333@26O 0@42S; s 1@12 1.15@26O 1@42S
+  down t: ty 0@40 -.667@46G 1.333@58O 0@74S; s 1@44 1.15@58O 1@74S
   tee b: s .96@12G 1.04@28O 1@44 .84@60O 1@80S
 text-size-decrease 980 tee=0,1 minus=2 | Dấu trừ hút ngắn lại, chữ T co nhỏ theo
   minus c: sx 1.08@12 .2@30G 1.15@50O 1@66S
@@ -496,8 +496,8 @@ text-sparkle 1060 tee=0,1 small=2 big=3 dot=4 | Chữ T đung đưa như đũa p
   dot c: s 1@6 0@20F 0@54 1.4@68O 1@86S
 text-strikethrough 1000 up=1 low=0 line=2 | Vạch gạch ngang lao qua, chữ S đứt làm hai nửa trượt lệch
   line l: sx 1@4 0@18F 0@22 1.01@40F 1@52O
-  up c: tx 0@30 1.6@44O -.4@62S 0@78S; ty 0@30 -.2@44O 0@62S
-  low c: tx 0@30 -1.6@44O .4@62S 0@78S; ty 0@30 .2@44O 0@62S
+  up c: tx 0@30 2.133@44O -.533@62S 0@78S; ty 0@30 -.267@44O 0@62S
+  low c: tx 0@30 -2.133@44O .533@62S 0@78S; ty 0@30 .267@44O 0@62S
 text-title-case 1020 big=0,1 low=2,3 | Chữ đầu vươn cao dõng dạc, chữ thường nép người xuống
   big b: sy .8@18G 1.12@40O 1.1@52 1@70G; sx 1.04@18G .96@40O .97@52 1@70G
   low b: sy 1@22 .82@42O .84@54 1@72G
@@ -518,21 +518,21 @@ text-tool 1060 tee=0,1 box=2,3,4,5,6,7,8,9 | Bốn góc khung kéo giãn ra, ch�
   box c: s .74@24G 1@46O .98@58S 1@72S
   tee c: s .6@26G 1.18@48O 1@66S
 text-tool-2 1040 top=1 low=0 aye=2,3 dots=4,5 | Khung chữ kẹp lại trên dưới rồi mở, chữ A bật cao
-  top c: ty 1.6@22G -.4@42O 0@58S
-  low c: ty -1.6@22G .4@42O 0@58S
+  top c: ty 2.133@22G -.533@42O 0@58S
+  low c: ty -2.133@22G .533@42O 0@58S
   aye b: sy .72@24G 1.12@44O 1@62S; sx 1.05@24G .96@44O 1@62S
   dots c: s 1@14 .4@24G 1.3@46O 1@64S
 text-tracking 1040 vee=1 aye=0,2 lh=3 rh=4 shaft=5 | Mũi tên giãn hai đầu, chữ V và A tách xa rồi xích lại
   @fill vee=0 aye=1 arrow=2
   arrow c: sx .72@22G 1.02@42O 1@58S
-  vee c: tx 1@22G -.8@42O 0@62S; r 5@22G -4@42O 0@62S
-  aye c: tx -1@22G .8@42O 0@62S; r -5@22G 4@42O 0@62S
+  vee c: tx 1.333@22G -1.067@42O 0@62S; r 5@22G -4@42O 0@62S
+  aye c: tx -1.333@22G 1.067@42O 0@62S; r -5@22G 4@42O 0@62S
   shaft c: sx .6@22G 1.02@42O 1@58S
-  lh c: tx 2.4@22G -.1@42O 0@58S
-  rh c: tx -2.4@22G .1@42O 0@58S
+  lh c: tx 3.2@22G -.133@42O 0@58S
+  rh c: tx -3.2@22G .133@42O 0@58S
 text-underline 980 you=0 line=1 | Chữ U ngồi phịch xuống, gạch chân bẹt ra đỡ
-  you b: ty -.9@24O 0@40F; sy .88@12G 1.03@22O 1@40 .84@48O 1.03@64S 1@80S; sx 1.03@12 .98@22 1@40 1.04@48O 1@64S
-  line c: sx .8@22G .8@38 1.08@50O 1@68S; ty 0@38 .7@47O 0@64G
+  you b: ty -1.2@24O 0@40F; sy .88@12G 1.03@22O 1@40 .84@48O 1.03@64S 1@80S; sx 1.03@12 .98@22 1@40 1.04@48O 1@64S
+  line c: sx .8@22G .8@38 1.08@50O 1@68S; ty 0@38 .933@47O 0@64G
 text-uppercase 1020 aye=0,1 gee=2 | Hai chữ hoa đứng nghiêm bật dậy từ tư thế lom khom
   aye b: sy .55@20G 1.06@38O 1@54S; sx 1.05@20G .97@38O 1@54S
   gee b: sy 1@8 .55@30G 1.06@48O 1@64S; sx 1@8 1.05@30G .97@48O 1@64S
@@ -542,16 +542,16 @@ transparent-image 1080 front=0 back=1 px*=4,2,3,5,6,7,9,8,10,11,12,13 | Ô ca r�
   back b: sy 1@8 .78@22G 1.08@44O 1@62S
 type-scale 1020 big=0,1 small=2,3 | Chữ T lớn dậm chân, chữ T nhỏ bật nảy lên theo bậc
   big b: sy .84@16G 1.04@30O 1@42 .93@50O 1@68S
-  small b: ty 0@22 -2@40O 0@56F; s 1@22 1.18@40O 1@56F; sy 1@56 .86@63O 1@80G
+  small b: ty 0@22 -2.667@40O 0@56F; s 1@22 1.18@40O 1@56F; sy 1@56 .86@63O 1@80G
 typography 1040 foot=0 stem=1 top=2 | Chân chữ, thân chữ, mũ chữ ráp vào nhau từ dưới lên
   foot c: sx .2@16G 1.1@34O 1@50S
   stem b: sy .7@18G .7@24 1.03@44O 1@60S
-  top c: ty 1@18G 1@30 -.5@48O 0@62F; sx 1@12 .7@24G 1.03@50O 1@66S
+  top c: ty 1.333@18G 1.333@30 -.667@48O 0@62F; sx 1@12 .7@24G 1.03@50O 1@66S
   all b: sy .72@20G 1.04@44O .97@60S 1@76S; sx 1.04@20G .98@44O 1@60S
 typography-2 1000 frame=0 tee=1,2 | Chữ T nhảy lên chạm trần khung, khung nảy theo
-  tee b: sy .74@18G 1.1@34O 1@52F .85@58O 1@76S; ty 0@18 -1@36O 0@52F
-  frame b: ty 0@32 -.4@40O 0@54F; sy 1@52 .96@60O 1@76S
-  all b: hop 1.4 18 52
+  tee b: sy .74@18G 1.1@34O 1@52F .85@58O 1@76S; ty 0@18 -1.333@36O 0@52F
+  frame b: ty 0@32 -.533@40O 0@54F; sy 1@52 .96@60O 1@76S
+  all b: hop 1.867 18 52
 unordered-list 1020 ba=0 bb=1 la=2 lb=3 | Chấm tròn lăn tới từ dòng chữ, kéo dòng của nó bung ra
   ba c: s 1@4 .4@16G 1.2@32O 1@48S
   la l: sx 1@6 .1@20F 1.05@44O 1@58S
@@ -559,9 +559,9 @@ unordered-list 1020 ba=0 bb=1 la=2 lb=3 | Chấm tròn lăn tới từ dòng ch�
   lb l: sx 1@22 .1@36F 1.05@60O 1@74S
 unordered-list-2 1080 dots*=2,0,4 lines*=3,1,5 | Ba chấm đập nhịp lan xuống, dòng chữ rung theo như sóng
   dots c: s .8@14G 1.28@34O 1@52S; step 12
-  lines l: tx 0@16 .9@38O -.2@54S 0@68S; step 12
+  lines l: tx 0@16 1.2@38O -.267@54S 0@68S; step 12
 unordered-list-3 1000 tips*=2,3 lines*=0,1 | Mũi tam giác thúc sang phải, dòng chữ bị đẩy lùi rồi về
-  tips l: tx -.6@16G 1.4@32F 0@54O; sx .85@16G 1.12@32F 1@50O; step 12
+  tips l: tx -.8@16G 1.867@32F 0@54O; sx .85@16G 1.12@32F 1@50O; step 12
   lines r: sx 1@30 .78@40O 1@60S; step 12
 unordered-list-4 1060 tips*=5,3,4 lines*=1,0,2 | Ba mũi tam giác xoay bật mở từng mục, dòng chữ trượt ra
   tips c: r -90@16G -90@22 10@42O 0@58S; step 10
@@ -575,4 +575,4 @@ video-off 1040 body=0 lens=1 dot=2 slash=3 | Vạch tắt gạch chéo, máy qua
   slash c: draw 18 46
   dot c: s 1@36 0@48F 0@62 1.2@76O 1@90S
   body br: r 0@38 -4@50O 1@66S 0@82S
-  lens tl: tx 0@38 .3@50O 0@70S; sx 1@38 .86@50O 1@72S
+  lens tl: tx 0@38 .4@50O 0@70S; sx 1@38 .86@50O 1@72S

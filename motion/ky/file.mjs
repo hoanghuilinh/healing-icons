@@ -21,42 +21,42 @@ export const gap = (dur, goc, up = "than") => {
     return { r: Math.atan2(b, a) * DO, k: Math.atan((b * (1 + s)) / s) * DO, sx, sy: s / sx, op: dk(S(t)) ? 1 : 0 };
   }, qua);
   // Cung bo ở đỉnh góc chỉ trượt vuông góc với nếp gấp; qua nếp thì đổi sang cung cong phía ngoài.
-  const cung = (dk) => khung(dur, "10.75 1.852", up, (t) => { const h = (S(t) - 1) * 1.7; return { tx: -h, ty: h, op: dk(S(t)) ? 1 : 0 }; });
+  const cung = (dk) => khung(dur, "14.3333 2.4693", up, (t) => { const h = (S(t) - 1) * 2.2667; return { tx: -h, ty: h, op: dk(S(t)) ? 1 : 0 }; });
   return {
-    g1: canh([10.75, 1.852], [10.75, 5.25], 90, "sy"), g2: canh([15.16, 6.25], [11.75, 6.25], 180, "sx"),
-    gb: cung((s) => s > -MO), gc: cung((s) => s < MO), gm: co("10.75 1.852", (s) => s, (s) => s > MO),
-    lo: co("10.5 2.57", (s) => s, (s) => s > MO), gd: co("11 1.131", (s) => s, (s) => Math.abs(s) > MO),
-    ...(Math.min(...tr.map((m) => m[1])) < 0 ? { gn: co("10.75 1.852", (s) => s, (s) => s < -MO), gt: co("11.573 1.513", (s) => -s, (s) => s < -MO) } : {}),
+    g1: canh([14.3333, 2.4693], [14.3333, 5.25], 90, "sy"), g2: canh([20.2133, 8.3333], [11.75, 8.3333], 180, "sx"),
+    gb: cung((s) => s > -MO), gc: cung((s) => s < MO), gm: co("14.3333 2.4693", (s) => s, (s) => s > MO),
+    lo: co("14 3.4267", (s) => s, (s) => s > MO), gd: co("14.6667 1.508", (s) => s, (s) => Math.abs(s) > MO),
+    ...(Math.min(...tr.map((m) => m[1])) < 0 ? { gn: co("14.3333 2.4693", (s) => s, (s) => s < -MO), gt: co("15.4307 2.0173", (s) => -s, (s) => s < -MO) } : {}),
   };
 };
 /** Nét góc gập của hai bản Outline. */
-export const netGoc = (c) => net("g1", "M10.75 1.852V5.25", c) + net("g2", "M15.16 6.25H11.75", c) + net("gb", "M10.75 5.25a1 1 0 0 0 1 1", c) + net("gc", "M10.75 5.25a1 1 0 0 1 1 1", c, AN);
-const TAM = "M10.75 1.852V5.25a1 1 0 0 0 1 1H15.16z";
-const VIEN = "M2.75 14.25V3.75c0-1.105 .895-2 2-2h5.586c.265 0 .52 .105 .707 .293l3.914 3.914c.188 .188 .293 .442 .293 .707v7.586c0 1.105-.895 2-2 2H4.75c-1.105 0-2-.895-2-2Z";
-const TRANG = "M15.487 5.427L11.573 1.513C11.242 1.182 10.803 1 10.336 1H4.75C3.233 1 2 2.233 2 3.75V14.25C2 15.767 3.233 17 4.75 17H13.25C14.767 17 16 15.767 16 14.25V6.664C16 6.197 15.818 5.757 15.487 5.427Z";
+export const netGoc = (c) => net("g1", "M14.3333 2.4693V7", c) + net("g2", "M20.2133 8.3333H15.6667", c) + net("gb", "M14.3333 7a1.3333 1.3333 0 0 0 1.3333 1.3333", c) + net("gc", "M14.3333 7a1.3333 1.3333 0 0 1 1.3333 1.3333", c, AN);
+const TAM = "M14.3333 2.4693V7a1.3333 1.3333 0 0 0 1.3333 1.3333H20.2133z";
+const VIEN = "M3.6667 19V5c0-1.4733 1.1933-2.6667 2.6667-2.6667h7.448c.3533 0 .6933 .14 .9427 .3907l5.2187 5.2187c.2507 .2507 .3907 .5893 .3907 .9427v10.1147c0 1.4733-1.1933 2.6667-2.6667 2.6667H6.3333c-1.4733 0-2.6667-1.1933-2.6667-2.6667Z";
+const TRANG = "M20.6493 7.236L15.4307 2.0173C14.9893 1.576 14.404 1.3333 13.7813 1.3333H6.3333C4.3107 1.3333 2.6667 2.9773 2.6667 5V19C2.6667 21.0227 4.3107 22.6667 6.3333 22.6667H17.6667C19.6893 22.6667 21.3333 21.0227 21.3333 19V8.8853C21.3333 8.2627 21.0907 7.676 20.6493 7.236Z";
 /** Nền màu nhạt của Outline Duo: cả trang trừ mặt góc đang gập (và trừ khoảng hở quanh dấu phụ). */
 export const nenDuo = (ho = "") => khoet(den("gm", TAM) + ho, mang("than", VIEN, 2, 'opacity=".3"'), "n");
 /** Trang giấy tô đặc: lo là lỗ góc gập và các dòng chữ khoét. */
-export const trangTo = (ho = "") => khoet(den("lo", "M10.5 2.579c.009-.004.004-.001.013-.005l3.922 3.921-.002.005h-2.932c-.55 0-1-.45-1-1z") + ho, mang("than", TRANG), "f");
-export const trangDuo = (ho = "") => (ho ? khoet(ho, mang("than", TRANG, 2, 'opacity=".4"'), "d") : mang("than", TRANG, 2, 'opacity=".4"')) + mang("gd", "M15.8691 6.00098H12C11.45 6.00098 11 5.55098 11 5.00098V1.13101C11.212 1.21806 11.4068 1.34677 11.572 1.512L15.487 5.427C15.6527 5.59266 15.7818 5.7882 15.8691 6.00098Z");
+export const trangTo = (ho = "") => khoet(den("lo", "M14 3.4387c.012-.0053.0053-.0013.0173-.0067l5.2293 5.228-.0027.0067h-3.9093c-.7333 0-1.3333-.6-1.3333-1.3333z") + ho, mang("than", TRANG), "f");
+export const trangDuo = (ho = "") => (ho ? khoet(ho, mang("than", TRANG, 2, 'opacity=".4"'), "d") : mang("than", TRANG, 2, 'opacity=".4"')) + mang("gd", "M21.1588 8.0013H16C15.2667 8.0013 14.6667 7.4013 14.6667 6.668V1.508C14.9493 1.6241 15.2091 1.7957 15.4293 2.016L20.6493 7.236C20.8703 7.4569 21.0424 7.7176 21.1588 8.0013Z");
 /** Một nét đen trong mặt nạ. */
-export const netDen = (part, d, w = 1.5, them = "") => `<path data-part="${part}" fill="none" stroke="#000" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" d="${d}" ${them}/>`;
+export const netDen = (part, d, w = 2, them = "") => `<path data-part="${part}" fill="none" stroke="#000" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" d="${d}" ${them}/>`;
 
 // Ba dòng chữ chỉ có lúc chạy (hình nghỉ không có), cùng chỗ và cùng cỡ với dòng chữ của các icon file-*.
-const DUR = 920, DONG = [["c1", "M5.75 6.75H7.75", 170, 130], ["c2", "M5.75 9.75H12.25", 215, 190], ["c3", "M5.75 12.75H10.25", 275, 165]];
+const DUR = 920, DONG = [["c1", "M7.6667 9H10.3333", 170, 130], ["c2", "M7.6667 13H16.3333", 215, 190], ["c3", "M7.6667 17H13.6667", 275, 165]];
 const chu = (f) => DONG.map(([n, d]) => f(n, d)).join("");
-const dong = Object.fromEntries(DONG.map(([n, , a, dai], i) => { const b = 635 - i * 25; return [n, { o: "5.75 9.75", up: "than", d: `0L 1, ${a}L 1, ${a + dai}O 0, ${b}L 0, ${b + 130}G 1`, op: `0L 0, ${a}L 0, ${a + 1}L 1, ${b + 122}L 1, ${b + 123}L 0` }]; }));
+const dong = Object.fromEntries(DONG.map(([n, , a, dai], i) => { const b = 635 - i * 25; return [n, { o: "7.6667 13", up: "than", d: `0L 1, ${a}L 1, ${a + dai}O 0, ${b}L 0, ${b + 130}G 1`, op: `0L 0, ${a}L 0, ${a + 1}L 1, ${b + 122}L 1, ${b + 123}L 0` }]; }));
 export default {
   y: "Góc giấy gập lật mở ra ngoài cho trang phẳng lại, các dòng chữ chạy ra lần lượt, rồi góc giấy sập về nếp cũ",
   spec: spec(DUR, {
-    than: { o: "9 17", r: "105O 3, 385G -6, 445L -6, 600F 0, 680O 2.2, 840G 0" },
+    than: { o: "12 22.6667", r: "105O 3, 385G -6, 445L -6, 600F 0, 680O 2.2, 840G 0" },
     ...gap(DUR, "105O 1.12, 390S -1, 440L -1, 605L 1, 670O .6, 800G 1"),
     ...dong,
   }, { tron: true }),
   ve: {
     outline: netGoc(2) + net("than", VIEN) + chu((n, d) => net(n, d, 1, AN)),
     "outline-duo": nenDuo() + mo(0.3, mang("gn", TAM, 2, AN)) + netGoc(1) + net("than", VIEN) + chu((n, d) => net(n, d, 1, AN)),
-    fill: trangTo(chu((n, d) => netDen(n, d, 1.5, AN))) + mang("gt", "M12.9 1H14.2C15.2 1 16 1.8 16 2.8V4.1Z", 1, AN),
+    fill: trangTo(chu((n, d) => netDen(n, d, 2, AN))) + mang("gt", "M17.2 1.3333H18.9333C20.2667 1.3333 21.3333 2.4 21.3333 3.7333V5.4667Z", 1, AN),
     "fill-duo": trangDuo() + chu((n, d) => net(n, d, 1, AN)),
   },
 };

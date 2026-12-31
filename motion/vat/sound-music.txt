@@ -1,24 +1,24 @@
 bullhorn 1000 tay=0 loa=1,2 song=3 | Loa phóng thanh ngả ra rồi hô vang hai tiếng, sóng bật ra khỏi miệng loa
-  loa 3,8: r 7@14G -8@28F -3@40S -8@52F 0@72S; sx .94@14G 1.03@28F .97@40S 1.03@52F 1@70S
-  tay loa>6.5,11.5: r 0@28 6@36O 0@48S 6@60O 0@78S
-  song loa>14.8,7.5: s 0@14F 1.2@30O .2@42F 1.2@56O 1@74S
+  loa 4,10.667: r 7@14G -8@28F -3@40S -8@52F 0@72S; sx .94@14G 1.03@28F .97@40S 1.03@52F 1@70S
+  tay loa>8.667,15.333: r 0@28 6@36O 0@48S 6@60O 0@78S
+  song loa>19.733,10: s 0@14F 1.2@30O .2@42F 1.2@56O 1@74S
 circle-half-dashed-pause 1060 v*=0,1,3,2 khung=4 trai=5 phai=6 | Vạch đứt chạy nối đuôi rồi khựng, hai vạch tạm dừng sập xuống
-  v 9,9: s 1@6 .8@20G 1.02@38O 1@54S; step 6
+  v 12,12: s 1@6 .8@20G 1.02@38O 1@54S; step 6
   trai b: sy 1@20 .2@36F 1.25@52O 1@70S
   phai b: sy 1@26 .2@42F 1.25@58O 1@76S
-  khung 9,9: r 8@20G -5@42O 0@60S
+  khung 12,12: r 8@20G -5@42O 0@60S
 circle-half-dashed-stop 1020 v*=2,3,1,0 khung=4 o=5 | Vòng quay đang chạy bị ô vuông dừng đóng sập, nét đứt giật lùi
   o c: s .55@20G 1.3@38F .95@54S 1@70S; r -45@20G 0@38F
-  v 9,9: r 0@8 22@30G -6@46O 0@64S; step 2
-  khung 9,9: r 0@8 14@32G -5@48O 0@66S
+  v 12,12: r 0@8 22@30G -6@46O 0@64S; step 2
+  khung 12,12: r 0@8 14@32G -5@48O 0@66S
 circle-music-note 1060 vong=0 dau=1 duoi=2 | Nốt nhạc nhún nhảy hai nhịp trong vòng, đuôi phất theo
-  dau c: ty .6@14G -1.6@30O .5@46F -1@60O 0@76F; r -10@14 12@30O -6@46S 8@60S 0@80S
-  duoi dau>9.3,10.8: r 8@16G -14@32O 10@48S -8@62S 0@84S
-  vong 9,9: s 1@38 .96@47O 1@58S 1@72 .97@78O 1@92S
-  all 9,9: r -14@20G 12@42S -7@62S 0@84S; s .92@14G .94@60 1@84S
+  dau c: ty .8@14G -2.133@30O .667@46F -1.333@60O 0@76F; r -10@14 12@30O -6@46S 8@60S 0@80S
+  duoi dau>12.4,14.4: r 8@16G -14@32O 10@48S -8@62S 0@84S
+  vong 12,12: s 1@38 .96@47O 1@58S 1@72 .97@78O 1@92S
+  all 12,12: r -14@20G 12@42S -7@62S 0@84S; s .92@14G .94@60 1@84S
 circle-pause 960 vong=0 trai=1 phai=2 | Hai vạch bị kẹp chụm vào giữa rồi bật ra đứng nghiêm
-  trai c: tx 1.4@22G -.7@40O 0@60S; sy .7@22G 1.25@40O 1@62S
-  phai c: tx -1.4@22G .7@40O 0@60S; sy .7@22G 1.25@40O 1@62S
+  trai c: tx 1.867@22G -.933@40O 0@60S; sy .7@22G 1.25@40O 1@62S
+  phai c: tx -1.867@22G .933@40O 0@60S; sy .7@22G 1.25@40O 1@62S
   vong c: s 1@30 1.02@40 .97@50 1@66S
   all c: s .84@22G 1.01@40O .96@54S 1@72S
 circle-stop 940 vong=0 o=1 | Ô vuông xoay phanh lại một góc rồi khựng, vòng ngoài rung dội
@@ -37,253 +37,253 @@ computer-speaker 1060 loanho=0 may=1 thung=2 phim=3 loato=4 | Loa thùng dộng 
   loato c: s .65@12G 1.3@24F .75@38S 1.25@50F .95@66S 1@80S
   loanho c: s .6@16G 1.3@28F .7@42S 1.25@54F 1@74S
   thung b: sy .96@12G 1.02@24F .97@38S 1.02@50F 1@68S; sx 1.03@12G .98@24F 1.02@38S .98@50F 1@68S
-  may r: tx 0@24 -.5@31O 0@42S 0@50 -.5@57O 0@72S; r 0@24 -3@31O 0@44S 0@50 -3@57O 0@74S
-  phim c: ty 0@24 -.6@31O 0@40F 0@50 -.6@57O 0@68F
+  may r: tx 0@24 -.667@31O 0@42S 0@50 -.667@57O 0@72S; r 0@24 -3@31O 0@44S 0@50 -3@57O 0@74S
+  phim c: ty 0@24 -.8@31O 0@40F 0@50 -.8@57O 0@68F
 dial 1100 kim=0 nut=1 cham*=5,6,7,8,2,3,4 | Núm vặn quay hết cỡ, các chấm quanh sáng lên theo rồi núm về chỗ
-  kim 9,9: r 0@8 90@24G -180@62S -180@68 8@88G 0@96S
+  kim 12,12: r 0@8 90@24G -180@62S -180@68 8@88G 0@96S
   nut c: r 0@8 90@24G -180@62S -180@68 8@88G 0@96S; s .94@20G .94@66 1@86S
-  cham 9,9: s 1@14 .8@22F 1.02@34O 1@50S; step 7
-  all 9,9: r 0@8 40@24G -90@58S 0@86G; s .92@20G .92@70 1@88G
+  cham 12,12: s 1@14 .8@22F 1.02@34O 1@50S; step 7
+  all 12,12: r 0@8 40@24G -90@58S 0@86G; s .92@20G .92@70 1@88G
 earphones 1060 lot=0 tai=1 lop=2 phai=3 | Hai tai nghe nhảy lên khỏi hộp lần lượt rồi thả lại, đung đưa
-  tai 6,14: ty .3@12G -1@28O 0@44F; r 0@12 -14@28O 5@48F -2@62S 0@76S; sy 1@44 .93@50O 1@66G
+  tai 8,18.667: ty .4@12G -1.333@28O 0@44F; r 0@12 -14@28O 5@48F -2@62S 0@76S; sy 1@44 .93@50O 1@66G
   lot tai>c: s 1@28 1.5@40O 1@60S
-  phai 12.5,14: ty 0@22 .3@30G -1@46O 0@62F; r 0@22 0@30 14@46O -5@66F 2@78S 0@90S; sy 1@62 .93@68O 1@84G
+  phai 16.667,18.667: ty 0@22 .4@30G -1.333@46O 0@62F; r 0@22 0@30 14@46O -5@66F 2@78S 0@90S; sy 1@62 .93@68O 1@84G
   lop phai>c: s 1@44 1.5@56O 1@76S
 headphones 1060 trai=0 phai=1 vong=2 | Gọng tai nghe kẹp lại, banh rộng ra rồi ôm chụp vào, hai đệm bẹp dúm
-  vong 9,3: sx .74@16G 1.04@36O 1@46 .8@58F 1@76S; sy 1.02@16G .92@36O .94@46 1.02@58F 1@76S
-  trai c: tx 1.8@16G -.3@36O 0@46 1.5@58F 0@76S; r -8@16G 12@36O 10@46 -6@58F 0@76S
-  phai c: tx -1.8@16G .3@36O 0@46 -1.5@58F 0@76S; r 8@16G -12@36O -10@46 6@58F 0@76S
-  all 9,3: sx .78@16G 1.02@36O 1@46 .82@58F 1@76S; sy 1.02@16G .92@36O .94@46 1.02@58F 1@76S
+  vong 12,4: sx .74@16G 1.04@36O 1@46 .8@58F 1@76S; sy 1.02@16G .92@36O .94@46 1.02@58F 1@76S
+  trai c: tx 2.4@16G -.4@36O 0@46 2@58F 0@76S; r -8@16G 12@36O 10@46 -6@58F 0@76S
+  phai c: tx -2.4@16G .4@36O 0@46 -2@58F 0@76S; r 8@16G -12@36O -10@46 6@58F 0@76S
+  all 12,4: sx .78@16G 1.02@36O 1@46 .82@58F 1@76S; sy 1.02@16G .92@36O .94@46 1.02@58F 1@76S
 headphones-2 1080 vong=0 trai=1 phai=2 | Lắc lư theo nhạc, hai ốp tai đập bass thình thịch
-  root 9,16: r -7@16S 7@34S -6@52S 4@70S 0@88S; s .93@14G .93@72 1@90G
+  root 12,21.333: r -7@16S 7@34S -6@52S 4@70S 0@88S; s .93@14G .93@72 1@90G
   trai r: sx 1.25@16O .85@34S 1.22@52O .95@70S 1@86S
   phai l: sx .85@16S 1.25@34O .85@52S 1.15@70O 1@86S
   vong b: sy .95@16 1.03@34S .96@52S 1.02@70S 1@86S
 headphones-3 1040 trai=0 phai=1 vong=2 | Gọng kéo trượt lên cao, hai ốp tai trễ rồi nảy tuột theo
-  vong 9,14: ty .3@12G -1.1@32O -1@46 .5@60F 0@78S; sy 1@12 1.03@32 1@60
-  trai c: ty -.5@14G 1.7@34O 1.5@46 -1@62F .3@76S 0@90S
-  phai c: ty -.5@18G 1.7@38O 1.5@50 -1@66F .3@80S 0@93S
+  vong 12,18.667: ty .4@12G -1.467@32O -1.333@46 .667@60F 0@78S; sy 1@12 1.03@32 1@60
+  trai c: ty -.667@14G 2.267@34O 2@46 -1.333@62F .4@76S 0@90S
+  phai c: ty -.667@18G 2.267@38O 2@50 -1.333@66F .4@80S 0@93S
 headphones-4 1060 vong=0 trai=1 phai=2 | Hai củ tai gập xoay vào trong như cất đi rồi mở bật ra
-  trai 6.3,12.8: r 6@12G -38@34O -36@48 7@62P 0@80S
-  phai 11.7,12.8: r -6@12G 38@34O 36@48 -7@62P 0@80S
-  vong 9,14: sx 1.02@12 .9@34O .9@48 1.02@62P 1@78S; sy 1@12 1.04@34O 1.04@48 1@62P
+  trai 8.4,17.067: r 6@12G -38@34O -36@48 7@62P 0@80S
+  phai 15.6,17.067: r -6@12G 38@34O 36@48 -7@62P 0@80S
+  vong 12,18.667: sx 1.02@12 .9@34O .9@48 1.02@62P 1@78S; sy 1@12 1.04@34O 1.04@48 1@62P
 media-eject 1000 tam=0 vach=1 | Tam giác nén xuống vạch rồi bật vọt lên, vạch oằn dội lại
-  tam 9,12.4: ty 1.2@20G -.8@38F -.6@50 0@74S; sy .74@20G 1.07@38F .97@54S 1@74S; sx 1.05@20G .97@38F 1@54
-  vach c: ty 0@14 .7@22G -.8@38O .2@56S 0@72S; sx .9@20G 1.08@38O 1@58S
+  tam 12,16.533: ty 1.6@20G -1.067@38F -.8@50 0@74S; sy .74@20G 1.07@38F .97@54S 1@74S; sx 1.05@20G .97@38F 1@54
+  vach c: ty 0@14 .933@22G -1.067@38O .267@56S 0@72S; sx .9@20G 1.08@38O 1@58S
 media-fast-backwards 980 sau=0 truoc=1 | Hai tam giác dồn sang phải rồi lần lượt vút sang trái, cái sau húc cái trước
-  sau r: sx .8@16G 1.08@36F .95@48S 1@64S; tx 0@16 -1@36F 0@60G
-  truoc 9.3,9: tx .8@18G .4@34 -.7@44F 0@68G; sx .78@18G .86@36 1.05@44F .96@58S 1@72S
-  all 17.5,9: sx .72@18G 1@38F .92@52S 1@74S
+  sau r: sx .8@16G 1.08@36F .95@48S 1@64S; tx 0@16 -1.333@36F 0@60G
+  truoc 12.4,12: tx 1.067@18G .533@34 -.933@44F 0@68G; sx .78@18G .86@36 1.05@44F .96@58S 1@72S
+  all 23.333,12: sx .72@18G 1@38F .92@52S 1@74S
 media-fast-forward 900 sau=0 truoc=1 | Hai tam giác chớp tắt đuổi nhau về phía trước như tua hai nhịp
-  sau l: sx .55@14F 1.1@28O .8@44F 1.05@56O 1@74S; tx 0@14 .7@28O 0@44F .5@56O 0@74S
-  truoc l: sx .55@22F 1@36O .75@52F 1@64O 1@80S; tx 0@8 -.8@22F 0@36O -.4@52F 0@64O
+  sau l: sx .55@14F 1.1@28O .8@44F 1.05@56O 1@74S; tx 0@14 .933@28O 0@44F .667@56O 0@74S
+  truoc l: sx .55@22F 1@36O .75@52F 1@64O 1@80S; tx 0@8 -1.067@22F 0@36O -.533@52F 0@64O
   all l: sx .66@14F 1@28O .8@44F 1@58O 1@74S
 media-next 960 tam=0 vach=1 | Tam giác lùi lấy đà, lao sang phải húc vào vạch, vạch giật bắn
-  tam l: tx -.7@20G 1.1@38F .7@50 0@72G; sx .82@20G 1.06@36F .93@44O 1@64S
-  vach c: tx 0@37 .9@43O -.2@58S 0@74S; sy 1@37 .85@43O 1.03@58S 1@74S
+  tam l: tx -.933@20G 1.467@38F .933@50 0@72G; sx .82@20G 1.06@36F .93@44O 1@64S
+  vach c: tx 0@37 1.2@43O -.267@58S 0@74S; sy 1@37 .85@43O 1.03@58S 1@74S
 media-pause 960 trai=0 phai=1 | Hai cột sập xuống lần lượt như phanh rồi bật thẳng dậy
   trai b: sy 1.02@8 .5@24F 1.03@44P 1@62S; sx 1@8 1.25@24F .95@44O 1@62S
   phai b: sy 1.02@18 .5@36F 1.03@56P 1@74S; sx 1@18 1.25@36F .95@56O 1@74S
 media-play 900 tam=0 | Tam giác ngả ra sau lấy đà rồi bật tới phía trước, khựng lại
-  tam 5,9: sx .72@22G 1.05@40F .97@54S 1@70S; sy 1.06@22G .97@40F 1@56S; tx -.8@22G .7@40F 0@64G
+  tam 6.667,12: sx .72@22G 1.05@40F .97@54S 1@70S; sy 1.06@22G .97@40F 1@56S; tx -1.067@22G .933@40F 0@64G
 media-play-pause-toggle 1060 phat=0 vachb=1 vacha=2 | Tam giác phát dẹp đi nhường chỗ, hai vạch nhảy lên, rồi phát bật lại
-  phat .9,9: sx .3@24G .3@40 1.12@56O 1@74S; sy .8@24G .8@40 1.03@56O 1@74S
-  vacha c: tx 0@8 -2.6@26G -2.6@40 .3@56O 0@74S; sy 1@8 1.12@28O 1.12@40 .85@56O 1@74S
-  vachb c: tx 0@12 -1.2@30G -1.2@42 0@58O; sy 1@12 1.12@32O 1.12@42 .85@60O 1@78S
+  phat 1.2,12: sx .3@24G .3@40 1.12@56O 1@74S; sy .8@24G .8@40 1.03@56O 1@74S
+  vacha c: tx 0@8 -3.467@26G -3.467@40 .4@56O 0@74S; sy 1@8 1.12@28O 1.12@40 .85@56O 1@74S
+  vachb c: tx 0@12 -1.6@30G -1.6@42 0@58O; sy 1@12 1.12@32O 1.12@42 .85@60O 1@78S
 media-playlist 1040 vong=0 dongb=1 donga=2 phat=3 | Nút phát bật tới, danh sách trượt lên thay nhau từng dòng
-  phat 7,9: s .65@18G 1.25@36O 1@58S; tx -.6@18G .5@36O 0@58S
-  donga r: sx .25@22F .25@32 1.08@50O 1@68S; ty 0@22 3.4@24L 3.4@32 0@50O
+  phat 9.333,12: s .65@18G 1.25@36O 1@58S; tx -.8@18G .667@36O 0@58S
+  donga r: sx .25@22F .25@32 1.08@50O 1@68S; ty 0@22 4.533@24L 4.533@32 0@50O
   dongb r: sx .25@28F .25@42 1.08@60O 1@78S
-  vong 9,9: r 0@8 -5@20G 4@40O 0@60S
+  vong 12,12: r 0@8 -5@20G 4@40O 0@60S
 media-previous 1000 tam=0 vach=1 | Tam giác ngã ngửa lấy đà rồi quật mạnh về trái, vạch bị đẩy nghiêng
-  tam r: tx .7@22G -1.1@42F -.6@54 0@76G; sx .78@22G 1.05@40F .92@48O 1@68S; r 0@22 0@30
-  vach b: r 0@40 -5@46O 3@60S -1@74S 0@86S; tx 0@40 -.3@46O 0@64S
+  tam r: tx .933@22G -1.467@42F -.8@54 0@76G; sx .78@22G 1.05@40F .92@48O 1@68S; r 0@22 0@30
+  vach b: r 0@40 -5@46O 3@60S -1@74S 0@86S; tx 0@40 -.4@46O 0@64S
 media-record 1000 nut=0 | Nút ghi bị ấn lún sâu rồi nháy đỏ hai nhịp như đang thu
   nut c: s .72@20F 1.02@36P .86@52S 1.02@66O 1@80S; op 1@40 .45@52S 1@66O
 media-skip-to-end 1000 sau=0 truoc=1 vach=2 | Hai tam giác dồn toa lao tới đụng vạch cuối, dội ngược lần lượt
-  sau l: sx .8@18G 1.12@34F .84@46O 1@66S; tx 0@20 .8@36F 0@58G
-  truoc r: tx -.9@20G .9@40F .4@50 0@70G; sx .85@20G 1.05@38F .85@46O 1@66S
-  vach c: tx 0@39 .6@45O 0@62S; sy 1@39 .82@45O 1.06@60S 1@76S
+  sau l: sx .8@18G 1.12@34F .84@46O 1@66S; tx 0@20 1.067@36F 0@58G
+  truoc r: tx -1.2@20G 1.2@40F .533@50 0@70G; sx .85@20G 1.05@38F .85@46O 1@66S
+  vach c: tx 0@39 .8@45O 0@62S; sy 1@39 .82@45O 1.06@60S 1@76S
   @fill doan=0 vach=1
-  doan r: sx .84@20G 1@38F .87@46O 1.01@62S 1@76S; tx -.4@20G .9@40F 0@60G
+  doan r: sx .84@20G 1@38F .87@46O 1.01@62S 1@76S; tx -.533@20G 1.2@40F 0@60G
 media-skip-to-start 1040 sau=0 truoc=1 vach=2 | Hai tam giác ríu lại rồi phóng về vạch đầu, cái trước xẹp, cái sau xô thêm một cú
-  truoc l: tx .8@16G -.9@32F -.5@42 -1@50F 0@72G; sx .9@16 1@30 .8@39O .92@46 .78@54O 1@74S
-  sau r: tx .3@16 0@28 -.8@48F -.3@60 0@76G; sx .78@18G .95@34 1.1@48F .95@60S 1@76S
-  vach b: tx 0@31 -.4@37O 0@46S -.5@54O 0@72S; sy 1@31 .9@37O 1@46S .84@54O 1@74S
+  truoc l: tx 1.067@16G -1.2@32F -.667@42 -1.333@50F 0@72G; sx .9@16 1@30 .8@39O .92@46 .78@54O 1@74S
+  sau r: tx .4@16 0@28 -1.067@48F -.4@60 0@76G; sx .78@18G .95@34 1.1@48F .95@60S 1@76S
+  vach b: tx 0@31 -.533@37O 0@46S -.667@54O 0@72S; sy 1@31 .9@37O 1@46S .84@54O 1@74S
   @fill doan=0 vach=1
-  doan l: tx .5@16G -.9@32F -.4@42 -.8@50F 0@72G; sx .88@16G 1@30 .86@39O .95@46 .84@54O 1@74S
+  doan l: tx .667@16G -1.2@32F -.533@42 -1.067@50F 0@72G; sx .88@16G 1@30 .86@39O .95@46 .84@54O 1@74S
 media-stop 960 o=0 | Khối vuông đang trượt bị phanh kít, chúi đổ về trước rồi đứng lại
-  o 9,15.8: k 6@16G -13@36F -9@44 5@60S -2@74S 0@88S; tx -.6@16G .8@36F 0@60S; s .95@16G .93@36 1@64G
+  o 12,21.067: k 6@16G -13@36F -9@44 5@60S -2@74S 0@88S; tx -.8@16G 1.067@36F 0@60S; s .95@16G .93@36 1@64G
 megaphone 1040 tay=0 mieng=1 than=2 loi=3 | Miệng loa phồng to theo tiếng hô, thân loa giật lùi, lõi loa bật ra
-  root 6.4,12: r 5@16G -9@34F -4@48S -7@60F 0@80S
+  root 8.533,16: r 5@16G -9@34F -4@48S -7@60F 0@80S
   mieng c: sx .72@16G 1.18@34F .92@48S 1.12@60F 1@78S; sy .92@16G 1.03@34F .98@48S 1.02@60F 1@78S
   loi c: s .4@16G 1.5@36O .8@48S 1.35@62O 1@80S
   tay t: r 0@20 14@38O 4@50S 10@62S 0@82S
 microphone 1000 dau=0 gia=1 can=2 | Micro nảy lên khỏi giá theo tiếng hát, giá đỡ võng xuống đón lại
-  dau b: ty .9@16G -.8@32O .8@48F -.4@60O 0@74F; sy .88@16G 1.05@32O .92@50 1@66S
-  gia 9,8: sy .82@18G 1.05@34O .78@50F 1.02@66S 1@80S
+  dau b: ty 1.2@16G -1.067@32O 1.067@48F -.533@60O 0@74F; sy .88@16G 1.05@32O .92@50 1@66S
+  gia 12,10.667: sy .82@18G 1.05@34O .78@50F 1.02@66S 1@80S
   can gia>c: theo
 microphone-2 1060 duoi=0 tren=1 can=2 vach=3 | Nửa trên bật nhấc khỏi vạch ngang như mở miệng hát rồi khép lại
-  tren b: ty .3@12G -.3@28O .3@42F -.2@56O 0@72F; sy .86@12G 1.05@28O .82@42F 1.04@56O 1@72F
-  duoi t: ty -.3@12G .4@28O -.3@42F .3@56O 0@72F; sy .86@12G 1.05@28O .85@42F 1.03@56O 1@72F
+  tren b: ty .4@12G -.4@28O .4@42F -.267@56O 0@72F; sy .86@12G 1.05@28O .82@42F 1.04@56O 1@72F
+  duoi t: ty -.4@12G .533@28O -.4@42F .4@56O 0@72F; sy .86@12G 1.05@28O .85@42F 1.03@56O 1@72F
   vach c: sx .8@12G 1.05@28O .82@42F 1.04@56O 1@72S
-  can t: ty -.6@12G .3@28O -.6@42F .2@56O 0@72F
+  can t: ty -.8@12G .4@28O -.8@42F .267@56O 0@72F
 microphone-2-slash 1000 cung=0,5 duoi=1,4 tren=2 can=3 gach=6 | Vạch cắt ngang micro, nửa trên nửa dưới lệch nhau rồi khép lại
   gach c: undraw 16 44
-  tren c: tx 0@32 -.5@44O 0@68S; ty 0@32 -.4@44O 0@68S; sy 1@30 .88@44O 1@68S
-  cung c: tx 0@34 -.6@46O 0@70S; r 0@34 -5@46O 0@70S
-  duoi c: tx 0@34 .7@46O 0@70S; ty 0@34 .3@46O 0@70S
-  can c: tx 0@34 .7@46O 0@70S; ty 0@34 .3@46O 0@70S
+  tren c: tx 0@32 -.667@44O 0@68S; ty 0@32 -.533@44O 0@68S; sy 1@30 .88@44O 1@68S
+  cung c: tx 0@34 -.8@46O 0@70S; r 0@34 -5@46O 0@70S
+  duoi c: tx 0@34 .933@46O 0@70S; ty 0@34 .4@46O 0@70S
+  can c: tx 0@34 .933@46O 0@70S; ty 0@34 .4@46O 0@70S
 microphone-3 1080 gia=0 dau=1 can=2 vach=3 de=4 | Micro để bàn nghiêng qua nghiêng lại tìm giọng nói, chân đế trụ vững
-  dau 9,11.5: r -11@18G 11@40S -6@60S 0@80S
+  dau 12,15.333: r -11@18G 11@40S -6@60S 0@80S
   vach dau>c: sx .5@18G 1.4@40O .8@60S 1@78S
-  gia 9,13.5: r -6@20G 6@42S -3@62S 0@82S
+  gia 12,18: r -6@20G 6@42S -3@62S 0@82S
   de c: sx 1.05@18 .92@32S 1.05@44S 1@66S
   @fill gia=0 dau=1
 microphone-3-off 1060 cungt=0 cungp=1 dau=2 can=3 de=4 vach=5 gach=6 | Micro đang nhún thì bị gạch một đường, cụp đầu gục xuống im bặt
   gach c: undraw 20 48
-  dau 9,11: sy 1.03@14G .84@46F .86@58 1@80G; ty 0@36 .3@46O .3@58 0@80G
+  dau 12,14.667: sy 1.03@14G .84@46F .86@58 1@80G; ty 0@36 .4@46O .4@58 0@80G
   vach dau>c: sx 1.3@14 .3@46F .4@60 1@82G
-  cungt 9,13.8: sy 1@36 .86@48O 1@74S
-  cungp 9,13.8: sy 1@36 .86@48O 1@74S
+  cungt 12,18.4: sy 1@36 .86@48O 1@74S
+  cungp 12,18.4: sy 1@36 .86@48O 1@74S
   de c: sx 1@36 1.12@48O 1@74S
 microphone-4 1000 can=0 chot=1 dau=2 luoi=3 | Micro cầm tay được tung nhẹ, hất đầu lên hát rồi hạ về
-  root 4,14: r 13@20G -11@40F -8@54 3@74S 0@90S; s .93@18G .95@54 1@80G
-  dau 8.8,9.2: s .88@22G 1.05@42O 1@62S
+  root 5.333,18.667: r 13@20G -11@40F -8@54 3@74S 0@90S; s .93@18G .95@54 1@80G
+  dau 11.733,12.267: s .88@22G 1.05@42O 1@62S
   luoi dau>c: r 0@20 10@34G -10@50S 0@70S
   @fill can=2 dau=0 daub=1
   @fill-duo can=2 dau=0 daub=1
-  daub 8.8,9.2: s .88@22G 1.05@42O 1@62S
+  daub 11.733,12.267: s .88@22G 1.05@42O 1@62S
 microphone-slash 980 dau=0 cungt=1 cungp=2 can=3 gach=4 | Vạch chém từ trên xuống, đầu micro giật sang bên và lắc từ chối
   gach c: undraw 14 38
-  dau 9,10.8: r 0@30 -10@40O 9@52S -6@64S 3@76S 0@88S
-  cungt c: tx 0@30 -.6@40O .3@54S 0@74S
-  cungp c: tx 0@32 .6@42O -.3@56S 0@76S
-  can c: tx 0@32 .5@42O -.2@56S 0@76S; sy 1@32 .7@42 1@66
+  dau 12,14.4: r 0@30 -10@40O 9@52S -6@64S 3@76S 0@88S
+  cungt c: tx 0@30 -.8@40O .4@54S 0@74S
+  cungp c: tx 0@32 .8@42O -.4@56S 0@76S
+  can c: tx 0@32 .667@42O -.267@56S 0@76S; sy 1@32 .7@42 1@66
 music 1060 cana=0 canb=1 co=2 traia=3 traib=4 | Hai nốt nối dầm nhảy bập bênh đổi nhịp, đầu nốt nảy trễ
-  root 9,15.5: r -7@16G 8@34S -7@52S 4@70S 0@88S; s .93@14G .93@70 1@90G
+  root 12,20.667: r -7@16G 8@34S -7@52S 4@70S 0@88S; s .93@14G .93@70 1@90G
   traia c: s 1@10 .75@18F 1.15@34O 1@44 .8@54F 1.1@70O 1@86S
   traib c: s .8@14 1@24 .75@36F 1.15@52O .9@68 1@86S
   all b: sy .92@16G 1@28O .94@44S 1@58O
 music-album 1060 dia=0 bia=1 hop=2 | Hộp đĩa thụt xuống, nắp trên bật cao hé ra, đĩa trồi lên khoe rồi đậy lại
-  bia c: ty .8@14G -.4@30O -.3@56 .6@68F 0@84S; r 0@16 -7@32O -5@54 0@68F
+  bia c: ty 1.067@14G -.533@30O -.4@56 .8@68F 0@84S; r 0@16 -7@32O -5@54 0@68F
   hop b: sy .94@14G .78@32O .8@56 1.02@68F .95@75O 1@90S; sx 1@14 1.03@32O 1.03@56 1@68F
   dia hop>c: s .6@16G 1.25@38O 1.2@56 1@74S; r 0@16 180@40O 180@56 360@74S 360@100
-  all 9,16: sy .86@20G 1.01@38O .95@56 1@74S
+  all 12,21.333: sy .86@20G 1.01@38O .95@56 1@74S
 music-note 980 can=0 dau=1 co=2 | Nốt nhạc nảy lên, lá cờ phất cuộn xuống theo đà
-  root 6,16.2: ty .2@14G -1.2@30O 0@46F; r -6@14G 9@30O -3@48F 0@66S; sy .88@14G 1.02@28O 1@46 .9@53O 1@72G; s .94@14 .94@52 1@74
-  co 8.8,5: r 0@14 14@30O -16@48S 8@64S -3@78S 0@90S; sx .9@14 .8@30O 1.05@48S 1@66S
+  root 8,21.6: ty .267@14G -1.6@30O 0@46F; r -6@14G 9@30O -3@48F 0@66S; sy .88@14G 1.02@28O 1@46 .9@53O 1@72G; s .94@14 .94@52 1@74
+  co 11.733,6.667: r 0@14 14@30O -16@48S 8@64S -3@78S 0@90S; sx .9@14 .8@30O 1.05@48S 1@66S
 music-note-2 1060 co=0 dau=1 | Nốt nhạc xoay lật quanh thân như vũ công rồi chốt tư thế
-  root 9.8,16: r 6@14G -5@60S 0@78S; s .95@12G .95@60 1@80G
-  co 9.8,7.5: sx 1.05@14G -.9@34S 1.08@56S .96@68S 1@80S
-  dau c: tx 0@14 5@34S 0@56S; sx 1.06@14G .8@34S 1.05@56S 1@74S
-  all 9.8,9: flip 14 58
+  root 13.067,21.333: r 6@14G -5@60S 0@78S; s .95@12G .95@60 1@80G
+  co 13.067,10: sx 1.05@14G -.9@34S 1.08@56S .96@68S 1@80S
+  dau c: tx 0@14 6.667@34S 0@56S; sx 1.06@14G .8@34S 1.05@56S 1@74S
+  all 13.067,12: flip 14 58
 music-note-2-plus 1040 doc=0 ngang=1 co=2 dau=3 | Dấu cộng xoay phập vào chỗ, nốt nhạc giật mình ngả ra rồi nhún
-  doc 4.8,4.8: r -80@16G 0@42P; s .4@16G 1.2@42O 1@60S
-  ngang 4.8,4.8: r -80@16G 0@42P; s .4@16G 1.2@42O 1@60S
-  co 9.5,16.2: r 0@34 10@46O -4@62S 1.5@76S 0@88S
-  dau 9.5,16.2: r 0@34 10@46O -4@62S 1.5@76S 0@88S; s 1@36 .9@46O 1.05@62S 1@78S
+  doc 6.4,6.4: r -80@16G 0@42P; s .4@16G 1.2@42O 1@60S
+  ngang 6.4,6.4: r -80@16G 0@42P; s .4@16G 1.2@42O 1@60S
+  co 12.667,21.6: r 0@34 10@46O -4@62S 1.5@76S 0@88S
+  dau 12.667,21.6: r 0@34 10@46O -4@62S 1.5@76S 0@88S; s 1@36 .9@46O 1.05@62S 1@78S
 music-note-2-sparkle 1100 co=0 dau=1 saot=2 saop=3 cham=4 | Nốt nhạc gõ nhịp xuống, sao nhỏ sao lớn văng ra đối diện nhau
-  root 9,16.2: sy .84@16G 1.02@30O .97@44S 1@58S; sx 1.04@16G .98@30O 1@44S
-  co dau>9.8,13: r 9@16G -12@34O 7@52S -3@68S 0@84S
-  dau c: ty .2@16G -.5@30O 0@46F
-  saot c: s .1@16F 1.15@38O 1@58S; tx 3@16 0@38O; r -90@16 10@40O 0@58S
-  saop c: s .1@22F 1.12@46O 1@66S; tx -2.4@22 0@46O; r 90@22 -10@48O 0@66S
-  cham c: s 0@18F 0@28 1.5@50O 1@70S; ty 2@28 0@50O
+  root 12,21.6: sy .84@16G 1.02@30O .97@44S 1@58S; sx 1.04@16G .98@30O 1@44S
+  co dau>13.067,17.333: r 9@16G -12@34O 7@52S -3@68S 0@84S
+  dau c: ty .267@16G -.667@30O 0@46F
+  saot c: s .1@16F 1.15@38O 1@58S; tx 4@16 0@38O; r -90@16 10@40O 0@58S
+  saop c: s .1@22F 1.12@46O 1@66S; tx -3.2@22 0@46O; r 90@22 -10@48O 0@66S
+  cham c: s 0@18F 0@28 1.5@50O 1@70S; ty 2.667@28 0@50O
 music-note-slash 1000 tren=0 cung=1 dau=2 gach=3 | Nốt nhạc bị chém làm đôi, thân trên trượt khỏi đầu nốt rồi ghép lại
   gach c: undraw 14 38
-  tren c: tx 0@30 .9@42O .8@52 0@74G; ty 0@30 -.5@42O -.4@52 0@74G; r 0@30 8@42O 0@74G
-  dau c: tx 0@32 -.7@44O -.6@54 0@76G; r 0@32 -12@44O 0@76G
-  cung c: tx 0@32 .4@44O .3@54 0@76G; ty 0@32 .5@44O .4@54 0@76G
+  tren c: tx 0@30 1.2@42O 1.067@52 0@74G; ty 0@30 -.667@42O -.533@52 0@74G; r 0@30 8@42O 0@74G
+  dau c: tx 0@32 -.933@44O -.8@54 0@76G; r 0@32 -12@44O 0@76G
+  cung c: tx 0@32 .533@44O .4@54 0@76G; ty 0@32 .667@44O .533@54 0@76G
 music-note-sparkle 1060 co=0 can=1 dau=2 saot=3 saop=4 cham=5 | Nốt nhạc xoay tại chỗ như đũa phép, sao lần lượt bừng quanh nó
-  root 9,9: s .92@14G .92@62 1@82G
-  can 6.2,13.5: r -9@16G 13@36O -6@54S 2@70S 0@84S
+  root 12,12: s .92@14G .92@62 1@82G
+  can 8.267,18: r -9@16G 13@36O -6@54S 2@70S 0@84S
   co can>c: theo
   dau can>c: s .85@16G 1.12@36O 1@56S
   cham c: s 1@10 0@20F 0@30 1.7@44O 1@62S
   saot c: s 1@10 0@22F 0@38 1.2@54O 1@72S; r 45@38 0@54O
   saop c: s 1@10 0@24F 0@46 1.15@64O 1@82S; r 45@46 0@64O
 music-playlist 1080 vong=0 dongb=1 donga=2 dau=3 co=4 | Nốt nhạc gõ hai nhịp trong đĩa, mỗi nhịp thả ra một dòng danh sách
-  dau 7.8,11.8: r -12@14G 14@28F 0@40S 10@52F 0@70S; ty -.6@14G .3@28F -.4@40S .3@52F 0@70S
-  co dau>8.8,10.3: r 0@14 -14@32O 6@46S -8@58O 0@76S
+  dau 10.4,15.733: r -12@14G 14@28F 0@40S 10@52F 0@70S; ty -.8@14G .4@28F -.533@40S .4@52F 0@70S
+  co dau>11.733,13.733: r 0@14 -14@32O 6@46S -8@58O 0@76S
   donga l: sx .15@20F .15@28 1.12@44O 1@62S
   dongb l: sx .15@20F .15@52 1.12@68O 1@86S
-  vong 9,9: s 1@28 .97@34O 1@46S 1@52 .97@58O 1@74S
+  vong 12,12: s 1@28 .97@34O 1@46S 1@52 .97@58O 1@74S
   @fill vong=0 dongb=1 donga=2 not=3
-  not 7.8,11.8: r -12@14G 14@28F 0@40S 10@52F 0@70S; ty -.6@14G .3@28F -.4@40S .3@52F 0@70S
+  not 10.4,15.733: r -12@14G 14@28F 0@40S 10@52F 0@70S; ty -.8@14G .4@28F -.533@40S .4@52F 0@70S
 music-playlist-2 1040 co=0 dau=1 donga=2 dongb=3 | Hai dòng trượt dài ra bên trái chạm nốt nhạc, nốt ngả ra sau
   donga l: sx .3@18F 1.22@40O 1@60S
   dongb l: sx .3@24F 1.35@48O 1@68S
-  dau 11.8,16.3: r -4@18G 9@46O -5@62S 2@76S 0@88S
-  co 11.8,16.3: r -4@18G 9@46O -5@62S 2@76S 0@88S; k 0@30 -6@50O 4@66S 0@84S
+  dau 15.733,21.733: r -4@18G 9@46O -5@62S 2@76S 0@88S
+  co 15.733,21.733: r -4@18G 9@46O -5@62S 2@76S 0@88S; k 0@30 -6@50O 4@66S 0@84S
 music-plus 1080 cana=0 canb=1 co=2 traia=3 traib=4 doc=5 ngang=6 | Dấu cộng rơi xuống dầm nốt nhạc, cả cụm nốt bập bênh nhún theo
-  doc c: ty -.4@16G 1.4@34F 1@44 0@62S; s .8@16G 1.15@34F 1@52S; r 0@16 90@46O 90@100
-  ngang c: ty -.4@16G 1.4@34F 1@44 0@62S; s .8@16G 1.15@34F 1@52S; r 0@16 90@46O 90@100
-  cana 14.8,14.3: r 0@34 -8@44O 4@60S -1@74S 0@86S
-  canb 14.8,14.3: r 0@34 -8@44O 4@60S -1@74S 0@86S
-  co 14.8,14.3: r 0@34 -8@44O 4@60S -1@74S 0@86S
-  traia 14.8,14.3: r 0@34 -8@44O 4@60S -1@74S 0@86S
+  doc c: ty -.533@16G 1.867@34F 1.333@44 0@62S; s .8@16G 1.15@34F 1@52S; r 0@16 90@46O 90@100
+  ngang c: ty -.533@16G 1.867@34F 1.333@44 0@62S; s .8@16G 1.15@34F 1@52S; r 0@16 90@46O 90@100
+  cana 19.733,19.067: r 0@34 -8@44O 4@60S -1@74S 0@86S
+  canb 19.733,19.067: r 0@34 -8@44O 4@60S -1@74S 0@86S
+  co 19.733,19.067: r 0@34 -8@44O 4@60S -1@74S 0@86S
+  traia 19.733,19.067: r 0@34 -8@44O 4@60S -1@74S 0@86S
   traib c: s 1@34 .85@44O 1.08@60S 1@76S
   @fill not=0 doc=1
   @fill-duo not=1 doc=0
-  not 14.8,14.3: r 0@34 -8@44O 4@60S -1@74S 0@86S
+  not 19.733,19.067: r 0@34 -8@44O 4@60S -1@74S 0@86S
 podcast 1080 loi=0 songt=1 songn=2 than=3 | Người dẫn cất tiếng, sóng lan từ trong ra ngoài từng vòng
   loi c: s .6@14G 1.12@28O .85@44S 1.1@58O 1@76S
-  songt 9,8.5: s 1@14 .78@24F 1.08@42O .97@58S 1@74S
-  songn 9,8.5: s 1@20 .84@34F 1.02@54O .98@70S 1@86S
+  songt 12,11.333: s 1@14 .78@24F 1.08@42O .97@58S 1@74S
+  songn 12,11.333: s 1@20 .84@34F 1.02@54O .98@70S 1@86S
   than t: sy .8@14G 1.06@28O .92@44S 1.03@58O 1@74S
 radio 1060 loi=0 tt=1 tn=2 pt=3 pn=4 | Lõi phát tín hiệu, sóng hai bên bung ra xa dần theo hai lớp
   loi c: s .4@14F 1.15@28O .8@44S 1.08@58S 1@74S
-  tt 9,9: tx 1.2@18F -.5@36O 0@54S; sy .4@18F 1.08@36O 1@54S
-  pt 9,9: tx -1.2@18F .5@36O 0@54S; sy .4@18F 1.08@36O 1@54S
-  tn 9,9: tx 0@14 1.7@28F -.2@50O 0@68S; sy 1@14 .6@28F 1.05@50O 1@68S
-  pn 9,9: tx 0@14 -1.7@28F .2@50O 0@68S; sy 1@14 .6@28F 1.05@50O 1@68S
+  tt 12,12: tx 1.6@18F -.667@36O 0@54S; sy .4@18F 1.08@36O 1@54S
+  pt 12,12: tx -1.6@18F .667@36O 0@54S; sy .4@18F 1.08@36O 1@54S
+  tn 12,12: tx 0@14 2.267@28F -.267@50O 0@68S; sy 1@14 .6@28F 1.05@50O 1@68S
+  pn 12,12: tx 0@14 -2.267@28F .267@50O 0@68S; sy 1@14 .6@28F 1.05@50O 1@68S
 radio-off 1060 loi=0 tt=1 tn=2 pt=3 pn=4 gach=5 | Vạch gạch chéo xuống, sóng hai bên xẹp dí về lõi rồi trở ra yếu ớt
   gach c: undraw 14 40
-  tt 9,9: tx 0@32 1.6@46O 1.4@58 0@80G; sy 1@32 .5@46O .55@58 1@80G
-  pt 9,9: tx 0@32 -1.6@46O -1.4@58 0@80G; sy 1@32 .5@46O .55@58 1@80G
-  tn 9,9: tx 0@34 2.4@50O 2.2@62 0@86G; sy 1@34 .5@50O .55@62 1@86G
-  pn 9,9: tx 0@34 -2.4@50O -2.2@62 0@86G; sy 1@34 .5@50O .55@62 1@86G
+  tt 12,12: tx 0@32 2.133@46O 1.867@58 0@80G; sy 1@32 .5@46O .55@58 1@80G
+  pt 12,12: tx 0@32 -2.133@46O -1.867@58 0@80G; sy 1@32 .5@46O .55@58 1@80G
+  tn 12,12: tx 0@34 3.2@50O 2.933@62 0@86G; sy 1@34 .5@50O .55@62 1@86G
+  pn 12,12: tx 0@34 -3.2@50O -2.933@62 0@86G; sy 1@34 .5@50O .55@62 1@86G
   loi c: s 1@30 .5@44O .6@58 1@78G
 select-speaker 1040 loi=0 trong=1 ngoai=2 mui=3 | Mũi tên chọn đẩy lên, vòm sóng bị thúc cong vồng lần lượt
-  mui b: ty .3@14G -1.2@32F -.9@44 0@66G; sy .78@14G 1.12@32F .97@48S 1@66S
-  loi 9,9.5: ty 0@30 -.9@38O 0@58S; s 1@30 1.15@38O 1@58S
-  trong 9,10: s 1@34 1.1@44O .97@60S 1@76S
-  ngoai 9,10: s .97@16 .94@34 1.03@50O .99@66S 1@82S
+  mui b: ty .4@14G -1.6@32F -1.2@44 0@66G; sy .78@14G 1.12@32F .97@48S 1@66S
+  loi 12,12.667: ty 0@30 -1.2@38O 0@58S; s 1@30 1.15@38O 1@58S
+  trong 12,13.333: s 1@34 1.1@44O .97@60S 1@76S
+  ngoai 12,13.333: s .97@16 .94@34 1.03@50O .99@66S 1@82S
 speaker 1040 thung=0 loa=1 tweeter=2 | Màng loa trầm phập phồng mạnh, tép loa rung nhanh, thùng nảy khỏi sàn
   loa c: s .55@12G 1.32@26F .75@40S 1.25@54F .92@70S 1@84S
   tweeter c: s 1.5@10O .7@20S 1.5@30O .7@40S 1.4@50O .8@62S 1@74S
-  thung b: ty 0@22 -.5@31O 0@40F 0@50 -.4@58O 0@67F; sy .93@12G 1.02@28O .94@42F 1.02@56O .97@69F 1@84S; sx 1.04@12G .99@28O 1.03@42F .99@56O 1@72S
+  thung b: ty 0@22 -.667@31O 0@40F 0@50 -.533@58O 0@67F; sy .93@12G 1.02@28O .94@42F 1.02@56O .97@69F 1@84S; sx 1.04@12G .99@28O 1.03@42F .99@56O 1@72S
   all b: sy .86@12G 1.02@27O .9@41F 1.02@55O .96@70F 1@84S; sx 1.06@12G .98@27O 1.05@41F .98@55O 1@72S
 volume 960 loa=0 | Miệng loa phập phồng hai tiếng, tiếng đầu nén sâu rồi phụt ra
-  loa 3.5,9: sx .8@16G 1.08@32F .9@46S 1.04@58F 1@76S; sy 1.03@16G .97@32F 1.02@46S .99@58F 1@76S
+  loa 4.667,12: sx .8@16G 1.08@32F .9@46S 1.04@58F 1@76S; sy 1.03@16G .97@32F 1.02@46S .99@58F 1@76S
 volume-disabled 1040 loa=0 vong=1 gach=2 | Biển cấm quay tới đóng dấu cạnh loa, loa co mình câm nín
   vong c: s .4@18G 1.15@36F .95@50O 1@66S
   gach vong>c: r -90@18G 14@40F -5@54S 0@70S
-  loa 1,9: sx 1@30 .86@42O .88@54 1@76G; sy 1@30 .92@42O .94@54 1@76G
+  loa 1.333,12: sx 1@30 .86@42O .88@54 1@76G; sy 1@30 .92@42O .94@54 1@76G
   @fill-duo loa=1 vong=0
 volume-down 1000 loa=0 song=1 | Tiếng nhỏ dần: loa rụt lại, vòng sóng teo sát miệng loa
-  song 13,9: s 1.12@14O .35@40G .4@54 1.06@72O 1@86S; tx .1@14 -1.2@40G -1@54 0@72O
-  loa 2.3,9: sx 1.02@14O .82@40G .85@54 1@74G; sy 1.02@14O .92@40G .94@54 1@74G
+  song 17.333,12: s 1.12@14O .35@40G .4@54 1.06@72O 1@86S; tx .133@14 -1.6@40G -1.333@54 0@72O
+  loa 3.067,12: sx 1.02@14O .82@40G .85@54 1@74G; sy 1.02@14O .92@40G .94@54 1@74G
 volume-minus 940 loa=0 tru=1 | Dấu trừ rút ngắn rồi bật dài hẩy vào loa, loa lùi lại nhỏ tiếng
   tru r: sx .3@20G 1.12@38F .95@52S 1@68S
-  loa 1,9: sx 1@36 .84@45O 1.02@62G 1@78S; sy 1.02@20 1@36 .95@45O 1@64G
+  loa 1.333,12: sx 1@36 .84@45O 1.02@62G 1@78S; sy 1.02@20 1@36 .95@45O 1@64G
 volume-off 1020 loa=0 goc=1 gach=2 | Vạch chém qua loa, hai mảnh loa giật tách rồi im lìm khép lại
   gach c: undraw 12 34
-  loa 3,9: tx 0@28 -.6@40O -.5@54 0@76G; ty 0@28 -.5@40O -.4@54 0@76G; r 0@28 -6@40O -5@54 0@76G
-  goc c: tx 0@30 .7@42O .6@54 0@76G; ty 0@30 .6@42O .5@54 0@76G; r 0@30 8@42O 6@54 0@76G
+  loa 4,12: tx 0@28 -.8@40O -.667@54 0@76G; ty 0@28 -.667@40O -.533@54 0@76G; r 0@28 -6@40O -5@54 0@76G
+  goc c: tx 0@30 .933@42O .8@54 0@76G; ty 0@30 .8@42O .667@54 0@76G; r 0@30 8@42O 6@54 0@76G
 volume-plus 980 loa=0 doc=1 ngang=2 | Dấu cộng xoay nở ra, loa hít căng rồi phát to hơn
-  doc 14.75,9: r -35@18G 90@42P 90@100; s .5@18G 1@42O
-  ngang 14.75,9: r -35@18G 90@42P 90@100; s .5@18G 1@42O
-  loa 0,9: sx .86@20G 1.05@44F .97@58S 1@74S; sy .92@20G 1.03@44F .99@58S 1@74S
+  doc 19.667,12: r -35@18G 90@42P 90@100; s .5@18G 1@42O
+  ngang 19.667,12: r -35@18G 90@42P 90@100; s .5@18G 1@42O
+  loa 0,12: sx .86@20G 1.05@44F .97@58S 1@74S; sy .92@20G 1.03@44F .99@58S 1@74S
 volume-up 1040 loa=0 trong=1 ngoai=2 | Vặn to: loa nén lại phụt ra, hai vòng sóng nở lần lượt
-  loa 1,9: sx .82@16G 1.03@30F .95@44S 1@60S
-  trong 12,9: s .2@18F 1.15@36O .95@52S 1@68S; tx -.8@18 0@36O
-  ngoai 12,9: s .3@24F .3@28 1.03@48O .97@64S 1@80S; tx -1@28 0@48O
+  loa 1.333,12: sx .82@16G 1.03@30F .95@44S 1@60S
+  trong 16,12: s .2@18F 1.15@36O .95@52S 1@68S; tx -1.067@18 0@36O
+  ngoai 16,12: s .3@24F .3@28 1.03@48O .97@64S 1@80S; tx -1.333@28 0@48O
 volume-xmark 1000 xa=0 loa=1 xb=2 | Hai nhát chéo quật xuống lần lượt, loa lắc đầu im tiếng
   xa c: draw 12 30
   xb c: draw 20 44
-  loa 2,9: r 0@26 -6@34O 6@46S -4@58S 2@70S 0@82S; sx 1@26 .92@36O .92@58 1@78G
+  loa 2.667,12: r 0@26 -6@34O 6@46S -4@58S 2@70S 0@82S; sx 1@26 .92@36O .92@58 1@78G
   @fill x=0 loa=1
   @fill-duo loa=0 x=1
   x c: s .2@18F 1.25@38O 1@58S; r -45@18 8@38O 0@58S

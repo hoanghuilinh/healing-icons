@@ -1,9 +1,9 @@
 circle-number-one 1000 so=0 vong=1 | Số 1 bật nhảy cao ăn mừng, đáp xuống làm vòng tròn rung dội
-  so 9,12.3: ty .7@16G -2.2@34O 0@50F; sy .72@16G 1.08@30O 1@50 .82@56O 1@72G; r 0@16 -9@34O 0@50F
+  so 12,16.4: ty .933@16G -2.933@34O 0@50F; sy .72@16G 1.08@30O 1@50 .82@56O 1@72G; r 0@16 -9@34O 0@50F
   vong c: s 1@50 .94@57O 1.01@72S 1@86S
   all c: s .9@16G 1.01@34O 1@50 .93@57O 1@74S; r 0@16 -8@34O 0@50F
 dot-formation 1100 tam=0 v*=1,6,5,4,3,2 | Sáu vòng nhỏ hút vào tâm, xoay một nấc rồi toả ra đội hình mới
-  v 9,9: s .55@26G .55@40 1.03@60O 1@78S; r 0@10 60@60G 60@76 0@77L; step 1
+  v 12,12: s .55@26G .55@40 1.03@60O 1@78S; r 0@10 60@60G 60@76 0@77L; step 1
   tam c: s 1@14 1.5@32G 1.5@42 .8@60F 1@80S
 hexagon-sparkle 1040 sao=0 khung=1 | Lục giác xoay một cạnh như siết ốc, tia sáng loé lên khi khớp
   khung c: r -10@16G 66@44G 60@60S; s .92@16G .94@44 1@62S
@@ -19,11 +19,11 @@ peace 1080 doc=0 trai=1 phai=2 vong=3 | Nét hoà bình vẽ từ trên xuống 
   @fill-duo vong=0 net=1
   net c: r -40@24G 12@54O -4@70S 0@84S
 picnic-table 1020 chant=0 chanp=1 ghe=2 mat=3 | Bàn dã ngoại bị đặt phịch xuống, chân doãng ra, mặt bàn oằn rồi bật
-  root 9,15: ty .1@10 -1.3@26O 0@40F; r 0@10 -5@26O 0@40F
-  mat c: ty 0@40 1.4@47O -.3@62G 0@78S; sx 1@40 1.06@47O 1@64S
-  ghe c: ty 0@40 .8@47O -.2@62G 0@78S
-  chant 5.5,3.8: r 0@40 7@47O -2@62G 0@78S; sy 1@40 .92@47O 1@62G
-  chanp 12.5,3.8: r 0@40 -7@47O 2@62G 0@78S; sy 1@40 .92@47O 1@62G
+  root 12,20: ty .133@10 -1.733@26O 0@40F; r 0@10 -5@26O 0@40F
+  mat c: ty 0@40 1.867@47O -.4@62G 0@78S; sx 1@40 1.06@47O 1@64S
+  ghe c: ty 0@40 1.067@47O -.267@62G 0@78S
+  chant 7.333,5.067: r 0@40 7@47O -2@62G 0@78S; sy 1@40 .92@47O 1@62G
+  chanp 16.667,5.067: r 0@40 -7@47O 2@62G 0@78S; sy 1@40 .92@47O 1@62G
 priority-high-2 960 cao=0 vua=1 thap=2 | Ưu tiên cao: ba cột dựng vọt nối nhau, cột cao nhất rung chuông gấp gáp
   thap b: sy .3@14F 1.15@28O 1@42S
   vua b: sy .3@20F 1.08@36O 1@50S

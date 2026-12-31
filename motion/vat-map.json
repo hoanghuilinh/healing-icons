@@ -382,7 +382,7 @@
 "bookmarks":{"outline":["front","back"],"outline-duo":["front","front","back"],"fill":["front","back"],"fill-duo":["front","back"]},
 "books":{"outline":["top","top","low","low","low","mid","mid","mark"],"outline-duo":["mid","top","top","low","low","low","mid","mid","mark"],"fill":["top","low","mid","mark"],"fill-duo":["low","top","mark","mid"]},
 "books-2":{"outline":["red","blue","lean","lean","red","blue","shelf"],"outline-duo":["red","blue","lean","red","blue","lean","lean","red","blue","shelf"],"fill":["all","all"],"fill-duo":["red","lean","blue","lean","blue","shelf","red"]},
-"boolean-exclude":{"outline":["shape","cuts","cuts"],"outline-duo":["shape","shape","cuts","cuts"],"fill":["shape","cuts"],"fill-duo":["cuts","shape","shape"]},
+"boolean-exclude":{"outline":["shape","cuts","cuts"],"outline-duo":["shape","shape","cuts","cuts"],"fill":["shape","cuts"],"fill-duo":["cuts","shape"]},
 "boolean-flatten":{"outline":["back","front","line"],"outline-duo":["line","back","front","line"],"fill":["line","line"],"fill-duo":["back","front","front","line"]},
 "boolean-intersect":{"outline":["dash","dash","dash","dash","dash","dash","core"],"outline-duo":["core","core","dash","dash","dash","dash","dash","dash"],"fill":["dash","core"],"fill-duo":["dash","dash","dash","dash","core"]},
 "boolean-subtract":{"outline":["solid","ghost","ghost"],"outline-duo":["solid","solid","ghost","ghost"],"fill":["solid","ghost"],"fill-duo":["ghost","ghost","solid"]},

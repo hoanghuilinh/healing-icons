@@ -1,5 +1,7 @@
 # motion/
 
+Mọi số đo (tx, ty, gốc `vb`) theo khung 24 x 24 từ 31/12/2026. Các bộ sinh cũ ở `scripts/motion-springs/gen.py`, `scripts/motion-ref-v1/` viết số theo khung 18 và tự nhân 4/3 lúc ghi (`scripts/lib/frame24.py`).
+
 Dành cho Đợt 2 (animation). Mỗi icon một file `<tên icon>.json` theo kiểu `MotionSpec` trong
 `src/lib/motion-types.ts`. Quyết định duyệt lưu ở `decisions.json` (gốc repo); chỉ icon có
 trạng thái `approved` mới được đưa lên website chính.

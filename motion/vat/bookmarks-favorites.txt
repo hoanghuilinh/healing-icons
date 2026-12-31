@@ -2,8 +2,8 @@ bookmark 960 mark=0 | Dải đánh dấu rút ngắn lên rồi thả tuột xu�
   mark t: sy .66@24G .68@34 1.05@50F .95@66O 1@82S; sx 1.05@24G 1.05@34 .97@50F 1.01@66O 1@82S
 bookmark-check 980 mark=0 tick=1 | Dấu tích vạch một phát, dải đánh dấu giậm xuống như được chốt
   tick c: draw 16 44; s 1@40 1.2@50O 1@68S
-  mark b: ty .2@14 -.6@28O .2@42F 0@58; sy .96@14G 1.02@28O .93@48F 1.01@64O 1@80S
-  all b: ty .2@14 -.8@28O 0@42F; sy .94@14G 1.03@28O 1@42 .86@49O 1.02@66S 1@82S; sx 1@42 1.05@49O 1@68S
+  mark b: ty .267@14 -.8@28O .267@42F 0@58; sy .96@14G 1.02@28O .93@48F 1.01@64O 1@80S
+  all b: ty .267@14 -1.067@28O 0@42F; sy .94@14G 1.03@28O 1@42 .86@49O 1.02@66S 1@82S; sx 1@42 1.05@49O 1@68S
 bookmark-list 1080 mark=2 rows*=0,1,3 | Dải đánh dấu kẹp vào mép, danh sách tuôn ra từng dòng
   mark t: sy .7@20G 1.04@40F .97@54O 1@70S
   rows l: sx 1@6 .1@20F .1@30 1.12@54O 1@70S; step 8
@@ -12,27 +12,27 @@ bookmark-minus 960 mark=0 bar=1 | Dấu trừ bóp lại, dải đánh dấu co 
   mark t: sy 1.02@16G .82@38F .84@48 1.02@66O 1@82S
   all t: sy 1.02@16G .8@38F .82@48 1.02@66O 1@82S; sx .99@16G 1.05@38F 1.04@48 .99@66O 1@82S
 bookmark-minus-2 1000 mark=0 bar=1 | Dấu trừ bị rút khỏi khe mép dải rồi đẩy tọt vào lại
-  bar c: tx -2.4@24G -2.2@34 .5@50F 0@68S; sx 1@24 .8@34 1.1@50F 1@68S
+  bar c: tx -3.2@24G -2.933@34 .667@50F 0@68S; sx 1@24 .8@34 1.1@50F 1@68S
   mark l: sx 1@34 1.03@50O .98@64S 1@80S; k 0@14 2@28 -2@52O 0@70S
 bookmark-plus 1000 mark=0 plus=1,2 | Dấu cộng xoay vào giữa, dải đánh dấu nhảy cẫng lên
   plus c: turn 90 14 46; s .7@14G 1.2@40O 1@60S
-  mark b: hop .9 20 54
-  all b: hop 1.6 16 52
+  mark b: hop 1.2 20 54
+  all b: hop 2.133 16 52
 bookmark-plus-2 1040 mark=1 plus=0,2 | Dấu cộng quay tít như cánh quạt rồi cắm vào mép, dải bật nảy
   plus c: r -16@14G 190@48G 180@64S; s .6@14G .8@30 1.14@52O 1@70S
   mark t: r 0@46 3@54O -1.5@68S 0@82S
 bookmark-slash 1000 left=0 right=1 slash=2 | Dải đánh dấu bị chém đứt chéo, mảnh dưới trượt rơi rồi khớp lại
   slash c: draw 16 42
-  left c: tx 0@32 -.5@46O 0@74G; ty 0@32 -.5@46O 0@74G
-  right c: tx 0@34 .3@50O .3@58 0@76G; ty 0@34 .9@50F .9@58 0@76G; r 0@34 6@50O 0@76G
+  left c: tx 0@32 -.667@46O 0@74G; ty 0@32 -.667@46O 0@74G
+  right c: tx 0@34 .4@50O .4@58 0@76G; ty 0@34 1.2@50F 1.2@58 0@76G; r 0@34 6@50O 0@76G
 bookmarks 1020 front=0 back=1 | Dải phía sau thò ra khỏi dải trước rồi thụt về nằm so le
-  back c: tx -1.8@22G .5@44O -.2@62S 0@78S; ty 1.8@22G -.5@44O .2@62S 0@78S
-  front c: tx .3@22G -.2@44O 0@62S; s .97@22 1.01@44O 1@64S
+  back c: tx -2.4@22G .667@44O -.267@62S 0@78S; ty 2.4@22G -.667@44O .267@62S 0@78S
+  front c: tx .4@22G -.267@44O 0@62S; s .97@22 1.01@44O 1@64S
 favorite-download 1060 tray=0 star=1 | Ngôi sao rơi vào khay, nảy lên một cái rồi nằm yên, khay võng
-  star c: ty -.3@14G 2.2@34F -.8@50O .4@64F 0@80S; r 0@14 -10@34F 8@50O 0@66S
-  tray b: sy 1@32 .78@40O 1.05@56S 1@72S; ty 0@32 .5@40O 0@58S
+  star c: ty -.4@14G 2.933@34F -1.067@50O .533@64F 0@80S; r 0@14 -10@34F 8@50O 0@66S
+  tray b: sy 1@32 .78@40O 1.05@56S 1@72S; ty 0@32 .667@40O 0@58S
 heart 1020 heart=0 | Trái tim đập hai nhịp, nhịp đầu mạnh nhịp sau nhẹ
-  heart 9,10: s .86@12G 1.05@27O .92@42S 1.02@56O .99@72S 1@86S
+  heart 12,13.333: s .86@12G 1.05@27O .92@42S 1.02@56O .99@72S 1@86S
 heart-2 1040 heart=0 | Trái tim mềm bẹp xuống như thạch rồi vươn cao nũng nịu
   heart b: sy .78@20G 1.05@40O .93@57S 1.02@73S 1@88S; sx 1.05@20G .92@40O 1.03@57S .99@73S 1@88S; r 0@20 -5@40 4@57S 0@75S
 heart-2-broken 1060 heart=1 crack=0 | Vết nứt chạy dọc trái tim, tim giật thót rồi run
@@ -40,80 +40,80 @@ heart-2-broken 1060 heart=1 crack=0 | Vết nứt chạy dọc trái tim, tim gi
   heart b: r 0@30 -6@40O 5@52S -3@64S 1@76S 0@88S; s 1@30 .95@42O 1@64S
   all b: r 0@20 -8@32O 7@46S -4@60S 2@74S 0@88S; s 1@20 .92@32O 1@60S
 heart-2-half 1040 left=1 right=0 | Nửa phải gập vào nửa trái như cánh cửa rồi mở ra trọn trái tim
-  right 9,9: sx 1.03@12G .06@32F .06@42 1.06@62O 1@78S; k 0@12 8@32 0@62O
-  left 9,9: sx 1@30 .92@42 1.02@62O 1@78S
-  all 9,9: k 2@14G -6@36O 4@56S 0@76S; sx 1.03@14G .84@36O 1.02@58S 1@78S
+  right 12,12: sx 1.03@12G .06@32F .06@42 1.06@62O 1@78S; k 0@12 8@32 0@62O
+  left 12,12: sx 1@30 .92@42 1.02@62O 1@78S
+  all 12,12: k 2@14G -6@36O 4@56S 0@76S; sx 1.03@14G .84@36O 1.02@58S 1@78S
 heart-2-list 1060 heart=1 rows*=2,0 | Trái tim phồng lên nhả ra từng dòng yêu thích
-  heart 7,9: s .92@16G 1.06@32O .98@50S 1@66S
+  heart 9.333,12: s .92@16G 1.06@32O .98@50S 1@66S
   rows l: sx 1@6 .08@18F .08@28 1.14@50O 1@68S; step 14
 heart-2-lock 1040 heart=1 body=0 loop=2 | Càng khoá bật hé cho tim đập một nhịp rồi sập khoá lại
   loop br: r -4@12G 26@32P 24@46G 0@60F
-  heart 7,9: s .97@16G 1.05@40O .98@62F 1@78S
+  heart 9.333,12: s .97@16G 1.05@40O .98@62F 1@78S
   body b: sy 1@56 .82@65O 1.03@80S 1@93S; sx 1@56 1.05@65O 1@83S
 heart-2-minus 1000 heart=0 bar=1 | Dấu trừ trượt vào hút bớt, trái tim xẹp nhỏ rồi hồi lại
   bar r: sx .4@18F .45@26 1.15@44O 1@62S
-  heart 7,9: s 1@24 .86@44O .88@54 1.02@72O 1@86S
+  heart 9.333,12: s 1@24 .86@44O .88@54 1.02@72O 1@86S
 heart-2-plus 1020 heart=1 plus=0,2 | Dấu cộng xoay một phần tư vòng, trái tim được bơm phồng thêm
   plus c: turn 90 14 48; s .7@16G 1.12@44O 1@64S
-  heart 7,9: s .95@20G .95@36 1.05@54O .99@70S 1@84S
+  heart 9.333,12: s .95@20G .95@36 1.05@54O .99@70S 1@84S
 heart-2-slash 1000 left=0 right=1 slash=2 | Vạch chém kéo xuống, hai nửa trái tim trượt lệch dọc theo vết chém
   slash c: draw 18 42
-  left c: tx 0@30 .8@48O .7@56 0@76G; ty 0@30 -.5@48O -.4@56 0@76G
-  right c: tx 0@30 -.8@48O -.7@56 0@76G; ty 0@30 .8@48O .7@56 0@76G
+  left c: tx 0@30 1.067@48O .933@56 0@76G; ty 0@30 -.667@48O -.533@56 0@76G
+  right c: tx 0@30 -1.067@48O -.933@56 0@76G; ty 0@30 1.067@48O .933@56 0@76G
 heart-2-sparkle 1100 heart=1 tiny*=0,3,2 | Ánh sáng lấp lánh loé lần lượt quanh tim từ nhỏ tới lớn
   tiny c: s 1@4 .05@18F .05@24 1.35@46O 1@64S; step 10
-  heart 7,9: s .95@18G 1.02@46O 1@68S
+  heart 9.333,12: s .95@18G 1.02@46O 1@68S
 heart-2-user 1060 heart=1 head=0 body=2 | Người ló lên từ góc trái tim, vai rướn, tim đập đón
-  head b: ty 1.9@20F 1.9@28 -.9@46O 0@64F
+  head b: ty 2.533@20F 2.533@28 -1.2@46O 0@64F
   body b: sy .4@20F .4@28 1.12@46O .95@64F 1@80S
-  heart 7,9: s 1@34 1.04@50O .98@64S 1@78S
+  heart 9.333,12: s 1@34 1.04@50O .98@64S 1@78S
 heart-broken 1080 heart=1 crack=0 | Trái tim nứt toác, xụi xuống nghiêng sang một bên rồi gượng dậy
   crack c: sx .3@20F 1.7@42O 1.5@56 1@74G; sy .9@20F 1.05@42O 1@74G
   heart b: sy 1.02@20G .9@44O .91@58 1@78G; sx .98@20G 1.05@44O 1.04@58 1@78G; r 0@20 -5@46O -4@58 0@78G
   all b: sy 1.02@20G .88@44O .89@58 1@78G; sx .98@20G 1.05@44O 1.04@58 1@78G; r 0@20 -8@46O -7@58 0@78G
 heart-half 1020 left=1 right=0 | Hai nửa trái tim tách rời nhau rồi ập lại liền một khối
-  left c: tx -1.1@26O -1@38 .3@52F 0@68S; r -6@26O -5@38 0@52F
-  right c: tx 1.1@26O 1@38 -.3@52F 0@68S; r 6@26O 5@38 0@52F
+  left c: tx -1.467@26O -1.333@38 .4@52F 0@68S; r -6@26O -5@38 0@52F
+  right c: tx 1.467@26O 1.333@38 -.4@52F 0@68S; r 6@26O 5@38 0@52F
   all c: sx .88@24G .9@36 1.04@52F .98@66S 1@80S; sy 1.02@24 1@40 .96@54 1@70S
 heart-hand 1060 heart=0 hand=1 | Bàn tay nâng trái tim lên trao đi, tim nảy đập trên ngón
-  hand 16,16: r 3@14G -7@36O -5@50 1@68G 0@84S
-  heart b: ty .4@14G -.4@36O -.3@50 0@68G; s .94@14G 1.05@38O .96@52S 1.02@66O 1@82S; r 0@14 -9@38O 4@58S 0@76S
+  hand 21.333,21.333: r 3@14G -7@36O -5@50 1@68G 0@84S
+  heart b: ty .533@14G -.533@36O -.4@50 0@68G; s .94@14G 1.05@38O .96@52S 1.02@66O 1@82S; r 0@14 -9@38O 4@58S 0@76S
 heart-list 1040 heart=1 rows*=2,0 | Hai dòng chữ lướt ra khỏi mép tim, trái tim nghiêng nhường chỗ
-  rows c: tx -2.2@22G .4@44O 0@64S; sx .7@22G 1.05@44O 1@64S; step 10
-  heart 6,14: r 1@16G -5@44O 1@64S 0@80S
+  rows c: tx -2.933@22G .533@44O 0@64S; sx .7@22G 1.05@44O 1@64S; step 10
+  heart 8,18.667: r 1@16G -5@44O 1@64S 0@80S
 heart-lock 1060 heart=2 body=0 loop=1 | Trái tim cố phồng lên hai lần, ổ khoá ghì lại bật nẩy theo
-  heart 7,9: s .95@12G 1.05@28O .97@42S 1.03@56O 1@74S
-  body b: ty 0@18 -.6@30O 0@42F -.4@56O 0@66F; r 0@18 -5@30 0@42 4@56 0@66
+  heart 9.333,12: s .95@12G 1.05@28O .97@42S 1.03@56O 1@74S
+  body b: ty 0@18 -.8@30O 0@42F -.533@56O 0@66F; r 0@18 -5@30 0@42 4@56 0@66
   loop body>b: sy 1@18 1.2@30O .92@44F 1.1@57O 1@70F
 heart-minus 1000 heart=1 bar=0 | Dấu trừ chặt hai nhát xuống cạnh trái tim, tim co rúm
-  bar c: ty -1.6@16O .5@28F -1@42O .3@54F 0@68S
-  heart 7,9: s 1@26 .94@34O .99@46 .95@58O 1.01@74S 1@86S
+  bar c: ty -2.133@16O .667@28F -1.333@42O .4@54F 0@68S
+  heart 9.333,12: s 1@26 .94@34O .99@46 .95@58O 1.01@74S 1@86S
 heart-plus 1040 heart=2 plus=0,1 | Dấu cộng nảy bật lên từ con số không, tim đập mừng theo
   plus c: s .1@16F .1@24 1.2@42O .92@58S 1@74S; r 0@16 -90@24 0@46O
-  heart 7,9: s .97@16G 1@34 1.05@50O .98@64S 1@78S
+  heart 9.333,12: s .97@16G 1@34 1.05@50O .98@64S 1@78S
 heart-slash 1000 left=0 right=1 slash=2 | Vạch chém ngang tim, hai mảnh bật nghiêng ra hai phía
   slash c: draw 16 40
-  left bl: r 0@30 -8@44O -6@54 0@74G; tx 0@30 -.4@44O 0@74G
-  right tr: r 0@30 -8@44O -6@54 0@74G; tx 0@30 .4@44O 0@74G
+  left bl: r 0@30 -8@44O -6@54 0@74G; tx 0@30 -.533@44O 0@74G
+  right tr: r 0@30 -8@44O -6@54 0@74G; tx 0@30 .533@44O 0@74G
 heart-sparkle 1080 heart=2 tiny=0 dot=1 big=3 | Các ngôi sao xoay toả quanh tim, tim ửng lên theo ánh sáng
   big c: s .4@18F 1.2@42O 1@62S; r 0@14 90@46O
   tiny c: s 1@14 .3@30F 1.4@52O 1@70S; r 0@24 90@56O
   dot c: s 1@26 .1@42F 1.6@62O 1@78S
-  heart 7,9: s .97@18G 1.04@44O .99@62S 1@78S
+  heart 9.333,12: s .97@18G 1.04@44O .99@62S 1@78S
 heart-user 1080 heart=1 head=0 body=2 | Người nghiêng đầu dựa vào trái tim, tim khẽ ngả đón
-  head b: r 0@14 -16@38O -12@54 3@72G 0@86S; tx .3@14G -.7@38O -.5@54 0@74G
+  head b: r 0@14 -16@38O -12@54 3@72G 0@86S; tx .4@14G -.933@38O -.667@54 0@74G
   body b: k -2@14G 7@38O 5@54 0@74G
-  heart 9,16: r 0@20 4@40O 3@54 -1@72G 0@86S
+  heart 12,21.333: r 0@20 4@40O 3@54 -1@72G 0@86S
 hearts 1080 front=1 back=0 | Hai trái tim đập đối đáp, tim trước dứt nhịp tim sau đáp lại
   front c: s .9@12G 1.1@26O .97@40S 1@52S
-  back 12,8: s 1@28 .9@40G 1.1@54O .97@68S 1@82S
+  back 16,10.667: s 1@28 .9@40G 1.1@54O .97@68S 1@82S
 hearts-2 1040 front=1 back=0 | Hai trái tim lùi ra rồi chụm vào nhau như thơm một cái
-  front c: tx -.4@20G .9@40F -.3@54O 0@70S; ty .4@20G -.6@40F .2@54O 0@70S; r -6@20G 7@40F -3@56O 0@74S
-  back c: tx .4@20G -.7@40F .3@54O 0@70S; ty -.3@20G .6@40F -.2@54O 0@70S; r 5@20G -7@40F 3@56O 0@74S
+  front c: tx -.533@20G 1.2@40F -.4@54O 0@70S; ty .533@20G -.8@40F .267@54O 0@70S; r -6@20G 7@40F -3@56O 0@74S
+  back c: tx .533@20G -.933@40F .4@54O 0@70S; ty -.4@20G .8@40F -.267@54O 0@70S; r 5@20G -7@40F 3@56O 0@74S
 label 1080 card=0 hole=1 | Nhãn treo trên sợi chỉ đu đưa quanh lỗ xỏ
-  card 9,6.6: r 8@14G -17@34S 11@53S -6@71S 2@86S
+  card 12,8.8: r 8@14G -17@34S 11@53S -6@71S 2@86S
   hole c: s 1@24 1.2@36 1@52
-  all 9,6.6: r 8@14G -17@34S 11@53S -6@71S 2@86S
+  all 12,8.8: r 8@14G -17@34S 11@53S -6@71S 2@86S
 label-2 1060 card=0 row=1 hole=2 | Nhãn lật một vòng trưng mặt sau rồi dòng giá hiện ra
   card c: flip 12 58
   hole card>c: theo
@@ -122,34 +122,34 @@ label-2 1060 card=0 row=1 hole=2 | Nhãn lật một vòng trưng mặt sau rồ
 label-3 960 tab=0 | Nhãn mũi tên co lại lấy đà rồi thúc nhọn sang phải
   tab l: sx .78@24G .8@32 1.05@46F .97@60O 1@78S; sy 1.04@24G 1.04@32 .92@46F 1.02@60O 1@78S
 label-3-check 1000 tab=0 badge=1 | Dấu tích lăn tới đóng cộp vào góc, nhãn chồm mũi về trước
-  badge c: tx 2.2@20G 2.2@28 -.2@46F 0@62S; r 60@20G 60@28 0@48F; s .7@20G .7@28 1.06@48F 1@66S
+  badge c: tx 2.933@20G 2.933@28 -.267@46F 0@62S; r 60@20G 60@28 0@48F; s .7@20G .7@28 1.06@48F 1@66S
   tab r: sx 1@42 .93@52O 1.01@68S 1@82S; r 0@42 3@52O 0@70S
 label-3-minus 980 tab=0 bar=1 | Dấu trừ kéo dài ra lấn vào nhãn rồi co về, nhãn né tới
   bar l: sx .5@18G 1.6@38O 1.5@48 .95@64G 1@80S
   tab r: sx 1@18 .86@40O .88@50 1.02@66G 1@82S
 label-3-plus 1020 tab=0 plus=1,2 | Dấu cộng lộn hai vòng nhỏ rồi dừng, nhãn giật nhẹ mũi
   plus c: turn 180 12 52; s 1.1@12G .8@32 1.08@52O 1@70S
-  tab c: tx 0@44 .6@54O -.2@68S 0@82S
+  tab c: tx 0@44 .8@54O -.267@68S 0@82S
 label-3-slash 1000 left=1 right=0 slash=2 | Vạch chém cắt rời đầu nhọn khỏi nhãn rồi hai mảnh nối lại
   slash c: draw 18 44
-  left c: tx 0@32 -.7@46O -.5@56 0@74G; r 0@32 -4@46O 0@74G
-  right c: tx 0@34 .5@48O .4@56 0@76G; ty 0@34 .9@48O .7@56 0@76G; r 0@34 7@48O 0@76G
+  left c: tx 0@32 -.933@46O -.667@56 0@74G; r 0@32 -4@46O 0@74G
+  right c: tx 0@34 .667@48O .533@56 0@76G; ty 0@34 1.2@48O .933@56 0@76G; r 0@34 7@48O 0@76G
 label-info 1060 card=1 hole=0 info=2 | Nút thông tin lắc lư nhấp nhô mời bấm, nhãn ngả theo
-  info b: ty .3@12G -1.4@28O .2@42F 0@56; r 0@12 -14@28O 12@44S -6@60S 0@76S
-  card 7,6: r 0@36 4@46O -2@62S 0@78S
+  info b: ty .4@12G -1.867@28O .267@42F 0@56; r 0@12 -14@28O 12@44S -6@60S 0@76S
+  card 9.333,8: r 0@36 4@46O -2@62S 0@78S
   hole card>c: theo
 label-minus 1020 card=1 hole=0 bar=2 | Dấu trừ giật lùi sang phải kéo nhãn nghiêng rồi buông ra
-  bar c: tx -1.2@14G .5@34O .5@46 -.5@60F 0@76S; sx .85@14G 1.1@34O 1.1@46 .9@60F 1@76S
-  card 7,6: r 2@14G -7@36O -6@46 3@62F -1@76S 0@90S
+  bar c: tx -1.6@14G .667@34O .667@46 -.667@60F 0@76S; sx .85@14G 1.1@34O 1.1@46 .9@60F 1@76S
+  card 9.333,8: r 2@14G -7@36O -6@46 3@62F -1@76S 0@90S
   hole card>c: theo
 label-plus 1040 card=2 hole=0 plus=1,3 | Dấu cộng xoay cắm vào mép, nhãn bị huých đu một nhịp
   plus c: turn 90 14 46; s .75@14G 1.12@42O 1@62S
-  card 7,6: r 0@40 6@52O -3@68S 1@82S
+  card 9.333,8: r 0@40 6@52O -3@68S 1@82S
   hole card>c: theo
 list-favs 1060 a=0 b=1 ra=2 rb=3 | Từng ngôi sao nhảy xoay một cánh, dòng chữ trượt ra theo
-  a 4.5,4.96: r -10@12G 72@42G; s .8@12G 1.15@34O 1@52S
+  a 6,6.613: r -10@12G 72@42G; s .8@12G 1.15@34O 1@52S
   ra l: sx 1@8 .3@22G 1.08@42O 1@58S
-  b 4.5,12.46: r 0@14 -10@28G 72@58G; s 1@14 .8@28G 1.15@50O 1@68S
+  b 6,16.613: r 0@14 -10@28G 72@58G; s 1@14 .8@28G 1.15@50O 1@68S
   rb l: sx 1@24 .3@38G 1.08@58O 1@74S
 list-favs-2 1100 stars*=4,3,5 rows*=1,0,2 | Ba ngôi sao bật sáng từ trên xuống, kéo theo ba dòng chữ
   stars c: s 1@4 .1@16F .1@22 1.3@42O 1@58S; step 11
@@ -158,11 +158,11 @@ list-favs-3 1080 hearts*=2,3 rows*=0,1 | Hai trái tim đập nối nhịp, dòn
   hearts c: s .86@12G 1.18@28O .95@42S 1.08@56O 1@74S; step 14
   rows l: sx 1@18 1.1@32O .96@46S 1.04@60O 1@76S; step 14
 list-favs-4 1080 hearts*=0,1,2 rows*=4,3,5 | Ba trái tim lần lượt nảy lên khỏi hàng rồi đáp xuống
-  hearts b: ty .3@12G -1.1@30O 0@46F; sy .82@12G 1.08@26O 1@46 .84@53O 1@72G; sx 1.1@12G .95@26O 1@46 1.08@53O 1@72G; step 12
+  hearts b: ty .4@12G -1.467@30O 0@46F; sy .82@12G 1.08@26O 1@46 .84@53O 1@72G; sx 1.1@12G .95@26O 1@46 1.08@53O 1@72G; step 12
   rows l: sx 1@44 .9@54O 1.02@68S 1@82S; step 12
 roadmap 1020 front=0 back=1 | Hai tấm biển chỉ đường kéo về hai hướng rồi khớp lại
-  front c: tx .5@18G -.9@40F -.7@52O 0@74G
-  back c: tx -1.2@18G .8@40F .6@52O 0@74G; ty -.8@18G .4@40F .3@52O 0@74G
+  front c: tx .667@18G -1.2@40F -.933@52O 0@74G
+  back c: tx -1.6@18G 1.067@40F .8@52O 0@74G; ty -1.067@18G .533@40F .4@52O 0@74G
 saved-items 1000 box=0 mark=1 | Dải đánh dấu thả dài xuống rồi giật lên khớp vào mép hộp
   mark t: sy .3@20F .35@28 1.45@46F .88@60O 1@76S
   box b: sy 1@44 .95@52O 1.01@68S 1@82S; ty 0@44
@@ -172,44 +172,44 @@ saved-items-2 1060 box=1 mark=0 | Dải lụa đánh dấu phất phơ như vừ
   box c: r 0@14 -2@34S 2@52S 0@72S
   all t: k -4@14G 8@32S -6@50S 3@68S -1@84S; sy .92@18G .92@66 1@86S
 star 1040 star=0 | Ngôi sao nhún chân, tung mình xoay một cánh rồi đáp
-  star 9,9.37: ty .6@16G -.7@38O .4@58F -.1@70 0@84; r -9@16G 360@60G; s .84@16G .9@38O .9@60 1@78G
+  star 12,12.493: ty .8@16G -.933@38O .533@58F -.133@70 0@84; r -9@16G 360@60G; s .84@16G .9@38O .9@60 1@78G
 star-2 1060 star=0 | Ngôi sao xoay quanh trục đứng lấp lánh như đồ treo rồi dừng
   star c: sx 1.03@10G .12@26S 1@42S .3@56S 1.03@74S 1@88S; s .94@14 .97@50 1@80
 star-2-slash 1000 left=1 right=0 slash=2 | Vạch chém xả ngôi sao, hai mảnh bật ngửa quanh hai đầu vết chém
   slash c: draw 16 40
-  left bl: r 0@28 -10@44O -8@54 0@74G; ty 0@28 -.4@44O 0@74G
-  right tr: r 0@30 -9@46O -7@56 0@76G; ty 0@30 .4@46O 0@76G
+  left bl: r 0@28 -10@44O -8@54 0@74G; ty 0@28 -.533@44O 0@74G
+  right tr: r 0@30 -9@46O -7@56 0@76G; ty 0@30 .533@46O 0@76G
 star-grin 1100 star=3 eyes=0,1 mouth=2 | Ngôi sao cười rung vai, mắt nheo, miệng há to
   star c: r -6@16S 7@30S -6@44S 5@58S -2@72S 0@86S
   eyes star>c: sy 1@14 .35@30O .4@56 1@74G
   mouth star>t: sy .8@14G 1.6@30O 1.3@44 1.6@58O 1@76G; sx 1@14 1.2@30O 1.2@58 1@76G
   all c: r -8@16S 9@30S -8@44S 6@58S -3@72S 0@86S
 star-half 1040 left=1 right=0 | Nửa phải bật ra như cánh quạt gấp, ngôi sao mới đủ năm cánh
-  right 9,9: sx .1@22F .1@34 1.06@54O .97@70S 1@84S
-  left 9,9: r 0@20 -5@36 2@56O 0@74S; s .97@22 .97@34 1.01@54O 1@72
-  all 9,16: sx .78@22G .8@34 1.04@54O .98@70S 1@84S
+  right 12,12: sx .1@22F .1@34 1.06@54O .97@70S 1@84S
+  left 12,12: r 0@20 -5@36 2@56O 0@74S; s .97@22 .97@34 1.01@54O 1@72
+  all 12,21.333: sx .78@22G .8@34 1.04@54O .98@70S 1@84S
 star-half-2 1080 half=0 | Nửa ngôi sao đứng chênh vênh chực đổ rồi gượng thẳng lại
-  half 9,16: r 4@14G -15@34S 8@52S -5@68S 2@82S
+  half 12,21.333: r 4@14G -15@34S 8@52S -5@68S 2@82S
 star-hand 1040 star=0 hand=1 | Ngón tay bấm vào sao, sao lún rồi bật nảy xoay
-  hand 16,16: r 5@18G -6@34F 2@50O 0@68S
-  star 6.8,7: s 1@30 .84@38O 1.04@54O 1@72S; r 0@34 -8@40 14@56O -4@72S 0@86S
+  hand 21.333,21.333: r 5@18G -6@34F 2@50O 0@68S
+  star 9.067,9.333: s 1@30 .84@38O 1.04@54O 1@72S; r 0@34 -8@40 14@56O -4@72S 0@86S
 star-list 1060 star=1 rows*=2,0 | Ngôi sao ngả người quạt ra hai dòng chữ
-  star 8,9: r 7@16G -13@36O 5@54S 0@72S
-  rows l: sx 1@10 .15@24F .2@32 1.15@50O 1@68S; tx 0@24 -.6@32 0@50O; step 12
+  star 10.667,12: r 7@16G -13@36O 5@54S 0@72S
+  rows l: sx 1@10 .15@24F .2@32 1.15@50O 1@68S; tx 0@24 -.8@32 0@50O; step 12
 star-lock 1040 star=0 body=1 loop=2 | Càng khoá trồi cao xoay nửa vòng rồi cắm phập, sao giật mình
-  loop c: ty 0@10 -1.4@24O -1.4@44 .4@56F 0@70S; sx 1@20 -1@34S 1@46S
+  loop c: ty 0@10 -1.867@24O -1.867@44 .533@56F 0@70S; sx 1@20 -1@34S 1@46S
   body b: sy 1@52 .82@60O 1.03@76S 1@90S; sx 1@52 1.05@60O 1@78S
-  star 7,9: r 0@52 -6@61O 3@74S 0@88S
+  star 9.333,12: r 0@52 -6@61O 3@74S 0@88S
 star-minus 1000 star=1 bar=0 | Dấu trừ quẹt qua, ngôi sao mờ nhạt co lại một nấc rồi sáng về
   bar l: sx .1@20F .1@28 1.2@46O 1@64S
-  star 8,9: s 1@28 .84@46O .86@56 1.03@74O 1@88S; r 0@28 -10@46O -8@56 0@74O
+  star 10.667,12: s 1@28 .84@46O .86@56 1.03@74O 1@88S; r 0@28 -10@46O -8@56 0@74O
 star-plus 1040 star=2 plus=0,1 | Dấu cộng xoay vào chỗ, ngôi sao được cộng điểm nhảy lên
   plus c: turn 90 14 44; s .7@14G 1.15@40O 1@60S
-  star 8,16: ty 0@34 -.7@50O 0@64F; r 0@34 -9@50O 0@64F; sy 1@28 .93@36G 1@50 1@64 .93@70O 1@88G
+  star 10.667,21.333: ty 0@34 -.933@50O 0@64F; r 0@34 -9@50O 0@64F; sy 1@28 .93@36G 1@50 1@64 .93@70O 1@88G
 star-slash 1000 left=0 right=1 slash=2 | Vạch chém xuống, hai mảnh sao trượt tách rồi ghép lại
   slash c: draw 18 44
-  left c: tx 0@32 -.7@46O -.6@54 0@76G; ty 0@32 -.7@46O -.6@54 0@76G; s 1@32 .95@46O 1@76G
-  right c: tx 0@32 .7@46O .6@54 0@76G; ty 0@32 .7@46O .6@54 0@76G; s 1@32 .95@46O 1@76G
+  left c: tx 0@32 -.933@46O -.8@54 0@76G; ty 0@32 -.933@46O -.8@54 0@76G; s 1@32 .95@46O 1@76G
+  right c: tx 0@32 .933@46O .8@54 0@76G; ty 0@32 .933@46O .8@54 0@76G; s 1@32 .95@46O 1@76G
 star-sparkle 1080 star=1 tiny*=0,3,2 | Ngôi sao rùng mình rũ ra ba tia lấp lánh
   star c: r -7@14S 9@28S -5@42S 2@56S 0@70S; s .92@14G 1.02@32O 1@56S
   tiny c: s 1@8 .05@22F .05@30 1.4@50O 1@68S; r 0@22 -45@30 0@52O; step 8
@@ -217,65 +217,65 @@ star-sparkle-2 1100 star=0 tiny*=2,3,1 | Ngôi sao xoè nở rồi các đốm s
   star c: s .8@16G 1.1@36O .97@54S 1@70S; r -8@16G 6@36O 0@56S
   tiny c: r 0@16 90@48G; s 1@12 .4@28 1.25@50O 1@68S; step 11
 star-trail 1040 star=0 trails=1,2,3 | Sao băng lùi lại rồi vút lên góc phải, ba vệt đuôi kéo dài
-  star c: tx -1@18G .9@40F .6@54O 0@76G; ty 1@18G -.9@40F -.6@54O 0@76G; r 0@18 9@40F 0@60S
-  trails 1.5,16.5: s .5@18G 1.2@42F 1.1@54O 1@76G
+  star c: tx -1.333@18G 1.2@40F .8@54O 0@76G; ty 1.333@18G -1.2@40F -.8@54O 0@76G; r 0@18 9@40F 0@60S
+  trails 2,22: s .5@18G 1.2@42F 1.1@54O 1@76G
 star-upgrade 1080 star=0 rays=1,2,3,4,5 | Ngôi sao nén lại rồi bùng nở, năm tia sáng bắn ra xung quanh
-  star 9,9: s .72@20G .74@28 1.12@44O .97@60S 1@76S; r -12@20G -12@28 0@46O
-  rays 9,9: s .55@20G .55@28 1.08@48O .98@64S 1@80S
+  star 12,12: s .72@20G .74@28 1.12@44O .97@60S 1@76S; r -12@20G -12@28 0@46O
+  rays 12,12: s .55@20G .55@28 1.08@48O .98@64S 1@80S
 star-user 1080 star=0 head=1 body=2 | Người bật nhảy ăn mừng dưới ngôi sao, sao lắc theo
-  head b: ty .7@14G -1.4@32O .5@48F 0@64S
+  head b: ty .933@14G -1.867@32O .667@48F 0@64S
   body b: sy .8@14G 1.15@32O .85@50F 1@70S; sx 1.04@14G .96@32O 1.04@50F 1@70S
-  star 7,9: r 0@20 8@36S -6@54S 2@70S 0@84S
+  star 9.333,12: r 0@20 8@36S -6@54S 2@70S 0@84S
 star-worried 1100 star=3 eyes=0,1 mouth=2 | Ngôi sao co rúm run rẩy, mắt đảo lo lắng, miệng méo
-  star 9,16: tx 0@16 -.35@24S .35@32S -.35@40S .3@48S -.2@56S 0@66S; sy .92@18G .93@58 1@76G; sx 1.02@18G 1.02@58 1@76G
-  eyes star>c: tx -.7@20O -.7@32 .7@44O .7@56 0@72S
+  star 12,21.333: tx 0@16 -.467@24S .467@32S -.467@40S .4@48S -.267@56S 0@66S; sy .92@18G .93@58 1@76G; sx 1.02@18G 1.02@58 1@76G
+  eyes star>c: tx -.933@20O -.933@32 .933@44O .933@56 0@72S
   mouth star>b: sx 1@14 .7@28O 1.15@44S .8@58S 1@76S; sy 1@14 1.3@28O .9@44S 1.2@58S 1@76S
-  all 9,16: tx 0@16 -.5@24S .5@32S -.5@40S .4@48S -.3@56S 0@66S; sy .88@18G .9@58 1@76G; sx 1.03@18G 1.03@58 1@76G
+  all 12,21.333: tx 0@16 -.667@24S .667@32S -.667@40S .533@48S -.4@56S 0@66S; sy .88@18G .9@58 1@76G; sx 1.03@18G 1.03@58 1@76G
 stars 1080 front=1 back=0 | Sao trước nhảy lên xoay, sao sau hưởng ứng nháy theo
-  front b: ty .3@14G -.9@32O 0@50F; r 0@14 -12@32O 0@50F; sy .9@14G 1@32 1@50 .88@57O 1@76G; sx 1.05@14G 1@32 1@50 1.04@57O 1@76G
-  back 13,6: s 1@40 .7@50G 1.12@66O 1@84S; r 0@50 14@66O 0@84S
+  front b: ty .4@14G -1.2@32O 0@50F; r 0@14 -12@32O 0@50F; sy .9@14G 1@32 1@50 .88@57O 1@76G; sx 1.05@14G 1@32 1@50 1.04@57O 1@76G
+  back 17.333,8: s 1@40 .7@50G 1.12@66O 1@84S; r 0@50 14@66O 0@84S
 stars-2 1100 main=2 left=1 right=0 | Hai sao nhỏ chụm vào rồi bật ra hai bên khi sao lớn phồng lên
-  main 9,11: s .86@18G 1.1@40O .98@58S 1@74S
-  left 4,5: tx .8@18G -.4@42O 0@64S; r 20@18G -14@42O 5@60S 0@78S; s .8@18G 1.05@42O 1@64S
-  right 14,5: tx -.8@18G .4@42O 0@64S; r -20@18G 14@42O -5@60S 0@78S; s .8@18G 1.05@42O 1@64S
+  main 12,14.667: s .86@18G 1.1@40O .98@58S 1@74S
+  left 5.333,6.667: tx 1.067@18G -.533@42O 0@64S; r 20@18G -14@42O 5@60S 0@78S; s .8@18G 1.05@42O 1@64S
+  right 18.667,6.667: tx -1.067@18G .533@42O 0@64S; r -20@18G 14@42O -5@60S 0@78S; s .8@18G 1.05@42O 1@64S
 tag 1060 card=0 hole=1 | Thẻ giá bị búng, quay lắc quanh lỗ xỏ dây rồi yên
-  card 6.2,6.2: r -7@14G 20@32O -12@51S 7@68S -3@84S
+  card 8.267,8.267: r -7@14G 20@32O -12@51S 7@68S -3@84S
   hole card>c: theo
-  all 6.2,6.2: r -7@14G 20@32O -12@51S 7@68S -3@84S
+  all 8.267,8.267: r -7@14G 20@32O -12@51S 7@68S -3@84S
 tag-2 1100 card=0 ring=1 string=2 | Sợi dây buông đung đưa, thẻ đong đưa ngược nhịp quanh khoen
-  string 4.7,6: r 14@18G -16@38S 11@57S -6@74S 2@88S
-  card 4.7,6: r -5@16G 9@36S -6@55S 3@72S -1@86S
+  string 6.267,8: r 14@18G -16@38S 11@57S -6@74S 2@88S
+  card 6.267,8: r -5@16G 9@36S -6@55S 3@72S -1@86S
   ring c: s 1@14 1.12@36 1@58
-  all 4.7,6: r -8@16G 13@36S -9@55S 5@72S -2@86S
+  all 6.267,8: r -8@16G 13@36S -9@55S 5@72S -2@86S
 tag-3 1060 card=0 rows*=2,1 hole=3 | Thẻ giá nghiêng ra, hai dòng giá được viết lên từng dòng
-  card 6.2,6.2: r 3@16G -8@36O 2@58S 0@76S
+  card 8.267,8.267: r 3@16G -8@36O 2@58S 0@76S
   rows card>tl: s 1@8 .1@22F .1@28 1.25@50O 1@68S; step 14
   hole card>c: theo
-  all 6.2,6.2: r 4@16G -12@36O 4@58S 0@76S
+  all 8.267,8.267: r 4@16G -12@36O 4@58S 0@76S
 tag-check 1020 card=1 hole=0 badge=2 | Dấu tích đóng sập từ trên xuống, thẻ bị đập lún xuống
-  badge c: s 1.12@18O .8@32F 1.05@46O 1@62S; ty -.2@18O .6@32F 0@48O; r -12@18O 0@32F
-  card 8,16: sy 1@30 .9@39O 1.02@55S 1@70S; r 0@30 -4@39O 1@56S 0@72S
+  badge c: s 1.12@18O .8@32F 1.05@46O 1@62S; ty -.267@18O .8@32F 0@48O; r -12@18O 0@32F
+  card 10.667,21.333: sy 1@30 .9@39O 1.02@55S 1@70S; r 0@30 -4@39O 1@56S 0@72S
   hole card>c: theo
 tag-minus 1000 card=2 hole=0 bar=1 | Dấu trừ thu lại hút thẻ chúi theo rồi bung thẳng
   bar r: sx .3@24G .34@34 1.18@50O 1@68S
-  card 6,6: r 0@10 7@26G 6@34 -4@52O 1@68S 0@82S
+  card 8,8: r 0@10 7@26G 6@34 -4@52O 1@68S 0@82S
   hole card>c: theo
 tag-plus 1040 card=3 hole=0 plus=1,2 | Dấu cộng quay một vòng nhỏ rồi gắn vào thẻ, thẻ đung đưa
   plus c: turn 180 14 54; s .8@14G 1.1@50O 1@68S
-  card 6,6: r 0@44 -7@55O 4@70S -1@84S
+  card 8,8: r 0@44 -7@55O 4@70S -1@84S
   hole card>c: theo
 tag-slash 1000 left=0 hole=1 right=2 slash=3 | Vạch chém đứt thẻ giá, mảnh dưới rụng ra rồi gắn lại
   slash c: draw 16 42
-  left 4,8: r 0@30 -6@46O -4@56 0@76G; tx 0@30 -.4@46O 0@76G
+  left 5.333,10.667: r 0@30 -6@46O -4@56 0@76G; tx 0@30 -.533@46O 0@76G
   hole left>c: s 1@30 .7@42O 1@62S
-  right c: r 0@32 9@48O 7@56 0@76G; ty 0@32 .8@48F .7@56 0@76G; tx 0@32 .5@48O 0@76G
+  right c: r 0@32 9@48O 7@56 0@76G; ty 0@32 1.067@48F .933@56 0@76G; tx 0@32 .667@48O 0@76G
 tags 1060 front=0,2 back=1 | Thẻ sau trượt rời ra khoe mép rồi nép về sau thẻ trước
-  back c: tx -.9@20G .6@42O .5@52 0@72G; ty .9@20G -.6@42O -.5@52 0@72G
-  front 5,8: r 3@20G -6@42O 2@60S 0@76S
+  back c: tx -1.2@20G .8@42O .667@52 0@72G; ty 1.2@20G -.8@42O -.667@52 0@72G
+  front 6.667,10.667: r 3@20G -6@42O 2@60S 0@76S
 window-bookmark 1040 win=3,2 btns=0,1 mark=4 | Dải đánh dấu đu quanh mép trên như vừa ghim vào cửa sổ
   mark t: k 0@14 -14@32O 11@50S -5@68S 0@84S; sy .6@14G 1.05@32O 1@52S
   win tl: s 1@10 .98@18 1.01@36 1@56; r 0@24 -1.2@36O 0@56S
 window-heart 1080 win=3,2 btns*=0,1 heart=4 | Trái tim phồng đập trong góc cửa sổ, hai nút nháy theo nhịp
-  heart 14.2,14: s .82@12G 1.12@27O .93@42S 1.06@57O 1@75S
+  heart 18.933,18.667: s .82@12G 1.12@27O .93@42S 1.06@57O 1@75S
   btns c: s .7@14G 1.4@30O .9@44S 1.2@59O 1@76S; step 4
   win tl: s 1@18 .98@30 1@44 .99@58 1@74

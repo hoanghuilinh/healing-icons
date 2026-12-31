@@ -4,5 +4,5 @@ love-card 1060 card=0 heart=1 | Tấm thiệp hé mở quanh gáy, trái tim bê
   all l: sx 1.02@12G .72@34O .76@46 1.03@62F 1@78S; k 0@12 -5@34O -4@46 0@62F
 love-card-open 1080 flap=0 card=1 heart=2 | Nắp thiệp bật vẫy lên, trái tim nảy ra khỏi trang rồi về chỗ
   flap bl: r 5@14G -12@34O -8@48 3@64F 0@80S
-  heart b: ty .5@14G -1.6@36O .2@54F 0@68; s .8@14G 1.4@36O 1.25@46 .95@58F 1@76S
+  heart b: ty .667@14G -2.133@36O .267@54F 0@68; s .8@14G 1.4@36O 1.25@46 .95@58F 1@76S
   card b: sy .94@14G 1.02@34O 1@52 .94@60O 1@80G

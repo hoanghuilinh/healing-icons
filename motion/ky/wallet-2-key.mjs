@@ -2,24 +2,24 @@ import { spec, net, mang, khoet, den } from "./_dung.mjs";
 import { netDen } from "./file.mjs";
 import { vi2, batKhuy } from "./wallet-2-check.mjs";
 // Chìa như file-key.mjs: vòng chìa là đĩa trừ lỗ, ba phần dẹt riêng nên lúc vặn quanh thân nét vẫn dày đúng 1,5 (c là cos góc vặn).
-const tron = (r) => `M2.75 ${14.25 - r}a${r} ${r} 0 1 0 0 ${2 * r}a${r} ${r} 0 1 0 0-${2 * r}`, THAN = "M4.75 14.25H8.75", RANG = "M7.25 14.25V15.75";
-const chia = (c) => khoet(den("ruot", tron(1.25)), mang("vong", tron(2.75), c), "k") + net("chia", THAN, c) + net("rang", RANG, c);
+const tron = (r) => `M3.6667 ${19 - r}a${r} ${r} 0 1 0 0 ${2 * r}a${r} ${r} 0 1 0 0-${2 * r}`, THAN = "M6.3333 19H11.6667", RANG = "M9.6667 19V21";
+const chia = (c) => khoet(den("ruot", tron(1.6667)), mang("vong", tron(3.6667), c), "k") + net("chia", THAN, c) + net("rang", RANG, c);
 const DUR = 900, VAN = "325L 1, 430S .6, 465L .6, 590S 1", van = (f) => VAN.replace(/ ([\d.]+)(?=,|$)/g, (_, c) => ` ${f(+c).toFixed(3)}`);
 // Mảng dưới thân chìa cũng khoét theo, để lúc chìa hếch lên không sót mỏm nhọn giữa khoảng hở và chỗ khuyết cũ.
-const HO = den("chia", tron(4.15)) + netDen("chia", THAN, 3.9) + den("chia", "M3 14.25H10.66L10.1 16L9 18H3z");
+const HO = den("chia", tron(5.5333)) + netDen("chia", THAN, 5.2) + den("chia", "M4 19H14.2133L13.4667 21.3333L12 24H4z");
 // Vòng chìa chạm mép trái 0 nên không lùi ngang được: chìa thụt xuống chúi mũi lấy đà, rồi hếch mũi đâm chéo tới quai cài. Lúc động giữ lùi vào 0,12.
 export default {
   y: "Chìa khoá thụt xuống chúi mũi, hếch lên đâm thẳng tới quai cài rồi vặn một nấc quanh thân, ví giật nảy, quai tuột ra, nắp hé rồi quai bấm tách vào chỗ khi chìa về",
   spec: spec(DUR, {
-    chia: { o: "2.75 14.25", tx: `2L .12, 165O .12, 195L .12, 325F .5, 480L .5, 640G .12, ${DUR - 3}L .12, ${DUR - 1}L 0`, ty: "165O .5, 195L .5, 325F -.4, 480L -.4, 640G .1, 780G 0", r: "165O 5, 195L 5, 325F -25, 480L -25, 640G 2, 780G 0" },
-    vong: { o: "2.75 14.25", up: "chia", sy: van((c) => (2 * c + 0.75) / 2.75) },
-    ruot: { o: "2.75 14.25", up: "chia", sy: van((c) => (2 * c - 0.75) / 1.25) },
-    rang: { o: "7.25 14.25", up: "chia", d: van((c) => (1 - c) * 1.5) },
+    chia: { o: "3.6667 19", tx: `2L .16, 165O .16, 195L .16, 325F .6667, 480L .6667, 640G .16, ${DUR - 3}L .16, ${DUR - 1}L 0`, ty: "165O .6667, 195L .6667, 325F -.5333, 480L -.5333, 640G .1333, 780G 0", r: "165O 5, 195L 5, 325F -25, 480L -25, 640G 2, 780G 0" },
+    vong: { o: "3.6667 19", up: "chia", sy: van((c) => (2 * c + 0.75) / 2.75) },
+    ruot: { o: "3.6667 19", up: "chia", sy: van((c) => (2 * c - 0.75) / 1.25) },
+    rang: { o: "9.6667 19", up: "chia", d: van((c) => (1 - c) * 1.5) },
     ...batKhuy(380, { tre: 0 }),
   }, { tron: true }),
   ve: vi2({
-    khung: [11.5711, 9.30048], ho: HO, hoN: HO,
-    mep: "10.1643C10.6741 15.5875 11 14.9568 11 14.25C11 13.0074 9.99264 12 8.75 12H6.35576C5.60526 10.7994 4.27216 10 2.75 10C2.31497 10 1.89521 10.0654 1.5 10.1868V",
-    nen: "M15.75 10V6.5C15.75 5.395 14.855 4.5 13.75 4.5H4.25C3.145 4.5 2.25 5.395 2.25 6.5V10.0505C2.416 10.0307 2.5788 10 2.75 10C4.2256 10 5.57621 10.7832 6.33981 12H8.75C9.9902 12 11 13.0093 11 14.25C11 14.4975 10.9583 14.7348 10.8831 14.9571C10.849 15.058 10.9294 15.2177 11.0647 15.25H13.75C14.855 15.25 15.75 14.355 15.75 13.25Z",
+    khung: [15.4281, 12.4006], ho: HO, hoN: HO,
+    mep: "13.5524C14.2321 20.7833 14.6667 19.9424 14.6667 19C14.6667 17.3432 13.3235 16 11.6667 16H8.4743C7.4737 14.3992 5.6962 13.3333 3.6667 13.3333C3.0866 13.3333 2.5269 13.4205 2 13.5824V",
+    nen: "M21 13.3333V8.6667C21 7.1933 19.8067 6 18.3333 6H5.6667C4.1933 6 3 7.1933 3 8.6667V13.4007C3.2213 13.3743 3.4384 13.3333 3.6667 13.3333C5.6341 13.3333 7.4349 14.3776 8.4531 16H11.6667C13.3203 16 14.6667 17.3457 14.6667 19C14.6667 19.33 14.6111 19.6464 14.5108 19.9428C14.4653 20.0773 14.5725 20.2903 14.7529 20.3333H18.3333C19.8067 20.3333 21 19.14 21 17.6667Z",
   }, chia),
 };

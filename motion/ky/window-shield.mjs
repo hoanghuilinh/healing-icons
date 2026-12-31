@@ -3,33 +3,33 @@ import { chamNhay } from "./window-download.mjs";
 import { KHIEN, NUA, hoKhien } from "./file-shield.mjs";
 // Cánh cửa sổ khép quanh bản lề ở cạnh trái: nhìn thẳng thì cạnh phải ("phai", "canh") trượt vào, đoạn ngang ở giữa ("ngang") chỉ ngắn lại theo chiều ngang nên nét luôn đủ dày.
 // Các mảnh chỉ gối nhau 0,2 cho mép nét không có khấc, trong ruột có lưỡi nối dài cho khỏi hở sọc.
-const DAI = 10.5, TRAI = "M3.95 2H3.75C2.231 2 1 3.231 1 4.75V13.25C1 14.768 2.231 16 3.75 16H8.2612A.75.75 0 0 0 8.2612 14.5H3.75C3.059 14.5 2.5 13.94 2.5 13.25V4.75C2.5 4.06 3.059 3.5 3.75 3.5H3.95ZM3.75 2.35V3.15H5.7V2.35Z", PHAI = "M14.25 2C15.768 2 17 3.231 17 4.75V7.75A.75.75 0 0 1 16.25 8.5H14.25V7H15.5V4.75C15.5 4.06 14.94 3.5 14.25 3.5ZM14.35 2.35V3.15H12.3V2.35ZM14.35 7.35V8.15H12.3V7.35Z";
-const giua = (y, h, x = 3.75) => mang("ngang", `M${x} ${y}H14.45V${y + h}H${x}Z`, 1, AN);
-const tron = (x, y) => `M${x} ${y - 1}a1 1 0 1 0 0 2a1 1 0 1 0 0-2`, lo = (p, x, y) => den(`${p}1`, tron(x, y)) + den(`${p}2`, tron(x + 3, y));
-const cham = (x) => mang(`c${x < 5 ? 1 : 2}`, `M${x} 4.5a.75.75 0 1 0 0 1.5a.75.75 0 1 0 0-1.5`);
-const DUR = 880, T = 345, G = T + 170, X = 14, Y = 10.75;
+const DAI = 14, TRAI = "M5.2667 2.6667H5C2.9747 2.6667 1.3333 4.308 1.3333 6.3333V17.6667C1.3333 19.6907 2.9747 21.3333 5 21.3333H11.0149A1 1 0 0 0 11.0149 19.3333H5C4.0787 19.3333 3.3333 18.5867 3.3333 17.6667V6.3333C3.3333 5.4133 4.0787 4.6667 5 4.6667H5.2667ZM5 3.1333V4.2H7.6V3.1333Z", PHAI = "M19 2.6667C21.024 2.6667 22.6667 4.308 22.6667 6.3333V10.3333A1 1 0 0 1 21.6667 11.3333H19V9.3333H20.6667V6.3333C20.6667 5.4133 19.92 4.6667 19 4.6667ZM19.1333 3.1333V4.2H16.4V3.1333ZM19.1333 9.8V10.8667H16.4V9.8Z";
+const giua = (y, h, x = 5) => mang("ngang", `M${x} ${y}H19.2667V${y + h}H${x}Z`, 1, AN);
+const tron = (x, y) => `M${x} ${y - 1.3333}a1.3333 1.3333 0 1 0 0 2.6667a1.3333 1.3333 0 1 0 0-2.6667`, lo = (p, x, y) => den(`${p}1`, tron(x, y)) + den(`${p}2`, tron(x + 4, y));
+const cham = (x) => mang(`c${x < 6.6667 ? 1 : 2}`, `M${x} 6a1 1 0 1 0 0 2a1 1 0 1 0 0-2`);
+const DUR = 880, T = 345, G = T + 170, X = 18.6667, Y = 14.3333;
 // Lúc nghỉ là nét liền và mảng liền của hình gốc ("nghi"); các phần chồng nhau chỉ hiện lúc chạy để mép không có khấc.
-const LIEN = "M16.25 7.75V4.75C16.25 3.65 15.355 2.75 14.25 2.75H3.75C2.645 2.75 1.75 3.65 1.75 4.75V13.25C1.75 14.35 2.645 15.25 3.75 15.25H8.2612", CHAY = `0L 0, 1L 1, ${DUR - 3}L 1, ${DUR - 2}L 0`, NGHI = `0L 1, 1L 0, ${DUR - 3}L 0, ${DUR - 2}L 1`;
-const THAN = "V13.25C1 14.768 2.231 16 3.75 16H8.25C8.664 16 9 15.66 9 15.25C9 14.84 8.664 14.5 8.25 14.5H3.75C3.059 14.5 2.5 13.94 2.5 13.25V8";
-const vien = net("nghi", LIEN) + net("nghi", "M1.75 7.75H16.25") + mang("trai", TRAI, 1, AN) + giua(2, 1.5) + giua(7, 1.5, 1.6) + mang("canh", PHAI, 1, AN) + cham(4.25) + cham(6.75);
+const LIEN = "M21.6667 10.3333V6.3333C21.6667 4.8667 20.4733 3.6667 19 3.6667H5C3.5267 3.6667 2.3333 4.8667 2.3333 6.3333V17.6667C2.3333 19.1333 3.5267 20.3333 5 20.3333H11.0149", CHAY = `0L 0, 1L 1, ${DUR - 3}L 1, ${DUR - 2}L 0`, NGHI = `0L 1, 1L 0, ${DUR - 3}L 0, ${DUR - 2}L 1`;
+const THAN = "V17.6667C1.3333 19.6907 2.9747 21.3333 5 21.3333H11C11.552 21.3333 12 20.88 12 20.3333C12 19.7867 11.552 19.3333 11 19.3333H5C4.0787 19.3333 3.3333 18.5867 3.3333 17.6667V10.6667";
+const vien = net("nghi", LIEN) + net("nghi", "M2.3333 10.3333H21.6667") + mang("trai", TRAI, 1, AN) + giua(2.6667, 2) + giua(9.3333, 2, 2.1333) + mang("canh", PHAI, 1, AN) + cham(5.6667) + cham(9);
 const khien = (c) => mang("khien", NUA(X, Y), c) + net("khien", KHIEN(X, Y), c);
-const KHEP = `${T}L 0, ${T + 95}O -2.3, ${G}L -2.3, ${G + 175}G .25, ${G + 290}G 0`, ngan = KHEP.replace(/ (-?[\d.]+)(?=,|$)/g, (_, v) => ` ${(1 + v / DAI).toFixed(4)}`);
-const NHAC = `${T}L 0, ${T + 95}O -.6, ${G}L -.6, ${G + 170}G .12, ${G + 285}G 0`;
+const KHEP = `${T}L 0, ${T + 95}O -3.0667, ${G}L -3.0667, ${G + 175}G .3333, ${G + 290}G 0`, ngan = KHEP.replace(/ (-?[\d.]+)(?=,|$)/g, (_, v) => ` ${(1 + v / DAI).toFixed(4)}`);
+const NHAC = `${T}L 0, ${T + 95}O -.8, ${G}L -.8, ${G + 170}G .16, ${G + 285}G 0`;
 export default {
   y: "Khiên thu nhỏ ngả ra sau rồi giơ phắt lên chắn và dừng gấp, cửa sổ khép cánh lại quanh bản lề bên trái để núp sau khiên, khiên hạ về thì cánh cửa sổ mở ra, hai chấm trên thanh tiêu đề nháy lần lượt",
   spec: spec(DUR, {
-    // Đáy khiên chạm 18 nên lúc động giữ lùi vào 0,12.
-    khien: { o: "14 14.35", r: `150O 17, 190L 17, ${T}F -4, ${T + 70}O 1.5, ${T + 130}G 0`, s: `150O .8, 190L .8, ${T}F 1.06, ${G}L 1.06, ${G + 170}G .97, ${G + 270}G 1`, tx: `150O .2, 190L .2, ${T}F -.55, ${G}L -.55, ${G + 170}G 0`, ty: `2L -.12, 150O .7, 190L .7, ${T}F -.6, ${T + 70}O -.85, ${G}G -.8, ${G + 170}G -.12, 780L -.12, 878G -.1, 879L 0` },
-    khung: { o: "1.75 9", ty: NHAC },
-    phai: { o: "16.25 5", ty: NHAC, tx: KHEP },
-    ngang: { o: "3.75 5", up: "khung", op: CHAY, sx: ngan },
-    nghi: { o: "9 9", op: NGHI }, trai: { o: "9 9", up: "khung", op: CHAY }, canh: { o: "9 9", up: "phai", op: CHAY },
+    // Đáy khiên chạm 24 nên lúc động giữ lùi vào 0,12.
+    khien: { o: "18.6667 19.1333", r: `150O 17, 190L 17, ${T}F -4, ${T + 70}O 1.5, ${T + 130}G 0`, s: `150O .8, 190L .8, ${T}F 1.06, ${G}L 1.06, ${G + 170}G .97, ${G + 270}G 1`, tx: `150O .2667, 190L .2667, ${T}F -.7333, ${G}L -.7333, ${G + 170}G 0`, ty: `2L -.16, 150O .9333, 190L .9333, ${T}F -.8, ${T + 70}O -1.1333, ${G}G -1.0667, ${G + 170}G -.16, 780L -.16, 878G -.1333, 879L 0` },
+    khung: { o: "2.3333 12", ty: NHAC },
+    phai: { o: "21.6667 6.6667", ty: NHAC, tx: KHEP },
+    ngang: { o: "5 6.6667", up: "khung", op: CHAY, sx: ngan },
+    nghi: { o: "12 12", op: NGHI }, trai: { o: "12 12", up: "khung", op: CHAY }, canh: { o: "12 12", up: "phai", op: CHAY },
     ...chamNhay(T + 25, T + 110),
   }, { tron: true }),
   ve: {
     outline: vien + khien(2),
-    "outline-duo": khoet(den("phai", "M16.25 0H30V18H16.25Z"), mang("khung", "M1.75 4.75C1.75 3.65 2.645 2.75 3.75 2.75H14.25C15.355 2.75 16.25 3.65 16.25 4.75V7.75H1.75V4.75Z", 2, 'opacity=".3"')) + vien + khien(1),
-    fill: khoet(lo("t", 4, 5), mang("nghi", `M14.25 2H3.75C2.231 2 1 3.231 1 4.75${THAN}H16.25C16.664 8 17 7.664 17 7.25V4.75C17 3.231 15.768 2 14.25 2Z`) + mang("trai", `M3.95 2H3.75C2.231 2 1 3.231 1 4.75${THAN}H3.95ZM3.75 2.6V7.4H5.8V2.6Z`, 1, AN) + giua(2, 6) + mang("canh", "M14.25 2C15.768 2 17 3.231 17 4.75V7.25C17 7.664 16.664 8 16.25 8H14.25ZM14.35 2.6V7.4H12.2V2.6Z", 1, AN)) + khien(2),
-    "fill-duo": khoet(hoKhien(X, Y) + hoKhien(X, Y, "khung", 0.12) + den("phai", "M17 0H30V18H17Z") + lo("d", 3.5, 4.5), mang("khung", "M1 6.2H18V16H3.75C2.231 16 1 14.768 1 13.25Z", 2, 'opacity=".4"')) + khoet(lo("d", 3.5, 4.5), mang("nghi", "M14.25 2H3.75C2.233 2 1 3.233 1 4.75V7H17V4.75C17 3.233 15.767 2 14.25 2Z") + mang("trai", "M3.95 2H3.75C2.233 2 1 3.233 1 4.75V7H3.95ZM3.75 2.6V6.4H5.8V2.6Z", 1, AN) + giua(2, 5) + mang("canh", "M14.25 2C15.767 2 17 3.233 17 4.75V7H14.25ZM14.35 2.6V6.4H12.2V2.6Z", 1, AN), "t") + khien(1),
+    "outline-duo": khoet(den("phai", "M21.6667 0H40V24H21.6667Z"), mang("khung", "M2.3333 6.3333C2.3333 4.8667 3.5267 3.6667 5 3.6667H19C20.4733 3.6667 21.6667 4.8667 21.6667 6.3333V10.3333H2.3333V6.3333Z", 2, 'opacity=".3"')) + vien + khien(1),
+    fill: khoet(lo("t", 5.3333, 6.6667), mang("nghi", `M19 2.6667H5C2.9747 2.6667 1.3333 4.308 1.3333 6.3333${THAN}H21.6667C22.2187 10.6667 22.6667 10.2187 22.6667 9.6667V6.3333C22.6667 4.308 21.024 2.6667 19 2.6667Z`) + mang("trai", `M5.2667 2.6667H5C2.9747 2.6667 1.3333 4.308 1.3333 6.3333${THAN}H5.2667ZM5 3.4667V9.8667H7.7333V3.4667Z`, 1, AN) + giua(2.6667, 8) + mang("canh", "M19 2.6667C21.024 2.6667 22.6667 4.308 22.6667 6.3333V9.6667C22.6667 10.2187 22.2187 10.6667 21.6667 10.6667H19ZM19.1333 3.4667V9.8667H16.2667V3.4667Z", 1, AN)) + khien(2),
+    "fill-duo": khoet(hoKhien(X, Y) + hoKhien(X, Y, "khung", 0.16) + den("phai", "M22.6667 0H40V24H22.6667Z") + lo("d", 4.6667, 6), mang("khung", "M1.3333 8.2667H24V21.3333H5C2.9747 21.3333 1.3333 19.6907 1.3333 17.6667Z", 2, 'opacity=".4"')) + khoet(lo("d", 4.6667, 6), mang("nghi", "M19 2.6667H5C2.9773 2.6667 1.3333 4.3107 1.3333 6.3333V9.3333H22.6667V6.3333C22.6667 4.3107 21.0227 2.6667 19 2.6667Z") + mang("trai", "M5.2667 2.6667H5C2.9773 2.6667 1.3333 4.3107 1.3333 6.3333V9.3333H5.2667ZM5 3.4667V8.5333H7.7333V3.4667Z", 1, AN) + giua(2.6667, 6.6667) + mang("canh", "M19 2.6667C21.0227 2.6667 22.6667 4.3107 22.6667 6.3333V9.3333H19ZM19.1333 3.4667V8.5333H16.2667V3.4667Z", 1, AN), "t") + khien(1),
   },
 };

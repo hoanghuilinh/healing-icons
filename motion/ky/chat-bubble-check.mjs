@@ -1,7 +1,7 @@
 import { spec, net, mang, khoet, den } from "./_dung.mjs";
-const THAN = "M1.5 4.75C1.5 3.231 2.731 2 4.25 2H13.75C15.269 2 16.5 3.231 16.5 4.75V11.25C16.5 12.769 15.269 14 13.75 14H6.26309L2.71852 16.8357C2.49339 17.0158 2.18496 17.0509 1.92511 16.926C1.66526 16.8011 1.5 16.5383 1.5 16.25V4.75Z";
+const THAN = "M2 6.3333C2 4.308 3.6413 2.6667 5.6667 2.6667H18.3333C20.3587 2.6667 22 4.308 22 6.3333V15C22 17.0253 20.3587 18.6667 18.3333 18.6667H8.3508L3.6247 22.4476C3.3245 22.6877 2.9133 22.7345 2.5668 22.568C2.2203 22.4015 2 22.0511 2 21.6667V6.3333Z";
 /** Phản ứng chung của thân chat-bubble-<dấu>: dấu hích từ góc dưới phải, cả bong bóng bật ngửa 6 độ quanh đỉnh đuôi, quá một chút rồi yên. t: lúc dấu bắt đầu đẩy tới (ms). Bật ngửa (không chúi) vì chúi thì hai đầu nét chạm dấu. */
-export const batThan = (t) => ({ o: "2.25 16.25", r: `${t}G 0, ${t + 140}O -6, ${t + 210}G -6, ${t + 350}G 1, ${t + 470}G 0` });
+export const batThan = (t) => ({ o: "3 21.6667", r: `${t}G 0, ${t + 140}O -6, ${t + 210}G -6, ${t + 350}G 1, ${t + 470}G 0` });
 /** Bốn style dùng chung: khung (nét, hở chỗ dấu), nen (nền Outline Duo đã khoét sẵn), ho và hoD (lỗ quanh dấu, đi theo dấu, bản Fill và Fill Duo), phu(c), phut(c), phutD(c) là dấu bản nét, Fill, Fill Duo. */
 export const bongBong = ({ khung, nen, ho, hoD = ho, phu, phut = phu, phutD = phut }) => ({
   outline: net("than", khung) + phu(2),
@@ -11,24 +11,24 @@ export const bongBong = ({ khung, nen, ho, hoD = ho, phu, phut = phu, phutD = ph
 });
 /** Khung và nền cho dấu tròn bán kính 4 ở (14, 13). */
 export const TRON = {
-  khung: "M15.75 7.0006V4.75C15.75 3.646 14.855 2.75 13.75 2.75H4.25C3.145 2.75 2.25 3.646 2.25 4.75V16.25L6 13.25H7.7552",
-  nen: "M4.25 2.75H13.75C14.855 2.75 15.75 3.645 15.75 4.75V7.39159C15.75 7.53959 15.6857 7.76173 15.5437 7.72018C15.0538 7.57687 14.5358 7.5 14 7.5C10.9654 7.5 8.5 9.96609 8.5 13C8.5 13.0838 8.50188 13.1671 8.5056 13.25H6L2.25 16.25V4.75C2.25 3.645 3.145 2.75 4.25 2.75Z",
+  khung: "M21 9.3341V6.3333C21 4.8613 19.8067 3.6667 18.3333 3.6667H5.6667C4.1933 3.6667 3 4.8613 3 6.3333V21.6667L8 17.6667H10.3403",
+  nen: "M5.6667 3.6667H18.3333C19.8067 3.6667 21 4.86 21 6.3333V9.8555C21 10.0528 20.9143 10.349 20.7249 10.2936C20.0717 10.1025 19.3811 10 18.6667 10C14.6205 10 11.3333 13.2881 11.3333 17.3333C11.3333 17.4451 11.3358 17.5561 11.3408 17.6667H8L3 21.6667V6.3333C3 4.86 4.1933 3.6667 5.6667 3.6667Z",
 };
-const DIA = "M14 9a4 4 0 1 0 0 8a4 4 0 1 0 0-8", TICH = "M12.25 13L13.5 14.25L15.75 11.75", DIAD = "M13.5 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8", TICHD = "M11.75 12L13 13.25L15.25 10.75";
-const ranh = (p, d) => `<path data-part="${p}" fill="none" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="${d}"/>`;
-const DAU = { s: "150O .88, 190G .88, 400O 1.08, 460G 1.08, 640G .97, 780G 1", r: "150O -18, 190G -18, 400O 8, 460G 8, 640G -1, 780G 0", tx: "150O -.1, 190G -.1, 400O -.42, 460G -.42, 640G -.1, 894L -.1, 899L 0", ty: "150O .55, 190G .55, 400O -.6, 460G -.6, 640G .12, 780G 0" };
+const DIA = "M18.6667 12a5.3333 5.3333 0 1 0 0 10.6667a5.3333 5.3333 0 1 0 0-10.6667", TICH = "M16.3333 17.3333L18 19L21 15.6667", DIAD = "M18 10.6667a5.3333 5.3333 0 1 0 0 10.6667a5.3333 5.3333 0 1 0 0-10.6667", TICHD = "M15.6667 16L17.3333 17.6667L20.3333 14.3333";
+const ranh = (p, d) => `<path data-part="${p}" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="${d}"/>`;
+const DAU = { s: "150O .88, 190G .88, 400O 1.08, 460G 1.08, 640G .97, 780G 1", r: "150O -18, 190G -18, 400O 8, 460G 8, 640G -1, 780G 0", tx: "150O -.1333, 190G -.1333, 400O -.56, 460G -.56, 640G -.1333, 894L -.1333, 899L 0", ty: "150O .7333, 190G .7333, 400O -.8, 460G -.8, 640G .16, 780G 0" };
 const NETT = "150O .2, 190G .2, 400G 0";
-// Dấu ở Fill Duo nằm lệch lên trái nên có tâm riêng. Mép phải dấu chạm 18: Chromium vẽ hình đang chạy nhoè thêm 0,1 nên giữ lùi vào 0,1 tới sát lúc hết.
+// Dấu ở Fill Duo nằm lệch lên trái nên có tâm riêng. Mép phải dấu chạm 24: Chromium vẽ hình đang chạy nhoè thêm 0,1 nên giữ lùi vào 0,1 tới sát lúc hết.
 export default {
   y: "Dấu thụt xuống rút ngắn nét tích, bật lên vẽ vụt nét tích ra, hích bong bóng bật ngửa quanh đỉnh đuôi rồi rơi về",
   spec: spec(900, {
-    dau: { o: "14 13", ...DAU }, tich: { o: "14 13", up: "dau", d: NETT },
-    dauD: { o: "13.5 12", ...DAU }, tichD: { o: "13.5 12", up: "dauD", d: NETT },
+    dau: { o: "18.6667 17.3333", ...DAU }, tich: { o: "18.6667 17.3333", up: "dau", d: NETT },
+    dauD: { o: "18 16", ...DAU }, tichD: { o: "18 16", up: "dauD", d: NETT },
     than: batThan(240),
   }, { tron: true }),
   ve: bongBong({
     ...TRON,
-    ho: den("dau", "M14 7.5a5.5 5.5 0 1 0 0 11a5.5 5.5 0 1 0 0-11"), hoD: den("dauD", "M13.5 6.5a5.5 5.5 0 1 0 0 11a5.5 5.5 0 1 0 0-11"),
+    ho: den("dau", "M18.6667 10a7.3333 7.3333 0 1 0 0 14.6667a7.3333 7.3333 0 1 0 0-14.6667"), hoD: den("dauD", "M18 8.6667a7.3333 7.3333 0 1 0 0 14.6667a7.3333 7.3333 0 1 0 0-14.6667"),
     phu: (c) => khoet(ranh("tich", TICH), mang("dau", DIA, c), "t"),
     phutD: (c) => khoet(ranh("tichD", TICHD), mang("dauD", DIAD, c), "t"),
   }),

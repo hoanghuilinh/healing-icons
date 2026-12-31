@@ -1,7 +1,7 @@
 import { spec, net, mang, mo, khoet, track, AN } from "./_dung.mjs";
 import { tai } from "./file.mjs";
 // Dùng chung cho link-2-slash, link-4-slash, link-5-slash: vạch rút dọc theo chính nó về góc trên phải cho xích liền lại, rồi chém xuống.
-export const VACH = "M16 2L2 16";
+export const VACH = "M21.3333 2.6667L2.6667 21.3333";
 /** Độ dài của đường vẽ (chỉ M, L, H, V, C viết hoa). */
 export const dodai = (d) => {
   let x = 0, y = 0, L = 0;
@@ -40,37 +40,37 @@ export const chemXich = (dur, rut, a, b) => {
   const len = (x) => tim(x, 20, a, true), xuong = (x) => tim(x, a, b, false);
   const op = { yen: `0L 1, 1L 0, ${dur - 3}L 0, ${dur - 2}L 1`, dong: `0L 0, 1L 1, ${dur - 3}L 1, ${dur - 2}L 0` };
   return {
-    op, vach: { o: "9 9", d, tx: doc(1), ty: doc(-1) }, len, xuong,
+    op, vach: { o: "12 12", d, tx: doc(1.3333), ty: doc(-1.3333) }, len, xuong,
     /** Khe hở đi theo nửa xích up, dài ngắn cùng vạch. */
-    khe: (o, up) => ({ o, up, d, tx: doc(1), ty: doc(-1) }),
+    khe: (o, up) => ({ o, up, d, tx: doc(1.3333), ty: doc(-1.3333) }),
     /** Nét dài thay cho nét gốc lúc động: dai là đường vẽ tới hết đoạn đã đứt, an là phần giấu đi lúc nghỉ. Mọc ra khi vạch đã rút qua x, thu lại khi lưỡi chém tới x. */
     noi: (o, up, an, x, { moc = 90, thu = 34, tre = 0 } = {}) => { const u = len(x), v = xuong(x) + tre; return { o, up, d: `0L ${an}, ${u}L ${an}, ${u + moc}O 0, ${v}L 0, ${v + thu}L ${an}`, op: op.dong }; },
   };
 };
 /** Dải khoét song song với vạch, từ khoảng cách p tới q (đơn vị, dương là phía dưới phải). */
-export const dai = (part, p, q) => { const m = ((p + q) / 2) * Math.SQRT1_2, f = (v) => +(v + m).toFixed(3); return `<path data-part="${part}" fill="none" stroke="#000" stroke-width="${q - p}" d="M${f(16.6)} ${f(1.4)}L${f(1.4)} ${f(16.6)}"/>`; };
+export const dai = (part, p, q) => { const m = ((p + q) / 2) * Math.SQRT1_2, f = (v) => +(v + m).toFixed(3); return `<path data-part="${part}" fill="none" stroke="#000" stroke-width="${q - p}" d="M${f(22.1333)} ${f(1.8667)}L${f(1.8667)} ${f(22.1333)}"/>`; };
 
-const DUR = 880, V = chemXich(DUR, 0.7, 250, 370), OL = "1.25 9", OP = "16.75 10.5";
-const TRAI = "M7.75098 6.75C7.75098 5.645 6.85598 4.75 5.75098 4.75H3.25098C2.14598 4.75 1.25098 5.645 1.25098 6.75V11.25C1.25098 12.355 2.14598 13.25 3.25098 13.25H4.75098", TRAI2 = "H5.75098C6.85598 13.25 7.75098 12.355 7.75098 11.25";
-const THANH = "M5.00098 9H9.00098", THANH2 = "H12.4", MANH = "M10.251 6.75C10.251 5.645 11.146 4.75 12.251 4.75H13.251";
-const PHAI = "M16.4828 5.7496C16.6533 6.044 16.751 6.3856 16.751 6.75V11.25C16.751 12.355 15.856 13.25 14.751 13.25H12.251C11.3689 13.25 10.6206 12.6796 10.3546 11.8874";
-const nen = (x) => `M${x + 2} 4.75H${x + 4.5}a2 2 0 0 1 2 2V11.25a2 2 0 0 1-2 2H${x + 2}a2 2 0 0 1-2-2V6.75a2 2 0 0 1 2-2z`;
+const DUR = 880, V = chemXich(DUR, 0.7, 250, 370), OL = "1.6667 12", OP = "22.3333 14";
+const TRAI = "M10.3346 9C10.3346 7.5267 9.1413 6.3333 7.668 6.3333H4.3346C2.8613 6.3333 1.668 7.5267 1.668 9V15C1.668 16.4733 2.8613 17.6667 4.3346 17.6667H6.3346", TRAI2 = "H7.668C9.1413 17.6667 10.3346 16.4733 10.3346 15";
+const THANH = "M6.668 12H12.0013", THANH2 = "H16.5333", MANH = "M13.668 9C13.668 7.5267 14.8613 6.3333 16.3347 6.3333H17.668";
+const PHAI = "M21.9771 7.6661C22.2044 8.0587 22.3347 8.5141 22.3347 9V15C22.3347 16.4733 21.1413 17.6667 19.668 17.6667H16.3347C15.1585 17.6667 14.1608 16.9061 13.8061 15.8499";
+const nen = (x) => `M${x + 2.6667} 6.3333H${x + 6}a2.6667 2.6667 0 0 1 2.6667 2.6667V15a2.6667 2.6667 0 0 1-2.6667 2.6667H${x + 2.6667}a2.6667 2.6667 0 0 1-2.6667-2.6667V9a2.6667 2.6667 0 0 1 2.6667-2.6667z`;
 // Lòng mảnh cong chỉ vừa chạm mép vạch nên hở sọc ở cỡ nhỏ: lúc mảnh nằm sát vạch thì có một chấm lót bên dưới, nằm gọn trong phần đặc của hình gốc.
-const LOT = "M10.75 5.65a.45.45 0 1 0 .9 0a.45.45 0 1 0-.9 0z";
+const LOT = "M14.3333 7.5333a.6.6 0 1 0 1.2 0a.6.6 0 1 0-1.2 0z";
 const C = V.xuong(9) + 8, xich = (c, b = c) => (c === 1 ? mang("lot", LOT) : "") + net("yen", TRAI, c) + net("mat", chia(TRAI + TRAI2), c, AN) + net("l", MANH, c) + net("yen", THANH, b) + net("thanh", THANH + THANH2, b, AN) + net("p", PHAI, c);
-const l = { o: OL, r: `40G 0, 190G 2.5, ${C}L 2.5, ${C + 135}O -11, ${C + 160}L -11, 690G 2, 815G 0`, tx: `${C}L 0, ${C + 135}O .55, ${C + 160}L .55, 690G 0`, ty: `${C}L 0, ${C + 135}O -.4, ${C + 160}L -.4, 690G 0` };
+const l = { o: OL, r: `40G 0, 190G 2.5, ${C}L 2.5, ${C + 135}O -11, ${C + 160}L -11, 690G 2, 815G 0`, tx: `${C}L 0, ${C + 135}O .7333, ${C + 160}L .7333, 690G 0`, ty: `${C}L 0, ${C + 135}O -.5333, ${C + 160}L -.5333, 690G 0` };
 export default {
   y: "Vạch rút về góc cho dây xích nằm ngang liền lại, rồi chém đứt ngang giữa dây, mắt trái hất ngược lên, mắt phải rơi trĩu xuống, đung đưa rồi về chỗ",
   spec: spec(DUR, {
     vach: V.vach, l, lot: { ...l, op: "0L 1, 70L 1, 71L 0, 600L 0, 601L 1" }, yen: { ...l, op: V.op.yen },
     // Mắt phải rơi trễ hơn mắt trái một chút.
-    p: { o: OP, r: `40G 0, 190G 1.5, ${C + 15}L 1.5, ${C + 155}O -11, ${C + 180}L -11, 710G 2, 825G 0`, tx: `${C + 15}L 0, ${C + 155}O -.35, ${C + 180}L -.35, 710G 0`, ty: `${C + 15}L 0, ${C + 155}O 1.5, ${C + 180}L 1.5, 710G -.15, 825G 0` },
+    p: { o: OP, r: `40G 0, 190G 1.5, ${C + 15}L 1.5, ${C + 155}O -11, ${C + 180}L -11, 710G 2, 825G 0`, tx: `${C + 15}L 0, ${C + 155}O -.4667, ${C + 180}L -.4667, 710G 0`, ty: `${C + 15}L 0, ${C + 155}O 2, ${C + 180}L 2, 710G -.2, 825G 0` },
     mat: V.noi(OL, "l", an(TRAI, TRAI2), 6.2, { tre: -20, thu: 28 }), thanh: V.noi(OL, "l", an(THANH, THANH2), 10.6),
     khel: V.khe(OL, "l"), khep: V.khe(OP, "p"),
   }, { tron: true }),
   ve: {
     outline: xich(1) + net("vach", VACH, 2),
-    "outline-duo": mo(0.3, khoet(dai("khel", -0.18, 4), mang("l", nen(1.25), 2)), khoet(dai("khep", -4, 2.25), mang("p", nen(10.25), 2), "p")) + xich(1) + net("vach", VACH),
+    "outline-duo": mo(0.3, khoet(dai("khel", -0.24, 5.3333), mang("l", nen(1.6667), 2)), khoet(dai("khep", -5.3333, 3), mang("p", nen(13.6667), 2), "p")) + xich(1) + net("vach", VACH),
     fill: xich(1, 2) + net("vach", VACH, 2),
     "fill-duo": mo(0.4, xich(2)) + net("vach", VACH),
   },

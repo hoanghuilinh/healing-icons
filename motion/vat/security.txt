@@ -10,143 +10,143 @@ circle-asterisk 1040 ring=0 star=1,2,3 | Dấu hoa thị thu bé rồi quay bung
   ring c: s .96@22G 1@40 1.02@50O 1@70S
   all c: s .84@22G 1.02@46O .99@62S 1@78S
 circle-key 1080 ring=0 key=1,2,3,4 | Chìa lùi ra rồi đút sâu vào ổ tròn, vặn nửa vòng
-  key 9,9: tx -1.2@14G 1.6@34F 1.6@72 0@92G; sy 1@36 .25@48S .25@56 1@70S
+  key 12,12: tx -1.6@14G 2.133@34F 2.133@72 0@92G; sy 1@36 .25@48S .25@56 1@70S
   ring c: r 0@36 -16@48S -16@56 0@74G; s 1@30 .95@38O 1@52S
 circle-lock 1000 ring=0 hole=1,2 | Lỗ khoá vặn một phần tư vòng cạch một tiếng rồi trả về, vành nén theo
   hole c: r -8@14G 98@36G 90@44S 90@58 -6@76G 0@90S
   ring c: s .95@14G 1@30 .94@40O 1.01@56S 1@70 .97@78O 1@94S
   all c: r -8@14G 26@36G 22@44S 22@58 -4@76G 0@90S; s .95@14G 1@36
 copy-id 1040 back=0 card=1 id=2,3 | Bản sao trượt tách khỏi thẻ gốc rồi áp trở lại, chữ ID lướt trễ
-  card c: tx -1.3@24G .9@46O 0@68G; ty -1.3@24G .9@46O 0@68G
-  id card>c: tx .5@26G -.5@48O 0@70G
+  card c: tx -1.733@24G 1.2@46O 0@68G; ty -1.733@24G 1.2@46O 0@68G
+  id card>c: tx .667@26G -.667@48O 0@70G
   back c: s 1@16 .95@26O 1.02@48O 1@68S
 cryptography 1100 inner=0,1,4,5 outer=2,3 | Hai nhánh mạch bên trong xoay đảo chỗ cho nhau, vỏ ngoài lách ngược chiều
   @fill-duo outer=0 inner=1,2,3,4
-  inner 9,9: turn 180 14 64; s .88@16G 1@50
-  outer 9,9: r 10@16G -18@44G 5@64S 0@80S
-  all 9,9: turn 180 14 64
+  inner 12,12: turn 180 14 64; s .88@16G 1@50
+  outer 12,12: r 10@16G -18@44G 5@64S 0@80S
+  all 12,12: turn 180 14 64
 door-open 1040 door=0 knob=2 frame=1 | Cánh cửa hé mở rộng ra quanh bản lề rồi khép về, khung rung
   door l: sx 1.05@12G .3@36O .36@50 1.08@66F 1@82S; k 0@12 4@36O 3@50 0@66F
   knob door>c: theo
   frame l: sx 1@62 .88@70O 1@88S
 eye-scanner 1080 eye=0 iris=1 cam=2,3,4,5 | Khung ngắm siết vào, con ngươi liếc hai bên rồi nhìn thẳng
-  iris c: tx -1.7@20G -1.7@28 1.7@46G 1.7@54 0@72G; s 1@66 1.3@76O 1@90S
-  cam 9,9: s .86@20G .86@54 1.04@72O 1@88S
+  iris c: tx -2.267@20G -2.267@28 2.267@46G 2.267@54 0@72G; s 1@66 1.3@76O 1@90S
+  cam 12,12: s .86@20G .86@54 1.04@72O 1@88S
   eye c: sy 1@54 .82@64 1.05@76O 1@90S
 facial-recognition 1100 cam=4,5,6,7 left=1 right=2 nose=0 mouth=3 | Khung quét siết lại, khuôn mặt nháy mắt mỉm cười rồi được nhận ra
-  cam 9,9: s .87@20G .87@56 1.03@74O 1@88S
+  cam 12,12: s .87@20G .87@56 1.03@74O 1@88S
   left b: sy 1@28 .1@38F .1@48 1.15@62O 1@76S
   right b: sy 1@30 1.2@44O 1@66S
   mouth t: sx .75@20G 1.35@46O 1.3@58 1@78S; sy .8@20G 1.5@46O 1.4@58 1@78S
-  nose c: ty 0@20 -.4@44O 0@70S
+  nose c: ty 0@20 -.533@44O 0@70S
 file-scan 1060 line=3 top=0,2 low=1 | Thanh quét chạy dọc lên rồi xuống trang giấy
-  line c: ty -4@26G 4@56S -.4@76G 0@90S; sx 1@8 .92@26 1.03@56 1@80
+  line c: ty -5.333@26G 5.333@56S -.533@76G 0@90S; sx 1@8 .92@26 1.03@56 1@80
   top b: sy 1@14 .95@26O 1.01@46 1@62S
   low t: sy 1@44 .9@56O 1.02@72 1@86S
 fingerprint 1100 arcs*=3,4,2,1,0 | Vân tay in ra từng đường một, từ lõi lan ra ngoài
   arcs c: draw 14 64; step 7
 flashlight 1040 body=4,5,6,0 btn=7 rays*=1,2,3 | Nút bấm lún xuống, đèn pin giật nhẹ, ba tia sáng loé ra
   btn c: s .4@20F .5@30 1.5@44O 1@62S
-  body 4,14: r 4@18G -6@38O 2@56S 0@72S; tx -.3@18G .4@38O 0@60S
-  rays 11,8: s 1@6 .2@18F .2@24 1.18@44O .92@58S 1.06@72S 1@86S; step 5
+  body 5.333,18.667: r 4@18G -6@38O 2@56S 0@72S; tx -.4@18G .533@38O 0@60S
+  rays 14.667,10.667: s 1@6 .2@18F .2@24 1.18@44O .92@58S 1.06@72S 1@86S; step 5
 hand-2-shield 1040 hand=0,1,2,3 shield=5 half=4 | Bàn tay xô ra ngăn lại, khiên dựng bật lên che chắn
-  hand 6,16: r -9@20G 7@42O -2@60S 0@76S; s .95@20G 1@42
+  hand 8,21.333: r -9@20G 7@42O -2@60S 0@76S; s .95@20G 1@42
   shield b: sy .8@24G 1.12@48O .97@64S 1@80S; r 0@24 9@48O -3@66S 0@82S
   half shield>c: theo
 hand-holding-key 1060 key=0,1,2,3 hand=4,5,6 | Bàn tay tung chìa khoá lên, chìa lộn nghiêng rồi rơi vào lòng tay
-  key c: ty .5@16G -1@38O 0@58F .4@66 0@80; r 0@16 -20@36O 12@50S 0@60F
+  key c: ty .667@16G -1.333@38O 0@58F .533@66 0@80; r 0@16 -20@36O 12@50S 0@60F
   hand b: ty 0@14; sy .94@16G 1.02@34O 1@56 .88@64O 1@84G
 incognito 1080 hat=0,3 left=1 right=2 mid=4 | Mũ kéo sụp che mặt, kính trễ xuống rồi đẩy lên lại
-  hat 15,8: r -3@12G 9@32O 7@48 -2@66G 0@82S; ty 0@12 .9@32O .7@48 -.4@66G 0@82S
-  mid c: ty 0@16 1.2@36F 1.1@50 -.4@68O 0@84S
-  left 9,13: ty 0@16 1.2@36F 1.1@50 -.4@68O 0@84S; r 0@16 -5@36F 0@68O
-  right 9,13: ty 0@16 1.2@36F 1.1@50 -.4@68O 0@84S; r 0@16 5@36F 0@68O
+  hat 20,10.667: r -3@12G 9@32O 7@48 -2@66G 0@82S; ty 0@12 1.2@32O .933@48 -.533@66G 0@82S
+  mid c: ty 0@16 1.6@36F 1.467@50 -.533@68O 0@84S
+  left 12,17.333: ty 0@16 1.6@36F 1.467@50 -.533@68O 0@84S; r 0@16 -5@36F 0@68O
+  right 12,17.333: ty 0@16 1.6@36F 1.467@50 -.533@68O 0@84S; r 0@16 5@36F 0@68O
 input-password 1060 dots*=0,1 field=3 body=2 loop=4 | Hai ký tự gõ vào, càng khoá nhấc lên rồi sập chặt
   dots b: s 1@4 .1@16F .1@20 1.5@38O 1@54S; step 10
-  loop b: ty 0@30 -1.2@46O -1.1@54 .5@66F 0@80S; sy 1@30 1.15@46O 1@66F
+  loop b: ty 0@30 -1.6@46O -1.467@54 .667@66F 0@80S; sy 1@30 1.15@46O 1@66F
   body b: sy 1@60 .84@69O 1@88G; sx 1@60 1.05@69O 1@88G
   field l: sx .97@16G 1.01@38O 1@58S
 input-password-alert 1040 dots=0,1 warn=2 bar=3 dot=4 field=5 | Tam giác cảnh báo lắc cảnh cáo, ô mật khẩu giật lùi
-  warn 14.4,17: r -13@16G 13@30S -10@44S 7@58S -3@72S 0@86S
+  warn 19.2,22.667: r -13@16G 13@30S -10@44S 7@58S -3@72S 0@86S
   bar warn>c: sy 1@14 1.3@34O 1@60S
   dot warn>c: theo
-  field c: tx 0@20 -.5@32O .4@46S -.2@60S 0@76S
-  dots c: tx 0@24 -.7@36O .5@50S 0@68S
+  field c: tx 0@20 -.667@32O .533@46S -.267@60S 0@76S
+  dots c: tx 0@24 -.933@36O .667@50S 0@68S
 input-password-check 1000 dots*=0,1 badge=3 field=2 | Mật khẩu đúng: dấu tích xoay bật vào đóng dấu cộp
   badge c: s .15@24F .15@30 1.16@48O .94@62S 1@78S; r 0@20 -70@28 8@50O 0@68S
   field l: r 0@44 -1.5@54O 0@72S; sy 1@44 .95@54O 1@72S
-  dots b: ty 0@44 -1.2@56O 0@70F; step 6
+  dots b: ty 0@44 -1.6@56O 0@70F; step 6
 input-password-edit 1080 dots*=0,1 pen=3 field=2 | Bút gạch gạch sửa lại, từng chấm được viết mới
-  pen 9.7,16.7: tx -1@14G .5@28S -.8@40S .4@52S 0@74G; r 6@14G -9@28S 7@40S -6@52S 0@74G
+  pen 12.933,22.267: tx -1.333@14G .667@28S -1.067@40S .533@52S 0@74G; r 6@14G -9@28S 7@40S -6@52S 0@74G
   dots c: s 1@14 .1@30F .1@36 1.45@54O 1@72S; step 9
   field l: sx 1@14 1.02@40 1@66
 input-password-pointer 1000 dots=0,1 cur=3 field=2 | Con trỏ lướt vào ô, bấm một cái, ô lún xuống
-  cur 11,12: tx .5@14G -1.4@36G -1.4@60 0@84G; ty .4@14G -1.2@36G -1.2@60 0@84G; s 1@38 .74@47F 1.06@60O 1@74S
+  cur 14.667,16: tx .667@14G -1.867@36G -1.867@60 0@84G; ty .533@14G -1.6@36G -1.6@60 0@84G; s 1@38 .74@47F 1.06@60O 1@74S
   field c: s 1@43 .94@50O 1.01@66S 1@82S
   dots c: s 1@43 1.4@58O 1@76S
 input-password-settings 1080 dots=0,1 gear=2,3,4,5,6,7,8,9,11 field=10 | Bánh răng quay hai nấc khựng khựng, hai chấm dịch theo
   gear c: r -10@12G 46@30O 45@40 98@58O 90@76S
-  dots c: tx 0@14 .7@30O .5@40 -.5@58O 0@76S
+  dots c: tx 0@14 .933@30O .667@40 -.667@58O 0@76S
   field l: sx 1@14 .98@30 1.01@58 1@76
 input-password-xmark 1000 dots*=0,1,2 one=3 two=5 field=4 | Sai mật khẩu: hai nét chéo chém lần lượt, cả ô lắc đầu
   @outline-duo field=0,5 one=1 two=2 dots0=3 dots1=4
   one c: s .1@18F 1.25@36O 1@52S; r 0@14 -30@18 0@36O
   two c: s 1@12 .1@28F 1.25@46O 1@62S; r 0@20 30@28 0@46O
-  field c: tx 0@32 -.6@40O .6@52S -.4@64S .2@76S 0@88S
-  dots c: tx 0@32 -1@42O .9@54S -.5@66S 0@80S; step 3
+  field c: tx 0@32 -.8@40O .8@52S -.533@64S .267@76S 0@88S
+  dots c: tx 0@32 -1.333@42O 1.2@54S -.667@66S 0@80S; step 3
 key 1020 body=1 hole=0 | Chìa khoá chúi vào ổ, vặn mạnh một góc rồi rút ra
-  body 5.7,12.5: r -8@16G 24@40O 20@52 -4@72G 0@88S; s .95@16G 1.02@40O 1@60
+  body 7.6,16.667: r -8@16G 24@40O 20@52 -4@72G 0@88S; s .95@16G 1.02@40O 1@60
   hole body>c: s 1@30 .6@42O 1.2@66O 1@84S
-  all 5.7,12.5: r -8@16G 24@40O 20@52 -4@72G 0@88S; s .95@16G 1.02@40O 1@60
+  all 7.6,16.667: r -8@16G 24@40O 20@52 -4@72G 0@88S; s .95@16G 1.02@40O 1@60
 key-2 1040 bow=3 shaft=0,1,2 | Chìa lùi lấy đà rồi đâm chéo vào ổ, răng chìa gõ hai nấc
   @fill all=0
   shaft bl: s .8@18G 1.05@40F .98@54O 1@70S; r 0@40 -5@52O 3@66S 0@80S
-  bow c: tx -.3@18G .8@40F .5@54 0@78G; ty .3@18G -.8@40F -.5@54 0@78G; s 1.1@18G .94@40F 1@60S
-  all bl: tx -.2@18G 1@40F .7@54 0@78G; ty .2@18G -1@40F -.7@54 0@78G; s .9@18G .9@60 1@82
+  bow c: tx -.4@18G 1.067@40F .667@54 0@78G; ty .4@18G -1.067@40F -.667@54 0@78G; s 1.1@18G .94@40F 1@60S
+  all bl: tx -.267@18G 1.333@40F .933@54 0@78G; ty .267@18G -1.333@40F -.933@54 0@78G; s .9@18G .9@60 1@82
 key-3 1060 shaft=0,1,2 bow=3 eye=4 | Chìa đứng xoay quanh thân như đang vặn ổ, răng quẹt sang trái rồi về
-  shaft 8.8,9: sx 1.05@12G -.8@38G -.8@50 1.08@72G 1@88S
+  shaft 11.733,12: sx 1.05@12G -.8@38G -.8@50 1.08@72G 1@88S
   bow c: sx 1.02@12G .3@26S 1@38S 1@50 .3@61S 1@72S
   eye c: sx 1.02@12G .3@26S 1@38S 1@50 .3@61S 1@72S; s 1@72 1.4@82O 1@96S
 key-4 1100 body=1 hole=0 | Chìa treo trên móc đung đưa rồi nằm yên
-  body 9,4.4: r 9@14G -19@34S 14@54S -8@72S 3@86S
+  body 12,5.867: r 9@14G -19@34S 14@54S -8@72S 3@86S
   hole body>c: theo
-  all 9,4.4: r 9@14G -19@34S 14@54S -8@72S 3@86S
+  all 12,5.867: r 9@14G -19@34S 14@54S -8@72S 3@86S
 key-nodes 1100 key=0,1,2,3 one=5,7 two=4,6 three=8,9 | Chìa vặn một cái, ba nút khoá con bật xuống lần lượt
-  key 5,4.3: r -6@14G 11@30O 0@50S; tx -.3@14G .4@30O 0@50S
-  one 6,9: s 1@16 .25@28F 1.12@46O 1@62S
-  two 9,9: s 1@24 .25@38F 1.12@56O 1@72S
-  three 12,9: s 1@32 .25@48F 1.12@66O 1@82S
+  key 6.667,5.733: r -6@14G 11@30O 0@50S; tx -.4@14G .533@30O 0@50S
+  one 8,12: s 1@16 .25@28F 1.12@46O 1@62S
+  two 12,12: s 1@24 .25@38F 1.12@56O 1@72S
+  three 16,12: s 1@32 .25@48F 1.12@66O 1@82S
 law-shield 1040 shield=2 head=0 grip=1 | Búa thẩm phán giơ lên gõ mạnh xuống khiên, khiên rung
-  head 16,16: r 22@22G 24@30 -20@42F -13@52O -16@58 3@78G 0@92S
+  head 21.333,21.333: r 22@22G 24@30 -20@42F -13@52O -16@58 3@78G 0@92S
   grip head>c: theo
-  shield 8,16: tx 0@41 -.6@47O .3@60S 0@76S; r 0@41 -3@48O 1@64S 0@80S
+  shield 10.667,21.333: tx 0@41 -.8@47O .4@60S 0@76S; r 0@41 -3@48O 1@64S 0@80S
 lock-circle 1040 loop=1 body=2 hole=0 | Ổ khoá số vặn núm một vòng, càng nhảy lên rồi sập lại
   body c: s .95@14G 1@34 1@66 .93@74O 1@92G
-  hole 9,11.5: turn 360 12 50; s 1@50 1.3@58O 1@74S
-  loop b: ty 0@44 -1.3@56O -1.1@62 .4@72F 0@86S
+  hole 12,15.333: turn 360 12 50; s 1@50 1.3@58O 1@74S
+  loop b: ty 0@44 -1.733@56O -1.467@62 .533@72F 0@86S
 lock-circle-open 1020 loop=1 body=2 hole=0 | Càng đang hé giật bật cao thêm một nấc rồi trễ về, thân nẩy
-  loop 6.5,8: r 4@16G -20@38O -14@52 4@70S 0@86S
+  loop 8.667,10.667: r 4@16G -20@38O -14@52 4@70S 0@86S
   body b: sy .9@16G 1.03@38O .98@58S 1@76S; sx 1.03@16G .98@38O 1@58S
   hole c: s .7@16G 1.5@40O 1@64S
 lock-circle-open-2 1060 loop=0 body=2 hole=1 | Thân khoá đung đưa dưới càng mở như bị treo lệch
-  body 6.7,7: r 6@16G -12@36S 8@56S -4@74S 0@90S
+  body 8.933,9.333: r 6@16G -12@36S 8@56S -4@74S 0@90S
   hole body>c: theo
   loop b: r -2@16G 5@36S -3@56S 1@74S
 lock-key 1080 loop=0 body=3 key=1,2,4 | Chìa đâm vào thân khoá vặn một cái, càng khoá bật tung rồi sập
-  key c: tx .4@12G -1.5@28F -1.5@50 0@72G; sy 1@30 .3@39S 1@50S
-  loop bl: r 0@38 -17@52O -14@62 0@76F; ty 0@38 -.4@52O 0@76F
-  body b: tx 0@26 -.4@34O 0@50S; sy 1@72 .9@80O 1@97G
+  key c: tx .533@12G -2@28F -2@50 0@72G; sy 1@30 .3@39S 1@50S
+  loop bl: r 0@38 -17@52O -14@62 0@76F; ty 0@38 -.533@52O 0@76F
+  body b: tx 0@26 -.533@34O 0@50S; sy 1@72 .9@80O 1@97G
 lock-open 1000 loop=0 body=2 hole=1 | Càng cố sập xuống nhưng nẩy tung ra, khoá vẫn mở
-  loop bl: r -4@14G 13@32F -13@50O 5@66S 0@82S; ty -.3@14 1@32F -.5@50O 0@72S
+  loop bl: r -4@14G 13@32F -13@50O 5@66S 0@82S; ty -.4@14 1.333@32F -.667@50O 0@72S
   body b: sy 1@28 .84@38O 1.03@56S 1@74S; sx 1@28 1.05@38O .99@56S 1@74S
   hole c: sy 1@32 .6@40O 1.4@56O 1@74S
 lock-open-2 1040 loop=0 body=2 hole=1 | Càng khoá quay quắt sang bên quanh chân trụ rồi trở lại, lỗ khoá vặn
-  loop br: sx 1.05@14G -1@38G -1@50 1.05@70G 1@84S; ty 0@14 -.6@26O .5@38F .5@50 -.5@60 0@70G
+  loop br: sx 1.05@14G -1@38G -1@50 1.05@70G 1@84S; ty 0@14 -.8@26O .667@38F .667@50 -.667@60 0@70G
   hole c: r 0@8 90@30G 90@46 0@68G
   body b: sy .95@14G 1.01@36O 1@62 .92@70O 1@90G
 lock-password 1100 body=1 loop=0 hole=6 dots*=2,3,4,5 | Bốn chấm mã nhảy lần lượt, đủ số thì ổ khoá sập chặt
-  dots b: ty .2@8 -1.6@20O 0@34F; s .8@8 1.1@20O 1@36; step 9
-  loop b: ty .6@14G -.7@34O -.7@56 .5@68F 0@82S
+  dots b: ty .267@8 -2.133@20O 0@34F; s .8@8 1.1@20O 1@36; step 9
+  loop b: ty .8@14G -.933@34O -.933@56 .667@68F 0@82S
   hole c: s 1@60 .6@70O 1.5@82O 1@97S
   body b: sy 1@62 .86@72O 1@92G; sx 1@62 1.05@72O 1@92G
 magic-shield 1080 shield=1 star=3 tiny=2 | Sao phép lớn xoay toả trong khiên, sao nhỏ loé đáp trễ
@@ -159,30 +159,30 @@ passport 1060 cover=1 photo=0 line=2 | Bìa hộ chiếu gập mở quanh gáy, 
   line cover>c: sx 1@54 .4@66F 1.2@82O 1@97S
   all l: sx 1.03@14G .6@36O .65@48 1.03@66F 1@82S; k 0@14 -6@36O -5@48 0@66F
 password 1120 a=3,4,5,6,7 b=8,9,10,11,12 c=13,14,15,16,17 la=2 lb=0 lc=1 | Ba dấu sao rơi xuống ba ô lần lượt, vạch dưới mỗi ô lún theo
-  a 2.8,7.6: ty -2.2@14O .8@28F -.3@38O 0@50S; r 360@36G
-  la c: ty 0@25 .8@32O 0@50S; sx 1@25 .85@32O 1@50S
-  b 9,7.6: ty 0@16 -2.2@32O .8@46F -.3@56O 0@68S; r 0@18 360@54G
-  lb c: ty 0@43 .8@50O 0@68S; sx 1@43 .85@50O 1@68S
-  c 15.2,7.6: ty 0@34 -2.2@50O .8@64F -.3@74O 0@86S; r 0@36 360@72G
-  lc c: ty 0@61 .8@68O 0@86S; sx 1@61 .85@68O 1@86S
-  root 9,9: s .9@12O .9@80 1@98G
+  a 3.733,10.133: ty -2.933@14O 1.067@28F -.4@38O 0@50S; r 360@36G
+  la c: ty 0@25 1.067@32O 0@50S; sx 1@25 .85@32O 1@50S
+  b 12,10.133: ty 0@16 -2.933@32O 1.067@46F -.4@56O 0@68S; r 0@18 360@54G
+  lb c: ty 0@43 1.067@50O 0@68S; sx 1@43 .85@50O 1@68S
+  c 20.267,10.133: ty 0@34 -2.933@50O 1.067@64F -.4@74O 0@86S; r 0@36 360@72G
+  lc c: ty 0@61 1.067@68O 0@86S; sx 1@61 .85@68O 1@86S
+  root 12,12: s .9@12O .9@80 1@98G
 password-2 1080 cur=0 a=1,2,3,4,5 b=6,7,8,9,10 | Gõ mật khẩu: sao bật ra từng cái, con trỏ bị đẩy tới rồi nháy
-  a 4.3,8.8: s .1@14F .1@18 1.25@34O 1@50S; r 0@14 -60@18 0@36O
-  b 10.5,8.8: s 1@12 .1@24F .1@34 1.25@50O 1@66S; r 0@24 -60@34 0@52O
-  cur c: tx 0@8 -4@22G -4@30 -2@40O -2@46 .4@58O 0@70S; sy 1@70 .4@78F 1.04@90O 1@98S
+  a 5.733,11.733: s .1@14F .1@18 1.25@34O 1@50S; r 0@14 -60@18 0@36O
+  b 14,11.733: s 1@12 .1@24F .1@34 1.25@50O 1@66S; r 0@24 -60@34 0@52O
+  cur c: tx 0@8 -5.333@22G -5.333@30 -2.667@40O -2.667@46 .533@58O 0@70S; sy 1@70 .4@78F 1.04@90O 1@98S
 person-door 1080 gate=0 head=1 torso=2 arm=3 leg=4 | Người sải bước lao ra cửa, tay chân vung, khung cửa rung
-  torso 6,17: tx -.6@16G 1.3@40F .9@54 0@76G; k 5@16G -8@40F -5@54 0@76G
-  head c: tx -.4@16G 2.3@42F 1.6@56 0@78G; ty 0@16 .3@30 -.3@42 0@60
-  arm tr: tx -.5@16G 1.8@40F 1.2@54 0@76G; r -24@16G 26@40O -10@60S 0@78S
-  leg tl: tx -.5@16G 1.5@40F 1@54 0@76G; r 26@16G -30@40O 12@60S 0@78S
+  torso 8,22.667: tx -.8@16G 1.733@40F 1.2@54 0@76G; k 5@16G -8@40F -5@54 0@76G
+  head c: tx -.533@16G 3.067@42F 2.133@56 0@78G; ty 0@16 .4@30 -.4@42 0@60
+  arm tr: tx -.667@16G 2.4@40F 1.6@54 0@76G; r -24@16G 26@40O -10@60S 0@78S
+  leg tl: tx -.667@16G 2@40F 1.333@54 0@76G; r 26@16G -30@40O 12@60S 0@78S
   gate r: sx 1@42 .88@50O 1.03@66S 1@82S
 scan-lock 1060 cam=0,1,2,3 body=4 loop=5 | Khung quét khép vào khoá, càng sập xuống khi nhận đúng
-  cam 9,9: s .87@20G .87@50 1.04@70O 1@86S
-  loop b: ty 0@8 -1.1@24O -1.1@42 .5@54F 0@68S; sy 1@8 1.12@24O 1.12@42 1@54F
+  cam 12,12: s .87@20G .87@50 1.04@70O 1@86S
+  loop b: ty 0@8 -1.467@24O -1.467@42 .667@54F 0@68S; sy 1@8 1.12@24O 1.12@42 1@54F
   body b: sy 1@50 .84@58O 1.03@72S 1@86S; sx 1@50 1.06@58O 1@74S
 scan-text 1080 cam=0,1,2,3 rows*=5,4,6 | Từng dòng chữ được dò sáng lên, khung ngắm nới ra theo
   rows l: sx 1@4 .15@18F .15@24 1.12@48O 1@66S; step 12
-  cam 9,9: s .9@20G 1.03@56O 1@78S
+  cam 12,12: s .9@20G 1.03@56O 1@78S
 shield 1020 shield=0 | Khiên xoay nghiêng thủ thế rồi quay thẳng ra chặn cú đập
   shield c: sx 1.02@12G .3@30S .34@38 1.05@54F .95@62O 1@80S; sy 1@38 1.02@52 .94@60O 1@78S; r 0@12 -6@30 -5@38 0@54F
 shield-2 1060 shield=2 up=0 across=1 | Hai nẹp sắt đóng chéo vào khiên: nẹp dọc trước, nẹp ngang sau
@@ -194,50 +194,50 @@ shield-2 1060 shield=2 up=0 across=1 | Hai nẹp sắt đóng chéo vào khiên:
 shield-alert 1020 shield=0 bar=1 dot=2 | Khiên phồng báo động hai nhịp, dấu than nẩy căng theo
   shield c: beat 1.05
   bar b: sy .7@14G 1.35@30O .85@46S 1.2@60O 1@78S
-  dot c: s .7@16G 1.6@32O .85@48S 1.3@62O 1@80S; ty 0@16 .4@30 0@46
+  dot c: s .7@16G 1.6@32O .85@48S 1.3@62O 1@80S; ty 0@16 .533@30 0@46
   all c: s .86@12G 1.03@28O .92@44S 1.01@58O 1@76S
 shield-check 980 shield=0 mark=1 | Dấu tích vạch một phát dứt khoát, khiên giậm xuống chắc nịch
   mark c: draw 16 46; s 1@40 1.15@50O 1@68S
   shield b: sy 1.02@18G 1@34 .9@48O 1.02@64S 1@80S; sx 1@34 1.04@48O 1@66S
-  all b: ty .3@14 -.5@28O 0@42F; sy .95@14G 1.03@28O 1@42 .86@49O 1.02@66S 1@82S; sx 1@42 1.05@49O 1@68S
+  all b: ty .4@14 -.667@28O 0@42F; sy .95@14G 1.03@28O 1@42 .86@49O 1.02@66S 1@82S; sx 1@42 1.05@49O 1@68S
 shield-globe 1100 shield=3 globe=2 lat=1 lon=0 | Quả cầu tự xoay, kinh tuyến lướt qua, khiên khép che
   lon c: sx .1@18F 1.6@38O .1@54S 1.15@74O 1@90S
   lat globe>c: sy 1@18 1.4@38 1@54
   globe c: r -8@18G 14@48S -4@68S 0@84S; s .92@18G 1.03@44O 1@64S
-  shield 3,3: s .97@18G 1.02@44O 1@66S; r 0@20 2@44 0@66
+  shield 4,4: s .97@18G 1.02@44O 1@66S; r 0@20 2@44 0@66
 shield-halved 1040 shield=1 line=0 | Khiên quay lật qua sống giữa, trưng nửa kia rồi về
-  shield 9,9: sx 1.03@14G .16@32S .9@46S .9@52 .16@66S 1.04@82S 1@94S
+  shield 12,12: sx 1.03@14G .16@32S .9@46S .9@52 .16@66S 1.04@82S 1@94S
   line shield>c: sy 1@14 1.02@40 1@66
-  all 9,9: sx 1.03@14G .16@32S .9@46S .9@52 .16@66S 1.04@82S 1@94S
+  all 12,12: sx 1.03@14G .16@32S .9@46S .9@52 .16@66S 1.04@82S 1@94S
 shield-key 1080 shield=0 key=1,2,3 | Chìa đút từ phải vào giữa khiên, vặn cạch, khiên siết lại
-  key 11.5,9: tx .6@14G -1.6@34F -1.6@62 0@84G; sy 1@36 .25@47S 1@58S
+  key 15.333,12: tx .8@14G -2.133@34F -2.133@62 0@84G; sy 1@36 .25@47S 1@58S
   shield c: s 1@30 .95@38O 1@50 1.02@60O 1@78S
 shield-keyhole 1040 shield=2 hole=0,1 | Lỗ khoá quay nửa vòng qua lại rồi khựng, khiên phập phồng
-  hole 9,8: r 10@12G -60@32O 60@54S -6@74S 0@88S; s 1@12 1.12@32 1.12@54 1@76
+  hole 12,10.667: r 10@12G -60@32O 60@54S -6@74S 0@88S; s 1@12 1.12@32 1.12@54 1@76
   shield c: s 1@12 .96@32 1.02@54 .98@72 1@88
   all c: r 3@12G -10@32O 9@54S -3@74S 0@88S; s 1@12 .95@32 1@74
 shield-lock 1020 shield=2 body=0 loop=1 | Ổ khoá nhảy bập lên khiên rồi sập chốt
-  body b: ty 0@12 -1.4@28O 0@42F; sy .9@12G 1@28 1@52 .8@62O 1.03@78S 1@90S; sx 1.04@12G 1@28 1@52 1.05@62O 1@80S
-  loop b: ty 0@12 -2.4@30O -1.3@42 -1.1@48 .5@58F 0@74S
-  shield 3,16: r 0@40 -2.5@48O 1@62S 0@78S
+  body b: ty 0@12 -1.867@28O 0@42F; sy .9@12G 1@28 1@52 .8@62O 1.03@78S 1@90S; sx 1.04@12G 1@28 1@52 1.05@62O 1@80S
+  loop b: ty 0@12 -3.2@30O -1.733@42 -1.467@48 .667@58F 0@74S
+  shield 4,21.333: r 0@40 -2.5@48O 1@62S 0@78S
 shield-slash 1000 left=0 right=2 slash=1 | Vạch chém xẻ đôi khiên, hai mảnh dạt ra rồi khép lại
   slash c: draw 16 42
-  left br: tx 0@32 -.8@46O -.6@54 0@74G; ty 0@32 -.8@46O -.6@54 0@74G; r 0@32 -5@46O 0@74G
-  right tl: tx 0@32 .8@46O .6@54 0@74G; ty 0@32 .8@46O .6@54 0@74G; r 0@32 -5@46O 0@74G
+  left br: tx 0@32 -1.067@46O -.8@54 0@74G; ty 0@32 -1.067@46O -.8@54 0@74G; r 0@32 -5@46O 0@74G
+  right tl: tx 0@32 1.067@46O .8@54 0@74G; ty 0@32 1.067@46O .8@54 0@74G; r 0@32 -5@46O 0@74G
 square-lock 1060 frame=2 hole=0,1 | Chìa sai: lỗ khoá lắc giật trái phải, rồi vặn trọn sang phải
-  hole 9,7.8: r -22@14O 18@26S -14@36S 0@44S 90@62O 90@70 0@90G
-  frame c: tx 0@8 -.4@16S .4@28S -.3@38S 0@48S; s 1@56 .95@64O 1@82S
-  all c: tx 0@6 -.8@15S .8@27S -.6@38S 0@48S; s 1@52 .93@62O 1@82S
+  hole 12,10.4: r -22@14O 18@26S -14@36S 0@44S 90@62O 90@70 0@90G
+  frame c: tx 0@8 -.533@16S .533@28S -.4@38S 0@48S; s 1@56 .95@64O 1@82S
+  all c: tx 0@6 -1.067@15S 1.067@27S -.8@38S 0@48S; s 1@52 .93@62O 1@82S
 window-key 1080 win=3,2,0,1 key=4,5,6 | Chìa vặn mở góc cửa sổ, cả khung bật sáng nhích lên
-  key 11.7,14.3: r 10@14G -34@36O -28@48 6@68G 0@84S; tx 0@14 -.6@36O 0@66G
+  key 15.6,19.067: r 10@14G -34@36O -28@48 6@68G 0@84S; tx 0@14 -.8@36O 0@66G
   win bl: s 1@30 .96@38O 1.02@54S 1@72S; r 0@30 1.5@40O 0@60S
 window-lock 1040 win=3,2 btns*=0,1 body=4 loop=5 | Hai nút cửa sổ tắt dần, ổ khoá sập xuống khoá màn hình
-  loop b: ty 0@16 -1.3@34O -1.2@46 .5@58F 0@74S; sy 1@16 1.15@34O 1.12@46 1@58F
+  loop b: ty 0@16 -1.733@34O -1.6@46 .667@58F 0@74S; sy 1@16 1.15@34O 1.12@46 1@58F
   body b: sy 1@54 .82@62O 1.02@78S 1@92S; sx 1@54 1.05@62O 1@80S
   btns c: s 1@34 .15@48F .15@58 1.35@76O 1@92S; step 6
   win tl: s 1@54 .97@63O 1@82S
 window-shield 1060 win=3,2 btns=0,1 shield=5 half=4 | Khiên trượt vào chắn góc cửa sổ, xoay mặt rồi đứng vững
-  shield c: sx 1.04@14G .2@32S 1.1@48O .97@64S 1@80S; ty 0@14 -1@32 .3@50F 0@66S
+  shield c: sx 1.04@14G .2@32S 1.1@48O .97@64S 1@80S; ty 0@14 -1.333@32 .4@50F 0@66S
   half shield>c: theo
-  btns c: tx 0@44 -.5@54O 0@72S
+  btns c: tx 0@44 -.667@54O 0@72S
   win tl: s 1@44 .97@53O 1.01@68S 1@82S

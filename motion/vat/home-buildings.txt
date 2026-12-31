@@ -5,35 +5,35 @@ apartment-building 1080 frame=8 ground=7 door=4 wins*=1,0,3,5,2,6 | Toà nhà r�
   wins frame>c: s 1@6 .05@18F .05@30 1.45@52O 1@72S; step 5
   all b: sy .84@16G 1.04@36O .98@54S 1.01@70S; sx 1.06@16G .96@36O 1.01@54S 1@70S
 armchair 960 legs=0,1 back=2 body=3 | Có người ngồi phịch xuống, nệm lún sâu, lưng ghế ngả ra rồi đẩy bật lại
-  body 9,16: ty -.4@14G; sy 1@14 .8@32F .84@48 1.05@66O 1@84S; sx .98@14 1.06@32F 1.05@48 .98@66O 1@84S
-  back 9,9: ty -.4@14G 1.9@33F 1.6@49 -.5@67O 0@86S; sx 1@14 1.08@33 1.06@49 1@67
+  body 12,21.333: ty -.533@14G; sy 1@14 .8@32F .84@48 1.05@66O 1@84S; sx .98@14 1.06@32F 1.05@48 .98@66O 1@84S
+  back 12,12: ty -.533@14G 2.533@33F 2.133@49 -.667@67O 0@86S; sx 1@14 1.08@33 1.06@49 1@67
   legs b: sy 1@24 .8@34O 1@60G
-  all 9,17: sy 1.03@14G .8@32F .84@48 1.05@66O 1@84S; sx .98@14G 1.06@32F 1.05@48 .98@66O 1@84S
+  all 12,22.667: sy 1.03@14G .8@32F .84@48 1.05@66O 1@84S; sx .98@14G 1.06@32F 1.05@48 .98@66O 1@84S
 basement 1000 frame=3 floor=0 low=1 up=2 | Bậc thang gập xuống tầng hầm từng bậc một
   frame c: s 1@46 .95@54O 1.01@70S 1@84
   up tr: sx 1@6 0@22F 1@42O; sy 1@6 0@22F 1@42O
   low tr: sx 1@6 0@18F 0@34 1@56O; sy 1@6 0@18F 0@34 1@56O
-  floor c: sx 1@50 1.08@60O 1@78S; ty 0@50 .3@58O 0@76G
-  all t: ty 0@14 1.2@30F .9@36 1.9@50F 1.6@58 0@84G; sy 1@50 .9@56O 1@80G
+  floor c: sx 1@50 1.08@60O 1@78S; ty 0@50 .4@58O 0@76G
+  all t: ty 0@14 1.6@30F 1.2@36 2.533@50F 2.133@58 0@84G; sy 1@50 .9@56O 1@80G
 bathtub 1040 tap=0 tub=1 rim=2 feet=3,4 | Vòi rướn cổ xả nước, bồn đầy lún xuống rồi chòng chành
-  tap 5,9: r -10@16G 14@36O 10@52 -2@72G 0@88; sy .92@16G 1.04@36O 1@60
-  tub 9,9.5: r 0@34 5@48O -4@64S 2@80S; sy 1@34 1.05@48O 1@74G
-  rim 9,9.5: r 0@34 3@48O -2.5@64S 1@80S; ty 0@34 .3@46 0@70
+  tap 6.667,12: r -10@16G 14@36O 10@52 -2@72G 0@88; sy .92@16G 1.04@36O 1@60
+  tub 12,12.667: r 0@34 5@48O -4@64S 2@80S; sy 1@34 1.05@48O 1@74G
+  rim 12,12.667: r 0@34 3@48O -2.5@64S 1@80S; ty 0@34 .4@46 0@70
   feet b: sy 1@38 .75@48O 1@72G
-  all 9,17: r -4@16G 6@38O -4@58S 2@76S; sy .93@16G 1.03@38O 1@60S
+  all 12,22.667: r -4@16G 6@38O -4@58S 2@76S; sy .93@16G 1.03@38O 1@60S
 bed 1100 blanket=0 head=1 board=2 frame=3 | Người ngủ hít sâu, chăn phồng lên rồi xẹp theo hơi thở
   blanket b: sy .9@16G 1.28@42S 1.24@52 .94@74S 1@90S; sx 1.02@16G .97@42S 1@74S
-  head b: ty .2@16G -1.3@44S -1.1@54 .2@76S 0@92S; r -8@16G 14@44S 10@54 0@80S
-  frame c: ty 0@60 .25@74 0@92
+  head b: ty .267@16G -1.733@44S -1.467@54 .267@76S 0@92S; r -8@16G 14@44S 10@54 0@80S
+  frame c: ty 0@60 .333@74 0@92
 bed-double 980 pillow=0,1 line=2 mat=3 board=4 | Nệm lún rồi hất đôi gối nảy lên, gối rơi phịch về chỗ
   mat b: sy .86@18G 1.04@32O 1@48 .92@62O 1@84G; sx 1.03@18G .99@32O 1@48 1.02@62O 1@84G
-  pillow b: ty 1@18G -2@38O 0@56F .4@64 0@82; r 0@18 -9@38O 0@56F
-  line c: ty .4@18G -.1@32O 0@48 .3@62O 0@84
+  pillow b: ty 1.333@18G -2.667@38O 0@56F .533@64 0@82; r 0@18 -9@38O 0@56F
+  line c: ty .533@18G -.133@32O 0@48 .4@62O 0@84
   board b: sy 1@18 1.05@36O 1@56G
 bed-empty 1000 mat=0 pillow=1 board=2 frame=3 | Nệm bị ấn thử một cái, nẩy lên, mép gối trượt theo
   mat bl: sy .62@20G .66@32 1.18@50O .95@68S 1@84S
-  pillow bl: sy .62@20G .66@32 1.18@50O .95@68S 1@84S; tx .5@20G .5@32 -.4@52O 0@74S
-  frame c: ty .4@20G .4@32 -.2@50O 0@70S
+  pillow bl: sy .62@20G .66@32 1.18@50O .95@68S 1@84S; tx .667@20G .667@32 -.533@52O 0@74S
+  frame c: ty .533@20G .533@32 -.267@50O 0@70S
   board b: r 0@34 -4@50O 2@66S 0@82S
 bed-single 1020 pillow=0 line=1 frame=2 board=3 | Gối được vỗ phồng: bẹp dí rồi bung căng, đầu giường nhích
   pillow b: sy .45@20F .5@30 1.35@48O .92@66S 1@82S; sx 1.18@20F 1.16@30 .92@48O 1.03@66S 1@82S
@@ -45,47 +45,47 @@ blueprint 1080 wall=4 inner*=1,0,3,2 | Bản vẽ mặt bằng tự kẻ: tườ
   inner c: s 1@4 0@14F 0@52 1.15@74O 1@92S; step 6
   all tl: sx .12@20G .12@26 1.04@58O 1@76S; sy .9@20G 1@58O
 bricks 1120 bricks*=7,3,2,6,5,1,0,4 | Gạch xếp chồng lên từng viên từ hàng dưới lên
-  bricks b: s 1@2 0@12F 0@22 1.12@50O 1@70S; ty 0@12 -1.2@22L 0@50F; step 5.5
+  bricks b: s 1@2 0@12F 0@22 1.12@50O 1@70S; ty 0@12 -1.6@22L 0@50F; step 5.5
   all b: sy .3@18G .36@28 .6@38F .56@44 .82@54F .78@60 1.05@74O 1@90S; sx 1.02@18 1@74
 brush-2 1040 brush=2 band=3 hair=0,1 | Cọ quét sang trái rồi sang phải, lông cọ rê trễ phía sau
-  brush 9,1: r 12@18G -15@44S 9@66S -3@84S
+  brush 12,1.333: r 12@18G -15@44S 9@66S -3@84S
   band brush>c: theo
-  hair brush>9,10: k -10@24G 14@48S -9@70S 4@86S
-  all 9,1: r 12@18G -15@44S 9@66S -3@84S
+  hair brush>12,13.333: k -10@24G 14@48S -9@70S 4@86S
+  all 12,1.333: r 12@18G -15@44S 9@66S -3@84S
 chair 980 stem=0 base=1 seat=2 back=3 arms=4 | Ghế hạ ti hơi xuống rồi đẩy vọt lên
-  arms 9,13: ty 1.7@24F 1.7@34 -.9@52O 0@72S
+  arms 12,17.333: ty 2.267@24F 2.267@34 -1.2@52O 0@72S
   seat arms>c: theo
-  back arms>9,10: r 0@34 5@52O -3@68S 0@82S
+  back arms>12,13.333: r 0@34 5@52O -3@68S 0@82S
   stem b: sy .35@24F .35@34 1.25@52O 1@72S
   base c: sx 1@20 1.1@28O 1@50G
 chair-2 1100 stem=0 legs=1,2 seat=3 back=4 | Ghế xoay một vòng quanh trụ rồi dừng êm
-  back 9,9: sx 1.04@12G -1@42S 1.04@72S 1@88S; r 0@72 2@80 0@94
-  seat 9,9: sx 1.03@12G -1@42S 1.03@72S 1@88S
-  legs 9,14: sy 1@70 .9@78O 1@94G
+  back 12,12: sx 1.04@12G -1@42S 1.04@72S 1@88S; r 0@72 2@80 0@94
+  seat 12,12: sx 1.03@12G -1@42S 1.03@72S 1@88S
+  legs 12,18.667: sy 1@70 .9@78O 1@94G
   stem b: sy 1@70 .94@78O 1@94G
 chair-3 1020 left=0 right=1 back=3 seat=4 stem=2 base=5 | Ngả lưng ra sau thư giãn, ghế kẽo kẹt rồi dựng thẳng
-  back 9,9.5: sy .97@14G .72@38O .75@56 1.05@72G 1@88S; k 2@14G -9@38O -8@56 2@72G 0@88
-  seat 9,12: r -2@14G 5@38O 4@56 -2@72G 0@88S; ty 0@14 .5@38O .4@56 0@72G
+  back 12,12.667: sy .97@14G .72@38O .75@56 1.05@72G 1@88S; k 2@14G -9@38O -8@56 2@72G 0@88
+  seat 12,16: r -2@14G 5@38O 4@56 -2@72G 0@88S; ty 0@14 .667@38O .533@56 0@72G
   left br: r -6@14G 12@40O 10@58 0@76G
   right bl: r 0@14 12@40O 10@58 0@76G
   base c: sx 1@28 1.08@40O 1@74G
   stem b: sy .92@38O .94@56 1@72G
 chair-4 960 stem=0 legs=1,2 seat=3 back=4 | Mặt ghế nhún như lò xo, tựa lưng bật theo trễ
-  seat c: ty 1.5@22F -1@42O .5@60S 0@78S; sx 1.05@22F .97@42O 1@60S
-  back 9,8: ty 1.9@25F -1.1@46O .6@64S 0@82S; sx .92@25F 1.05@46O 1@64S
+  seat c: ty 2@22F -1.333@42O .667@60S 0@78S; sx 1.05@22F .97@42O 1@60S
+  back 12,10.667: ty 2.533@25F -1.467@46O .8@64S 0@82S; sx .92@25F 1.05@46O 1@64S
   stem b: sy .72@22F 1.18@42O .92@60S 1@78S
-  legs 9,14: sy .8@24F 1@44O
-  all 9,17: sy .82@22F 1.05@42O .97@60S 1@78S; sx 1.05@22F .97@42O 1.01@60S 1@78S
+  legs 12,18.667: sy .8@24F 1@44O
+  all 12,22.667: sy .82@22F 1.05@42O .97@60S 1@78S; sx 1.05@22F .97@42O 1.01@60S 1@78S
 chair-5 1060 head=1 back=5 left=2 right=3 seat=6 stem=0 base=4 | Tựa đầu trồi lên, lưng ghế vươn theo rồi hạ khớp vào
-  back 9,11: sy .9@16G 1.06@38O 1.05@54 .95@70F 1@86S
-  head c: ty 1@16G -.7@40O -.7@56 .5@72F 0@88S; r 0@16 -7@40O -7@54 0@70F
-  left b: ty .3@16 -.4@40O 0@68F; r -8@42O 0@68F
-  right b: ty .3@16 -.4@40O 0@68F; r 8@42O 0@68F
-  seat c: sx 1.03@16G 1@38 1@68 1.04@76O 1@92G; ty .3@16G 0@38 0@68 .4@76O 0@92G
+  back 12,14.667: sy .9@16G 1.06@38O 1.05@54 .95@70F 1@86S
+  head c: ty 1.333@16G -.933@40O -.933@56 .667@72F 0@88S; r 0@16 -7@40O -7@54 0@70F
+  left b: ty .4@16 -.533@40O 0@68F; r -8@42O 0@68F
+  right b: ty .4@16 -.533@40O 0@68F; r 8@42O 0@68F
+  seat c: sx 1.03@16G 1@38 1@68 1.04@76O 1@92G; ty .4@16G 0@38 0@68 .533@76O 0@92G
   base c: sx 1@68 1.08@76O 1@92G
 church 1080 cross=1,2 body=3 door=0 left=4 right=5 | Chuông đổ: thánh giá lắc trên tháp, hai chái nhà rung theo
   body b: sy .93@14G 1.02@30O 1@50S
-  cross 9,5: r -8@14G 15@32S -11@50S 6@68S -2@84S; ty .5@14G 0@30
+  cross 12,6.667: r -8@14G 15@32S -11@50S 6@68S -2@84S; ty .667@14G 0@30
   left br: r 0@24 -4@38O 3@56S -1@74S
   right bl: r 0@30 4@44O -3@62S 1@80S
   door b: sy .9@14G 1.35@36O 1@62S
@@ -96,39 +96,39 @@ church-2 1040 house=0 up=1 across=2 | Thánh giá dựng từ dưới lên, than
   house b: sy 1@8 .94@20O 1@40 1.02@50O 1@70S
   all b: sy .84@20G 1.04@44O .99@62S 1@78S; sx 1.05@20G .95@44O 1.02@62S 1@78S
 city-building 1080 tower=3 ground=2 wins*=6,5,4,7 tree=0 trunk=1 | Gió phố thổi cây nghiêng ngả, đèn trong toà nhà nhấp nháy
-  tree 13.7,16.5: r -7@16G 14@36S -10@54S 5@72S -2@88S
-  trunk 13.7,16.5: r -3@16G 7@36S -5@54S 2@72S -1@88S
+  tree 18.267,22: r -7@16G 14@36S -10@54S 5@72S -2@88S
+  trunk 18.267,22: r -3@16G 7@36S -5@54S 2@72S -1@88S
   wins c: sy 1@10 .1@24F .1@34 1.2@52O 1@68S; step 7
   tower b: sy 1@20 1.02@40 1@64
   ground c: sx 1@20 .96@36 1@60
 construction-crane 1100 tower=3,6,7 base=2 jib=4,5 cable=1 load=0 | Cẩu thả tải xuống rồi kéo lên, cần cẩu võng theo sức nặng
   cable t: sy 1.45@28G 1.45@38 .5@62G .55@72 1@92G
-  load c: ty 1.7@28G 1.7@38 -1.8@62G -1.6@72 0@92G; r 0@38 -9@50S 7@64S -4@78S 0@92S
-  jib 7,7: r 1@28 1.2@38 4@48O -1@66S 0@84S
+  load c: ty 2.267@28G 2.267@38 -2.4@62G -2.133@72 0@92G; r 0@38 -9@50S 7@64S -4@78S 0@92S
+  jib 9.333,9.333: r 1@28 1.2@38 4@48O -1@66S 0@84S
   tower b: sy 1@38 .97@48O 1@70S
   base c: sx 1@38 1.08@48O 1@70G
   all bl: r -2@20G 5@44O -3@64S 1@82S; sy .94@20G 1.02@44O 1@64
 desk-lamp 1040 base=0 arm=1 head=2 | Đèn bàn cúi xuống soi như tò mò, gật rồi ngẩng lên
   @fill dau=0 de=1
-  arm 8,15.2: r -12@18G 11@42O 8@56 -3@76G 0@92S
-  head arm>6.3,6.5: r -14@18G 20@44O 14@52S 21@60S -4@80G 0@94S
+  arm 10.667,20.267: r -12@18G 11@42O 8@56 -3@76G 0@92S
+  head arm>8.4,8.667: r -14@18G 20@44O 14@52S 21@60S -4@80G 0@94S
   base c: sx 1@34 1.07@46O 1@74G
-  dau 6.3,6.5: r -18@18G 28@44O 22@52S 28@60S -5@80G 0@94S
-  de 8,16: sx 1@34 1.04@46O 1@74G; k 4@18G -5@44O 0@76G
+  dau 8.4,8.667: r -18@18G 28@44O 22@52S 28@60S -5@80G 0@94S
+  de 10.667,21.333: sx 1@34 1.04@46O 1@74G; k 4@18G -5@44O 0@76G
 dresser 1080 body=4 top=1 low=0 mid=5 legs=2,3 | Ngăn trên kéo ra đóng lại, ngăn dưới làm theo
-  top c: s .8@10G 1.42@28O 1.36@38 .85@48F 1@62S; ty 0@10 .9@28O .8@38 0@48F
-  low c: s 1@32 .8@40G 1.42@58O 1.36@68 .85@78F 1@92S; ty 0@40 .9@58O .8@68 0@78F
+  top c: s .8@10G 1.42@28O 1.36@38 .85@48F 1@62S; ty 0@10 1.2@28O 1.067@38 0@48F
+  low c: s 1@32 .8@40G 1.42@58O 1.36@68 .85@78F 1@92S; ty 0@40 1.2@58O 1.067@68 0@78F
   body b: sy 1@48 .95@54O 1@68G 1@78 .95@84O 1@98G
   mid body>c: theo
   legs b: sy 1@48 .82@54O 1@68G 1@78 .82@84O 1@98G
 garage 1060 roof=3 wall=2 door=0 slat=1 | Cửa cuốn kéo lên hết, dừng một nhịp rồi sập xuống
   @fill slat=0 door=1 wall=2 roof=3
   door t: sy 1.04@12G .22@36O .22@52 1.04@68F 1@84S
-  slat c: ty .2@12G -2.4@34O -2.4@52 .2@68F 0@84S; s 1@28 .6@36 .6@52 1@66
-  roof b: ty 0@66 .4@70F -.9@80O 0@94F
+  slat c: ty .267@12G -3.2@34O -3.2@52 .267@68F 0@84S; s 1@28 .6@36 .6@52 1@66
+  roof b: ty 0@66 .533@70F -1.2@80O 0@94F
   wall b: sy 1@66 .94@73O 1@92G
 hammer-2 960 handle=0 head=1 | Búa giơ cao rồi bổ xuống một nhát, đầu búa khựng rung
-  root 2,16.5: r -16@24G -17@32 13@46F 7@54O 10@62S 0@86G
+  root 2.667,22: r -16@24G -17@32 13@46F 7@54O 10@62S 0@86G
   head c: r 0@44 5@50O -2@62S 0@76S
 hospital 1040 ground=0 frame=1 door=2 cross=3,4 | Dấu thập đập như nhịp tim, xoay vào chỗ, cửa cấp cứu bật mở
   @fill all=0 ground=1
@@ -145,7 +145,7 @@ house-2 980 door=0 house=1 | Cửa vươn cao mở toang, nhà phồng ngực đ
   all b: sy .88@16G 1.04@38O 1.03@54 .94@70F 1@88S; sx 1.04@16G .97@38O .98@54 1.03@70F 1@88S
 house-3 1020 door=0 house=1 | Cửa vòm mở xoay quanh bản lề rồi đóng sầm, cả nhà rung
   door l: sx 1.05@12G .2@36O .22@50 1.04@64F 1@78S; k 0@12 -7@36O -6@50 0@64F
-  house b: tx 0@64 .5@69O -.4@77S .2@86S 0@95S; sy 1@64 .96@70O 1@86G
+  house b: tx 0@64 .667@69O -.533@77S .267@86S 0@95S; sy 1@64 .96@70O 1@86G
   all b: r 0@12 -3@34O -3@50 2.5@64F -1.5@75S .6@86S; sx 1@12 .95@34O .95@50 1.03@66O 1@84S
 house-4 1100 house=0 | Một nét liền vẽ lại cả căn nhà, từ bậc cửa vòng qua mái
   @fill khoi=0
@@ -160,7 +160,7 @@ house-5 1080 chimney=0 door=1 window=2 house=3 | Ống khói phì phò hai hơi,
   door b: sy .92@14G 1.12@30O .97@44S 1.08@58O 1@74S
   all b: sy .93@14G 1.02@28O .95@42S 1.02@56O 1@74S; sx 1.03@14G .99@28O 1.02@42S .99@56O 1@74S
 house-6 1000 roof=2 wall=1 door=0 | Mái nhấc bổng hé nhìn ra rồi đậy phịch xuống tường
-  roof 16,7: ty .4@14G -.5@34O -.4@50 .3@64F 0@80S; r -1@14G 11@34O 9@50 0@64F
+  roof 21.333,9.333: ty .533@14G -.667@34O -.533@50 .4@64F 0@80S; r -1@14G 11@34O 9@50 0@64F
   wall b: sy .95@14G .9@34 .9@50 .82@70O 1@88G; sx 1@62 1.04@70O 1@88G
   door b: sy .9@14G 1.35@36O 1.3@50 .8@70O 1@88G
 house-7 1120 ground=6 walls*=0,1 door=3 window=4 roof=2 chimney=5 | Nhà dựng lên: tường mọc, mái hạ xuống, cửa và ống khói ló ra
@@ -168,14 +168,14 @@ house-7 1120 ground=6 walls*=0,1 door=3 window=4 roof=2 chimney=5 | Nhà dựng 
   @fill roof=0 than=1
   ground c: sx .8@14G 1.02@30O 1@46
   walls b: sy 1@6 .1@18F 1.06@42O 1@58S; step 6
-  roof c: ty .6@8 3.2@20G 3.2@26 -.5@50O .3@62F 0@76S
+  roof c: ty .8@8 4.267@20G 4.267@26 -.667@50O .4@62F 0@76S
   door b: sy 1@4 0@16F 0@48 1.12@66O 1@82S
   window c: s 1@4 0@14F 0@58 1.25@74O 1@90S
   chimney b: sy 1@4 0@14F 0@62 1.2@78O 1@93S
   all b: sy .55@20G .58@28 1.04@50O .96@64S 1@80S; sx 1.03@20G .98@50O 1.02@64S 1@80S
-  than 9,17: sy .8@20G .8@26 1.03@50O .98@62F 1@76S
+  than 12,22.667: sy .8@20G .8@26 1.03@50O .98@62F 1@76S
 house-8 960 house=0 bar=1 | Thanh vuốt nhấn xuống rồi quẹt vọt lên mái, rơi về đáy
-  bar c: ty .5@16G -4.8@40O -4.4@50 .4@66F 0@82S; sx 1.1@16G .55@40O .6@50 1.12@66F 1@82S
+  bar c: ty .667@16G -6.4@40O -5.867@50 .533@66F 0@82S; sx 1.1@16G .55@40O .6@50 1.12@66F 1@82S
   house b: sy .96@16G 1.03@42O 1.02@50 .94@72O 1@90G
   all b: sy .92@16G 1.05@40O 1.04@50 .92@66F 1@84S; sx 1.03@16G .96@40O .97@50 1.04@66F 1@84S
 house-9 1060 house=0 smile=1 | Căn nhà nghiêng đầu cười toe, nụ cười rộng dần
@@ -183,19 +183,19 @@ house-9 1060 house=0 smile=1 | Căn nhà nghiêng đầu cười toe, nụ cư�
   smile house>c: sx .7@14G 1.4@38O 1.34@56 .96@76G 1@90S; sy .7@14G 1.5@38O 1.4@56 1@76G
   all b: r -4@14G 8@38O 7@54 -2@74G 0@90S; sy .95@14 1.02@38 1@60
 house-alert 1000 house=0 bar=1 dot=2 | Dấu than chồm lên rồi dậm xuống, chấm nảy, nhà giật mình
-  bar b: sy .65@16G 1.25@34O .8@48F 1.05@62O 1@78S; ty 0@16 -.6@34O .3@48F 0@64
-  dot c: ty 0@46 -1@58O 0@72F; s .8@16 1@34 1.3@50O 1@74S
-  house b: tx 0@46 -.6@51O .5@60S -.3@70S .15@82S
+  bar b: sy .65@16G 1.25@34O .8@48F 1.05@62O 1@78S; ty 0@16 -.8@34O .4@48F 0@64
+  dot c: ty 0@46 -1.333@58O 0@72F; s .8@16 1@34 1.3@50O 1@74S
+  house b: tx 0@46 -.8@51O .667@60S -.4@70S .2@82S
   all b: r 0@14 -3.5@24O 3.5@38S -2.5@52S 1.5@66S -.6@80S
 house-bolt 980 house=0 bolt=1 | Tia sét đánh xuống giữa nhà, cả nhà giật nảy
-  bolt t: ty -1.4@20O .8@36F -.2@52O 0@70S; s .4@20O 1.25@36F .95@54S 1@72S; r 10@20O -4@36F 0@56
-  house b: sy 1.02@20 .9@42O 1.02@58O 1@76S; tx 0@36 .5@42 -.4@50S .2@60S 0@72S
+  bolt t: ty -1.867@20O 1.067@36F -.267@52O 0@70S; s .4@20O 1.25@36F .95@54S 1@72S; r 10@20O -4@36F 0@56
+  house b: sy 1.02@20 .9@42O 1.02@58O 1@76S; tx 0@36 .667@42 -.533@50S .267@60S 0@72S
   all b: sy 1.03@20O .85@38F 1.03@56O 1@76S; sx .98@20O 1.05@38F .99@56O 1@76S; r 0@38 2@44 -2@52S 1@62S 0@74S
 house-bookmark 1000 house=0 mark=1 | Dải đánh dấu thả từ trên xuống, căng ra rồi co đúng cỡ
-  mark t: sy .15@18G .15@24 1.1@44F .93@60S 1@76S; ty -.5@18 0@44F
-  house 7,17: r 0@42 -3@52O 1.5@68S 0@84S; sx 1@42 .97@52O 1@72G
+  mark t: sy .15@18G .15@24 1.1@44F .93@60S 1@76S; ty -.667@18 0@44F
+  house 9.333,22.667: r 0@42 -3@52O 1.5@68S 0@84S; sx 1@42 .97@52O 1@72G
 house-cloud 1100 house=0 cloud=1 | Mây trôi dạt vào nhà, nhà né sang rồi trở lại
-  cloud c: tx .3@16G -2.6@48S -2.3@58 0@86S; sy 1.03@16 .92@48S 1.04@66S 1@84S; s .92@48
+  cloud c: tx .4@16G -3.467@48S -3.067@58 0@86S; sy 1.03@16 .92@48S 1.04@66S 1@84S; s .92@48
   house bl: sx 1.02@16G .9@50S .91@58 1@86S; r 0@20 -1.5@50S 0@84S
 house-dashboard 1040 house=0 tiles*=5,1,6,2,3,4 | Sáu ô bảng điều khiển bật sáng lần lượt trong nhà
   tiles c: s 1@4 .1@18F .1@24 1.4@50O 1@72S; step 6
@@ -211,27 +211,27 @@ house-dashboard-2 1080 house=4 tiles*=0,1,3,2 | Bốn ô xoay một phần tư v
   o3 c: r 0@16 -9@30G 95@66G 90@82S; s .85@30G 1.12@52O 1@72S
   o4 c: r 0@24 -9@38G 95@74G 90@90S; s .85@38G 1.12@60O 1@80S
 house-dollar-sign 1080 house=3 coin=0,1,2 | Dấu đô la lật một vòng như đồng xu ngay giữa nhà
-  coin c: flip 14 66; ty .4@14G -.6@40O 0@66F
+  coin c: flip 14 66; ty .533@14G -.8@40O 0@66F
   house b: sy 1@62 .95@70O 1@88G; sx 1@62 1.02@70O 1@88G
-  all b: hop 1.2 16 56
+  all b: hop 1.6 16 56
 house-dots 1040 house=2 dots*=1,0,3 | Ba chấm nhún lần lượt như đang gõ tin
-  dots c: ty .4@14G -2.4@36O 0@58F .3@66 0@80; s .85@14G 1.15@36O 1@58; step 9
-  house 7,17: r 0@24 -1.5@44S 1@66S 0@82; sy 1@24 .97@44 1@66
+  dots c: ty .533@14G -3.2@36O 0@58F .4@66 0@80; s .85@14G 1.15@36O 1@58; step 9
+  house 9.333,22.667: r 0@24 -1.5@44S 1@66S 0@82; sy 1@24 .97@44 1@66
 house-grin 1100 house=0 eyes=1,2 mouth=3 | Căn nhà cười khanh khách, mắt híp lại, người rung lên
   mouth t: sy .7@14G 1.7@32O 1.3@44S 1.65@56S 1@78G; sx .9@14G 1.3@32O 1.25@56 1@78G
-  eyes b: sy 1@16 .4@32O .45@58 1@76G; ty 0@16 -.4@32O -.4@58 0@76G
-  house b: ty 0@16 -.6@28O 0@38F -.6@48O 0@58F -.3@67O 0@76F; r -2@32 2@52 0@74
-  all b: ty 0@14 -.8@26O 0@37F -.8@48O 0@59F -.4@68O 0@78F; r 4@26 -4@48 2@68 0@84; sy .93@14G 1.02@26O .97@37 1.02@48O .97@59 1@70
+  eyes b: sy 1@16 .4@32O .45@58 1@76G; ty 0@16 -.533@32O -.533@58 0@76G
+  house b: ty 0@16 -.8@28O 0@38F -.8@48O 0@58F -.4@67O 0@76F; r -2@32 2@52 0@74
+  all b: ty 0@14 -1.067@26O 0@37F -1.067@48O 0@59F -.533@68O 0@78F; r 4@26 -4@48 2@68 0@84; sy .93@14G 1.02@26O .97@37 1.02@48O .97@59 1@70
 house-heart 1040 house=0 heart=1 | Tim đập hai nhịp bên hiên, cả nhà ấm phồng theo nhịp
-  heart 14,17: beat 1.2
-  house 2,16: s 1@18 .95@30O 1@44S .97@60O 1@78S
+  heart 18.667,22.667: beat 1.2
+  house 2.667,21.333: s 1@18 .95@30O 1@44S .97@60O 1@78S
 house-link 1020 house=2 left=0 right=1 mid=3 | Hai mắt xích tách nhau ra rồi mắc chặt lại một tiếng cạch
-  left r: tx -1.2@24O -1@36 .5@50F 0@66S
-  right l: tx .8@24O .7@36 -.5@50F 0@66S
+  left r: tx -1.6@24O -1.333@36 .667@50F 0@66S
+  right l: tx 1.067@24O .933@36 -.667@50F 0@66S
   mid c: sx .8@24O .82@36 1.35@52O 1@72S; s .85@24O .85@36 1.05@52O 1@72S
-  house 2,16: r -1.5@24G -1.3@36 1.5@52O 0@72S
+  house 2.667,21.333: r -1.5@24G -1.3@36 1.5@52O 0@72S
 house-lock 1000 body=0 house=1 loop=2 | Càng khoá bật mở rồi sập xuống khoá chặt căn nhà
-  loop 16,13: r -3@12G 32@34P 28@48G 0@62F
+  loop 21.333,17.333: r -3@12G 32@34P 28@48G 0@62F
   body b: sy .92@12G 1.04@34O 1@50 .82@68O 1.03@82S; sx 1@50 1.05@68O 1@86S
   house b: sy 1@60 .95@69O 1@88G
 house-minus 960 house=0 bar=1 | Dấu trừ co cụm thành chấm rồi bắn dài ra hai bên
@@ -239,45 +239,45 @@ house-minus 960 house=0 bar=1 | Dấu trừ co cụm thành chấm rồi bắn d
   house c: sx .97@24G 1@34 1.03@54O 1@74S; sy 1.02@24 1@34 .97@54O 1@74S
   all c: sx .88@24F .88@34 1.03@52O 1@72S; sy 1.02@24F 1.02@34 .97@52O 1@72S
 house-minus-2 1020 roof=2 wall=1 bar=0 | Dấu trừ thụp xuống như ngăn kéo rút, mái sập theo một nấc
-  bar c: ty .8@18G -2.6@38O -2.3@50 0@66F; sx .7@18G 1.2@38O 1@66F
-  roof b: ty 0@20 -.6@40O -.5@52 .7@68F 0@86S
+  bar c: ty 1.067@18G -3.467@38O -3.067@50 0@66F; sx .7@18G 1.2@38O 1@66F
+  roof b: ty 0@20 -.8@40O -.667@52 .933@68F 0@86S
   wall b: sy .95@18G 1@38 1@62 .9@72O 1@90G
 house-modern 1060 roof=5,2 lean=6 mid=3 body=4 door=0,1 window=7 | Mái chéo bị gió hất bật lên, mái hiên con cũng vỗ theo
-  roof 16.5,6: r -2@14G 8@34O 5@50S 0@64F -1@74 0@86
-  lean 7,5.5: r 0@26 -9@44O -6@56 0@70F
+  roof 22,8: r -2@14G 8@34O 5@50S 0@64F -1@74 0@86
+  lean 9.333,7.333: r 0@26 -9@44O -6@56 0@70F
   mid b: sy 1@14 1.06@34O 1.04@50 .97@66F 1@82S
   body b: sy .95@14G 1@34 1@62 .95@72O 1@88G
   window c: s 1@20 1.35@40O 1@66S
   door b: sy 1@20 1.2@42O 1@66S
 house-modern-2 1080 roof=8,0 lean=9 body=7 mid=6 door=1 wins*=2,3,5,4 | Tối dần từng ô cửa rồi đèn bật sáng vòng quanh, mái nhấp nhô
   wins c: s 1@8 .15@24F .15@34 1.55@54O 1@74S; step 6
-  roof 16.5,6: r 0@30 3.5@52O 0@74S
-  lean 1.5,8: r 0@24 -5@44O 0@66S
+  roof 22,8: r 0@30 3.5@52O 0@74S
+  lean 2,10.667: r 0@24 -5@44O 0@66S
   door b: sy .6@20G .6@30 1.35@52O 1@72S
   body b: sy .96@20G 1.01@50O 1@70S
   mid body>b: theo
 house-modern-3 1040 roof=4 left=3 right=2 ground=1 door=0 window=5 | Tường trái dựng cao dần, tấm mái dốc bập bênh rồi khớp
   @fill-duo nen=0 roof=1 window=2 door=3 ground=4
   @outline-duo nen=0 door=1 ground=2 right=3 left=4 roof=5 window=6
-  roof 16,6.5: r -14@22G -13@30 4@50O -1@66S 0@80S
+  roof 21.333,8.667: r -14@22G -13@30 4@50O -1@66S 0@80S
   left b: sy .72@22G .74@30 1.08@50O .99@66S 1@80S
   right b: sy .97@22G 1@50 .95@62O 1@80G
   door b: sy .75@22G 1.15@52O 1@70S
-  window c: ty 1.4@22G -.3@50O 0@70S; s .7@22G 1.15@50O 1@70S
+  window c: ty 1.867@22G -.4@50O 0@70S; s .7@22G 1.15@50O 1@70S
   ground c: sx .94@22G 1.03@52O 1@72S
   all b: sy .8@22G .82@30 1.03@50O .98@66S 1@80S; k -3@22G -3@30 2@50O -1@66S 0@80S
   nen b: sy .84@22G .85@30 1.03@50O .99@66S 1@80S; k -4@22G -4@30 1@50O 0@66S
 house-modern-4 1080 bush=6 roof=4,0 left=3 right=2 door=1 window=5 | Bụi cây trước nhà phồng lên xào xạc, cửa vòm hé mở
   bush b: sy .75@16G 1.3@36O .92@54S 1.08@70S 1@84S; sx 1.04@16G .97@36O 1.02@54S 1@70S
   door b: sx 1@20 .4@40O .46@54 1.05@70F 1@84S
-  roof 16,6: r 0@16 3@38O -1@58S 0@74S
+  roof 21.333,8: r 0@16 3@38O -1@58S 0@74S
   window c: s .8@16G 1.4@42O 1@64S
   all b: sy .87@16G 1.04@36O .96@54S 1.02@70S 1@84S; sx 1.05@16G .97@36O 1.02@54S 1@70S
 house-pen 1080 house=0 pen=1 | Bút chì hí hoáy ký ba nét trước cửa nhà
-  pen bl: tx -1.4@14G .4@28S -1@40S .5@52S -.6@64S 0@82G; ty -.5@14 -.1@28 -.4@40 0@52 -.2@64 0@82; r -8@14G 9@28S -6@40S 8@52S -4@64S 0@82G
-  house 2,16: r 0@14 -1.2@28S .8@40S -1@52S .5@66S 0@80
+  pen bl: tx -1.867@14G .533@28S -1.333@40S .667@52S -.8@64S 0@82G; ty -.667@14 -.133@28 -.533@40 0@52 -.267@64 0@82; r -8@14G 9@28S -6@40S 8@52S -4@64S 0@82G
+  house 2.667,21.333: r 0@14 -1.2@28S .8@40S -1@52S .5@66S 0@80
 house-pin 1020 house=1 pin=2 dot=0 | Ghim nhổ lên rồi cắm phập xuống, đuôi ghim lắc lư
-  pin b: ty .3@14G -2.6@34O -2.4@42 0@54F; sy .92@14G 1.05@30O 1@54 .84@60O 1.03@74S 1@86S; r 0@54 -8@64O 6@75S -2@86S
+  pin b: ty .4@14G -3.467@34O -3.2@42 0@54F; sy .92@14G 1.05@30O 1@54 .84@60O 1.03@74S 1@86S; r 0@54 -8@64O 6@75S -2@86S
   dot pin>c: s 1@50 .5@58O 1.25@72O 1@86S
   house b: sy 1@52 .95@60O 1@80G
 house-plus 980 house=0 plus=1,2 | Dấu cộng xoay một phần tư vòng cắm chặt vào giữa nhà
@@ -287,36 +287,36 @@ house-plus 980 house=0 plus=1,2 | Dấu cộng xoay một phần tư vòng cắm
 house-search 1120 house=1 glass=0 grip=2 | Kính lúp đảo một vòng soi quanh nhà rồi dừng nhìn kỹ
   @fill-duo kinh=0 house=1
   @fill kinh=0 house=1
-  glass c: tx -2.4@22S -4@42S -2@62S 0@84G; ty -3@22S -1@42S .3@62S 0@84G; s 1@50 1.12@66O 1@86S
+  glass c: tx -3.2@22S -5.333@42S -2.667@62S 0@84G; ty -4@22S -1.333@42S .4@62S 0@84G; s 1@50 1.12@66O 1@86S
   grip glass>c: theo
-  house 6,9: s 1@14 1.03@40O 1@70S
-  kinh 17,17: r 5@16G -9@36S 6@58S 0@78S; s .8@22O .82@44 1.06@66O 1@86S
+  house 8,12: s 1@14 1.03@40O 1@70S
+  kinh 22.667,22.667: r 5@16G -9@36S 6@58S 0@78S; s .8@22O .82@44 1.06@66O 1@86S
 house-settings 1060 house=8 gear=0,1,2,3,4,5,6,7,9 | Bánh răng quay sang một nấc rồi khựng lại, nhà rung khẽ
   gear c: r -14@16G 98@44O 87@58S 90@72S; s .74@18G 1.12@44O 1@66S
-  house 2,16: tx 0@38 -.4@46O .3@56S 0@70S
+  house 2.667,21.333: tx 0@38 -.533@46O .4@56S 0@70S
 house-shield 1000 house=1 shield=2 half=0 | Khiên chồm ra đỡ đòn, chấn động dội lại căn nhà
   shield b: s .82@18G 1.12@36F .94@48O 1@64S; r -8@18G 3@36F -4@48O 0@66S
   half shield>r: sx 1@34 .55@44O 1@64S
-  house bl: tx 0@34 -.6@42O 0@62S; r 0@34 -2@42O 0@62S
+  house bl: tx 0@34 -.8@42O 0@62S; r 0@34 -2@42O 0@62S
 house-sparkle 1020 house=0 star=1 | Ngôi sao bốn cánh thu bé, bừng nở và xoay một phần tư vòng
   star c: s .3@22F 1.4@46O .94@62S 1@78S; r 0@14 90@50O
   house b: s .97@22G 1.02@46O 1@66S
   all b: sx .9@22G 1.02@46O 1@66S; sy .97@22G 1.03@46O .99@62S 1@78S
 house-star 1060 house=0 star=1 | Ngôi sao nhún, tung lên xoay một cánh rồi đáp trước hiên
-  star 14,14.51: ty .4@16G -2.6@38O 0@60F .4@68 0@84; r -10@16G 26@38O -14@60F 6@74S 0@88S; s .88@16G 1@34
-  house 2,16: sy 1@58 .95@66O 1@86G
+  star 18.667,19.347: ty .533@16G -3.467@38O 0@60F .533@68 0@84; r -10@16G 26@38O -14@60F 6@74S 0@88S; s .88@16G 1@34
+  house 2.667,21.333: sy 1@58 .95@66O 1@86G
 house-user 1040 house=0 head=1 body=2 | Chủ nhà thụp xuống rồi ló lên ngó ra ngoài
-  head b: ty 2.6@20F 2.6@30 -1@48O 0@68F; r 0@30 -10@50O 8@66S 0@82S
+  head b: ty 3.467@20F 3.467@30 -1.333@48O 0@68F; r 0@30 -10@50O 8@66S 0@82S
   body b: sy .4@20F .4@30 1.2@48O .94@66S 1@80S; sx 1.06@20F 1.06@30 .96@48O 1@66S
   house b: sy 1@32 1.02@48O 1@66S
   all b: sy .87@20F .88@30 1.03@48O .98@66S 1@80S; sx 1.04@20F 1.04@30 .98@48O 1@66S
 industry 1100 stack=0 smoke=1 hall=2 wins*=3,4 | Ống khói rặn một cái, nhả luồng khói cuộn dài
   stack b: sy .85@18G 1.08@34O .98@50S 1@66S; sx 1.1@18G .95@34O 1@50S
-  smoke bl: s .2@18F 1.15@44O 1.08@60 1@84S; ty 1@18F -.3@44O .1@64S 0@84S; tx 0@18 .5@50S 0@84S
+  smoke bl: s .2@18F 1.15@44O 1.08@60 1@84S; ty 1.333@18F -.4@44O .133@64S 0@84S; tx 0@18 .667@50S 0@84S
   hall bl: sy .96@18G 1.02@34O 1@54S
   wins c: sy 1@18 .3@32 1.3@50O 1@68S; step 8
 office 1040 front=0 low=1 back=2 entry=3 wins*=4,5 | Toà nhà phía sau trồi cao hơn hẳn rồi tụt về hàng
-  back b: ty 1.8@20G -.8@44O -.6@56 .3@72F 0@86S
+  back b: ty 2.4@20G -1.067@44O -.8@56 .4@72F 0@86S
   front b: sy .93@16G 1.03@38O 1@58S
   low b: sy .84@14G 1.06@34O 1@54S
   wins c: sx .4@22G 1.4@46O 1@66S; step 8
@@ -325,7 +325,7 @@ office-2 1080 front=0 low=1 back=2 wins*=3,4 | Ba toà nhà xô nhau vươn lên
   low b: sy .78@12G 1.08@28O 1@44S
   front b: sy 1@8 .86@22G 1.05@42O 1@60S
   back b: sy 1@20 .84@34G 1.04@56O .98@72S 1@86S
-  wins c: ty 1@22G -.4@42O 0@60S; s .7@22G 1.2@46O 1@64S; step 5
+  wins c: ty 1.333@22G -.533@42O 0@60S; s .7@22G 1.2@46O 1@64S; step 5
 office-3 1060 back=1 front=0 ground=2 wins*=3,4,6,5 | Đèn văn phòng tắt hết rồi sáng lại theo vòng, toà trước nhún
   wins c: s 1@6 .1@20F .1@32 1.5@52O 1@72S; step 6
   front b: sy .9@20G .9@32 1.04@54O 1@74S; sx 1.03@20G 1.03@32 .98@54O 1@74S
@@ -333,15 +333,15 @@ office-3 1060 back=1 front=0 ground=2 wins*=3,4,6,5 | Đèn văn phòng tắt h�
   ground c: sx .95@20G 1.02@54O 1@74S
 office-user 1060 tower=6,5 wins*=0,1,2,3,4 head=7 body=8 | Nhân viên gật đầu chào trước toà nhà đang bật đèn
   @fill-duo tower=0 body=6 head=7
-  head b: r -6@14G 24@34O 20@44S -8@62S 0@78S; ty 0@14 .6@34O .5@44 -.4@62S 0@78S
+  head b: r -6@14G 24@34O 20@44S -8@62S 0@78S; ty 0@14 .8@34O .667@44 -.533@62S 0@78S
   body b: sy 1@16 .88@36O 1.05@58S 1@76S; sx 1@16 1.04@36O 1@58S
   tower b: sy 1@20 1.02@50 1@74
   wins c: s 1@20 .3@32F 1.35@50O 1@68S; step 5
 paint-roller-2 1080 roll=2 arm=0 grip=1 drop=3 | Con lăn kéo sang trái rồi sang phải, giọt sơn nhỏ xuống
-  roll c: tx -1.4@20G 1.2@46S -.4@66S 0@82S; sy 1@20 .92@34 1@50
+  roll c: tx -1.867@20G 1.6@46S -.533@66S 0@82S; sy 1@20 .92@34 1@50
   arm roll>c: theo
   grip roll>t: r 8@22G -10@48S 4@68S 0@84S
-  drop t: s 1@8 .1@22F .1@34 1.15@52O 1@66; ty -1@34 .6@66F 0@84S
+  drop t: s 1@8 .1@22F .1@34 1.15@52O 1@66; ty -1.333@34 .8@66F 0@84S
 pillow 1000 pillow=0 | Gối bị đấm bẹp ngang rồi phồng căng cả bốn góc
   pillow c: sy .62@22F .66@34 1.05@52O .96@68S 1@84S; sx 1.04@22F 1.03@34 .95@52O 1.01@68S 1@84S; r 0@22 -4@52O 2@68S 0@84S
 playground 1080 tower=0 slide=1 dot=2 rung=3 | Cầu trượt chảy dài từ tháp xuống đất như có bé vừa lao
@@ -352,32 +352,32 @@ playground 1080 tower=0 slide=1 dot=2 rung=3 | Cầu trượt chảy dài từ t
 refrigerator 1060 body=0 mid=1 up=2 low=3 | Kéo tay nắm không ra, tủ nghiêng theo rồi cửa bật, tủ dậm xuống
   body br: r -2@14G 7@34O 6@46 0@60F -1@70 0@82
   mid body>c: theo
-  up body>c: tx 0@14 1.6@34O 1.4@46 -.3@60F 0@74S; sy 1@20 1.25@36O 1@60F
-  low body>c: ty 0@44 -.5@64O .3@76S 0@88S
+  up body>c: tx 0@14 2.133@34O 1.867@46 -.4@60F 0@74S; sy 1@20 1.25@36O 1@60F
+  low body>c: ty 0@44 -.667@64O .4@76S 0@88S
   all br: r -2@14G 7@34O 6@46 0@60F -1@70 0@82; sy 1@58 .95@66O 1@84G
 rope-stanchions 1100 left=0,1,2 right=3,4,5 rope=6 | Dây chắn bị kéo võng xuống, hai cột ngả vào nhau rồi đu đưa về
-  left 2.5,17: r -2@14G 9@36O 7@46 -4@64S 2@80S
-  right 15.5,17: r 2@14G -9@36O -7@46 4@64S -2@80S
-  rope t: ty -.3@14G 2.4@36O 2@46 -1@64S .5@80S; sy .9@14G 1.8@36O 1.7@46 .8@64S 1.05@80S; sx 1@14 .8@36O .85@46 1.05@64S 1@80S
+  left 3.333,22.667: r -2@14G 9@36O 7@46 -4@64S 2@80S
+  right 20.667,22.667: r 2@14G -9@36O -7@46 4@64S -2@80S
+  rope t: ty -.4@14G 3.2@36O 2.667@46 -1.333@64S .667@80S; sy .9@14G 1.8@36O 1.7@46 .8@64S 1.05@80S; sx 1@14 .8@36O .85@46 1.05@64S 1@80S
 safety-helmet 980 shell=1,0 crest=2 brim=3 | Vật rơi gõ cốp lên chỏm, mũ lún sâu rồi bật nguyên vẹn
-  crest 9,11: ty -.4@18G 1.7@32F -.6@50O .2@66S 0@80S; sy 1.05@18G .75@32F 1.06@50O 1@68S
-  shell 9,12: sy 1.02@18G .76@33F 1.05@52O .98@68S 1@82S; sx 1@18 1.05@33F .99@52O 1@68S
-  brim c: ty 0@28 .7@36O -.3@54S 0@72S; sx 1@28 1.05@36O 1@60S
+  crest 12,14.667: ty -.533@18G 2.267@32F -.8@50O .267@66S 0@80S; sy 1.05@18G .75@32F 1.06@50O 1@68S
+  shell 12,16: sy 1.02@18G .76@33F 1.05@52O .98@68S 1@82S; sx 1@18 1.05@33F .99@52O 1@68S
+  brim c: ty 0@28 .933@36O -.4@54S 0@72S; sx 1@28 1.05@36O 1@60S
 sink 1000 tap=0 bowl=1 | Vòi vươn lên xả mạnh, chậu nuốt ực một ngụm
-  tap 9,8.5: sy .8@16G 1.15@36O 1.1@48 .94@66S 1@80S; k 0@16 -9@36O -7@48 3@66S 0@82S
+  tap 12,11.333: sy .8@16G 1.15@36O 1.1@48 .94@66S 1@80S; k 0@16 -9@36O -7@48 3@66S 0@82S
   bowl b: sy 1@32 .82@46O 1.05@64S 1@80S; sx 1@32 1.05@46O .98@64S 1@80S
 soap-dispenser 1040 bottle=3 label=2 head=1 neck=0 | Đầu bơm bị nhấn hai cái, thân bình phình ra mỗi lần nhấn
-  head c: ty -.2@10G 1.9@24F 0@40O 1.5@54F -.3@70O 0@84S
+  head c: ty -.267@10G 2.533@24F 0@40O 2@54F -.4@70O 0@84S
   neck b: sy 1@10 .25@24F 1@40O .4@54F 1.08@70O 1@84S
   bottle b: sx .99@10 1.05@28O 1@42S 1.04@57O 1@76S; sy 1@14 .93@28O 1@42S .95@57O 1@76S
   label bottle>c: theo
 sofa 1060 back=0 seam=1 seat=2 legs*=3,4 | Hai người lần lượt ngồi xuống, sofa nghiêng trái rồi nghiêng phải
-  seat 9,15: r -5@22F 4.5@46F -1.5@64S 0@80S; sy 1@10 .92@22F 1@34 .9@46F 1.03@64O 1@80S
-  back 9,15: r -7@24F 6.5@48F -2@66S 0@82S; sy 1@10 .94@24F 1@36 .92@48F 1@66O
+  seat 12,20: r -5@22F 4.5@46F -1.5@64S 0@80S; sy 1@10 .92@22F 1@34 .9@46F 1.03@64O 1@80S
+  back 12,20: r -7@24F 6.5@48F -2@66S 0@82S; sy 1@10 .94@24F 1@36 .92@48F 1@66O
   seam back>c: theo
   legs b: sy 1@14 .7@24F 1@38O; step 22
 solar-panel 1100 panel=2 grid=3,4,5 pole=1 base=0 | Tấm pin ngả theo mặt trời từ đông sang tây rồi về giữa
-  panel 9,13: r 11@22G -13@54S 3@76S 0@92S; sy .94@22G 1.02@38 .94@54S 1@76S
+  panel 12,17.333: r 11@22G -13@54S 3@76S 0@92S; sy .94@22G 1.02@38 .94@54S 1@76S
   grid panel>c: theo
   pole b: sy 1@20 .92@38 1@60
   base c: sx 1@20 1.06@54 1@76
@@ -394,14 +394,14 @@ teepee 1040 tent=2 flap=1 inner=0 | Vạt cửa lều vén toang ra, gió làm l
   tent b: sx 1.02@14G .95@34O 1.02@54S 1@72S; k 2@14G -3@34O 2@54S 0@72S
   all b: sy .92@14G 1.02@34O 1@54S; k 4@14G -6@34O 3@54S -1@72S 0@86S
 traffic-cone 1020 cone=0 low=1 up=2 base=3 | Cọc bị xe quệt nghiêng hẳn sang, lảo đảo rồi đứng lại
-  cone 14,15.8: r -2@12G 17@32O 13@42 0@56F
+  cone 18.667,21.067: r -2@12G 17@32O 13@42 0@56F
   low cone>c: theo
   up cone>c: theo
-  base 14,15.8: r -2@12G 17@32O 13@42 0@56F; sx 1@55 1.05@62O 1@80G
+  base 18.667,21.067: r -2@12G 17@32O 13@42 0@56F; sx 1@55 1.05@62O 1@80G
   all br: r -2@12G 17@32O 13@42 0@56F; sy 1@55 .93@62O 1@80G
 washing-machine 1120 body=0 drum=1 wave=2 knob=3 | Lồng giặt quay tít, vỏ máy rung bần bật
   drum c: s .92@14G 1.04@40 1@66S
-  wave 9,9: turn 360 14 72
-  body c: tx 0@16 -.35@24S .35@32S -.35@40S .35@48S -.3@56S .2@64S 0@74S
+  wave 12,12: turn 360 14 72
+  body c: tx 0@16 -.467@24S .467@32S -.467@40S .467@48S -.4@56S .267@64S 0@74S
   knob c: r -80@12G 0@24O; s .7@10 1.4@24O 1@44S
-  all b: tx 0@16 -.6@24S .6@32S -.6@40S .6@48S -.4@56S .3@64S 0@74S; sy .95@14G 1@74 .96@80O 1@96G
+  all b: tx 0@16 -.8@24S .8@32S -.8@40S .8@48S -.533@56S .4@64S 0@74S; sy .95@14G 1@74 .96@80O 1@96G

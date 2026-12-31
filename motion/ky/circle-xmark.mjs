@@ -1,15 +1,15 @@
 import { spec, net, mang, khoet } from "./_dung.mjs";
-const VONG = "M9 16.25C13.0041 16.25 16.25 13.0041 16.25 9C16.25 4.99594 13.0041 1.75 9 1.75C4.99594 1.75 1.75 4.99594 1.75 9C1.75 13.0041 4.99594 16.25 9 16.25Z", DIA = "M9 1C4.589 1 1 4.589 1 9s3.589 8 8 8 8-3.589 8-8S13.411 1 9 1Z";
+const VONG = "M12 21.6667C17.3388 21.6667 21.6667 17.3388 21.6667 12C21.6667 6.6613 17.3388 2.3333 12 2.3333C6.6613 2.3333 2.3333 6.6613 2.3333 12C2.3333 17.3388 6.6613 21.6667 12 21.6667Z", DIA = "M12 1.3333C6.1187 1.3333 1.3333 6.1187 1.3333 12s4.7853 10.6667 10.6667 10.6667 10.6667-4.7853 10.6667-10.6667S17.8813 1.3333 12 1.3333Z";
 // Nét một chém từ trên phải xuống, nét hai chém từ trên trái xuống.
-const MOT = "M11.75 6.25L6.25 11.75", HAI = "M6.25 6.25L11.75 11.75", cheo = (c) => net("mot", MOT, c) + net("hai", HAI, c);
-const ranh = (p, d) => `<path data-part="${p}" fill="none" stroke="#000" stroke-width="1.5" stroke-linecap="round" d="${d}"/>`;
+const MOT = "M15.6667 8.3333L8.3333 15.6667", HAI = "M8.3333 8.3333L15.6667 15.6667", cheo = (c) => net("mot", MOT, c) + net("hai", HAI, c);
+const ranh = (p, d) => `<path data-part="${p}" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" d="${d}"/>`;
 // Vòng thu nhẹ lúc lấy đà để có chỗ giật theo nhát chém mà không chạm khung.
 export default {
   y: "Hai nét chéo rút lên rồi chém xuống lần lượt, vòng tròn giật theo hướng từng nhát, nhát sau nhẹ hơn",
   spec: spec(900, {
-    vong: { o: "9 9", s: "130O .92, 560G .93, 760G 1", tx: "240L 0, 315O -1.4, 450G 0, 495L 0, 570O 1.1, 760G 0", ty: "240L 0, 315O 1.3, 450G 0, 495L 0, 570O 1, 760G 0", r: "240L 0, 315O -10, 450G 0, 495L 0, 570O 7, 760G 0" },
-    mot: { o: "9 9", up: "vong", d: "130O .32, 155L .32, 240F 0", tx: "130O .4, 155L .4, 240F -.5, 420G 0", ty: "130O -.4, 155L -.4, 240F .5, 420G 0" },
-    hai: { o: "9 9", up: "vong", d: "270L 0, 400G .32, 415L .32, 495F 0", tx: "270L 0, 400G -.4, 415L -.4, 495F .5, 670G 0", ty: "270L 0, 400G -.4, 415L -.4, 495F .5, 670G 0" },
+    vong: { o: "12 12", s: "130O .92, 560G .93, 760G 1", tx: "240L 0, 315O -1.8667, 450G 0, 495L 0, 570O 1.4667, 760G 0", ty: "240L 0, 315O 1.7333, 450G 0, 495L 0, 570O 1.3333, 760G 0", r: "240L 0, 315O -10, 450G 0, 495L 0, 570O 7, 760G 0" },
+    mot: { o: "12 12", up: "vong", d: "130O .32, 155L .32, 240F 0", tx: "130O .5333, 155L .5333, 240F -.6667, 420G 0", ty: "130O -.5333, 155L -.5333, 240F .6667, 420G 0" },
+    hai: { o: "12 12", up: "vong", d: "270L 0, 400G .32, 415L .32, 495F 0", tx: "270L 0, 400G -.5333, 415L -.5333, 495F .6667, 670G 0", ty: "270L 0, 400G -.5333, 415L -.5333, 495F .6667, 670G 0" },
   }, { tron: true }),
   ve: {
     outline: net("vong", VONG) + cheo(2),

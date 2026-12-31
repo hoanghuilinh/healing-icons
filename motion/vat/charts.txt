@@ -9,75 +9,75 @@ chart-3 1040 l=0 r=1 mid=2 | Bục giữa trồi vọt lên, hai bục bên lún
   @fill l=0 r=1 mid=2
   @fill-duo l=0 r=1 mid=2
 chart-activity 1020 line=0 | Đường hoạt động rút về gốc rồi leo dốc vọt lên từng nhịp
-  line 2,14: draw 20 66; sy 1@14 .55@30G 1.08@58O 1@76G
+  line 2.667,18.667: draw 20 66; sy 1@14 .55@30G 1.08@58O 1@76G
 chart-activity-2 1060 line=0 | Nhịp tim đập hai nhát: đường sóng bẹp phẳng, vọt cao, rồi nhát nhỏ
-  line 9,9: sy .3@16G 1.14@30O .4@42G 1.06@56O .85@68S 1@82S; sx 1@16 .97@30O 1@44
+  line 12,12: sy .3@16G 1.14@30O .4@42G 1.06@56O .85@68S 1@82S; sx 1@16 .97@30O 1@44
 chart-activity-3 1100 line=0 | Sóng lượn uốn mình như con rắn trườn, nghiêng qua nghiêng lại rồi êm
-  line 9,9: k -20@20G 20@44S -11@62S 5@78S 0@92S; sx .9@20G .9@44S 1@66S
+  line 12,12: k -20@20G 20@44S -11@62S 5@78S 0@92S; sx .9@20G .9@44S 1@66S
 chart-area 1020 axis=0 area=1 | Vùng dữ liệu dâng lên từ trục đáy như nước, trục lún đỡ
-  area 10,11.8: sy .1@24G .1@30 1.2@54O .94@70S 1@84S
+  area 13.333,15.733: sy .1@24G .1@30 1.2@54O .94@70S 1@84S
   axis bl: sy 1@50 1.04@56O 1@74G; sx 1@20 .95@28 1@50O
 chart-area-2 1040 area=0 | Khối vùng xẹp xuống rồi dồn sóng từ trái sang phải, phồng đầy trở lại
   area b: sy .5@24G .55@32 1.05@54O .96@70S 1@84S; k 0@10 7@28G -8@52S 3@70S 0@86S
 chart-bar 1040 axis=0 big=1 small=2 | Cột nhỏ thúc vai cột lớn, cột lớn giật mình vươn cao
   small b: sx .85@16G 1.18@34F 1@52G; sy 1.08@16G .92@34F 1@52G
-  big 11.8,11.8: sy 1@30 .5@36 1.13@54O .96@70S 1@84S
+  big 15.733,15.733: sy 1@30 .5@36 1.13@54O .96@70S 1@84S
   axis bl: s 1@32 .97@40O 1@60G
 chart-bar-axis-x 1080 axis=0 bar*=2,1,3 | Ba cột nhảy tưng trên trục, đáp xuống lần lượt làm trục võng
-  bar b: ty 0@8 .4@14 -2@32O 0@48F; sy 1@6 .82@16G 1.06@28O 1@48 .82@56O 1@76P; step 10
-  axis c: ty 0@44 .6@52O .2@58 .7@66O .2@72 .6@80O 0@94G
+  bar b: ty 0@8 .533@14 -2.667@32O 0@48F; sy 1@6 .82@16G 1.06@28O 1@48 .82@56O 1@76P; step 10
+  axis c: ty 0@44 .8@52O .267@58 .933@66O .267@72 .8@80O 0@94G
 chart-bar-axis-y 1040 axis=0 bar*=2,1,3 | Ba thanh ngang bắn ra từ trục đứng lần lượt, trục giật lùi
   bar l: sx .1@18F .1@24 1.1@46O .97@62S 1@76S; step 10
-  axis c: tx 0@24 -.7@34O 0@50G
+  axis c: tx 0@24 -.933@34O 0@50G
 chart-bar-trend-down 1080 a=0 b=1 c=2 arrow=3,4 | Mũi tên lao dốc xuống, ba cột lần lượt sụt theo
-  arrow 15.3,8.8: tx -2.4@18G .3@38F 0@52; ty -2.2@18G .3@38F 0@52; s .86@18G 1.06@38F 1@54G
+  arrow 20.4,11.733: tx -3.2@18G .4@38F 0@52; ty -2.933@18G .4@38F 0@52; s .86@18G 1.06@38F 1@54G
   a b: sy 1@16 .7@34F .74@50 1@74P
   b b: sy 1@24 .6@42F .65@56 1@80P
   c b: sy 1@32 .35@50F .42@62 1@86P
 chart-bar-trend-up 1080 c=0 b=1 a=2 arrow=3,4 | Mũi tên vút lên góc cao, ba cột nối nhau mọc theo từng bậc
-  arrow 2.8,8.8: s .3@20F .3@26 1.1@48O 1@66G
+  arrow 3.733,11.733: s .3@20F .3@26 1.1@48O 1@66G
   a b: sy .3@18G .3@24 1.25@42O 1@60G
   b b: sy .4@20G .4@32 1.12@50O 1@68G
   c b: sy .5@22G .5@40 1.03@58O 1@76G
 chart-bubble 1080 s=0 l=1 m=2 | Ba bong bóng phồng lên từ dưới, chen nhau rồi yên vị
-  m c: ty 1.5@18G -1.3@42O .3@62S 0@80S; s .6@18G 1.15@42O 1@62G
-  s c: ty .5@20 -2@50O .4@70S 0@86S; s 1@8 .4@26G 1.2@50O 1@70G
-  l c: tx 0@26 .4@46O 0@64G; s .82@20G .8@28 1.06@54O .97@70S 1@84S
+  m c: ty 2@18G -1.733@42O .4@62S 0@80S; s .6@18G 1.15@42O 1@62G
+  s c: ty .667@20 -2.667@50O .533@70S 0@86S; s 1@8 .4@26G 1.2@50O 1@70G
+  l c: tx 0@26 .533@46O 0@64G; s .82@20G .8@28 1.06@54O .97@70S 1@84S
 chart-candlestick 1080 a=0,1,2 b=3,4,7 c=5,6 | Ba cây nến giá giằng co lên xuống ngược nhịp rồi chốt giá
-  a c: ty 1.9@18G -.8@40S 1@58S 0@76S
-  b c: ty -2.4@24G .6@46S -1@64S 0@82S
-  c c: ty 1.8@30G -.8@52S .6@70S 0@88S
+  a c: ty 2.533@18G -1.067@40S 1.333@58S 0@76S
+  b c: ty -3.2@24G .8@46S -1.333@64S 0@82S
+  c c: ty 2.4@30G -1.067@52S .8@70S 0@88S
 chart-candlestick-2 1060 b1=0 u1=1 d1=2 b2=3 d2=4 u2=5 | Hai thân nến kéo dài ngược chiều, một tăng một giảm, râu co theo
-  b1 5.3,11.3: sy .65@20G 1.12@44O .95@62S 1@78S
-  u1 c: ty 2.4@20G -.6@44O .3@62S 0@78S
-  b2 12.8,6.8: sy 1.12@24G .64@46O .68@58 1.05@74O 1@88G
-  d2 c: ty .6@24G -2.5@46O -2.2@58 .3@74O 0@88G
+  b1 7.067,15.067: sy .65@20G 1.12@44O .95@62S 1@78S
+  u1 c: ty 3.2@20G -.8@44O .4@62S 0@78S
+  b2 17.067,9.067: sy 1.12@24G .64@46O .68@58 1.05@74O 1@88G
+  d2 c: ty .8@24G -3.333@46O -2.933@58 .4@74O 0@88G
   @fill ca1=0 ca2=1
-  ca1 5.3,16: sy .72@20G 1.03@44O .97@62S 1@78S
-  ca2 12.8,2: sy 1.03@24G .7@46O .74@58 1.02@74O 1@88G
+  ca1 7.067,21.333: sy .72@20G 1.03@44O .97@62S 1@78S
+  ca2 17.067,2.667: sy 1.03@24G .7@46O .74@58 1.02@74O 1@88G
   @fill-duo ca1=0 ca2=1
 chart-circular 1120 big=0 mid=1 in=2 | Ba vành tiến độ quay ngược chiều nhau ở tốc độ khác nhau
-  big 9,9: turn 360 14 72
-  mid 9,9: turn -360 14 62
-  in 9,9: turn 360 14 52
+  big 12,12: turn 360 14 72
+  mid 12,12: turn -360 14 62
+  in 12,12: turn 360 14 52
 chart-circular-2 1100 a=0 b=1 c=2 | Ba cung chụm nhỏ vào tâm vừa quay tít một vòng vừa văng bung ra lại
-  a 9,9: turn 360 18 66; s .6@20G .66@44 1.02@66P 1@82G
-  b 9,9: turn 360 18 66; s 1@6 .6@26G .66@48 1.02@70P 1@86G
-  c 9,9: turn 360 18 66; s 1@12 .6@32G .66@52 1.02@74P 1@90G
+  a 12,12: turn 360 18 66; s .6@20G .66@44 1.02@66P 1@82G
+  b 12,12: turn 360 18 66; s 1@6 .6@26G .66@48 1.02@70P 1@86G
+  c 12,12: turn 360 18 66; s 1@12 .6@32G .66@52 1.02@74P 1@90G
 chart-column 1020 bar*=1,2,0 axis=3 | Ba vạch cột vọt lên như pháo từ trục, cột sau cao trội hơn
   bar b: sy 1@4 .1@20F .1@24 1.22@46O 1@64G; step 9
   axis bl: sx .92@20G 1.02@48O 1@66G
 chart-column-horizontal 1040 bar*=2,0,1 axis=3 | Ba vạch ngang chạy đua về bên phải, xuất phát so le từ trục
   bar l: sx 1@4 .15@18F .15@24 1.2@50F .94@62O 1@78S; step 8
-  axis l: tx 0@20 -.4@30O 0@48G
+  axis l: tx 0@20 -.533@30O 0@48G
 chart-column-trend-down 1080 a=1 b=3 c=2 d=0 line=4 | Đường xu hướng đổ dốc từ trái sang phải, bốn cột xẹp như sóng lùi
-  line 2.8,3.3: draw 20 62; r 0@20 3@50O 0@72G
+  line 3.733,4.4: draw 20 62; r 0@20 3@50O 0@72G
   a b: sy 1@14 .55@30G 1.06@50O 1@66G
   b b: sy 1@22 .4@38G 1.06@58O 1@74G
   c b: sy 1@30 .55@46G 1.06@66O 1@82G
   d b: sy 1@38 .4@54G 1.06@74O 1@90G
 chart-column-trend-up 1080 a=0 b=2 c=3 d=1 line=4 | Đường xu hướng bật nảy lên, bốn cột nhô cao đội đường theo
-  line c: ty 1@14G -1.4@34O .5@52S 0@70S; k 0@14 -8@34O 3@52S 0@70S
+  line c: ty 1.333@14G -1.867@34O .667@52S 0@70S; k 0@14 -8@34O 3@52S 0@70S
   a b: sy .5@14G 1.3@30O .9@48S 1@64S
   b b: sy .7@18G 1.14@36O .94@54S 1@70S
   c b: sy .5@22G 1.3@42O .9@60S 1@76S
@@ -86,55 +86,55 @@ chart-combo 1100 c1=4 c2=0 c3=1 chain=5,2,3,6,7 | Ba cột lần lượt húc đ
   c1 b: sy .6@12G 1.2@26O 1@42G
   c2 b: sy 1@14 .4@28G 1.35@42O 1@58G
   c3 b: sy 1@28 .75@42G 1.1@56O 1@72G
-  chain 9,7.5: ty .8@12G -.9@26O .3@40S -.8@50S .3@64S 0@80S; r 0@12 8@27O 0@42S -8@57O 2@74S 0@88S
+  chain 12,10: ty 1.067@12G -1.2@26O .4@40S -1.067@50S .4@64S 0@80S; r 0@12 8@27O 0@42S -8@57O 2@74S 0@88S
 chart-donut 1100 spokes=0,1,2 rim=3 hub=4 | Ba vách chia quay một vòng trong bánh vòng như vòng quay may mắn
-  spokes 9,9: turn 360 18 72
+  spokes 12,12: turn 360 18 72
   hub c: s .86@18G 1.08@44O 1@72S
   rim c: s .95@18G 1@50
   @fill manh=0,1,2
-  manh 9,9: turn 360 18 72
+  manh 12,12: turn 360 18 72
   @fill-duo manh=0,1,2
 chart-donut-2 1060 s1=0 s2=1 s3=2 rim=3 hub=4 | Lõi giữa phồng ép ba vách ngắn lại rồi co về nhả vách bật ra
   hub c: s .7@16G 1.34@36O 1.3@46 .92@62G 1@78S
-  s1 3.9,3.9: s 1.25@16G .55@36O .6@46 1.1@62G 1@78S
-  s2 3.9,14.1: s 1.25@16G .55@36O .6@46 1.1@62G 1@78S
-  s3 14.1,3.9: s 1.25@16G .55@36O .6@46 1.1@62G 1@78S
+  s1 5.2,5.2: s 1.25@16G .55@36O .6@46 1.1@62G 1@78S
+  s2 5.2,18.8: s 1.25@16G .55@36O .6@46 1.1@62G 1@78S
+  s3 18.8,5.2: s 1.25@16G .55@36O .6@46 1.1@62G 1@78S
   rim c: s 1@20 .96@36O 1@60G
   @fill m1=0 m2=1 m3=2
-  m1 9,9: s .8@16G 1@28P
-  m2 9,9: s 1@10 .8@28G 1@42P
-  m3 9,9: s 1@22 .8@40G 1@54P
+  m1 12,12: s .8@16G 1@28P
+  m2 12,12: s 1@10 .8@28G 1@42P
+  m3 12,12: s 1@22 .8@40G 1@54P
   @fill-duo m2=0 m1=1 m3=2
 chart-donut-3 1080 s1=0 s2=1 ring=2 | Vòng khuyết há miệng ngoạm một miếng rồi khép lại, vách bên trong giật theo
-  ring 9,9: r 14@16G -34@38F -26@48 6@68G 0@84S
-  s1 9,9: r 14@18G -34@42F -26@52 6@72G 0@88S
-  s2 9,9: r 14@18G -34@42F -26@52 6@72G 0@88S
+  ring 12,12: r 14@16G -34@38F -26@48 6@68G 0@84S
+  s1 12,12: r 14@18G -34@42F -26@52 6@72G 0@88S
+  s2 12,12: r 14@18G -34@42F -26@52 6@72G 0@88S
   @fill m1=0 m2=1 m3=2
-  m1 9,9: r 8@16G -26@38F -20@48 5@68G 0@84S
-  m2 9,9: r 8@16G -26@38F -20@48 5@68G 0@84S
-  m3 9,9: r 8@16G -26@38F -20@48 5@68G 0@84S
+  m1 12,12: r 8@16G -26@38F -20@48 5@68G 0@84S
+  m2 12,12: r 8@16G -26@38F -20@48 5@68G 0@84S
+  m3 12,12: r 8@16G -26@38F -20@48 5@68G 0@84S
   @fill-duo m1=0,1,2
 chart-gantt 1060 t1=2 t2=0 t3=1 axis=3 | Từng thanh việc trượt dọc dòng thời gian tới đúng lịch của nó
-  t1 l: tx 6.5@20G 6.5@26 -.4@46G 0@60S
-  t2 l: tx 0@8 -1.4@26G -1.4@34 2.6@50 0@66G; sx 1@8 .4@26G .4@34 1@60O
-  t3 r: tx 0@14 -7.3@32G -7.3@40 .7@62G 0@76S
+  t1 l: tx 8.667@20G 8.667@26 -.533@46G 0@60S
+  t2 l: tx 0@8 -1.867@26G -1.867@34 3.467@50 0@66G; sx 1@8 .4@26G .4@34 1@60O
+  t3 r: tx 0@14 -9.733@32G -9.733@40 .933@62G 0@76S
   axis bl: s 1@38 .97@48 1@66G
 chart-histogram 1060 axis=0 bell=1 | Quả chuông phân phối phồng lên từ đáy, lệch trái lệch phải rồi cân
-  bell 10.3,10.8: sy .15@20G 1.16@42O .95@58S 1@74S; k 0@24 -14@44G 12@60S -5@76S 0@90S
+  bell 13.733,14.4: sy .15@20G 1.16@42O .95@58S 1@74S; k 0@24 -14@44G 12@60S -5@76S 0@90S
   axis bl: s .97@20G 1@42O
 chart-history 1100 b1=1 b2=0 b3=2 ring=3 head=4 | Vòng mũi tên tua ngược một vòng, các cột tụt về rồi mọc lại
-  ring 9,9: turn -360 16 66
-  head 9,9: turn -360 16 66
+  ring 12,12: turn -360 16 66
+  head 12,12: turn -360 16 66
   b1 b: sy 1@20 .2@36G .2@44 1.2@60O 1@76G
   b2 b: sy 1@24 .2@40G .2@52 1.1@68O 1@84G
   b3 b: sy 1@28 .2@44G .2@60 1.05@76O 1@92G
   @fill b2=0 b1=1 b3=2 ring=3
   @fill-duo b2=0 b1=1 b3=2 ring=3
 chart-line 1020 line=0 axis=1 | Đường gấp khúc vẽ tiếp từ trục ra, trục nhún khi nét chạm đích
-  line 2.8,10.8: draw 18 58; sy 1@14 .7@30 1.1@56O 1@74G
+  line 3.733,14.4: draw 18 58; sy 1@14 .7@30 1.1@56O 1@74G
   axis bl: s .96@18G 1@40 1.02@60O 1@78G
 chart-line-2 960 line=0 | Đường gấp khúc duỗi phẳng ra rồi gập bật lên thành đỉnh và đáy
-  line 9,9: sy .3@26G .3@34 1.25@54O .92@70S 1@84S; sx 1@10 1.03@26G 1@50
+  line 12,12: sy .3@26G .3@34 1.25@54O .92@70S 1@84S; sx 1@10 1.03@26G 1@50
 chart-line-dot 1060 line=0 frame=1 dot=2 | Đường số liệu chạy xong, chấm báo ở góc bật nảy phóng to
   line l: draw 14 48
   dot c: s .8@30G .6@42 1.35@56O .92@72S 1@86S
@@ -143,45 +143,45 @@ chart-line-dot 1060 line=0 frame=1 dot=2 | Đường số liệu chạy xong, ch
   frame bl: s .94@18G 1.01@42O 1@50 .96@58O 1@76G
   @fill-duo dot=0 frame=1 line=2
 chart-pie 1020 rest=0 slice=1 | Miếng bánh nhấc ra khỏi góc, xoay nhẹ rồi khớp lại, phần còn lại né sang
-  slice 9,9: tx -.8@14G 1@34O .8@48 -.4@64F 0@80G; ty .8@14G -1@34O -.8@48 .4@64F 0@80G; r 0@14 7@34O 6@48 0@64F
-  rest c: tx .2@14 -.9@36O -.7@48 .2@66F 0@82G; ty -.2@14 .9@36O .7@48 -.2@66F 0@82G
+  slice 12,12: tx -1.067@14G 1.333@34O 1.067@48 -.533@64F 0@80G; ty 1.067@14G -1.333@34O -1.067@48 .533@64F 0@80G; r 0@14 7@34O 6@48 0@64F
+  rest c: tx .267@14 -1.2@36O -.933@48 .267@66F 0@82G; ty -.267@14 1.2@36O .933@48 -.267@66F 0@82G
 chart-pie-2 1080 h1=0 h2=1 h3=2 rim=3 | Ba vách chia quét như kim, tỉ lệ các miếng dồn qua dồn lại
-  h1 9,9: r -16@18G 26@42G -8@62S 0@80S
-  h2 9,9: r -10@18G 60@44G -14@64S 0@82S
-  h3 9,9: r 14@18G -44@46G 12@66S 0@84S
+  h1 12,12: r -16@18G 26@42G -8@62S 0@80S
+  h2 12,12: r -10@18G 60@44G -14@64S 0@82S
+  h3 12,12: r 14@18G -44@46G 12@66S 0@84S
   rim c: s .95@18G 1.0@44O
   @fill m1=0 m2=1 m3=2
-  m1 9,9: tx -.2@14G .4@34O .3@48 0@64F; ty .4@14G -1@34O -.8@48 0@64F
-  m2 9,9: tx -.4@18G 1@40O .8@54 0@70F; ty 0@18 .3@40O .2@54 0@70F
-  m3 9,9: tx .3@22G -.8@46O -.6@60 0@76F; ty 0@22 .3@46O .2@60 0@76F
+  m1 12,12: tx -.267@14G .533@34O .4@48 0@64F; ty .533@14G -1.333@34O -1.067@48 0@64F
+  m2 12,12: tx -.533@18G 1.333@40O 1.067@54 0@70F; ty 0@18 .4@40O .267@54 0@70F
+  m3 12,12: tx .4@22G -1.067@46O -.8@60 0@76F; ty 0@22 .4@46O .267@60 0@76F
   @fill-duo m1=0 m2=1 m3=2
 chart-pyramid 1080 l1=0 l2=1 tri=2 | Kim tự tháp xếp tầng: hai vạch tầng trượt từ đỉnh xuống đúng bậc
   tri b: sy .9@18G 1@34 1.03@58O 1@76G
-  l1 9,2.2: s .1@20F .1@28 1.08@50F 1@64O
-  l2 9,2.2: s .1@20F .1@40 1.05@62F 1@76O
+  l1 12,2.933: s .1@20F .1@28 1.08@50F 1@64O
+  l2 12,2.933: s .1@20F .1@40 1.05@62F 1@76O
   @fill giua=0 tri=1
-  giua 9,3: s .2@20F .2@30 1.06@54F 1@68O
+  giua 12,4: s .2@20F .2@30 1.06@54F 1@68O
   @fill-duo dinh=0 day=1 giua=2
-  dinh 9,1.5: s 1@20 .5@34F 1.05@62P 1@78G
-  giua 9,3: s 1@14 .85@28F 1.03@54P 1@70G
-  day 9,15.5: sy .6@20G 1.05@44P 1@60G
+  dinh 12,2: s 1@20 .5@34F 1.05@62P 1@78G
+  giua 12,4: s 1@14 .85@28F 1.03@54P 1@70G
+  day 12,20.667: sy .6@20G 1.05@44P 1@60G
 chart-radar 1060 web=0 data=1 | Đa giác số liệu co giãn từng hướng, dò giá trị trong lưới ngũ giác
-  data 9,9: s .4@20G 1.25@42O .9@60S 1@78S; r 0@10 -24@22G 14@46S -5@64S 0@82S
+  data 12,12: s .4@20G 1.25@42O .9@60S 1@78S; r 0@10 -24@22G 14@46S -5@64S 0@82S
   web c: s .96@20G 1@44
 chart-scatter 1100 axis=0 dot*=1,2,3,4,5 | Các điểm dữ liệu rơi lộp độp xuống mặt phẳng, chấm sau cao hơn chấm trước
-  dot c: ty 0@6 -1.6@22G -1.6@28 .4@46F 0@60G; s 1@6 0@20F 0@26 1.35@46O 1@62G; step 7
+  dot c: ty 0@6 -2.133@22G -2.133@28 .533@46F 0@60G; s 1@6 0@20F 0@26 1.35@46O 1@62G; step 7
   axis bl: s .96@16G 1@36
 chart-stacked-area 1060 mid=0 frame=1 | Ranh giới giữa hai vùng dập dềnh như mặt nước, cả khối nhấp nhô theo
-  mid c: ty -1@20G 1.6@42S -.8@62S .3@78S 0@92S; r 0@10 5@28G -7@50S 3@70S 0@88S; sx 1@10 .9@28 .9@50 1@74
+  mid c: ty -1.333@20G 2.133@42S -1.067@62S .4@78S 0@92S; r 0@10 5@28G -7@50S 3@70S 0@88S; sx 1@10 .9@28 .9@50 1@74
   frame b: sy .92@20G 1.02@42S .98@62S 1@80S
   @fill khoi=0
   khoi b: sy .72@20G 1.03@42O .95@62S 1@80S; k 0@20 -6@42S 3@62S 0@80S
   @fill-duo khoi=0 thap=1
   thap b: sy .7@20G 1.25@42S .88@62S 1@80S
 chart-stacked-bar 1080 v1=0 v2=4 v3=1 c1=2 c2=5 c3=3 | Vạch mức trong ba cột dâng hạ lệch nhịp như ống nghiệm được rót
-  v1 c: ty 1.6@18G -2@38O .5@56S 0@72S
-  v2 c: ty 0@8 3.2@26G -3.4@48O .8@66S 0@82S
-  v3 c: ty 0@16 1.2@34G -1.4@56O .4@72S 0@88S
+  v1 c: ty 2.133@18G -2.667@38O .667@56S 0@72S
+  v2 c: ty 0@8 4.267@26G -4.533@48O 1.067@66S 0@82S
+  v3 c: ty 0@16 1.6@34G -1.867@56O .533@72S 0@88S
   c1 b: sy .94@18G 1.04@38O 1@56G
   c2 b: sy 1@8 .94@26G 1@48O
   c3 b: sy 1@16 .94@34G 1.05@56O 1@72G
@@ -194,43 +194,43 @@ chart-stacked-bar 1080 v1=0 v2=4 v3=1 c1=2 c2=5 c3=3 | Vạch mức trong ba c�
 chart-stacked-line 1080 hi=0 tail=1 low=2 | Hai đường số liệu vẽ đuổi nhau, đường trên tách vọt lên khỏi đường dưới
   low l: draw 14 48
   tail bl: draw 20 40
-  hi bl: draw 26 70; ty 0@30 1.2@38 0@62O
+  hi bl: draw 26 70; ty 0@30 1.6@38 0@62O
 chart-stock-price 1080 mark=0 line=1 frame=2 | Vạch thời gian quét từ trái sang phải, đường giá hiện dần theo vạch
-  mark c: tx -8.6@22G -8.6@30 .4@62G 0@76S
+  mark c: tx -11.467@22G -11.467@30 .533@62G 0@76S
   line l: draw 20 62
   frame c: s .97@20G 1.01@62O 1@78G
   @fill tren=0 phai=1 duoi=2
-  tren c: ty -.1@20 .9@30 -.5@56O 0@74G
-  duoi 1.5,15.5: sy .8@24G .8@32 1.04@58O 1@76G
-  phai 16.5,9: sx 1.8@22G 1.8@30 .94@62G 1@78S
+  tren c: ty -.133@20 1.2@30 -.667@56O 0@74G
+  duoi 2,20.667: sy .8@24G .8@32 1.04@58O 1@76G
+  phai 22,12: sx 1.8@22G 1.8@30 .94@62G 1@78S
   @fill-duo frame=0 mark=1 line=2
 chart-trend-down 1000 line=0 head=1 axis=2 | Đường số liệu tuột dốc, đầu mũi tên cắm phập xuống góc phải, trục giật
   line l: draw 18 52
-  head 15.3,10.8: s .1@16F .1@44 1.14@58O 1@74G; ty -1.2@44 .2@56F 0@66O
+  head 20.4,14.4: s .1@16F .1@44 1.14@58O 1@74G; ty -1.6@44 .267@56F 0@66O
   axis bl: sy 1@52 .94@60O 1@76G
   @fill line=0 axis=1
   @fill-duo line=1 axis=0
 chart-trend-up 1020 g=0,1 axis=2 | Cả đường nén thấp lấy đà rồi vọt chéo lên góc cao, trục lún chân
-  g 2.8,10.8: sy .35@24G .32@32 1.35@50O .95@66S 1@80S; sx .9@24G .9@32 1@50O
+  g 3.733,14.4: sy .35@24G .32@32 1.35@50O .95@66S 1@80S; sx .9@24G .9@32 1@50O
   axis bl: sy .95@24G .95@34 1.03@52O 1@70G
   @fill g=0 axis=1
   @fill-duo axis=0 g=1
 chart-usage 1080 right=0 left=1 pct=2,3,4 | Hai cung mức dùng nối nhau quay một vòng quanh dấu phần trăm đang phồng
-  right 9,9: turn 360 16 68
-  left 9,9: turn 360 16 68
-  pct 9,9: s .8@18G 1.12@44O .97@62S 1@78S; r -8@18G 6@44O 0@62S
+  right 12,12: turn 360 16 68
+  left 12,12: turn 360 16 68
+  pct 12,12: s .8@18G 1.12@44O .97@62S 1@78S; r -8@18G 6@44O 0@62S
 circle-chart-line 1000 ring=0 line=1 | Đường biểu đồ chạy trong vòng tròn, vòng phồng khi nét tới đích
-  line l: draw 18 54; ty 0@52 -.7@60O 0@76G
+  line l: draw 18 54; ty 0@52 -.933@60O 0@76G
   ring c: s .94@20G .95@44 1.04@58O 1@76G
   all c: s .86@22G .87@34 1.05@54O 1@74G
 circle-chart-line-2 1060 line=0 ring=1 | Đường cắt ngang vòng dập dềnh như mặt biển, nửa trên nửa dưới xô lệch
-  line 9,9: r 9@18G -10@40S 6@58S -2@74S 0@90S; sx .95@18 .95@58 1@80
+  line 12,12: r 9@18G -10@40S 6@58S -2@74S 0@90S; sx .95@18 .95@58 1@80
   ring c: s .95@18G 1@46
   @fill tren=0 duoi=1
-  tren 9,9: r 9@18G -10@40S 6@58S -2@74S 0@90S; s .94@18G .94@50 1@74
-  duoi 9,9: r 9@20G -10@42S 6@60S -2@76S 0@92S; s .94@18G .94@50 1@74
+  tren 12,12: r 9@18G -10@40S 6@58S -2@74S 0@90S; s .94@18G .94@50 1@74
+  duoi 12,12: r 9@20G -10@42S 6@60S -2@76S 0@92S; s .94@18G .94@50 1@74
   @outline-duo lop=0 line=1 ring=2
-  lop 9,9: r 9@18G -10@40S 6@58S -2@74S 0@90S; s .92@18 .92@58 1@80
+  lop 12,12: r 9@18G -10@40S 6@58S -2@74S 0@90S; s .92@18 .92@58 1@80
 circle-half-dotted-chart 1100 arc=0 dots*=7,3,6,2,5,1,4 b1=9 b2=8 b3=10 | Bảy chấm nối tiếp nhau sáng dần từ trên xuống, ba cột mọc theo
   dots c: s 1@6 .3@20F 1.5@40O 1@58G; step 6
   b1 b: sy 1@20 .2@34G 1.2@52O 1@68G
@@ -238,70 +238,70 @@ circle-half-dotted-chart 1100 arc=0 dots*=7,3,6,2,5,1,4 b1=9 b2=8 b3=10 | Bảy 
   b3 b: sy 1@36 .4@50G 1.08@68O 1@84G
   arc c: s 1@20 .97@38G 1@60O
 circle-half-dotted-chart-2 1100 vong=0,1,2,3,4,5,6,7 big=8 small=9 | Vành nửa chấm nửa liền quay trọn vòng như đang tải, hai cột đổi chiều cao
-  vong 9,9: turn 360 14 66
-  big 10.7,12.3: sy 1@20 .55@38G .6@50 1.1@68O 1@84G
-  small 7.4,12.3: sy 1@20 1.5@38G 1.45@50 .92@68O 1@84G
+  vong 12,12: turn 360 14 66
+  big 14.267,16.4: sy 1@20 .55@38G .6@50 1.1@68O 1@84G
+  small 9.867,16.4: sy 1@20 1.5@38G 1.45@50 .92@68O 1@84G
 diagram-gantt 1060 t*=3,1,2,0 | Bốn việc nối bậc thang: thanh trước chạy xong thanh sau mới bắt đầu
   t l: sx 1@6 .12@20F .12@24 1.1@42O 1@56G; step 11
 diagram-venn 1080 hop=0 giao=1 | Hai tập hợp trượt chồng vào nhau, phần giao nở to rồi tách về chỗ
   hop c: sx 1.02@14G .83@40G .84@52 1@76G
   giao c: sx .85@14G 1.48@40G 1.44@52 1@76G
   @outline-duo giao=0 trai=1 phai=2
-  trai c: tx -.2@14G 1.3@40G 1.2@52 0@76G
-  phai c: tx .2@14G -1.3@40G -1.2@52 0@76G
+  trai c: tx -.267@14G 1.733@40G 1.6@52 0@76G
+  phai c: tx .267@14G -1.733@40G -1.6@52 0@76G
   @fill trai=0 phai=1
   @fill-duo trai=0 phai=1 giao=2
 equalizer 1080 o*=7,6,11,4,5,10,2,3,9,0,1,8 | Các vạch đèn sáng dần từ hàng đáy lên đỉnh như âm lượng tăng
   o c: sx 1@6 .25@22F 1.25@46O 1@68G; sy 1@22 1.15@46O 1@66G; step 4
 equalizer-2 1080 o*=3,1,2,0,4,5 | Từng thanh rơi xuống chồng thành hai cột, thanh dưới cùng trước
-  o c: ty 0@6 -1.7@22G -1.7@28 .3@46F 0@58O; sx 1@6 .5@22G .5@28 1@44F 1.08@54O 1@68G; step 6
+  o c: ty 0@6 -2.267@22G -2.267@28 .4@46F 0@58O; sx 1@6 .5@22G .5@28 1@44F 1.08@54O 1@68G; step 6
 gantt-chart 1040 g*=2,0,1 | Ba thanh việc xô qua xô lại đổi mốc thời gian, thanh dưới trễ hơn
-  g c: tx 0@4 -2.4@22G 1.9@46S -.7@64S 0@80S; step 8
+  g c: tx 0@4 -3.2@22G 2.533@46S -.933@64S 0@80S; step 8
 histogram-axis-x 1080 bell=0 axis=1 | Đường phân phối bóp hẹp vọt cao rồi xoè rộng bè thấp, cuối cùng về chuẩn
-  bell 9,10.8: sx .6@28G 1.05@52S .97@70S 1@86S; sy 1.12@28G .6@52S 1.06@70S 1@86S
+  bell 12,14.4: sx .6@28G 1.05@52S .97@70S 1@86S; sy 1.12@28G .6@52S 1.06@70S 1@86S
   axis c: sx .7@28G 1@52S
 laptop-chart-cols 1100 b1=1 b2=2 b3=0 screen=3 base=4 | Nắp máy mở bật lên khỏi bàn phím, ba cột mọc ra trên màn hình
-  screen 9,14.8: sy .15@22G .15@28 1.03@48O 1@62G
-  b1 6.3,14.8: s 0@10F 0@36 1@50O; sy 1@36 1.4@54O 1@68G
-  b2 9,14.8: s 0@10F 0@42 1@56O; sy 1@42 1.15@60O 1@74G
-  b3 11.8,14.8: s 0@10F 0@48 1@62O; sy 1@48 1.3@66O 1@80G
+  screen 12,19.733: sy .15@22G .15@28 1.03@48O 1@62G
+  b1 8.4,19.733: s 0@10F 0@36 1@50O; sy 1@36 1.4@54O 1@68G
+  b2 12,19.733: s 0@10F 0@42 1@56O; sy 1@42 1.15@60O 1@74G
+  b3 15.733,19.733: s 0@10F 0@48 1@62O; sy 1@48 1.3@66O 1@80G
   base c: sx 1@20 .94@26O 1@46G
 laptop-chart-line 1060 line=0 screen=1 base=2 | Gõ phím hai nhịp, đường biểu đồ nhảy theo từng nhịp trên màn hình
-  base c: ty .1@4 .7@14O 0@24 .7@34O 0@46G
+  base c: ty .133@4 .933@14O 0@24 .933@34O 0@46G
   line c: sy 1@12 .2@20F 1.3@32O .4@42F 1.15@58O 1@76G
-  screen 9,14.8: sy 1@10 .97@16O 1@24 .97@36O 1@48G
+  screen 12,19.733: sy 1@10 .97@16O 1@24 .97@36O 1@48G
 laptop-chart-pie 1080 pie=0 wedge=1 screen=2 base=3 | Bánh tròn trên màn hình quay một vòng, miếng nhỏ văng ra rồi khớp
-  pie 9,8.8: turn 360 16 60
-  wedge 9,8.8: turn 360 16 60; s 1@30 1.4@48O 1.3@60 1@76G
-  screen 9,14.8: s 1@12 .97@24 1@50G
+  pie 12,11.733: turn 360 16 60
+  wedge 12,11.733: turn 360 16 60; s 1@30 1.4@48O 1.3@60 1@76G
+  screen 12,19.733: s 1@12 .97@24 1@50G
 lines-y 1060 l*=0,2,3,1 | Bốn vạch nhấp nhô thành sóng chạy từ trái sang phải trên nền phẳng
   l b: sy 1@4 .45@20G 1.15@42S .85@58S 1@74S; step 8
 lines-y-2 1080 l*=0,2,3,4,1 | Các vạch trôi lơ lửng lên xuống so le như nến khớp lệnh
-  l c: ty 0@4 1.4@20G -1.4@42S .6@60S 0@78S; step 6
+  l c: ty 0@4 1.867@20G -1.867@42S .8@60S 0@78S; step 6
 monitor-chart-cols 1080 foot=0 neck=1 screen=2 b1=4 b2=5 b3=3 | Ba cột trên màn hình đổi hạng cho nhau, màn hình gật theo
   b1 b: sy .7@16G 2.3@40O 2.2@52 1@74G
   b2 b: sy 1.05@16G .3@40O .35@52 1@74G
   b3 b: sy .8@16G 1.5@44O 1.4@54 1@76G
-  screen 9,12.8: sy .97@16G 1.02@42O 1@60G
+  screen 12,17.067: sy .97@16G 1.02@42O 1@60G
   foot c: sx 1@14 1.06@42O 1@62G
   @fill screen=1 foot=0
 monitor-chart-line 1060 foot=0 neck=1 screen=2 line=3 | Màn hình xoay trái phải trên chân đế, đường biểu đồ quét lại
-  screen 9,15.3: r -5@18G 6@40S -3@58S 1@74S 0@88S
+  screen 12,20.4: r -5@18G 6@40S -3@58S 1@74S 0@88S
   neck screen>c: theo
   line screen>l: draw 22 58
   foot c: sx 1.06@18 .94@40 1@60
   @fill foot=0 screen=1
 profile-analytics 1100 a=0 b=1 head=2 body=3 | Vành phân tích quay một vòng quanh người, người gật đầu ngó theo
-  a 9,9: turn 360 14 64
-  b 9,9: turn 360 14 64
-  head 9,9: r -10@20G 14@44S -4@64S 0@80S
-  body 9,13: sy .9@20G 1.06@44O 1@62S
+  a 12,12: turn 360 14 64
+  b 12,12: turn 360 14 64
+  head 12,12: r -10@20G 14@44S -4@64S 0@80S
+  body 12,17.333: sy .9@20G 1.06@44O 1@62S
 report 1060 fold=0 page=1 b1=3 b2=2 b3=4 | Tờ báo cáo nhấc nghiêng, ba cột số liệu mọc lên
   page bl: r -3@18G 3@42O 0@62G
   fold page>c: theo
-  b1 page>6.3,13.3: sy .15@20F .15@28 1.3@48O 1@64G
-  b2 page>9,13.3: sy .15@20F .15@36 1.12@56O 1@72G
-  b3 page>11.8,13.3: sy .15@20F .15@44 1.4@64O 1@80G
+  b1 page>8.4,17.733: sy .15@20F .15@28 1.3@48O 1@64G
+  b2 page>12,17.733: sy .15@20F .15@36 1.12@56O 1@72G
+  b3 page>15.733,17.733: sy .15@20F .15@44 1.4@64O 1@80G
   @fill all=0
   all b: r -4@18G 4@42O 0@62G; sy .92@18G 1.02@42O 1@62 .96@68O 1@84G
   @fill-duo page=0 b2=1 b1=2 b3=3 fold=4
@@ -309,25 +309,25 @@ roadmap-2 1060 mid=0 right=1 left=2 frame=3 | Ba chặng đường nối nhau ch
   left l: sx .1@18F .1@22 1.15@40O 1@54G
   mid l: sx .1@18F .1@36 1.2@54O 1@68G
   right l: sx .1@18F .1@50 1@68O
-  frame c: tx 0@60 .5@67O 0@84G; s .97@18G 1@40
+  frame c: tx 0@60 .667@67O 0@84G; s .97@18G 1@40
   @fill-duo frame=0 mid=1 right=2 left=3
-  all c: tx -.5@18G .8@48O 0@70G; sx .9@18G 1.03@48O 1@70G
+  all c: tx -.667@18G 1.067@48O 0@70G; sx .9@18G 1.03@48O 1@70G
 search-chart 1100 line=0 handle=1 lens=2 | Kính lúp đảo một vòng nhỏ dò tìm, đường biểu đồ trong kính phập phồng
-  lens c: tx .3@10 2@24S 2.4@38S .4@52S 0@68S; ty -.2@10 .4@24S 2.2@38S 1.9@52S 0@68S; s 1@66 1.07@76O 1@92G
+  lens c: tx .4@10 2.667@24S 3.2@38S .533@52S 0@68S; ty -.267@10 .533@24S 2.933@38S 2.533@52S 0@68S; s 1@66 1.07@76O 1@92G
   handle lens>c: theo
-  line lens>7.7,9.9: sy 1@14 1.35@28S .7@44S 1.2@58S 1@74S
+  line lens>10.267,13.2: sy 1@14 1.35@28S .7@44S 1.2@58S 1@74S
   @fill lens=2 lens2=1 handle=0
   lens2 lens>c: theo
   @fill-duo lens=1 line=2 handle=0
   @outline-duo lens2=0 line=1 handle=2 lens=3
 square-activity-chart 1040 line=0 frame=1 | Nhịp tim trong ô phẳng lặng rồi đập vọt hai nhát, khung giật theo
-  line 9,9: sy .25@18G .25@24 1.45@38O .4@50S 1.2@62O .95@76S 1@88S
+  line 12,12: sy .25@18G .25@24 1.45@38O .4@50S 1.2@62O .95@76S 1@88S
   @outline-duo lop=0 line=1 frame=2
-  lop 9,2.75: sy .76@18G .76@24 1.12@38O .82@50S 1.06@62O .98@76S 1@88S
+  lop 12,3.667: sy .76@18G .76@24 1.12@38O .82@50S 1.06@62O .98@76S 1@88S
   frame c: s .97@18G .97@28 1.03@40O .99@52S 1.015@64O 1@80G
   @fill duoi=0 tren=1
-  tren 9,2: sy .92@20G .92@28 1.12@38O .95@50S 1.06@62O 1@78G
-  duoi 9,16: sy 1.1@20G 1.1@28 .86@38O 1.05@50S .94@62O 1@78G
+  tren 12,2.667: sy .92@20G .92@28 1.12@38O .95@50S 1.06@62O 1@78G
+  duoi 12,21.333: sy 1.1@20G 1.1@28 .86@38O 1.05@50S .94@62O 1@78G
   @fill-duo duoi=0 tren=1
 square-chart 1020 frame=0 b1=1 b2=3 b3=2 | Ba cột trong ô nén cùng lúc rồi bật vọt, cột giữa vọt cao nhất
   b1 b: sy .35@22G .35@30 1.3@48O .92@64S 1@80S
@@ -340,14 +340,14 @@ square-chart-2 1060 frame=0 b*=2,1,3 | Ba bậc cột leo thang từng nấc tro
   frame bl: r 0@20 1.5@30 -2@62O 0@82G
   all bl: r 2@20G -5@50O 0@74G; s .94@20G 1@50
 square-chart-bookmark 1040 a=0 c=1 b=2 frame=3 mark=4 | Dải đánh dấu tuột từ trên xuống kẹp vào góc biểu đồ, cột bên cạnh lún
-  mark 15,.8: sy .25@20G .2@28 1.2@48F .92@60O 1@76G
+  mark 20,1.067: sy .25@20G .2@28 1.2@48F .92@60O 1@76G
   c b: sy 1@46 .5@54O 1.15@68O 1@82G
   b b: sy 1@44 .8@52O 1.05@68O 1@82G
   frame bl: s 1@44 .97@52O 1@72G
   @fill frame=0 mark=1
   @fill-duo frame=0 a=1 c=2 b=3 mark=4
 square-chart-heart 1060 a=0 c=1 b=2 frame=3 heart=4 | Trái tim ở góc đập hai nhịp, ba cột nảy theo nhịp tim
-  heart 14,4: s .85@12G 1.2@26O .92@40S 1.12@52O 1@70S
+  heart 18.667,5.333: s .85@12G 1.2@26O .92@40S 1.12@52O 1@70S
   a b: sy .85@16G 1.2@30O .9@44S 1.12@56O 1@74S
   b b: sy .9@18G 1.1@32O .92@46S 1.06@58O 1@76S
   c b: sy .8@20G 1.4@34O .85@48S 1.2@60O 1@78S
@@ -359,22 +359,22 @@ square-chart-line 1000 frame=0 line=1 | Đường biểu đồ chạy kẻ ngang
   frame c: r 0@20 2.5@36G -2.5@58O 0@78G
   all c: r 0@8 4@24G -5@48O 1@66S 0@80S; s .93@24G 1@50
 square-chart-line-2 1060 line=0 frame=1 | Mực số liệu cắt ngang ô vuông rút xuống rồi dâng ngập lên như thuỷ triều
-  line 9,2.75: sy 1.08@16G .68@36S .7@46 1.12@66O 1@82G
+  line 12,3.667: sy 1.08@16G .68@36S .7@46 1.12@66O 1@82G
   @outline-duo lop=0 line=1 frame=2
-  lop 9,2.75: sy 1.08@16G .68@36S .7@46 1.12@66O 1@82G
+  lop 12,3.667: sy 1.08@16G .68@36S .7@46 1.12@66O 1@82G
   frame c: s .96@14G .97@40 1.02@66O 1@82G
   @fill tren=0 duoi=1
-  tren 9,2: sy 1.08@16G .72@36S .74@46 1.05@66O 1@82G
-  duoi 9,16: sy .92@16G 1.2@36S 1.18@46 .95@66O 1@82G
+  tren 12,2.667: sy 1.08@16G .72@36S .74@46 1.05@66O 1@82G
+  duoi 12,21.333: sy .92@16G 1.2@36S 1.18@46 .95@66O 1@82G
   @fill-duo duoi=0 tren=1
 square-chart-lock 1080 a=0 c=1 b=2 body=3 frame=4 shackle=5 | Càng khoá bật ngửa rồi sập, ba cột bị khoá cứng tụt xuống đứng im
-  shackle 15.8,3.8: r 0@8 26@26O 22@42 0@54F
-  body 14.3,7.3: sy .92@14G 1@26 1@54 .75@61O 1@78P; sx 1@54 1.08@61O 1@78G
+  shackle 21.067,5.067: r 0@8 26@26O 22@42 0@54F
+  body 19.067,9.733: sy .92@14G 1@26 1@54 .75@61O 1@78P; sx 1@54 1.08@61O 1@78G
   a b: sy 1.2@28O 1.15@44 .8@58F 1@76G
   b b: sy 1.08@30O 1.06@46 .85@60F 1@78G
   c b: sy 1.5@32O 1.4@48 .7@62F 1@80G
   @fill frame=0 khoa=1
-  khoa 14.3,8: sy .85@16G 1.0@28O 1@46 .76@58F 1@76P; r 9@28O 7@44 0@54F
+  khoa 19.067,10.667: sy .85@16G 1.0@28O 1@46 .76@58F 1@76P; r 9@28O 7@44 0@54F
   @fill-duo frame=0 a=1 c=2 b=3 khoa=4
 square-chart-minus 1020 a=0 c=1 b=2 frame=3 minus=4 | Dấu trừ quẹt ngang từ phải, ba cột lần lượt thụt thấp rồi mọc lại
   minus r: sx .2@16F .2@22 1.12@40O 1@56G
@@ -385,7 +385,7 @@ square-chart-minus 1020 a=0 c=1 b=2 frame=3 minus=4 | Dấu trừ quẹt ngang t
   frame bl: s 1@30 .95@44O 1@68G
   @fill-duo frame=0 a=1 c=2 b=3 minus=4
 square-chart-pen 1100 a=0 c=1 b=2 frame=3 pen=4 | Bút sà vào vẽ từng cột từ trái sang phải rồi nhấc về góc
-  pen 11,7: tx -6.6@18G -6.6@30 -3@42S -3@52 0@66G 0@80; ty 5@18G 1.4@30S 5@42S -.5@52S 3.6@60S 0@78G; r 0@6 8@18 -5@30 8@42 -5@52 0@74G
+  pen 14.667,9.333: tx -8.8@18G -8.8@30 -4@42S -4@52 0@66G 0@80; ty 6.667@18G 1.867@30S 6.667@42S -.667@52S 4.8@60S 0@78G; r 0@6 8@18 -5@30 8@42 -5@52 0@74G
   a b: sy .05@16F .05@18 1@32O
   b b: sy .05@16F .05@42 1@54O
   c b: sy .05@16F .05@60 1@72O
@@ -401,14 +401,14 @@ square-chart-plus 1040 a=0 c=1 b=2 frame=3 plus=4,5 | Dấu cộng xoay bật, t
   @fill frame=0 plus=1
   @fill-duo frame=0 a=1 c=2 b=3 plus=4
 square-chart-search 1100 a=0 c=1 b=2 lens=3,4 frame=5 | Kính lúp lướt xuống soi lần lượt ba cột, cột nào được soi phồng lên
-  lens c: tx .2@6 -1.4@20G -5@40S -8@56S 0@78G; ty 0@6 5@20G 4.6@40S 5.4@56S 0@78G
+  lens c: tx .267@6 -1.867@20G -6.667@40S -10.667@56S 0@78G; ty 0@6 6.667@20G 6.133@40S 7.2@56S 0@78G
   c b: sy 1@12 1.5@22O 1@36G; sx 1@12 1.3@22O 1@36G
   b b: sy 1@30 1.12@40O 1@54G; sx 1@30 1.35@40O 1@54G
   a b: sy 1@46 1.25@56O 1@72G; sx 1@46 1.35@56O 1@72G
   @fill frame=0 lens=1
   @fill-duo frame=0 a=1 c=2 b=3 lens=4
 square-chart-settings 1080 a=0 c=1 b=2 gear=3,4,5,6,7,8,9,10,12 frame=11 | Bánh răng quay đẩy ba cột chỉnh lên xuống ngược nhau từng nấc
-  gear 13.75,4.25: r -12@12G 45@32G 45@42 90@62G 90@80
+  gear 18.333,5.667: r -12@12G 45@32G 45@42 90@62G 90@80
   a b: sy 1@14 .55@32G .55@42 1.12@62G 1@80G
   b b: sy 1@14 .7@34G .7@44 1.04@64G 1@82G
   c b: sy 1@14 2@36G 2@46 .8@66G 1@84G
@@ -416,8 +416,8 @@ square-chart-settings 1080 a=0 c=1 b=2 gear=3,4,5,6,7,8,9,10,12 frame=11 | Bánh
   frame bl: s 1@14 .97@30G 1@42 .97@58 1@76G
   @fill-duo frame=0 a=1 c=2 b=3 gear=4
 square-chart-shared 1060 a=0 c=1 b=2 frame=3 head=4 body=5 | Người được chia sẻ nhô đầu lên ở góc, ba cột cúi chào lần lượt
-  body 14.5,8: sy .3@18G .3@26 1.12@44O 1@60G
-  head c: ty 3.2@18G 3.2@26 -.3@44O 0@60G; s .6@18G .6@26 1.06@44O 1@60G
+  body 19.333,10.667: sy .3@18G .3@26 1.12@44O 1@60G
+  head c: ty 4.267@18G 4.267@26 -.4@44O 0@60G; s .6@18G .6@26 1.06@44O 1@60G
   c b: sy 1@38 .55@48G 1.15@62O 1@76G
   b b: sy 1@44 .75@54G 1.06@68O 1@82G
   a b: sy 1@50 .65@60G 1.1@74O 1@88G
@@ -425,14 +425,14 @@ square-chart-shared 1060 a=0 c=1 b=2 frame=3 head=4 body=5 | Người được c
   frame bl: s 1@36 .97@46O 1@66G
   @fill-duo frame=0 a=1 c=2 b=3 head=4 body=5
 window-chart-line 1040 line=0 frame=1 dots=2,3 | Đường leo dốc trong cửa sổ vẽ lại từ chân, hai chấm nháy khi lên đỉnh
-  line 4.8,12: draw 18 58; sy 1@50 1.1@62O 1@78G
+  line 6.4,16: draw 18 58; sy 1@50 1.1@62O 1@78G
   dots c: s .7@18G .7@46 1.35@60O 1@78G
   frame c: s .97@18G 1.02@60O 1@78G
   all bl: sy .84@22G .86@32 1.05@54O 1@74G
 window-chart-line-2 1060 dots=0,1 bar=2 frame=3 line=4 | Đường số liệu ngoài góc bật vọt ra khỏi cửa sổ, cửa sổ lùi nhường chỗ
-  line 8.8,17.3: s .25@22G .25@30 1.08@50O 1@66G; r 0@12 10@30 -5@50O 0@66G
-  frame 1.8,2.8: s 1@30 .93@46O 1@68G
-  bar 1.8,2.8: s 1@30 .93@46O 1@68G
-  dots 1.8,2.8: s 1@30 .93@46O 1@68G
+  line 11.733,23.067: s .25@22G .25@30 1.08@50O 1@66G; r 0@12 10@30 -5@50O 0@66G
+  frame 2.4,3.733: s 1@30 .93@46O 1@68G
+  bar 2.4,3.733: s 1@30 .93@46O 1@68G
+  dots 2.4,3.733: s 1@30 .93@46O 1@68G
   @fill line=0 frame=1
   @fill-duo frame=0,1 line=2

@@ -28,3 +28,11 @@ Khung 24 x 24. Trạng thái: giao > viết > soát > sửa > xong. Quy trình: 
 Phiên A xem nhóm 8/1 (31/12/2026): duyệt cách làm, đi thẳng tới hết đợt. Cuối đợt nếu dư thời gian: thử co `notes` trong khung 0,9 đến 0,95 để hai tờ đi xa hơn.
 
 Siết bản tự do còn tối đa 4 đơn vị (Linh chốt 31/12/2026): đã chỉnh child, doctor, interview, contacts, msg-bubble-user, đo lại 3,4 đến 3,6; phiên C tự xem ảnh, không soát độc lập lại. Các icon khác của nhóm 8/1 đến 8/5 đều dưới 4.
+
+## Đợt 11
+
+| Nhóm | Icon | Trạng thái | Ghi chú |
+|---|---|---|---|
+| 11/1 | arrows-left-right-trail, arrows-opposite-direction-x, arrows-opposite-direction-y, arrows-reduce-diagonal, arrows-reduce-diagonal-2 | đang làm | |
+| 11/6 | branch-out, caret-all-directions, caret-down, caret-down-from-line, caret-down-to-line | đang làm | |
+| 11/11 | check-box-arrow, chevron-all-directions, chevron-down, chevron-expand-x, chevron-expand-y | đang làm | |

@@ -16,6 +16,10 @@
 - Khớp tay chân ở bản tô (`child`): đầu chi chui sâu vào thân, cùng tâm khớp với bản nét, thì không gờ.
 - Tóc xoay quanh chân tóc (`child-head`): cắt lọn tóc theo đường giữa nét viền đầu, mép cắt nằm trong bề dày nét nên không gờ cả mép trong lẫn mép ngoài.
 - Trước khi viết ý phải tìm icon cùng họ đã làm trong `motion/ky/`: `house-user-2` phải làm lại vì trùng `house-user`.
+- Mũ, khăn, vật đội đầu (`doctor`): vật che làm mặt ngắn lại thì người lạ đọc ra "cúi đầu". Mặt đứng yên hẳn, vật lệch hở một bên trán rồi rời hẳn khỏi đầu, vòm đỉnh đầu vẽ sẵn và cắt theo vật.
+- Nhóm nhiều người thụp nhổm (`crowd`): đầu hạ theo vai, đo mọi cặp đầu và vai, kể cả đầu người trước tới vai người sau; người giữa phải nhổm lên, chỉ thụp thì đứt làn sóng.
+- Thu cả hình để lấy chỗ trong khung: dùng S hoặc G kéo dài theo động tác, dùng O thì cả hình thụp trước và tranh mất nhịp lấy đà.
+- Nhờ người soát ghi ra động tác đọc được từ ảnh trước khi đọc dòng `y`: bắt được lỗi mà số đo không thấy.
 
 ## Ý đã dùng
 | Icon | Động tác |
@@ -35,3 +39,8 @@
 | `child-head` | Mím miệng rồi há to cười, đầu lắc hai bên, lọn tóc nảy trễ |
 | `circle-user-sparkle-2` | Đốm kéo miệng hở chạy qua đỉnh đầu rồi vụt về bùng to, người ngoảnh theo |
 | `contacts` | Lướt danh thiếp: thẻ giữa trượt, hai vạch dạt và cao thấp theo |
+| `crowd` | Làn sóng khán đài: trái, giữa, phải nhổm lên lần lượt |
+| `doctor` | Mũ lệch sang bên, nhấc khỏi đầu, chụp lại ngay ngắn, thẻ nảy |
+| `house-user-2` | Người lách trái rồi lướt phải, vai hích vách làm nhà chao |
+| `id-badge` | Thẻ đu quanh kẹp treo |
+| `id-badge-2` | Thẻ bị kéo xuống, giữ, dây rút bật về |

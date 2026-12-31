@@ -5,6 +5,8 @@ const tron = (x) => `M${x} 13.3333a1.3333 1.3333 0 1 0 0-2.6667a1.3333 1.3333 0 
 const KHOI = "M2.5467 8.7627C3.9187 4.748 7.7133 2 12 2S20.0813 4.748 21.4533 8.7627C22.912 9.1187 24 10.4387 24 12S22.912 14.8827 21.4533 15.2373C20.0813 19.2507 16.2867 22 12 22S3.9187 19.2507 2.5467 15.2373C1.088 14.8827 0 13.5613 0 12S1.088 9.1187 2.5467 8.7627Z";
 const LON = "M12 2C11.0813 2 10.3333 2.748 10.3333 3.6667S11.0813 5.3333 12 5.3333C12.4453 5.3333 12.8653 5.16 13.18 4.844 13.5693 4.4547 14.2027 4.452 14.5947 4.8427 14.9853 5.232 14.9867 5.8667 14.596 6.2573 13.9027 6.952 12.9813 7.3347 12 7.3347 9.9787 7.3347 8.3333 5.6907 8.3333 3.668 8.3333 3.3187 8.3987 2.9867 8.4893 2.6667L9.3 -.2H11.5Z";
 const NGOAI = den("dau", `M-53-53h130v130h-130z${KHOI}`, 'fill-rule="evenodd"');
+// Bản nét: tóc cắt theo đường giữa viền đầu, mép cắt nằm lọt trong bề dày nét nên tóc nảy mà đỉnh đầu không gồ.
+const GIUA = den("dau", `M-53-53h130v130h-130z${MAT}`, 'fill-rule="evenodd"');
 const khuon = (c) => [mang("mat", tron(8) + tron(16), c), mang("mieng", MIENG, c)].join("");
 const cuoi = { up: "dau", ty: "140G .3, 310O -1.05, 540L -1.05, 740G 0" };
 // Bản tô: lọn tóc xoay quanh đúng đỉnh đầu nên góc chân tóc không rời viền.
@@ -19,8 +21,8 @@ export default {
     mieng: { o: "12 14.6667", ...cuoi, sy: "140O .36, 175L .36, 335O 1.5, 545L 1.5, 720G .94, 860G 1", sx: "140O .9, 175L .9, 335O 1.3, 545L 1.3, 720G .98, 860G 1" },
   }, { tron: true }),
   ve: {
-    outline: net("toc", TOC, 2) + net("dau", MAT) + khuon(2),
-    "outline-duo": mang("dau", MAT, 2, 'opacity=".3"') + net("dau", MAT) + net("toc", TOC) + khuon(1),
+    outline: khoet(GIUA, net("toc", TOC, 2)) + net("dau", MAT) + khuon(2),
+    "outline-duo": mang("dau", MAT, 2, 'opacity=".3"') + net("dau", MAT) + khoet(GIUA, net("toc", TOC)) + khuon(1),
     fill: khoet(den("tocf", LON) + den("mat", tron(8) + tron(16)) + den("mieng", MIENG), mang("dau", KHOI)),
     "fill-duo": mang("dau", KHOI, 2, 'opacity=".4"') + khoet(NGOAI, mang("tocf", LON)) + khuon(1),
   },

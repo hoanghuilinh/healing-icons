@@ -14,7 +14,7 @@
 - Vật trượt tới sát vạch ở mép khung (`contacts`): vạch dạt ra và thấp xuống, đừng để bị trùm mất; thẻ thu nhẹ khoảng 0,9 để có chỗ.
 - Đốm chạy trong khe khoét ở Fill Duo (`circle-user-sparkle-2`): đo cả đầu tới mép khuyết và đốm tới nền, bản nét đạt chưa chắc bản tô đạt.
 - Khớp tay chân ở bản tô (`child`): đầu chi chui sâu vào thân, cùng tâm khớp với bản nét, thì không gờ.
-- Tóc xoay quanh chân tóc (`child-head`): sửa gờ mép trong thì xem lại cả mép ngoài của đầu.
+- Tóc xoay quanh chân tóc (`child-head`): cắt lọn tóc theo đường giữa nét viền đầu, mép cắt nằm trong bề dày nét nên không gờ cả mép trong lẫn mép ngoài.
 - Trước khi viết ý phải tìm icon cùng họ đã làm trong `motion/ky/`: `house-user-2` phải làm lại vì trùng `house-user`.
 
 ## Ý đã dùng

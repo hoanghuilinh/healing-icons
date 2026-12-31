@@ -1,5 +1,5 @@
-import { spec, net, mang, den, AN } from "./_dung.mjs";
-import { khung } from "./file.mjs";
+import { spec, track, net, mang, den, AN } from "./_dung.mjs";
+import { khung, tai } from "./file.mjs";
 import { bieuDo, veChart } from "./square-chart-heart.mjs";
 import { chia, dodai } from "./link-2-slash.mjs";
 import { theo } from "./pin-pen.mjs";
@@ -39,23 +39,36 @@ const BUTT = "M23.1641 1.31L22.7169 .8628C21.8367 -.0194 20.2996 -.0187 19.4168 
 // Phần khuyết của bản nhạt chạy dọc theo bút và gắn với bút.
 const KHUYET = "M15.4883 12.2188C15.2252 12.2943 14.9472 12.3333 14.6667 12.3333C13.8652 12.3333 13.112 12.0215 12.5456 11.4544C11.7761 10.6849 11.483 9.5567 11.7818 8.5104L12.8424 4.7839L17 .6L24 6.5L19 11.4615L18.7636 11.286Z";
 const GAY = [...BUTT.matchAll(/[MLC]([^MLCZ]*)/g)].map((m) => m[1].match(/-?[\d.]+/g).map(Number).slice(-2)), HO = (w) => den("but", BUTT, `stroke="#000" stroke-width="${w}" stroke-linejoin="round"`);
-/** Bộ phận của square-chart-pen, bản trong khung và bản tự do dùng chung. di: { tx, ty, r } quanh đầu ngòi; bd: tham số của bieuDo (nhip của cột phải là hai hàm trả về các mốc trước A và sau B, nhận độ cao lúc A, lúc B);
- * từ A tới B đỉnh cột phải bám ngay dưới ngòi, cách một khe `khe`, nên ngòi kéo tới đâu cột mọc tới đó. */
-export const butVe = (dur, { A, B, khe = 0.72 }, bd, di) => {
+const NGOAI = [...BUT.matchAll(/[MLC]([^MLCZ]*)/g)].map((m) => m[1].match(/-?[\d.]+/g).map(Number).slice(-2)).concat([[18.3945, 8.2723]]);
+// Cột ở hoành độ x cao được tới đâu thì mép còn cách bút (đường gấp khúc V nở r) đủ L0, tính từ tim cột.
+const mep = (V, m, x, k, r, tran, L0) => { const G = V.map(m); let L = 0.15; while (L < tran && cach(k([x, 17 - L - 0.05]), G) >= r * m.s + L0) L += 0.05; return Math.min(L, tran); };
+/** Bộ phận của square-chart-pen, bản trong khung và bản tự do dùng chung. di: { tx, ty, r, s } quanh đầu ngòi; bd: tham số của bieuDo, nhip của cột phải là hàm trả về các mốc sau B, nhận độ cao lúc B;
+ * cột phải tính theo ngòi: tới D thì bị ấn lún (ngòi chạm tới mới nhúc nhích), từ D tới B đỉnh cột bám ngay dưới ngòi, nên ngòi kéo tới đâu cột mọc tới đó.
+ * "c2f", "c3f" là hai cột của riêng bản Fill: thấp hơn một chút để luôn còn vách đen giữa lỗ cột và khoảng hở quanh bút. */
+export const butVe = (dur, { D, B, khe = 0.74, vach = 0.9, tran = 7 }, bd, di) => {
   const but = { o: NGOI.join(" "), ...di }, M = theo(dur, but), thu = (n3) => bieuDo(dur, { ...O, cham: 0, cao: [1, 1, 1], ...bd, nhip: [bd.nhip[0], bd.nhip[1], n3] }), K = theo(dur, thu([[1, "L", 0]]).khung);
-  const cao = (t) => { const [, y] = M(t)(NGOI), k = K(t), g = k([15, 17]), h = k([15, 16]), ty = (g[1] - y - 2 - khe) / (g[1] - h[1]); return Math.max(0.4, ty) - 2.6667; };
-  const N = Math.round((B - A) / 16), bam = Array.from({ length: N + 1 }, (_, i) => { const t = A + ((B - A) * i) / N; return [t, "L", cao(t)]; }), [truoc, sau] = bd.nhip[2];
-  const o = thu([...truoc(cao(A)), ...bam, ...sau(cao(B))]);
-  return { ...o, ...lienO(dur, { ...O, khungP: o.khung, sat: 0.6, hinh: (t) => [{ d: GAY.map(M(t)), r: 1.85 }] }), but };
+  const n = Math.round(dur * 0.06), T = Array.from({ length: n + 1 }, (_, i) => (dur * i) / n), DAI3 = 2.6667, dai = (tr, t) => 11 * (1 - 1.01 * tai(tr, t));
+  const cot3 = (V, r, L0) => {
+    const toi = (t) => mep(V, M(t), 15, K(t), r, tran, L0), S = track("d", `0L 0, ${bd.nhip[2](toi(B) - DAI3).map(([t, e, v]) => `${t}${e} ${v}`).join(", ")}`, dur);
+    return T.map((t) => (t <= D ? Math.min(DAI3, toi(t)) : t <= B ? toi(t) : Math.min(toi(t), DAI3 + tai(S, t))));
+  };
+  const viet = (V) => ({ d: V.map((L, i) => `${T[i].toFixed(2)}L ${((1 - L / 11) / 1.01).toFixed(4)}`).join(", ") });
+  const o = thu([[1, "L", 0]]), c2 = track("d", o.c2.d, dur);
+  return {
+    ...o, c3: { ...o.c3, ...viet(cot3(NGOAI, 1, 1 + khe)) }, c3f: { ...o.c3, ...viet(cot3(GAY, 2, 1 + vach)) },
+    c2f: { ...o.c2, ...viet(T.map((t) => Math.min(dai(c2, t), mep(GAY, M(t), 10.6667, K(t), 2, 12, 1.68)))) },
+    ...lienO(dur, { ...O, khungP: o.khung, sat: 0.6, hinh: (t) => [{ d: GAY.map(M(t)), r: 1.85 }] }), but,
+  };
 };
-const DUR = 900;
+const DUR = 900, hinh = veChart({ ...O, ho: HO(3.7) + den("but", KHUYET), hoT: HO(4) }, (c, s) => (/fill/.test(s) ? mang("but", BUTT, c) : netLien(O.x) + (c === 1 ? mang("but", BUT, 2, 'opacity=".3"') : "") + net("but", BUT, c)));
 export default {
-  y: "Bút cắm xuống đầu cột phải ấn cột còn một mẩu, rồi kéo ngòi lên vẽ lại cột ấy cao gần gấp đôi, hai cột kia thụp xuống nhường, nhấc bút thì cột rơi về số cũ",
-  spec: spec(DUR, butVe(DUR, { A: 140, B: 530 }, {
-    nhip: [[[300, "L", 0], [500, "S", -1.7], [545, "L", -1.7], [690, "G", 0.5], [810, "G", 0]], [[285, "L", 0], [485, "S", -2.8], [545, "L", -2.8], [680, "G", 0.6], [800, "G", 0]], [(v) => [[105, "L", 0], [139, "L", Math.min(0, v)]], (v) => [[540, "L", v], [650, "F", -0.6], [765, "O", 0.2], [845, "G", 0]]]],
-    nghieng: 1, nhipK: [[130, "L", 0], [255, "S", 2], [305, "L", 2], [525, "S", -1.5], [550, "L", -1.5], [690, "G", 0.6], [810, "G", 0]],
+  y: "Bút nhấc lên lấy đà rồi cắm xuống đầu cột phải ấn cột lún còn một mẩu, sau đó kéo ngòi lên vẽ lại cột ấy vươn cao lên, hai cột kia thụp xuống nhường, nhấc bút thì cột rơi về số cũ",
+  spec: spec(DUR, butVe(DUR, { D: 300, B: 530 }, {
+    nhip: [[[300, "L", 0], [500, "S", -1.7], [545, "L", -1.7], [690, "G", 0.5], [810, "G", 0]], [[225, "L", 0], [425, "S", -3.5], [600, "L", -3.5], [830, "G", 0]], (v) => [[540, "L", v], [650, "F", -0.6], [765, "O", 0.2], [845, "G", 0]]],
+    nghieng: 1, nhipK: [[130, "L", 0], [255, "S", 2.4], [305, "L", 2.4], [525, "S", -1.5], [550, "L", -1.5], [690, "G", 0.6], [810, "G", 0]],
   }, {
-    tx: "2L -.16, 90O -.95, 255G .95, 305L .95, 525S -.6, 610G -.6, 770G -.16, 897L -.16, 899L 0", ty: "2L .16, 90O .4, 255G 4.6, 305L 4.6, 525S .18, 610G .5, 770G .16, 897L .16, 899L 0", r: "90O 4.5, 255G -20, 305L -20, 525S 2, 610G 5, 740G -.6, 850G 0",
+    tx: "100O .8, 255G 1, 300L 1, 525S -1.4, 575L -1.4, 740G 0", ty: "100O -.8, 255G 3.8, 300L 3.8, 525S -1, 575L -1, 740G 0",
+    r: "100O 0, 255G -18, 300L -18, 525S 8, 575L 8, 740G 0", s: "2L .984, 100O .88, 255G 1, 300L 1, 525S .97, 575L .97, 740G .984, 897L .984, 899L 1",
   }), { tron: true }),
-  ve: veChart({ ...O, ho: HO(3.7) + den("but", KHUYET), hoT: HO(4) }, (c, s) => (/fill/.test(s) ? mang("but", BUTT, c) : netLien(O.x) + (c === 1 ? mang("but", BUT, 2, 'opacity=".3"') : "") + net("but", BUT, c))),
+  ve: { ...hinh, fill: hinh.fill.replace('data-part="c2"', 'data-part="c2f"').replace('data-part="c3"', 'data-part="c3f"') },
 };

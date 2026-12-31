@@ -30,7 +30,7 @@ Môi trường không cho push nhánh được giao thì tạo nhánh mới từ
 
 Báo giả đã biết: năm `*-bookmark` báo "văng khỏi khung" lúc 858 ms (viền mờ ở khung cuối).
 
-Lệnh thêm từ 31/12/2026: `nghi.ts` (hình nghỉ ở cỡ lớn, phải "đạt"), `tran.cjs` (bản tự do ra ngoài bao xa, tối đa 6), `TD=1` cho `giat`, `nhoe`, `phong`, `--tu-do` cho `motion:ky`, `dai.py` (ghép dải để nhìn).
+Lệnh thêm từ 31/12/2026: `nghi.ts` (hình nghỉ ở cỡ lớn, phải "đạt"), `tran.cjs` (bản tự do ra ngoài bao xa, tối đa 4), `TD=1` cho `giat`, `nhoe`, `phong`, `--tu-do` cho `motion:ky`, `dai.py` (ghép dải để nhìn).
 
 ## Trang duyệt cho Linh
 Một artifact chia theo đợt, có nút Đạt / Cần sửa. Cách dựng, cập nhật, đọc kết quả: `scripts/motion-compare/README.md`, mục "Trang duyệt". Chỉ phiên A cập nhật.
@@ -38,7 +38,7 @@ Một artifact chia theo đợt, có nút Đạt / Cần sửa. Cách dựng, c�
 ## Ghi nhớ của Linh (tài khoản mới không có sẵn)
 - Trả lời tiếng Việt, ngắn; không dùng dấu gạch ngang dài (U+2014) ở bất kỳ đâu. Người chưa nêu đại từ thì gọi trung tính.
 - `pixilui/drawing.md` là chuẩn duy nhất, theo 100%; ý lấy từ hình Healing. Đủ 4 style, xem bằng mắt, soát độc lập.
-- Bản trong khung: tuyệt đối không vượt khung 24 x 24; bản tự do ra ngoài tối đa 6 đơn vị mỗi phía. Cả hai: không dùng `overflow: visible`, không cho icon bay ra rồi bay lại, không để icon gần như đứng yên.
+- Bản trong khung: tuyệt đối không vượt khung 24 x 24; bản tự do ra ngoài tối đa 4 đơn vị mỗi phía. Cả hai: không dùng `overflow: visible`, không cho icon bay ra rồi bay lại, không để icon gần như đứng yên.
 - Không sửa, không xoá `icons/`. Sáu icon `loader` đến `loader-6` để trống có chủ đích, không làm. 11 icon mới ở nhóm More trong Figma chưa đưa lên web.
 - Icon giao diện chỉ dùng bộ Healing (`<UiIcon>`), không thư viện khác, không emoji.
 - Không merge vào `main`, không mở PR, không deploy, không đăng npm khi Linh chưa bảo (merge là tự deploy).

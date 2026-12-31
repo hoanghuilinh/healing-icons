@@ -43,3 +43,5 @@ Lấy đà mạnh hơn động tác chính; động tác chính xong sau 60 đ�
 
 ## Mốc duyệt
 Từ 31/12/2026 Linh cho làm thẳng: xong đợt này sang đợt kế tiếp, không dừng chờ duyệt. Linh góp ý lúc nào thì sửa lúc đó. Mọi giới hạn khác giữ nguyên (không merge `main`, không mở PR, không deploy, không đăng npm).
+
+**31/12/2026:** phiên A đã xem và duyệt cách làm nhóm 7/1 (phiên B) và 8/1 (phiên C); hai phiên đi thẳng tới hết đợt, xong đợt thì nhắn A gộp nhánh. Để cuối đợt nếu dư thời gian: `database-cloud`, `notes` trong khung còn nhẹ ở 24 px.

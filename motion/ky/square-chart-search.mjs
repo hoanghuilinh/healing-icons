@@ -22,14 +22,15 @@ export const soi = (dur, bd, { di, r, s, ho }, moc = []) => {
   return { ...bieuDo(dur, { ...O, ...bd, rut: { tren: rut((v) => [O.tren - v, 4.3333], O.tren - 6), phai: rut((v) => [19, O.phai + v], 17.3 - O.phai) } }), kinh, giua: { o: TAM.join(" "), tx: nua(kinh.tx), ty: nua(kinh.ty), s: no(kinh.tx) }, quang: { o: TAM.join(" "), up: "kinh", s: ho } };
 };
 // Khoảng hở theo kính; "giua" đi nửa đường, nối êm khoảng hở với góc khuyết; mảnh bên phải cán đi cùng kính, để lúc kính ở sâu không sót mẩu vụn giữa góc khuyết và cán.
+// Bản đặc thêm mảnh "quang" thẳng đứng từ tim kính lên: mép trái khoảng hở đi thẳng lên cạnh ô, không gãy khấc ở chỗ hai vòng gặp nhau.
 const HO = den("giua", DIA(5.7)) + den("quang", DIA(5.9)) + netDen("kinh", CAN, 5.9) + den("kinh", "M19 3H40V8.9H19Z");
 const DUR = 940;
 export default {
-  y: "Kính lúp chúi vào lòng ô biểu đồ để soi, cột giữa đang cao thì thụp hẳn xuống né kính, cột trái rướn lên ngó, kính lùi ra thì cột giữa bật vọt lên lại",
+  y: "Kính lúp chúi vào lòng ô biểu đồ để soi, ô trĩu xuống theo kính, cột giữa đang cao thì thụp hẳn xuống né, kính lùi ra thì cột giữa bật vọt lên lại",
   spec: spec(DUR, soi(DUR, {
     cham: 130, cao: [1, 1, 1], tre: [0, 0, 0],
-    nhip: [[[110, "L", 0], [260, "O", 2.4], [320, "L", 2.4], [470, "G", -0.8], [600, "G", 0]], [[20, "L", 0], [170, "S", -5.5], [285, "L", -5.5], [455, "O", 1.05], [590, "G", -0.4], [690, "G", 0]], [[40, "L", 0], [170, "S", -1.7], [330, "L", -1.7], [480, "O", 0.6], [620, "G", 0]]],
-    nghieng: -3, keo: [0, 0.6], nhipK: [[60, "L", 0], [220, "S", 1], [290, "L", 1], [470, "G", -0.3], [610, "G", 0]],
-  }, { di: duongKinh(DUR, { T0: 120, T1: 600, toi: [-4.7, 4.3], vong: 0.9, giu: 0.16 }), r: "120O 9, 300G 0, 450L 0, 610G 6, 730G -1, 840G 0", s: "120O .87, 280G .97, 450L .97, 610G .95, 760G 1", ho: "120L 1, 250G .85, 480L .85, 610G 1" }, [2, DUR - 2, DUR - 1]), { tron: true }),
-  ve: veChart({ ...O, khuyet: DIA(6), khuyetT: DIA(6), ho: HO }, (c, s) => (/fill/.test(s) ? mang("kinh", VANH, c, 'fill-rule="evenodd"') : net("kinh", KINH + CAN, c))),
+    nhip: [[[60, "L", 0], [220, "S", -0.6], [320, "L", -0.6], [500, "G", 0]], [[20, "L", 0], [170, "S", -6.7], [320, "L", -6.7], [490, "O", 1.05], [620, "G", -0.4], [710, "G", 0]], [[40, "L", 0], [180, "S", -0.45], [320, "L", -0.45], [490, "G", 0]]],
+    nghieng: 2.4, keo: [0, 0.7], nhipK: [[60, "L", 0], [220, "S", 1], [290, "L", 1], [470, "G", -0.3], [610, "G", 0]],
+  }, { di: duongKinh(DUR, { T0: 120, T1: 600, toi: [-4.8, 3.95], vong: 0.9, giu: 0.16 }), r: "120O 9, 300G 0, 450L 0, 610G 6, 730G -1, 840G 0", s: "120O .87, 280G .97, 450L .97, 610G .95, 760G 1", ho: "120L 1, 250G .85, 480L .85, 610G 1" }, [2, DUR - 2, DUR - 1]), { tron: true }),
+  ve: veChart({ ...O, khuyet: DIA(6), khuyetT: DIA(6), ho: HO, hoT: HO + den("quang", "M12.78 4V-9H33V4Z") }, (c, s) => (/fill/.test(s) ? mang("kinh", VANH, c, 'fill-rule="evenodd"') : net("kinh", KINH + CAN, c))),
 };

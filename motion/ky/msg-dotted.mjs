@@ -23,9 +23,11 @@ export const chay = (t0, a, t1, b) => Array.from({ length: 24 }, (_, i) => { con
 export const chuyen = (dur, { goc, bong }) => {
   const G = track("r", goc, dur), op = yenDong(dur), B = { o: "2.3333 21.6667", ...bong };
   const kep = (u) => Math.min(1, Math.max(0, u));
+  // Lúc một đoạn bắt đầu và thôi thu ngắn: ghi thêm mốc đúng lúc đó, không thì giữa hai khung đầu nét thò khỏi nét đuôi thành cục.
+  const luc = (giua, moc) => { const m = []; for (let t = 0.5; t <= dur; t += 0.5) for (const k of [moc - NUA, moc + NUA]) if ((giua + tai(G, t - 0.5) - k) * (giua + tai(G, t) - k) < 0) m.push(t); return m; };
   // vao: thu ngắn dần từ đầu trước khi chui vào đuôi; ra: mọc dần từ đầu trước khi ló ra. Mỗi đoạn hai bản, bản nào hết việc thì nằm yên ở mức giấu hẳn.
-  const vao = (giua, moc) => khung(dur, "12 12", "bong", (t) => { const g = tai(G, t); return { r: g, d: kep((giua + g + NUA - moc) / (2 * NUA)) }; });
-  const ra = (giua) => khung(dur, "12 12", "bong", (t) => { const g = tai(G, t); return { r: g, d: kep((giua + g + NUA - RA) / (2 * NUA)) - 1 }; });
+  const vao = (giua, moc) => khung(dur, "12 12", "bong", (t) => { const g = tai(G, t); return { r: g, d: kep((giua + g + NUA - moc) / (2 * NUA)) }; }, luc(giua, moc));
+  const ra = (giua) => khung(dur, "12 12", "bong", (t) => { const g = tai(G, t); return { r: g, d: kep((giua + g + NUA - RA) / (2 * NUA)) - 1 }; }, luc(giua, RA));
   return { bong: B, yen: { o: "12 12", up: "bong", op: op.yen }, ...Object.fromEntries(DOAN.flatMap(([, , giua], i) => [...(i === 6 ? [] : [[`a${i}`, { ...vao(giua, VAO + (i === 7 ? 360 : 0)), op: op.dong }]]), ...(i === 7 ? [] : [[`b${i}`, { ...ra(giua), op: op.dong }]])])) };
 };
 const vanh = (mau, nghi = mau) => DOAN.map(([c, d], i) => (i === 5 || i === 6 ? "" : nghi(c, "yen", d, "", i)) + (i === 6 ? "" : mau(c, `a${i}`, d, AN)) + (i === 7 ? "" : mau(c, `b${i}`, d, AN))).join("");

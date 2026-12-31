@@ -16,9 +16,9 @@ export default {
   y: "Người trong vòng chạy đà sang trái như chuột trong lồng quay, đạp vòng thời gian quay ngược trọn một vòng, rồi bị vòng cuốn ngược lên bên phải, vòng dừng thì trượt về đứng vững",
   spec: spec(940, {
     root: { o: "12 12", s: "110O .94, 640L .94, 815G 1" },
-    yen: { o: "12 12", r: QUAY, op: "0L 1, 1L 0, 822L 0, 823L 1" },
+    yen: { o: "12 12", r: QUAY, op: "0L 1, 1L 1, 2L 0, 821L 0, 822L 1" },
     khe: { o: "12 12", r: QUAY },
-    vong: { o: "12 12", r: QUAY, d: "110O -.0162, 640L -.0162, 815G 0", op: "0L 0, 1L 1, 822L 1, 823L 0" },
+    vong: { o: "12 12", r: QUAY, d: "110O -.0162, 640L -.0162, 815G 0", op: "0L 0, 1L 1, 823L 1, 824L 0" },
     vai: { o: "12 12", r: "160O 17, 200L 17, 500G -36, 560L -36, 745G 6, 880G 0" },
     dau: { o: "12 21.6667", up: "vai", r: "150O 8, 215L 8, 350G -10, 510G 9, 580L 9, 770G -4, 900G 0" },
   }, { tron: true }),

@@ -43,6 +43,12 @@
 - **8/10, lỗ khoét ở mép thân:** kéo mép lỗ theo tiếp tuyến ra hẳn ngoài thân; dừng ngay ở mép thì thân nghiêng là lộ khấc bậc thang.
 - **8/10, mũ hất:** vành phải rời hẳn khỏi mặt (ngửa khoảng 36 độ, lùi ra sau); vành còn cắt ngang mặt thì ở 16 px thành hai vòng chồng.
 
+- **8/13, dải dài trượt dưới mặt nạ:** ở cỡ nhỏ Chromium để lọt sợi mờ ngoài khung 13 đến 16 đơn vị, dù mặt nạ đúng. Đừng giấu phần ở xa bằng mặt nạ: vẽ đĩa đúng cỡ rồi khoét ô trượt. Dò ở 16, 24, 32 px, màn 1x và 2x.
+- **8/13, đổi hai hình trùng nhau:** hình sau hiện đủ rồi hình trước mới tắt; đổi cùng lúc thì có 1 đến 2 ms nửa mờ. `op` phải khai rõ mốc 0 (`0L 1, 1L 1, 2L 0`), bắt đầu từ `1L 1` là mất hình ở mốc 0.
+- **8/15, tóc tốc:** hai mái vểnh đối xứng thành vành mũ, nơ, tai mèo. Cho bay một chiều gió, hai lọn to lệch nhau 40 ms.
+- **8/15, "vị trí":** bước qua lại trên đĩa đọc thành giữ thăng bằng; giậm chân đúng tâm rồi vành gợn ra SAU cú giậm thì đọc ra "chỗ này".
+- **8/15, vỗ, chạm:** vật phải tới sát 0,8 đến 1,0 rồi người mới bật, trễ 30 đến 50 ms; người né trước thì không còn là chạm (cũng gặp ở lông vũ 8/12).
+
 ## Ý đã dùng
 | Icon | Động tác |
 |---|---|
@@ -101,3 +107,13 @@
 | `user-bubble-check` | nét tích quất ra làm bong bóng nảy ngửa quanh mũi đuôi, người cúi rướn lên nhìn |
 | `user-cap` | vành mũ sụp xuống mắt, hất ngược lên quanh gáy như ngả mũ chào, rồi chụp về |
 | `user-change` | hai người đi nửa vòng quanh nhau, hai mũi tên xoay theo |
+| `user-history` | người đạp vòng mũi tên quay ngược trọn vòng, bị cuốn lên một bên rồi trượt về |
+| `user-laptop` | ngả ra dựng màn hình, rồi chúi tới đọc |
+| `user-list` | ba dòng phóng ra lần lượt, người thụp theo từng nấc |
+| `user-long-hair` | quay phắt mặt, hai lọn xoè ngang trễ sau đầu; tự do: xoay trọn vòng thấy gáy |
+| `user-long-hair-2` | nghiêng rồi hất đầu, một lọn quất lên trễ |
+| `user-msg` | tin nhắn vỗ vai hai cái, người bật ngả rồi ngoái nhìn |
+| `user-music` | nốt nhảy chân sáo trái rồi phải, vai đu, cờ quất trễ |
+| `user-phone` | ống nghe nhấc lên áp tai, người gật rồi gác máy |
+| `user-position` | người giậm chân đúng tâm, vành gợn ra rồi co về ôm chân |
+| `user-short-hair` | thổi phù chéo lên, mái tóc bay về một phía |

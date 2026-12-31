@@ -6,7 +6,7 @@ export default {
   y: "Mũi tên chống đuôi ở góc ngoài, vươn đầu ấn khung như ấn nút: nhấn một nấc khung lún nhẹ rồi khựng, nhấn nấc nữa khung lún hẳn, buông ra thì khung bật nẩy trả đầu tên về",
   spec: spec(DUR, {
     ...tenKeo(DUR, TEN, {
-      mui: "120S -1.7, 145L -1.7, 245F 2.6, 345L 2.6, 445F 5.9, 535L 5.9, 660G -1.1, 800G 0", duoi: "145L 0, 245O .3, 345L .3, 445O .9, 535L .9, 680G 0",
+      mui: "120S -1.7, 145L -1.7, 245F 2.6, 345L 2.6, 445F 5.9, 526L 5.9, 660G -1.1, 800G 0", duoi: "145L 0, 245O .3, 345L .3, 445O .9, 535L .9, 680G 0",
     }),
     khung: { o: "3.6667 3.6667", tx: "175L 0, 252F -.85, 355L -.85, 450F -2.5, 540L -2.5, 635O .6, 780G 0", ty: "175L 0, 252F -.85, 355L -.85, 450F -2.5, 540L -2.5, 635O .6, 780G 0", s: "175L 1, 252F .99, 355L .99, 450F .975, 540L .975, 635O 1.02, 780G 1" },
   }, { tron: true }),

@@ -49,7 +49,7 @@ const DUR = 960;
 export default {
   y: "Mũi tên rụt lại, cánh cửa hé khép như nín thở rồi bung mở toang quanh bản lề, mũi tên khép cánh lách qua khung vào hẳn bên trong, cánh cửa đuổi khép lại đẩy mũi tên ra, chao nhẹ rồi yên",
   spec: spec(DUR, {
-    ...tenKeo(DUR, TEN, { mui: "160S -1.5, 205L -1.5, 390F 5, 430O 5.5, 510L 5.5, 680G -.6, 820G 0", duoi: "1L .13, 40L .12, 250L .12, 415F 4, 460O 4.6, 520L 4.6, 700G .12, 959L .12, 960L 0", cup: "200L 0, 300S 15, 560L 15, 680S 0" }),
+    ...tenKeo(DUR, TEN, { mui: "160S -1.2, 210L -1.2, 390F 5, 430O 5.5, 510L 5.5, 680G -.6, 820G 0", duoi: "1L .13, 40L .12, 250L .12, 415F 4, 460O 4.6, 520L 4.6, 700G .12, 959L .12, 960L 0", cup: "200L 0, 300S 15, 560L 15, 680S 0" }),
     ...cua(DUR, { canh: "160S 13.3, 215L 13.3, 340O 17.5, 520L 17.5, 700G 14, 850G 15.6653", rut: "215L 0, 285S .7, 570L .7, 690S 0" }),
   }, { tron: true }),
   ve: (() => {

@@ -62,6 +62,10 @@
 - **8/20, mép khuyết theo mũi tên:** khoét đúng dáng tên thì khi tên rời xa lộ hình mây; chuyển dần sang một cung trơn lúc hai vật tách nhau.
 - **8/20, Fill Duo vật đè nhau:** hai vật vốn đè nhau mà tách 0,1 đến 0,2 là thành khe sợi tóc. Hoặc vẫn đè, hoặc tách hẳn từ 0,8.
 
+- (8/14) Lọn tóc phụ cần xuất hiện hay biến mất: cho nó nhập trùng khít dưới lọn chính rồi mới tắt, không co ngắn tại chỗ. Co ngắn để lại mẩu lởm chởm trên má ở Fill Duo.
+- (8/14) Dải mềm (tóc, dây) uốn mạnh cần 6 đến 7 đốt; 4 đốt gập như khuỷu tay.
+- (8/14) Trùng ý trong cùng họ thì đổi hẳn vật hành động (hai búi tóc thành con lắc, cổ áo phẩy gió), không chỉ đổi nhịp.
+
 ## Ý đã dùng
 | Icon | Động tác |
 |---|---|
@@ -145,3 +149,8 @@
 | `chat-bubble-clip` | kẹp nhảy lên bám mép, sức nặng kéo bong bóng chúi |
 | `chat-bubble-content` | cuộn chat: dòng dưới leo lên, dòng mới mọc ở dưới |
 | `chat-bubble-flag` | cờ cuộn quanh cán rồi bung, gió đẩy bong bóng ngửa |
+| `user-long-hair-3` | gió ập từ trái, chúi đầu đứng trụ, hai lọn tóc bay ngang như cờ |
+| `user-long-hair-4` | hai búi tóc là con lắc Newton gõ vào đầu |
+| `user-long-hair-badge` | thẻ ngực tuột một đầu ghim, đu đưa, bấm tách về |
+| `user-long-hair-shirt` | nóng, phẩy cổ áo hai cái, gió hất lọn tóc |
+| `user-mandalorian` | ăng ten bật dựng, mũ quay phắt trái sang phải, khoá mục tiêu |

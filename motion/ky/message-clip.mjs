@@ -12,9 +12,12 @@ const TI = 0.84, BAO = "M15.6667 15C15.6667 14.08 16.4133 13.3333 17.3333 13.333
 /** kep: chuyển động cả chiếc kẹp (tx, ty, r quanh tâm); siet: [vòng trên, vòng dưới] dãy mốc dời dọc dây; than: bong bóng quanh chóp đuôi. */
 export const lonKep = (dur, { kep, siet: [tren, duoi], than, hep = [2, 6], tan = [640, 860], khe = 1.65 }) => {
   const M = theoXien(dur, { o: O, ...kep });
+  const t = { than: { o: "7.6667 21.6667", ...than }, vat: (t) => MAU.map(M(t)), tren: [21.6667, 11.3659], duoi: [11.6732, 18.4616], khe };
   return {
+    // Outline không có mảng nhạt nên nét đuôi (duoin) dừng ở khuỷu, không thò đoạn ngang ngắn như móc câu.
+    duoin: thanNe(dur, { ...t, hep: [hep[0], 1.2] }).duoi,
     kep: { o: O, deu: 360, ...kep }, kt: { o: O, up: "kep", ty: tren }, kd: { o: O, up: "kep", ty: duoi }, che: { o: O, tx: kep.tx, ty: kep.ty }, bao: { o: O, up: "kep", s: `110S ${(1.07 / TI).toFixed(4)}, ${tan[0]}L ${(1.07 / TI).toFixed(4)}, ${tan[1]}G 1` },
-    ...thanNe(dur, { than: { o: "7.6667 21.6667", ...than }, vat: (t) => MAU.map(M(t)), tren: [21.6667, 11.3659], duoi: [11.6732, 18.4616], hep, khe }),
+    ...thanNe(dur, { ...t, hep }),
   };
 };
 /** Một vòng lộn đều tay từ góc a lúc t0 tới góc b lúc t1: vọt lên tốc độ đều trong 50 ms, hãm trong 70 ms, để không khung nào quay quá 21 độ. */
@@ -27,6 +30,7 @@ const ve = veThanNe({
 });
 // Nền gốc của Outline Duo dứt sớm hơn khoảng hở một chút ở cạnh phải: che bớt mẩu đó để lúc đổi sang hình động không giật.
 ve["outline-duo"] = ve["outline-duo"].replace("</mask>", `${den("che", "M20.4 12H48V48H20.4Z")}</mask>`);
+ve.outline = ve.outline.replace('data-part="duoi"', 'data-part="duoin"');
 export default {
   y: "Kẹp ngả lấy đà rồi tung khỏi góc, lộn trọn một vòng trên không, bập vào góc bong bóng rồi hai vòng dây siết chặt lại, ấn bong bóng chúi xuống phía đó rồi bật về",
   spec: spec(DUR, lonKep(DUR, {

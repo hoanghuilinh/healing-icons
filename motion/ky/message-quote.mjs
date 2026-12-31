@@ -18,7 +18,7 @@ const V = veHop(HOP, NET, KHOI, KHOID), DUR = 960;
 export default {
   y: "Bong bóng vươn cao, hai dấu ngoặc treo sát đỉnh như hai giọt mực, rồi rơi tõm xuống lần lượt, mỗi giọt chạm đáy ấn bong bóng lún thêm một nhịp và nghiêng về bên đó, sau cùng bong bóng bật dậy",
   spec: spec(DUR, haiGiot(DUR, {
-    n1: giotRoi(150, { cao: 1.7, sau: 1.7, len: 5 }), n2: giotRoi(325, { cao: 1.7, sau: 1.7, dau: 60 }),
+    n1: giotRoi(150, { cao: 1.7, sau: 1.35, len: 5 }), n2: giotRoi(325, { cao: 1.7, sau: 1.35, dau: 60 }),
     than: { r: "250L 0, 330O -3, 425L -3, 520O 3.4, 565L 3.4, 740G -1.2, 890G 0", tx: "250L 0, 330O .1, 425L .1, 520O -.5, 565L -.5, 740G 0" },
     f: { T: "100S -1.6, 250L -1.6, 330O -.6, 425L -.6, 520O 2.3, 565L 2.3, 740G -.8, 890G 0", B: "250L 0, 330O 1, 425L 1, 520O 1.9, 565L 1.9, 740G -.6, 890G 0", L: "110S .4, 250L .4, 330O 0, 425L 0, 520O -.7, 565L -.7, 740G .3, 890G 0", P: "110S -.4, 250L -.4, 330O 0, 425L 0, 520O .7, 565L .7, 740G -.3, 890G 0" },
   }), { tron: true }),

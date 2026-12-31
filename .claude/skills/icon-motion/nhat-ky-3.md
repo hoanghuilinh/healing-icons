@@ -33,6 +33,8 @@
 - Tay chống nạnh (`trainer`): tách thành đường vai và hai cánh tay xoay quanh khớp vai, bàn tay luôn chồng lên hông; tay dạt ngang theo thân thì hở kẽ mảnh.
 - Nền có góc khuyết (`square-user-sparkle-2` Fill Duo): đo cả khe từ đầu tới mép chỗ khuyết.
 - Góc khung ngắm (`take-selfie`) bung ra, không khép vào: khép thì đâm vào đầu và vai.
+- Váy bay (`person-dress-*`): gấu luôn là chỗ rộng nhất, vai chỉ xoè 3 đến 7 độ; vai bung mà gấu gập vào thì thành quả bóng. Gió: tà gần nguồn bay trước, tà kia trễ 80 đến 100 ms.
+- Người cao hết khung muốn "vươn lên": không vượt được mức nghỉ, nên trùng gối thật sâu trước để quãng vươn dài; khép tay nhiều quá thì đọc thành gầy đi.
 
 ## Ý đã dùng
 | Icon | Động tác |
@@ -77,3 +79,8 @@
 | `take-selfie` | Khung ngắm nghiêng, người ngả ngược tạo dáng, dấu cộng xoay bật |
 | `trainer` | Thở ra xẹp vai, hít vào ngực phồng, khuỷu mở |
 | `user-alien` | Đầu nhấc khỏi vai chao như đĩa bay, mắt nở rồi nheo |
+| `person-dress` | Nhún vặn váy, vươn cao, váy xoè đảo hai bên |
+| `person-arrow-down` | Tên lao xuống, người hẫng chân, tụt theo rồi khuỵu gối |
+| `person-arrow-up` | Trùng gối sâu, tên phóng, người kiễng vươn dài |
+| `person-dress-arrow-down` | Tên rơi, gió hất tà phải rồi tà trái |
+| `person-dress-arrow-up` | Nhún, nhảy theo tên, đáp xuống thì váy xoè |

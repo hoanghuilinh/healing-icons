@@ -3,7 +3,7 @@ import goc from "../ky/person-dress-arrow-down.mjs";
 import { nguoi, tenDoc } from "../ky/person-dress.mjs";
 const DUR = 1000;
 export default {
-  y: "Mũi tên rướn lên rồi rơi phịch xuống sâu, luồng gió hất tung tà váy bên phải ngược lên rồi thổi qua tà bên trái, người ngả ra sau, váy phập phồng rồi rủ xuống",
+  y: "Mũi tên rướn lên rồi rơi phịch xuống sâu, luồng gió hất tung tà váy bên phải sang bên rồi thổi qua tà bên trái, người ngả ra sau, váy phập phồng rồi rủ xuống",
   spec: spec(DUR, {
     ...tenDoc(DUR, 1, "140O -3.2, 190L -3.2, 340F 7.4, 400O 7, 480O 7.8, 700L 7.6, 920G 0", "140O -2.4, 200L -2.4, 380F 7.4, 480O 7.8, 700L 7.6, 920G 0", "60L 0, 230S 1, 720L 1, 910S 0"),
     ...nguoi(DUR, 8, true, {

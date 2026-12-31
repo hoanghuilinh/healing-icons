@@ -140,3 +140,6 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Vách khay xoè quá 13 độ đọc ra cái xô; 9 đến 13 là đủ thấy nhường đường (`archive-export`).
 - Mũi tên tròn quay: cung chỉ ngắn lúc lấy đà, dài lại ngay khi bắt đầu quay, không thì đọc ra mũi tên cong (`archive-sync`).
 - Khe trắng ở bản tô khi hai mảng đen rời nhau: mở và tắt gọn trong một khung hình, chừa góc còn dính, tránh sợi tóc chớp (`box-archive`).
+- Nét của vật nằm sau vật khác chỉ được dài ra đúng lúc vật che chạm xuống, trong một khung hình; dài sớm thì thành cục mọc ngoài mép (`copy-delete`).
+- Mũi tên màu chạy sâu vào hình tô: chừa đuôi ngoài hình ít nhất khoảng 1,5 đơn vị, không thì mũi tên như cụt đuôi (`file-arrow-in`).
+- Màn hình nhảy hoặc nén trên chân đế: kiểm khe đáy màn tới đế, giữ từ 0,7 (`desktop-arrow-up`).

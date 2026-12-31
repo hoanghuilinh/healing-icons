@@ -42,4 +42,4 @@
 | 4 | xong hai bản, đã soát độc lập và sửa. connected-dots-5 đổi ý: ba chấm hích chấm giữa bắn qua khe. Hàm chung: `connected-dots-2.mjs` (`noiDay`, `duongDay`, `chamDi`, `veMang`, `tron`), `content-notification.mjs` (`chamBao`, `nhayBao`, `chuRa`) | connected-dots-4 trong khung phình 0,5; connected-dots-5 khó theo ở 16 px |
 | 5 | xong hai bản, đã soát độc lập và sửa. Hàm chung: `envelope-arrow-right.mjs` (`phongBiNe`, `vePhongBi`, `theoXien`, `tenGian`, `keoThu`), `envelope-clip.mjs`, `envelope-content.mjs`, `embed.mjs` | envelope-feather Fill Duo còn mẩu nhỏ bên phải lông vài khung; envelope-content khó thấy nấc ở 16 px |
 | 3 | viết xong hai bản, đã xem ảnh, CHỜ SOÁT ĐỘC LẬP. Hàm chung: `connected-dots.mjs` (`tron`, `veDay`, `dayNoi`, `donBat`) | compose-3 hai cái chấm khó thấy ở 16 px; hai icon lông vũ nhiều mẩu, vẽ chậm hơn feather-plus khoảng 2 lần |
-| 6 | ĐANG VIẾT, file nào có trong repo là bản nháp | |
+| 6 | viết xong hai bản, đã xem ảnh, CHỜ SOÁT ĐỘC LẬP. language đổi ý: hai chữ chạy trọn vòng quanh nhau như đu quay. Hàm chung: `roiNay`, `reoThu`, `xapThu`, `hoiDap`, `vongChu` | envelope-phone rung nhỏ ở 16 px trong khung |

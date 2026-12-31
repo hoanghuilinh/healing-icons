@@ -8,12 +8,12 @@ const C = [21.6667, 19.3333], R = 2.3333;
 export const roiNay = (dur, { than, nap, nhay, det, lui = 0, hep, khe }) => {
   const M = theoXien(dur, than), D = track("sy", det, dur), goc = (t) => { const [x, y] = M(t)(C); return [x - C[0], y - C[1]]; };
   const cho = (t) => {
-    const b = 1 + (1 - tai(D, t)) * 0.6, giu = lui * Math.min(1, t / 14, (dur - t) / 20), n = nhay.find(([a, z]) => t > a && t < z);
+    const b = 1 + (1 - tai(D, t)) * 0.6, giu = lui * Math.min(1, t, (dur - t) / 20), n = nhay.find(([a, z]) => t > a && t < z);
     let [x, y] = goc(t);
     if (n) { const [a, z, h, X] = n, u = (t - a) / (z - a), p = goc(a), q = goc(z); x = p[0] + (q[0] - p[0]) * u + X * Math.sin(Math.PI * u ** 0.75); y = p[1] + (q[1] - p[1]) * u - 4 * h * u * (1 - u); }
     return { tx: lui ? Math.min(x, 0) - giu - Math.max(0, b - 1) * R : x, ty: y + (1 - tai(D, t)) * R * 0.7, sx: b, sy: tai(D, t) };
   };
-  return { ...phongBiNe(dur, { than, nap, vat: (t) => { const { tx, ty } = cho(t); return [[C[0] + tx, C[1] + ty]]; }, day: R, y: 13.3333, x: 15.6667, hep, khe }), bao: khung(dur, C.join(" "), undefined, cho) };
+  return { ...phongBiNe(dur, { than, nap, vat: (t) => { const { tx, ty } = cho(t); return [[C[0] + tx, C[1] + ty]]; }, day: R, y: 13.3333, x: 15.6667, hep, khe }), bao: khung(dur, C.join(" "), undefined, cho, [1]) };
 };
 const DUR = 960;
 export default {

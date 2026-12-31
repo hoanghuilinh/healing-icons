@@ -14,13 +14,13 @@ export const dapLoi = ({ ang, bong, than, mat: m, mieng }) => spec(DUR, {
   bong: { o: "15.6667 10.3333", ...bong },
 });
 export default {
-  y: "Robot nhắm mắt vít cần ăng ten ra sau, rồi cần quất tới như búng tay, mắt mở miệng há, bong bóng trả lời bật phồng ra từ chóp đuôi, cần rung mấy nhịp rồi yên",
+  y: "Robot nhắm mắt vít cần ăng ten ra sau, rồi cần quất tới như búng tay, mắt mở miệng há, bong bóng trả lời đang nghiêng nép bật phắt dậy quanh chóp đuôi, cần rung mấy nhịp rồi yên",
   spec: dapLoi({
-    ang: "180O -36, 235L -36, 365S 22, 390L 22, 510G -13, 640G 5, 770G 0",
-    bong: { s: "190G .72, 355L .72, 480O 1.03, 525L 1.03, 660G .985, 790G 1", r: "190G -9, 355L -9, 480O 1.5, 520L 1.5, 660G -.5, 790G 0", tx: "10L -.15, 40L -.15, 90G 0, 355L 0, 480O -.6, 525L -.6, 660G -.1, 790G 0", ty: "10L .15, 40L .15, 90G 0, 355L 0, 480O .55, 525L .55, 660G .16, 790G 0" },
-    than: { r: "190G 2, 240L 2, 430G -2.2, 510L -2.2, 680G .3, 800G 0", ty: "190G .5, 240L .5, 430G .95, 510L .95, 680G .05, 800G 0" },
-    mat: { sy: "110L 1, 190G .4, 290L .4, 380O 1.2, 480L 1.2, 660G 1", sx: "110L 1, 190G 1.35, 290L 1.35, 380O 1.1, 480L 1.1, 660G 1" },
-    mieng: { sy: "190G .65, 320L .65, 430O 1.3, 520L 1.3, 700G 1", sx: "320L 1, 430O .92, 520L .92, 700G 1" },
+    ang: "180O -36, 235L -36, 365S 20, 390L 20, 510G -13, 640G 5, 770G 0",
+    bong: { s: "190G .87, 345L .87, 480O 1.03, 525L 1.03, 660G .985, 790G 1", r: "190G -10, 345L -10, 480O 1.5, 520L 1.5, 660G -.5, 790G 0", tx: "10L -.15, 40L -.15, 190G .4, 345L .4, 480O -.6, 525L -.6, 660G -.1, 790G 0", ty: "10L .15, 40L .15, 190G -.45, 345L -.45, 480O .55, 525L .55, 660G .16, 790G 0" },
+    than: { r: "190G 1, 240L 1, 430G -2.2, 510L -2.2, 680G .3, 800G 0", ty: "190G 1, 240L 1, 430G .95, 510L .95, 680G .05, 800G 0" },
+    mat: { sy: "110L 1, 190G .4, 290L .4, 380O 1.35, 500L 1.35, 680G 1", sx: "110L 1, 190G 1.35, 290L 1.35, 380O 1.2, 500L 1.2, 660G 1" },
+    mieng: { sy: "190G .65, 320L .65, 430O 1.4, 540L 1.4, 700G 1", sx: "320L 1, 430O .92, 520L .92, 700G 1" },
   }),
   ve: {
     outline: net("bong", BONG, 2) + may,

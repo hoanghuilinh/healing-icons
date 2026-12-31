@@ -6,10 +6,12 @@ const DAU = "M19.6667 14.3333L23 17.6667L19.6667 21", CAN = "M23 17.6667H16.3333
 const ten = (c) => net("ten", DAU, c) + net("ten", CAN, c), khung = net("than", KHUNG) + net("day", DAY);
 // Thân đã khuyết sẵn chỗ mũi tên; thêm một lỗ đi theo tên lúc nó thụt sâu vào lòng (hẹp hơn chỗ khuyết nên lúc nghỉ không lộ), kéo dài sang phải để mép thân không lồi lõm.
 const HO = `<path data-part="ten" fill="none" stroke="#000" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="${DAU}${CAN}M20.2 15.1H32M20.2 20H32"/>`;
-const than = (d, c, them) => khoet(HO, mang("than", d, c, them));
+// Chỗ khuyết gốc gồm hai cung nên thân ngửa ra thì mép gợn: một lỗ tròn đi theo thân, lúc nghỉ nấp gọn trong chỗ khuyết, lúc động nở ra vừa đủ phủ cả hai cung thành một mép trơn.
+const TRON = '<path data-part="lo" fill="#000" d="M21 13.13a5.77 5.77 0 1 0 0 11.54a5.77 5.77 0 1 0 0-11.54"/>';
+const than = (d, c, them) => khoet(HO + TRON, mang("than", d, c, them));
 export const DUR = 900;
 /** Nạp tên vào lòng bong bóng rồi bắn ra. rut: phần cạnh đáy rút lại nhường chỗ (0 đến 1). */
-export const ban = ({ ten: t, rut, than: b }) => spec(DUR, { ten: { o: "16.3333 17.6667", ...t }, than: { o: "3 21.6667", ...b }, day: { o: "3 21.6667", up: "than", d: rut } }, { tron: true });
+export const ban = ({ ten: t, rut, than: b }) => spec(DUR, { ten: { o: "16.3333 17.6667", ...t }, than: { o: "3 21.6667", ...b }, day: { o: "3 21.6667", up: "than", d: rut }, lo: { o: "21 18.9", up: "than", s: "40L 1, 200G 1.352, 620L 1.352, 800G 1" } }, { tron: true });
 export default {
   y: "Mũi tên thụt sâu vào lòng bong bóng, cạnh đáy rút lại nhường chỗ như nạp đạn, rồi tên bắn vụt ra bên phải, bong bóng giật ngửa về sau quanh chóp đuôi và cạnh đáy vươn đuổi theo",
   spec: ban({

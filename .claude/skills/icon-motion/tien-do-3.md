@@ -20,7 +20,7 @@ Khung 24 x 24. Trạng thái: giao > viết > soát > sửa > xong. Quy trình: 
 | 8/14 | user-long-hair-3, user-long-hair-4, user-long-hair-badge, user-long-hair-shirt, user-mandalorian | đang viết | |
 | 8/15 | user-msg, user-music, user-phone, user-position, user-short-hair | xong | Soát độc lập ba lần. user-phone xoay 135 độ. user-position về hẳn chỗ ở 81 đến 83%, khe đầu tới thân 0,6 do hình gốc 0,7. Yếu: user-short-hair Fill Duo 16 px, lọn trán hơi giống lưỡi trai |
 | 8/19 | users-flag, users-separation, users-shaking-hands, at-sign, blog | đang sửa theo người soát | Làm trước 8/16 đến 8/18. Đổi ý users-flag (kéo cờ lên cán) vì trùng flag, blog (dòng cũ trôi lên) vì trùng note. Bắt tay: tay tới hông 0,77 |
-| 8/20 | chat-bot, chat-bubble-arrow-right, chat-bubble-clip, chat-bubble-content, chat-bubble-flag | đang viết | |
+| 8/20 | chat-bot, chat-bubble-arrow-right, chat-bubble-clip, chat-bubble-content, chat-bubble-flag | đang soát độc lập | Đổi ý chat-bubble-content (cuộn chat) vì trùng user-list. chat-bot: riêng bong bóng xẹp 0,72 rồi phồng |
 
 Phiên A xem nhóm 8/1 (31/12/2026): duyệt cách làm, đi thẳng tới hết đợt. Cuối đợt nếu dư thời gian: thử co `notes` trong khung 0,9 đến 0,95 để hai tờ đi xa hơn.
 

@@ -40,3 +40,4 @@ Nhiều dấu nằm sát mép dưới hoặc mép phải 18 (`map-*`, `pin-*`, `
 Linh duyệt bắt đầu 31/12/2026, mỗi icon hai bản (`dieu-phoi.md`).
 - Nhóm 1: đã viết cả hai bản, điều phối đã xem ảnh, chờ soát độc lập. Dùng chung: `vePhoto`, `lui`, `tru` ở `photo-minus.mjs`; `baGoc` ở `square-dashed-sparkle.mjs`; `scissors-sparkle` lấy hình từ `scissors.mjs`.
 - Nhóm 2: đã viết cả hai bản, điều phối đã xem ảnh, chờ soát độc lập. Dùng chung: quả đất `quayDat`, `vungDau`, `veDat` ở `earth-alert.mjs`; `chemNgam`, `vong`, `nuaDia`, `KHE` ở `crosshairs-slash.mjs`.
+- Nhóm 7: đã viết cả hai bản, điều phối đã xem ảnh, chờ soát độc lập. Dùng chung: thân ghim `veGhim`, phản ứng `ghim(dur,{...})`, `baBan`, `BAN` ở `pin-clock.mjs`; dấu nằm trong ghim `veGhimTrong(dau,{cao})` ở `pin-check.mjs` (`cao: 1.3333` cho pin-plus Fill, pin-pen, pin-settings; pin-pen thêm `xD: 12`). Biết mà để: `pin-heart` Fill lúc nghỉ lố đáy 0,05 vì hình gốc vậy.

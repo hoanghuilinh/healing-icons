@@ -9,20 +9,20 @@ const F1 = "M.7382 6.4418C.892 5.9113 1.4467 5.6061 1.9771 5.7599 5.0372 6.6473 
 const D1 = "m8.9088 14.6635-1.4584-1.9447c-.1472-3.2227-2.3568-6.0547-5.4727-6.9589-.2981-.086-.6263-.0273-.8789.1608-.2513.1888-.3997.4851-.3997.7995v14.9467c0 .5521.4479 1 1 1h.6341c.5521 0 1-.4479 1-1v-1h.8033c1.6693 0 3.0716-1.3047 3.1927-2.9713l.0768-1.0743 1.0743-.4291c.2891-.1152.5079-.3587.5912-.6583.0847-.2995.0248-.6211-.1628-.8704Zm-4.5755-1.3301c-.552 0-1-.4479-1-1s.448-1 1-1 1 .4479 1 1-.448 1-1 1Z", D2 = "m22.9011 5.9205c-.2527-.1881-.5807-.2468-.8789-.1608-3.1159.9043-5.3255 3.7363-5.4727 6.9589l-1.4584 1.9447c-.1875.2493-.2473.5709-.1628.8704.0833.2995.3021.5429.5912.6583l1.0743.4291.0768 1.0743c.1211 1.6667 1.5235 2.9713 3.1927 2.9713h.8033v1c0 .5521.4479 1 1 1h.6341c.5521 0 1-.4479 1-1V6.72c0-.3144-.1484-.6107-.3997-.7995Zm-3.2344 7.4128c-.552 0-1-.4479-1-1s.448-1 1-1 1 .4479 1 1-.448 1-1 1Z";
 export const DUR = 980;
 // Sóng đồng tâm quanh chấm, cách nhau BUOC. Vẽ trong một mặt nạ, từ vòng ngoài vào: đĩa trắng (mép ngoài) rồi đĩa đen (mép trong), chừa góc quạt 90 độ, hai đầu là chấm tròn.
-// Nhờ vậy vòng nào cũng dày đúng 2 dù to hay nhỏ, và vòng mới mọc ra từ chính cái chấm.
-const BUOC = 3.3333, C = [12, 9.0007], VONG = [2, 1, 0, -1], G = Math.SQRT1_2;
+// Nhờ vậy vòng nào cũng dày đúng 2 dù to hay nhỏ, và vòng mới dày dần lên từ mép chấm, mép trong luôn cách chấm ít nhất HO dù chấm đang phồng.
+const HO = 0.9, BUOC = 3.3333, C = [12, 9.0007], VONG = [2, 1, 0, -1], G = Math.SQRT1_2;
 const DIA = tron(...C, 4), QUAT = `M-60-60H84V84H-60ZM${C[0]} ${C[1]}L${C[0] - 50} ${C[1] - 50}H${C[0] + 50}Z`;
 const trang = (part, d) => `<path data-part="${part}" fill="#fff" d="${d}"/>`, den = (part, d) => `<path data-part="${part}" fill="#000" d="${d}"/>`;
 const O = `0L 0, 1L 1, ${DUR - 2}L 1, ${DUR - 1}L 0`, Y = `0L 1, 1L 0, ${DUR - 2}L 0, ${DUR - 1}L 1`;
 /** pha: số bước sóng đã đi (0 tới 2); ngoai: bán kính xa nhất sóng tới được, vòng ngoài cùng mỏng dần ở đó rồi tan, không mờ đi; bay: vòng đã rời chỗ ngoài cùng thì đi nhanh gấp mấy. */
 export const phat = ({ pha, cham, dau1, dau2 }, ngoai = 8.5, bay = 1) => {
-  const P = track("tx", pha, DUR), o = C.join(" "), R = (j, t) => { const r = Math.max(0, BUOC * (j + tai(P, t))), x = 2 * BUOC; return j > 0 && r > x ? x + (r - x) * bay : r; };
-  const trong = (j, t) => Math.max(0.001, Math.min(R(j, t) - 1, ngoai)), mep = (j, t) => Math.min(R(j, t) + 1, ngoai), hien = (j, t) => (j + tai(P, t) > 0.02 && ngoai - R(j, t) + 1 > 0.5 ? 1 : 0);
+  const P = track("tx", pha, DUR), S = track("s", cham.s, DUR), o = C.join(" "), R = (j, t) => { const r = Math.max(0, BUOC * (j + tai(P, t))), x = 2 * BUOC; return j > 0 && r > x ? x + (r - x) * bay : r; };
+  const trong = (j, t) => Math.min(Math.max(R(j, t) - 1, tai(S, t) + HO), ngoai), mep = (j, t) => Math.min(R(j, t) + 1, ngoai), hien = (j, t) => (mep(j, t) - trong(j, t) > 0.5 ? 1 : 0);
   const bp = {};
   for (const j of VONG) {
     bp[`vo${j + 1}`] = khung(DUR, o, undefined, (t) => ({ s: mep(j, t) / 4, op: hien(j, t) }));
     bp[`lo${j + 1}`] = khung(DUR, o, undefined, (t) => ({ s: trong(j, t) / 4 }));
-    for (const [n, h] of [["a", -1], ["b", 1]]) bp[n + (j + 1)] = khung(DUR, o, undefined, (t) => { const day = Math.min(2, mep(j, t) - R(j, t) + 1), r = mep(j, t) - day / 2; return { tx: h * G * r, ty: -G * r, s: Math.max(0.001, day / 2), op: hien(j, t) }; });
+    for (const [n, h] of [["a", -1], ["b", 1]]) bp[n + (j + 1)] = khung(DUR, o, undefined, (t) => { const day = mep(j, t) - trong(j, t), r = mep(j, t) - day / 2; return { tx: h * G * r, ty: -G * r, s: Math.max(0.001, day / 2), op: hien(j, t) }; });
   }
   return spec(DUR, { ...bp, song: { o, op: O }, yen: { o, op: Y }, cham: { o, ...cham }, dau1: { o: "2.3333 21.6667", ...dau1 }, dau2: { o: "21.6667 21.6667", ...dau2 } }, { tron: true });
 };
@@ -34,7 +34,7 @@ export default {
   y: "Chấm giữa thu lại rồi phát, từng vòng sóng nối nhau mọc ra từ chấm và lan lên, đầu bên trái gật nhận trước, đầu bên phải gật đáp lại sau",
   spec: phat({
     pha: "150O -.12, 190L -.12, 610S 2.06, 780G 2",
-    cham: { s: "150O .7, 190L .7, 255O 1.3, 315G .45, 400G 1.15, 460G .45, 620G 1.08, 780G 1" },
+    cham: { s: "150O .7, 190L .7, 255O 1.3, 325G .8, 400G 1.15, 470G .8, 620G 1.06, 780G 1" },
     dau1: { r: "160O -2, 285L -2, 445G 9, 490L 9, 660G -1.5, 780G 0", tx: "285L 0, 445G -.4, 490L -.4, 660G 0" },
     dau2: { r: "260L 0, 380O 2, 420L 2, 590G -9, 640L -9, 800G 1.5, 920G 0", tx: "420L 0, 590G .4, 640L .4, 800G 0" },
   }),

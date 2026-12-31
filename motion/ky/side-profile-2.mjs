@@ -7,18 +7,19 @@ const DAC = "M10.8 12.4L8.9947 9.992C8.8467 6.0267 6.1147 2.612 2.2653 1.6213L1.
 const M1 = tron(4.3333, 9.6667, 1), M2 = tron(19.6667, 9.6667, 1), T1 = tron(5.3333, 9.3333, 1.3333), T2 = tron(18.6667, 9.3333, 1.3333);
 export const DUR = 920;
 const doi = (s) => s.replace(/([OGFPSL]) (-?)([\d.]+)/g, (_, c, d, v) => `${c} ${+v && !d ? "-" : ""}${v}`);
-const tre = (s, n) => s.replace(/^( *)(\d+)|, *(\d+)/g, (_, a, x, y) => (x ? `${+x + n}` : `, ${+y + (+y < 480 ? n : 0)}`));
+const tre = (s, n) => s.replace(/^( *)(\d+)|, *(\d+)/g, (_, a, x, y) => (x ? `${+x + n}` : `, ${+y + (+y < 440 ? n : 0)}`));
 /** Mặt phải là bóng gương của mặt trái, đến trễ n ms lúc ghé vào, bật ra cùng lúc. */
-export const haiMat = ({ mat: { r, tx, ty, sx }, mi }, n = 35) => spec(DUR, {
-  m1: { o: "3 21.6667", r, tx, ty, sx }, m2: { o: "21 21.6667", r: doi(tre(r, n)), tx: doi(tre(tx, n)), ty: tre(ty, n), sx: tre(sx, n) },
+export const haiMat = ({ mat: { r, tx, ty, ...co }, mi }, n = 35) => spec(DUR, {
+  m1: { o: "3 21.6667", r, tx, ty, ...co }, m2: { o: "21 21.6667", r: doi(tre(r, n)), tx: doi(tre(tx, n)), ty: tre(ty, n), ...Object.fromEntries(Object.entries(co).map(([k, v]) => [k, tre(v, n)])) },
   n1: { o: "4.8333 9.5", up: "m1", ...mi }, n2: { o: "19.1667 9.5", up: "m2", ...mi },
 });
 const net1 = net("m1", NET) + mang("n1", M1), net2 = (c) => net("m2", lat(NET), c) + mang("n2", M2, c);
 export default {
   y: "Hai gương mặt từ từ ghé vào nhau, nhắm mắt lúc hai mũi gần chạm, rồi giật mình bật ngửa ra, mắt mở to",
   spec: haiMat({
-    mat: { r: "130O -2.5, 160L -2.5, 380G 8, 480L 8, 630O -3.2, 800G .6, 890G 0", tx: "130O .4, 160L .4, 380G -.55, 480L -.55, 630O .55, 800G .1, 890G 0", ty: "160L 0, 380G -.6, 480L -.6, 630O 0", sx: "130O .96, 160L .96, 380G 1, 480L 1, 630O .92, 800G 1.01, 890G 1" },
-    mi: { sy: "300L 1, 380S .34, 480L .34, 540O 1.3, 660L 1.3, 800G 1", sx: "300L 1, 380S 1.4, 480L 1.4, 540O 1.2, 660L 1.2, 800G 1" },
+    // Hai đầu thu nhẹ quanh gáy trong nhịp ghé vào, nhờ vậy có chỗ bật ngửa hẳn ra mà vẫn trong khung.
+    mat: { r: "130O -2.5, 160L -2.5, 350G 8, 440L 8, 585O -7, 640L -7, 790G .6, 890G 0", tx: "130O .4, 160L .4, 350G .6, 440L .6, 585O 1.2, 640L 1.2, 790G .1, 890G 0", ty: "160L 0, 350G -.6, 440L -.6, 585O -1.6, 640L -1.6, 790G 0", s: "130O .98, 160L .98, 350G .86, 440L .86, 640L .86, 850G 1" },
+    mi: { sy: "270L 1, 350S .45, 440L .45, 500O 1.3, 660L 1.3, 800G 1", sx: "270L 1, 350S 1.4, 440L 1.4, 500O 1.2, 660L 1.2, 800G 1" },
   }),
   ve: {
     outline: net1 + net2(2),

@@ -23,7 +23,7 @@ export default {
   y: "Mắt liếc xuống rồi đưa lên nhìn xa trước, cổ rướn dài và đầu ngẩng theo sau, chớp mắt một cái trên cao rồi hạ về",
   spec: nhinXa({
     dau: { r: "150O 3.5, 210L 3.5, 460G -14, 610L -14, 790G 1.5, 900G 0", tx: "210L 0, 460G .9, 610L .9, 790G 0", ty: "150O .3, 210L .3, 460G -.7, 610L -.7, 790G .1, 900G 0" },
-    mat: { tx: "110O .3, 140L .3, 290G -.3, 610L -.3, 760G 0", ty: "110O 1.2, 140L 1.2, 290G -2, 600L -2, 750G .3, 880G 0", sy: "470L 1, 530S .34, 555L .34, 630S 1", sx: "470L 1, 530S 1.4, 555L 1.4, 630S 1" },
+    mat: { tx: "110O .3, 140L .3, 290G -.3, 610L -.3, 760G 0", ty: "110O 1.2, 140L 1.2, 290G -2, 600L -2, 750G .3, 880G 0", sy: "470L 1, 530S .45, 555L .45, 630S 1", sx: "470L 1, 530S 1.4, 555L 1.4, 630S 1" },
   }),
   ve: coDai({ ...veDau((c) => mang("mat", MAT, c), den("mat", MATT)), "fill-duo": veDau((c) => mang("mat", MATD, c), "")["fill-duo"] }),
 };

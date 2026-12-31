@@ -38,3 +38,4 @@ Nhiều dấu nằm sát mép dưới hoặc mép phải 18 (`map-*`, `pin-*`, `
 
 ## Tiến độ
 Linh duyệt bắt đầu 31/12/2026, mỗi icon hai bản (`dieu-phoi.md`).
+- Nhóm 1: đã viết cả hai bản, điều phối đã xem ảnh, chờ soát độc lập. Dùng chung: `vePhoto`, `lui`, `tru` ở `photo-minus.mjs`; `baGoc` ở `square-dashed-sparkle.mjs`; `scissors-sparkle` lấy hình từ `scissors.mjs`.

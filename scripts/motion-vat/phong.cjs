@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-require-imports */
 // Phóng to vài thời điểm, 4 style: node scripts/motion-vat/phong.cjs <tên> <ms,ms,...> <ảnh.png>
 const {chromium}=require('playwright'),{execSync}=require('child_process'),fs=require('fs'),http=require('http'),nm=require('module');const R=require('path').resolve(__dirname,'../..');
-(async()=>{const[n,ts,out]=process.argv.slice(2);const K=(await import(`${R}/motion/ky/${n}.mjs`)).default;
+(async()=>{const[n,ts,out]=process.argv.slice(2);const K=(await import(`${R}/motion/${process.env.TD?"ky-td":"ky"}/${n}.mjs`)).default;
 const js=f=>nm.stripTypeScriptTypes(fs.readFileSync(`${R}/src/lib/${f}.ts`,'utf8')).replace(/from "\.\/([a-z-]+)(\.ts)?"/g,'from "./$1.js"').replace(/import SPRINGS from .*;/,'const SPRINGS={};');
 const sv=http.createServer((q,r)=>{const m=/\/(motion-[a-z]+)\.js/.exec(q.url);r.setHeader('content-type',m?'text/javascript':'text/html');r.end(m?js(m[1]):'<body style="margin:0">')});await new Promise(d=>sv.listen(0,d));
 const b=await chromium.launch(),p=await b.newPage({viewport:{width:220*ts.split(',').length,height:880}});await p.goto(`http://localhost:${sv.address().port}/`);

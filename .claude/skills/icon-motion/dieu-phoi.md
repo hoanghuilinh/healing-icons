@@ -27,7 +27,7 @@ Làm sau khi bản trong khung đã sạch. Đọc `motion/ky-td/_td.mjs` và `t
 - Được tràn khung, nhiều nhất khoảng 8 đơn vị. Vật lúc nào cũng còn nhìn thấy, không bay mất rồi bay lại. Bỏ các mẹo lấy chỗ của bản trong khung (thu nhỏ, giữ lùi ở mép).
 - Mặt nạ (`khoet`) chỉ phủ từ -12 đến 36: phần động không ra quá vùng đó. Khoảng hở trong mặt nạ phải đi theo dấu như bản trong khung.
 - Vật vốn không cần chỗ (nét tự vẽ, kim quay tại chỗ) thì vẫn viết file, chỉ nới phần nào thật sự được lợi; nói rõ trong báo cáo.
-- Kiểm: `npm run -s motion:ky -- <tên,tên> <thư mục ảnh khác> --tu-do` phải in "đạt" (dòng "ra ngoài khung nhiều nhất" chỉ là số đo), rồi nhìn ảnh cả 4 style như bản trong khung.
+- Kiểm: `npm run -s motion:ky -- <tên,tên> <thư mục ảnh khác> --tu-do` phải in "đạt" (dòng "ra ngoài khung nhiều nhất" chỉ là số đo), rồi `TD=1 node --no-warnings scripts/motion-vat/giat.cjs <tên,tên>` và `nhoe.cjs` cũng vậy (biến `TD=1` là đo bản tự do, `phong.cjs` cũng nhận), rồi nhìn ảnh cả 4 style như bản trong khung.
 
 ## Làm và tự kiểm từng icon
 1. Đọc 4 SVG, tách bộ phận thật của vật, viết `motion/ky/<tên>.mjs` (có dòng `y` một câu tiếng Việt).

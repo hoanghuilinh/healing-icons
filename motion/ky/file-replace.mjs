@@ -24,9 +24,9 @@ export const doiCho = (dur, { goc, rx, ry, to = 1, nga, rut }) => {
   // Lúc hai tờ nằm hai bên trái phải, rời hẳn nhau, thì đổi thứ tự trước sau.
   let Ts = 0; while (q(Ts) < -GOC0) Ts++;
   const kin = (P) => [...P, P[0]], neA = (t) => (t < Ts ? [kin(Pb.map(Mb(t)))] : []), neB = (t) => (t >= Ts ? [kin(Pa.map(Ma(t)))] : []), D = DONG(dur);
-  const v = (p, up, duong, M, vat) => ({ ...neVat(dur, { o: p.o, up, M, duong, vat, cach: 3.33, v: 40 }), op: D });
-  // Lúc đổi thứ tự, màu nền rút khỏi tờ này và dâng lên ở tờ kia từ đáy, mép luôn sắc, không mờ dần.
-  const [T1, T2] = [Ts - 45, Ts + 28], day = `0L 0, ${T1}L 0, ${T2}S 1`, can = `0L 1, ${T1}L 1, ${T2}S 0`;
+  const v = (p, up, duong, M, vat) => ({ ...neVat(dur, { o: p.o, up, M, duong, vat, cach: 3.33, v: 5 }), op: D });
+  // Lúc đổi thứ tự, mực quét từ trên xuống ở cả hai tờ cùng lúc: tờ này cạn từ đầu trang, tờ kia đầy từ đầu trang, nên góc gấp trắng chuyển thẳng từ tờ này sang tờ kia; mép quét là đường ngang của tờ giấy.
+  const quet = `${Ts - 26}L 0, ${Ts - 25}L 5.6, ${Ts + 26}L 11.4, ${Ts + 27}L 15`; // nhảy qua cả nếp gấp trong 1 ms để không cắt đôi góc gấp, rồi mới quét; còn dưới 1 đơn vị thì xong luôn, không để sợi mảnh
   // Góc mũi tên: ở mỗi lúc nhích tối đa 26 độ quanh góc của hai tờ, chọn chỗ xa giấy nhất, rồi làm mượt.
   const n = Math.round(dur * 0.06), Q = CM, khe = (t, g) => { const c = Math.cos((g * Math.PI) / 180), k = Math.sin((g * Math.PI) / 180), W = [kin(Pa.map(Ma(t))), kin(Pb.map(Mb(t)))]; return Math.min(...Q.map(([x, y]) => { const u = x - 12, w = y - 12, p = [12 + u * c - w * k, 12 + u * k + w * c]; return Math.min(...W.map((d) => xa(p, d))); })); };
   const nhich = Array.from({ length: n + 1 }, (_, i) => { const t = (dur * i) / n; let m = [-9, 0]; for (let h = 0; h <= 26; h += 2) for (const g of h ? [h, -h] : [0]) { const v = Math.min(4, khe(t, q(t) + g)) - h * 0.012; if (v > m[0]) m = [v, g]; } return m[1] * Math.min(1, i / 8, (n - i) / 8); });
@@ -35,7 +35,7 @@ export const doiCho = (dur, { goc, rx, ry, to = 1, nga, rut }) => {
     ga: { o: a.o, up: "a", tx: `${Ts - 120}L 0, ${Ts + 40}S .6667`, op: D }, gb: { o: b.o, up: "b", tx: `${Ts - 120}L 0, ${Ts + 40}S -.6667`, op: D },
     yen: { o: "12 12", op: YEN(dur) }, a: { ...a, op: D }, b: { ...b, op: D },
     va1: v(a, "a", VA[0], Ma, neA), va2: v(a, "a", VA[1], Ma, neA), vb1: v(b, "b", VB[0], Mb, neB), vb2: v(b, "b", VB[1], Mb, neB),
-    ma: { o: "7.6667 14.3333", up: "a", op: `0L 0, ${T1 + 10}L 0, ${T1 + 11}L 1, ${dur - 3}L 1, ${dur - 2}L 0`, sy: day }, mb: { o: "16.3333 21.6667", up: "b", op: `0L 0, 1L 1, ${T2 - 9}L 1, ${T2 - 8}L 0`, sy: can }, la: { ...a, op: `0L 0, ${T2}L 0, ${T2 + 1}L 1` }, lb: { ...b, op: `0L 1, ${T1}L 1, ${T1 + 1}L 0` },
+    a0: a, b0: b, qa: { o: a.o, up: "a0", ty: quet }, qb: { o: b.o, up: "b0", ty: quet },
     ha: { ...a, op: `0L 0, ${Ts}L 0, ${Ts + 1}L 1` }, hb: { ...b, op: `0L 1, ${Ts}L 1, ${Ts + 1}L 0` },
     cung: { ...khung(dur, "12 12", undefined, (t) => { const x = (t / dur) * n, i = Math.min(n - 1, Math.floor(x)); return { r: q(t) + H[i] + (H[i + 1] - H[i]) * (x - i), s: 1 - 0.015 * bu(t) }; }), deu: 180, d: rut },
   };
@@ -45,7 +45,10 @@ const vienKin = net("va1", chia(VA[0]), 1, AN) + net("va2", chia(VA[1]), 1, AN) 
 // Lòng nếp gấp tờ trái: hai nét chỉ vừa chạm nhau, lót thêm cho khỏi hở sọc.
 const LAP = "M9 3L11.4 5H9Z";
 // Hai bản Outline: nếp gấp của tờ trái lệch 0,67 so với tờ phải nên trượt dần giữa chặng; bản Fill gốc thì hai nếp đã bằng nhau.
-const vien = vienKin + net("ga", GO, 1, AN) + mang("ga", LAP, 1, AN) + net("gb", GB, 1, AN) + mang("gb", "M18.3333 10.3333L20.7333 12.3333H18.3333Z", 1, AN), vienF = vienKin + net("a", "M9.6667 2.3333V5H12.3333", 1, AN) + net("b", GB, 1, AN);
+const vien = vienKin + net("ga", GO, 1, AN) + mang("ga", LAP, 1, AN) + net("gb", GB, 1, AN) + mang("gb", "M18.3333 10.3333L20.7333 12.3333H18.3333Z", 1, AN), vienFA = net("va1", chia(VA[0]), 1, AN) + net("va2", chia(VA[1]), 1, AN) + net("a", "M9.6667 2.3333V5H12.3333", 1, AN), vienFB = net("vb1", chia(VB[0]), 1, AN) + net("vb2", chia(VB[1]), 1, AN) + net("b", GB, 1, AN);
+// Mép quét: qa che phần tờ trái chưa có mực (từ mép xuống), qb che phần tờ phải đã cạn (từ mép lên).
+const QA = (c) => `<path data-part="qa" fill="${c}" d="M-2 1H17V40H-2z"/>`, QB = (c) => `<path data-part="qb" fill="${c}" d="M7 -20H26V8.3H7z"/>`;
+const mucA = (c, lo = "") => khoet(lo + QA("#000"), mang("a", VA[0] + "Z", c, AN), "p"), mucB = (c, lo = "") => khoet(lo + QB("#000"), mang("b", B0, c, AN), "q");
 const ho = (part, d, them = "") => den(part, d, `stroke="#000" stroke-width="4" stroke-linejoin="round" ${them}`), ADK = "M2 3.6667C2 2.3784 3.0451 1.3333 4.3333 1.3333H9.6667C9.9319 1.3333 10.1862 1.4387 10.3738 1.6262L13.0404 4.2929C13.228 4.4804 13.3333 4.7348 13.3333 5V13C13.3333 14.2883 12.2883 15.3333 11 15.3333H4.3333C3.0451 15.3333 2 14.2883 2 13V3.6667Z";
 const DUR = 960;
 export default {
@@ -58,8 +61,8 @@ export default {
   }, { tron: true }),
   ve: {
     outline: net("yen", O) + net("yen", GO) + mang("yen", LAP) + net("yen", B0) + net("yen", GB) + vien + hai(2),
-    "outline-duo": mo(0.3, mang("yen", B0, 2) + mang("ma", VA[0] + "Z", 2, AN) + mang("mb", B0, 2, AN)) + net("yen", O) + net("yen", GO) + mang("yen", LAP) + net("yen", B0) + net("yen", GB) + vien + hai(1),
-    fill: mang("yen", AF) + mang("yen", BF + BL, 1, 'fill-rule="evenodd"') + khoet(den("la", AL, AN) + den("lb", BL, AN), vienF + mang("ma", VA[0] + "Z", 1, AN) + mang("mb", B0, 1, AN)) + hai(2),
+    "outline-duo": mo(0.3, mang("yen", B0, 2) + mucA(2) + mucB(2)) + net("yen", O) + net("yen", GO) + mang("yen", LAP) + net("yen", B0) + net("yen", GB) + vien + hai(1),
+    fill: mang("yen", AF) + mang("yen", BF + BL, 1, 'fill-rule="evenodd"') + khoet(den("a0", AL) + QA("#fff"), vienFA, "u") + khoet(den("b0", BL) + QB("#fff"), vienFB, "w") + mucA(1, den("a0", AL)) + mucB(1, den("b0", BL)) + hai(2),
     "fill-duo": mo(0.4, mang("yen", AD, 2) + mang("yen", BD, 2) + khoet(ho("hb", BD), mang("a", ADK, 2, AN), "a") + khoet(ho("ha", ADK, AN), mang("b", BD, 2, AN), "b")) + mang("yen", XA) + mang("yen", XB) + mang("a", XA, 1, AN) + mang("b", XB, 1, AN) + hai(1),
   },
 };

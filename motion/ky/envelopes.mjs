@@ -21,7 +21,7 @@ const DUR = 900;
 export default {
   y: "Phong bì trước lùi sát vào xấp lấy đà rồi rút vọt chéo lên khỏi phong bì sau, phong bì sau bị đẩy lùi xuống góc lộ thêm cạnh, rồi cả hai chập lại, xấp thư gõ cộp xuống bàn cho bằng mép, nắp thư nảy một cái",
   spec: spec(DUR, xapThu(DUR, {
-    truoc: { o: "6.3333 16.3333", tx: "125S -.8, 150L -.8, 330O 1.3, 390L 1.3, 530G 0", ty: "125S .8, 150L .8, 330O -.65, 390L -.65, 530S -1.1, 645F 1.7, 745O -.5, 860S 0", r: "125S 1.5, 150L 1.5, 330O -7, 390L -7, 530G .5, 645G 0" },
+    truoc: { o: "6.3333 16.3333", tx: "125S -.55, 150L -.55, 330O 1.3, 390L 1.3, 530G 0", ty: "125S .55, 150L .55, 330O -.65, 390L -.65, 530S -1.1, 645F 1.7, 745O -.5, 860S 0", r: "125S 1.5, 150L 1.5, 330O -7, 390L -7, 530G .5, 645G 0" },
     sau: { o: "2.3333 20.3333", tx: "165L 0, 340O -.6, 400L -.6, 540G 0", ty: "165L 0, 340O 1.5, 400L 1.5, 540S -1, 620F 1.9, 665L 1.9, 750O -.45, 850S 0", r: "165L 0, 340O -2, 400L -2, 540G 0" },
     nap: "160L 0, 320O -1, 390L -1, 540G 0, 648L 0, 720O -1.1, 830G 0",
     lo: "150L 0, 335O 3, 400L 3, 545G 0",

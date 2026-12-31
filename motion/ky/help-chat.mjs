@@ -31,9 +31,9 @@ export default {
   y: "Dấu hỏi ngả ra sau rồi nghiêng hẳn đầu sang phải thắc mắc, bong bóng hỏi nghiêng theo, bong bóng sau rướn lên khỏi vai nó gật gù trả lời, dấu hỏi bật thẳng dậy, chấm nảy một cái như vỡ lẽ, bong bóng sau ngồi xuống",
   spec: spec(DUR, hoiDap(DUR, {
     hoi: { r: "120S -7, 325O 18, 535L 18, 660S -6, 770S 2, 870S 0", ty: "545L 0, 635O -.8, 725F .15, 800S 0" },
-    cham: { tx: "120S .3, 325O -.7, 535L -.7, 660S .2, 780S 0", ty: "565L 0, 655O -.7, 745F .1, 810S 0" },
+    cham: { tx: "120S .3, 325O -.7, 535L -.7, 660S .2, 780S 0", ty: "545L 0, 640O -.65, 718F .15, 795S 0" },
     truoc: { o: "10 11", r: "120S -2.5, 335O 3.5, 535L 3.5, 675S -2.5, 800S .7, 900S 0", tx: "120S .3, 335O -.4, 545L -.4, 690S .1, 800S 0" },
-    sau: { o: "19 20", tx: "150L 0, 270S -.4, 460O .15, 560L .15, 735G 0", ty: "150L 0, 270S .9, 460O -4.2, 570L -4, 735G .5, 850S 0", r: "150L 0, 270S -3, 455O 7, 540S -5, 640S 4, 760S -1, 860S 0" },
+    sau: { o: "19 20", tx: "150L 0, 270S -.4, 460O .15, 560L .15, 735G 0", ty: "150L 0, 270S .9, 460O -2.8, 570L -2.7, 735G .5, 850S 0", r: "150L 0, 270S -3, 455O 7, 545S -1.5, 645S 3, 760S -1, 860S 0" },
   }), { tron: true }),
   ve: {
     outline: veSau(2) + net("hoi", HOI, 2) + mang("cham", CHAM, 2) + net("truoc", TRUOC),

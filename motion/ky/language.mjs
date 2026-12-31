@@ -18,7 +18,7 @@ export const vongChu = (dur, { phi, hoa, s: [s0, s1], y: [y0, y1], x, nga }) => 
 };
 const DUR = 980, ve = (p, D, c) => D.map((d) => net(p, d, c)).join("");
 export default {
-  y: "Chữ Hán và chữ A thu lại lùi ra lấy đà rồi chạy trọn một vòng quanh nhau như trên đu quay, chữ nào xuống phía trước thì to ra, chữ nào vòng ra sau thì nhỏ lại, đổi chỗ cho nhau hai lần như dịch qua dịch lại rồi về đúng chỗ",
+  y: "Chữ Hán và chữ A thu lại lùi ra lấy đà rồi chạy trọn một vòng quanh nhau như trên đu quay, chữ nào vòng ra sau thì thu nhỏ như lùi xa, chữ nào xuống phía trước thì lớn trở lại, đổi chỗ cho nhau hai lần như dịch qua dịch lại rồi về đúng chỗ",
   spec: spec(DUR, vongChu(DUR, { phi: "110S -14, 690S 367, 850G 360", hoa: "130S 1, 670L 1, 880G 0", s: [0.81, 0.94], y: [6.65, 5.7], x: [5.95, 6.8], nga: 2 }), { tron: true }),
   ve: {
     outline: ve("han", HAN, 1) + ve("a", A, 2),

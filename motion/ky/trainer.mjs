@@ -28,13 +28,13 @@ export const hit = (dur, { xep, ra, len, dau0, dau1, moc: [a, b, c, d, e, f] }) 
     suont: { o: "8.6667 22.3333", r: m(1.5, -K, 1), sy }, suonp: { o: "15.3333 22.3333", r: m(-1.5, K, -1), sy },
     bot: { o: "12 22.6667", k: m(-1.5, K, -1), sy }, bop: { o: "12 22.6667", k: m(1.5, -K, 1), sy },
     the: { o: "16 14.3333", up: "suonp", r: `${b + 60}L 0, ${c + 20}S 16, ${d + 20}L 16, ${e}G -5, ${f}G 0` },
-    thet: { o: "13.3333 14.3333", tx: m(-0.2, ra * 0.65, -0.08 * ra), ty: `${a}O ${xep * 0.6}, ${b}L ${xep * 0.6}, ${c + 20}S ${-len - 0.5}, ${d + 20}L ${-len - 0.5}, ${e}G .3, ${f}G 0`, r: `${b + 60}L 0, ${c + 20}S -12, ${d + 20}L -12, ${e}G 3, ${f}G 0` },
+    thet: { o: "13.3333 14.3333", tx: m(-0.2, ra * 0.65, -0.08 * ra), ty: `${a}O ${xep * 0.6}, ${b}L ${xep * 0.6}, ${c + 20}S ${-len - 0.42}, ${d + 20}L ${-len - 0.42}, ${e}G .3, ${f}G 0`, r: `${b + 60}L 0, ${c + 20}S -12, ${d + 20}L -12, ${e}G 3, ${f}G 0` },
     dau: { o: "12 4", ty: `${a + 10}O ${dau0}, ${b + 10}L ${dau0}, ${c - 15}S ${dau1}, ${d + 15}L ${dau1}, ${e + 10}G .3, ${f + 10}G 0` },
   };
 };
 export default {
   y: "Huấn luyện viên chống nạnh thở ra xẹp vai cúi đầu, rồi hít một hơi sâu: ngực phồng rộng ra, hai khuỷu tay mở sang hai bên, đầu ngẩng cao, thẻ ngực nhấc nghiêng lên theo, giữ một nhịp rồi thở ra",
-  spec: spec(940, hit(940, { xep: 1.3, ra: 2.4, len: 0.35, dau0: 1.7, dau1: 0, moc: [150, 185, 460, 555, 715, 840] }), { tron: true }),
+  spec: spec(940, hit(940, { xep: 1.3, ra: 2.4, len: 0.2, dau0: 1.7, dau1: 0, moc: [150, 185, 460, 555, 715, 840] }), { tron: true }),
   ve: {
     outline: tay(0) + than(1) + net("dau", DAU, 2),
     "outline-duo": mang("dau", DAU, 2, 'opacity=".3"') + tay(0) + than(1) + net("dau", DAU),

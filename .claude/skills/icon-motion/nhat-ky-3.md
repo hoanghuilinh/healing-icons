@@ -30,6 +30,9 @@
 - Vòng sóng mới (`side-profile-connection`) phải sinh cách mép chấm từ 0,8 rồi dày dần từ 0; mọc thẳng từ chấm thì thành cục hình nấm. Tính cả độ phồng của chấm vào khe. Vẽ sóng bằng đĩa trắng, đen trong một mặt nạ thì nét không đổi độ dày.
 - Mắt nhắm: `sy` khoảng 0,45 kèm `sx` 1,4; dưới mức đó bản Outline mất ở 24 px.
 - Hai vật sát hai mép muốn bật ra xa mà vẫn trong khung (`side-profile-2`): không gian chỉ có khi thu vật; ghi là ngoại lệ.
+- Tay chống nạnh (`trainer`): tách thành đường vai và hai cánh tay xoay quanh khớp vai, bàn tay luôn chồng lên hông; tay dạt ngang theo thân thì hở kẽ mảnh.
+- Nền có góc khuyết (`square-user-sparkle-2` Fill Duo): đo cả khe từ đầu tới mép chỗ khuyết.
+- Góc khung ngắm (`take-selfie`) bung ra, không khép vào: khép thì đâm vào đầu và vai.
 
 ## Ý đã dùng
 | Icon | Động tác |
@@ -69,3 +72,8 @@
 | `side-profile-connection` | Sóng lan từ chấm, đầu trái gật rồi đầu phải gật |
 | `side-profile-headphones` | Lắc đầu theo nhạc hai nhịp, đệm tai phồng theo |
 | `social-distancing` | Mũi tên co rồi duỗi, đẩy hai người ra |
+| `square-user` | Khung ảnh tuột đinh, sập quanh góc trên phải, được chỉnh ngay |
+| `square-user-sparkle-2` | Đốm lao vào gõ đầu, người thụp né rồi nhổm nhìn theo |
+| `take-selfie` | Khung ngắm nghiêng, người ngả ngược tạo dáng, dấu cộng xoay bật |
+| `trainer` | Thở ra xẹp vai, hít vào ngực phồng, khuỷu mở |
+| `user-alien` | Đầu nhấc khỏi vai chao như đĩa bay, mắt nở rồi nheo |

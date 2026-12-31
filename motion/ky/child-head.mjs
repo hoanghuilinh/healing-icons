@@ -7,18 +7,21 @@ const LON = "M12 2C11.0813 2 10.3333 2.748 10.3333 3.6667S11.0813 5.3333 12 5.33
 const NGOAI = den("dau", `M-53-53h130v130h-130z${KHOI}`, 'fill-rule="evenodd"');
 const khuon = (c) => [mang("mat", tron(8) + tron(16), c), mang("mieng", MIENG, c)].join("");
 const cuoi = { up: "dau", ty: "140G .3, 310O -1.05, 540L -1.05, 740G 0" };
+// Bản tô: lọn tóc xoay quanh đúng đỉnh đầu nên góc chân tóc không rời viền.
+const TOCR = "175L 0, 280O -20, 420G 8, 610G 12, 770G -8, 900G 0";
 export default {
   y: "Em bé ngậm miệng ngả đầu lấy đà, rồi há to miệng cười, mắt híp lại, đầu lắc sang phải rồi sang trái, lọn tóc nảy theo sau, miệng khép lại như cũ",
   spec: spec(950, {
     dau: { o: "12 12", r: "140O -6, 175L -6, 340O 15, 385L 15, 560S -10, 735G 2.5, 880G 0", s: "1L .9948, 25O .985, 850L .985, 935G .9948, 945L .9948, 947L 1" },
-    toc: { o: "12 3", up: "dau", r: "175L 0, 280O -20, 420G 11, 610G 15, 770G -8, 900G 0", ty: "300L 0, 420G .08, 610G .1, 700G 0" },
+    toc: { o: "12 3", up: "dau", r: TOCR },
+    tocf: { o: "12 2", up: "dau", r: TOCR },
     mat: { o: "12 12", ...cuoi, sy: "170L 1, 310O .45, 545L .45, 700G 1" },
-    mieng: { o: "12 14.6667", ...cuoi, sy: "140O .6, 175L .6, 335O 1.5, 545L 1.5, 720G .94, 860G 1", sx: "140O .9, 175L .9, 335O 1.3, 545L 1.3, 720G .98, 860G 1" },
+    mieng: { o: "12 14.6667", ...cuoi, sy: "140O .36, 175L .36, 335O 1.5, 545L 1.5, 720G .94, 860G 1", sx: "140O .9, 175L .9, 335O 1.3, 545L 1.3, 720G .98, 860G 1" },
   }, { tron: true }),
   ve: {
     outline: net("toc", TOC, 2) + net("dau", MAT) + khuon(2),
     "outline-duo": mang("dau", MAT, 2, 'opacity=".3"') + net("dau", MAT) + net("toc", TOC) + khuon(1),
-    fill: khoet(den("toc", LON) + den("mat", tron(8) + tron(16)) + den("mieng", MIENG), mang("dau", KHOI)),
-    "fill-duo": mang("dau", KHOI, 2, 'opacity=".4"') + khoet(NGOAI, mang("toc", LON)) + khuon(1),
+    fill: khoet(den("tocf", LON) + den("mat", tron(8) + tron(16)) + den("mieng", MIENG), mang("dau", KHOI)),
+    "fill-duo": mang("dau", KHOI, 2, 'opacity=".4"') + khoet(NGOAI, mang("tocf", LON)) + khuon(1),
   },
 };

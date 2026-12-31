@@ -21,22 +21,22 @@ export const viet = ({ T0, T1, x, rong, day, cao, goc: [g0, g1], nhac, thu: [A, 
 export const veBut = (muc) => {
   const HO = den("but", BUTT, 'stroke="#000" stroke-width="2.8" stroke-linejoin="round"') + `<path data-part="muc" fill="none" stroke="#000" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" d="${muc}" ${AN}/>`;
   const ve = veBanDo({
-    phai: PHAI, day: DAY, nep: 14.4, ho: HO,
+    phai: PHAI, day: DAY, nep: 14.8, ho: HO,
     khuyet: "M30 11.0517H21.526C20.4807 10.8962 19.3899 11.1208 18.4779 11.7314L18.1484 11.9749L18.0716 12.0413L17.8216 12.2704L13.6068 16.4853C13.312 16.7801 13.0804 17.1508 12.9258 17.5373L12.8425 17.7848L12.4622 19.1181L8.6992 17.8004V30H30Z",
     khuyetT: "M12.2492 20.1546L13.0617 17.7984C13.2101 17.3686 13.4543 16.9782 13.7761 16.6562L17.9927 12.4399C19.2313 11.204 21.1043 10.8865 22.6667 11.4954H30V30H12.2492Z",
     khuyetD: "M12.2487 20.1552L13.0612 17.7995C13.2089 17.3704 13.4564 16.9759 13.776 16.6563L17.9909 12.4415C18.7852 11.6486 19.9017 11.1947 21.056 11.1947C21.6132 11.1947 22.1595 11.3058 22.6667 11.5039H30V30H12.2487Z",
   }, (c, s) => net("muc", muc, 1, AN) + (/fill/.test(s) ? mang("but", BUTT, c) : (c === 1 ? mang("but", BUT, 2, 'opacity=".3"') : "") + net("but", BUT, c)));
   // Góc khuyết ở đây chéo dốc nên lưỡi giấy ở nếp phải vát nhiều hơn mặc định, không thì lòi qua mép khuyết khi hai tấm lệch nhau.
-  const vat = (h) => h.replaceAll("V13.4L15.", "V12.5L15.");
+  const vat = (h) => h.replaceAll("V13.8L15.", "V12.4L15.");
   // Hình gốc Fill nằm thấp hơn ba bản kia 0,6667.
   return { ...ve, "outline-duo": vat(ve["outline-duo"]), "fill-duo": vat(ve["fill-duo"]), fill: `<g data-lop="" transform="translate(0 .6667)">${vat(ve.fill)}</g>` };
 };
 // Fill nằm thấp hơn 0,6667 nên đường chân chữ để ở 22; đuôi bút chạm mép phải nên lúc động giữ lùi vào 0,16.
-const DUR = 920, B = viet({ T0: 170, T1: 530, x: 13.7, rong: 4.6, day: 22, cao: 0.95, goc: [4, 36], nhac: [[2, "L", -0.16, -0.16, 0], [110, "O", -0.8, -1.5, 3]], thu: [525, 600], ve: [[600, "L", 3.63, -0.33, -32], [755, "G", -0.42, -0.25, 2], [870, "G", -0.16, -0.16, 0], [918, "L", -0.16, -0.16, 0], [919, "L", 0, 0, 0]] });
+const DUR = 920, B = viet({ T0: 170, T1: 530, x: 12.6, rong: 6.4, day: 22, cao: 1, goc: [2, 38], nhac: [[2, "L", -0.16, -0.16, 0], [110, "O", -0.8, -1.5, 3]], thu: [540, 612], ve: [[612, "L", 4.33, -0.33, -36], [755, "G", -0.42, -0.25, 2], [870, "G", -0.16, -0.16, 0], [918, "L", -0.16, -0.16, 0], [919, "L", 0, 0, 0]] });
 export default {
   y: "Bút nhấc lên rồi viết một gợn nét ở góc bản đồ, tờ giấy chạy lùi hai nấc dưới ngòi bút như trên máy chữ, viết xong bút nhấc về và tờ giấy trượt trở lại chỗ cũ",
   spec: spec(DUR, {
-    ...giay(DUR, { cham: 20, keo: [-1.02, 0], tre: 8, phai: PHAI, day: DAY, cho: 1.2, nhip: [[120, "O", -0.6], [170, "L", -0.6], [270, "O", 0.2], [340, "L", 0.2], [440, "O", 1], [580, "L", 1], [735, "G", -0.12], [845, "G", 0]], rut: { phai: "0L 0, 130O 1.2, 400G 2.7, 600L 2.7, 760G 0", day: "0L 0, 90O .8, 200L .8, 300G 0" } }),
+    ...giay(DUR, { cham: 20, keo: [-1.02, 0], tre: 8, phai: PHAI, day: DAY, cho: 1.2, nhip: [[120, "O", -0.6], [170, "L", -0.6], [270, "O", 0.2], [340, "L", 0.2], [440, "O", 1], [580, "L", 1], [735, "G", -0.12], [845, "G", 0]], rut: { phai: "0L 0, 130O 1.2, 400G 2.7, 600L 2.7, 760G 0", day: "0L 0, 100O 1.7, 215L 1.7, 340G 0" } }),
     but: B.but, muc: B.muc,
   }, { tron: true }),
   ve: veBut(B.net),

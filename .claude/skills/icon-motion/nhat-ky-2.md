@@ -120,3 +120,6 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Hai chấm trên một gạch trong vật bẹp đọc thành mặt người: đừng nháy chấm lúc bẹp, dời sang lúc bật lên và để gạch ngắn (`window-minus`).
 - Cửa sổ nở, co: dời góc trong nét vẽ thay vì scale cả khung, nét giữ đúng 2,0 (`veCua`).
 - Dải đánh dấu trong bìa đang hé: giảm xiên của dải để khe tới mép bìa từ 0,8 trở lên (`notebook-bookmark`).
+- Lấy đà không được nổi hơn động tác chính: so góc và độ dạt của hai nhịp bằng số, lấy đà khoảng một nửa đến hai phần ba (`edit-square-plus`).
+- Dấu cộng phóng trên 1,35 thì nét dày gần gấp rưỡi cạnh bên cạnh: muốn nổi thì xoay hoặc dạt, đừng phóng thêm (`edit-square-plus`).
+- Dây liền có đuôi quất: đuôi lệch vòng quá khoảng 15 độ là hiện gờ ở chỗ nối (`lasso-sparkle`).

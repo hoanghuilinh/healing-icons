@@ -13,14 +13,13 @@ const L = 10.353, TONG = L + daiDu([12, 2.3137]), DU2 = "L14 -3L12 -3", LR = 13.
 export const tachNgoi = (dur, { muc, tach, lo, het, root, de }) => {
   const op = yenDong(dur), am = tach.split(",").map((m) => { const [a, b] = m.trim().split(" "); return `${a} ${-b}`; }).join(", "), nhan = (f) => muc.split(",").map((m) => { const [a, b] = m.trim().split(" "); return `${a} ${f(+b).toFixed(4)}`; }).join(", ");
   const dk = nhan((v) => (1 - (L * (1 - v)) / TONG) / 1.01), k0 = ((1 - L / TONG) / 1.01).toFixed(4), dr = nhan((v) => (1 - (LR - (LR - 0.3) * Math.min(1, v ? v * 0.86 + 0.14 : 0)) / TR) / 1.01);
-  const roi = `0L 0, ${het}L 0, ${het + 1}L 1, ${dur - 3}L 1, ${dur - 2}L 0`;
   return {
     root: { o: "12 21.6667", ...root }, yen: { o: "12 12", op: op.yen }, de: { o: "12 21.6667", ...de }, lo: { o: "12 12.6667", s: lo },
     t: { o: "7.968 19.6667", r: am, op: op.dong }, p: { o: "16.0333 19.6667", r: tach, op: op.dong },
     kt: { o: "12 12", up: "t", d: `0L ${k0}, ${dk}` }, kp: { o: "12 12", up: "p", d: `0L ${k0}, ${dk}` }, ranh: { o: "12 12", d: `0L ${((1 - LR / TR) / 1.01).toFixed(4)}, ${dr}` }, lien: { o: "12 12", op: `0L 0, 1L 1, ${het}L 1, ${het + 1}L 0` }, va: { o: "12 12", op: op.dong },
   };
 };
-const VA = "M10.2 13.4H13.8L16 19.8H8Z";
+const VA = "M10.1 13.2H13.9L15.6 14.8L16.8 20.5H7.2L8.4 14.8Z";
 const khe = net("yen", KHE) + net("kt", KHE + DU, 1, AN) + net("kp", KHE + DU, 1, AN);
 // Bản đặc: khe là khoảng trống. Lúc mực rút về lỗ, cả ngòi là một khối liền (lien) và khe là một rãnh khoét ngắn dần; mực ra tới đầu ngòi thì đổi sang hai cánh rời.
 const RANH = "M12 12.6667V-.5";
@@ -32,11 +31,11 @@ export default {
   y: "Ngòi lún xuống đế, mực trong khe rút về tụ to ở lỗ, rồi ngòi ấn vọt lên, mực chạy ngược ra đầu ngòi tách hai cánh choãi rộng, rồi hai cánh sập khép bóp lỗ xẹp lại vì đã nhả mực",
   spec: spec(DUR, tachNgoi(DUR, {
     muc: "170S .92, 205L .92, 285G 0", het: 279, tach: "279L 0, 390O 9, 445L 9, 560F 0", lo: "170S 1.32, 205L 1.32, 385G 1.12, 445L 1.12, 570F .82, 690O 1.1, 800G 1",
-    root: { ty: "170S .9, 205L .9, 370O -.95, 440L -.9, 560F .6, 700G -.15, 840G 0" }, de: { ty: "205L 0, 370O .7, 440L .7, 560F 0", sx: "170S 1.03, 205L 1.03, 370O .94, 440L .94, 560F 1.05, 700G 1" },
+    root: { ty: "170S .9, 205L .9, 370O -.6, 440L -.55, 560F .6, 700G -.15, 840G 0" }, de: { ty: "205L 0, 370O .5, 440L .5, 560F 0", sx: "170S 1.03, 205L 1.03, 370O .94, 440L .94, 560F 1.05, 700G 1" },
   }), { tron: true }),
   ve: {
     outline: net("yen", KHE, 2) + net("kt", KHE + DU, 2, AN) + net("kp", KHE + DU, 2, AN) + net("yen", VIEN) + net("t", CT, 1, AN) + net("p", CP, 1, AN) + net("de", DE) + mang("lo", LO, 2),
-    "outline-duo": mo(0.3, mang("yen", VIEN, 2) + mang("va", "M10.4 12.7H13.6L15.6 19.6667H8.4Z", 2, AN) + mang("t", CT + "H12.15V19.6667Z", 2, AN) + mang("p", CP + "H11.85V19.6667Z", 2, AN)) + khe + net("yen", VIEN) + net("t", CT, 1, AN) + net("p", CP, 1, AN) + net("de", DE) + mang("lo", LO),
+    "outline-duo": mo(0.3, mang("yen", VIEN, 2) + mang("va", "M10.4 12.7H13.6L15.4 14.8L15.8 19.6667H8.2L8.6 14.8Z", 2, AN) + mang("t", CT + "H12.15V19.6667Z", 2, AN) + mang("p", CP + "H11.85V19.6667Z", 2, AN)) + khe + net("yen", VIEN) + net("t", CT, 1, AN) + net("p", CP, 1, AN) + net("de", DE) + mang("lo", LO),
     fill: dac(KHOI, LF, FT, FP, 1) + mang("de", DEF, 2),
     "fill-duo": mo(0.4, dac(KHOID, LD, DT, DP, 2)) + mang("de", DED),
   },

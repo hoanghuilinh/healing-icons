@@ -39,7 +39,7 @@ const DUR = 920;
 export default {
   y: "Dây thép tuột ra còn cái móc trong, rồi chạy ra lại từ trong ra ngoài: vòng trên còn choãi thì bẻ ập vào, vòng ngoài choãi rộng hơn bẻ ập theo, cả chiếc kẹp nẩy lên vì sức bật rồi yên",
   spec: spec(DUR, beDay(DUR, {
-    day: "190S -.9, 205L -.9, 480S 0", choai: ["190S 10, 270L 10, 385F -3, 520G 0", "190S 16, 430L 16, 550F -5, 680G 1.5, 800G 0"],
+    day: "190S -.9, 205L -.9, 480S 0", choai: ["190S 10, 270L 10, 385F -3, 520G 0", "190S 16, 430L 16, 550F -3, 680G 1, 800G 0"],
     root: { r: "190S -7, 430G -4, 550F 8, 700G -2, 860G 0", tx: "190S -.4, 550F -.5, 700G 0", ty: "190S .5, 440G .3, 560F -.6, 710G .2, 860G 0" },
   }), { tron: true }),
   ve: { outline: day(), "outline-duo": day(), fill: day(1, mang("yen", KHOI)), "fill-duo": mo(0.4, day(2, mang("yen", KHOI, 2))) },

@@ -96,8 +96,8 @@
 | `user-crown` | vương miện sụp lệch che một bên mặt rồi được hất lại; tự do: nảy lên, rơi đội lệch |
 | `user-designer` | mũ xoay một vòng quanh đầu, vành quét tới đâu đốm loé tới đó |
 | `user-developer` | gõ hai nhịp, kính tụt hai nấc rồi được đẩy lên, hai ngoặc bung |
-| `user-arrow-left` | mũi tên lùi lấy đà rồi húc vào vai, người ngả |
-| `user-arrow-right` | người ngả lấy đà, mũi tên phóng ra kéo người chồm theo |
-| `user-bubble-check` | bong bóng bật ra, dấu tích vẽ, vai giãn nhẹ nhõm |
-| `user-cap` | đầu bị ấn, mũ hất ngửa ra sau hở trán, rồi chụp lại |
+| `user-arrow-left` | mũi tên nén như lò xo rồi lao sang trái húc vào vai, người trượt lùi, bật về đẩy tên ra |
+| `user-arrow-right` | người ngả kéo tên về lấy đà rồi quăng tới phóng tên sang phải, thân tên giãn dài |
+| `user-bubble-check` | nét tích quất ra làm bong bóng nảy ngửa quanh mũi đuôi, người cúi rướn lên nhìn |
+| `user-cap` | vành mũ sụp xuống mắt, hất ngược lên quanh gáy như ngả mũ chào, rồi chụp về |
 | `user-change` | hai người đi nửa vòng quanh nhau, hai mũi tên xoay theo |

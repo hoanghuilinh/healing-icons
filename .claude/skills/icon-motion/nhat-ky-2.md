@@ -108,3 +108,59 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Hai mảng Fill Duo khác độ mờ kề nhau cùng động (bảng chữ A): kéo mảng sau chui dưới mảng trước rồi khoét theo mảng trước, hết khe hình nêm (`signboard-check`).
 - Gốc xe tải: `truck-check.mjs` (`xeTai`, `nhunXe`, mặc định lún 1,45). Gốc trụ: `database-check.mjs` (`tru`, `songTru`, `batTang`).
 - Khoá lúc mở: đầu càng trái phải cách thân khoá từ 0,6. Xoay 31 độ thì gần như chạm (khe 3 x sin góc - 1,5); dùng 38 đến 39 độ và nhấc càng 0,3 đến 0,45, hạ thân khoá cùng lượng để giữ khe với vật. Đáy chạm mép 18 thì xoay 45 đến 50 độ, không nhấc (`msg-lock`, `box-lock`).
+
+**Đợt 7 (31/12/2026, số theo khung 24, mỗi icon hai bản)**
+- Họ cùng thân: dấu khác nhau chưa đủ. Ở bản tự do thân là phần động lớn nhất, nên cùng một sóng thì mọi icon trông như một. Giao ý phản ứng của thân riêng cho từng icon ngay từ đầu (`database-*`: check sóng dâng, cloud dạt ngang, key nấc từng tầng rồi sập, lock bung rồi sập).
+- Mây xiên `k` 8 đến 9 cộng bóp ngang là thành cục tròn như quả táo: giữ `k` từ 3 trở xuống, `sx` từ 1 trở lên (`database-cloud`).
+- Các tầng nhấc lần lượt: đo cả khe giữa các tầng, tầng dưới lên trước dễ đâm vào tầng trên (khe 0,48 lúc 400 ms ở `database-key`). Nhấc tầng dưới ít, tầng trên nhiều.
+- Hai mảng của một vật dạt ngang lệch nhau trên 20 ms thì thành vật trông xiên: 5 đến 7 ms là đủ mềm.
+- Bản tô: đừng để lỗ đi theo dấu và lỗ giữ chỗ cũ chồng nhau (gai, mép răng sò, mảng trống khi dấu đi xa). Vẽ mảng đủ rồi để một lỗ của dấu tự cắt, hoặc kéo dài lỗ dưới dấu (`design-file-download`, `database-search`, `database-pen`).
+- Kính lúp: cán lệch dáng nghỉ không quá 15 độ, đứng thẳng là đọc ra ghim bản đồ (`database-search`).
+- Mắt xích lúc dồn: khe hai nửa từ 0,8 trở lên, đo từ 60 ms đầu; hẹp hơn thì một màu thành cục ở 24 px (`window-link`).
+- Hai chấm trên một gạch trong vật bẹp đọc thành mặt người: đừng nháy chấm lúc bẹp, dời sang lúc bật lên và để gạch ngắn (`window-minus`).
+- Cửa sổ nở, co: dời góc trong nét vẽ thay vì scale cả khung, nét giữ đúng 2,0 (`veCua`).
+- Dải đánh dấu trong bìa đang hé: giảm xiên của dải để khe tới mép bìa từ 0,8 trở lên (`notebook-bookmark`).
+- Lấy đà không được nổi hơn động tác chính: so góc và độ dạt của hai nhịp bằng số, lấy đà khoảng một nửa đến hai phần ba (`edit-square-plus`).
+- Dấu cộng phóng trên 1,35 thì nét dày gần gấp rưỡi cạnh bên cạnh: muốn nổi thì xoay hoặc dạt, đừng phóng thêm (`edit-square-plus`).
+- Dây liền có đuôi quất: đuôi lệch vòng quá khoảng 15 độ là hiện gờ ở chỗ nối (`lasso-sparkle`).
+- Khói, sợi mảnh vẽ lại từ sau vạch: chỉ cho hiện khi đã ló hơn 1 đơn vị, không thì thành cục u trên vạch (`smoking-ban`).
+- Khe khoét quanh đầu bút mà chỉ ăn một góc vật bên dưới thì thành vết gặm: cho vật dưới trượt theo để khe không leo tới góc, hoặc bỏ khe (`ruler-pen` Fill Duo).
+- Đo khe Fill Duo phải bỏ cả độ mờ của nhóm cha, không thì công cụ trả số rác 1976.
+- Vạch rút lên lấy đà làm lộ đầu nhọn của mảng bị cắt: rút dưới 1 đơn vị, hoặc thêm mặt nạ cắt phẳng khuất dưới vạch lúc nghỉ (`dog-slash`).
+- Chi tiết chạm vạch: xem cả thân nghiêng và dạt trước khi hạ góc của riêng chi tiết đó (`bug-slash`).
+- Đuôi, vòi cụp quá khoảng 40 độ thì còn mẩu cụt (`dog-slash`).
+- **Luật 31/12/2026 (Linh chốt, phiên A báo): bản tự do ra ngoài tối đa 4,0 đơn vị mỗi phía, nhắm 3,5.** Đã hạ: `database-search` 5,7 còn 3,8, `database-pen` 4,3 còn 3,8, `window-link` 4,7 còn 3,7, `balloon-heart` 4,3 còn 3,4, `dog-slash` 5,0 còn 3,8.
+- Lỗ khoét trong bản tô trượt theo phối cảnh: giãn quá khoảng 1,3 lần là đổi hẳn hình (viên ngọc thành cái hộp), dù nét ở bản viền trượt nhiều hơn vẫn ổn (`gem-sparkle`).
+- Các bậc cao thấp cùng lún: giữ chênh lệch từ 1 đơn vị trở lên ở mọi lúc, không thì nhập khối (`ranking-star`).
+- Tia lửa cháy theo ngòi: cho đi trước đầu ngòi khoảng 1,3 đơn vị, nằm ngay trên đầu ngòi là dính cục ở một màu (`bomb-sparkle`).
+- Hai vật vốn chồng nhau: hoặc luôn chồng, hoặc tách hẳn từ 1 đơn vị; lưng chừng là khe sợi tóc nhấp nháy (`image-depth-sparkle`).
+- Giấy cắm trong khay mà nghiêng quá 8 độ thì chân giấy thò khỏi mép khay: dời ngang bù và thu ngang nhẹ (`archive-content-2`).
+- Bản tô: hai khe trắng (quanh kẹp và quanh mũi tên) đừng để chạm nhau, phần giữa thành mảnh rời. Bỏ hẳn khe quanh kẹp, chỉ để lòng kẹp lắc là đủ đọc (`clipboard-arrow-in`).
+- Dòng chữ rút lấy đà: rút êm và tối đa khoảng 0,65; rút 0,85 trong 50 ms đọc ra là bị xoá (`clipboard-content`).
+- Vách khay xoè quá 13 độ đọc ra cái xô; 9 đến 13 là đủ thấy nhường đường (`archive-export`).
+- Mũi tên tròn quay: cung chỉ ngắn lúc lấy đà, dài lại ngay khi bắt đầu quay, không thì đọc ra mũi tên cong (`archive-sync`).
+- Khe trắng ở bản tô khi hai mảng đen rời nhau: mở và tắt gọn trong một khung hình, chừa góc còn dính, tránh sợi tóc chớp (`box-archive`).
+- Nét của vật nằm sau vật khác chỉ được dài ra đúng lúc vật che chạm xuống, trong một khung hình; dài sớm thì thành cục mọc ngoài mép (`copy-delete`).
+- Mũi tên màu chạy sâu vào hình tô: chừa đuôi ngoài hình ít nhất khoảng 1,5 đơn vị, không thì mũi tên như cụt đuôi (`file-arrow-in`).
+- Màn hình nhảy hoặc nén trên chân đế: kiểm khe đáy màn tới đế, giữ từ 0,7 (`desktop-arrow-up`).
+- Vật chính lặn khuất hẳn rồi mọc lại: khuất tối đa khoảng 90 đến 120 ms, lặn nhanh dần để không còn mảnh vụn (`file-image`).
+- Nét mực thu lại sau khi viết: thu trong khoảng 50 ms rồi tắt hẳn khi còn dưới khoảng 3,4 đơn vị, không thì thành dấu tích rồi thành cục (`file-feather`).
+- Cờ nốt nhạc phất hai khúc: khúc ngoài lệch tối đa khoảng 7 độ, trễ khoảng 12 ms; hơn thì gãy khuỷu (`file-music`).
+- Hai tờ dỗ cho bằng đáy: phải có ít nhất khoảng 60 đến 90 ms hai đáy đứng ngang nhau trên mặt bàn; nẩy ngay thì đọc ra nhún so le (`files-2`).
+- Tờ sau có viền hở theo tờ trước: khi hai tờ tách hẳn thì khép thành tờ kín, đừng để viền rút còn cái móc (`files-2`).
+- khe.cjs in -0,06 ở mốc cuối là báo giả với icon có nét ẩn lúc nghỉ: bỏ mốc cuối.
+- Con trỏ bấm: con trỏ co ít (0,92), giấy co ít hơn nữa (0,88); cả hai cùng co hơn 0,85 thì đọc ra cả icon co lại (`file-pointer`).
+- Nhánh cây rụt lấy đà: rụt ngắn, chừa khúc cong, vật ở đầu nhánh dời theo; rụt hết thì không còn ra cây (`file-tree`).
+- Ô nhỏ (răng khoá) bị vật khác che dần: còn dưới 0,5 đơn vị thì ẩn hẳn, tránh sợi mảnh chớp (`file-zip`).
+- Mắt nhắm: giữ dày từ khoảng 0,9 đơn vị (sy .47), mỏng hơn thì mất ở 16 px (`finder`).
+- Nét bật tắt lấy mẫu mỗi 17 ms bị nội suy độ mờ: viết `op` riêng bật tắt trong 1 ms khi nét đã co hết (`folder-3`).
+- Nét cong ghép nhiều khúc gối nhau đậm hơn nét gốc: cho khúc cụt đầu, gối khoảng 0,1 (`finder`).
+- Mặt trước bìa hạ quá bản lề (lật hẳn) thì thành laptop: dừng ở khoảng 16,2, muốn mạnh hơn thì cho cả bìa bật khỏi bàn (`folder-4`).
+- Nắp tab mở quá 32 độ trông như cây bút cắm trên hộp (`folder-5`).
+- Đổi mực giữa hai vật bằng cách thu vào giữa rồi loang ra thì thành cái lỗ, đọc ra lỗi: đổi gọn trong 1 ms hoặc quét khoảng 50 ms (`folder-replace`).
+- Kiểu ảnh GIF: mỗi dáng giữ trọn 80 ms, đổi dáng trong 1 ms, chữ nhảy lần lượt thì đọc ra khung hình chứ không ra giật lỗi (`gif`).
+- Vật rơi vào hộp: hộp và vật cùng nhảy thì đọc ra hộp nhảy; hộp phải xuống trước vật thấy rõ, khe vẫn giữ dưới 4 (`inbox-arrow-down`).
+- Đóng dấu: dấu phải to nhất lúc nhấc, bẹp lúc chạm, giấy khựng cùng lúc; to nhất sau cú đóng thì chỉ thấy giấy lắc (`license`).
+- Mốc bật tắt `op` đặt đúng lưới 60 khung mỗi giây, không thì nét mờ một khung; hai bộ nét thay nhau giữa lượt phải lấy mẫu cùng lưới, không thì hình đôi (`arrow-dashed-rotate-anticlockwise`).
+- Xung chạy dọc mũi tên: đừng ngắt thân, icon trông như gãy đôi; kể bằng góc võng và nhánh quất (`arrow-corner-up-right`).
+- Hai mũi cụp vào nhau: khe từ 1,5 trở lên, dưới mức đó ở 16 px hai ngạnh dính thành tam giác (`arrow-corner-*`).

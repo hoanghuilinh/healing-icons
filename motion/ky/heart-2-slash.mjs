@@ -18,10 +18,10 @@ export const chemTim = (dur, { a, b, phong: [px, py], ha, giat, dai = 130, giu =
   return { tren: { o: bl, ...nen, r: van(giat) }, duoi: { o: bl, ...nen, r: van(-ha) }, hat: { o: bl, r: van(giat) }, vach: { ...V.vach, up: "hat", ...xa }, khe: { ...V.khe(bl, "duoi"), ...xa }, n1: noi(14, 14.6, 36), n2: noi(6.4, 7.6, 55) };
 };
 const vien = net("tren", TREN) + net("duoi", DUOI) + NOI.map(([p, d]) => net(p, d, 1, AN)).join("");
-const DUR = 880;
+const DUR = 830;
 export default {
   y: "Vạch rút về góc cho quả tim liền lại, tim co thắt lại, vừa nở bung ra thì vạch chém phập xuống, nửa mang mũi tim há bật ra như vết rách quanh múi phải, nửa trên giật ngược lên, rồi hai nửa khép vào nhau",
-  spec: spec(DUR, chemTim(DUR, { a: 315, b: 410, phong: ["120L 0, 245O -.09, 285L -.09, 380F .02, 520O 0", "120L 0, 245O -.13, 285L -.13, 380F .03, 520O 0"], ha: 8.5, giat: 2.5 }), { tron: true }),
+  spec: spec(DUR, chemTim(DUR, { a: 255, b: 350, phong: ["120L 0, 230O -.09, 322F .02, 460O 0", "120L 0, 230O -.13, 322F .03, 460O 0"], ha: 8.5, giat: 2.5 }), { tron: true }),
   ve: {
     outline: vien + net("vach", VACHT, 2),
     "outline-duo": mo(0.3, nuaTren(TIM2.nen, 2), nuaDuoi(TIM2.nen, 2)) + vien + net("vach", VACHT),

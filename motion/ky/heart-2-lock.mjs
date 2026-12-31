@@ -46,20 +46,20 @@ export const dangCua = (bp, ten, dur) => {
   f.co = (t) => nhan(/^s2?$/, t) * (cha?.co(t) ?? 1);
   return f;
 };
-/** Tim và hai đầu nét viền đi theo dấu. dau: các nét của dấu dùng để đo khe; nghi: hai đầu nét viền lúc nghỉ; khe: khoảng cách từ đường giữa nét viền tới đường giữa nét dấu (tới mép dấu nếu dấu là mảng), dấu thu nhỏ hay phóng to bằng track s thì khe đổi theo đúng như khoảng hở trong mặt nạ. */
-export const timTheo = (dur, HINH, { tim, bp, dau, nghi, khe = 4 }) => {
+/** Tim và hai đầu nét viền đi theo dấu. chan: [nửa phải, nửa trái] dài nhất bao nhiêu (để đầu nét không vòng qua mũi tim thành cục tròn). dau: các nét của dấu dùng để đo khe; nghi: hai đầu nét viền lúc nghỉ; khe: khoảng cách từ đường giữa nét viền tới đường giữa nét dấu (tới mép dấu nếu dấu là mảng), dấu thu nhỏ hay phóng to bằng track s thì khe đổi theo đúng như khoảng hở trong mặt nạ. */
+export const timTheo = (dur, HINH, { tim, bp, dau, nghi, khe = 4, chan = [] }) => {
   const T = { ...bp, tim: { o: HINH.mui, ...tim } }, dt = dangCua(T, "tim", dur), D = dau.map(([p, d]) => { const P = rai(d, 0.2), f = dangCua(T, p, dur); return (t) => { if (!f.hien(t)) return []; const g = f(t), L = P.at(-1)[2] * (1 - f.d(t) * 1.01); const c = 1 + (khe - 1) * f.co(t); return P.filter((q) => q[2] <= L + 1e-6).map((q) => [...g(q), c]); }; });
   const op = `0L 0, 1L 1, ${dur - 3}L 1, ${dur - 2}L 0`;
-  const canh = (d, [x, y]) => {
+  const canh = (d, [x, y], toida = Infinity) => {
     const P = rai(d), L = P.at(-1)[2], s0 = P.reduce((m, q) => (Math.hypot(q[0] - x, q[1] - y) < Math.hypot(m[0] - x, m[1] - y) ? q : m))[2];
     // Đầu nét dừng ở điểm đầu tiên cách dấu dưới khe.
     const toi = (t) => { const g = dt(t), Q = D.flatMap((f) => f(t)); let truoc = 9, s = 0; for (const p of P) { const [X, Y] = g(p); let m = 99; for (const q of Q) { const h = Math.hypot(q[0] - X, q[1] - Y) - q[2]; if (h < m) m = h; } if (m < 0) return p[2] - (p[2] - s) * (m / (m - truoc)); truoc = m; s = p[2]; } return L; };
-    const bu = s0 - toi(0), dai = (t) => Math.min(L, Math.max(0.5, toi(t) + bu));
+    const bu = s0 - toi(0), dai = (t) => Math.min(L, toida, Math.max(0.5, toi(t) + bu));
     // Outline Duo: quãng viền đang ẩn khoét luôn mép mảng nhạt nằm trên nó (vào dần trong 90 ms đầu, ra dần trong 110 ms cuối), để mảng nhạt không thò quá đầu nét.
     const vao = (t) => 7 * Math.max(0, 1 - t / 90, 1 - (dur - t) / 110);
     return [{ ...khung(dur, HINH.mui, "tim", (t) => ({ d: (1 - dai(t) / L) / 1.01 })), op }, { ...khung(dur, HINH.mui, "tim", (t) => { const con = L - dai(t) - 1.1 - vao(t); return { d: con <= 0 ? 1 : (1 - con / L) / 1.01 }; }), op }];
   };
-  const [vienP, anP] = canh(HINH.phai, nghi[0]), [vienT, anT] = canh(HINH.trai, nghi[1]);
+  const [vienP, anP] = canh(HINH.phai, nghi[0], chan[0]), [vienT, anT] = canh(HINH.trai, nghi[1], chan[1]);
   return { ...T, vienP, anP, vienT, anT, yen: { o: HINH.mui, up: "tim", op: `0L 1, 1L 0, ${dur - 3}L 0, ${dur - 2}L 1` } };
 };
 /** Bốn style. yen: nét viền gốc lúc nghỉ; ho(style): các mảng đen quanh dấu; dau(màu, style): dấu. */
@@ -86,8 +86,9 @@ export const veKhoa = (c, s) => (/fill/.test(s) ? net("cangt", CANGT, c) + mang(
 
 // ---- heart-2-lock ----
 const YEN = "M21.4219 10.3249C21.7108 9.4229 21.755 8.4222 21.4882 7.4078C21.2469 6.4905 20.7215 5.6477 20.0082 5.0214C17.3349 2.6773 13.4309 3.6214 11.9989 6.5706C11.7709 6.0999 11.4709 5.6679 11.1109 5.2881C9.1749 3.2506 5.9549 3.1666 3.9176 5.1025C1.8803 7.0374 1.7963 10.2584 3.7323 12.2958L9.667 18.4621";
+const CHAN = rai("M11.9987 6.5707C11.7707 6.1 11.4707 5.6667 11.1107 5.288C9.176 3.2507 5.9547 3.1667 3.9173 5.1027C1.88 7.0373 1.796 10.2587 3.732 12.296L10.75 19.588").at(-1)[2];
 /** Bộ phận của cả icon, bản trong khung và bản tự do dùng chung. */
-export const khoaTim = (dur, tim, khoa, cang) => timTheo(dur, TIM2, { tim, bp: boKhoa(khoa, cang), dau: DAU_KHOA, nghi: [[21.4219, 10.3249], [9.667, 18.4621]] });
+export const khoaTim = (dur, tim, khoa, cang) => timTheo(dur, TIM2, { tim, bp: boKhoa(khoa, cang), dau: DAU_KHOA, nghi: [[21.4219, 10.3249], [9.667, 18.4621]], chan: [undefined, CHAN] });
 const DUR = 940, T = 545;
 export default {
   y: "Khoá nhún xuống siết quả tim, càng bật mở thì tim được thả bung ra đập thình thịch hai nhịp, khoá sập lại bóp nghẹt tim đang giữa nhịp, kéo nó ngả về phía khoá, rồi tim nở về cỡ cũ",

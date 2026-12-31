@@ -11,7 +11,7 @@ export default {
   y: "Dấu cộng vặn ngược lấy đà, xoay bật một phần tư vòng hích vòng tròn lăn lùi lên góc trái, nét tích nảy theo trễ một nhịp rồi tất cả lăn về",
   spec: spec(860, {
     cong: { o: "19.6667 19", deu: 90, r: "140O -24, 170G -24, 390S 95, 440G 97, 550G 88.5, 690G 90", s: "140O .86, 170G .86, 290S 1.18, 370G 1.04, 440G 1.04, 570G .97, 710G 1", tx: "140O -.1333, 170G -.1333, 270G -.7333, 440G -.6667, 570G -.2667, 710G -.1333, 854L -.1333, 859L 0", ty: "140O .4, 170G .4, 270G -.1333, 390G -.6667, 440G -.6667, 570G .1333, 710G 0" },
-    vong: { o: "12 12", tx: "216G 0, 388O -1.2267, 440G -1.2267, 600G .1333, 740G 0", ty: "216G 0, 388O -1.2267, 440G -1.2267, 600G .1333, 740G 0" },
+    vong: { o: "12 12", tx: "216G 0, 388O -1.0, 440G -1.0, 600G .1333, 740G 0", ty: "216G 0, 388O -1.0, 440G -1.0, 600G .1333, 740G 0" },
     // Vòng tròn lăn thì chỉ nét tích cho thấy, nên nét tích xoay quanh tâm vòng, trễ hơn vòng một nhịp.
     tich: { o: "12 12", up: "vong", r: "250G 0, 430O -15, 470G -15, 640G 2.5, 780G 0" },
   }, { tron: true }),

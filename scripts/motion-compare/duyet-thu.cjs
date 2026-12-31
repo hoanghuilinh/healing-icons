@@ -17,12 +17,14 @@ s.listen(0, async () => {
     const noi = () => p.evaluate(() => [document.documentElement.scrollWidth, document.querySelector("#dem").textContent, document.querySelectorAll(".the").length, document.querySelector("#loi").hidden].join(" | "));
     console.log(w, t, await noi(), tai.join());
     if (await p.evaluate(() => !window.kho)) { await c.close(); continue; }
-    await p.click('label:has(#kq-map-check-sua)'); await p.fill("#ghi-map-check", "Bản tự do nhanh quá"); await p.waitForTimeout(1100);
-    await p.click('label:has(#kq-map-clock-dat)'); await p.click('label:has(#st-3)'); await p.waitForTimeout(500);
+    const [m, n] = JSON.parse(fs.readFileSync(D + "/muc.json", "utf8"))[0].icons;
+    await p.click(`label:has(#kq-${m}-sua)`); await p.fill(`#ghi-${m}`, "Bản tự do nhanh quá"); await p.waitForTimeout(1100);
+    await p.click(`label:has(#kq-${n}-dat)`); await p.click('label:has(#st-3)'); await p.waitForTimeout(500);
     console.log(await p.evaluate(() => JSON.stringify([...window.kho])), await noi());
-    await p.locator("#kq-map-check-sua").scrollIntoViewIfNeeded(); await p.screenshot({ path: `${A}/e${w}${t}.png` });
+    await p.locator(`#kq-${m}-sua`).scrollIntoViewIfNeeded(); await p.screenshot({ path: `${A}/e${w}${t}.png` });
     await p.click('label:has(#loc-2)'); await p.waitForTimeout(200); console.log("sửa:", await noi());
     await p.click('label:has(#loc-0)'); await p.fill("#tim", "bell"); await p.waitForTimeout(900); console.log("tìm bell:", await noi(), await p.evaluate(() => document.querySelector("#kq-bell-dat")?.checked));
+    await p.click("label:has(#that)"); await p.waitForTimeout(300); console.log("thử trong nút:", await noi(), await p.evaluate(() => [...document.querySelectorAll(".the")][0].querySelectorAll(".that svg").length + " icon, nút cao " + document.querySelector(".that>span").offsetHeight)); await p.screenshot({ path: `${A}/f${w}${t}.png` }); await p.click("label:has(#that)");
     await p.fill("#tim", "zzzz"); await p.waitForTimeout(400); console.log("rỗng:", await p.evaluate(() => document.querySelector("#trong").hidden));
     await p.selectOption("#dot", "dau"); await p.waitForTimeout(700); console.log("35 đầu:", await noi(), tai.join()); await c.close();
   }

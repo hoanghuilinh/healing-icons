@@ -12,20 +12,23 @@ const NGUCF = "M11.9968 16.2455C12.3947 16.2936 12.7945 16.3334 13.2005 16.3334H
 const DOGD = "M5.6667 8A3.6667 3.6667 0 0 0 2 11.6667V21c0 .5521.4479 1 1 1h2c.5521 0 1-.4479 1-1v-3.8535l.7441-2.4799h.9447c1.6373 1.0912 3.5359 1.6667 5.5117 1.6667h1.4661v4.6667H18L19.8411 10.6667L23.2247 5.3587l-3.946-.9108-1.78-2.6693c-.2148-.3216-.5964-.4896-.9799-.4343a1 1 0 0 0-.8099.7019L13.9225 8Z";
 const TRUOCD = "m23.2247 5.3587-.2772-.0639-10.9507 10.9505c.3979.0481.7977.0879 1.2037.0879h1.4661v4.6667c0 .5521.4479 1 1 1h2c.5521 0 1-.4479 1-1v-3.5801l1.1745-6.7532h.306c1.7421 0 3.2539-1.2396 3.5957-2.9479l.2376-1.1895a.9997.9997 0 0 0-.7559-1.1705Z";
 const COD = "M19.5164 12.5335C16.8983 12.3086 14.5244 10.3316 13.9361 7.9544L13.9224 8H11.9001C12.4998 11.3457 15.5988 14.1524 19.168 14.5364Z", COT = "M15.234 13.0081C16.3851 13.8232 17.7333 14.3821 19.1681 14.5364L19.5164 12.5335C18.5041 12.4466 17.532 12.0931 16.6817 11.5606Z";
+// Bàn chân sau dưới đuôi vạch: cắt phẳng lúc vạch rút lên để không lòi gai (lúc nghỉ chỗ cắt nằm khuất dưới vạch), rồi trả lại khi con chó lùi ra khỏi vạch.
+const GAI = CHAN + '<path data-part="gai" fill="#000" d="M-1 20.7H4V26H-1Z"/>';
 const vien = () => khoet(CHAN, net("sau", LUNG) + net("sau", BUNG) + net("sau", "M14.3333 9C14.747 10.7965 16.2302 11.9837 18.6 12.6667"), "a") + net("sau", CHANS) + net("duoi", DUOI) + net("day", DAY) + khoet(NGUOC, net("truoc", CO), "b") + net("truoc", CHANT) + net("truoc", MOM);
 export default {
   y: "Con chó đang vẫy đuôi mừng thì vạch chém phập xuống, dây dắt giật ngược, cả thân thụp xuống rụt về phía sau, đuôi cụp lại rồi mới dám đứng lên",
   spec: spec(980, {
-    vach: { o: "12 12", ...doc("150L 0, 310G 1.55, 350L 1.55, 440F -.85, 485O -1.4, 690G .15, 820G 0") },
+    vach: { o: "12 12", ...doc("150L 0, 310G .8, 350L .8, 440F -.85, 485O -1.4, 690G .15, 820G 0") },
     sau: { o: "3 21.3333", ty: "428L 0, 550O 1, 600L 1, 770G -.15, 900G 0", sy: "428L 1, 550O .87, 600L .87, 770G 1.02, 900G 1", sx: "428L 1, 550O .89, 600L .89, 770G 1.01, 900G 1" },
     truoc: { o: "15.6667 21.3333", tx: "432L 0, 555O -.9, 605L -.9, 775G -.12, 960G 0", ty: "432L 0, 555O 1, 605L 1, 775G -.1, 905G 0", sy: "432L 1, 555O .95, 605L .95, 775G 1.01, 905G 1" },
-    duoi: { o: "5.3333 9", up: "sau", r: "80O 24, 165S -7, 250S 24, 335S -7, 425S 12, 590S -52, 640L -52, 800G 8, 930G 0", tx: "428L 0, 520O .9, 690L .9, 940G 0" },
+    duoi: { o: "5.3333 9", up: "sau", r: "80O 24, 165S -7, 250S 24, 335S -7, 425S 12, 590S -35, 640L -35, 800G 8, 930G 0", tx: "428L 0, 520O .9, 690L .9, 940G 0" },
+    gai: { o: "3 21.3333", up: "sau", ty: "434L 0, 450L 5, 850L 5, 890L 0" },
     day: { o: "7.6667 1.6667", r: "90O 5, 200S -5, 310S 4, 428S 0, 545O 24, 600L 24, 780G -6, 920G 0" },
   }, { tron: true }),
   ve: {
     outline: vien() + net("vach", VACH, 2),
     "outline-duo": mo(0.3, khoet(CHAN, mang("sau", NENS, 2), "n"), mang("truoc", NENT, 2)) + vien() + net("vach", VACH),
-    fill: net("day", DAY) + net("duoi", DUOI) + khoet(CHAN, mang("sau", THANF) + mang("sau", DAUF), "a") + mang("truoc", NGUCF) + mang("truoc", MOMF) + net("vach", VACH, 2),
-    "fill-duo": mo(0.4, net("duoi", DUOI, 2), khoet(CHAN, mang("sau", DOGD, 2), "n"), mang("truoc", TRUOCD, 2)) + net("day", DAY) + khoet(CHAN, mang("sau", COD), "a") + mang("truoc", COT) + net("vach", VACH),
+    fill: net("day", DAY) + net("duoi", DUOI) + khoet(GAI, mang("sau", THANF) + mang("sau", DAUF), "a") + mang("truoc", NGUCF) + mang("truoc", MOMF) + net("vach", VACH, 2),
+    "fill-duo": mo(0.4, net("duoi", DUOI, 2), khoet(GAI, mang("sau", DOGD, 2), "n"), mang("truoc", TRUOCD, 2)) + net("day", DAY) + khoet(CHAN, mang("sau", COD), "a") + mang("truoc", COT) + net("vach", VACH),
   },
 };

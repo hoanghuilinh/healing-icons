@@ -5,10 +5,10 @@ import { VACH, chemXich, dai } from "./link-2-slash.mjs";
 /** Hai nửa của một mảng: lấn qua đường chéo ,8 để không hở sọc lúc liền; khe hở 2 dưới vạch dài ngắn cùng vạch. */
 export const nuaTren = (d, c, id = "a", lo = "") => khoet(den("tren", "M65.13 -40L-40 65.13H65.13Z") + lo, mang("tren", d, c), id);
 export const nuaDuoi = (d, c, id = "b", lo = "") => khoet(den("duoi", "M62.87 -40L-40 62.87V-40Z") + dai("khe", -4, 3) + lo, mang("duoi", d, c), id);
-/** Vạch rút về góc rồi chém (a tới b). tren, duoi: chuyển động hai nửa; ngaDuoi: dãy mốc nửa dưới ngả ra sau nhát chém; noi: { tên: [hoành độ mũi vạch lúc đoạn nối bắt đầu mọc, lúc bắt đầu thu lại, bộ phận mang nó] } theo khung 18 như chemXich. */
+/** Vạch rút về góc rồi chém (a tới b). tren, duoi: chuyển động hai nửa; ngaDuoi: dãy mốc nửa dưới ngả ra sau nhát chém; noi: { tên: [hoành độ mũi vạch lúc đoạn nối bắt đầu mọc, lúc bắt đầu thu lại, bộ phận mang nó, và nếu cần: lúc mọc xong, lúc thu xong] } theo khung 18 như chemXich. */
 export const chemGhim = (dur, { a, b, tren, duoi, ngaDuoi, noi, hat = {}, xa = {} }) => {
   const V = chemXich(dur, 0.92, a, b), O = "12 22.6667";
-  const moc = ([tu, toi, up]) => { const u = V.len(tu), v = V.xuong(toi) - 6; return { o: O, up, d: `0L 1, ${u}L 1, ${u + 70}O 0, ${v}L 0, ${v + 26}L 1`, op: `0L 0, ${u}L 0, ${u + 1}L 1, ${v + 26}L 1, ${v + 27}L 0` }; };
+  const moc = ([tu, toi, up, tu2, toi2]) => { const u = V.len(tu), v = V.xuong(toi) - 6, u2 = tu2 ? V.len(tu2) : u + 70, v2 = toi2 ? V.xuong(toi2) : v + 26; return { o: O, up, d: `0L 1, ${u}L 1, ${u2}${tu2 ? "L" : "O"} 0, ${v}L 0, ${v2}L 1`, op: `0L 0, ${u}L 0, ${u + 1}L 1, ${v2}L 1, ${v2 + 1}L 0` }; };
   return { tren: { o: O, ...tren }, duoi: { o: O, ...duoi, r: [duoi?.r, ngaDuoi].filter(Boolean).join(", ") }, hat: { o: "12 12", ...hat }, vach: { ...V.vach, up: "hat", ...xa }, 
     // Khe hở đi đúng theo vạch cho tới lúc chém xong, sau đó mới nghiêng theo nửa dưới.
     khe: { ...V.khe(O), r: ngaDuoi, ...xa }, ...Object.fromEntries(Object.entries(noi).map(([k, v]) => [k, moc(v)])) };
@@ -28,12 +28,12 @@ const LO = "M12 13a2.6667 2.6667 0 1 0 0-5.3334a2.6667 2.6667 0 0 0 0 5.3334Z", 
 /** Bộ phận của pin-slash, dùng chung cho bản trong khung và bản tự do. nga: dãy mốc ghim ngả lúc vạch rút (cả hai nửa); truot: nửa trên trượt theo mặt cắt bao xa (mỗi trục); do_: nửa dưới ngả ra bao nhiêu độ. */
 export const chemPin = (dur, { a, b, nga, truot, do_, dai: D = 130, giu = 25, ve = 170, ...them }) => {
   const C = b - 12, k = (v) => `${C}L 0, ${C + D}S ${v}, ${C + D + giu}L ${v}, ${C + D + giu + ve}G ${-v * 0.09}, ${C + D + giu + ve + 105}G 0`;
-  return chemGhim(dur, { a, b, tren: { r: nga, tx: k(-truot), ty: k(truot) }, duoi: { r: nga }, ngaDuoi: `${C}L 0, ${C + D - 20}O ${do_}, ${C + D + giu}L ${do_}, ${C + D + giu + ve - 10}G ${-do_ * 0.2}, ${C + D + giu + ve + 100}G 0`, noi: { n1: [14.4, 14.9, "duoi"], n2: [7, 7.4, "duoi"], n3: [10.8, 11, "tren"] }, ...them });
+  return chemGhim(dur, { a, b, tren: { r: nga, tx: k(-truot), ty: k(truot) }, duoi: { r: nga }, ngaDuoi: `${C}L 0, ${C + D - 20}O ${do_}, ${C + D + giu}L ${do_}, ${C + D + giu + ve - 10}G ${-do_ * 0.2}, ${C + D + giu + ve + 100}G 0`, noi: { n1: [13.1, 13.2, "duoi", 14.5, 11.9], n2: [7, 7.4, "duoi"], n3: [10.8, 11, "tren"] }, ...them });
 };
 const net3 = net("tren", TREN) + net("duoi", DUOI) + NOI.map(([p, d]) => net(p, d, 1, AN)).join("");
 export default {
-  y: "Vạch rút về góc cho cây ghim liền lại và ngả ra đu một nhịp, vừa đứng thẳng thì vạch chém phập xuống, nửa trên trượt xéo theo mặt cắt như khúc cây bị đốn, chân ghim còn cắm đất bật ngả ra, rồi nửa trên được kéo về khớp lại",
-  spec: spec(920, chemPin(920, { a: 350, b: 440, nga: "80L 0, 200O -8, 285S 4, 352S 0", truot: 2.3, do_: 7 }), { tron: true }),
+  y: "Vạch rút về góc cho cây ghim liền lại và khẽ ngả ra, vừa đứng thẳng lại thì vạch chém phập xuống, nửa trên trượt xéo theo mặt cắt như khúc cây bị đốn, chân ghim còn cắm đất bật ngả ra, rồi nửa trên được kéo về khớp lại",
+  spec: spec(860, chemPin(860, { a: 285, b: 375, nga: "80L 0, 200O -6, 235L -6, 340S 0", truot: 2.3, do_: 7 }), { tron: true }),
   ve: {
     outline: vong(2) + net3 + net("vach", VACH, 2),
     "outline-duo": mo(0.3, nuaTren(GIOT, 2, "a", den("tren", LO)), nuaDuoi(GIOT, 2, "b", den("duoi", LO))) + vong(1) + net3 + net("vach", VACH),

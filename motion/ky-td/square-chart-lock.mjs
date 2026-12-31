@@ -1,7 +1,7 @@
 import { spec } from "./_td.mjs";
 import goc, { O, nhayRieng } from "../ky/square-chart-lock.mjs";
 import { bieuDo } from "../ky/square-chart-heart.mjs";
-const DUR = 1000, MO = 175, T = 540, S = T - MO;
+const DUR = 910, MO = 175, T = 540, S = T - MO;
 export default {
   y: "Khoá nhún rồi bật lên, càng mở toang, ba cột được thả nhảy lên xuống mỗi cột một kiểu và ô biểu đồ ngả rời ra, khoá rơi sập lại thì cả ba cột khựng về đúng số cũ, ô bị giật nẩy về phía khoá rồi yên",
   spec: spec(DUR, {

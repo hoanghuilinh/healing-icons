@@ -10,7 +10,7 @@ export default {
   y: "Dải đánh dấu cuộn rụt lên rồi thả tuột xuống dài hết cỡ, kéo cả ba cột tụt xuống bằng nhau và khung trĩu về phía dải, dải co bật lên thì ba cột mọc lại lần lượt từ trái sang phải",
   spec: spec(DUR, {
     ...bieuDo(DUR, {
-      ...O, cham: T, ...bang(1.6, { giu: 160, cach: 50 }), nghieng: 3, keo: [0, 0.6], nhipK: [[135, "O", 1], [165, "L", 1], [320, "G", -0.3], [440, "G", 0]],
+      ...O, cham: T, ...bang(1.2, { giu: 160, cach: 50 }), nghieng: 3, keo: [0, 0.6], nhipK: [[135, "O", 1], [165, "L", 1], [320, "G", -0.3], [440, "G", 0]],
       rut: { phai: "200L 0, 330S 1, 425O 2, 465L 2, 610G 0" },
     }),
     // Dải chạm mép trên và mép phải: lúc động giữ lùi vào 0,16.

@@ -84,12 +84,12 @@ await Promise.all(names.split(",").map(async (n) => {
   // deu: hình đều (sao 5 cánh) kết thúc ở một bước lặp, trùng hình gốc nhưng răng cưa mép khác đi: cho lệch tối đa 0,2 đơn vị ở mép.
   const nguong = (i: number) => (Object.values(K.spec.parts as Record<string, { deu?: string }>).some((x) => x.deu) && i > 1 ? 115 : 40);
   // Ngưỡng 21, 2,7 và 0,86 ở dưới là 12, 1,5 và 0,6 của khung 18 nhân theo diện tích điểm ảnh (54 thành 72, 40 thành 48).
-  // Bản tự do: được ra ngoài khung, nhưng không quá 6 đơn vị mỗi phía (Linh chốt 31/12/2026).
+  // Bản tự do: được ra ngoài khung, nhưng không quá 4 đơn vị mỗi phía (Linh chốt 31/12/2026).
   if (TD) STYLES.forEach((s, j) => {
     let xa = 0, k = 0;
     for (let i = 2; i < N + 2; i++) for (let y = 0; y < w; y++) for (let x = 0; x < w; x++) { const q = Math.max(pad - x, pad - y, x - pad - px + 1, y - pad - px + 1); if (q > xa && at(i * w + x, j * w + y) > 60) { xa = q; k = i - 1; } }
     console.log(`${n} ${s}: ra ngoài khung nhiều nhất ${(xa / 3).toFixed(1)} đơn vị lúc ${Math.round((k / N) * K.spec.dur)} ms`);
-    if (xa > 18) { bad++; console.log(`${n} ${s}: quá 6 đơn vị`); }
+    if (xa > 12) { bad++; console.log(`${n} ${s}: quá 4 đơn vị`); }
   });
   STYLES.forEach((s, j) => {
     for (const i of [1, N + 1]) { let d = 0; for (let y = 0; y < w; y++) for (let x = 0; x < w; x++) if (Math.abs(at(x, j * w + y) - at(i * w + x, j * w + y)) > nguong(i)) d++; if (d > 21) { bad++; console.log(`${n} ${s}: ${i === 1 ? "hình nghỉ" : "khung cuối"} lệch hình gốc ${d} điểm ảnh`); } }

@@ -104,3 +104,4 @@
 - Sửa file dùng chung (`suitcase-alert`, `filter-minus`, `presentation-screen-check`, `tabs-plus`, `_dung`) thì đo lại mọi icon nhập từ nó.
 - `calendar-bookmark` bị báo "văng khỏi khung (mực 2,2)" khi rê chuột lại lúc 858 ms: báo giả, chỉ là viền mờ một phần tám điểm ảnh ở ms cuối do trình duyệt vẽ theo lớp. Đã phóng to xem.
 - `hoLuon` của `dauTru` chỉ dùng cho mặt nạ của phần đang động (phễu); mặt nạ khoét cả hình nghỉ (`bell-minus`, `clock-minus`) thì dùng `ho`.
+- 31/12/2026: `cloud-refresh` 0,2 ms cuối mũi tên văng khỏi chỗ. Mốc 949,8 sát hết lượt 950 làm `samplePlan` bỏ khung cuối, trình duyệt tự nối `rotate(360deg)` về "none" qua ma trận. Đã sửa ở `motion-core.ts` (luôn giữ khung cuối; 28.024 file SVG động và Lottie sinh ra không đổi). `nghi.ts` nay đo cả 0,1 ms cuối.

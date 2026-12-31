@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Duyệt chuyển động Healing Icons</title>
+<meta name="claude:search" content="Trang duyệt chuyển động của Healing Icons, chia theo đợt. Mỗi icon có bản trong khung 24 x 24 và bản tự do, bốn style, ba tốc độ. Người duyệt bấm Đạt hoặc Cần sửa, ghi chú, lọc theo trạng thái và tìm theo tên icon.">
+<!-- ===== HL KIT HEAD v7 (shadcn preset b2pjIZwOW: Luma, Neutral, Green, Inter) ===== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/basecoat-css@1.4.3/dist/basecoat-luma.cdn.min.css">
+<style>
+:root{--primary:oklch(0.527 0.154 150.069);--primary-foreground:oklch(0.982 0.018 155.826);--secondary:oklch(0.967 0.001 286.375);--secondary-foreground:oklch(0.21 0.006 285.885);--sidebar-primary:oklch(0.627 0.194 149.214);--sidebar-primary-foreground:oklch(0.982 0.018 155.826);--chart-1:oklch(0.871 0.15 154.449);--chart-2:oklch(0.723 0.219 149.579);--chart-3:oklch(0.627 0.194 149.214);--chart-4:oklch(0.527 0.154 150.069);--chart-5:oklch(0.448 0.119 151.328);--font-sans:"Inter","Noto Sans JP",ui-sans-serif,system-ui,sans-serif;--radius:0.625rem;--radius-sm:calc(var(--radius)*.6);--radius-md:calc(var(--radius)*.8);--radius-lg:var(--radius);--radius-xl:calc(var(--radius)*1.4);--radius-2xl:calc(var(--radius)*1.8);--radius-3xl:calc(var(--radius)*2.2);--radius-4xl:calc(var(--radius)*2.6)}
+.dark{--accent:oklch(0.269 0 0);--primary:oklch(0.448 0.119 151.328);--primary-foreground:oklch(0.982 0.018 155.826);--secondary:oklch(0.274 0.006 286.033);--secondary-foreground:oklch(0.985 0 0);--sidebar-primary:oklch(0.723 0.219 149.579);--sidebar-primary-foreground:oklch(0.982 0.018 155.826)}
+body{font-family:var(--font-sans)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>
+<style type="text/tailwindcss">
+@custom-variant dark (&:where(.dark, .dark *));
+@layer base{*,::before,::after{border-color:var(--border)}}
+@theme inline{--color-background:var(--background);--color-foreground:var(--foreground);--color-card:var(--card);--color-card-foreground:var(--card-foreground);--color-popover:var(--popover);--color-popover-foreground:var(--popover-foreground);--color-primary:var(--primary);--color-primary-foreground:var(--primary-foreground);--color-secondary:var(--secondary);--color-secondary-foreground:var(--secondary-foreground);--color-muted:var(--muted);--color-muted-foreground:var(--muted-foreground);--color-accent:var(--accent);--color-accent-foreground:var(--accent-foreground);--color-destructive:var(--destructive);--color-border:var(--border);--color-input:var(--input);--color-ring:var(--ring);--color-chart-1:var(--chart-1);--color-chart-2:var(--chart-2);--color-chart-3:var(--chart-3);--color-chart-4:var(--chart-4);--color-chart-5:var(--chart-5);--radius-sm:calc(var(--radius) * .6);--radius-md:calc(var(--radius) * .8);--radius-lg:var(--radius);--radius-xl:calc(var(--radius) * 1.4);--radius-2xl:calc(var(--radius) * 1.8);--radius-3xl:calc(var(--radius) * 2.2);--radius-4xl:calc(var(--radius) * 2.6);--font-sans:var(--font-sans)}
+</style>
+<script>(()=>{const r=document.documentElement,m=matchMedia('(prefers-color-scheme: dark)'),s=()=>{const t=r.dataset.theme;r.classList.toggle('dark',t==='dark'||(!t&&m.matches))};s();m.addEventListener('change',s);new MutationObserver(s).observe(r,{attributes:true,attributeFilter:['data-theme']})})()</script>
+<script src="https://cdn.jsdelivr.net/npm/basecoat-css@1.4.3/dist/js/all.min.js" defer></script>
+<!-- ===== /HL KIT HEAD ===== -->
+<style>
+@media(min-width:1024px){.thanh{position:sticky;top:0;z-index:10}}
+.san{position:relative;display:grid;place-items:center;height:168px;border-radius:var(--radius-2xl);background:var(--muted);cursor:pointer;width:100%;border:0;color:inherit}
+.san:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+.san svg.to,.san .khung{width:88px;height:88px}
+.san .khung{position:absolute;inset:0;margin:auto;outline:1px dashed color-mix(in oklab,var(--foreground) 28%,transparent)}
+.san svg.nho{position:absolute;right:16px;bottom:16px;width:24px;height:24px}
+@media(max-width:639px){.san svg.nho{right:8px;bottom:8px}}
+.ky svg{overflow:hidden}.td svg{overflow:visible}
+</style></head>
+<body class="bg-background text-foreground antialiased"><main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col gap-6">
+<header class="flex flex-col gap-2 max-w-2xl"><h1 class="text-3xl font-semibold tracking-tight">Duyệt chuyển động</h1><p class="text-muted-foreground">Rê chuột hoặc chạm vào ô để chạy. Bản trong khung không vượt đường nét đứt; bản tự do ra ngoài tối đa 4 px. Bấm Đạt hoặc Cần sửa, mọi lựa chọn tự lưu.</p></header>
+<div class="thanh bg-background flex flex-col gap-3 py-3 -mx-2 px-2">
+<div class="flex flex-wrap items-center gap-3">
+<select class="select" id="dot" aria-label="Đợt"></select>
+<div class="relative"><span class="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none"><!--icon:filtering-sorting/magnifier--></span><input type="search" class="input pl-9" id="tim" placeholder="Tìm tên icon" aria-label="Tìm tên icon"></div>
+<fieldset id="loc-nhom"><legend class="sr-only">Lọc theo trạng thái</legend><div class="button-group"><label class="btn" data-variant="outline" data-size="sm"><input type="radio" name="loc" id="loc-0" value="" checked>Tất cả</label><label class="btn" data-variant="outline" data-size="sm"><input type="radio" name="loc" id="loc-1" value="chua">Chưa xem</label><label class="btn" data-variant="outline" data-size="sm"><input type="radio" name="loc" id="loc-2" value="sua">Cần sửa</label><label class="btn" data-variant="outline" data-size="sm"><input type="radio" name="loc" id="loc-3" value="dat">Đạt</label></div></fieldset>
+</div>
+<div class="flex flex-wrap items-center gap-3">
+<fieldset id="st-nhom"><legend class="sr-only">Style</legend><div class="button-group"><label class="btn" data-variant="outline" data-size="sm"><input type="radio" name="st" id="st-0" value="outline" checked>Outline</label><label class="btn" data-variant="outline" data-size="sm"><input type="radio" name="st" id="st-1" value="outline-duo">Outline Duo</label><label class="btn" data-variant="outline" data-size="sm"><input type="radio" name="st" id="st-2" value="fill">Fill</label><label class="btn" data-variant="outline" data-size="sm"><input type="radio" name="st" id="st-3" value="fill-duo">Fill Duo</label></div></fieldset><fieldset id="td-nhom"><legend class="sr-only">Tốc độ</legend><div class="button-group"><label class="btn" data-variant="outline" data-size="sm"><input type="radio" name="td" id="td-0" value="1" checked>1x</label><label class="btn" data-variant="outline" data-size="sm"><input type="radio" name="td" id="td-1" value="0.5">0,5x</label><label class="btn" data-variant="outline" data-size="sm"><input type="radio" name="td" id="td-2" value="0.25">0,25x</label></div></fieldset>
+<button type="button" class="btn" data-variant="outline" data-size="sm" id="het"><!--icon:sound-music/media-play-->Chạy lại phần đang xem</button>
+</div>
+<p class="text-sm text-muted-foreground" id="dem" role="status">Đang tải danh sách icon</p></div>
+<div class="alert" data-variant="destructive" id="loi" hidden><h2>Chưa lưu được</h2><p id="loi-chu"></p></div>
+<div id="ds" class="grid gap-4 lg:grid-cols-2"></div>
+<section class="empty" id="trong" hidden><header><h3>Không có icon nào</h3><p>Đổi đợt, đổi bộ lọc hoặc xoá chữ trong ô tìm.</p></header></section>
+</main>
+<template id="mau"><article class="card the"><header><h2></h2><p></p></header><section class="grid gap-4 grid-cols-2"></section>
+<footer class="flex-col items-stretch gap-3"><fieldset><legend class="sr-only">Kết quả duyệt</legend><div class="button-group"><label class="btn" data-variant="outline" data-size="sm"><input type="radio" value="dat"><!--icon:ui-layout/check-->Đạt</label><label class="btn" data-variant="outline" data-size="sm"><input type="radio" value="sua"><!--icon:communication/pen-->Cần sửa</label></div></fieldset>
+<textarea class="textarea" rows="2" placeholder="Cần sửa gì? Nói rõ bản trong khung hay tự do" hidden></textarea></footer></article></template>
+<script type="module" src="js/duyet.js"></script></body></html>

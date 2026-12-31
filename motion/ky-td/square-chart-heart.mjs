@@ -1,6 +1,6 @@
 import { spec } from "./_td.mjs";
 import goc, { O, bieuDo } from "../ky/square-chart-heart.mjs";
-const DUR = 960, T = 225;
+const DUR = 900, T = 225;
 export default {
   y: "Tim lùi ra bóp nhỏ rồi đập thình tới, hích ô biểu đồ bật ngả hẳn ra, ba cột thụt xuống rồi vọt lên, tim đập nhẹ thêm một nhịp và các cột nảy theo",
   spec: spec(DUR, {

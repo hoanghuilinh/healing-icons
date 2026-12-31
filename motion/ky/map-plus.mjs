@@ -1,11 +1,13 @@
-import { spec, net } from "./_dung.mjs";
+import { spec, net, den } from "./_dung.mjs";
 import { netDen } from "./file.mjs";
 import { giay, veBanDo } from "./map-check.mjs";
 const CONG = "M19.6667 16.3333V23M23 19.6667H16.3333";
 export const PHAI = 12.8776, DAY = 12.3819;
 const DUR = 880;
 // Chỗ khuyết chính là khoảng hở đi theo dấu (bộ phận lo), tờ giấy chỉ giữ phần góc dưới phải vốn trống, nên lúc dấu nhích đi mép khuyết vẫn trơn.
-const ve = veBanDo({ phai: PHAI, day: DAY, nep: 20, rutDay: true, ho: netDen("lo", CONG, 6), khuyet: "M16.3333 30V19.6667H19.6667V16.6667H30V30Z" }, (c) => net("dau", CONG, c));
+// Đáy và mép phải tờ giấy rút theo hai đầu nét hở (bộ phận bj, bk của giay), để không thò mẩu nhọn cạnh dấu cộng. Mép rút đi sát mép khuyết của từng bản, lúc nghỉ không cắt thêm gì.
+const HO = netDen("lo", CONG, 6), RUT = den("bj", "M13.4019 40V18.8381L15.3819 16.8381H30V40Z"), RUTT = den("bj", "M13.53 40V20.65A2.97 2.97 0 0 1 16.3333 16.7H30V40Z") + den("bk", "M16.7033 16.3333A2.963 2.963 0 0 1 22.63 16.3333H30V30H16.7033Z");
+const ve = veBanDo({ phai: PHAI, day: DAY, nep: 20, ho: HO + RUT, hoT: HO + RUTT, khuyet: "M16.3333 30V19.6667H19.6667V16.6667H30V30Z" }, (c) => net("dau", CONG, c));
 // Nếp gấp ở đây lật hẳn sang chiều ngược lại, nên lưỡi chui dưới tấm kế bên phải thon hơn mặc định, không thì lòi ra ngoài mép.
 const THON = [["V17.55L9.9 17.6V5L", "V17.55L9.9 15.6V5.9L"], ["V18.6L9.9 18.65V4L", "V18.6L9.9 16.6V5L"], ["V6.4L17.2 7.4V", "V6.4L17.2 9V"], ["V5.4L17.2 6.4V", "V5.4L17.2 8V"]];
 /** Nửa cung ở nếp chỉ hợp khi nếp còn nguyên chiều: từ lúc nếp phẳng (hai nếp ngược nhau 2,56) trở đi thì tắt, hai đoạn mép đầu tròn tự gối lên nhau. */

@@ -47,7 +47,7 @@ export const veChart = ({ x = 0, tren, phai, khuyet, khuyetT, khuyetD = khuyetT,
   const vien = net("khung", `M${n(R)} 17V18.3333C${n(R)} 19.8067 ${n(R - 1.1933)} 21 ${n(R - 2.6667)} 21H${n(L + 2.6667)}C${n(L + 1.1934)} 21 ${n(L)} 19.8067 ${n(L)} 18.3333V7C${n(L)} 5.5267 ${n(L + 1.1934)} 4.3333 ${n(L + 2.6667)} 4.3333H${n(L + 4)}`) + net("kt", `M${n(x + 6)} 4.3333H${tren}`) + net("kp", `M${n(R)} 17.3V${phai}`);
   const ku = (d) => (d ? den("khung", d) : "");
   // Outline Duo: nền ở chỗ nét khung vừa thu lại cũng cắt theo, để không thò mẩu nhạt không viền.
-  const vat = den("kt2", `M${n(tren + 0.4)} -12V5.4H36V-12Z`) + den("kp2", `M${n(R - 1.1)} ${n(phai - 0.4)}H36V-12H${n(R - 1.1)}Z`);
+  const vat = den("kt2", `M${n(tren + 1)} -12V5.4H36V-12Z`) + den("kp2", `M${n(R - 1.1)} ${n(phai - 1)}H36V-12H${n(R - 1.1)}Z`);
   return {
     outline: vien + cotNet + dau(2, "outline"),
     "outline-duo": khoet(ku(khuyet) + ho + vat, mang("khung", LONG, 2, 'opacity=".3"'), "n") + vien + cotNet + dau(1, "outline-duo"),

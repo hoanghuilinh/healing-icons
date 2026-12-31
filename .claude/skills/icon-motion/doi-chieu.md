@@ -34,5 +34,5 @@ Nguồn: https://github.com/pixilui/pixilui-icons/blob/main/skills/pixilui-icons
 
 - Chạy khi focus bằng bàn phím: phải có khi nối `motion/ky/` vào web.
 - Trạng thái (`data-state`, `aria-expanded`), vòng lặp `data-working`, bốn trạng thái agent.
-- Thử Chrome thật và Safari (phiên cloud chỉ có Chromium).
+- Thử Chrome thật và Safari (phiên cloud chỉ có Chromium). Riêng Chrome thật: xem nét thẳng tuyệt đối tự xoay (ví dụ cạnh dải `bookmark-check`) có răng cưa không. Trong Chromium không GPU, bộ phận động thành một lớp riêng ôm sát nét nên mép bị cắt cứng; nới khung bao bằng đoạn phụ ở phần không vẽ (`V…h2h-2h-2`) thì hết. Chưa quét lại các icon cũ (31/12/2026).
 - `trash` (nén 0,76), `folder` (mặt trước 0,7) thấp hơn 0,8: giữ nguyên vì Linh đã duyệt.

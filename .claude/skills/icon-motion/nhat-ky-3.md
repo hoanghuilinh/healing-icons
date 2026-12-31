@@ -36,6 +36,9 @@
 - Váy bay (`person-dress-*`): gấu luôn là chỗ rộng nhất, vai chỉ xoè 3 đến 7 độ; vai bung mà gấu gập vào thì thành quả bóng. Gió: tà gần nguồn bay trước, tà kia trễ 80 đến 100 ms.
 - Người cao hết khung muốn "vươn lên": không vượt được mức nghỉ, nên trùng gối thật sâu trước để quãng vươn dài; khép tay nhiều quá thì đọc thành gầy đi.
 
+- **8/11, vật quay quanh đầu:** nửa vòng phía trước phải chậm và mỏng, chừa phần mặt dưới sáng; quay đều thì ở 24 px chỉ thấy mặt tối một nhịp. Đốm phản ứng tính theo góc của vành, không theo mốc giờ đoán trước.
+- **8/11, nét đầu nhường chỗ cho kính:** nét phải rút xong trước khi kính tới, rút vừa đủ khe. Rút dư (0,29) đầu trông khuyết, rút thiếu (0,15) thì chạm mắt kính: đo khe tới cả hai mắt, không chỉ mắt gần. `d` đặt trên mảng tô làm mảng nhạt đi, nên tách bộ phận.
+
 ## Ý đã dùng
 | Icon | Động tác |
 |---|---|
@@ -84,3 +87,8 @@
 | `person-arrow-up` | Trùng gối sâu, tên phóng, người kiễng vươn dài |
 | `person-dress-arrow-down` | Tên rơi, gió hất tà phải rồi tà trái |
 | `person-dress-arrow-up` | Nhún, nhảy theo tên, đáp xuống thì váy xoè |
+| `user-construction-worker` | mũ bảo hộ nhấc khỏi đầu, khựng, chụp cộp xuống, vai lún |
+| `user-contact` | thẻ rung như có cuộc gọi, người trong thẻ thụp rồi trồi lên |
+| `user-crown` | vương miện sụp lệch che một bên mặt rồi được hất lại; tự do: nảy lên, rơi đội lệch |
+| `user-designer` | mũ xoay một vòng quanh đầu, vành quét tới đâu đốm loé tới đó |
+| `user-developer` | gõ hai nhịp, kính tụt hai nấc rồi được đẩy lên, hai ngoặc bung |

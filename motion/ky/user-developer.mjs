@@ -15,7 +15,7 @@ export const go = (m = 1) => ({
 export const KINH = { o: "5 6.2", r: "108L 0, 160O 3, 233L 3, 290O 7, 335L 7, 460O -3.5, 520L -3.5, 680G .4, 820G 0", tx: "108L 0, 160O .9, 233L .9, 290O 1.55, 335L 1.55, 460O -.4, 520L -.4, 680G 0", ty: "108L 0, 160O .1, 233L .1, 290O .25, 335L .25, 460O .05, 520L .05, 680G 0" };
 export const DAU_ = { o: "10.6667 12", r: "108L 0, 290G 5, 335L 5, 470O -5, 530L -5, 700G 1, 840G 0", ty: "108L 0, 290G .3, 335L .3, 470O 0" };
 /** Hai đầu nét rút xong trước nhịp gõ thứ nhất (108 ms), kính lên rồi mới duỗi ra. */
-export const RUT = { dinh: { o: "10.6667 12", up: "dau", d: "20L 0, 104S .29, 365L .29, 480O 0" }, cam: { o: "10.6667 12", up: "dau", d: "20L 0, 104S .24, 220L .24, 262G .4, 360L .4, 480O 0" } };
+export const RUT = { dinh: { o: "10.6667 12", up: "dau", d: "20L 0, 104S .25, 220L .25, 262G .22, 365L .22, 480O 0" }, cam: { o: "10.6667 12", up: "dau", d: "20L 0, 104S .24, 220L .24, 262G .4, 360L .4, 480O 0" } };
 export default {
   y: "Gõ máy hai nhịp, mỗi nhịp kính tụt một nấc xuống mũi, rồi kính được đẩy phắt lên, hai dấu ngoặc bung mạnh ra hai bên như vừa tìm ra lời giải",
   spec: spec(920, {

@@ -37,9 +37,17 @@ export const quayCau = (dur, quay, dau, ke = () => 5.8) => {
     const xoay = ham(toi.map((v, t) => Math.atan2(R * Math.cos(v * DO), -x(t) * Math.sin(v * DO)) / DO - 90), 1);
     bp["cat" + i] = { ...cat, r: ghi((t) => xoay[Math.min(dur, Math.round(t))]), op: bat((t) => g(t) < 89) }; bp["mut" + i] = { ...cat, s: ghi((t) => Math.max(0.02, day(a(t)))), op: bat((t) => g(t) < 89 && hien(t)) }; tron.push((t) => (g(t) >= 89 ? a(t) : 9));
   });
-  // Mép trái của lớp nhạt phía người bám theo kinh tuyến trái nhất đã vẽ tới cực, để không có mảng nhạt nào hở viền.
-  const trai = (d) => ({ o: O, sx: ghi((t) => { const x = Math.min(...tron.map((f) => f(t))); return x > 8 ? 0 : Math.max(0, d * x) / 8; }, DAY) });
-  bp.che = { o: O }; bp.lap = trai(-1); bp.lan = trai(1);
+  // Mép trái của lớp nhạt phía người bám theo kinh tuyến trái nhất đã vẽ tới cực, để không có mảng nhạt nào hở viền. Chỉ có lúc động.
+  // Bật tắt bằng độ mờ (đổi gọn trong 1 ms), còn cỡ thì chỉnh sẵn từ lúc đang ẩn.
+  const mepTrai = Array.from({ length: dur + 1 }, (_, t) => Math.min(...tron.map((f) => f(t))));
+  const trai = (d) => {
+    const co = mepTrai.map((x) => x < 8 && d * x > 0), op = [];
+    co.forEach((v, t) => { if (!t) op.push(`0L ${+v}`); else if (v !== co[t - 1]) op.push(`${t - 1}L ${+co[t - 1]}`, `${t}L ${+v}`); });
+    const sx = (t0) => { let t = Math.round(t0); if (!co[t]) { const truoc = co.lastIndexOf(true, t), sau = co.indexOf(true, t); t = sau >= 0 && (truoc < 0 || t - truoc > 20) ? sau : truoc; } return t < 0 ? 0 : Math.abs(mepTrai[t]) / 8; };
+    return { o: O, op: op.concat(`${dur}L ${+co[dur]}`).join(", "), sx: ghi(sx) };
+  };
+  // Hai mảnh bù tắt sau mảnh che, để lúc trả hình nghỉ không bị sậm nhạt nửa chừng.
+  bp.che = { o: O, op: `0L 1, ${dur - 1.2}L 1, ${dur - 0.6}L 0` }; bp.lap = trai(-1); bp.lan = trai(1);
   // Mọi mảnh của quả cầu nghiêng theo bộ phận "cau".
   for (const p of Object.values(bp)) p.up = "cau";
   return bp;
@@ -61,7 +69,7 @@ const lo = (y, r) => `<path data-part="dau" fill="#000" d="M6.7347 ${so(y - r)}a
 const luoi = (c) => net("yen", BD, c) + kinh(c) + net("vo", VO, c) + net("vo", XD, c);
 const DUR = 960, doc = (m) => { const T = track("tx", m, DUR); return (t) => tai(T, t); };
 const TX = "150O -.3, 210L -.3, 440O -1.2, 600L -1.2, 800G .15, 900G 0", TY = "150O .5, 210L .5, 440O -1.6, 600L -1.6, 800G .2, 900G 0", [tx, ty] = [doc(TX), doc(TY)];
-const CHE = `<path data-part="che" fill="#000" d="M${X} ${Y}V${Y + 9}H${X - 10}V${Y}Z"/><path data-part="lap" fill="#fff" d="M${X + 2} ${Y}V${so(Y + 8.6)}H${X}A8 8.6 0 0 1 ${X - 8} ${Y}Z"/><path data-part="lan" fill="#000" d="M${X - 2} ${Y}V${so(Y + 8.6)}H${X}A8 8.6 0 0 0 ${X + 8} ${Y}Z"/>`;
+const CHE = `<path data-part="che" ${AN} fill="#000" d="M${X} ${Y}V${Y + 9}H${X - 10}V${Y}Z"/><path data-part="lap" ${AN} fill="#fff" d="M${X + 2} ${Y}V${so(Y + 8.6)}H${X}A8 8.6 0 0 1 ${X - 8} ${Y}Z"/><path data-part="lan" ${AN} fill="#000" d="M${X - 2} ${Y}V${so(Y + 8.6)}H${X}A8 8.6 0 0 0 ${X + 8} ${Y}Z"/>`;
 export const ve = {
   outline: luoi(2) + net("vai", VAI) + net("dau", DAU),
   "outline-duo": khoet(CHE + lo(12.3333, 4.65), mang("vo", NEN, 2, 'opacity=".3"')) + luoi(1) + net("vai", VAI) + net("dau", DAU),

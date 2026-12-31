@@ -19,35 +19,40 @@ export const quayCau = (dur, quay, dau, ke = () => 5.8) => {
   const T = track("q", quay, dur), LUC = Array.from({ length: 73 }, (_, i) => (dur * i) / 72), ghi = (f, L = LUC) => L.map((t) => [so(t), so(f(t))]).filter(([, v], i, m) => !i || i === m.length - 1 || v !== m[i - 1][1] || v !== m[i + 1][1]).map((x) => x.join("L ")).join(", "), O = `${X} ${Y}`;
   // Bật tắt thì lấy mẫu dày, để không khung nào còn mờ nửa chừng (hở sọc giữa kinh tuyến).
   const DAY = Array.from({ length: Math.round(dur / 3) + 1 }, (_, i) => (dur * i) / Math.round(dur / 3)), bat = (f) => ghi((t) => +f(t), DAY);
-  const bp = { vo: { o: O }, yen: { o: O, op: `0L 0, ${dur - 1.2}L 0, ${dur - 0.6}L 1` } }, tron = [];
+  const bp = { vo: { o: O }, yen: { o: O, op: `0L 0, ${dur - 1.2}L 0, ${dur - 0.6}L 1` } }, tron = [], dang = [];
   for (const [ten, n] of [["", 2.896], ["f", 3.3333]]) KT.forEach((k, i) => {
-    const a = (t) => xa(k + tai(T, t), n);
+    // Fill Duo không có vành: kinh tuyến cong ngoài cùng chỉ mảnh dần ở sát mép đĩa, nên lúc nào cũng còn ít nhất một nét cong.
+    const a = (t) => xa(k + tai(T, t), n), w = (t) => { if (!ten) return day(a(t)); const z = Math.max(0, Math.min(1, (1.38 - Math.abs(k + tai(T, t))) / 0.48)); return z * z * (3 - 2 * z); };
     // Thêm mốc đúng lúc một mép đi qua trục: hai mảng che đổi bên cho nhau ở đó, lệch vài ms là hở sọc.
     const L = [...LUC]; for (const v of [H, -H]) for (let t = 0; t < dur; t++) if (a(t) > v !== a(t + 1) > v) { let [p, q] = [t, t + 1]; const d = a(t) > v; for (let j = 0; j < 20; j++) { const m = (p + q) / 2; if (a(m) > v === d) p = m; else q = m; } L.push(p); }
     L.sort((x, y) => x - y); for (let j = L.length - 1; j > 0; j--) if (L[j] - L[j - 1] < 1) L.splice(LUC.includes(L[j]) && j < L.length - 1 ? j : j - 1, 1);
-    const mep = (h, d) => ({ o: O, sx: ghi((t) => { const b = a(t) + h * day(a(t)); return b * d > 0 ? b / 8 : 0; }, L), sy: ghi((t) => { const c = Math.abs(a(t)), n = cao(c, true); return Math.abs(a(t) + h) > c || c < H ? n : n + (cao(c, false) - n) * day(c) * Math.min(1, (c - H) / 1.8); }, L) });
+    const mep = (h, d) => ({ o: O, sx: ghi((t) => { const b = a(t) + h * w(t); return b * d > 0 ? b / 8 : 0; }, L), sy: ghi((t) => { const c = Math.abs(a(t)), n = cao(c, true); return Math.abs(a(t) + h) > c || c < H ? n : n + (cao(c, false) - n) * w(t) * Math.min(1, (c - H) / 1.8); }, L) });
     Object.assign(bp, { [ten + "pd" + i]: mep(H, 1), [ten + "pa" + i]: mep(H, -1), [ten + "qd" + i]: mep(-H, 1), [ten + "qa" + i]: mep(-H, -1), [ten + "g" + i]: { o: O, op: bat((t) => Math.abs(a(t)) < H - 0.02) } });
     // Chỉ hiện khi đã đủ dày, nhường hình nghỉ đúng lúc cuối lượt.
-    const hien = (t) => +(day(a(t)) > 0.3); bp[ten + "h" + i] = { o: O, op: `${ghi(hien, DAY.filter((t) => t < dur - 4))}, ${dur - 1.2}L ${hien(dur)}, ${dur - 0.6}L 0` };
-    if (!ten && i < 2) tron.push((t) => (day(a(t)) > 0.3 ? a(t) : 9));
+    const hien = (t) => +(ten ? w(t) > 0.03 : day(a(t)) > (a(t) < 0 ? 0.3 : 0.05)); bp[ten + "h" + i] = { o: O, op: `${ghi(hien, DAY.filter((t) => t < dur - 4))}, ${dur - 1.2}L ${hien(dur)}, ${dur - 0.6}L 0` };
+    if (!ten && i < 2) tron.push((t) => (hien(t) ? a(t) : 9));
     if (ten || i < 2) return;
     const DO = Math.PI / 180, x = (t) => Math.max(-R, a(t)), diem = (t, g) => [X + x(t) * Math.cos(g * DO), Y + R * Math.sin(g * DO)];
-    const toi = []; for (let t = 0; t <= dur; t++) { const [u, v] = dau(t); let g = -32; while (g < 90 && a(t) < 0) { const [px, py] = diem(t, g); if (Math.hypot(px - u, py - v) < ke(t)) break; g++; } if (a(t) >= 0) g = 90; if (a(t) <= -R) g = -32; toi.push(toi[t - 1] >= 90 ? 90 : t ? Math.min(g, toi[t - 1] + (toi[t - 1] > 62 ? 6 : 2)) : g); }
+    const toi = []; for (let t = 0; t <= dur; t++) { const [u, v] = dau(t); let g = -32; while (g < 90 && a(t) < 0) { const [px, py] = diem(t, g); if (Math.hypot(px - u, py - v) < ke(t)) break; g++; } if (a(t) >= 0) g = 90; if (a(t) <= -R) g = -32;
+      // Nét còn mảnh thì chưa kéo dài xuống, để đuôi nét không thành sợi mảnh có chấm.
+      if (a(t) < 0 && day(a(t)) < 0.97) g = Math.max(-32, Math.min(g, -60 + 150 * day(a(t)))); toi.push(toi[t - 1] >= 90 ? 90 : t ? Math.min(g, toi[t - 1] + (toi[t - 1] > 62 ? 3 : 1.6)) : g); }
     const g = (t) => toi[Math.min(dur, Math.round(t))], cat = { o: O, tx: ghi((t) => diem(t, g(t))[0] - X), ty: ghi((t) => diem(t, g(t))[1] - Y) };
     const xoay = ham(toi.map((v, t) => Math.atan2(R * Math.cos(v * DO), -x(t) * Math.sin(v * DO)) / DO - 90), 1);
-    bp["cat" + i] = { ...cat, r: ghi((t) => xoay[Math.min(dur, Math.round(t))]), op: bat((t) => g(t) < 89) }; bp["mut" + i] = { ...cat, s: ghi((t) => Math.max(0.02, day(a(t)))), op: bat((t) => g(t) < 89 && hien(t)) }; tron.push((t) => (g(t) >= 89 ? a(t) : 9));
+    bp["cat" + i] = { ...cat, r: ghi((t) => xoay[Math.min(dur, Math.round(t))]), op: bat((t) => g(t) < 89) }; bp["mut" + i] = { ...cat, s: ghi((t) => Math.max(0.02, day(a(t)))), op: bat((t) => g(t) < 89 && hien(t)) }; tron.push((t) => (g(t) >= 89 ? a(t) : 9)); dang.push((t) => (g(t) < 89 && hien(t) ? [a(t), R * Math.sin(g(t) * DO)] : null));
   });
-  // Mép trái của lớp nhạt phía người bám theo kinh tuyến trái nhất đã vẽ tới cực, để không có mảng nhạt nào hở viền. Chỉ có lúc động.
-  // Bật tắt bằng độ mờ (đổi gọn trong 1 ms), còn cỡ thì chỉnh sẵn từ lúc đang ẩn.
-  const mepTrai = Array.from({ length: dur + 1 }, (_, t) => Math.min(...tron.map((f) => f(t))));
-  const trai = (d) => {
-    const co = mepTrai.map((x) => x < 8 && d * x > 0), op = [];
-    co.forEach((v, t) => { if (!t) op.push(`0L ${+v}`); else if (v !== co[t - 1]) op.push(`${t - 1}L ${+co[t - 1]}`, `${t}L ${+v}`); });
-    const sx = (t0) => { let t = Math.round(t0); if (!co[t]) { const truoc = co.lastIndexOf(true, t), sau = co.indexOf(true, t); t = sau >= 0 && (truoc < 0 || t - truoc > 20) ? sau : truoc; } return t < 0 ? 0 : Math.abs(mepTrai[t]) / 8; };
-    return { o: O, op: op.concat(`${dur}L ${+co[dur]}`).join(", "), sx: ghi(sx) };
+  // Mép trái của lớp nhạt phía người. Kinh tuyến trái nhất đã tới cực và còn ở bên trái: lớp nhạt dừng ở nó (ngoai).
+  // Nó đã sang phải: nửa dưới bên trái nó để trống (che, lan), rồi lớp nhạt đầy dần xuống theo đầu nét của kinh tuyến mới (day).
+  // Bật tắt bằng độ mờ (đổi gọn trong 1 ms), còn cỡ thì chỉnh sẵn từ lúc đang ẩn. Chỉ có lúc động.
+  const cu = [], moi = []; for (let t = 0; t <= dur; t++) { cu.push(Math.min(...tron.map((f) => f(t)))); moi.push(dang.map((f) => f(t)).find(Boolean)); }
+  const manh = (k, f) => {
+    const v = cu.map((_, t) => f(t)), co = v.map((x) => x !== null), op = [];
+    co.forEach((c, t) => { if (!t) op.push(`0L ${+c}`); else if (c !== co[t - 1]) op.push(`${t - 1}L ${+co[t - 1]}`, `${t}L ${+c}`); });
+    const co2 = (t0) => { let t = Math.round(t0); if (!co[t]) { const truoc = co.lastIndexOf(true, t), sau = co.indexOf(true, t); t = sau >= 0 && (truoc < 0 || t - truoc > 20 || (truoc + sau) / 2 < t) ? sau : truoc; } return t < 0 ? 0 : v[t]; };
+    return { o: O, op: op.concat(`${dur - 1.2}L ${+co[dur]}`, `${dur - 0.6}L 0`).join(", "), ...(k ? { [k]: ghi(co2) } : {}) };
   };
-  // Hai mảnh bù tắt sau mảnh che, để lúc trả hình nghỉ không bị sậm nhạt nửa chừng.
-  bp.che = { o: O, op: `0L 1, ${dur - 1.2}L 1, ${dur - 0.6}L 0` }; bp.lap = trai(-1); bp.lan = trai(1);
+  bp.che = manh("", (t) => (cu[t] >= 0 ? 1 : null)); bp.lan = manh("sx", (t) => (cu[t] >= 0 ? Math.min(cu[t], 8) / 8 : null));
+  bp.day = manh("sy", (t) => (cu[t] >= 0 && moi[t]?.[1] > 0 ? moi[t][1] / 9 : null));
+  bp.ngoai = manh("sx", (t) => (cu[t] < 0 ? -cu[t] / 8 : moi[t] ? Math.min(-moi[t][0], 8) / 8 : null));
   // Mọi mảnh của quả cầu nghiêng theo bộ phận "cau".
   for (const p of Object.values(bp)) p.up = "cau";
   return bp;
@@ -69,7 +74,7 @@ const lo = (y, r) => `<path data-part="dau" fill="#000" d="M6.7347 ${so(y - r)}a
 const luoi = (c) => net("yen", BD, c) + kinh(c) + net("vo", VO, c) + net("vo", XD, c);
 const DUR = 960, doc = (m) => { const T = track("tx", m, DUR); return (t) => tai(T, t); };
 const TX = "150O -.3, 210L -.3, 440O -1.2, 600L -1.2, 800G .15, 900G 0", TY = "150O .5, 210L .5, 440O -1.6, 600L -1.6, 800G .2, 900G 0", [tx, ty] = [doc(TX), doc(TY)];
-const CHE = `<path data-part="che" ${AN} fill="#000" d="M${X} ${Y}V${Y + 9}H${X - 10}V${Y}Z"/><path data-part="lap" ${AN} fill="#fff" d="M${X + 2} ${Y}V${so(Y + 8.6)}H${X}A8 8.6 0 0 1 ${X - 8} ${Y}Z"/><path data-part="lan" ${AN} fill="#000" d="M${X - 2} ${Y}V${so(Y + 8.6)}H${X}A8 8.6 0 0 0 ${X + 8} ${Y}Z"/>`;
+const CHE = `<path data-part="che" ${AN} fill="#000" d="M${X} ${Y}V${Y + 9}H${X - 10}V${Y}Z"/><path data-part="lan" ${AN} fill="#000" d="M${X - 2} ${Y}V${so(Y + 8.6)}H${X}A8 8.6 0 0 0 ${X + 8} ${Y}Z"/><path data-part="day" ${AN} fill="#fff" d="M${X - 12} ${Y}H${X + 12}V${Y + 9}H${X - 12}Z"/><path data-part="ngoai" ${AN} fill="#000" d="M${X - 8} ${Y}A8 8.6 0 0 0 ${X} ${so(Y + 8.6)}H${X - 600}V${Y}Z"/>`;
 export const ve = {
   outline: luoi(2) + net("vai", VAI) + net("dau", DAU),
   "outline-duo": khoet(CHE + lo(12.3333, 4.65), mang("vo", NEN, 2, 'opacity=".3"')) + luoi(1) + net("vai", VAI) + net("dau", DAU),

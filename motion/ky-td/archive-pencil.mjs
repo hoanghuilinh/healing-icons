@@ -1,6 +1,6 @@
 import { spec } from "./_td.mjs";
 import { vietKhay, veViet } from "../ky/archive-pencil.mjs";
-const DUR = 1060, B = vietKhay(1.2, { x: 6.9, rong: 6.5, cao: 1.15, song: 1.5, goc: [24, 32], T0: 225, T1: 640, dau: [[120, "O", 1.2, -2, -7]], dat: "G", thu: [655, 745], ve: [[750, "O", 0.6, -1.9, -9], [920, "S", -0.2, 0.2, 2], [1030, "G", 0, 0, 0]] });
+const DUR = 1060, B = vietKhay(1.1, { x: 6.9, rong: 6.5, cao: 1.15, song: 1.5, goc: [24, 32], T0: 225, T1: 640, dau: [[120, "O", 1.2, -2, -7]], dat: "G", thu: [655, 745], ve: [[750, "O", 0.6, -1.9, -9], [920, "S", -0.2, 0.2, 2], [1030, "G", 0, 0, 0]] });
 // Nét viết dài hơn bản trong khung nên vẽ lại với đường mực riêng.
 export default {
   y: "Bút nhấc bổng lên rồi sà vào lòng khay viết một nét gợn dài vung cả cán bút, khay chòng chành như thuyền: nhịp đầu chúi trái, nhịp sau chúi phải rồi nẩy lên; bút lượn cao về góc, khay ngồi lại",

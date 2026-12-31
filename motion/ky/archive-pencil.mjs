@@ -1,5 +1,4 @@
 import { spec, net, mang, AN } from "./_dung.mjs";
-import { GIAYD } from "./archive-content.mjs";
 import { khayVach } from "./archive-export.mjs";
 import { vietNet } from "./pin-pen.mjs";
 import { chia } from "./link-2-slash.mjs";
@@ -10,10 +9,12 @@ export const vietKhay = (ha, o) => {
   const B = vietNet(o), ty = B.but.ty.replace(/([\d.]+)([A-Z]) (-?[\d.]+)/g, (_, t, e, v) => `${t}${e} ${+t >= o.T0 && +t <= o.T1 ? +(+v + ha).toFixed(3) : v}`);
   return { but: { ...B.but, o: "14.6667 9.3333", ty }, muc: B.muc, net: B.net.replace(/([\d.]+) ([\d.]+)/g, (_, x, y) => `${(+x + 1.3333).toFixed(2)} ${(+y - 13.3333 + ha).toFixed(2)}`) };
 };
+// Góc trên phải khuyết sẵn và bo tròn (lúc nghỉ nằm trọn trong khoảng hở của bút) để mảng nhạt không vuốt thành gai khi bút dựng đứng.
+const GIAYV = "M6.3333 2.6667H16.6L17.6 6.9H20.0333A1.3 1.3 0 0 1 21.3333 8.2V30H2.6667V6.3333A3.6667 3.6667 0 0 1 6.3333 2.6667Z";
 /** Bốn style. Nét vách trên là bộ phận riêng "tren" (up: "khay"), rút bằng d âm để né bút. */
 export const veViet = (muc) => khayVach({
-  vach: [["khay", "M20.3333 27V11.7704"], ["tren", chia("M12.2295 3.6667H6.3333C4.86 3.6667 3.6667 4.8613 3.6667 6.3333V27")]], vachD: [["khay", GIAYD]],
-  ho: `<path data-part="but" stroke="#000" stroke-width="4" stroke-linejoin="round" fill="#000" d="${BUTT}"/>`,
+  vach: [["khay", "M20.3333 27V11.7704"], ["tren", chia("M12.2295 3.6667H6.3333C4.86 3.6667 3.6667 4.8613 3.6667 6.3333V27")]], vachD: [["khay", GIAYV]],
+  ho: `<path data-part="but" stroke="#000" stroke-width="4" stroke-linejoin="round" fill="#000" d="${BUTT}M19.4063.8569L22.4063-2.1431L26.1535 1.6042L23.1535 4.6042Z"/>`, // kéo dài 3 đơn vị phía đuôi bút để không sót mẩu nhạt ở góc
 }, (c, s) => net("muc", muc, 1, AN) + (/fill/.test(s) ? mang("but", BUTT, c) : (c === 1 ? mang("but", BUT, 2, 'opacity=".3"') : "") + net("but", BUT, c)));
 const DUR = 940, B = vietKhay(1.1, { x: 5.9, rong: 5.8, cao: 0.95, song: 1.5, goc: [25, 17], T0: 170, T1: 565, dau: [[2, "L", -0.16, 0.1, 0], [85, "S", -2.6, -0.3, 10]], dat: "S", thu: [590, 690], ve: [[640, "S", -2, 0.9, 5], [790, "G", -0.16, 0.16, -0.8], [880, "G", -0.16, 0.1, 0], [DUR - 2, "L", -0.16, 0.1, 0], [DUR - 1, "L", 0, 0, 0]] });
 export default {

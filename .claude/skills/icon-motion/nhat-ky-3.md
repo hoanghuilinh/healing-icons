@@ -57,6 +57,11 @@
 - **8/19, co giãn chồng:** cỡ cha nhân cỡ con mới là cỡ nhìn thấy. Tính tích, giữ trong 0,85 đến 1,2.
 - **8/19, vẽ dòng trên trang có khoét chỗ bút:** đầu dòng lùi sau ngòi ít nhất nửa viền khoét cộng nét, và dừng trước mép trang; dòng phải xong trước 72%.
 
+- **8/20, co một phần nhỏ:** nét co theo cỡ, đứng cạnh nét 2 là thấy mảnh. Dưới 0,85 thì giữ viền riêng, hoặc thay co bằng nghiêng.
+- **8/20, vật nặng kéo vật kia:** hai vật phải chạm đáy cùng một mốc và khe gần như không đổi; vật nặng rơi trước 50 ms là đọc thành tuột ra.
+- **8/20, mép khuyết theo mũi tên:** khoét đúng dáng tên thì khi tên rời xa lộ hình mây; chuyển dần sang một cung trơn lúc hai vật tách nhau.
+- **8/20, Fill Duo vật đè nhau:** hai vật vốn đè nhau mà tách 0,1 đến 0,2 là thành khe sợi tóc. Hoặc vẫn đè, hoặc tách hẳn từ 0,8.
+
 ## Ý đã dùng
 | Icon | Động tác |
 |---|---|
@@ -135,3 +140,8 @@
 | `users-shaking-hands` | hai bàn tay nhấc, giật xuống, lắc trả; khuỷu gập, người nhún |
 | `at-sign` | đuôi cuộn ngược còn nửa vòng rồi quăng ra ôm trọn chữ a |
 | `blog` | dòng cũ trôi lên một nấc, bút kéo ra dòng mới ở dưới |
+| `chat-bot` | robot nhắm mắt vít ăng ten rồi quất tới, mắt mở miệng há, bong bóng bật dậy |
+| `chat-bubble-arrow-right` | tên thụt vào lòng bong bóng rồi bắn ra, bong bóng giật ngửa |
+| `chat-bubble-clip` | kẹp nhảy lên bám mép, sức nặng kéo bong bóng chúi |
+| `chat-bubble-content` | cuộn chat: dòng dưới leo lên, dòng mới mọc ở dưới |
+| `chat-bubble-flag` | cờ cuộn quanh cán rồi bung, gió đẩy bong bóng ngửa |

@@ -10,8 +10,8 @@ Khung 24 x 24. Trạng thái: giao > viết > soát > sửa > xong. Quy trình: 
 | 8/4 | crowd, doctor, house-user-2, id-badge, id-badge-2 | xong (doctor và crowd soát hai lần; doctor trong khung sửa nốt nhịp thu và khe mũ sau lần hai, chỉ mình phiên C xem lại) | doctor: động tác chính xong ở 67%, ở 16 px khe mũ của Outline, Outline Duo còn mảnh. crowd trong khung: người giữa nhổm thấp hơn hai người ngoài. house-user-2 trong khung nhà chỉ chao 4,5 độ, phần "ngó" khó thấy. id-badge trong khung thu 0,87 ngay đầu lượt. id-badge-2 mép dây có khấc rất nhỏ ở cỡ nhỏ, chưa nhìn trên web thật |
 | 8/5 | interview, membership, msg-bubble-user, octagon-user, people | xong (soát độc lập; membership và msg-bubble-user soát hai lần) | interview: ở 16 px đuôi bong bóng chỉ khoảng 1 px. membership ở 16 px vai và viền nhoè trong khoảnh khắc thẻ hẹp nhất. msg-bubble-user tự do: Outline, Outline Duo một bên vai nhấc khoảng 1 đơn vị. people trong khung nghiêng 6 độ, ở 16 px Outline Duo hai đầu gần dính lúc chụm. octagon-user gần họ house-user-2, đã đặt cạnh nhau, đủ khác |
 | 8/6 | people-2, people-3, people-roof, people-roof-2, person | đã sửa theo lần soát một, đang soát lần hai | people-roof-2: ở Fill Duo hai vai liền một khối nên đọc ra "tựa vào nhau" hơn là "ôm" |
-| 8/7 | person-dress, person-arrow-down, person-arrow-up, person-dress-arrow-down, person-dress-arrow-up | đang viết | |
-| 8/8 | side-profile, side-profile-2, side-profile-connection, side-profile-headphones, social-distancing | đang viết | |
+| 8/7 | person-dress, person-arrow-down, person-arrow-up, person-dress-arrow-down, person-dress-arrow-up | bản nháp đã lưu (dừng giữa chừng vì hết hạn mức), đang kiểm nốt bản tự do | |
+| 8/8 | side-profile, side-profile-2, side-profile-connection, side-profile-headphones, social-distancing | bản nháp đã lưu (dừng giữa chừng vì hết hạn mức), đang kiểm nốt | |
 
 Phiên A xem nhóm 8/1 (31/12/2026): duyệt cách làm, đi thẳng tới hết đợt. Cuối đợt nếu dư thời gian: thử co `notes` trong khung 0,9 đến 0,95 để hai tờ đi xa hơn.
 

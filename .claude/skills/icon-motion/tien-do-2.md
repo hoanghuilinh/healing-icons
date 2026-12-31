@@ -79,6 +79,7 @@ Trạng thái: giao (agent đang làm) > viết > soát > sửa > xong. Quy trì
 | 10/1 | arrow-bold-right-from-line, arrow-bold-right-to-line, arrow-bold-up, arrow-bold-up-from-line, arrow-bold-up-to-line | agent đang viết | - |
 | 10/2 | arrow-corner-bottom-left, arrow-corner-bottom-right, arrow-corner-up-left, arrow-corner-up-right, arrow-dashed-rotate-anticlockwise | xong (hai bản; soát độc lập, arrow-corner-up-right soát lần hai, điều phối xem ảnh) | `veGoc`, `gocTheo` (có `luoi`), `caGoc`, `dinh`, `tam`, `nhan`, `hien` ở arrow-corner-bottom-left.mjs; `cungGoc`, `O_DUT`, `veDut`, `dutTheo` ở arrow-dashed-rotate-anticlockwise.mjs. Yếu: bottom-right trong khung lúc gập ở 16 px thoáng giống tam giác; up-right trong khung góc võng nhẹ ở 16 px |
 | 10/3 | arrow-dashed-rotate-clockwise, arrow-diagonal-in, arrow-diagonal-in-2, arrow-door-in, arrow-door-in-2 | agent đang viết | - |
+| 10/5 | arrow-dotted-rotate-anticlockwise, arrow-down-from-line, arrow-down-left, arrow-down-right, arrow-down-to-line | agent đang viết | 10/4 chờ hàm cửa của 10/3 |
 
 Đợt 3 đã xong đủ 100 icon. Ý đợt 5 ở `y-dot-5.md`, đợt 7 ở `y-dot-7.md`.
 

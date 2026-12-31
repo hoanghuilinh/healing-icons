@@ -34,12 +34,13 @@ const netSau = (c) => khoet(vien(N, 5.9), net("than", N.s, c) + net("dau", N.h, 
 const mangSau = (k, w, T0, D0) => mang("yenT", T0, 2) + mang("yenD", D0, 2) + khoet(vien(k, w), mang("thanS", k.S, 2, AN) + mang("dauS", k.H, 2, AN), "m");
 const truoc = net("than1", N.T) + net("dau1", N.D), truocT = mang("than1", T.T) + mang("dau1", T.D);
 export default {
-  y: "Trò ngã ngửa tin nhau: người trước rướn lên rồi buông mình ngã ngửa ra sau, người sau ngả lùi xuống đỡ trọn, rồi lấy sức đẩy bạn bật dậy chúi quá một chút, cả hai đứng thẳng lại",
+  y: "Trò ngã ngửa tin nhau: người trước rướn lên rồi buông mình ngã ngửa ra sau, người sau ngả lùi xuống đỡ trọn, hai người tựa nhau một nhịp, rồi người sau lấy sức đẩy bạn bật dậy chúi quá một chút, cả hai đứng thẳng lại",
+  // Ngã 150 đến 400, người sau đỡ từ 325, cả hai cùng giữ 410 đến 475, người sau đẩy từ 475, người trước theo sau 30 ms.
   spec: nga(940,
-    [{ r: "120G -4, 150L -4, 350F 12, 420S 15, 610O -8, 790G 1, 890G 0", tx: "150L 0, 350F -.7, 420S -.9, 610O .2, 790G 0", sy: "120G 1.04, 150L 1.04, 350F 1, 420L .97, 610O 1.03, 790G 1" },
-      { tx: "150L 0, 350F -.3, 430S .7, 610O -.4, 790G .1, 890G 0", ty: "120G -.2, 150L -.2, 350F 0, 890G 0" }],
-    [{ r: "300L 0, 430O 11, 460L 11, 630O -6, 790G 1, 890G 0", sy: "300L 1, 430O .9, 460L .9, 630O 1.05, 790G 1", sx: "300L 1, 430O .97, 460L .97, 630O 1" },
-      { tx: "300L 0, 430O .5, 460L .5, 630O -.3, 790G 0", ty: "300L 0, 430O .1, 460L .1, 630O -.2, 790G 0" }]),
+    [{ r: "120G -3, 150L -3, 345F 12, 410O 14.5, 505L 15, 645S -8, 675L -8, 815G 1, 900G 0", tx: "150L 0, 345F -.7, 410O -.9, 505L -.9, 645S .2, 815G 0", sy: "120G 1.04, 150L 1.04, 345F 1, 410O .97, 505L .96, 645S 1.03, 815G 1" },
+      { tx: "150L 0, 345F -.3, 420S .6, 505L .6, 645S -.2, 815G .1, 900G 0", ty: "120G -.2, 150L -.2, 345F 0, 900G 0" }],
+    [{ r: "325L 0, 410S 11.5, 475L 12, 620S -6, 660L -6, 805G 1, 900G 0", sy: "325L 1, 410S .9, 475L .88, 620S 1.05, 660L 1.05, 805G 1", sx: "325L 1, 410S .97, 475L .97, 620S 1" },
+      { tx: "325L 0, 410S .4, 475L .4, 620S -.4, 805G 0", ty: "325L 0, 410S .1, 475L .1, 620S -.2, 805G 0" }]),
   ve: {
     outline: netSau(2) + truoc,
     "outline-duo": mo(0.3, mangSau(N, 6.5, N.ns, N.nh)) + netSau(1) + truoc,

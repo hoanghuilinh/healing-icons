@@ -12,7 +12,7 @@ const canh = (p, d, c, them) => (c === 2 ? net(p, d, c, them).replace('linecap="
  * hopDong trả về các bộ phận (đều `up: than`): vỏ ngoài và lòng trong co giãn theo bốn mép, đuôi vươn hay lún theo đáy, chóp đuôi đứng yên. f: { T, B, L, P } dãy mốc dời của đỉnh, đáy, mép trái, mép phải (đơn vị khung, âm là lên trên hay sang trái).
  * Lúc nghỉ hiện hình gốc (`yen`), lúc động đổi sang các mảnh nên spec phải có { tron: true }. */
 export const hopDong = (dur, H, than, f) => {
-  const { x0, x1, y0, y1, r, xa, xb, dinh: [xd, yd] } = H, op = yenDong(dur), T = Object.fromEntries(["T", "B", "L", "P"].map((k) => [k, f[k] ? track("ty", f[k], dur) : null])), v = (k, t) => (T[k] ? tai(T[k], t) : 0);
+  const { x0, x1, y0, y1, xa, xb, dinh: [xd, yd] } = H, op = yenDong(dur), T = Object.fromEntries(["T", "B", "L", "P"].map((k) => [k, f[k] ? track("ty", f[k], dur) : null])), v = (k, t) => (T[k] ? tai(T[k], t) : 0);
   const p = (o, g) => ({ ...khung(dur, o, "than", g), op: op.dong }), dai = (a, b, da, db) => (b + db - a - da) / (b - a);
   // Cạnh phải của đuôi: kéo dọc theo chính nó rồi quay, chóp đứng yên.
   const cheo = (t) => { const dx = xb - xd, dy = y1 - yd, l = Math.hypot(dx, dy), ey = dy + v("B", t), m = Math.hypot(dx, ey) / l, g = Math.atan2(ey, dx) - Math.atan2(dy, dx), u = dx / l, w = dy / l, a = 1 + (m - 1) * u * u, b = (m - 1) * u * w, d = 1 + (m - 1) * w * w, c = Math.cos(g), s = Math.sin(g); return tach(c * a - s * b, s * a + c * b, c * b - s * d, s * b + c * d); };
@@ -20,6 +20,8 @@ export const hopDong = (dur, H, than, f) => {
   return {
     than, yen: { o: than.o, up: "than", op: op.yen },
     kt: p(`${xa} ${y1}`, (t) => ({ ty: B(t) })), dt: p(`${xd} ${yd}`, (t) => ({ sy: (yd - y1 - B(t)) / (yd - y1) })), dp: p(`${xd} ${yd}`, cheo),
+    // Chóp đuôi là chấm tròn riêng, không co giãn: hai cạnh đuôi bị nén hay kéo thì đầu tròn vẫn khớp mép.
+    chop: { o: `${xd} ${yd}`, up: "than", op: op.dong },
     ruot: p(`${x0} ${y0}`, (t) => ({ tx: L(t), ty: Tr(t), sx: dai(x0, x1, L(t), P(t)), sy: dai(y0, y1, Tr(t), B(t)) })),
     ngoai: p(`${n4(x0 - 1)} ${n4(y0 - 1)}`, (t) => ({ tx: L(t), ty: Tr(t), sx: dai(x0 - 1, x1 + 1, L(t), P(t)), sy: dai(y0 - 1, y1 + 1, Tr(t), B(t)) })),
     // Hai lỗ trong mặt nạ để mở sẵn (không có op), nếu không 1 ms đầu vỏ ngoài lấp kín lòng.
@@ -34,10 +36,10 @@ export const hopRuot = ({ x0, x1, y0, y1, r, xb, dinh: [xd, yd] }, c = 1) => hop
 export const hopNet = ({ x0, x1, y0, y1, r, xa, xb, dinh: [xd, yd] }, c = 1) => {
   const den2 = (s) => s.replace(/fill="currentColor"/, 'fill="#000"').replace(AN, "");
   return khoet(den2(hopTron("trong", x0 + 1, x1 - 1, y0 + 1, y1 - 1, r - 1, 1)) + den2(mang("mieng", `M${xa} ${n4(y1 - 1.5)}H${xb}V${n4(y1 + 1.5)}H${xa}Z`, 1, AN)), hopTron("ngoai", x0 - 1, x1 + 1, y0 - 1, y1 + 1, r + 1, c), "b")
-    + net("kt", `M${xa} ${y1}h.0013M${xb} ${y1}h.0013`, c, AN) + canh("dt", `M${xd} ${yd}V${y1}`, c, AN) + net("dp", `M${xd} ${yd}L${xb} ${y1}`, c, AN);
+    + net("kt", `M${xa} ${y1}h.0013M${xb} ${y1}h.0013`, c, AN) + canh("dt", `M${xd} ${yd}V${y1}`, c, AN) + canh("dp", `M${xd} ${yd}L${xb} ${y1}`, c, AN) + net("chop", `M${xd} ${yd}h.0013`, c, AN);
 };
 /** Khối đặc của Fill, Fill Duo. */
-export const hopTo = ({ x0, x1, y0, y1, r, xb, dinh: [xd, yd] }, c = 1) => hopTron("ngoai", x0 - 1, x1 + 1, y0 - 1, y1 + 1, r + 1, c) + duoi({ xd, yd, y1, xb }, c) + canh("dt", `M${xd} ${yd}V${y1}`, c, AN) + net("dp", `M${xd} ${yd}L${xb} ${y1}`, c, AN);
+export const hopTo = ({ x0, x1, y0, y1, r, xb, dinh: [xd, yd] }, c = 1) => hopTron("ngoai", x0 - 1, x1 + 1, y0 - 1, y1 + 1, r + 1, c) + duoi({ xd, yd, y1, xb }, c) + canh("dt", `M${xd} ${yd}V${y1}`, c, AN) + canh("dp", `M${xd} ${yd}L${xb} ${y1}`, c, AN) + net("chop", `M${xd} ${yd}h.0013`, c, AN);
 /** Bốn style của hộp: NET, KHOI, KHOID là hình gốc lúc nghỉ (nét, Fill, Fill Duo). */
 export const veHop = (H, NET, KHOI, KHOID, c = 1, cT = c) => ({
   outline: net("yen", NET, c) + hopNet(H, c),

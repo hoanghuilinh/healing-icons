@@ -16,6 +16,7 @@ Khung 24 x 24. Trạng thái: giao > viết > soát > sửa > xong. Quy trình: 
 | 8/10 | user-arrow-left, user-arrow-right, user-bubble-check, user-cap, user-change | đã soát lần một: 9 bản sẵn sàng; user-change trong khung (mẩu vụn lúc lướt qua nhau) và vài chỗ nhỏ đang sửa | user-change: đổi hẳn chỗ thay vì nửa đường, người thu 0,90 đến 0,94 giữa đường. user-bubble-check: vai giãn 1,22 (tự do 1,25). user-cap ở 16 px Outline: mũ và đầu hơi giống hai vòng chồng |
 | 8/11 | user-construction-worker, user-contact, user-crown, user-designer, user-developer | xong | Soát độc lập hai lần, sẵn sàng; lần nới `RUT.dinh` cuối của user-developer (0,29 còn 0,25 rồi 0,22) chỉ phiên C xem lại. Chờ quyết: user-construction-worker trong khung thu cả người còn 0,9. Yếu: user-designer và user-developer ở 16 px chủ yếu thấy đốm, ngoặc; user-construction-worker gần `doctor` |
 | 8/12 | user-feather, user-focus, user-gallery, user-globe, user-group | đang viết | |
+| 8/13 | user-history, user-laptop, user-list, user-long-hair, user-long-hair-2 | đang viết | |
 
 Phiên A xem nhóm 8/1 (31/12/2026): duyệt cách làm, đi thẳng tới hết đợt. Cuối đợt nếu dư thời gian: thử co `notes` trong khung 0,9 đến 0,95 để hai tờ đi xa hơn.
 

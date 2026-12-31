@@ -123,3 +123,6 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Lấy đà không được nổi hơn động tác chính: so góc và độ dạt của hai nhịp bằng số, lấy đà khoảng một nửa đến hai phần ba (`edit-square-plus`).
 - Dấu cộng phóng trên 1,35 thì nét dày gần gấp rưỡi cạnh bên cạnh: muốn nổi thì xoay hoặc dạt, đừng phóng thêm (`edit-square-plus`).
 - Dây liền có đuôi quất: đuôi lệch vòng quá khoảng 15 độ là hiện gờ ở chỗ nối (`lasso-sparkle`).
+- Khói, sợi mảnh vẽ lại từ sau vạch: chỉ cho hiện khi đã ló hơn 1 đơn vị, không thì thành cục u trên vạch (`smoking-ban`).
+- Khe khoét quanh đầu bút mà chỉ ăn một góc vật bên dưới thì thành vết gặm: cho vật dưới trượt theo để khe không leo tới góc, hoặc bỏ khe (`ruler-pen` Fill Duo).
+- Đo khe Fill Duo phải bỏ cả độ mờ của nhóm cha, không thì công cụ trả số rác 1976.

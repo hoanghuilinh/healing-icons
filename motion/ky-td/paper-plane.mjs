@@ -7,7 +7,7 @@ export default {
   y: "Máy bay giấy lùi lấy đà rồi lượn trọn một vòng nhào lộn, về đúng đường bay thì chúi nhẹ và thăng bằng",
   // Tâm vòng lượn nằm phía lưng máy bay, vuông góc với hướng bay, nên mũi luôn đi trước.
   spec: spec(DUR, {
-    root: { o: "9.6 9", tx: "170G -2, 400G 0", ty: "170G 1.4, 400G 0", r: "170G 9, 920S -366, 1100G -360" },
+    root: { o: "9.7 9.25", tx: "170G -2, 400G 0", ty: "170G 1.4, 400G 0", r: "170G 9, 920S -366, 1100G -360" },
     duoi: { o: "7.6667 14.6133", ...Object.fromEntries(["r", "k", "sx", "sy"].map((k) => [k, ghi((t) => g(t)[k], DUR)])) },
   }, { tron: true }),
   ve: goc.ve,

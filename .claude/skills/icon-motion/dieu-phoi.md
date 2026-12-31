@@ -24,7 +24,7 @@ Mỗi agent nhận 5 icon kèm ý (đợt đang làm: `dot-100.md`, đọc cả 
 ## Bản tự do (`motion/ky-td/<tên>.mjs`)
 Làm sau khi bản trong khung đã sạch. Đọc `motion/ky-td/_td.mjs` và `trash.mjs`, `star.mjs`, `gift.mjs`, `user-lock.mjs` cùng thư mục.
 - Dùng lại `ve` của bản trong khung (`import goc from "../ky/<tên>.mjs"`, `ve: goc.ve`), chỉ viết lại `spec` và câu `y`. Cùng ý, cùng câu chuyện; không phải chỉ nhân số lên, mà cho vật làm trọn động tác khi không còn vướng khung: nhấc cao, văng rộng, mở hẳn. Số trong `drawing.md` dùng thẳng: đi 2 đến 8 đơn vị, nghiêng 8 đến 30 độ hoặc trọn vòng, co giãn 0,8 đến 1,2.
-- Được tràn khung, nhiều nhất khoảng 8 đơn vị. Vật lúc nào cũng còn nhìn thấy, không bay mất rồi bay lại. Bỏ các mẹo lấy chỗ của bản trong khung (thu nhỏ, giữ lùi ở mép).
+- Được tràn khung, tối đa 6 đơn vị mỗi phía (Linh chốt 31/12/2026), thường thì từ 4 trở xuống; đo bằng `node --no-warnings scripts/motion-vat/tran.cjs <tên,tên>`. Vật lúc nào cũng còn nhìn thấy, không bay mất rồi bay lại. Bỏ các mẹo lấy chỗ của bản trong khung (thu nhỏ, giữ lùi ở mép).
 - Mặt nạ (`khoet`) chỉ phủ từ -12 đến 36: phần động không ra quá vùng đó. Khoảng hở trong mặt nạ phải đi theo dấu như bản trong khung.
 - Vật vốn không cần chỗ (nét tự vẽ, kim quay tại chỗ) thì vẫn viết file, chỉ nới phần nào thật sự được lợi; nói rõ trong báo cáo.
 - Kiểm: `npm run -s motion:ky -- <tên,tên> <thư mục ảnh khác> --tu-do` phải in "đạt" (dòng "ra ngoài khung nhiều nhất" chỉ là số đo), rồi `TD=1 node --no-warnings scripts/motion-vat/giat.cjs <tên,tên>` và `nhoe.cjs` cũng vậy (biến `TD=1` là đo bản tự do, `phong.cjs` cũng nhận), rồi nhìn ảnh cả 4 style như bản trong khung.

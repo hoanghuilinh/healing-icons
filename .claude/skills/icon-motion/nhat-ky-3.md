@@ -73,6 +73,10 @@
 - (8/18) Đầu người sau tách khỏi đầu người trước: tách hẳn cho nhanh (10 đến 20 ms), đừng để vành mỏng dưới 0,8 kéo dài.
 - (8/18) Xu tung: mở tròn mặt ở đỉnh thì mới nhận ra là xu; vạch cạnh chỉ thoáng lúc lật. Có vật bay qua vai thì thêm `{tron:true}` để rê lại không va.
 
+- (8/16) Khối tóc hay mũ nghiêng trên đầu: xoay quanh chân tóc đang nhìn thấy (bù `tx` theo góc và độ nhấc), không quanh điểm cũ; lệch 0,46 là đã lòi góc và đọc thành mũ úp.
+- (8/16) Cúi đầu: tóc phủ tối đa khoảng 72% mặt, chừa cằm, nếu không thành đĩa xám hoặc khối đen.
+- (8/16) Đầu nghiêng cùng lúc với chi tiết bật thì hai góc trừ nhau; cho đầu nghiêng ít (khoảng 6 độ) để chi tiết là nhân vật chính.
+
 ## Ý đã dùng
 | Icon | Động tác |
 |---|---|
@@ -171,3 +175,8 @@
 | `users-6` | người giữa thụp trốn rồi bật lên ú oà, hai bên ngả ra |
 | `users-4` | người trái lấy đà huých sang trêu, bạn bị hất ngả ra |
 | `users-coin` | xu bật lên lật mở mặt ở đỉnh, hai người ngả nhường chỗ rồi chúi vào xem |
+| `user-short-hair-2` | lắc đầu, mái chéo văng sang bên kia rồi quăng về |
+| `user-short-hair-3` | tóc vuông ấn bẹp rồi vọt cao như lò xo |
+| `user-short-hair-4` | cúi gập đầu chào, tóc phủ xuống, ngẩng phắt |
+| `user-short-hair-5` | chỏm tóc bị vít cong rồi bật rung như thước |
+| `user-short-hair-badge` | đưa ngực quẹt thẻ, thẻ lướt thành vệt rồi trượt về |

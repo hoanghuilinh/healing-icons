@@ -14,7 +14,7 @@ const YEN = "M20.7661 11.6667C21.5777 10.4834 21.8958 8.9603 21.488 7.4066C21.24
 /** Dấu trừ và quả tim cùng chạy, bản trong khung và bản tự do dùng chung. */
 export const truXep = (dur, tim, ds) => { const T = truTim(ds, dur, { y: 15.6667, trai: 15.6667, phai: 22.3333 }); return { T, bp: timTheo(dur, TIM2, { tim, bp: T.bp, dau: T.dau, nghi: [[20.7661, 11.6667], [13.6928, 19.1259]] }) }; };
 const DUR = 900, { T, bp } = truXep(DUR,
-  { sx: "140O 1.04, 180L 1.04, 480S .87, 530L .87, 645O 1.06, 790G .99, 870G 1", sy: "140O 1.05, 180L 1.05, 480S .8, 530L .8, 645O 1.07, 790G .99, 870G 1", r: "180L 0, 480S 7, 530L 7, 650O -1.5, 800G 0" },
+  { sx: "140O 1.04, 180L 1.04, 480S .88, 530L .88, 645O 1.06, 790G .99, 870G 1", sy: "140O 1.05, 180L 1.05, 480S .84, 530L .84, 645O 1.07, 790G .99, 870G 1", r: "180L 0, 480S 7, 530L 7, 650O -1.5, 800G 0" },
   [[0, "L", 15.6667, 22.3333], [150, "O", 17.6, 20.6], [185, "G", 17.6, 20.6], [340, "O", 14.4, 22.85], [530, "L", 14.4, 22.85], [660, "G", 16.2, 22.3333], [800, "G", 15.6667, 22.3333]]);
 export default {
   y: "Dấu trừ co ngắn rồi kéo dài ra rút hơi quả tim, tim xẹp dần lún thấp xuống và ngả sang bên như bóng xì, dấu trừ thu về thì một nhịp đập bơm tim căng tròn lại",

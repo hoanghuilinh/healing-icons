@@ -13,10 +13,10 @@ const VIEN = "M11.2347 3.6667H5C3.5267 3.6667 2.3333 4.8613 2.3333 6.3333V15C2.3
 export default {
   y: "Đốm sáng thu nhỏ xoay ngược hút tấm bảng ngả về phía nó, rồi bùng to xoay một phần tư vòng thổi bạt tấm bảng sang trái, hai chân giá bám sàn oằn theo rồi bảng đứng thẳng lại",
   spec: spec(DUR, {
-    ...giaBang(DUR, { ngang: `40L 0, 195G .6667, ${T + 18}L .6667, ${T + 160}O -1.1467, ${T + 185}L -1.1467, ${T + 345}S .4, ${T + 475}S 0` }), ...hinhNguyen(DUR),
+    ...giaBang(DUR, { ngang: `40L 0, 195G .6667, ${T + 18}L .6667, ${T + 160}O -.9, ${T + 185}L -.9, ${T + 345}S .4, ${T + 475}S 0` }), ...hinhNguyen(DUR),
     khuyet: { o: "22.6667 2.6667", up: "bang", op, s: KHEP.replaceAll("KEP", ".85").replaceAll("NGHI", "1") }, d1: dau("10.6667 3.6667"), d2: dau("21.6667 12.6667"),
     // Đốm chạm mép phải và mép trên khung: bùng chéo vào lòng bảng, lúc động giữ lùi vào 0,12.
-    dom: { o: "19 5", deu: 90, r: `165O -20, 195L -20, 425S 96, 590G 88.5, 740G 90`, s: `165O .5, 200L .5, ${T + 35}F .98, 425O 1.05, 485L 1.05, 645G .94, 790G 1`, tx: `2L -.16, 170G -.16, ${T + 35}G -.6, 425G -.6667, 485G -.6667, 640G -.16, 897L -.16, 899L 0`, ty: `2L .16, 170G .16, ${T + 35}G .2667, 425G .4533, 485G .4533, 640G .16, 897L .16, 899L 0` },
+    dom: { o: "19 5", deu: 90, r: `165S -20, 195L -20, 425S 96, 590G 88.5, 740G 90`, s: `165S .5, 200L .5, ${T + 35}F .98, 425O 1.05, 485L 1.05, 645G .94, 790G 1`, tx: `2L -.16, 170G -.16, ${T + 35}G -.6, 425G -.6667, 485G -.6667, 640G -.16, 897L -.16, 899L 0`, ty: `2L .16, 170G .16, ${T + 35}G .2667, 425G .4533, 485G .4533, 640G .16, 897L .16, 899L 0` },
     quang: { o: "19 5", s: `165G .7, 215L .7, 300S 1.12, ${T + 40}G 1.66, 425O 1.76, 575L 1.72, 740G 1`, tx: `170G -.16, 425G -.6667, 485G -.6667, 640G -.16, 800G 0`, ty: `170G .16, 425G .4533, 485G .4533, 640G .16, 800G 0` },
   }, { tron: true }),
   ve: veBang({

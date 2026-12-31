@@ -23,6 +23,7 @@ s.listen(0, async () => {
     await p.locator("#kq-map-check-sua").scrollIntoViewIfNeeded(); await p.screenshot({ path: `${A}/e${w}${t}.png` });
     await p.click('label:has(#loc-2)'); await p.waitForTimeout(200); console.log("sửa:", await noi());
     await p.click('label:has(#loc-0)'); await p.fill("#tim", "bell"); await p.waitForTimeout(900); console.log("tìm bell:", await noi(), await p.evaluate(() => document.querySelector("#kq-bell-dat")?.checked));
+    await p.click("label:has(#that)"); await p.waitForTimeout(300); console.log("thử trong nút:", await noi(), await p.evaluate(() => [...document.querySelectorAll(".the")][0].querySelectorAll(".that svg").length + " icon, nút cao " + document.querySelector(".that>span").offsetHeight)); await p.screenshot({ path: `${A}/f${w}${t}.png` }); await p.click("label:has(#that)");
     await p.fill("#tim", "zzzz"); await p.waitForTimeout(400); console.log("rỗng:", await p.evaluate(() => document.querySelector("#trong").hidden));
     await p.selectOption("#dot", "dau"); await p.waitForTimeout(700); console.log("35 đầu:", await noi(), tai.join()); await c.close();
   }

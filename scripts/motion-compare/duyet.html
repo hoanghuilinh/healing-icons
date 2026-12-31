@@ -25,12 +25,19 @@ body{font-family:var(--font-sans)}
 .san:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
 .san svg.to,.san .khung{width:88px;height:88px}
 .san .khung{position:absolute;inset:0;margin:auto;outline:1px dashed color-mix(in oklab,var(--foreground) 28%,transparent)}
-.san svg.nho{position:absolute;right:16px;bottom:16px;width:24px;height:24px}
-@media(max-width:639px){.san svg.nho{right:8px;bottom:8px}}
+.san .khung.ngoai{width:calc(88px*32/24);height:calc(88px*32/24);outline-color:color-mix(in oklab,var(--foreground) 16%,transparent)}
+/* Thử trong nút: icon đúng cỡ 24 px trong nút 32 px, và trong nút 32 px có chữ cách icon 8 px. */
+.that{display:none;flex-direction:column;align-items:center;gap:20px;font-size:.875rem;font-weight:500}
+.that>span{display:flex;align-items:center;gap:8px;height:32px;padding:0 12px 0 4px;border-radius:var(--radius-md);background:var(--background);box-shadow:inset 0 0 0 1px var(--border);white-space:nowrap}
+.that>span:first-child{width:32px;padding:0 4px}
+.that svg{width:24px;height:24px;flex:none}
+body.xem-that .that{display:flex}body.xem-that .san>:is(.khung,svg){display:none}
+.san>svg.nho{position:absolute;right:16px;bottom:16px;width:24px;height:24px}
+@media(max-width:639px){.san svg.to,.san .khung{width:72px;height:72px}.san .khung.ngoai{width:96px;height:96px}.san>svg.nho{right:8px;bottom:8px}}
 .ky svg{overflow:hidden}.td svg{overflow:visible}
 </style></head>
 <body class="bg-background text-foreground antialiased"><main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col gap-6">
-<header class="flex flex-col gap-2 max-w-2xl"><h1 class="text-3xl font-semibold tracking-tight">Duyệt chuyển động</h1><p class="text-muted-foreground">Rê chuột hoặc chạm vào ô để chạy. Bản trong khung không vượt đường nét đứt; bản tự do ra ngoài tối đa 4 px. Bấm Đạt hoặc Cần sửa, mọi lựa chọn tự lưu.</p></header>
+<header class="flex flex-col gap-2 max-w-2xl"><h1 class="text-3xl font-semibold tracking-tight">Duyệt chuyển động</h1><p class="text-muted-foreground">Rê chuột hoặc chạm vào ô để chạy. Đường nét đứt trong là khung 24 px; bản tự do có thêm đường ngoài 32 px, không được vượt. Bấm Đạt hoặc Cần sửa, mọi lựa chọn tự lưu.</p></header>
 <div class="thanh bg-background flex flex-col gap-3 py-3 -mx-2 px-2">
 <div class="flex flex-wrap items-center gap-3">
 <select class="select" id="dot" aria-label="Đợt"></select>
@@ -39,6 +46,7 @@ body{font-family:var(--font-sans)}
 </div>
 <div class="flex flex-wrap items-center gap-3">
 <fieldset id="st-nhom"><legend class="sr-only">Style</legend><div class="button-group"><label class="btn" data-variant="outline" data-size="sm"><input type="radio" name="st" id="st-0" value="outline" checked>Outline</label><label class="btn" data-variant="outline" data-size="sm"><input type="radio" name="st" id="st-1" value="outline-duo">Outline Duo</label><label class="btn" data-variant="outline" data-size="sm"><input type="radio" name="st" id="st-2" value="fill">Fill</label><label class="btn" data-variant="outline" data-size="sm"><input type="radio" name="st" id="st-3" value="fill-duo">Fill Duo</label></div></fieldset><fieldset id="td-nhom"><legend class="sr-only">Tốc độ</legend><div class="button-group"><label class="btn" data-variant="outline" data-size="sm"><input type="radio" name="td" id="td-0" value="1" checked>1x</label><label class="btn" data-variant="outline" data-size="sm"><input type="radio" name="td" id="td-1" value="0.5">0,5x</label><label class="btn" data-variant="outline" data-size="sm"><input type="radio" name="td" id="td-2" value="0.25">0,25x</label></div></fieldset>
+<label class="btn" data-variant="outline" data-size="sm"><input type="checkbox" id="that">Thử trong nút 32 px</label>
 <button type="button" class="btn" data-variant="outline" data-size="sm" id="het"><!--icon:sound-music/media-play-->Chạy lại phần đang xem</button>
 </div>
 <p class="text-sm text-muted-foreground" id="dem" role="status">Đang tải danh sách icon</p></div>

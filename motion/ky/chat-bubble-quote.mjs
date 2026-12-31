@@ -21,9 +21,9 @@ export const haiNgoac = (y) => {
 // Hai ngón nhấc lên lần lượt (n2 trễ 80 ms), rồi cùng gập xuống hai nhịp quanh gốc ngón.
 const ngon = (x, d) => ({
   o: `${x} 13.6667`, up: "than",
-  ty: `${90 + d}G .7, ${210 + d}O -1.1, 330L -1.1, 410G .5, 490G -.7, 575G .4, 710G -.1, 860G 0`,
-  r: `${90 + d}G 5, ${210 + d}O -11, 330L -11, 410G 17, 490G -4, 575G 12, 710G -2, 860G 0`,
-  sy: `${90 + d}G .95, ${210 + d}O 1.05, 330L 1.05, 410G .9, 490G 1.02, 575G .93, 710G 1`,
+  ty: `${90 + d}G .7, ${210 + d}O -.7, 330L -.7, 410G .5, 490G -.5, 575G .4, 710G -.1, 860G 0`,
+  r: `${90 + d}G 5, ${210 + d}O -16, 330L -16, 410G 17, 490G -7, 575G 12, 710G -2, 860G 0`,
+  sy: `${90 + d}G .95, ${210 + d}O 1, 330L 1, 410G .9, 490G 1, 575G .93, 710G 1`,
 });
 export default {
   y: "Hai dấu ngoặc nhấc lên lần lượt như hai ngón tay giơ lên làm dấu trích dẫn, rồi cùng gập xuống hai nhịp, mỗi nhịp giật bong bóng gật ngửa quanh đỉnh đuôi",

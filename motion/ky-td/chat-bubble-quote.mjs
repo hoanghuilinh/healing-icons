@@ -3,9 +3,9 @@ import goc from "../ky/chat-bubble-quote.mjs";
 // Mỗi ngón nhấc lên kéo bong bóng lên một nấc; hai nhịp gập đập bong bóng xuống lại, ngửa hẳn quanh đỉnh đuôi.
 const ngon = (x, d) => ({
   o: `${x} 13.6667`, up: "than",
-  ty: `${90 + d}G .8, ${215 + d}O -1.1, 345L -1.1, 430G .6, 520G -.8, 610G .5, 750G -.1, 900G 0`,
-  r: `${90 + d}G 6, ${215 + d}O -13, 345L -13, 430G 21, 520G -6, 610G 15, 750G -2, 900G 0`,
-  sy: `${90 + d}G .93, ${215 + d}O 1.07, 345L 1.07, 430G .87, 520G 1.03, 610G .91, 750G 1`,
+  ty: `${90 + d}G .8, ${215 + d}O -.7, 345L -.7, 430G .45, 520G -.5, 610G .5, 750G -.1, 900G 0`,
+  r: `${90 + d}G 6, ${215 + d}O -19, 345L -19, 430G 21, 520G -9, 610G 15, 750G -2, 900G 0`,
+  sy: `${90 + d}G .93, ${215 + d}O 1, 345L 1, 430G .87, 520G 1, 610G .91, 750G 1`,
 });
 export default {
   y: "Hai dấu ngoặc giơ lên lần lượt như hai ngón tay làm dấu trích dẫn, nhấc bong bóng lên hai nấc, rồi cùng gập mạnh hai nhịp, mỗi nhịp đập bong bóng ngửa quanh đỉnh đuôi và hạ xuống",

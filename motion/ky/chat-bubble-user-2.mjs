@@ -29,14 +29,14 @@ export const veNoi = {
   fill: mang("dau", tron(6.068, 11.6667, 3.6667)) + mang("vaiT", VAIT) + bongKhoi,
   "fill-duo": mo(0.4, bongKhoi) + mang("dau", tron(6.068, 12.3404, 3)) + mang("vaiT", VAID),
 };
-// Nói hai tiếng: mỗi tiếng đầu chồm tới một cái, bong bóng dài thêm một nấc; tiếng sau dài hết và hất nghiêng lên.
+// Nói hai tiếng: mỗi tiếng đầu chồm tới một cái, bong bóng dài thêm một nấc; tiếng sau dài quá cỡ nghỉ và hất nghiêng lên.
 // Hình gốc chạm mép 24 và mép 0: lúc động bong bóng giữ hụt 0,16, vai giữ lùi 0,15 tới ms cuối.
 export default {
-  y: "Người rụt đầu ra sau lấy hơi, bong bóng co ngắn về phía đuôi, rồi chồm tới nói hai tiếng, mỗi tiếng bong bóng bật dài thêm một nấc, tiếng sau hất nghiêng quanh đuôi rồi hạ về",
+  y: "Người rụt đầu ra sau lấy hơi, bong bóng co ngắn về phía đuôi, rồi chồm tới nói hai tiếng, mỗi tiếng bong bóng bật dài thêm một nấc, tiếng sau dài quá cỡ một chút, hất nghiêng quanh đuôi rồi hạ về",
   spec: spec(920, {
-    ...dai("2L -.16, 175S -4.4, 215L -4.4, 325O -2.2, 375L -2.2, 520O -.16, 560L -.16, 700G -.5, 830G -.16, 918L -.16, 919L 0", "2L .16, 175S 2.5, 215L 2.5, 325O 1.7, 375L 1.7, 520O 1.3, 560L 1.3, 700G .16, 918L .16, 919L 0",
-      { r: "175S 5, 215L 5, 325O -2, 380G 2, 520O -6.5, 560L -6.5, 700G 1.2, 840G 0" }),
-    dau: { o: "6.068 11.6667", tx: "170S -2.1, 200L -2.1, 310O .3, 360G -.6, 495O .5, 550L .5, 700G -.2, 840G 0", ty: "170S .3, 200L .3, 310O .6, 360G -.1, 495O .7, 550L .7, 700G -.1, 840G 0" },
+    ...dai("2L -.16, 175S -3.2, 215L -3.2, 325O -1.3, 375L -1.3, 520O .6, 560L .6, 700G -.5, 830G -.16, 918L -.16, 919L 0", "2L .16, 175S 2, 215L 2, 325O 1.2, 375L 1.2, 520O .2, 560L .2, 700G .16, 918L .16, 919L 0",
+      { r: "175S 5, 215L 5, 325O -2, 380G 2, 520O -5, 560L -5, 700G 1.2, 840G 0", tx: "375L 0, 520O -.3, 560L -.3, 700G 0", ty: "375L 0, 520O .8, 560L .8, 700G 0" }),
+    dau: { o: "6.068 11.6667", tx: "170S -2.1, 200L -2.1, 310O .3, 360G -.6, 495O .2, 550L .2, 700G -.2, 840G 0", ty: "170S .3, 200L .3, 310O .6, 360G -.1, 495O .7, 550L .7, 700G -.1, 840G 0" },
     vai: { o: "6.068 22.3333", tx: "2L .15, 900L .15, 918L .1, 919L 0", r: "170S -5, 200L -5, 310O 3, 360G -1, 495O 6, 550L 6, 700G -1, 840G 0", s: "170S .96, 550L .96, 700G 1" },
     vaiT: { o: "6.068 22.3333", tx: "2L .15, 900L .15, 918L .1, 919L 0", k: "170S 12, 200L 12, 310O -6, 360G 1, 495O -13, 550L -13, 700G 3, 840G 0", sx: "170S .95, 550L .95, 700G 1", sy: "170S 1.02, 200L 1.02, 310O .96, 360G .98, 495O .93, 550L .93, 700G 1.01, 840G 1" },
   }, { tron: true }),

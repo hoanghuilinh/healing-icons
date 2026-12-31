@@ -18,7 +18,7 @@ const phu = (c) => net("can", CAN, 1, PHANG) + net("dau", DAU, c);
 // Thân được kéo đi: đầu trên trôi trước, đuôi bị bỏ lại (k quanh mép trên); phanh lại thì cả khối vểnh đuôi quanh góc dưới phải (root).
 const DI = "170S -4.4, 205L -4.4, 365O 3, 450L 3, 650G -.6, 800G 0";
 export default {
-  y: "Mũi tên lùi sâu chạm vào lưng bong bóng làm nó trượt lui, rồi phóng tới kéo cả bong bóng trượt theo, đuôi bị bỏ lại phía sau, phanh gấp thì đuôi vểnh lên rồi rơi về",
+  y: "Mũi tên lùi sâu về sát lưng bong bóng, đẩy nó trượt lui, rồi phóng tới kéo cả bong bóng trượt theo, đuôi bị bỏ lại phía sau, phanh gấp thì đuôi vểnh lên rồi rơi về",
   spec: spec(900, {
     root: { o: "18.3333 17.6667", r: "390L 0, 520O 5, 550L 5, 690F 0, 780O -.8, 880G 0" },
     ...phong(DI, 11),

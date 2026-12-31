@@ -37,5 +37,5 @@
 ## Tiến độ
 | Nhóm | Trạng thái | Chỗ yếu |
 |---|---|---|
-| 1 | viết xong hai bản, đã xem ảnh, CHỜ SOÁT ĐỘC LẬP. Hàm chung: `chat-bubble-quote.mjs` (`vuong`, `NET`, `KHOI`, `KHOID`, `haiNgoac`), `chat-bubble-smile.mjs` (`mieng`, `nuaMieng`, `dai`, `doiNghi`), `chat-bubble-writing.mjs` (`baCham`), `chat-bubble-forward.mjs` (`phong`, `doi`), `chat-bubble-user-2.mjs` (`dai` bong bóng đổi cỡ nét đều) | quote trong khung gập nhỏ ở 16 px |
+| 1 | xong hai bản, đã soát độc lập và sửa. Hàm chung: `chat-bubble-quote.mjs` (`vuong`, `NET`, `KHOI`, `KHOID`, `haiNgoac`), `chat-bubble-smile.mjs` (`mieng`, `nuaMieng`, `dai`, `doiNghi`), `chat-bubble-writing.mjs` (`baCham`), `chat-bubble-forward.mjs` (`phong`, `doi`), `chat-bubble-user-2.mjs` (`dai` bong bóng đổi cỡ nét đều) | quote trong khung gập nhỏ ở 16 px |
 | 2 | xong hai bản, đã soát độc lập và sửa. Hàm chung: `chats.mjs` (`netNe`, `haiBong`), `circle-compose.mjs` (`cungHo`, `butTua`, `khoanh`), `circle-compose-2.mjs` (`BUT`, `VONG`, `vongNe`, `xoayBut`), `chat-task.mjs` (`veNhac`, `hoNhac`, `conTro`), `chat-info.mjs` (`chamVong`, `BONG`, `KHOI`) | chats trong khung đi ngắn; circle-compose Fill Duo là rãnh khoét trong đĩa, nhạt hơn ba style kia, nhất là nền tối |

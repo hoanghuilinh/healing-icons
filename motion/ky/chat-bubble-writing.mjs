@@ -7,7 +7,7 @@ export const cham = (x, y) => `M${x} ${+(y + 1.3333).toFixed(4)}c-.736 0-1.3333-
 export const baCham = (y) => ({ phu: (c) => X.map((x, i) => mang(`c${i + 1}`, cham(x, y), c, i ? `opacity="${MO[i]}"` : "")).join(""), lo: X.map((x, i) => den(`l${i + 1}`, cham(x, y))).join("") });
 /** Đốm sáng chạy qua: lúc `t` chấm to `to` lần và sáng hẳn, trước đó nhỏ và tối, sau đó tắt dần. nen: độ mờ lúc nghỉ. */
 export const sang = (x, y, nen, t, { to = 1.65, nho = 0.9, toi = 0.4, tat = 0.55, dau = 110, qua = 125, het = 800 } = {}) => {
-  const v = (a) => +(a / nen).toFixed(4), cho = Math.max(dau + 10, t - qua);
+  const v = (a) => +(a / nen).toFixed(4), cho = Math.max(dau + 10, t - qua + 20); // chấm sau đợi chấm trước bắt đầu xẹp để hai chấm to không chạm nhau
   return {
     o: `${x} ${y}`, up: "than",
     s: `${dau}G ${nho}, ${cho}L ${nho}, ${t}G ${to}, ${t + 25}L ${to}, ${t + 25 + qua}G .9, ${het - 60}G 1.05, ${het + 40}G 1`,

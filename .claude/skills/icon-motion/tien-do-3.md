@@ -21,7 +21,7 @@ Khung 24 x 24. Trạng thái: giao > viết > soát > sửa > xong. Quy trình: 
 | 8/15 | user-msg, user-music, user-phone, user-position, user-short-hair | xong | Soát độc lập ba lần. user-phone xoay 135 độ. user-position về hẳn chỗ ở 81 đến 83%, khe đầu tới thân 0,6 do hình gốc 0,7. Yếu: user-short-hair Fill Duo 16 px, lọn trán hơi giống lưỡi trai |
 | 8/18 | users-3, users-4, users-5, users-6, users-coin | đang viết | |
 | 8/19 | users-flag, users-separation, users-shaking-hands, at-sign, blog | xong | Soát độc lập hai lần; nhịp viết của blog trong khung sửa sau đó, chỉ phiên C xem lại. Đổi ý users-flag (kéo cờ) vì trùng flag, blog vì trùng note. blog tự do tràn 2,0 (xa hơn thì lộ góc khuyết trang). Yếu: at-sign tự do ở 16 px quanh 270 ms hơi giống a) |
-| 8/20 | chat-bot, chat-bubble-arrow-right, chat-bubble-clip, chat-bubble-content, chat-bubble-flag | đang soát độc lập | Đổi ý chat-bubble-content (cuộn chat) vì trùng user-list. chat-bot: riêng bong bóng xẹp 0,72 rồi phồng |
+| 8/20 | chat-bot, chat-bubble-arrow-right, chat-bubble-clip, chat-bubble-content, chat-bubble-flag | đang sửa theo người soát | Đổi ý chat-bubble-content (cuộn chat) vì trùng user-list. chat-bot: riêng bong bóng xẹp 0,72 rồi phồng |
 
 Phiên A xem nhóm 8/1 (31/12/2026): duyệt cách làm, đi thẳng tới hết đợt. Cuối đợt nếu dư thời gian: thử co `notes` trong khung 0,9 đến 0,95 để hai tờ đi xa hơn.
 

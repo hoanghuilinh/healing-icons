@@ -12,6 +12,7 @@ Khung 24 x 24. Trạng thái: giao > viết > soát > sửa > xong. Quy trình: 
 | 8/6 | people-2, people-3, people-roof, people-roof-2, person | xong (soát hai lần; khấc vai person sửa sau lần soát hai, phiên C tự xem lại) | person: người lạ có thể đọc là "xoay người hai bên" thay vì trọn một vòng, ở 16 px Fill, Fill Duo yếu hơn; thân ghép 14 bộ phận nên file nặng hơn, chưa đo cỡ. people-3: gai mảnh 0,2 ở chân người sau, chỉ thấy từ khoảng 200 px. people-roof-2: ở Fill Duo hai vai liền một khối nên đọc ra "tựa vào nhau" hơn là "ôm" |
 | 8/7 | person-dress, person-arrow-down, person-arrow-up, person-dress-arrow-down, person-dress-arrow-up | bản nháp đã lưu (dừng giữa chừng vì hết hạn mức), đang kiểm nốt bản tự do | |
 | 8/8 | side-profile, side-profile-2, side-profile-connection, side-profile-headphones, social-distancing | bản nháp đã lưu (dừng giữa chừng vì hết hạn mức), đang kiểm nốt | |
+| 8/9 | square-user, square-user-sparkle-2, take-selfie, trainer, user-alien | đang viết | |
 
 Phiên A xem nhóm 8/1 (31/12/2026): duyệt cách làm, đi thẳng tới hết đợt. Cuối đợt nếu dư thời gian: thử co `notes` trong khung 0,9 đến 0,95 để hai tờ đi xa hơn.
 

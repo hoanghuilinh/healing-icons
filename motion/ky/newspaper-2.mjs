@@ -17,8 +17,8 @@ export default {
   y: "Như tin nóng trong phim: tờ báo lùi ra xa vặn ngược lấy đà, xoay tít trọn một vòng bay tới, đập phập vào mặt người xem, tờ sau văng ra rồi khép lại, hai dòng tít chạy vụt ra",
   spec: spec(DUR, bayToi(DUR, {
     root: { r: `100S -12, ${quayDeu(100, 520, -12, 364, 24)}, 555L 364, 710G 359, 840G 360`, s: "110S .85, 200L .8, 430L .8, 530F 1.03, 565L 1.03, 710G .985, 840G 1" },
-    gay: "100S 3, 300S -9, 440L -9, 555F 3, 700G -2, 830G 0",
-    c1: "150S 3.4, 420L 3.4, 560O 8.1, 710G 7.3333", c2: "150S 3.4, 475L 3.4, 610O 8.1, 760G 7.3333",
+    gay: "100S 3, 300S -14, 400L -14, 525F 3.5, 565L 3.5, 700G -2, 830G 0",
+    c1: "150S 6, 420L 6, 560O 8.1, 710G 7.3333", c2: "150S 4, 475L 4, 610O 8.1, 760G 7.3333",
   }), { tron: true }),
   ve: {
     outline: net("to", TO) + net("gay", GAY) + chu(2),

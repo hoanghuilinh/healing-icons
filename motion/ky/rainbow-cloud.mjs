@@ -17,18 +17,18 @@ export const caVong = (dur, { con, luc, qua, ve, may }) => {
     const L = dai(r, goc(k)[i]), E = L + DAI[i], d = (u) => n4((1 - u / E) / 1.01), [a, b, c, e] = luc(i);
     bp["cf"[k] + i] = { o: "12 12", op: HIEN, d: `0L ${d(L)}, ${a}L ${d(L)}, ${b}G ${d(L * con[i])}, ${c}L ${d(L * con[i])}, ${e}S ${d(L + qua[i])}, ${ve(i)}G ${d(L)}` };
   }));
-  // Nền nhạt giữa hai dải trong: một nét đen quét từ chân lên, luôn dừng ở dải nào đang ngắn hơn.
-  const [a, b] = luc(1), [, , c, e] = luc(1), LQ = Math.PI * 4.5 + 2.3333, d = (u) => n4((1 - u / LQ) / 1.01), g = Math.max(1 - con[0], 1 - con[1]) * 180 * 0.86 * D * 4.5;
-  bp.quet = { o: "12 12", op: HIEN, d: `0L ${d(0)}, ${a}L ${d(0)}, ${b}G ${d(g + 1.4)}, ${c}L ${d(g + 1.4)}, ${e}S ${d(0)}` };
+  // Nền nhạt giữa hai dải trong: một nét đen đầu tròn quét từ dưới chân lên (đầu nét ở chân dải cách gốc 4 đơn vị), dừng ở dải nào đang co nhiều hơn.
+  const [a, b, c, e] = luc(1), LQ = Math.PI * 4.5 + 5.3333, d = (u) => n4((1 - u / LQ) / 1.01), gocCo = Math.max(...[0, 1].map((i) => (dai(BAN[i], goc(0)[i]) * (1 - con[i]) - 1.3333) / BAN[i])), g = 5.2 + 4.5 * gocCo;
+  bp.quet = { o: "12 12", op: HIEN, d: `0L ${d(1.5)}, ${a}L ${d(3)}, ${b}G ${d(g)}, ${c}L ${d(g)}, ${e}S ${d(3.6)}, ${e + 25}L ${d(1.5)}` };
   return bp;
 };
 const day = (k, c) => BAN.map((r, i) => net("yen", cung(r, goc(k)[i]), c) + net("cf"[k] + i, cung(r, goc(k)[i], DAI[i]), c, AN));
-const QUET = `<path data-part="quet" ${AN} fill="none" stroke="#000" stroke-width="4.2" d="M7.1667 16V${Y}${Array.from({ length: 72 }, (_, i) => { const w = (180 + 2.5 * (i + 1)) * D; return `L${n4(X + 4.5 * Math.cos(w))} ${n4(Y + 4.5 * Math.sin(w))}`; }).join("")}"/>`;
+const QUET = `<path data-part="quet" ${AN} fill="none" stroke="#000" stroke-width="4.2" stroke-linecap="round" d="M7.1667 19V${Y}${Array.from({ length: 72 }, (_, i) => { const w = (180 + 2.5 * (i + 1)) * D; return `L${n4(X + 4.5 * Math.cos(w))} ${n4(Y + 4.5 * Math.sin(w))}`; }).join("")}"/>`;
 const DUR = 920;
 export default {
   y: "Mây hít vào kéo ba dải cầu vồng co lên khỏi mặt đất, rồi bật ngược xuống, phóng từng dải đổ xuống lần lượt từ trong ra ngoài, dải nào cũng đổ quá chân một chút rồi rút về",
   spec: spec(DUR, caVong(DUR, {
-    con: [0.52, 0.45, 0.42], luc: (i) => [50 - 25 * i, 225 - 15 * i, 235 + 45 * i, 420 + 65 * i], qua: [0.8, 1.4, 2.1], ve: (i) => 640 + 60 * i,
+    con: [0.7, 0.75, 0.79], luc: (i) => [20 * i, 225 - 15 * i, 235 + 45 * i, 420 + 65 * i], qua: [0.8, 1.4, 2.1], ve: (i) => 640 + 60 * i,
     may: { sx: "190O 1.06, 235L 1.06, 440O .97, 660G 1.01, 800G 1", sy: "190O .87, 235L .87, 440O 1, 660G 1.02, 800G 1", ty: "190O -.4, 235L -.4, 440O 1.7, 660G -.2, 800G 0", tx: "40O -.2, 800L -.2, 920G 0" },
   }), { tron: true }),
   ve: {

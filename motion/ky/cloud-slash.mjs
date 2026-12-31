@@ -17,7 +17,7 @@ export const chemMay = (dur, ngam, troi) => {
 const DUR = 860;
 export default {
   y: "Vạch rút về góc kéo đám mây liền lại trôi dạt lên bên trái, mây vừa trôi tới thì vạch chém phập xuống chặn ngang, nửa dưới rơi lệch ra, rồi hai nửa khép lại",
-  spec: spec(DUR, chemMay(DUR, { a: 330, b: 425, khoa: [105, 235], co: 0.93, ra: 1.35, xoay: 7, giat: 0.7 }, { tx2: "95L 0, 235S -1.8, 250L -1.8, 415S 0", ty2: "95L 0, 235S -1.3, 250L -1.3, 415S 0" }), { tron: true }),
+  spec: spec(DUR, chemMay(DUR, { a: 330, b: 425, khoa: [105, 235], co: 0.93, ra: 1.35, xoay: 8.5, giat: 0.7 }, { tx2: "95L 0, 235S -1.9, 250L -1.9, 415S 0", ty2: "95L 0, 235S -2.2, 250L -2.2, 415S 0" }), { tron: true }),
   ve: {
     outline: vien + net("vach", VACH, 2),
     "outline-duo": mo(0.3, nuaTren(LONG, 2), nuaDuoi(LONG, 2)) + vien + net("vach", VACH),

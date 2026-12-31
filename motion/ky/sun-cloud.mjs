@@ -17,8 +17,8 @@ const DUR = 900;
 export default {
   y: "Mặt trời lặn xuống sau lưng mây, năm tia nắng xếp lại như cánh quạt, rồi mặt trời nhô lên, tia nắng xoè ra lần lượt từ trái sang phải, mây lún xuống nhường chỗ rồi phồng lại",
   spec: spec(DUR, moc(DUR, {
-    mt: { ty: "165O 1.4, 195L 1.4, 430O 0", s: "195L 1, 430O 1.07, 640G .99, 780G 1" },
-    may: { ty: "165O 0, 195L 0, 420O .95, 650G -.2, 800G 0", sy: "165O 1.01, 195L 1.01, 420O .92, 650G 1.02, 800G 1", sx: "165O .97, 195L .97, 420O 1.01, 650G .995, 800G 1" },
+    mt: { ty: "165O 2, 195L 2, 430O 0", s: "195L 1, 430O 1.07, 640G .99, 780G 1" },
+    may: { ty: "165O .55, 195L .55, 420O .95, 650G -.2, 800G 0", sy: "165O 1.01, 195L 1.01, 420O .92, 650G 1.02, 800G 1", sx: "165O .97, 195L .97, 420O 1.01, 650G .995, 800G 1" },
     gap: 24, day: 165, xoe: [205, 45], vuon: (i) => [1, 1.3, 0.15, 1.3, 1][i], ve: 740,
   }), { tron: true }),
   ve: {

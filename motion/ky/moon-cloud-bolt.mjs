@@ -9,14 +9,14 @@ const KHOI = "M6.5935 11.439C7.5503 9.4125 9.5996 8 12 8C14.4011 8 16.4488 9.413
 const SET = "M12.3333 14.3333L8.6667 19H11.8733L10.3333 23L14 18.3333H10.7933L12.3333 14.3333Z", DIA = [[12, 14, 5], [5.6667, 15.6667, 3.3333], [18.3333, 15.6667, 3.3333]];
 // Bản Fill: khoảng hở 2 quanh tia sét đi theo tia sét, mây tự liền lại phía dưới khi sét rút lên.
 const HO = `<path data-part="set" fill="#000" stroke="#000" stroke-width="6" stroke-linejoin="round" d="${SET}"/>`;
-/** Sét đánh, trăng giật mình ngả bật ra xa. set, may, trang: dãy mốc; khe: đầu nét trái của trăng cách mây (lúc nghỉ chạm hẳn vào mây, trăng bay cao thì phải hở ra). */
-export const setDanh = (dur, { set, may, trang, khe }) => {
-  const K = khe && track("tx", khe, dur), vat = { o: TAM.join(" "), ...trang }, m = { o: "12 20", ...may };
+/** Sét đánh, trăng giật mình ngả bật ra xa. set, may, trang: dãy mốc; khe: đầu nét trái của trăng cách mây (lúc nghỉ chạm hẳn vào mây, trăng bay cao thì phải hở ra); khep: nét phải của trăng chạy thêm về phía mây bao nhiêu (số âm), để trăng bay lên thì viền khép kín đáy. */
+export const setDanh = (dur, { set, may, trang, khe, khep }) => {
+  const K = khe && track("tx", khe, dur), K2 = khep && track("tx", khep, dur), vat = { o: TAM.join(" "), ...trang }, m = { o: "12 20", ...may };
   return { set: { o: "12.3333 14.3333", ...set }, trang: vat, may: m,
     // Nét gờ của mây rụt đầu lại nhường chỗ cho tia sét rút lên.
-    go: { o: "12 20", up: "may", d: "150O -.6, 230L -.6, 320F 0" }, ...sauMay(dur, { tam: TAM, r: R, vat, may: m, dia: DIA, cung: { ngA: { a: -102.9, g: -150, ho: K ? (t) => 0.02 + tai(K, t) : 0.02 }, ngB: { a: 12.9, g: 70, ho: 2.81 } } }) };
+    go: { o: "12 20", up: "may", d: "150O -.6, 230L -.6, 320F 0" }, ...sauMay(dur, { tam: TAM, r: R, vat, may: m, dia: DIA, cung: { ngA: { a: -102.9, g: -150, ho: K ? (t) => 0.02 + tai(K, t) : 0.02 }, ngB: { a: 12.9, g: 130, ho: K2 ? (t) => 2.81 + tai(K2, t) : 2.81 } } }) };
 };
-const tia = (c) => mang("set", SET, c) + net("set", SET, c), trang = (c) => net("yen", YEN, c) + net("dong", TRONG, c, AN) + net("ngA", cungGoc(TAM, R, -102.9, -150), c, AN) + net("ngB", cungGoc(TAM, R, 12.9, 70), c, AN);
+const tia = (c) => mang("set", SET, c) + net("set", SET, c), trang = (c) => net("yen", YEN, c) + net("dong", TRONG, c, AN) + net("ngA", cungGoc(TAM, R, -102.9, -150), c, AN) + net("ngB", cungGoc(TAM, R, 12.9, 130), c, AN);
 const DUR = 940;
 export default {
   y: "Mây dồn mình rút tia sét lên, sét giáng một nhát xuống đất, mây nảy lên, trăng đang ghé nhìn thì giật mình ngả bật ra sau rồi mới từ từ về chỗ",

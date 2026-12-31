@@ -47,7 +47,7 @@ const trang = (c) => net("yen", YEN, c) + net("dong", TRONG, c, AN) + net("ngA",
 const DUR = 920;
 export default {
   y: "Trăng nhích sang phải lấy đà rồi lăn nghiêng sang trái như chiếc nôi trên lưng mây, mây trôi ngược sang phải ngang trước mặt trăng, rồi trăng lăn về và mây trôi về chỗ",
-  spec: spec(DUR, lanTrang(DUR, { tx: "150O .8, 440G -4, 490L -4, 720G .35, 860G 0", r: "150O 6, 440G -21, 490L -21, 720G 2.5, 860G 0" }, { tx: "150O -.8, 450G 1.15, 500L 1.15, 730G -.15, 870G 0", sx: "150O .98, 450G .99, 730G 1", sy: "150O 1.02, 300G .93, 450G 1.03, 730G 1" }), { tron: true }),
+  spec: spec(DUR, lanTrang(DUR, { tx: "150O .8, 440G -4, 490L -4, 720G .35, 860G 0", ty: "150O 0, 440G -1.05, 490L -1.05, 720G .05, 860G 0", r: "150O 5, 440G -16, 490L -16, 720G 2, 860G 0" }, { tx: "150O -.8, 450G 1.15, 500L 1.15, 730G -.15, 870G 0", sx: "150O .98, 450G .99, 730G 1", sy: "150O 1.02, 300G .93, 450G 1.03, 730G 1" }), { tron: true }),
   ve: {
     outline: trang(2) + net("may", MAY) + net("may", GO),
     "outline-duo": khoet(den("may", MAY), mang("trang", TRANG, 2, 'opacity=".3"')) + trang(1) + net("may", MAY) + net("may", GO),

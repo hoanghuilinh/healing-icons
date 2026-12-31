@@ -20,7 +20,7 @@ export const chemSet = (dur, ngam, giat) => {
 const DUR = 900;
 export default {
   y: "Vạch rút về góc thì điện nối lại, tia sét liền thân co rúm lên trên rồi giáng xuống hai nhát, nhát sau vừa đánh thì vạch chém phập ngang thân, nửa mũi đứt lìa văng ra rồi khớp về",
-  spec: spec(DUR, chemSet(DUR, { a: 375, b: 465, khoa: [375, 455], co: 0.97, ra: 0.85, xoay: 9 }, { sy: "60L 1, 160O .8, 190L .8, 262F 1.03, 325O .89, 342L .89, 405F 1.03, 450O 1", sx: "60L 1, 160O 1.1, 190L 1.1, 262F .93, 325O 1.05, 342L 1.05, 405F .96, 450O 1", r2: "60L 0, 160O -9, 190L -9, 262F 7, 325O 2, 342L 2, 405F -3, 450O 0", ty2: "60L 0, 160O -1.7, 190L -1.7, 262F 0, 325O -.9, 342L -.9, 405F 0" }), { tron: true }),
+  spec: spec(DUR, chemSet(DUR, { a: 375, b: 465, khoa: [375, 455], co: 0.97, ra: 0.85, xoay: 9 }, { sy: "60L 1, 160O .8, 190L .8, 262F 1.03, 325O .86, 342L .86, 405F 1.03, 450O 1", sx: "60L 1, 160O 1.1, 190L 1.1, 262F .93, 325O 1.07, 342L 1.07, 405F .96, 450O 1", r2: "60L 0, 160O -9, 190L -9, 262F 7, 325O 6, 342L 6, 405F -3, 450O 0", ty2: "60L 0, 160O -1.7, 190L -1.7, 262F 0, 325O -1.6, 342L -1.6, 405F 0" }), { tron: true }),
   ve: {
     outline: vien + net("vach", VACH, 2),
     "outline-duo": mo(0.3, nuaTren(LONG, 2), nuaDuoi(LONG, 2, TAT)) + vien + net("vach", VACH),

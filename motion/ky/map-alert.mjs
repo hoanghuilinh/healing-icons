@@ -12,11 +12,12 @@ export const bien = (dur, { nghieng, nhac, lui, moc = [] }) => {
 };
 const DUR = 900, T = 320, lo = (d, w) => den("dau", d, `stroke="#000" stroke-width="${w}" stroke-linejoin="round"`);
 const dau = (c, s) => (/fill/.test(s) ? khoet(netDen("than2", THANT) + den("than2", CHAMT), mang("dau", TAMT, c), "t") : net("dau", TAM, c) + net("than2", THAN, c) + mang("than2", CHAM, c));
-const ve = veBanDo({
-  phai: PHAI, day: DAY, nep: 10.3, ho: lo(TAM + "Z", 4.6), hoT: lo(TAMT, 2.4),
-  khuyet: "M30 10.3898H21.6667L20.888 11.2596C19.0872 9.2408 15.8067 9.3545 14.1693 11.5994L14.0052 11.839L10.0951 18.0135C10.0206 18.1311 9.9536 18.2513 9.8919 18.3716L8.6992 17.7999V30H30Z",
-  khuyetT: "M30 13.9544H22.6667L21.3272 11.8397C20.5309 10.5832 19.1572 9.8251 17.6667 9.8251C16.1763 9.8251 14.8023 10.583 14.0057 11.8402L10.0947 18.0151C9.8622 18.3824 9.6897 18.7765 9.5777 19.1837V30H30Z",
-}, dau);
+const KHUYET = "M30 10.3898H21.6667L20.888 11.2596C19.0872 9.2408 15.8067 9.3545 14.1693 11.5994L14.0052 11.839L10.0951 18.0135C10.0206 18.1311 9.9536 18.2513 9.8919 18.3716L8.6992 17.7999V30H30Z", KHUYETT = "M30 13.9544H22.6667L21.3272 11.8397C20.5309 10.5832 19.1572 9.8251 17.6667 9.8251C16.1763 9.8251 14.8023 10.583 14.0057 11.8402L10.0947 18.0151C9.8622 18.3824 9.6897 18.7765 9.5777 19.1837V30H30Z", GIAY = { phai: PHAI, day: DAY, nep: 10.3 };
+const du = (ve) => ({ ...ve, fill: `<g data-lop="" transform="translate(0 .6667)">${ve.fill}</g>` }); // Hình gốc Fill nằm thấp hơn ba bản kia 0,6667.
+// Khi đi theo biển, mép khuyết kéo dài thẳng ra ngoài tờ giấy, để giấy hay biển dời chỗ cũng không lòi góc vuông.
+const KEO = KHUYET.replace("L8.6992 17.7999V30", "V30"), KEOT = KHUYETT.replace("M30 13.9544H22.6667", "M30 25.5317L22.6667 13.9544").replace("V30H30Z", "V30Z");
+/** Bản tự do: góc khuyết đi theo biển (không theo tờ giấy), nên giấy bật cao hay sụp sâu thì khoảng hở quanh biển vẫn đều. */
+export const veTheoBien = () => du(veBanDo({ ...GIAY, choTrai: true, khuyet: "M40 40h1v1Z", ho: den("dau", KEO), hoT: den("dau", KEOT) }, dau));
 export default {
   y: "Biển tam giác nhấc nghiêng lên, dấu than gõ mạnh xuống, góc bản đồ bị nện rung bần bật, từng đợt sóng chạy qua các nếp gấp từ dấu sang trái rồi tắt dần, biển lắc từ chân này sang chân kia",
   spec: spec(DUR, {
@@ -26,6 +27,5 @@ export default {
     dau: bien(DUR, { nghieng: `150O -5.5, 215L -5.5, ${T}F 0, 430O 11.5, 580S -5.2, 710S 2.2, 830S 0`, nhac: `150O -1.6, 215L -1.6, ${T}F 0`, lui: `2L -.16, 150G -.25, ${T}G -.3, 430O -.6667, 580G -.2667, 830G -.16, 897L -.16, 899L 0`, moc: [2, 897, 899] }),
     than2: { o: "17.6667 22.8", up: "dau", ty: `150O -1.4667, 215L -1.4667, ${T}F 0`, s: `150O .84, 215L .84, ${T}F 1.07, 400L 1.07, 560G 1` },
   }, { tron: true }),
-  // Hình gốc Fill nằm thấp hơn ba bản kia 0,6667.
-  ve: { ...ve, fill: `<g data-lop="" transform="translate(0 .6667)">${ve.fill}</g>` },
+  ve: du(veBanDo({ ...GIAY, ho: lo(TAM + "Z", 4.6), hoT: lo(TAMT, 2.4), khuyet: KHUYET, khuyetT: KHUYETT }, dau)),
 };

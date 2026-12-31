@@ -1,4 +1,4 @@
-import { spec, track, net, mang, den } from "./_dung.mjs";
+import { spec, track, net, mang, den, AN } from "./_dung.mjs";
 import { khung, tai, netDen } from "./file.mjs";
 import { quayDat, veDat, vungDau, BAC_NET, BAC_NGHI } from "./earth-alert.mjs";
 import { boTay } from "./earth-lock.mjs";
@@ -15,11 +15,11 @@ const KINHT = "M18.6667 14.6667C16.4569 14.6667 14.6667 16.4577 14.6667 18.6667C
 export const kinhDat = (dur, { di: [DX, DY], rong, T0 = 130, T1 = 580, lui = 0, da = "0L 0", r, s, q, tx, ty }) => {
   const L = Math.hypot(DX, DY), LUI = track("tx", lui ? `2L ${lui}, ${dur - 100}L ${lui}, ${dur - 2}L ${lui * 0.93}, ${dur - 1}L 0` : "0L 0", dur), R = track("r", r, dur), S = track("s", s, dur), DA = track("tx", da, dur);
   const tam = (t) => { const u = Math.min(1, Math.max(0, (t - T0) / (T1 - T0))), e = 0.5 * u + 0.5 * u * u * (3 - 2 * u), a = (1 - Math.cos(2 * Math.PI * e)) / 2, w = rong * a * Math.sin(2 * Math.PI * e), l = tai(LUI, t) - tai(DA, t); return { tx: DX * a - (DY / L) * w - l, ty: DY * a + (DX / L) * w - l }; };
-  // Đầu dưới của vành đứng xa kính hơn các nét khác 0,8 như hình gốc.
-  const VUNG = vungDau([KINH, CAN], O, (t) => ({ ...tam(t), r: tai(R, t), s: tai(S, t) })), X = track("tx", tx, dur), Y = track("ty", ty, dur), vung = (t) => { const v = VUNG(t), x0 = 12 + tai(X, t), y0 = 12 + tai(Y, t); return (x, y) => v(x, y) - (y > y0 + 8 && Math.hypot(x - x0, y - y0) > 9.6 ? 0.8 : 0); };
+  // Kính văng ra ngoài lấy đà thì nét cầu vẫn dừng đúng chỗ lúc nghỉ, không dài theo (dài thêm thì bờ chạm vành thành vòng kín). Đầu dưới của vành đứng xa kính hơn các nét khác 0,8 như hình gốc.
+  const CHO = vungDau([KINH, CAN], O)(0), VUNG = vungDau([KINH, CAN], O, (t) => ({ ...tam(t), r: tai(R, t), s: tai(S, t) })), X = track("tx", tx, dur), Y = track("ty", ty, dur), vung = (t) => { const v = VUNG(t), x0 = 12 + tai(X, t), y0 = 12 + tai(Y, t); return (x, y) => Math.min(v(x, y), tai(DA, t) > 0.02 ? CHO(x - x0 + 12, y - y0 + 12) : 99) - (y > y0 + 8 && Math.hypot(x - x0, y - y0) > 9.6 ? 0.8 : 0); };
   const DAT = boTay(quayDat(dur, { q, tx, ty, vung, khe: 3.95, vanh: [26, 78] }), "C8.9854 18.0581 9.8117 18.1773 10.8767 18.9699C11.4235 19.3768 11.5629 20.6272 11.4829 21.6139");
   const kinh = khung(dur, O, undefined, (t) => ({ ...tam(t), r: tai(R, t), s: tai(S, t) }), [2, 20, dur - 2, dur - 1]); delete kinh.up;
-  return { DAT, bp: { ...DAT.bp, kinh, day: { o: O, ty: `20L 0, 190G 3.5, ${dur - 190}L 3.5, ${dur - 20}G 0` } } };
+  return { DAT, bp: { ...DAT.bp, kinh, ...(da === "0L 0" ? {} : { cho: { o: O, op: `0L 0, 1L 1, 190L 1, 260G 0, ${T1 + 20}L 0, ${T1 + 70}G 1, ${dur - 2}L 1, ${dur - 1}L 0` } }), day: { o: O, ty: `20L 0, 190G 3.5, ${dur - 190}L 3.5, ${dur - 20}G 0` } } };
 };
 const DUR = 920, { DAT, bp } = kinhDat(DUR, {
   di: [-4.6, -2.3], rong: 1, lui: 0.16, r: "130O -9, 340G 12, 590G 0, 690G -3, 820G 0", s: "130O .87, 285G 1, 380G 1.04, 480G 1.04, 600G 1, 690G .96, 820G 1",
@@ -28,7 +28,7 @@ const DUR = 920, { DAT, bp } = kinhDat(DUR, {
 });
 const HO = den("kinh", "M18.6667 12.6667a6 6 0 1 0 0 12a6 6 0 1 0 0-12") + netDen("kinh", CAN, 6);
 // Ở outline-duo mảng Nam Mỹ của hình gốc dừng trên vành: miếng che đáy tụt xuống khi chạy, dâng lại lúc hết.
-const cau = veDat(DAT, { nghi: NGHI, ho: HO, hoNhat: HO + den("kinh", "M18.6667 12.6a6.4 6.4 0 1 0 0 12.8a6.4 6.4 0 1 0 0-12.8") + den("day", "M10.9 18.7L12.35 19.67H18V25H9V18.7Z") });
+const cau = veDat(DAT, { nghi: NGHI, ho: HO, hoNhat: HO + den("kinh", "M18.6667 12.6a6.4 6.4 0 1 0 0 12.8a6.4 6.4 0 1 0 0-12.8") + den("cho", "M18.6667 12.6a6.4 6.4 0 1 0 0 12.8a6.4 6.4 0 1 0 0-12.8", AN) + den("day", "M10.9 18.7L12.35 19.67H18V25H9V18.7Z") });
 const kinh = (c) => net("kinh", KINH + CAN, c), dac = (c) => mang("kinh", KINHT, c, 'fill-rule="evenodd"');
 export default {
   y: "Kính lúp lùi ra lấy đà rồi lia vào giữa quả đất, lượn một vòng để dò, lục địa bị kính vuốt trôi theo sang trái, kính trở ra thì kéo lục địa về, hơi quá đà rồi dừng đúng chỗ",

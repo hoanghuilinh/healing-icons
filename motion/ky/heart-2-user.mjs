@@ -13,11 +13,11 @@ const ho = (s) => hinh(s).slice(0, 2).map((d, i) => den(i ? "vai" : "dau", d, 's
 export const omTim = (dur, tim, d, v) => timTheo(dur, TIM2, { tim, bp: { dau: { o: "17.6667 14", ...d }, vai: { o: "17.6667 22.6667", ...v } }, dau: [["dau", DAU], ["vai", VAI]], nghi: [[21.3165, 10.6068], [10.5059, 19.3336]], khe: 3.1 });
 const DUR = 920;
 export default {
-  y: "Người rụt vai cúi đầu, tim nhún thấp xuống theo, người ngẩng phắt lên thì tim nở cao ra vòng qua đầu và nghiêng về phía người ấp lấy, siết nhẹ một nhịp rồi buông về chỗ",
+  y: "Người rụt vai cúi đầu, tim nhún thấp xuống theo, người ngẩng phắt lên thì tim ngả hẳn sang, vòng qua đầu ấp lấy người, siết nhẹ một nhịp rồi buông về chỗ",
   spec: spec(DUR, omTim(DUR,
-    { sx: "175O .96, 230L .96, 415O 1, 500G .97, 600G .995, 760G 1", sy: "175O .91, 230L .91, 415O 1.1, 500G 1.01, 600G 1.07, 790G .99, 880G 1", r: "175O -4, 230L -4, 415O 6, 600L 6, 790G -.8, 880G 0", tx: "230L 0, 415O -.7, 600L -.7, 790G 0" },
-    { ty: "175O 1.4667, 220L 1.4667, 385G -1.3, 590L -1.3, 770G .16, 870G 0", tx: "175O .3, 220L .3, 385G -.3, 590L -.3, 770G 0" },
-    { sy: "175O 1.04, 220L 1.04, 385G .86, 590L .86, 770G 1.02, 870G 1", sx: "175O .95, 220L .95, 385G 1.04, 590L 1.04, 770G 1" },
+    { sx: "175O .96, 230L .96, 415O 1, 500G .97, 600G .995, 760G 1", sy: "175O .91, 230L .91, 415O 1.1, 500G 1.01, 600G 1.07, 790G .99, 880G 1", r: "175O -5, 230L -5, 415O 10, 600L 10, 790G -1, 880G 0", tx: "230L 0, 415O -1.5, 600L -1.5, 790G 0" },
+    { ty: "175O 1.4667, 220L 1.4667, 385G -1, 590L -1, 770G .16, 870G 0", tx: "175O .3, 220L .3, 385G -.3, 590L -.3, 770G 0" },
+    { sy: "175O 1.04, 220L 1.04, 385G 1.1, 590L 1.1, 770G .98, 870G 1", sx: "175O .95, 220L .95, 385G .97, 590L .97, 770G 1" },
   ), { tron: true }),
   ve: veTim(TIM2, { yen: YEN, ho }, nguoi),
 };

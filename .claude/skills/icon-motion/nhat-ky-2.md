@@ -155,3 +155,5 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Mắt nhắm: giữ dày từ khoảng 0,9 đơn vị (sy .47), mỏng hơn thì mất ở 16 px (`finder`).
 - Nét bật tắt lấy mẫu mỗi 17 ms bị nội suy độ mờ: viết `op` riêng bật tắt trong 1 ms khi nét đã co hết (`folder-3`).
 - Nét cong ghép nhiều khúc gối nhau đậm hơn nét gốc: cho khúc cụt đầu, gối khoảng 0,1 (`finder`).
+- Mặt trước bìa hạ quá bản lề (lật hẳn) thì thành laptop: dừng ở khoảng 16,2, muốn mạnh hơn thì cho cả bìa bật khỏi bàn (`folder-4`).
+- Nắp tab mở quá 32 độ trông như cây bút cắm trên hộp (`folder-5`).

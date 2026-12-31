@@ -16,8 +16,8 @@ export const benKinh = (dur, tim, cang, phai = false) => {
 export default {
   y: "Hai càng kính choãi nhẹ rồi gập vào, hai tròng tim thót lại; càng trái bật ra cùng lúc tim trái đập phồng, một nhịp sau tới càng phải và tim phải, cầu kính giữ liền hai tròng",
   spec: spec(980, {
-    ...benKinh(980, { sx: "130O 1.03, 310G .86, 335L .86, 440O 1.05, 480L 1.05, 610G .96, 760G 1", sy: "130O 1.03, 310G .84, 335L .84, 440O 1.2, 480L 1.2, 610G .95, 760G 1", r: "310G 0, 440O 3, 480L 3, 640G 0" }, "130O -6, 310G 12.5, 340L 12.5, 455O -7, 500L -7, 650G 2, 790G 0"),
-    ...benKinh(980, { sx: "130O 1.03, 310G .86, 455L .86, 560O 1.05, 600L 1.05, 730G .97, 870G 1", sy: "130O 1.03, 310G .84, 455L .84, 560O 1.2, 600L 1.2, 730G .95, 870G 1", r: "440G 0, 560O 3, 600L 3, 760G 0" }, "130O -6, 310G 12.5, 460L 12.5, 575O -7, 620L -7, 770G 2, 900G 0", true),
+    ...benKinh(980, { sx: "130O 1.03, 310G .86, 335L .86, 440O 1.05, 480L 1.05, 610G .96, 760G 1", sy: "130O 1.03, 310G .84, 335L .84, 440O 1.2, 480L 1.2, 610G .95, 760G 1", r: "310G 0, 440O 3, 480L 3, 640G 0" }, "130O -6, 310G 11.5, 340L 11.5, 455O -7, 500L -7, 650G 2, 790G 0"),
+    ...benKinh(980, { sx: "130O 1.03, 310G .86, 455L .86, 560O 1.05, 600L 1.05, 730G .97, 870G 1", sy: "130O 1.03, 310G .84, 455L .84, 560O 1.2, 600L 1.2, 730G .95, 870G 1", r: "440G 0, 560O 3, 600L 3, 760G 0" }, "130O -6, 310G 11.5, 460L 11.5, 575O -7, 620L -7, 770G 2, 900G 0", true),
   }, { tron: true }),
   ve: {
     outline: net("cang", CANG, 2) + net("cangp", CANGP, 2) + net("cau", CAU, 2) + net("tim", TIM) + net("timp", TIMP),

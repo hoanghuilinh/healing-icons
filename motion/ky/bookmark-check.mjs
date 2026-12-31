@@ -36,13 +36,14 @@ export const vai = (dur, moc) => {
   return {
     yen: { o: "12 12", op: `0L 1, 1L 0, ${dur - 3}L 0, ${dur - 2}L 1` }, dau0: { o: "12 12", ...HIEN },
     dt: { o: "12 5", d: ghi((h) => (2.6667 * gocBo(-1, h.l)) / NUA / 1.01), ...HIEN }, dp: { o: "12 5", d: ghi((h) => (2.6667 * gocBo(1, h.r)) / NUA / 1.01), ...HIEN },
-    m1: canh(M1, () => M1, (h) => giua(V1, h.a, 0.84)), m2: canh(M2, () => M2, (h) => giua(V2, h.a, 0.84)),
+    m1: canh(M1, (h) => giua(V1, h.a, 0.13), (h) => giua(V1, h.a, 0.84)), m2: canh(M2, (h) => giua(V2, h.a, 0.13), (h) => giua(V2, h.a, 0.84)),
     ct: canh(V1, (h) => vaiBo(-1, h.l), (h) => h.l), cp: canh(V2, (h) => vaiBo(1, h.r), (h) => h.r), vt: canh(L, (h) => h.l, (h) => h.a), vp: canh(R, (h) => h.r, (h) => h.a),
     t1: tam(V1, L, A, (h) => h.l, (h) => h.a), t2: tam(V1, V2, A, () => V2, (h) => h.a), t3: tam(V2, R, A, (h) => h.r, (h) => h.a),
     vai: { o: "12 9.6667", tx: ghi((h) => ((h.l[0] + h.r[0]) / 2 - 12) * cao), r: ghi((h) => Math.atan2(24 - h.l[0] - h.r[0], h.l[1] + h.r[1] - 10) / DO) },
   };
 };
-const doc = (p, [x, y]) => [p, `M${so(x)} ${so(y)}V${so(y + C)}`], CANH = [["dt", "M12.25 2.3333H7.6667C6.1933 2.3333 5 3.5267 5 5"], ["dp", "M11.75 2.3333H16.3333C17.8067 2.3333 19 3.5267 19 5"], doc("ct", V1), doc("cp", V2), doc("vt", L), doc("vp", R)];
+// Đoạn h2h-2h-2 nằm ở phần không bao giờ vẽ tới, chỉ để nới khung bao: nét thẳng đứng tuyệt đối bị Chromium cắt sát khung bao nên mất khử răng cưa.
+const doc = (p, [x, y]) => [p, `M${so(x)} ${so(y)}V${so(y + C - 6)}h2h-2h-2`], CANH = [["dt", "M12.25 2.3333H7.6667C6.1933 2.3333 5 3.5267 5 5"], ["dp", "M11.75 2.3333H16.3333C17.8067 2.3333 19 3.5267 19 5"], doc("ct", V1), doc("cp", V2), doc("vt", L), doc("vp", R)];
 // Hai nửa đầu dải gặp nhau bằng đầu cắt phẳng, chỉ chồng 0,5, để giữa mép trên không có chấm đậm.
 const vien = (c = 1) => CANH.map(([p, d]) => (p[0] === "d" ? net(p, d, c, AN).replace('linecap="round"', 'linecap="butt"') : net(p, d, c, AN))).join("");
 // Lòng dải: đầu dải và ba tam giác, viền thêm nét 1 để lấn dưới nét viền; hai chỗ nối giữa các tam giác lót một nét 3 (m1, m2), không hở sọc ở cỡ nhỏ.
@@ -65,7 +66,7 @@ export default {
       vay: "200L 0, 290G 7, 440G -7, 610G 5, 760G -2, 870G 0",
       rut: "150O -1, 200L -1, 400O -1.3, 435L -1.3, 610G -.6, 800G 0",
     }),
-    tich: { o: "10.808 12.6667", up: "vai", d: "150S .5, 200L .5, 350S 0", s: "150O .92, 200L .92, 355O 1.06, 435L 1.06, 580G .96, 710G 1", ty: "150O 1.1, 200L 1.1, 355O .6, 435L .6, 600G .2, 740G 0", tx: "200L 0, 355O -.35, 435L -.35, 600G 0", r: "200L 0, 380O 3, 435L 3, 600G -1, 740G 0" },
+    tich: { o: "10.808 12.6667", up: "vai", d: "150S .5, 200L .5, 350S 0", s: "150O .92, 200L .92, 355O 1.06, 435L 1.06, 580G .96, 710G 1", ty: "150O .1, 200L .1, 355O -.4, 435L -.4, 600G 0", tx: "200L 0, 355O -.35, 435L -.35, 600G 0", r: "200L 0, 380O 3, 435L 3, 600G -1, 740G 0" },
   }, { tron: true }),
   ve: veVai((ve) => ve("tich", "M8.6627 10.6667L10.808 12.6667L15.3373 6.6667")),
 };

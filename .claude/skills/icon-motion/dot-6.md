@@ -48,3 +48,5 @@ Linh duyệt bắt đầu 31/12/2026, mỗi icon hai bản (`dieu-phoi.md`).
 - Bài học: ở Outline Duo, dấu đi xa thì cả lớp nhạt lẫn nét phải cùng lành lại; nét rút nhiều hơn lớp nhạt là lộ mép. Dùng `lienNet` (`pin-pen.mjs`).
 - Nhóm 5: đã viết cả hai bản, chờ soát độc lập.
 - Nhóm 10: đã viết cả hai bản, chờ soát độc lập. Dùng chung ở `square-chart-heart.mjs`: `bieuDo(dur,{...})`, `veChart({x,tren,phai,...}, dau)` (chú thích đầu file); `bang` (`square-chart-bookmark`), `nhayRieng` (`-lock`), `truGoc` (`-minus`), `chemBay` (`plane-slash`).
+- Nhóm 9: đã viết cả hai bản, chờ soát độc lập. Dùng chung: `banhGhim` (`pin-settings`), `saoGhim`, `gian` (`pin-star`), `chemGhim`, `chemPin`, `nuaTren`, `nuaDuoi` (`pin-slash`), `chemDinh` (`pin-tack-slash`), `vong2` (`route-alert`).
+- Lệnh mới `scripts/motion-vat/nghi.ts`: so hình nghỉ và khung cuối với SVG gốc ở cỡ lớn, chỉ báo chỗ lệch dày từ 0,2 đơn vị (người soát bắt được `map-plus` Outline Duo thiếu một góc mà `motion:ky` bỏ sót).

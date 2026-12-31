@@ -30,6 +30,7 @@ Làm sau khi bản trong khung đã sạch. Đọc `motion/ky-td/_td.mjs` và `t
 - Kiểm: `npm run -s motion:ky -- <tên,tên> <thư mục ảnh khác> --tu-do` phải in "đạt" (dòng "ra ngoài khung nhiều nhất" chỉ là số đo), rồi `TD=1 node --no-warnings scripts/motion-vat/giat.cjs <tên,tên>` và `nhoe.cjs` cũng vậy (biến `TD=1` là đo bản tự do, `phong.cjs` cũng nhận), rồi nhìn ảnh cả 4 style như bản trong khung.
 
 ## Làm và tự kiểm từng icon
+- Hình nghỉ: `node --experimental-strip-types --no-warnings scripts/motion-vat/nghi.ts <tên,tên>` phải in "đạt" (vài giây; nhất là lớp mờ của Outline Duo).
 1. Đọc 4 SVG, tách bộ phận thật của vật, viết `motion/ky/<tên>.mjs` (có dòng `y` một câu tiếng Việt).
 2. `npm run -s motion:ky -- <tên,tên> <thư mục ảnh, đường dẫn tuyệt đối>`: phải in "đạt". Tối đa 5 icon mỗi lần.
 3. `NODE_PATH=$(npm root -g) node --no-warnings scripts/motion-vat/khung.cjs <tên,tên>`: mọi style "trong khung".

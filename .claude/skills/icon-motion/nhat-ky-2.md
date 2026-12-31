@@ -126,3 +126,6 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Khói, sợi mảnh vẽ lại từ sau vạch: chỉ cho hiện khi đã ló hơn 1 đơn vị, không thì thành cục u trên vạch (`smoking-ban`).
 - Khe khoét quanh đầu bút mà chỉ ăn một góc vật bên dưới thì thành vết gặm: cho vật dưới trượt theo để khe không leo tới góc, hoặc bỏ khe (`ruler-pen` Fill Duo).
 - Đo khe Fill Duo phải bỏ cả độ mờ của nhóm cha, không thì công cụ trả số rác 1976.
+- Vạch rút lên lấy đà làm lộ đầu nhọn của mảng bị cắt: rút dưới 1 đơn vị, hoặc thêm mặt nạ cắt phẳng khuất dưới vạch lúc nghỉ (`dog-slash`).
+- Chi tiết chạm vạch: xem cả thân nghiêng và dạt trước khi hạ góc của riêng chi tiết đó (`bug-slash`).
+- Đuôi, vòi cụp quá khoảng 40 độ thì còn mẩu cụt (`dog-slash`).

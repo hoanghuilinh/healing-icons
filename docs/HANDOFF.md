@@ -22,6 +22,7 @@ Trạng thái hiện tại và việc tiếp theo. Cập nhật cuối mỗi phi
 - Lỗi có sẵn trên web đang chạy: rê chuột lại giữa chừng thì icon quay nhiều bị văng (157 trên 172 icon thử). Đã sửa ở `src/lib/motion-runtime.ts` trên nhánh này; cần gộp và phát hành gói npm mới tới người dùng, chờ Linh bảo.
 - **Khung 24 x 24 (31/12/2026)**: 540 file `motion/ky/` đã nhân 4/3, so số ở 401 thời điểm khớp bản cũ. `xem.ts` đo ở 72 điểm ảnh (3 mỗi đơn vị); 54 như cũ thì báo lệch sai.
 - **Bản tự do**: `motion/ky-td/<tên>.mjs` (10 icon thử), mượn hình `ve` của `motion/ky`, chỉ viết lại chuyển động; kiểm bằng `npm run motion:ky -- <tên> <thư mục> --tu-do`. Trang so hai bản: https://claude.ai/artifact/78GYoDFvnMt8AFNLBzrD9M (riêng tư), dựng bằng `scripts/motion-compare/tu-do.ts`. Linh duyệt 31/12/2026: từ đợt 6 mỗi icon có cả hai bản.
+- **Đợt 6 xong 100/100 icon, đủ hai bản** (31/12/2026, nhánh `claude/motion-theo-vat`): đo cả 100 icon, bản trong khung không vượt khung, bản tự do tràn tối đa dưới 4 đơn vị, hình nghỉ khớp SVG. Trang duyệt đã có đủ. Chờ Linh xem thử khoảng 10 icon. Icon yếu và mục chưa kiểm: `.claude/skills/icon-motion/dot-6.md`. Đợt 9 (phiên A), 7 (B), 8 (C) đang làm. Chờ Linh trả lời: có cho sửa vệt nhạt giữa nắp và thùng ở `trash` Fill không (chuyển động này Linh đã duyệt).
 - Trang so sánh: https://claude.ai/artifact/2aaSrXAb8XMQEpvMvJ44Mo, cách dựng ở `scripts/motion-compare/README.md`.
 - Còn lại: nối `motion/ky/` vào web, gói npm, Animated SVG, Lottie; thử Safari, Firefox.
 

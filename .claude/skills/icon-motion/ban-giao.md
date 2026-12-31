@@ -9,13 +9,8 @@ Linh làm tiếp bằng tài khoản Claude khác. Hai phiên cũ đã dừng, l
 - `claude/motion-theo-vat` là nhánh gốc, chứa đủ cả phần của `claude/motion-phien-2`. Chưa vào `main`, chưa lên web.
 
 ## Phiên nào làm phần nào
-| Phiên | Nhánh | Đợt | File ghi riêng |
-|---|---|---|---|
-| A (chính: giữ công cụ, gộp nhánh, trang so sánh, báo Linh) | `claude/motion-theo-vat` | 6, 8, 10... (chẵn) | `dot-6.md`, `dot-8.md`..., `nhat-ky.md` |
-| B (chỉ khi Linh mở thêm) | `claude/motion-phien-2` | 7, 9, 11... (lẻ) | `tien-do-2.md`, `nhat-ky-2.md`, `y-dot-7.md`... |
-
-Phiên B bắt đầu bằng `git merge origin/claude/motion-theo-vat` vào nhánh của mình để lấy công cụ mới. Chỉ có phiên A thì A làm hết theo thứ tự đợt. Mỗi nhánh chỉ một phiên được sửa.
-Môi trường không cho push hai nhánh trên thì tạo nhánh mới từ `claude/motion-theo-vat`, push nhánh đó và báo Linh tên nhánh.
+Theo bảng ở `phien.md`, mục "Ba phiên cùng làm" (31/12/2026, thay cách chia hai phiên cũ).
+Môi trường không cho push nhánh được giao thì tạo nhánh mới từ `claude/motion-theo-vat`, push nhánh đó và báo phiên A tên nhánh.
 
 ## Chuẩn bị máy
 1. `git fetch origin && git checkout claude/motion-theo-vat && git pull && npm ci`. Playwright và Chromium có sẵn trong máy cloud, không cài lại. Thư mục ảnh để ngoài repo.
@@ -35,6 +30,8 @@ Môi trường không cho push hai nhánh trên thì tạo nhánh mới từ `cl
 
 Báo giả đã biết: năm `*-bookmark` báo "văng khỏi khung" lúc 858 ms (viền mờ ở khung cuối).
 
+Lệnh thêm từ 31/12/2026: `nghi.ts` (hình nghỉ ở cỡ lớn, phải "đạt"), `tran.cjs` (bản tự do ra ngoài bao xa, tối đa 6), `TD=1` cho `giat`, `nhoe`, `phong`, `--tu-do` cho `motion:ky`, `dai.py` (ghép dải để nhìn).
+
 ## Trang so sánh trên tài khoản mới
 Trang cũ riêng tư của tài khoản cũ, tài khoản mới không mở được. Phiên A tạo một trang mới, riêng tư, một lần:
 1. `scripts/motion-compare/lay-cu.sh <cu>` rồi `npm run -s motion:compare -- <cu> <ra>`.
@@ -44,7 +41,7 @@ Trang cũ riêng tư của tài khoản cũ, tài khoản mới không mở đư
 ## Ghi nhớ của Linh (tài khoản mới không có sẵn)
 - Trả lời tiếng Việt, ngắn; không dùng dấu gạch ngang dài (U+2014) ở bất kỳ đâu. Người chưa nêu đại từ thì gọi trung tính.
 - `pixilui/drawing.md` là chuẩn duy nhất, theo 100%; ý lấy từ hình Healing. Đủ 4 style, xem bằng mắt, soát độc lập.
-- Tuyệt đối không vượt khung 24 x 24, không dùng `overflow: visible`, không cho icon bay ra rồi bay lại, không để icon gần như đứng yên.
+- Bản trong khung: tuyệt đối không vượt khung 24 x 24; bản tự do ra ngoài tối đa 6 đơn vị mỗi phía. Cả hai: không dùng `overflow: visible`, không cho icon bay ra rồi bay lại, không để icon gần như đứng yên.
 - Không sửa, không xoá `icons/`. Sáu icon `loader` đến `loader-6` để trống có chủ đích, không làm. 11 icon mới ở nhóm More trong Figma chưa đưa lên web.
 - Icon giao diện chỉ dùng bộ Healing (`<UiIcon>`), không thư viện khác, không emoji.
 - Không merge vào `main`, không mở PR, không deploy, không đăng npm khi Linh chưa bảo (merge là tự deploy).

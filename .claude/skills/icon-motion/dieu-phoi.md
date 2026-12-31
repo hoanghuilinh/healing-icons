@@ -29,6 +29,11 @@ Làm sau khi bản trong khung đã sạch. Đọc `motion/ky-td/_td.mjs` và `t
 - Vật vốn không cần chỗ (nét tự vẽ, kim quay tại chỗ) thì vẫn viết file, chỉ nới phần nào thật sự được lợi; nói rõ trong báo cáo.
 - Kiểm: `npm run -s motion:ky -- <tên,tên> <thư mục ảnh khác> --tu-do` phải in "đạt" (dòng "ra ngoài khung nhiều nhất" chỉ là số đo), rồi `TD=1 node --no-warnings scripts/motion-vat/giat.cjs <tên,tên>` và `nhoe.cjs` cũng vậy (biến `TD=1` là đo bản tự do, `phong.cjs` cũng nhận), rồi nhìn ảnh cả 4 style như bản trong khung.
 
+## Lỗi phải tránh (soát hay bắt được)
+Lấy đà mạnh hơn động tác chính, hoặc giật ngay khung đầu; động tác chính xong trễ hơn 60 đến 65%; bộ phận biến mất làm vật khó nhận; vật phản ứng trước khi bị chạm; bóng nhoè khi rê lại; nét mỏng đi vì mặt nạ hay co giãn; hai phần dính thành khối ở một màu; một style yếu hẳn; khe dấu tới thân dưới 0,7 hoặc quá 3 suốt lượt, ở cả 4 style; `rut` của nét bắt đầu sau khi dấu đã nhúc nhích (dấu đâm vào nét ngay 60 ms đầu); Outline Duo lộ mép nhạt khi dấu đi xa (dùng `lienNet` ở `pin-pen.mjs`); miếng khoét không trùm dư qua mép làm sót sợi mờ; bản sao chờ ngoài khung lọt sang icon bên cạnh (ẩn bằng `op`); nét mực quá ngắn chỉ thành đốm ở 24 px; càng khoá mở cách thân dưới 0,8; dấu sát mép 24 không giữ lùi 0,13 đến 0,2 lúc động ở bản trong khung. Bộ phận của dấu không trùng tên với bộ phận của thân.
+
+Ảnh để ở thư mục nháp do điều phối giao, mỗi bản một thư mục riêng; ảnh cuối cùng của cả 5 icon phải nằm ở đó. 1 đến 3 icon mỗi lệnh `motion:ky`, giới hạn thời gian 200 giây trở lên; hết giờ hay trình duyệt sập thì chạy lại trước khi nghi icon. Hàm dùng chung thì nhập lại, đừng chép.
+
 ## Làm và tự kiểm từng icon
 - Hình nghỉ: `node --experimental-strip-types --no-warnings scripts/motion-vat/nghi.ts <tên,tên>` phải in "đạt" (vài giây; nhất là lớp mờ của Outline Duo).
 1. Đọc 4 SVG, tách bộ phận thật của vật, viết `motion/ky/<tên>.mjs` (có dòng `y` một câu tiếng Việt).

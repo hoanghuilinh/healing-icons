@@ -20,12 +20,26 @@ Tối đa 3 agent mở trình duyệt cùng lúc mỗi máy, 5 icon mỗi lệnh
 ## Lỗi hay gặp
 Lấy đà mạnh hơn động tác chính; động tác chính xong sau 60 đến 65%; bộ phận biến mất làm vật khó nhận (dấu tích trống trơn cũng tính); vật phản ứng trước khi bị chạm; bóng nhoè khi rê lại; nét mỏng đi vì mặt nạ hay co giãn; hai phần dính thành khối ở một màu; một style yếu hẳn. Dấu phụ chạm x = 24 hay y = 24: trình duyệt vẽ rộng thêm 0,13 lúc chạy, giữ dấu vào trong 0,13 đến sát cuối như `folder-check.mjs`.
 
+## Ba phiên cùng làm (Linh duyệt 31/12/2026: làm thẳng các đợt, không chờ duyệt giữa đợt)
+| Phiên | Nhánh | Đợt | File ghi riêng |
+|---|---|---|---|
+| A (điều phối chính, giữ công cụ, gộp nhánh, trang so sánh, báo Linh) | `claude/motion-theo-vat` | 6, 9, 12, 15... | `dot-6.md`, `dot-9.md`..., `nhat-ky.md` |
+| B | `claude/motion-phien-2` | 7, 10, 13, 16... | `y-dot-7.md`, `y-dot-10.md`..., `tien-do-2.md`, `nhat-ky-2.md` |
+| C | `claude/motion-phien-3` (tạo từ `claude/motion-theo-vat`) | 8, 11, 14, 17... | `y-dot-8.md`, `y-dot-11.md`..., `tien-do-3.md`, `nhat-ky-3.md` |
+
+- Mỗi nhánh chỉ một phiên push. B và C bắt đầu, và trước mỗi đợt mới, chạy `git fetch origin claude/motion-theo-vat && git merge --no-edit FETCH_HEAD`. Phiên A gộp nhánh B, C về sau mỗi đợt.
+- Mỗi icon hai bản, giao theo `dieu-phoi.md`, soát theo `soat.md`; ghép ảnh nhiều icon bằng `scripts/motion-vat/dai.py`.
+- Nhóm đầu tiên của B và C: xong thì push, nhắn phiên A, chờ A xem rồi mới coi cách làm là đạt; trong lúc chờ thì viết ý và làm nháp nhóm kế tiếp.
+- Xong mỗi đợt: push, nhắn phiên A một tin ngắn (nhóm đã xong, icon còn yếu, chỗ lệch luật, mục chưa kiểm), rồi sang đợt kế tiếp của mình. Báo Linh là việc của A.
+- Hàm dùng chung: chỉ phiên có icon chứa hàm được sửa. Cần đổi hàm hay công cụ của phiên khác thì nhắn A.
+- Hết hạn mức: không dùng phần tính thêm tiền. Khi tạo phiên, đặt một lịch nhắc cho chính phiên mình (mỗi 3 giờ) để tự làm tiếp sau khi hạn mức đặt lại; được nhắc mà việc vẫn đang chạy thì bỏ qua. Xong hết phần được giao thì tắt lịch.
+
 ## Giới hạn
-- Chỉ sửa `motion/ky/<icon được giao>.mjs` và file ghi riêng của phiên. Không sửa `icons/`, bộ máy, công cụ, web, gói npm. Thấy cần thì báo phiên 1.
+- Chỉ sửa `motion/ky/<icon được giao>.mjs`, `motion/ky-td/<icon được giao>.mjs` và file ghi riêng của phiên. Không sửa `icons/`, bộ máy, công cụ, web, gói npm. Thấy cần thì báo phiên 1.
 - Chỉ push nhánh của mình. Không merge, không mở PR, không deploy.
 - Không dùng dấu gạch ngang dài ở bất kỳ đâu.
 - Trước mỗi nhóm mới, xem `get_session` (không tham số): `rate_limit_info.isUsingOverage` là true thì không giao thêm việc, vì phần đó có thể tính tiền ngoài gói; ghi tiến độ và chờ lần đặt lại. Hết hạn mức giữa chừng: khi được đánh thức thì đọc file tiến độ và `git log`, làm tiếp chỗ dở.
 - Ghi tiến độ sau từng nhóm để phiên khác hoặc lần sau tiếp được.
 
 ## Mốc duyệt
-Linh cho làm theo mốc: xong số nhóm nêu trong prompt thì dừng, báo, chờ duyệt. Mốc 100 nhóm đầu đã qua (30/12/2026). Từ 31/12/2026 Linh làm tiếp bằng tài khoản khác: đọc `ban-giao.md` trước, phân chia phiên và phần việc theo file đó (thay cho bảng ở `ke-hoach.md`).
+Từ 31/12/2026 Linh cho làm thẳng: xong đợt này sang đợt kế tiếp, không dừng chờ duyệt. Linh góp ý lúc nào thì sửa lúc đó. Mọi giới hạn khác giữ nguyên (không merge `main`, không mở PR, không deploy, không đăng npm).

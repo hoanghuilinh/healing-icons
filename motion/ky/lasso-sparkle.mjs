@@ -28,7 +28,7 @@ export default {
   y: "Vòng thòng lọng ngả sang trái lấy đà rồi lượn một vòng quanh nút buộc: vươn lên, quăng sang phải, hạ dẹt xuống, vòng về, đuôi dây quất theo trễ hơn, các đốm trong vòng loé lần lượt",
   spec: spec(DUR, quang(DUR, {
     r: "140O -5, 180L -5, 400S 11, 580S -4, 740S 1.5, 860G 0", sy: "140S .94, 290S 1.04, 450S .9, 620S 1.03, 760G 1", sx: "140S 1, 290S .92, 450S 1.03, 620S .98, 760G 1", tx: "140O .8, 180L .8, 400S -1, 580S .5, 740G 0", ty: "0L 0",
-  }, { r: "60L 0, 220S -6, 470S 17, 660S -10, 800S 2.5, 910G 0" }, { lon: [150, 1.2, 1, 0.55], nho: [340, 1.18, 1, 0.45], cham: [430, 1.25] }), { tron: true }),
+  }, { r: "60L 0, 220S -6, 470S 17, 660S -10, 800S 2.5, 910G 0" }, { lon: [150, 1.15, 1, 0.45], nho: [340, 1.18, 1, 0.45], cham: [430, 1.25] }), { tron: true }),
   ve: {
     outline: day + doms(2),
     "outline-duo": mang("vong", NEN, 2, 'opacity=".3"') + day + doms(1),

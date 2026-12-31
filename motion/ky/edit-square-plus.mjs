@@ -19,10 +19,10 @@ export const khungNut = (dur, moc, r, lac) => {
 };
 const DUR = 860;
 export default {
-  y: "Dấu cộng ở giữa vặn ngược kéo bốn nút góc co vào, rồi xoay bật một phần tư vòng đẩy bốn nút dạt ra kéo căng bốn cạnh, cả khung vặn theo rồi co về vuông vắn",
+  y: "Dấu cộng ở giữa vặn ngược kéo bốn nút góc co vào, rồi xoay bật một phần tư vòng đẩy bốn nút dạt nhẹ ra kéo căng bốn cạnh, cả khung ngả nhẹ ngược chiều lấy đà, vặn quá sang chiều xoay một chút rồi co về vuông vắn",
   spec: spec(DUR, {
     dau: { o: "12 12", deu: 90, r: "150O -24, 185L -24, 415S 97, 580G 87.5, 730G 90", s: "150O .75, 185L .75, 300G .97, 425O 1.32, 445L 1.32, 600G .95, 750G 1" },
-    ...khungNut(DUR, "150O -1.2, 190L -1.2, 410G .95, 465L .95, 630G -.35, 780G 0", "150O -7, 195L -7, 330S 0, 780L 0"),
+    ...khungNut(DUR, "150O -.7, 190L -.7, 400G .72, 455L .72, 630G -.35, 780G 0", "150O -4, 190L -4, 410O 2.2, 460L 2.2, 640G -.6, 780G 0"),
   }, { tron: true }),
   ve: {
     outline: canh(2) + o(net, 2.6667, 1.3333) + net("dau", CONG, 2),

@@ -11,7 +11,7 @@ export const vong2 = (dur, rung, { co, sup, truot }) => {
   });
   return { tron: { o: "12 12", ty: rung }, trai: doan(-1), phai: doan(1) };
 };
-const DUR = 860, T = 290, doan = (c, x = 4.3333) => net("trai", `M1.3333 12H${x}`, c) + net("phai", `M22.6667 12H${24 - x}`, c), trongVong = "M12 4.8a7.2 7.2 0 1 0 0 14.4a7.2 7.2 0 1 0 0-14.4Z", dau = (c) => net("dau", THAN, c) + mang("dau", CHAM, c);
+const DUR = 790, T = 290, doan = (c, x = 4.3333) => net("trai", `M1.3333 12H${x}`, c) + net("phai", `M22.6667 12H${24 - x}`, c), trongVong = "M12 4.8a7.2 7.2 0 1 0 0 14.4a7.2 7.2 0 1 0 0-14.4Z", dau = (c) => net("dau", THAN, c) + mang("dau", CHAM, c);
 export default {
   y: "Dấu than thu mình nhấc lên rồi gõ mạnh xuống lòng vòng tròn, nện cả vòng lún xuống làm hai đoạn đường hai bên võng theo như dây căng, đường bật vòng nảy ngược lên rồi căng thẳng lại",
   spec: spec(DUR, {

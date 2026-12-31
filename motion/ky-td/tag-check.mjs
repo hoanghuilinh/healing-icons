@@ -1,12 +1,12 @@
 import { spec } from "./_td.mjs";
 import goc, { dongDau } from "../ky/tag-check.mjs";
-const DUR = 960, T = 325;
+const DUR = 940, T = 310;
 export default {
-  y: "Đĩa tích nhấc bổng lên khỏi vai tấm thẻ, nét tích thu lại, rồi cả đĩa giáng mạnh xuống như đóng dấu, nét tích quất ra đủ, tấm thẻ bị nện văng chúc hẳn xuống quanh lỗ xỏ dây, đu ngược lên quá đà rồi lắc nhẹ và treo yên",
+  y: "Đĩa tích nhấc bổng thẳng lên khỏi vai tấm thẻ rồi dập mạnh xuống bẹp lại như con dấu cao su, ấn cả tấm thẻ lún sâu xuống theo, nét tích phồng to đúng lúc đóng, dấu nhả thì thẻ nảy bật cao quá chỗ, nhún lại một nhịp rồi yên",
   spec: spec(DUR, dongDau(DUR,
-    { r: `${T}L 0, ${T + 130}O 33, ${T + 165}L 33, ${T + 320}G -12, ${T + 460}G 4, ${T + 575}G 0` },
-    { s: `180G 1.12, 230L 1.12, ${T}F .9, ${T + 55}O .86, ${T + 265}G 1.03, ${T + 390}G 1`, r: `180G 24, 230L 24, ${T}F 0`, tx: `180G 1.9, 230L 1.9, ${T}F -.4, ${T + 70}O -.6, ${T + 210}G .45, ${T + 390}G 0`, ty: `180G -3, 230L -3, ${T}F 1.4, ${T + 70}O 2.2, ${T + 250}G -.3, ${T + 375}G 0` },
-    { d: `165S .42, ${T - 10}L .42, ${T + 130}O 0`, s: `${T}L 1, ${T + 130}O 1.15, ${T + 280}G 1` },
+    { ty: `${T - 10}L 0, ${T + 110}O 4.4, ${T + 155}L 4.4, ${T + 325}G -2.8, ${T + 475}G .7, ${T + 590}G 0`, r: `${T - 10}L 0, ${T + 110}O 8, ${T + 155}L 8, ${T + 325}G -4, ${T + 475}G 1, ${T + 590}G 0`, sx: `${T - 10}L 1, ${T + 110}O 1.05, ${T + 155}L 1.05, ${T + 325}G .97, ${T + 475}G 1`, sy: `${T - 10}L 1, ${T + 110}O .88, ${T + 155}L .88, ${T + 325}G 1.05, ${T + 475}G 1` },
+    { ty: `180S -4, 230L -4, ${T}F .8, ${T + 110}O 4.7, ${T + 155}L 4.7, ${T + 325}G -2.4, ${T + 475}G .5, ${T + 590}G 0`, sx: `180S .95, 230L .95, ${T}F .98, ${T + 110}O 1.07, ${T + 155}L 1.07, ${T + 325}G .97, ${T + 475}G 1`, sy: `180S 1.04, 230L 1.04, ${T}F 1.03, ${T + 110}O .88, ${T + 155}L .88, ${T + 325}G 1.05, ${T + 475}G 1` },
+    { s: `180S .9, ${T - 10}L .9, ${T + 110}O 1.2, ${T + 155}L 1.2, ${T + 330}G .97, ${T + 475}G 1` },
   ), { tron: true }),
   ve: goc.ve,
 };

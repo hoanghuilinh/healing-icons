@@ -10,7 +10,7 @@ export default {
   y: "Dấu cộng vặn ngược thu nhỏ hút tấm nhãn nhích lại gần, rồi bung to xoay một phần tư vòng đẩy cả tấm nhãn dạt chéo ra xa cho tới khi sợi dây căng, dây kéo nhãn trượt về quá chỗ một chút rồi yên",
   spec: spec(DUR, bungDay(DUR,
     { tx: `150S .5, 180L .5, ${T + 125}O -1.5, ${T + 165}L -1.5, ${T + 330}G .4, ${T + 460}G -.1, ${T + 560}G 0`, ty: `150S -.5, 180L -.5, ${T + 125}O .95, ${T + 165}L .95, ${T + 330}G -.4, ${T + 460}G .1, ${T + 560}G 0`, r: `150S -2, 180L -2, ${T + 130}O 9, ${T + 165}L 9, ${T + 335}G -2, ${T + 465}G 0` },
-    { r: `150S -32, 180L -32, ${T + 150}S 96, ${T + 330}G 89, ${T + 450}G 90`, s: `150S .82, 180L .82, ${T + 110}O 1.16, ${T + 165}L 1.16, ${T + 330}G .96, ${T + 450}G 1`, tx: `180L 0, ${T + 110}O -.55, ${T + 165}L -.55, ${T + 330}G 0`, ty: `180L 0, ${T + 110}O .3, ${T + 165}L .3, ${T + 330}G 0` },
+    { r: `150S -20, 180L -20, ${T + 150}S 96, ${T + 330}G 89, ${T + 450}G 90`, s: `150S .82, 180L .82, ${T + 110}O 1.16, ${T + 165}L 1.16, ${T + 330}G .96, ${T + 450}G 1`, tx: `180L 0, ${T + 110}O -.55, ${T + 165}L -.55, ${T + 330}G 0`, ty: `180L 0, ${T + 110}O .3, ${T + 165}L .3, ${T + 330}G 0` },
   ), { tron: true }),
   ve: veNhan(TAG, { yen: YEN, ho: () => netDen("cong", CONG, 6), lo: TAG.lo }, (c) => net("cong", CONG, c)),
 };

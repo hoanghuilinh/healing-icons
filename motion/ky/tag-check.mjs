@@ -12,13 +12,13 @@ const LO = "M7.6667 10C8.5871 10 9.3333 9.2538 9.3333 8.3333C9.3333 7.4129 8.587
 const VANH = "M17.3333 1.3333C14.3919 1.3333 12 3.7259 12 6.6667C12 9.6075 14.3919 12 17.3333 12C20.2748 12 22.6667 9.6075 22.6667 6.6667C22.6667 3.7259 20.2748 1.3333 17.3333 1.3333", TICH = "M15 6.6667L16.6667 8.3333L19.6667 5";
 /** Đĩa tích đóng như con dấu xuống vai thẻ, bản trong khung và bản tự do dùng chung. */
 export const dongDau = (dur, nhan, dia, tich) => nhanTheo(dur, H, { quay: "7.6667 8.3333", nhan, bp: { dia: { o: "17.3333 6.6667", ...dia }, tich: { o: "16.6667 8.3333", up: "dia", ...tich } }, dau: [["dia", VANH]], nghi: [[9.8512, 3], [20.3065, 14.4521]], khe: 3 });
-const DUR = 880, T = 295;
+const DUR = 860, T = 280;
 export default {
-  y: "Đĩa tích nhấc lên khỏi vai tấm thẻ, nét tích thu lại, rồi cả đĩa giáng xuống như đóng dấu, nét tích quất ra đủ, tấm thẻ bị nện chúc hẳn xuống đu quanh lỗ xỏ dây, văng ngược lại rồi lắc nhẹ và treo yên",
+  y: "Đĩa tích nhấc thẳng lên khỏi vai tấm thẻ rồi dập xuống bẹp lại như con dấu cao su, ấn lún cả tấm thẻ xuống theo, nét tích phồng to đúng lúc đóng, dấu nhả thì thẻ nảy bật lên quá chỗ rồi lắng yên",
   spec: spec(DUR, dongDau(DUR,
-    { r: `${T}L 0, ${T + 115}O 17, ${T + 145}L 17, ${T + 280}G -6, ${T + 405}G 2, ${T + 510}G 0` },
-    { s: `160G 1.05, 205L 1.05, ${T}F .92, ${T + 50}O .88, ${T + 240}G 1.02, ${T + 350}G 1`, r: `160G 13, 205L 13, ${T}F 0`, tx: `160G .4, 205L .4, ${T}F -.3, ${T + 60}O -.4, ${T + 190}G .25, ${T + 350}G 0`, ty: `160G -.45, 205L -.45, ${T}F 1, ${T + 60}O 1.4, ${T + 230}G -.1, ${T + 340}G 0` },
-    { d: `150S .42, ${T - 10}L .42, ${T + 120}O 0`, s: `${T}L 1, ${T + 120}O 1.12, ${T + 260}G 1` },
+    { ty: `${T - 10}L 0, ${T + 95}O 1.9, ${T + 135}L 1.9, ${T + 280}G -1.1, ${T + 410}G .25, ${T + 510}G 0`, r: `${T - 10}L 0, ${T + 95}O 6.5, ${T + 135}L 6.5, ${T + 280}G -2, ${T + 410}G 0`, sx: `${T - 10}L 1, ${T + 95}O 1.03, ${T + 135}L 1.03, ${T + 280}G .99, ${T + 410}G 1`, sy: `${T - 10}L 1, ${T + 95}O .89, ${T + 135}L .89, ${T + 280}G 1.03, ${T + 410}G 1` },
+    { ty: `160S -.95, 205L -.95, ${T}F .5, ${T + 95}O 2.2, ${T + 135}L 2.2, ${T + 280}G -.7, ${T + 410}G .15, ${T + 510}G 0`, sx: `160S .95, 205L .95, ${T}F 1, ${T + 95}O 1.05, ${T + 135}L 1.05, ${T + 280}G .98, ${T + 410}G 1`, sy: `160S 1.03, 205L 1.03, ${T}F 1, ${T + 95}O .91, ${T + 135}L .91, ${T + 280}G 1.03, ${T + 410}G 1` },
+    { s: `160S .9, ${T - 10}L .9, ${T + 95}O 1.18, ${T + 135}L 1.18, ${T + 290}G .98, ${T + 410}G 1` },
   ), { tron: true }),
   ve: veNhan(H, { yen: "M9.8512 3L3.6667 3C2.9307 3 2.3334 3.5973 2.3334 4.3333L2.3334 10.8958C2.3334 11.6025 2.6147 12.2813 3.1147 12.7813L10.7814 20.448C11.8227 21.4893 13.5107 21.4893 14.5521 20.448L19.7814 15.2188C20.0097 14.9905 20.1819 14.7299 20.3066 14.4521", ho: () => den("dia", VANH + "Z", 'stroke="#000" stroke-width="4"'), lo: LO }, (c) => khoet(netDen("tich", TICH), mang("dia", VANH + "Z", c), "t")),
 };

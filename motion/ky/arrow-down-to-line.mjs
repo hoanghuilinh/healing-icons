@@ -86,10 +86,10 @@ export const veManh = (H, ten) => {
 export const HINH = { mui: [12, 16.3333], huong: [0, 1], dai: 12.6667, toi: 15.6, canh: 7.5425, vach: { tam: [12, 20.3333], huong: [0, 1], dai: 16.6667 } };
 const DUR = 900;
 export default {
-  y: "Mũi tên nhấc lên ngắm rồi phóng xuống cắm phập vào vạch, vạch võng trĩu xuống, đuôi quật qua quật lại như phi tiêu vừa găm vào bảng, rồi vạch bật lại đẩy mũi tên về chỗ",
+  y: "Mũi tên rướn đuôi lên ngắm rồi phóng xuống cắm phập vào vạch, vạch võng trĩu xuống, đuôi quật qua quật lại như phi tiêu vừa găm vào bảng, rồi vạch bật lại đẩy mũi tên về chỗ",
   spec: spec(DUR, {
     ...tenManh(DUR, HINH, {
-      mui: "150S -2.3, 175L -2.3, 240F 1.1, 285O 2.8, 500L 2.8, 610S .45, 740S -.4, 850S 0", duoi: "150S -1.5, 180L -1.5, 245F 1.2, 290O 4.4, 350S 2.6, 500L 2.6, 610S .45, 740S -.4, 850S 0",
+      mui: "150S -1.2, 175L -1.2, 240F 1.1, 285O 2.8, 500L 2.8, 610S .45, 740S -.4, 850S 0", duoi: "150S -2.3, 180L -2.3, 245F 1.2, 290O 4.4, 350S 2.6, 500L 2.6, 610S .45, 740S -.4, 850S 0",
       nghieng: "240L 0, 295S 4, 370S -3, 445S 2, 520S -1, 600S 0", uon: "240L 0, 295S 29, 370S -21, 445S 15, 520S -9, 595S 4, 670S 0", cup: "150S 5, 235L 5, 280O -5, 400S 0",
     }),
     ...vachVong(DUR, HINH.vach, { vong: "240L 0, 285O 1.55, 500L 1.55, 610S -.75, 700S .3, 790S 0", di: "240L 0, 285O .05, 500L .05, 640S 0" }),

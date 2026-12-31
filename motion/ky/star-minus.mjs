@@ -1,10 +1,10 @@
-import { spec, AN } from "./_dung.mjs";
+import { spec, den, AN } from "./_dung.mjs";
 import { netDen } from "./file.mjs";
 import { truTim } from "./heart-2-minus.mjs";
 import { saoTheo, veSao } from "./star-lock.mjs";
 const YEN = "M17.2449 13.6667L21.6667 9.356L14.9867 8.3867L12 2.3333L9.0133 8.3867L2.3333 9.356L7.1667 14.068L6.0253 20.72L10.4045 18.418";
-// Chân sao thò xuống dưới dấu trừ là mẩu rời, hình gốc bỏ hẳn: dải khoét dày thêm về phía dưới, đi liền dấu trừ. Outline Duo gốc còn chừa một vệt nên lúc nghỉ không khoét.
-const duoi = (s) => (/fill/.test(s) ? netDen("nghi", "M21 20H15", 7) : "") + netDen("tru", "M21.6667 20H1.6667", 7, AN);
+// Chân sao thò xuống dưới dấu trừ là mẩu rời, hình gốc bỏ hẳn: dải khoét dày thêm về phía dưới, đi liền dấu trừ. mui (chỉ bản tô): cắt cụt đầu chân sao lúc dấu trừ đang lùi, không để thành mũi nhọn. Outline Duo gốc còn chừa một vệt nên lúc nghỉ không khoét.
+const duoi = (s) => (/fill/.test(s) ? netDen("nghi", "M21 20H15", 7) + den("mui", "M11.6 26L15.9 19.3H26V26Z") : "") + netDen("tru", "M21.6667 20H1.6667", 7, AN);
 /** Dấu trừ gõ vào chân sao, sao nhảy đúng một nấc, bản trong khung và bản tự do dùng chung. ds: mốc [lúc, đường cong, đầu trái, đầu phải] của dấu trừ. */
 export const goSao = (dur, sao, ds) => { const T = truTim(ds, dur, { y: 17.6667, trai: 14.3333, phai: 21 }); return { T, bp: saoTheo(dur, { sao, bp: T.bp, dau: T.dau, nghi: [[17.2449, 13.6667], [10.4045, 18.418]], nhanh: [0.7, 0.06] }) }; };
 // G nằm đúng trên một khung 60 hình mỗi giây (cả lượt chia đều 16,667 ms), để đầu nét viền không trễ hơn đầu dấu trừ lúc gõ.

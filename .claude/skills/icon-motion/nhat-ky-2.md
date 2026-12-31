@@ -1,5 +1,7 @@
 # Nhật ký phiên 2
 
+> Số đo trong file này viết trước 31/12/2026 theo khung 18 x 18. Khung nay là 24 x 24: quãng dịch và toạ độ nhân 4/3; góc, tỉ lệ, thời gian giữ nguyên.
+
 Ý đã dùng, bài học, động từ dấu phụ mới. Đọc cùng `nhat-ky.md`.
 
 ## Động từ dấu phụ mới (dùng chung mọi họ)

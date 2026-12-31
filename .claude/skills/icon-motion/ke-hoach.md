@@ -1,5 +1,7 @@
 # Kế hoạch làm toàn bộ icon (Linh duyệt 29/12/2026: làm liên tục, điều phối đến khi xong)
 
+> Số đo trong file này viết trước 31/12/2026 theo khung 18 x 18. Khung nay là 24 x 24: quãng dịch và toạ độ nhân 4/3; góc, tỉ lệ, thời gian giữ nguyên.
+
 3.360 icon ngoài 35 icon đã duyệt, 100 icon của `dot-100.md` và 6 `loader` để trống có chủ đích (không bao giờ làm). Chia 672 nhóm, 34 đợt; icon có dấu phụ làm trước, cùng họ đi liền nhau. Sinh bằng `scripts/motion-vat/ke-hoach.cjs`, chạy một lần; từ đây sửa tay, đừng sinh lại.
 
 ## Phiên nào làm phần nào

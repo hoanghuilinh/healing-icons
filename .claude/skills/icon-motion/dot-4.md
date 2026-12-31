@@ -1,5 +1,7 @@
 # Đợt 4 (phiên 1): 100 icon có dấu phụ, họ table, trash, window, filter, magnifier, link, calendar, input, shield, presentation, suitcase
 
+> Số đo trong file này viết trước 31/12/2026 theo khung 18 x 18. Khung nay là 24 x 24: quãng dịch và toạ độ nhân 4/3; góc, tỉ lệ, thời gian giữ nguyên.
+
 Đọc trước: luật họ hình ở đầu `dot-100.md`. Danh sách nhóm ở `ke-hoach.md`, mục "Đợt 4". Động từ dấu phụ: `dot-100.md`, `dot-2.md`. Ý viết từ hình thật, là điểm xuất phát; hình hợp hơn thì đổi và nói lý do.
 
 ## Cách thân phản ứng (một động tác nhỏ, đúng lúc dấu chạm; giữ y như icon đã xong của họ)

@@ -6,6 +6,7 @@ Sửa file này trước khi đổi quy tắc, rồi mới code.
 |---|---|
 | Bố cục, tương tác | Theo icons.kubai.design (được phép); nội dung chữ tự viết |
 | shadcn | preset `b1HXwyDE8`, style radix-rhea, base Neutral, menu Default, accent Subtle |
+| Lưới icon | 24 x 24, nét 2 (từ 31/12/2026); `viewBox` lấy từ `VIEW_BOX` (`src/lib/icon-types.ts`), không viết tay |
 | Font | Inter (`--font-sans`), Geist Mono cho code |
 | Khung trang | `CONTAINER` trong `src/lib/site.ts` (`max-w-7xl px-4 sm:px-6`), mọi trang dùng chung |
 | Ngôn ngữ website | Tiếng Anh; riêng Docs có thêm bản tiếng Việt `/docs/vi/` |

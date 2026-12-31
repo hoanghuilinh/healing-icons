@@ -1,5 +1,7 @@
 # Đợt 6 (phiên 1): 100 icon có dấu phụ, họ image, crosshairs, earth, map, pin, square-chart, thời tiết, bookmark, heart, label, star, tag, brackets
 
+> Số đo trong file này viết trước 31/12/2026 theo khung 18 x 18. Khung nay là 24 x 24: quãng dịch và toạ độ nhân 4/3; góc, tỉ lệ, thời gian giữ nguyên.
+
 Đọc trước: luật họ hình ở đầu `dot-100.md`. Danh sách nhóm ở `ke-hoach.md`, mục "Đợt 6". Động từ dấu phụ: `dot-100.md`, `dot-2.md`; bài học: cuối `dot-2.md`. Ý viết từ hình thật, là điểm xuất phát; hình hợp hơn thì đổi và nói lý do.
 
 ## Cách thân phản ứng (một động tác nhỏ, đúng lúc dấu chạm)

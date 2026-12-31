@@ -5,7 +5,7 @@ description: Use Healing Icons (3,500+ MIT line and fill icons in 4 styles, plus
 
 # Healing Icons
 
-Healing Icons is a hand-drawn icon set on an 18 by 18 grid, released under the MIT license.
+Healing Icons is a hand-drawn icon set on a 24 by 24 grid with a 2px stroke, released under the MIT license.
 Two full color sets go with it for larger illustrations: 2.5D (SVG) and 3D (transparent images). Sections 1 to 6 cover the main 2D set; section 7 covers 2.5D and 3D.
 Website: https://healing-icons.vercel.app
 
@@ -52,7 +52,7 @@ https://healing-icons.vercel.app/svg/<style>/<name>.svg
 
 Example: `https://healing-icons.vercel.app/svg/outline/heart.svg`
 
-Each file is a complete SVG with `viewBox="0 0 18 18"`, a default size of 24 and every color set to `currentColor`.
+Each file is a complete SVG with `viewBox="0 0 24 24"`, a default size of 24 and every color set to `currentColor`.
 
 ## 3. Pick a style
 
@@ -70,13 +70,13 @@ Inline the SVG so it follows the text color. Do not reference it through `<img>`
 
 ```html
 <button class="icon-button" aria-label="Like">
-  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 18 18" aria-hidden="true">
+  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
     <!-- paste the inner markup of heart.svg here -->
   </svg>
 </button>
 ```
 
-React, Vue and Svelte projects: prefer the npm packages (section 6). Without them, put the inner markup in a small component, keep `viewBox="0 0 18 18"`, and pass `width`, `height` and `className`. Remove `data-*` attributes only if your framework complains; they are harmless.
+React, Vue and Svelte projects: prefer the npm packages (section 6). Without them, put the inner markup in a small component, keep `viewBox="0 0 24 24"`, and pass `width`, `height` and `className`. Remove `data-*` attributes only if your framework complains; they are harmless.
 
 ### Color
 
@@ -85,7 +85,7 @@ React, Vue and Svelte projects: prefer the npm packages (section 6). Without the
 
 ### Size
 
-The grid is 18, so icons look sharpest at 18, 24, 36 or 48 px. Common choices: 16 to 18 in dense UI, 20 to 24 in buttons, 32 to 56 for illustrations.
+The grid is 24 and the stroke is 2, so a stroke is exactly 2 px at size 24. Icons look sharpest at 36 and 48 px. Common choices: 16 to 18 in dense UI, 20 to 24 in buttons, 32 to 56 for illustrations.
 
 ### Accessibility
 

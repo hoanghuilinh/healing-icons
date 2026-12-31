@@ -25,12 +25,12 @@ Thumbnail (240 x 240): dùng logo hoa xanh của Healing Icons (file gốc của
 **Topics:** Design Tools, Developer Tools, Open Source, Icons (chọn tối đa 3; nếu không có Icons thì lấy 3 mục đầu)
 
 **Description** (tối đa 260 ký tự):
-> Healing Icons is an open source library of 3,504 icons drawn by hand on one 18px grid, each in Outline, Outline Duo, Fill and Fill Duo. Search, recolor, resize, then copy SVG or React, download PNG, or grab a whole set as a ZIP or SVG sprite.
+> Healing Icons is an open source library of 3,504 icons drawn by hand on one 24px grid, each in Outline, Outline Duo, Fill and Fill Duo. Search, recolor, resize, then copy SVG or React, download PNG, or grab a whole set as a ZIP or SVG sprite.
 
 **First comment** (bình luận đầu tiên của maker):
 > Hi Product Hunt! I'm Linh, the designer behind Healing Icons.
 >
-> I drew every icon myself on the same 18 x 18 grid with a 1.5px stroke, so they sit together quietly in any interface. Each icon comes in four styles with the same name, which makes switching between a resting state (Outline) and an active state (Fill) a one-word change.
+> I drew every icon myself on the same 24 x 24 grid with a 2px stroke, so they sit together quietly in any interface. Each icon comes in four styles with the same name, which makes switching between a resting state (Outline) and an active state (Fill) a one-word change.
 >
 > What you can do on the site:
 > - Search by name or meaning, with typo correction and suggestions
@@ -52,13 +52,13 @@ Mỗi list có quy định riêng: đọc `CONTRIBUTING.md` của list trước 
 
 Dòng thêm vào list:
 ```md
-- [Healing Icons](https://healing-icons.vercel.app) - 3,500+ hand-drawn icons in 4 styles (Outline, Outline Duo, Fill, Fill Duo) on an 18px grid. SVG, React, PNG and sprite. MIT.
+- [Healing Icons](https://healing-icons.vercel.app) - 3,500+ hand-drawn icons in 4 styles (Outline, Outline Duo, Fill, Fill Duo) on a 24px grid. SVG, React, PNG and sprite. MIT.
 ```
 
 Tiêu đề PR: `Add Healing Icons`
 
 Mô tả PR:
-> Adds Healing Icons, an MIT-licensed set of 3,504 hand-drawn icons in four styles on one 18px grid. The site lets you search, recolor and copy SVG or React, or download ZIP and SVG sprites. Source: https://github.com/hoanghuilinh/Healing-Icons
+> Adds Healing Icons, an MIT-licensed set of 3,504 hand-drawn icons in four styles on one 24px grid. The site lets you search, recolor and copy SVG or React, or download ZIP and SVG sprites. Source: https://github.com/hoanghuilinh/Healing-Icons
 
 ## Nơi khác (tuỳ chọn)
 - X / Threads / LinkedIn: 1 ảnh `1-home.png` + tagline + link.

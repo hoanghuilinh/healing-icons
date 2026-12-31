@@ -27,7 +27,7 @@ Môi trường không cho push hai nhánh trên thì tạo nhánh mới từ `cl
 |---|---|
 | `npm run -s motion:ky -- <tên,tên> <thư mục ảnh tuyệt đối>` | "đạt" |
 | `$N scripts/motion-vat/khung.cjs <tên,tên>` | "trong khung" cả 4 style |
-| `$N scripts/motion-vat/giat.cjs <tên,tên>` | cột "cuối" dưới 0,25 |
+| `$N scripts/motion-vat/giat.cjs <tên,tên>` | cột "cuối" dưới 0,33 |
 | `$N scripts/motion-vat/nhoe.cjs <tên,tên>` | không in gì |
 | `$N scripts/motion-vat/phong.cjs <tên> <ms,ms> <ảnh.png>`, `gop.cjs <ra> <ảnh...>` | phóng to, ghép ảnh để nhìn |
 | `node scripts/motion-vat/nhap-tu.cjs <commit>` | danh sách icon phải kiểm lại khi sửa file dùng chung |
@@ -44,7 +44,7 @@ Trang cũ riêng tư của tài khoản cũ, tài khoản mới không mở đư
 ## Ghi nhớ của Linh (tài khoản mới không có sẵn)
 - Trả lời tiếng Việt, ngắn; không dùng dấu gạch ngang dài (U+2014) ở bất kỳ đâu. Người chưa nêu đại từ thì gọi trung tính.
 - `pixilui/drawing.md` là chuẩn duy nhất, theo 100%; ý lấy từ hình Healing. Đủ 4 style, xem bằng mắt, soát độc lập.
-- Tuyệt đối không vượt khung 18 x 18, không dùng `overflow: visible`, không cho icon bay ra rồi bay lại, không để icon gần như đứng yên.
+- Tuyệt đối không vượt khung 24 x 24, không dùng `overflow: visible`, không cho icon bay ra rồi bay lại, không để icon gần như đứng yên.
 - Không sửa, không xoá `icons/`. Sáu icon `loader` đến `loader-6` để trống có chủ đích, không làm. 11 icon mới ở nhóm More trong Figma chưa đưa lên web.
 - Icon giao diện chỉ dùng bộ Healing (`<UiIcon>`), không thư viện khác, không emoji.
 - Không merge vào `main`, không mở PR, không deploy, không đăng npm khi Linh chưa bảo (merge là tự deploy).
@@ -52,7 +52,7 @@ Trang cũ riêng tư của tài khoản cũ, tài khoản mới không mở đư
 - Không ghi nói quá: chưa kiểm thì nói chưa kiểm.
 
 ## Việc còn treo
-- `user-lock`: khe càng khoá với thân chỉ 0,40 lúc 370 ms (chuẩn 0,6): nới như `box-lock`.
+- `user-lock`: khe càng khoá với thân chỉ 0,53 lúc 370 ms (chuẩn 0,8): nới như `box-lock`.
 - Bản nới khe của 7 icon ổ khoá và các sửa cuối ở nhóm 16 (quả cầu, `window-shield`, `lightbulb-sparkle`) chưa có agent độc lập soát lại.
 - Yếu ở 16 px, nên làm mạnh hơn nếu Linh góp ý: `users-link`, `users-key`, `user-key`, `table-search`, `people-alert`, `calendar-link`, `globe-lock`, `globe-search`, `truck-clock`, `truck-search`, `box-pin`, `suitcase-settings`, `side-profile-question` (Fill).
 - Hỏi Linh: `hexagon-sparkle` đốm lệch tâm, `house-pen` Fill bút sát mép dưới (hình gốc, đang giữ nguyên).

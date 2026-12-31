@@ -1,5 +1,7 @@
 # Phiếu giao việc chung của phiên 2
 
+> Số đo trong file này viết trước 31/12/2026 theo khung 18 x 18. Khung nay là 24 x 24: quãng dịch và toạ độ nhân 4/3; góc, tỉ lệ, thời gian giữ nguyên.
+
 Người điều phối chỉ gửi nhóm, thư mục ảnh và điều riêng; phần còn lại ở đây.
 
 ## Agent làm icon

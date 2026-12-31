@@ -13,12 +13,12 @@ Linh muốn mọi icon được làm liên tục, chất lượng như 35 icon �
 3. **Tự xem:** điều phối mở dải khung hình cả 4 style của từng icon (`gop.cjs` ghép nhiều dải), lưu nhóm bằng một commit rồi push.
 4. **Soát độc lập:** một agent khác, chỉ đọc, 5 đến 10 icon mỗi lượt, đọc `drawing.md` và `doi-chieu.md`, không đọc nhật ký hay lịch sử git. Báo lỗi chắc chắn, chỗ nghi, giá trị đo, thấy được ở 24 px không, và kết luận: sẵn sàng, sửa nhỏ, làm lại. So cả anh em cùng họ.
 5. **Sửa:** gửi lại đúng agent đã làm (SendMessage). Icon có sửa động tác thì soát lại lần hai; sửa số nhỏ thì điều phối tự xem ảnh phóng to.
-6. Chỉ ghi "xong" khi: `motion:ky` in "đạt", `khung.cjs` trong khung cả 4 style, `giat.cjs` cuối dưới 0,25, `nhoe.cjs` sạch, đã soát độc lập, mọi lỗi chắc chắn đã sửa, điều phối đã nhìn. Còn chỗ không theo trọn luật thì ghi rõ.
+6. Chỉ ghi "xong" khi: `motion:ky` in "đạt", `khung.cjs` trong khung cả 4 style, `giat.cjs` cuối dưới 0,33, `nhoe.cjs` sạch, đã soát độc lập, mọi lỗi chắc chắn đã sửa, điều phối đã nhìn. Còn chỗ không theo trọn luật thì ghi rõ.
 
 Tối đa 3 agent mở trình duyệt cùng lúc mỗi máy, 5 icon mỗi lệnh kiểm. Chạy liền các nhóm, không chờ người duyệt giữa chừng.
 
 ## Lỗi hay gặp
-Lấy đà mạnh hơn động tác chính; động tác chính xong sau 60 đến 65%; bộ phận biến mất làm vật khó nhận (dấu tích trống trơn cũng tính); vật phản ứng trước khi bị chạm; bóng nhoè khi rê lại; nét mỏng đi vì mặt nạ hay co giãn; hai phần dính thành khối ở một màu; một style yếu hẳn. Dấu phụ chạm x = 18 hay y = 18: trình duyệt vẽ rộng thêm 0,1 lúc chạy, giữ dấu vào trong 0,1 đến sát cuối như `folder-check.mjs`.
+Lấy đà mạnh hơn động tác chính; động tác chính xong sau 60 đến 65%; bộ phận biến mất làm vật khó nhận (dấu tích trống trơn cũng tính); vật phản ứng trước khi bị chạm; bóng nhoè khi rê lại; nét mỏng đi vì mặt nạ hay co giãn; hai phần dính thành khối ở một màu; một style yếu hẳn. Dấu phụ chạm x = 24 hay y = 24: trình duyệt vẽ rộng thêm 0,13 lúc chạy, giữ dấu vào trong 0,13 đến sát cuối như `folder-check.mjs`.
 
 ## Giới hạn
 - Chỉ sửa `motion/ky/<icon được giao>.mjs` và file ghi riêng của phiên. Không sửa `icons/`, bộ máy, công cụ, web, gói npm. Thấy cần thì báo phiên 1.

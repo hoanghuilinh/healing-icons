@@ -1,6 +1,6 @@
 # Quy tắc chuyển động (bản nháp, chờ Linh duyệt)
 
-> Từ 29/12/2026 mọi icon dùng animation theo vật: luật ở `.claude/skills/icon-motion/SKILL.md`. Phần dưới là quy tắc của các lớp cũ; riêng luật không vượt khung 18 x 18 vẫn giữ nguyên.
+> Từ 29/12/2026 mọi icon dùng animation theo vật: luật ở `.claude/skills/icon-motion/SKILL.md`. Phần dưới là quy tắc của các lớp cũ; riêng luật không vượt khung (nay là 24 x 24) vẫn giữ nguyên. Số đo bên dưới viết theo khung 18 cũ: quãng dịch nhân 4/3.
 
 > 08/12/2026: Linh chốt bám sát Iconly. Số đo chi tiết và token mới ở `docs/motion-reference.md`; phần "Đề xuất cho Healing" dưới đây sẽ được viết lại theo đó khi làm 19 icon thử nghiệm.
 

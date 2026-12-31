@@ -1,6 +1,6 @@
 # Healing Icons
 
-Open source icon library: 3,500+ icons in 4 styles (Outline, Outline Duo, Fill, Fill Duo), drawn on an 18px grid.
+Open source icon library: 3,500+ icons in 4 styles (Outline, Outline Duo, Fill, Fill Duo), on a 24px grid with a 2px stroke.
 
 Website: https://healing-icons.vercel.app
 

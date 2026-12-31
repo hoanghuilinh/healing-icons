@@ -1,5 +1,7 @@
 # Nhật ký các lượt làm kỹ
 
+> Số đo trong file này viết trước 31/12/2026 theo khung 18 x 18. Khung nay là 24 x 24: quãng dịch và toạ độ nhân 4/3; góc, tỉ lệ, thời gian giữ nguyên.
+
 Đọc trước mỗi lượt để không lặp ý và không lặp lỗi. Cuối mỗi lượt ghi thêm: icon, ý, ý đã bỏ và lý do, bài học.
 
 ## Ý đã dùng

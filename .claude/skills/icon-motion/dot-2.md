@@ -1,5 +1,7 @@
 # Đợt 2 (phiên 1): 100 icon có dấu phụ, họ archive, clipboard, file, folder, text, user, users
 
+> Số đo trong file này viết trước 31/12/2026 theo khung 18 x 18. Khung nay là 24 x 24: quãng dịch và toạ độ nhân 4/3; góc, tỉ lệ, thời gian giữ nguyên.
+
 Đọc trước: luật họ hình ở đầu `dot-100.md`. Danh sách nhóm ở `ke-hoach.md`, mục "Đợt 2". Ý là điểm xuất phát, hình thật hợp hơn thì đổi và nói lý do.
 
 ## Cách thân phản ứng, giữ y như icon gốc của họ

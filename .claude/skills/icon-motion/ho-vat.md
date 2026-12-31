@@ -1,6 +1,6 @@
 # Công thức theo họ vật
 
-Đã đổi cho khung 18 và luật không vượt khung. Số trong ngoặc là số icon Healing của họ (ghép tự động theo tên, gần đúng). Đây là điểm xuất phát: icon trong cùng họ vẫn phải khác nhau ở phần dấu hoặc hình bên trong.
+Số viết theo khung 18 cũ (trước 31/12/2026): quãng dịch nhân 4/3. Đã theo luật không vượt khung. Số trong ngoặc là số icon Healing của họ (ghép tự động theo tên, gần đúng). Đây là điểm xuất phát: icon trong cùng họ vẫn phải khác nhau ở phần dấu hoặc hình bên trong.
 
 | Họ | Bộ phận chính làm gì | Vật phản ứng |
 |---|---|---|

@@ -1,5 +1,7 @@
 # Tiến độ phiên 2
 
+> Số đo trong file này viết trước 31/12/2026 theo khung 18 x 18. Khung nay là 24 x 24: quãng dịch và toạ độ nhân 4/3; góc, tỉ lệ, thời gian giữ nguyên.
+
 Trạng thái: giao (agent đang làm) > viết > soát > sửa > xong. Quy trình: `phien.md`.
 
 | Nhóm | Icon | Trạng thái | Lệch luật, ghi chú |

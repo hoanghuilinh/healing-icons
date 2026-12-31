@@ -1,6 +1,6 @@
 ---
 name: icon-motion
-description: Làm hoặc sửa chuyển động (animation) cho icon Healing Icons theo nguyên tắc "vật tự làm việc của nó" (học từ PixilUI Icons, MIT): viết ý, chọn bộ phận, ba nhịp, gán data-part, viết keyframe trong khung 18 x 18, đủ 4 style, kiểm tra. Dùng mỗi khi Linh nhờ làm, sửa, duyệt animation icon hoặc nhập icon mới cần chuyển động.
+description: Làm hoặc sửa chuyển động (animation) cho icon Healing Icons theo nguyên tắc "vật tự làm việc của nó" (học từ PixilUI Icons, MIT): viết ý, chọn bộ phận, ba nhịp, gán data-part, viết keyframe trong khung 24 x 24, đủ 4 style, kiểm tra. Dùng mỗi khi Linh nhờ làm, sửa, duyệt animation icon hoặc nhập icon mới cần chuyển động.
 ---
 
 # Làm chuyển động cho icon Healing
@@ -20,7 +20,7 @@ Làm hàng loạt cả bộ đã thử và Linh thấy không đạt. Lớp `mot
 
 **Viết** (`motion/ky/<tên>.mjs`, mẫu gọn nhất: `heart.mjs`, đủ bộ phận nhất: `envelope.mjs`)
 
-4. Tách theo bộ phận thật của vật. Được dựng lại bên trong, nhưng **hình lúc nghỉ phải trùng hình gốc**; không sửa file trong `icons/`. Hai mảng tô cạnh nhau chồng ít nhất 2 đơn vị, phần chồng lùi vào 1 đơn vị so với cạnh ngoài.
+4. Tách theo bộ phận thật của vật. Được dựng lại bên trong, nhưng **hình lúc nghỉ phải trùng hình gốc**; không sửa file trong `icons/`. Hai mảng tô cạnh nhau chồng ít nhất 2,7 đơn vị, phần chồng lùi vào 1,3 đơn vị so với cạnh ngoài.
 5. Dụng cụ ở `_dung.mjs`: `spec` (mốc theo ms, chữ O G F P S L là đường cong), `net`, `mang`, `mo` (nhiều mảng mờ chung một lớp, không sậm chỗ chồng), `khoet` + `den` (mặt nạ: lỗ khoá, lỗ bánh răng), `AN` (chi tiết chỉ hiện lúc động, hạn chế dùng).
 6. Style nào có nếp gấp hay gốc xoay ở chỗ khác thì đặt bộ phận riêng cho style đó (`napt`, `napd`, `gapd` ở phong bì), không ép dùng chung.
 
@@ -30,8 +30,8 @@ Làm hàng loạt cả bộ đã thử và Linh thấy không đạt. Lớp `mot
 8. Mở **từng ảnh** và nhìn từng khung, cả 4 style: `<tên>.png` (24 khung), `<tên>-24.png` (24 px), `<tên>-nho.png` (16 và 20 px, nền sáng và tối), `<tên>-mau.png` (**một màu**, đúng mặc định trên web), `<tên>-lai.png` (rê chuột lại giữa chừng). Tìm: khung như hình vỡ, sợi hở ở chỗ nối, nét dày mỏng bất thường, mảnh lòi ra, động tác không nhận ra ở cỡ nhỏ. Số đo "đạt" không thay được bước này.
 9. Đối chiếu từng dòng [doi-chieu.md](doi-chieu.md) (luật của PixilUI) với số của từng icon. Đặt cạnh ảnh của 5 icon chuẩn (trash, bell, lock, folder, download). Nói ra chỗ yếu nhất của **mỗi** icon, sửa, chạy lại bước 7 và 8. Ít nhất hai lượt; sửa một style thì xem lại cả 4.
    Icon PixilUI cùng tên (`scripts/motion-vat/so-pixil.cjs`) chỉ để tham khảo **độ mạnh và nhịp** khi soát. Không lấy ý, không bắt buộc (Linh chốt 29/12/2026: `drawing.md` là chuẩn duy nhất).
-   Chạy thêm `scripts/motion-vat/khung.cjs` (mỗi 4 ms, bắt được cả lệch 0,02 đơn vị mà `motion:ky` bỏ sót).
-10. **Soát độc lập**: giao một agent mới (chỉ soát, không sửa), chỉ đưa hình, mã và luật (`pixilui/drawing.md`, luật khung 18, 4 style, 5 icon chuẩn), dặn không đọc `nhat-ky.md`, `doi-chieu.md`, lịch sử git, không nói đã sửa gì. Tự kiểm chứng từng lỗi nó báo rồi mới sửa. Sửa bất kỳ chỗ nào thì chạy lại từ bước 7.
+   Chạy thêm `scripts/motion-vat/khung.cjs` (mỗi 4 ms, bắt được cả lệch 0,03 đơn vị mà `motion:ky` bỏ sót).
+10. **Soát độc lập**: giao một agent mới (chỉ soát, không sửa), chỉ đưa hình, mã và luật (`pixilui/drawing.md`, luật khung 24, 4 style, 5 icon chuẩn), dặn không đọc `nhat-ky.md`, `doi-chieu.md`, lịch sử git, không nói đã sửa gì. Tự kiểm chứng từng lỗi nó báo rồi mới sửa. Sửa bất kỳ chỗ nào thì chạy lại từ bước 7.
 11. Đưa lên trang so sánh (`scripts/motion-compare/README.md`), nhãn "Lượt N, chờ duyệt". Ghi `nhat-ky.md`, `docs/HANDOFF.md`, commit, push.
 
 **Báo Linh:** bảng icon và động tác, kèm bảng đã kiểm, chưa kiểm. Không nói "đã rà soát" hay "đạt" cho mục chưa làm. Chờ Linh duyệt rồi mới sang lượt sau.
@@ -51,24 +51,24 @@ Làm hàng loạt cả bộ đã thử và Linh thấy không đạt. Lớp `mot
 
 | Việc | PixilUI | Healing |
 |---|---|---|
-| Khung | 24, `overflow: visible` | 18, **không vượt khung dù một chút** |
+| Khung | 24, `overflow: visible` | 24, **không vượt khung dù một chút** |
 | Bay ra rồi quay lại | Có | **Không.** Thay bằng: lùi lấy đà rồi lao tới và dừng gấp; hoặc nét tự xoá rồi vẽ lại (`d`) |
 | Style | Một (nét) | Bốn: outline, outline-duo, fill, fill-duo |
 | Trạng thái (`data-state`), lặp `data-working` | Có | Chưa làm; chỉ một lượt khi rê chuột |
 | Hình | Vẽ mới | **Không sửa hình gốc**, hình lúc nghỉ phải trùng. Được dựng lại bên trong để từng bộ phận động riêng |
 
-**Cách tạo chỗ trong khung.** Hình Healing thường chạm 1 tới 17, chỉ còn khoảng 1 đơn vị mỗi bên. Muốn động tác lớn thì tạo chỗ ngay trong nhịp lấy đà:
-- Nén vật xuống đáy (`sy` 0,8 đến 0,88, gốc ở đáy): thùng rác, ổ khoá, hộp. Nắp hay càng có 2 đơn vị phía trên để bật mở.
+**Cách tạo chỗ trong khung.** Hình Healing thường chạm 1,3 tới 22,7, chỉ còn khoảng 1,3 đơn vị mỗi bên. Muốn động tác lớn thì tạo chỗ ngay trong nhịp lấy đà:
+- Nén vật xuống đáy (`sy` 0,8 đến 0,88, gốc ở đáy): thùng rác, ổ khoá, hộp. Nắp hay càng có 2,7 đơn vị phía trên để bật mở.
 - Thu cả vật 0,84 đến 0,9 quanh điểm treo khi đu đưa: chuông, túi.
 - Dồn chuyển động vào trong: mũi tên co lại rồi lao, thay vì đi xa.
 
-**Đổi số từ khung 24 sang 18:** quãng dịch nhân 0,75; góc, tỉ lệ, thời gian giữ nguyên; gốc xoay đặt lại theo hình Healing, không nhân 0,75.
+**Cùng khung 24 với PixilUI (từ 31/12/2026):** số trong `drawing.md` dùng thẳng, không nhân; gốc xoay vẫn đặt theo hình Healing. Số trong nhật ký, phiếu ý viết trước ngày này theo khung 18: quãng dịch và toạ độ nhân 4/3, góc, tỉ lệ, thời gian giữ nguyên.
 
 ## 3. Thông số
 
 - **Thời lượng** 600 đến 1.200 ms, hay dùng nhất 850 đến 1.100. Mọi bộ phận dùng chung một thời lượng.
 - **Nhịp:** lấy đà xong khoảng 15 đến 25%, đỉnh động tác khoảng 25 đến 45%, giữ 10 đến 20% nếu cần đọc được tư thế (nắp đang mở), lắng tới 80 đến 100%.
-- **Biên độ (khung 18):** dịch 1,5 đến 6; nghiêng 8 đến 30 độ; hoặc xoay trọn vòng. Co giãn 0,8 đến 1,2, trừ khi bộ phận hiện ra hay biến mất. Phản ứng chỉ 0,4 đến 1 đơn vị.
+- **Biên độ:** dịch 2 đến 8; nghiêng 8 đến 30 độ; hoặc xoay trọn vòng. Co giãn 0,8 đến 1,2, trừ khi bộ phận hiện ra hay biến mất. Phản ứng chỉ 0,5 đến 1,3 đơn vị.
 - **Giữ thể tích:** nén một trục thì phình trục kia (`sy` 0,88 đi với `sx` 1,05).
 - **Bốn đường cong**, đặt ở mốc bắt đầu đoạn:
 

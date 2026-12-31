@@ -1,5 +1,7 @@
 # Ý cho đợt 5 (viết từ hình thật, 30/12/2026)
 
+> Số đo trong file này viết trước 31/12/2026 theo khung 18 x 18. Khung nay là 24 x 24: quãng dịch và toạ độ nhân 4/3; góc, tỉ lệ, thời gian giữ nguyên.
+
 Dấu phụ dùng động từ chung (`dot-100.md`, `nhat-ky-2.md`, `dot-2.md`) và là nhân vật chính. Thân chỉ đáp lại 45 đến 60 ms sau khi dấu bung, mỗi thân một tính.
 
 **Tính của từng thân** (icon đầu tiên của mỗi thân xuất phần dùng chung)

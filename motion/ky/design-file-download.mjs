@@ -11,9 +11,9 @@ const HINH = [
   ["vuong", "M10.8 13.3333H8.5333C7.8707 13.3333 7.3333 13.8707 7.3333 14.5333V16.8C7.3333 17.4627 7.8707 18 8.5333 18H10.8C11.4627 18 12 17.4627 12 16.8V14.5333C12 13.8707 11.4627 13.3333 10.8 13.3333Z"],
 ];
 /** Tờ thiết kế (họ design-file-*) ở bốn style. Bộ phận: "than" mặt giấy và khoảng khuyết, "vien" viền từ góc vát vòng qua trái tới đầu hở ở đáy, "canh" cạnh phải có đầu hở (hai nét này né dấu), "tamgiac", "tron", "vuong" ba hình trên giấy, đi theo than.
- * phai: cạnh phải dừng ở y nào; day: cạnh đáy dừng ở x nào; ho(p): lỗ khoét quanh dấu, vẽ bằng bộ phận p (dùng hai lần: đi theo dấu, và đi theo tờ giấy để giữ chỗ khuyết lúc nghỉ); dau(màu, style). */
+ * phai: cạnh phải dừng ở y nào; day: cạnh đáy dừng ở x nào; ho: các lỗ khoét quanh dấu, đi theo dấu; dau(màu, style). */
 export const veThietKe = ({ phai, day, ho }, dau) => {
-  const vien = net("vien", chia(vienGiay(day))) + net("canh", canhPhai(phai)), hinh = HINH.map(([n, d]) => mang(n, d)).join(""), lo = ho("than") + ho("dau");
+  const vien = net("vien", chia(vienGiay(day))) + net("canh", canhPhai(phai)), hinh = HINH.map(([n, d]) => mang(n, d)).join(""), lo = ho;
   return {
     outline: vien + hinh + dau(2, "outline"),
     "outline-duo": khoet(lo, mang("than", NEN, 2, 'opacity=".3"'), "n") + vien + hinh + dau(1, "outline-duo"),
@@ -33,23 +33,23 @@ export const nayHinh = (T, { tre = 50, cao = [1.5, 0.8, 0.9], lac = 14, dai = 1 
   return {
     tamgiac: { o: "7.9533 10.6667", up: "than", ty: `${a}L 0, ${m(a, 95)}O ${-cao[0]}, ${m(a, 190)}F .25, ${m(a, 300)}G 0`, r: `${a}L 0, ${m(a, 95)}O ${-lac}, ${m(a, 200)}S ${lac * 0.45}, ${m(a, 310)}G 0` },
     tron: { o: "14.6667 13.3333", up: "than", tx: `${b}L 0, ${m(b, 95)}O ${-0.4 * cao[1]}, ${m(b, 330)}G 0`, ty: `${b}L 0, ${m(b, 95)}O ${-cao[1]}, ${m(b, 185)}F 0`, sy: `${b}L 1, ${m(b, 95)}O 1.08, ${m(b, 185)}F 1, ${m(b, 230)}O .82, ${m(b, 330)}G 1`, sx: `${b}L 1, ${m(b, 95)}O .95, ${m(b, 185)}F 1, ${m(b, 230)}O 1.1, ${m(b, 330)}G 1` },
-    vuong: { o: "9.6667 15.6667", up: "than", deu: 90, tx: `${c}L 0, ${m(c, 110)}O -.6, ${m(c, 215)}L -.6, ${m(c, 310)}G 0`, ty: `${c}L 0, ${m(c, 110)}O ${-cao[2]}, ${m(c, 215)}F .3, ${m(c, 310)}G 0`, r: `${c}L 0, ${m(c, 215)}S 96, ${m(c, 310)}G 90` },
+    vuong: { o: "9.6667 15.6667", up: "than", deu: 90, tx: `${c}L 0, ${m(c, 95)}O -.6, ${m(c, 180)}L -.6, ${m(c, 310)}G 0`, ty: `${c}L 0, ${m(c, 95)}O ${-cao[2]}, ${m(c, 180)}F .3, ${m(c, 310)}G 0`, r: `${c}L 0, ${m(c, 180)}S 96, ${m(c, 310)}G 90` },
   };
 };
 const TEN = "M23 19.6667L19.6667 23L16.3333 19.6667M19.6667 22.6667V16.3333", CHO = { phai: 12.3333, day: 12.8869 };
-/** Mũi tên và tờ giấy: ten, than là hai bộ phận; hai cạnh hở tự né mũi tên. */
+/** Mũi tên và tờ giấy: ten, than là hai bộ phận; hai cạnh hở tự né mũi tên. duoi: phần lỗ khoét kéo từ hai cánh xuống dưới, để mũi tên nhấc lên thì góc giấy phía dưới không lòi ra thành gai; lúc nghỉ nằm gọn trong lỗ của mũi tên. */
 export const taiVe = (dur, ten, than, khe) => {
   const dau = { o: "19.6667 24", ...ten }, M = theo(dur, dau), t2 = { o: "12 22.6667", ...than };
-  return { dau, than: t2, ...neGiay(dur, t2, CHO, (t) => { const m = M(t); return [{ d: [[23, 19.6667], [19.6667, 23], [16.3333, 19.6667]].map(m), r: 1 }, { d: [m([19.6667, 22.6667]), m([19.6667, 16.3333])], r: 1 }]; }, khe) };
+  return { dau, duoi: { o: "19.6667 19.6667", up: "dau", s: `0L 1, 125L 2.5, ${dur - 180}L 2.5, ${dur - 40}G 1` }, than: t2, ...neGiay(dur, t2, CHO, (t) => { const m = M(t); return [{ d: [[23, 19.6667], [19.6667, 23], [16.3333, 19.6667]].map(m), r: 1 }, { d: [m([19.6667, 22.6667]), m([19.6667, 16.3333])], r: 1 }]; }, khe) };
 };
-const DUR = 920, T = 370;
+const DUR = 920, T = 350;
 export default {
   y: "Mũi tên co mình nhấc lên rồi lao thẳng xuống, kéo tờ giấy tụt lún theo, ba hình trên giấy bị giật nẩy lên lần lượt: tam giác lắc, hình tròn bẹp, hình vuông lật một phần tư vòng",
   spec: spec(DUR, {
     // Mũi tên sát mép 24: lúc động giữ lùi vào 0,13.
     ...taiVe(DUR, { tx: `100G -.1333, ${DUR - 3}L -.1333, ${DUR - 1}L 0`, ty: `185O -2.8, 225G -2.8, ${T - 5}F -.16, ${DUR - 3}L -.16, ${DUR - 1}L 0`, sy: `185O .8, 225G .8, ${T - 5}F 1.04, 440O .82, 660P 1` },
       { ty: `${T - 8}L 0, ${T + 65}O 1.05, ${T + 105}L 1.05, 640G -.2, 780G 0`, r: `${T - 8}L 0, ${T + 65}O 1.3, ${T + 105}L 1.3, 640G -.6, 780G 0` }),
-    ...nayHinh(T + 5),
+    ...nayHinh(T, { tre: 45 }),
   }, { tron: true }),
-  ve: veThietKe({ ...CHO, ho: (p) => netDen(p, TEN, 6) }, (c) => net("dau", TEN, c)),
+  ve: veThietKe({ ...CHO, ho: netDen("dau", TEN, 6) + netDen("duoi", "M18.3333 19.6667L19.6667 21L21 19.6667V25.4H18.3333Z", 2.4, 'style="fill:#000"') }, (c) => net("dau", TEN, c)),
 };

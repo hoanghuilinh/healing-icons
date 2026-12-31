@@ -11,7 +11,9 @@ export const mieng = (dur, { a, l, x }) => {
   });
   return { mieng: { o: "12 17", op: `0L 1, 1L 0, ${dur - 3}L 0, ${dur - 2}L 1` }, ...Object.fromEntries(Array.from({ length: N }, (_, i) => [`m${i}`, { ...doan(i), op: `0L 0, 1L 1, ${dur - 3}L 1, ${dur - 2}L 0` }])) };
 };
-const cung = (f) => Array.from({ length: N }, (_, i) => f(`m${i}`, `M12 17h${DOAN}`)).join("");
+// Mỗi khúc là một mảng cụt đầu chỉ gối 0,1 lên khúc bên (gối cả bề dày thì mép nét sậm lên ở cỡ nhỏ), thêm lưỡi hẹp ở lõi nét luồn sang khúc bên để mối nối không hở sọc. Hai đầu miệng bo tròn.
+const X1 = 12.1 + DOAN, LUOI = `V16.5H${X1 + 0.4}V17.5H${X1}V18`, khuc = (i) => (i === 0 ? `M${X1} 16${LUOI}H12a1 1 0 0 1 0 -2Z` : i === N - 1 ? `M11.9 16H${X1 - 0.1}a1 1 0 0 1 0 2H11.9Z` : `M11.9 16H${X1}${LUOI}H11.9Z`);
+const cung = (f) => Array.from({ length: N }, (_, i) => f(`m${i}`, khuc(i))).join("");
 const VUONG = "M17.6667 3.6667H6.3333C4.8606 3.6667 3.6667 4.8606 3.6667 6.3333V17.6667C3.6667 19.1395 4.8606 20.3333 6.3333 20.3333H17.6667C19.1395 20.3333 20.3333 19.1395 20.3333 17.6667V6.3333C20.3333 4.8606 19.1395 3.6667 17.6667 3.6667Z";
 const VUONGT = "M6.3333 2.6667C4.3084 2.6667 2.6667 4.3076 2.6667 6.3333V17.6667C2.6667 19.6924 4.3084 21.3333 6.3333 21.3333H17.6667C19.6916 21.3333 21.3333 19.6924 21.3333 17.6667V6.3333C21.3333 4.3076 19.6916 2.6667 17.6667 2.6667H6.3333Z";
 const MUI = "M13.056 3.6667C10.584 8.3333 10.6667 13 10.6667 13H13.3613", MIENG = "M16 15.9293C14.8227 16.6107 13.4573 17 12 17 10.5427 17 9.176 16.6107 8 15.9293", MAT1 = "M7.6667 9V10.3333", MAT2 = "M16.3333 9V10.3333";
@@ -25,13 +27,13 @@ export default {
     root: { o: "12 12", r: "150O -5, 205L -5, 400G 11, 500L 11, 700G -2, 850G 0", ty: "150O 1.1, 205L 1.1, 400G -.6, 500L -.6, 700G .2, 850G 0", sy: "150O .95, 205L .95, 360O 1.02, 520G 1" },
     hop: { o: "12 12" },
     mui: { o: "12 2.6667", k: "150O -3, 205L -3, 385O 4.5, 500L 4.5, 700G -1, 850G 0" },
-    ...Object.fromEntries([["mat1", "7.6667"], ["mat2", "16.3333"]].map(([n, x]) => [n, { o: `${x} 9.6667`, tx: "150O -.3, 205L -.3, 385O .8, 500L .8, 700G 0", ty: "110O .7, 215L .7, 330O -.7, 500L -.7, 700G 0", sy: "30L 1, 115G .34, 215L .34, 300O 1.2, 500L 1.2, 640G 1", sx: "30L 1, 115G 1.3, 215L 1.3, 300O 1, 500G 1" }])),
+    ...Object.fromEntries([["mat1", "7.6667"], ["mat2", "16.3333"]].map(([n, x]) => [n, { o: `${x} 9.6667`, tx: "150O -.3, 205L -.3, 385O .8, 500L .8, 700G 0", ty: "110O .7, 215L .7, 330O -.7, 500L -.7, 700G 0", sy: "30L 1, 115G .47, 215L .47, 300O 1.2, 500L 1.2, 640G 1", sx: "30L 1, 115G 1.2, 215L 1.2, 300O 1, 500G 1" }])),
     ...mieng(DUR, { a: "150O 13, 205L 13, 385O 60, 500L 60, 700G 27, 850G 30", l: "150O 6.6, 205L 6.6, 385O 10.6, 500L 10.6, 700G 8.2, 850G 8.3776", x: "150O -.2, 205L -.2, 385O .5, 500L .5, 700G 0" }),
   }, { tron: true }),
   ve: {
-    outline: net("mui", MUI, 2) + net("mieng", MIENG, 2) + cung((n, d) => net(n, d, 2, AN)) + net("mat1", MAT1, 2) + net("mat2", MAT2, 2) + net("hop", VUONG),
-    "outline-duo": mang("hop", VUONG, 2, 'opacity=".3"') + net("mui", MUI) + net("mieng", MIENG) + cung((n, d) => net(n, d, 1, AN)) + net("mat1", MAT1) + net("mat2", MAT2) + net("hop", VUONG),
-    fill: khoet(den("mui", KHE) + netDen("mieng", MIENG) + cung((n, d) => netDen(n, d, 2, AN)) + netDen("mat1", MAT1) + netDen("mat2", MAT2), mang("hop", VUONGT)),
-    "fill-duo": mang("hop", VUONGT, 2, 'opacity=".4"') + mang("mui", MUID) + net("mieng", MIENG) + cung((n, d) => net(n, d, 1, AN)) + net("mat1", MAT1) + net("mat2", MAT2),
+    outline: net("mui", MUI, 2) + net("mieng", MIENG, 2) + cung((n, d) => mang(n, d, 2, AN)) + net("mat1", MAT1, 2) + net("mat2", MAT2, 2) + net("hop", VUONG),
+    "outline-duo": mang("hop", VUONG, 2, 'opacity=".3"') + net("mui", MUI) + net("mieng", MIENG) + cung((n, d) => mang(n, d, 1, AN)) + net("mat1", MAT1) + net("mat2", MAT2) + net("hop", VUONG),
+    fill: khoet(den("mui", KHE) + netDen("mieng", MIENG) + cung((n, d) => den(n, d, AN)) + netDen("mat1", MAT1) + netDen("mat2", MAT2), mang("hop", VUONGT)),
+    "fill-duo": mang("hop", VUONGT, 2, 'opacity=".4"') + mang("mui", MUID) + net("mieng", MIENG) + cung((n, d) => mang(n, d, 1, AN)) + net("mat1", MAT1) + net("mat2", MAT2),
   },
 };

@@ -12,7 +12,7 @@ export const truot = (dur, { len, xuong }) => {
     lung: khung(dur, "12 6", undefined, f((u) => ({ ty: -u }))), truoc: khung(dur, "12 16", undefined, f((u, v) => ({ ty: v }))),
     gay: gian("3 6", 11), gayd: gian("3 8", 7),
     // Cạnh phải của lưng lộ dần ra khi mặt trước tụt xuống, luôn cách mép mặt trước đúng khe lúc nghỉ.
-    phai: khung(dur, "19.6667 7.6667", undefined, f((u, v) => ({ ty: -u, d: (1 - Math.max(0, u + v) / 12) / 1.01, op: u + v > 0.02 ? 1 : 0 }))),
+    phai: { ...khung(dur, "19.6667 7.6667", undefined, f((u, v) => ({ ty: -u, d: (1 - Math.max(0.02, u + v) / 12) / 1.01 }))), op: `0L 0, 1L 1, ${dur - 3}L 1, ${dur - 2}L 0` },
   };
 };
 const lung = (c) => net("lung", LUNG, c) + net("gay", GAY, c).replace('linecap="round"', 'linecap="butt"') + net("truoc", DAY, c) + net("phai", PHAI, c, AN);

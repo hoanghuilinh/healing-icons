@@ -3,9 +3,9 @@ export const HUONG = [1, 1];
 export default {
   y: "Góc là cái bản lề: hai nhánh hé rộng ra lấy đà rồi sập vào nhau như mỏ kẹp, nhánh dưới đập sau một chút, dội mở quá rồi về góc vuông",
   spec: gocTheo(820, HUONG, {
-    q: 18.5,
-    ga: "150S -10, 175L -10, 345F 17, 390L 17, 555O -5, 750G 0",
-    gb: "165S -10, 195L -10, 370F 16, 405L 16, 580O -5, 770G 0",
+    q: 18.5, luoi: [196, 600],
+    ga: "150S -10, 175L -10, 345F 14, 390L 14, 555O -5, 750G 0",
+    gb: "165S -10, 195L -10, 370F 14, 405L 14, 580O -5, 770G 0",
     a: "150S .5, 345F -.6, 390L -.6, 555O .3, 750G 0", b: "165S .5, 370F -.6, 405L -.6, 580O .3, 770G 0",
     root: { tx: "150S .4, 175L .4, 360F -.7, 400L -.7, 570O .3, 760G 0", ty: "150S .4, 175L .4, 360F -.7, 400L -.7, 570O .3, 760G 0" },
   }),

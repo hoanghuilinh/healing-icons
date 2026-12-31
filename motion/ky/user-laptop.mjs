@@ -13,12 +13,12 @@ export const mayNga = (dur, { ng, cao, tx = "0L 0", r = "0L 0", truc = [19.9, 22
   const goc = (t) => (tai(R, t) * Math.PI) / 180;
   const diem = (t, [x, y]) => { const u = (21 - y) / 6, a = x + tai(N, t) * u - truc[0], b = 21 - (21 - y) * tai(H, t) - truc[1], g = goc(t), c = Math.cos(g), s = Math.sin(g); return [truc[0] + a * c - b * s + tai(X, t), truc[1] + a * s + b * c]; };
   const bo = (p, f) => khung(dur, p.join(" "), undefined, (t) => { const q = diem(t, p); return { tx: q[0] - p[0], ty: q[1] - p[1], ...f(t) }; });
-  // Đầu trên của hai cạnh bám đúng chỗ mép trên, nên góc màn hình không lòi mấu.
-  const theo = (t, q) => { const m = diem(t, DINH), g = goc(t), x = q[0] - DINH[0], y = q[1] - DINH[1]; return [m[0] + x * Math.cos(g) - y * Math.sin(g), m[1] + x * Math.sin(g) + y * Math.cos(g)]; };
-  const canh = (p, q) => bo(p, (t) => {
-    const a = diem(t, p), b = theo(t, q), L0 = Math.hypot(q[0] - p[0], q[1] - p[1]), ex = (q[0] - p[0]) / L0, ey = (q[1] - p[1]) / L0;
+  // Hai đầu của cạnh bên bám cứng vào mép trên và đáy, nên góc màn hình không lòi mấu.
+  const theo = (t, q, neo) => { const m = diem(t, neo), g = goc(t), x = q[0] - neo[0], y = q[1] - neo[1]; return [m[0] + x * Math.cos(g) - y * Math.sin(g), m[1] + x * Math.sin(g) + y * Math.cos(g)]; };
+  const canh = (p, q) => khung(dur, p.join(" "), undefined, (t) => {
+    const a = theo(t, p, [14, 21]), b = theo(t, q, DINH), L0 = Math.hypot(q[0] - p[0], q[1] - p[1]), ex = (q[0] - p[0]) / L0, ey = (q[1] - p[1]) / L0;
     const L = Math.hypot(b[0] - a[0], b[1] - a[1]), fx = (b[0] - a[0]) / L, fy = (b[1] - a[1]) / L, l = L / L0;
-    return tach(l * fx * ex + fy * ey, l * fy * ex - fx * ey, l * fx * ey - fy * ex, l * fy * ey + fx * ex);
+    return { tx: a[0] - p[0], ty: a[1] - p[1], ...tach(l * fx * ex + fy * ey, l * fy * ex - fx * ey, l * fx * ey - fy * ex, l * fy * ey + fx * ex) };
   });
   const xoay = (t) => ({ r: tai(R, t) });
   return {

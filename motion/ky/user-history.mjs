@@ -1,7 +1,10 @@
-import { spec, net, mang, AN } from "./_dung.mjs";
+import { spec, net, mang, khoet, den, AN } from "./_dung.mjs";
 import { chia } from "./link-2-slash.mjs";
 // Lúc nghỉ vòng là nét gốc (yen). Lúc động là nét vẽ một mạch từ chót cánh tên tới đuôi, nên d âm làm ngắn cánh tên cho khỏi chạm khung lúc quay.
 const VONG = "M2.3333 4.3333L3.0533 8.3333C4.4973 4.8133 7.9587 2.3333 12 2.3333C17.3387 2.3333 21.6667 6.6667 21.6667 12C21.6667 17.3333 17.3387 21.6667 12 21.6667C6.7513 21.6667 2.4795 17.4781 2.3371 12.2688";
+// Khe hở của vòng quay theo vòng: lúc đi qua vai thì khoét mảng vai lùi vào mép trong của vòng.
+const goc = (r, a) => `${(12 + r * Math.cos((a * Math.PI) / 180)).toFixed(4)} ${(12 + r * Math.sin((a * Math.PI) / 180)).toFixed(4)}`;
+const than = (h) => khoet(den("khe", `M${goc(8.6667, 176)}A8.6667 8.6667 0 0 1 ${goc(8.6667, 204)}L${goc(14, 204)}A14 14 0 0 0 ${goc(14, 176)}Z`), h);
 const DONG = net("vong", chia(VONG), 1, AN);
 const TO = "M12 3.3333C8.3784 3.3333 5.2739 5.5551 3.9785 8.7129 3.8098 9.1241 3.3899 9.3746 2.9479 9.3278 2.5059 9.2809 2.1479 8.9479 2.0692 8.5105L1.3492 4.5105C1.2513 3.9669 1.6126 3.447 2.1562 3.3491 2.6997 3.2513 3.2197 3.6126 3.3175 4.1562L3.5562 5.4822C5.5061 2.9595 8.5622 1.3333 12 1.3333 17.8913 1.3333 22.6667 6.1147 22.6667 12 22.6667 17.8852 17.8913 22.6667 12 22.6667 6.2078 22.6667 1.4946 18.0451 1.3375 12.2961 1.3224 11.744 1.7577 11.2843 2.3097 11.2692 2.8618 11.2541 3.3216 11.6894 3.3367 12.2415 3.4643 16.9112 7.2949 20.6667 12 20.6667 16.786 20.6667 20.6667 16.7815 20.6667 12 20.6667 7.2186 16.786 3.3333 12 3.3333Z", TOD = "m12 3.3333c-3.6216 0-6.7261 2.2217-8.0215 5.3795-.1687.4112-.5885.6617-1.0305.6149-.442-.0468-.8-.3799-.8788-.8173l-.72-4c-.0979-.5436.2635-1.0635.8071-1.1613s1.0635.2635 1.1613.8071l.2387 1.326c1.95-2.5227 5.006-4.1488 8.4437-4.1488 5.8913 0 10.6667 4.7815 10.6667 10.6667s-4.7753 10.6667-10.6667 10.6667c-5.7921 0-10.5055-4.6216-10.6625-10.3705-.0151-.5521.4203-1.0119.9723-1.0269.5521-.0151 1.0119.4203 1.0269.9723.1276 4.6697 3.9581 8.4252 8.6633 8.4252 4.786 0 8.6667-3.8852 8.6667-8.6667s-3.8807-8.6667-8.6667-8.6667Z";
 const QUAY = "150O 11, 640S -371, 800G -360";
@@ -12,15 +15,17 @@ const DAUD = "m8.9975 10.334c0-1.6575 1.3432-3 3-3s3 1.3425 3 3-1.3432 3-3 3-3-1
 export default {
   y: "Người trong vòng chạy đà sang trái như chuột trong lồng quay, đạp vòng thời gian quay ngược trọn một vòng, rồi bị vòng cuốn ngược lên bên phải, vòng dừng thì trượt về đứng vững",
   spec: spec(940, {
+    root: { o: "12 12", s: "110O .94, 640L .94, 815G 1" },
     yen: { o: "12 12", r: QUAY, op: "0L 1, 1L 0, 822L 0, 823L 1" },
-    vong: { o: "12 12", r: QUAY, d: "110O -.034, 630L -.034, 810G 0", op: "0L 0, 1L 1, 822L 1, 823L 0" },
+    khe: { o: "12 12", r: QUAY },
+    vong: { o: "12 12", r: QUAY, d: "110O -.0162, 640L -.0162, 815G 0", op: "0L 0, 1L 1, 822L 1, 823L 0" },
     vai: { o: "12 12", r: "160O 17, 200L 17, 500G -36, 560L -36, 745G 6, 880G 0" },
     dau: { o: "12 21.6667", up: "vai", r: "150O 8, 215L 8, 350G -10, 510G 9, 580L 9, 770G -4, 900G 0" },
   }, { tron: true }),
   ve: {
     outline: net("dau", DAU, 2) + net("vai", VAI, 2) + net("yen", VONG) + DONG,
-    "outline-duo": mang("vai", VAIN, 2, 'opacity=".3"') + mang("dau", DAUN, 2, 'opacity=".3"') + net("dau", DAUN) + net("vai", VAI) + net("yen", VONG) + DONG,
-    fill: mang("dau", DAUT, 2) + mang("vai", VAIT, 2) + mang("yen", TO) + DONG,
-    "fill-duo": mang("vai", VAID, 2, 'opacity=".4"') + mang("dau", DAUD, 2, 'opacity=".4"') + mang("yen", TOD) + DONG,
+    "outline-duo": than(mang("vai", VAIN, 2, 'opacity=".3"')) + mang("dau", DAUN, 2, 'opacity=".3"') + net("dau", DAUN) + net("vai", VAI) + net("yen", VONG) + DONG,
+    fill: mang("dau", DAUT, 2) + than(mang("vai", VAIT, 2)) + mang("yen", TO) + DONG,
+    "fill-duo": than(mang("vai", VAID, 2, 'opacity=".4"')) + mang("dau", DAUD, 2, 'opacity=".4"') + mang("yen", TOD) + DONG,
   },
 };

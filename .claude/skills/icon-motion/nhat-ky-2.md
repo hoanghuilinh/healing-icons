@@ -167,3 +167,4 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Cánh cửa quanh bản lề: mốc khung lấy từ cùng hàm với cánh (`khungCua`), tự viết track cong thì khung lệch khỏi cánh.
 - Mũi tên lao vào vật: khe đang giảm mà tăng lại trước lúc chạm là vật né sớm; dời mốc vật tới đúng lúc chạm (`arrow-diagonal-in`, `arrow-door-in-2`).
 - Nét thẳng ghép từ nhiều khúc lộ gợn như chuỗi hạt và nặng gấp mười: thẳng thì dùng thanh liền, chỉ cong mới dùng chuỗi khúc (`arrow-down-to-line`).
+- Vạch bắn vật đi: khe không được mở ra trước khi vạch bật; vật rời trước là tự chạy, vạch đuổi theo (`arrow-bold-right-from-line`).

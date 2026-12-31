@@ -1,6 +1,6 @@
 import { spec } from "./_td.mjs";
 import goc from "../ky/user-long-hair-badge.mjs";
-const the = { r: "160G -4, 190L -4, 370S 102, 455S 68, 530S 90, 700S -4, 790O 0", s: "560L 1, 685P 1.2, 780L 1.2, 930G 1" };
+const the = { r: "160G -4, 190L -4, 370S 102, 450S 68, 520S 86, 700S -4, 790O 0", s: "605L 1, 705P 1.2, 780L 1.2, 930G 1" };
 export default {
   y: "Một đầu ghim bật tuột, thẻ ngực rơi lủng lẳng quất qua lại trên ghim còn lại, người đổ nghiêng cúi gập xuống ngó, lọn tóc đổ theo, rồi thẻ được bấm tách về ngay ngắn, người bật thẳng ưỡn ngực, đầu ngẩng cao, tóc hất tung",
   spec: spec(1000, {

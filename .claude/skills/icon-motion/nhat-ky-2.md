@@ -165,3 +165,4 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Xung chạy dọc mũi tên: đừng ngắt thân, icon trông như gãy đôi; kể bằng góc võng và nhánh quất (`arrow-corner-up-right`).
 - Hai mũi cụp vào nhau: khe từ 1,5 trở lên, dưới mức đó ở 16 px hai ngạnh dính thành tam giác (`arrow-corner-*`).
 - Cánh cửa quanh bản lề: mốc khung lấy từ cùng hàm với cánh (`khungCua`), tự viết track cong thì khung lệch khỏi cánh.
+- Mũi tên lao vào vật: khe đang giảm mà tăng lại trước lúc chạm là vật né sớm; dời mốc vật tới đúng lúc chạm (`arrow-diagonal-in`, `arrow-door-in-2`).

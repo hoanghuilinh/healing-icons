@@ -4,7 +4,7 @@ Linh muốn mọi icon được làm liên tục, chất lượng như 35 icon �
 
 ## Chuẩn bị
 - `npm ci`. Trình duyệt và Playwright có sẵn, không cài lại.
-- Đọc hết: `SKILL.md`, `pixilui/drawing.md`, `doi-chieu.md`, `dieu-phoi.md`, `dot-100.md` (luật họ hình và ý), `nhat-ky.md`, `ke-hoach.md`. Xem vài file trong `motion/ky/`.
+- Đọc hết: `ban-giao.md`, `SKILL.md`, `pixilui/drawing.md`, `doi-chieu.md`, `dieu-phoi.md`, `dot-100.md` (luật họ hình và ý), `nhat-ky.md`, `ke-hoach.md`. Xem vài file trong `motion/ky/`.
 - Ảnh kiểm để ngoài repo (thư mục nháp), đường dẫn tuyệt đối.
 
 ## Vòng làm cho mỗi nhóm 5 icon
@@ -13,7 +13,7 @@ Linh muốn mọi icon được làm liên tục, chất lượng như 35 icon �
 3. **Tự xem:** điều phối mở dải khung hình cả 4 style của từng icon (`gop.cjs` ghép nhiều dải), lưu nhóm bằng một commit rồi push.
 4. **Soát độc lập:** một agent khác, chỉ đọc, 5 đến 10 icon mỗi lượt, đọc `drawing.md` và `doi-chieu.md`, không đọc nhật ký hay lịch sử git. Báo lỗi chắc chắn, chỗ nghi, giá trị đo, thấy được ở 24 px không, và kết luận: sẵn sàng, sửa nhỏ, làm lại. So cả anh em cùng họ.
 5. **Sửa:** gửi lại đúng agent đã làm (SendMessage). Icon có sửa động tác thì soát lại lần hai; sửa số nhỏ thì điều phối tự xem ảnh phóng to.
-6. Chỉ ghi "xong" khi: `motion:ky` in "đạt", `khung.cjs` trong khung cả 4 style, đã soát độc lập, mọi lỗi chắc chắn đã sửa, điều phối đã nhìn. Còn chỗ không theo trọn luật thì ghi rõ.
+6. Chỉ ghi "xong" khi: `motion:ky` in "đạt", `khung.cjs` trong khung cả 4 style, `giat.cjs` cuối dưới 0,25, `nhoe.cjs` sạch, đã soát độc lập, mọi lỗi chắc chắn đã sửa, điều phối đã nhìn. Còn chỗ không theo trọn luật thì ghi rõ.
 
 Tối đa 3 agent mở trình duyệt cùng lúc mỗi máy, 5 icon mỗi lệnh kiểm. Chạy liền các nhóm, không chờ người duyệt giữa chừng.
 
@@ -27,5 +27,5 @@ Lấy đà mạnh hơn động tác chính; động tác chính xong sau 60 đ�
 - Trước mỗi nhóm mới, xem `get_session` (không tham số): `rate_limit_info.isUsingOverage` là true thì không giao thêm việc, vì phần đó có thể tính tiền ngoài gói; ghi tiến độ và chờ lần đặt lại. Hết hạn mức giữa chừng: khi được đánh thức thì đọc file tiến độ và `git log`, làm tiếp chỗ dở.
 - Ghi tiến độ sau từng nhóm để phiên khác hoặc lần sau tiếp được.
 
-## Mốc dừng đang có hiệu lực (Linh, 30/12/2026)
-Làm đủ 100 nhóm rồi tạm nghỉ để Linh kiểm tra; Linh duyệt mới làm tiếp theo lộ trình. 100 nhóm = 50 nhóm mỗi phiên: phiên 1 là đợt 100 nhóm 1 đến 10, đợt 2, đợt 4; phiên 2 là đợt 100 nhóm 11 đến 20, đợt 3, đợt 5. Không giao nhóm của đợt 6, đợt 7 trước khi Linh duyệt.
+## Mốc duyệt
+Linh cho làm theo mốc: xong số nhóm nêu trong prompt thì dừng, báo, chờ duyệt. Mốc 100 nhóm đầu đã qua (30/12/2026). Từ 31/12/2026 Linh làm tiếp bằng tài khoản khác: đọc `ban-giao.md` trước, phân chia phiên và phần việc theo file đó (thay cho bảng ở `ke-hoach.md`).

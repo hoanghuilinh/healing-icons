@@ -129,3 +129,4 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Vạch rút lên lấy đà làm lộ đầu nhọn của mảng bị cắt: rút dưới 1 đơn vị, hoặc thêm mặt nạ cắt phẳng khuất dưới vạch lúc nghỉ (`dog-slash`).
 - Chi tiết chạm vạch: xem cả thân nghiêng và dạt trước khi hạ góc của riêng chi tiết đó (`bug-slash`).
 - Đuôi, vòi cụp quá khoảng 40 độ thì còn mẩu cụt (`dog-slash`).
+- **Luật 31/12/2026 (Linh chốt, phiên A báo): bản tự do ra ngoài tối đa 4,0 đơn vị mỗi phía, nhắm 3,5.** Đã hạ: `database-search` 5,7 còn 3,8, `database-pen` 4,3 còn 3,8, `window-link` 4,7 còn 3,7, `balloon-heart` 4,3 còn 3,4, `dog-slash` 5,0 còn 3,8.

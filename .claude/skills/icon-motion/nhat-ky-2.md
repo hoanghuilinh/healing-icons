@@ -157,3 +157,5 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Nét cong ghép nhiều khúc gối nhau đậm hơn nét gốc: cho khúc cụt đầu, gối khoảng 0,1 (`finder`).
 - Mặt trước bìa hạ quá bản lề (lật hẳn) thì thành laptop: dừng ở khoảng 16,2, muốn mạnh hơn thì cho cả bìa bật khỏi bàn (`folder-4`).
 - Nắp tab mở quá 32 độ trông như cây bút cắm trên hộp (`folder-5`).
+- Đổi mực giữa hai vật bằng cách thu vào giữa rồi loang ra thì thành cái lỗ, đọc ra lỗi: đổi gọn trong 1 ms hoặc quét khoảng 50 ms (`folder-replace`).
+- Kiểu ảnh GIF: mỗi dáng giữ trọn 80 ms, đổi dáng trong 1 ms, chữ nhảy lần lượt thì đọc ra khung hình chứ không ra giật lỗi (`gif`).

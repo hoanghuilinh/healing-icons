@@ -1,11 +1,12 @@
 import { spec } from "./_td.mjs";
-import goc from "../ky/user-feather.mjs";
+import goc, { KHOP } from "../ky/user-feather.mjs";
 export default {
-  y: "Lông vũ rạp hẳn xuống lấy đà rồi vút cao lên phe phẩy ngọn vào sát tai, quẹt hai cái rộng, người nhột co rúm ngả hẳn sang bên, một vai nhướn lên, đầu né xa run run, lông hạ về thì người mới thẳng lại",
+  y: "Lông vũ rạp hẳn xuống lấy đà rồi vút cao lên, ngọn mềm uốn trễ theo, quẹt vào sát tai thì cong lại, người nhột mới né ra, lông lùi rồi với theo quẹt cái nữa, người co rúm ngả hẳn sang bên, lông hạ về thì người thẳng lại",
   spec: spec(980, {
-    long: { o: "14.3333 23", r: "140O 13, 360S -66, 460G -36, 575G -62, 780G 3, 900G 0", tx: "140O .2, 360S 5.9, 460G 5.3, 575G 5.6, 780G -.3, 900G 0", ty: "140O .6, 360S -8.4, 460G -6.6, 575G -8, 780G .2, 900G 0" },
-    vai: { o: "8.5 22", r: "160L 0, 345O -11, 465G -7, 585G -11, 820G 1.2, 930G 0", tx: "160L 0, 345O -1.8, 465G -1.1, 585G -1.8, 820G .2, 930G 0" },
-    dau: { o: "12 6", tx: "225L 0, 395O -5.4, 485G -3.5, 605G -5.1, 820G .5, 930G 0", ty: "225L 0, 395O -.5, 485G -.6, 605G -.5, 820G -.2, 930G 0" },
+    long: { o: "14.3333 23", r: "130O 13, 330S -64, 440G -38, 565S -72, 625L -72, 800G 3, 910G 0", tx: "130O .2, 330S 8, 440G 7.2, 565S 7, 625L 7, 800G -.3, 910G 0", ty: "130O .6, 330S -7.2, 440G -5.8, 565S -7.2, 625L -7.2, 800G .2, 910G 0" },
+    ngon: { o: KHOP, up: "long", r: "130O -6, 230S 8, 330O 10, 440G -6, 510S 8, 585O 10, 625L 10, 740G -7, 870G 0" },
+    vai: { o: "8.5 22", r: "140L 0, 280O -6, 400L -6, 520O -11, 710L -11, 870G 1.2, 950G 0", tx: "140L 0, 280O -.9, 400L -.9, 520O -1.9, 710L -1.9, 870G .2, 950G 0" },
+    dau: { o: "12 6", tx: "330L 0, 435O -3, 555G -2, 585L -2, 690O -5.4, 720L -5.4, 880G .5, 960G 0", ty: "330L 0, 435O -.3, 690O -.5, 880G -.2, 960G 0" },
   }),
   ve: goc.ve,
 };

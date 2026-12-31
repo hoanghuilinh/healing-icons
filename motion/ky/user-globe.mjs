@@ -10,6 +10,8 @@ const xa = (u, n) => { const T0 = (Math.asin(n / R) * 180) / Math.PI, C = (100 -
 const cao = (a, ngoai) => ((ngoai ? 8 + 1.6 * Math.max(0, 1 - a / 2.9) ** 1.5 : 6) + 1.1 * Math.max(0, a - R)) / 8;
 /** Giữ nhát cắt không xoay quá nhanh: trung bình của lượt bám xuôi và lượt bám ngược, mỗi ms tối đa m độ. */
 const ham = (r, m) => { const bam = (v) => { let y = v[0]; return v.map((z) => (y += Math.max(-m, Math.min(m, z - y)))); }, xuoi = bam(r), nguoc = bam([...r].reverse()).reverse(); return r.map((_, i) => (xuoi[i] + nguoc[i]) / 2); };
+/** Sát mép quả cầu thì kinh tuyến cất nét dần (1 là đủ dày, 0 là đã khuất), để không dồn với vành thành mảng đặc. */
+const day = (a) => { const x = Math.max(0, Math.min(1, (6 - Math.abs(a)) / 1.7)); return x * x * (3 - 2 * x); };
 const KT = [0.5, -0.5, -1.5, -2.5];
 /** Bộ phận của địa cầu quay. quay: dãy mốc số nấc đã quay (0 tới 2); dau(t): tâm đầu người, tính theo quả cầu chưa nghiêng.
  * Hai cỡ kinh tuyến: "" cho ba style, "f" cho Fill Duo. Góc dưới trái quả cầu để trống cho người: kinh tuyến mới ló ra từ cung trên, dừng trước đầu người bằng đầu nét tròn rồi mới dài xuống tới cực (đã tới cực thì không rút lại nữa). */
@@ -17,21 +19,27 @@ export const quayCau = (dur, quay, dau, ke = () => 5.8) => {
   const T = track("q", quay, dur), LUC = Array.from({ length: 73 }, (_, i) => (dur * i) / 72), ghi = (f, L = LUC) => L.map((t) => [so(t), so(f(t))]).filter(([, v], i, m) => !i || i === m.length - 1 || v !== m[i - 1][1] || v !== m[i + 1][1]).map((x) => x.join("L ")).join(", "), O = `${X} ${Y}`;
   // Bật tắt thì lấy mẫu dày, để không khung nào còn mờ nửa chừng (hở sọc giữa kinh tuyến).
   const DAY = Array.from({ length: Math.round(dur / 3) + 1 }, (_, i) => (dur * i) / Math.round(dur / 3)), bat = (f) => ghi((t) => +f(t), DAY);
-  const bp = { vo: { o: O }, yen: { o: O, op: `0L 0, ${dur - 1.2}L 0, ${dur - 0.6}L 1` }, dia: { o: O, op: `0L 1, ${dur - 1.2}L 1, ${dur - 0.6}L 0` } };
+  const bp = { vo: { o: O }, yen: { o: O, op: `0L 0, ${dur - 1.2}L 0, ${dur - 0.6}L 1` } }, tron = [];
   for (const [ten, n] of [["", 2.896], ["f", 3.3333]]) KT.forEach((k, i) => {
     const a = (t) => xa(k + tai(T, t), n);
     // Thêm mốc đúng lúc một mép đi qua trục: hai mảng che đổi bên cho nhau ở đó, lệch vài ms là hở sọc.
     const L = [...LUC]; for (const v of [H, -H]) for (let t = 0; t < dur; t++) if (a(t) > v !== a(t + 1) > v) { let [p, q] = [t, t + 1]; const d = a(t) > v; for (let j = 0; j < 20; j++) { const m = (p + q) / 2; if (a(m) > v === d) p = m; else q = m; } L.push(p); }
     L.sort((x, y) => x - y); for (let j = L.length - 1; j > 0; j--) if (L[j] - L[j - 1] < 1) L.splice(LUC.includes(L[j]) && j < L.length - 1 ? j : j - 1, 1);
-    const mep = (h, d) => ({ o: O, sx: ghi((t) => { const b = a(t) + h; return b * d > 0 ? b / 8 : 0; }, L), sy: ghi((t) => cao(Math.abs(a(t)), Math.abs(a(t) + h) > Math.abs(a(t)) || Math.abs(a(t)) < H), L) });
+    const mep = (h, d) => ({ o: O, sx: ghi((t) => { const b = a(t) + h * day(a(t)); return b * d > 0 ? b / 8 : 0; }, L), sy: ghi((t) => { const c = Math.abs(a(t)), n = cao(c, true); return Math.abs(a(t) + h) > c || c < H ? n : n + (cao(c, false) - n) * day(c) * Math.min(1, (c - H) / 1.8); }, L) });
     Object.assign(bp, { [ten + "pd" + i]: mep(H, 1), [ten + "pa" + i]: mep(H, -1), [ten + "qd" + i]: mep(-H, 1), [ten + "qa" + i]: mep(-H, -1), [ten + "g" + i]: { o: O, op: bat((t) => Math.abs(a(t)) < H - 0.02) } });
+    // Chỉ hiện khi đã đủ dày, nhường hình nghỉ đúng lúc cuối lượt.
+    const hien = (t) => +(day(a(t)) > 0.3); bp[ten + "h" + i] = { o: O, op: `${ghi(hien, DAY.filter((t) => t < dur - 4))}, ${dur - 1.2}L ${hien(dur)}, ${dur - 0.6}L 0` };
+    if (!ten && i < 2) tron.push((t) => (day(a(t)) > 0.3 ? a(t) : 9));
     if (ten || i < 2) return;
     const DO = Math.PI / 180, x = (t) => Math.max(-R, a(t)), diem = (t, g) => [X + x(t) * Math.cos(g * DO), Y + R * Math.sin(g * DO)];
-    const toi = []; for (let t = 0; t <= dur; t++) { const [u, v] = dau(t); let g = -32; while (g < 90 && a(t) < 0) { const [px, py] = diem(t, g); if (Math.hypot(px - u, py - v) < ke(t)) break; g++; } if (a(t) >= 0) g = 90; if (a(t) <= -R) g = -32; toi.push(toi[t - 1] >= 90 ? 90 : t ? Math.min(g, toi[t - 1] + 2) : g); }
+    const toi = []; for (let t = 0; t <= dur; t++) { const [u, v] = dau(t); let g = -32; while (g < 90 && a(t) < 0) { const [px, py] = diem(t, g); if (Math.hypot(px - u, py - v) < ke(t)) break; g++; } if (a(t) >= 0) g = 90; if (a(t) <= -R) g = -32; toi.push(toi[t - 1] >= 90 ? 90 : t ? Math.min(g, toi[t - 1] + (toi[t - 1] > 62 ? 6 : 2)) : g); }
     const g = (t) => toi[Math.min(dur, Math.round(t))], cat = { o: O, tx: ghi((t) => diem(t, g(t))[0] - X), ty: ghi((t) => diem(t, g(t))[1] - Y) };
     const xoay = ham(toi.map((v, t) => Math.atan2(R * Math.cos(v * DO), -x(t) * Math.sin(v * DO)) / DO - 90), 1);
-    bp["cat" + i] = { ...cat, r: ghi((t) => xoay[Math.min(dur, Math.round(t))]), op: bat((t) => g(t) < 89) }; bp["mut" + i] = { ...cat, op: bat((t) => g(t) < 89 && a(t) > -R) };
+    bp["cat" + i] = { ...cat, r: ghi((t) => xoay[Math.min(dur, Math.round(t))]), op: bat((t) => g(t) < 89) }; bp["mut" + i] = { ...cat, s: ghi((t) => Math.max(0.02, day(a(t)))), op: bat((t) => g(t) < 89 && hien(t)) }; tron.push((t) => (g(t) >= 89 ? a(t) : 9));
   });
+  // Mép trái của lớp nhạt phía người bám theo kinh tuyến trái nhất đã vẽ tới cực, để không có mảng nhạt nào hở viền.
+  const trai = (d) => ({ o: O, sx: ghi((t) => { const x = Math.min(...tron.map((f) => f(t))); return x > 8 ? 0 : Math.max(0, d * x) / 8; }, DAY) });
+  bp.che = { o: O }; bp.lap = trai(-1); bp.lan = trai(1);
   // Mọi mảnh của quả cầu nghiêng theo bộ phận "cau".
   for (const p of Object.values(bp)) p.up = "cau";
   return bp;
@@ -39,7 +47,7 @@ export const quayCau = (dur, quay, dau, ke = () => 5.8) => {
 const vong = (r) => `M${X} ${so(Y - r)}A${r} ${r} 0 0 1 ${X} ${so(Y + r)}A${r} ${r} 0 0 1 ${X} ${so(Y - r)}Z`;
 const NUA = `M${X} ${so(Y - 8)}A8 8 0 0 1 ${X} ${so(Y + 8)}`;
 const trang = (p, m) => `<path data-part="${p}" fill="${m}" d="${NUA}${m === "#fff" ? `H${X - 0.6}` : "H-80"}V${so(Y - 8)}Z"/>`;
-const kinh = (c, ten = "", d = vong(8)) => KT.map((_, i) => `<mask id="IDk${i}" maskUnits="userSpaceOnUse" x="-12" y="-12" width="48" height="48">${trang(ten + "pd" + i, "#fff")}${trang(ten + "qa" + i, "#fff")}<path data-part="${ten}g${i}" fill="#fff" d="M${X - 0.15} ${so(Y - 8)}H${X + 0.15}V${so(Y + 8)}H${X - 0.15}Z"/>${trang(ten + "qd" + i, "#000")}${trang(ten + "pa" + i, "#000")}${i > 1 && !ten ? `<path data-part="cat${i}" fill="#000" d="M${X - 25} ${Y}H${X + 25}V${Y + 40}H${X - 25}Z"/>` : ""}</mask><g data-lop="" mask="url(#IDk${i})">${mang("dia", d, c, AN)}</g>` + (i > 1 && !ten ? mang("mut" + i, `M${X} ${Y - 1}a1 1 0 1 0 0 2a1 1 0 1 0 0-2`, c, AN) : "")).join("");
+const kinh = (c, ten = "", d = vong(8)) => KT.map((_, i) => `<mask id="IDk${i}" maskUnits="userSpaceOnUse" x="-12" y="-12" width="48" height="48">${trang(ten + "pd" + i, "#fff")}${trang(ten + "qa" + i, "#fff")}<path data-part="${ten}g${i}" fill="#fff" d="M${X - 0.15} ${so(Y - 8)}H${X + 0.15}V${so(Y + 8)}H${X - 0.15}Z"/>${trang(ten + "qd" + i, "#000")}${trang(ten + "pa" + i, "#000")}${i > 1 && !ten ? `<path data-part="cat${i}" fill="#000" d="M${X - 25} ${Y}H${X + 25}V${Y + 40}H${X - 25}Z"/>` : ""}</mask><g data-lop="" mask="url(#IDk${i})">${mang(ten + "h" + i, d, c, AN)}</g>` + (i > 1 && !ten ? mang("mut" + i, `M${X} ${Y - 1}a1 1 0 1 0 0 2a1 1 0 1 0 0-2`, c, AN) : "")).join("");
 const DAU = "M6.7347 15C8.2075 15 9.4013 13.8067 9.4013 12.3333 9.4013 10.86 8.2075 9.6667 6.7347 9.6667 5.2619 9.6667 4.068 10.86 4.068 12.3333 4.068 13.8067 5.262 15 6.7347 15Z", VAI = "M1.6667 22C2.3667 19.8707 4.3707 18.3333 6.7347 18.3333 9.0987 18.3333 11.1027 19.8707 11.8027 22";
 const DAUT = "M6.7347 16C8.3916 16 9.7347 14.6575 9.7347 13 9.7347 11.3425 8.3916 10 6.7347 10 5.0778 10 3.7347 11.3425 3.7347 13 3.7347 14.6575 5.0779 16 6.7347 16Z", VAIT = "M.7167 21.6877C1.5476 19.1603 3.926 17.3333 6.7347 17.3333 9.5434 17.3333 11.9218 19.1603 12.7527 21.6877 12.8528 21.9924 12.8008 22.3265 12.6127 22.5864 12.4246 22.8461 12.1234 23 11.8027 23H1.6667C1.346 23 1.0447 22.8461.8566 22.5864.6686 22.3265.6165 21.9924.7167 21.6877Z";
 const VO = "M15.3333 15.6667C19.1987 15.6667 22.3333 12.532 22.3333 8.6667 22.3333 4.8013 19.1987 1.6667 15.3333 1.6667 12.4079 1.6667 9.9279 3.4729 8.8849 6.0243", BD = "M15.3333 15.6667C16.9328 15.6667 18.2293 12.532 18.2293 8.6667 18.2293 4.8013 16.9328 1.6667 15.3333 1.6667 13.7339 1.6667 12.4373 4.8013 12.4373 8.6667 12.4373 12.532 13.7339 15.6667 15.3333 15.6667Z", XD = "M22.3133 9H12.4413";
@@ -53,9 +61,10 @@ const lo = (y, r) => `<path data-part="dau" fill="#000" d="M6.7347 ${so(y - r)}a
 const luoi = (c) => net("yen", BD, c) + kinh(c) + net("vo", VO, c) + net("vo", XD, c);
 const DUR = 960, doc = (m) => { const T = track("tx", m, DUR); return (t) => tai(T, t); };
 const TX = "150O -.3, 210L -.3, 440O -1.2, 600L -1.2, 800G .15, 900G 0", TY = "150O .5, 210L .5, 440O -1.6, 600L -1.6, 800G .2, 900G 0", [tx, ty] = [doc(TX), doc(TY)];
+const CHE = `<path data-part="che" fill="#000" d="M${X} ${Y}V${Y + 9}H${X - 10}V${Y}Z"/><path data-part="lap" fill="#fff" d="M${X + 2} ${Y}V${so(Y + 8.6)}H${X}A8 8.6 0 0 1 ${X - 8} ${Y}Z"/><path data-part="lan" fill="#000" d="M${X - 2} ${Y}V${so(Y + 8.6)}H${X}A8 8.6 0 0 0 ${X + 8} ${Y}Z"/>`;
 export const ve = {
   outline: luoi(2) + net("vai", VAI) + net("dau", DAU),
-  "outline-duo": khoet(lo(12.3333, 4.65), mang("vo", NEN, 2, 'opacity=".3"')) + luoi(1) + net("vai", VAI) + net("dau", DAU),
+  "outline-duo": khoet(CHE + lo(12.3333, 4.65), mang("vo", NEN, 2, 'opacity=".3"')) + luoi(1) + net("vai", VAI) + net("dau", DAU),
   fill: luoi(2) + mang("vai", VAIT) + mang("dau", DAUT),
   "fill-duo": khoet(lo(13, 4.3), mang("vo", NEND, 2, 'opacity=".4"') + mang("yen", BDD) + mang("yen", MOM) + kinh(1, "f", NEND) + mang("vo", XDD)) + mang("vai", VAIT) + mang("dau", DAUT),
 };

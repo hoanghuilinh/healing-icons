@@ -3,14 +3,15 @@ const DAU = "M12 11.3333C13.4728 11.3333 14.6667 10.1394 14.6667 8.6667 14.6667 
 const DAUT = "M12 12C13.4733 12 14.6667 10.8067 14.6667 9.3333 14.6667 7.86 13.4733 6.6667 12 6.6667 10.5267 6.6667 9.3333 7.86 9.3333 9.3333 9.3333 10.8067 10.5267 12 12 12Z", VAIT = "M6.774 16.4217C7.9135 14.7605 9.8287 13.6673 12 13.6673 14.1713 13.6673 16.0865 14.7605 17.226 16.4217 17.436 16.7279 17.4591 17.1251 17.2861 17.4535 17.1132 17.7819 16.7725 17.9873 16.4013 17.9873H7.5987C7.2275 17.9873 6.8869 17.7819 6.7139 17.4535 6.5409 17.1251 6.5641 16.7279 6.774 16.4217Z";
 const G = { g1: ["M21 15.6667V18.3333C21 19.8067 19.8067 21 18.3333 21H15.6667", 1, 1], g2: ["M8.3333 21H5.6667C4.1933 21 3 19.8067 3 18.3333V15.6667", -1, 1], g3: ["M3 8.3333V5.6667C3 4.1933 4.1933 3 5.6667 3H8.3333", -1, -1], g4: ["M15.6667 3H18.3333C19.8067 3 21 4.1933 21 5.6667V8.3333", 1, -1] };
 const goc = (c) => Object.entries(G).map(([p, [d]]) => net(p, d, c)).join("");
-/** Bốn góc khung đi theo đường chéo. moc: [ms, đường cong, quãng ra xa tâm]. */
-export const bonGoc = (moc) => Object.fromEntries(Object.entries(G).map(([p, [, x, y]]) => [p, { o: `${12 + 9 * x} ${12 + 9 * y}`, ...Object.fromEntries([["tx", x], ["ty", y]].map(([k, s]) => [k, moc.map(([t, e, v]) => `${t}${e} ${+(v * s).toFixed(3)}`).join()])) }]));
+/** Bốn góc khung đi theo đường chéo, cùng lướt theo bộ phận "khung". moc: [ms, đường cong, quãng ra xa tâm]. */
+export const bonGoc = (moc) => Object.fromEntries(Object.entries(G).map(([p, [, x, y]]) => [p, { up: "khung", o: `${12 + 9 * x} ${12 + 9 * y}`, ...Object.fromEntries([["tx", x], ["ty", y]].map(([k, s]) => [k, moc.map(([t, e, v]) => `${t}${e} ${+(v * s).toFixed(3)}`).join()])) }]));
 export default {
-  y: "Người lùi ra xa nhỏ lại, bốn góc khung giãn ra mất nét rồi thụt vào thò ra dò, người bước hai bước lắc lư tiến sát tới, bốn góc bấm chặt lại khoá nét",
+  y: "Người bước sang trái rồi sang phải, khung ngắm nới ra lướt đuổi theo sau, người đứng lại giữa khung thì bốn góc sập vào khoá nét, người giật mình một nhịp",
   spec: spec(900, {
-    ...bonGoc([[140, "O", 1.82], [290, "S", -.8], [430, "S", 1.5], [475, "L", 1.5], [610, "F", -.16], [720, "G", .1], [820, "G", 0]]),
-    nguoi: { o: "12 13", s: "140O .82, 200L .82, 340S .93, 470S 1.19, 500L 1.19, 640G .95, 760G 1.01, 850G 1", tx: "200L 0, 340S -.7, 470S .5, 500L .5, 640G 0", ty: "140O -.4, 270S .1, 340S -.1, 410S -.5, 470S .1, 640G -.1, 850G 0" },
-    dau: { o: "12 8.6667", up: "nguoi", tx: "200L 0, 340S -.4, 470S .5, 520L .4, 640G 0" },
+    ...bonGoc([[140, "O", .8], [490, "L", .8], [560, "F", -.6], [620, "L", -.6], [780, "G", 0]]),
+    khung: { o: "12 12", tx: "90L 0, 240S -1.15, 410S 1.15, 500G 0" },
+    nguoi: { o: "12 13", s: "90O .93, 330S 1.05, 470G 1, 555L 1, 610O .92, 720G 1.03, 820G 1", tx: "170O -1.9, 340S 1.7, 460G 0", ty: "170S 0, 255S -.7, 340S 0, 400S -.5, 460S 0, 555L 0, 610O -.3, 740G 0" },
+    dau: { o: "12 8.6667", up: "nguoi", tx: "60L 0, 200O -.6, 370S .7, 500G 0", ty: "560L 0, 625O -.35, 760G 0" },
     vai: { o: "12 17.6667", up: "nguoi" },
   }),
   ve: {

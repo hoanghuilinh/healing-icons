@@ -1,4 +1,5 @@
 // So hình nghỉ và khung cuối với SVG gốc ở cỡ lớn (15 px mỗi đơn vị), đủ 4 style. Chỉ báo chỗ lệch dày từ 0,2 đơn vị trở lên,
+// Khung cuối đo ở 0,1 ms trước khi hết lượt; cú trả chỗ của dấu sát mép (dưới 0,27 đơn vị) thì `giat.cjs` đo. Lệch dưới ngưỡng thì bỏ qua,
 // nên không báo nhầm răng cưa như phép đếm điểm ảnh ở ảnh nhỏ của xem.ts.
 // node --experimental-strip-types --no-warnings scripts/motion-vat/nghi.ts <tên,tên | tat-ca> [--tu-do] [--goc <thư mục repo khác>]
 import { readFileSync, readdirSync } from "node:fs";
@@ -30,7 +31,7 @@ const lo = async (ns: string[]) => {
     K.forEach((k, i) => STYLES.forEach((s, j) => [k.goc[s], k.ve[s], k.ve[s]].forEach((h, c) => {
       const d = document.createElement("div"); d.style.cssText = `left:${(j * 3 + c) * O + 6}px;top:${i * O + 6}px`;
       d.innerHTML = `<svg width="${PX}" height="${PX}" viewBox="${VB}" fill="none">${h.replaceAll("ID", `i${i}${j}${c}`)}</svg>`; document.body.append(d);
-      if (c === 2) { m.playKeyframes(d.firstChild, k.spec); d.getAnimations({ subtree: true }).forEach((x) => { x.pause(); x.currentTime = k.spec.dur - 1; }); }
+      if (c === 2) { m.playKeyframes(d.firstChild, k.spec); d.getAnimations({ subtree: true }).forEach((x) => { x.pause(); x.currentTime = k.spec.dur - 0.1; }); }
     })));
   }, { K, STYLES, PX, O, VB });
   const { data, info } = await sharp(await p.screenshot()).greyscale().raw().toBuffer({ resolveWithObject: true });

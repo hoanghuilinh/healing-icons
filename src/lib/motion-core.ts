@@ -294,7 +294,8 @@ export function samplePlan(plan: Plan, dur: number): Sample[] {
     ]),
   ]
     .sort((a, b) => a - b)
-    .filter((x, i, arr) => i === 0 || x - arr[i - 1] > 0.5);
+    // Khung cuối luôn giữ: thiếu nó thì trình duyệt tự nối về "không biến đổi", vật xoay trọn vòng văng đi ở 0,2 ms cuối.
+    .filter((x, i, arr) => i === 0 || i === arr.length - 1 || x - arr[i - 1] > 0.5);
   return times.map((t) => {
     const f = plan.reveal ? shown(stateAt(plan.part!, t).d ?? 0) : 1;
     return {

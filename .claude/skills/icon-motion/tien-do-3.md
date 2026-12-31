@@ -4,4 +4,5 @@ Khung 24 x 24. Trạng thái: giao > viết > soát > sửa > xong. Quy trình: 
 
 | Nhóm | Icon | Trạng thái | Lệch luật, ghi chú |
 |---|---|---|---|
-| 8/1 | note, note-2, note-3, note-4, notes | giao | |
+| 8/1 | note, note-2, note-3, note-4, notes | viết, đang soát | |
+| 8/2 | page, page-2, report-file, square-dashed-text, tabs | giao | |

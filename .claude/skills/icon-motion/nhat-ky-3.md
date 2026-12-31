@@ -1,0 +1,182 @@
+# Nhật ký phiên C
+
+Đọc cùng `nhat-ky.md`, `nhat-ky-2.md`. Số theo khung 24 x 24.
+
+## Bài học
+- `nghi.ts` in "đạt" vẫn có thể sót: hai nét gối nhau trên cạnh thẳng để lại chấm đậm ngay lúc nghỉ, thấy ở 16 và 24 px (`note-4`). Lúc nghỉ, lấy đà và lắng dùng nét liền đúng path gốc, chỉ đổi sang mảnh ở quãng biến dạng; mảnh cắt đầu phẳng, chồng 0,4 đến 0,6, đặt sát góc bo. So thêm điểm ảnh ở 24 px với SVG gốc.
+- Đổi nét liền sang nét ghép giữa chừng: đặt mốc lệch khung 60 fps, lúc hai hình gần trùng khít.
+- Góc cuộn: đỉnh là hai nửa cung tiếp tuyến với hai cạnh, nếu không đỉnh vát thành hai mặt (`note-3`).
+- Tấm giấy bị hất quanh mép trên: mép dưới rủ xong rồi góc mới qua 0, nếu không tờ giấy trông như bị bóp dẹt (`note-4`).
+- Vạch là tờ giấy phía sau: tách xa quá khoảng 5 hoặc nghiêng quá 5 độ thì thành nắp bật (`notes`).
+- Dòng chữ gõ lại: giữ dòng đầu còn khoảng 40%, đừng để mặt giấy trống (`note`).
+- Vật mở ra lộ vật phía sau (`page-2`): vật trước giữ nguyên bề ngang tới đúng mốc viền vật sau hiện, rồi nhảy 1 ms sang dáng đã hé 3 đơn vị, mốc đặt ngay trước một khung 60 fps; mảng nhạt luôn nằm dưới, không bật tắt riêng.
+- Đệm cạnh chữ đang bay (`report-file`): gạch co ngắn lúc chữ bật để giữ khe, dài đủ trước khi chữ đáp.
+- Vật trượt tới sát vạch ở mép khung (`contacts`): vạch dạt ra và thấp xuống, đừng để bị trùm mất; thẻ thu nhẹ khoảng 0,9 để có chỗ.
+- Đốm chạy trong khe khoét ở Fill Duo (`circle-user-sparkle-2`): đo cả đầu tới mép khuyết và đốm tới nền, bản nét đạt chưa chắc bản tô đạt.
+- Khớp tay chân ở bản tô (`child`): đầu chi chui sâu vào thân, cùng tâm khớp với bản nét, thì không gờ.
+- Tóc xoay quanh chân tóc (`child-head`): cắt lọn tóc theo đường giữa nét viền đầu, mép cắt nằm trong bề dày nét nên không gờ cả mép trong lẫn mép ngoài.
+- Trước khi viết ý phải tìm icon cùng họ đã làm trong `motion/ky/`: `house-user-2` phải làm lại vì trùng `house-user`.
+- Mũ, khăn, vật đội đầu (`doctor`): vật che làm mặt ngắn lại thì người lạ đọc ra "cúi đầu". Mặt đứng yên hẳn, vật lệch hở một bên trán rồi rời hẳn khỏi đầu, vòm đỉnh đầu vẽ sẵn và cắt theo vật.
+- Nhóm nhiều người thụp nhổm (`crowd`): đầu hạ theo vai, đo mọi cặp đầu và vai, kể cả đầu người trước tới vai người sau; người giữa phải nhổm lên, chỉ thụp thì đứt làn sóng.
+- Thu cả hình để lấy chỗ trong khung: dùng S hoặc G kéo dài theo động tác, dùng O thì cả hình thụp trước và tranh mất nhịp lấy đà.
+- Nhờ người soát ghi ra động tác đọc được từ ảnh trước khi đọc dòng `y`: bắt được lỗi mà số đo không thấy.
+- Thẻ xoay quanh trục dọc (`membership`): góc tối đa khoảng 44 độ, mép xô chéo, viền là vỏ trừ lòng để luôn dày 2, chi tiết bên trong hẹp thêm theo tham số `hep` 0,95 để không dính viền. Chỉ co ngang đều thì người lạ đọc ra "bị bóp" (`person`).
+- Vật phồng ra (`msg-bubble-user`): lấy đà xẹp khoảng 0,65 là đủ và phải phồng vượt cỡ gốc, nếu không đọc ngược thành "hút vào".
+- Vai nghiêng: ở style nét dùng xoay và dời (xô làm nét dày mỏng 1,6 đến 2,5); ở style tô dùng xô quanh cạnh đáy cho đáy phẳng. Đặt hai tên bộ phận, cùng mốc thời gian.
+- Người nấp sau người khác (`people-3`): còn từ nửa đầu trở lên, ít hơn thì thành mẩu rời; ló ra dùng G hoặc S kéo dài, đừng để O nhảy hết trong một khung.
+- Người quay quanh trục dọc (`person`): thân ghép từ các đoạn nét chỉ dời và xoay (không bóp ngang), tay sau văng ra, tay trước ép sát, mũi chân nhô, đầu dịch theo vai; mốc đổi hình nghỉ sang hình ghép đặt lệch khung 60 fps.
+- Bản tự do tối đa 4 đơn vị: bị vượt thì hạ cả hình hoặc thu vật rồi đo lại khe (`interview` hạ bong bóng thì đuôi gần chạm mặt).
+- Máy thiếu bộ nhớ khi ba agent cùng mở trình duyệt với lệnh 5 icon: mỗi lệnh 1 đến 2 icon.
+- Vòng sóng mới (`side-profile-connection`) phải sinh cách mép chấm từ 0,8 rồi dày dần từ 0; mọc thẳng từ chấm thì thành cục hình nấm. Tính cả độ phồng của chấm vào khe. Vẽ sóng bằng đĩa trắng, đen trong một mặt nạ thì nét không đổi độ dày.
+- Mắt nhắm: `sy` khoảng 0,45 kèm `sx` 1,4; dưới mức đó bản Outline mất ở 24 px.
+- Hai vật sát hai mép muốn bật ra xa mà vẫn trong khung (`side-profile-2`): không gian chỉ có khi thu vật; ghi là ngoại lệ.
+- Tay chống nạnh (`trainer`): tách thành đường vai và hai cánh tay xoay quanh khớp vai, bàn tay luôn chồng lên hông; tay dạt ngang theo thân thì hở kẽ mảnh.
+- Nền có góc khuyết (`square-user-sparkle-2` Fill Duo): đo cả khe từ đầu tới mép chỗ khuyết.
+- Góc khung ngắm (`take-selfie`) bung ra, không khép vào: khép thì đâm vào đầu và vai.
+- Váy bay (`person-dress-*`): gấu luôn là chỗ rộng nhất, vai chỉ xoè 3 đến 7 độ; vai bung mà gấu gập vào thì thành quả bóng. Gió: tà gần nguồn bay trước, tà kia trễ 80 đến 100 ms.
+- Người cao hết khung muốn "vươn lên": không vượt được mức nghỉ, nên trùng gối thật sâu trước để quãng vươn dài; khép tay nhiều quá thì đọc thành gầy đi.
+
+- **8/11, vật quay quanh đầu:** nửa vòng phía trước phải chậm và mỏng, chừa phần mặt dưới sáng; quay đều thì ở 24 px chỉ thấy mặt tối một nhịp. Đốm phản ứng tính theo góc của vành, không theo mốc giờ đoán trước.
+- **8/11, nét đầu nhường chỗ cho kính:** nét phải rút xong trước khi kính tới, rút vừa đủ khe. Rút dư (0,29) đầu trông khuyết, rút thiếu (0,15) thì chạm mắt kính: đo khe tới cả hai mắt, không chỉ mắt gần. `d` đặt trên mảng tô làm mảng nhạt đi, nên tách bộ phận.
+
+- **8/10, hai vật đổi chỗ:** cho đi nửa vòng quanh nhau, luôn thấy đủ hai vật. Lướt xuyên qua nhau rồi che bằng mặt nạ thì có khoảng 30 ms mất một người và để lại mẩu vụn.
+- **8/10, lỗ khoét ở mép thân:** kéo mép lỗ theo tiếp tuyến ra hẳn ngoài thân; dừng ngay ở mép thì thân nghiêng là lộ khấc bậc thang.
+- **8/10, mũ hất:** vành phải rời hẳn khỏi mặt (ngửa khoảng 36 độ, lùi ra sau); vành còn cắt ngang mặt thì ở 16 px thành hai vòng chồng.
+
+- **8/13, dải dài trượt dưới mặt nạ:** ở cỡ nhỏ Chromium để lọt sợi mờ ngoài khung 13 đến 16 đơn vị, dù mặt nạ đúng. Đừng giấu phần ở xa bằng mặt nạ: vẽ đĩa đúng cỡ rồi khoét ô trượt. Dò ở 16, 24, 32 px, màn 1x và 2x.
+- **8/13, đổi hai hình trùng nhau:** hình sau hiện đủ rồi hình trước mới tắt; đổi cùng lúc thì có 1 đến 2 ms nửa mờ. `op` phải khai rõ mốc 0 (`0L 1, 1L 1, 2L 0`), bắt đầu từ `1L 1` là mất hình ở mốc 0.
+- **8/15, tóc tốc:** hai mái vểnh đối xứng thành vành mũ, nơ, tai mèo. Cho bay một chiều gió, hai lọn to lệch nhau 40 ms.
+- **8/15, "vị trí":** bước qua lại trên đĩa đọc thành giữ thăng bằng; giậm chân đúng tâm rồi vành gợn ra SAU cú giậm thì đọc ra "chỗ này".
+- **8/15, vỗ, chạm:** vật phải tới sát 0,8 đến 1,0 rồi người mới bật, trễ 30 đến 50 ms; người né trước thì không còn là chạm (cũng gặp ở lông vũ 8/12).
+
+- **8/12, cầu quay:** kinh tuyến sát mép dồn với vành thành mảng đặc nên phải cất nét dần; nhưng Fill Duo không có vành, cất nét là chỉ còn dấu cộng. Đo diện tích mực mỗi 4 ms để bắt chỗ nhảy.
+- **8/12, khung ngắm:** giãn rồi bóp hai lần đọc thành phập phồng. Một cú sập duy nhất, lúc người đã đứng yên.
+- **8/12, người sau dạt ra:** chỗ vốn bị che lộ ra thành khuyết. Dạt ít, nghiêng ít, để người trước bước mạnh hơn.
+
+- **8/19, nhảy rồi rơi:** đầu và thân phải chạm đất gần cùng lúc (trễ dưới 10 ms); đầu còn lơ lửng khi thân đã đứng thì trông như lìa cổ. Đo khe đầu với thân cả lúc rơi, không chỉ lúc bật.
+- **8/19, co giãn chồng:** cỡ cha nhân cỡ con mới là cỡ nhìn thấy. Tính tích, giữ trong 0,85 đến 1,2.
+- **8/19, vẽ dòng trên trang có khoét chỗ bút:** đầu dòng lùi sau ngòi ít nhất nửa viền khoét cộng nét, và dừng trước mép trang; dòng phải xong trước 72%.
+
+- **8/20, co một phần nhỏ:** nét co theo cỡ, đứng cạnh nét 2 là thấy mảnh. Dưới 0,85 thì giữ viền riêng, hoặc thay co bằng nghiêng.
+- **8/20, vật nặng kéo vật kia:** hai vật phải chạm đáy cùng một mốc và khe gần như không đổi; vật nặng rơi trước 50 ms là đọc thành tuột ra.
+- **8/20, mép khuyết theo mũi tên:** khoét đúng dáng tên thì khi tên rời xa lộ hình mây; chuyển dần sang một cung trơn lúc hai vật tách nhau.
+- **8/20, Fill Duo vật đè nhau:** hai vật vốn đè nhau mà tách 0,1 đến 0,2 là thành khe sợi tóc. Hoặc vẫn đè, hoặc tách hẳn từ 0,8.
+
+- (8/14) Lọn tóc phụ cần xuất hiện hay biến mất: cho nó nhập trùng khít dưới lọn chính rồi mới tắt, không co ngắn tại chỗ. Co ngắn để lại mẩu lởm chởm trên má ở Fill Duo.
+- (8/14) Dải mềm (tóc, dây) uốn mạnh cần 6 đến 7 đốt; 4 đốt gập như khuỷu tay.
+- (8/14) Trùng ý trong cùng họ thì đổi hẳn vật hành động (hai búi tóc thành con lắc, cổ áo phẩy gió), không chỉ đổi nhịp.
+
+- (8/17) Hai người đẩy nhau: cần ngã, đỡ, giữ chung khoảng 65 ms, rồi người đẩy khởi hành trước 20 đến 30 ms. Thiếu nhịp giữ thì đọc thành ngả rồi tự bật.
+- (8/17) Sóng cũ tan: cho trôi tiếp và mỏng dần từ mép trong, không mờ dần tại chỗ (thành vệt xám).
+- (8/17) Tóc Fill Duo khi đầu nghiêng: cắt theo vòng đầu, không để mảng tóc lòi ra ngoài.
+
+- (8/18) Đầu người sau tách khỏi đầu người trước: tách hẳn cho nhanh (10 đến 20 ms), đừng để vành mỏng dưới 0,8 kéo dài.
+- (8/18) Xu tung: mở tròn mặt ở đỉnh thì mới nhận ra là xu; vạch cạnh chỉ thoáng lúc lật. Có vật bay qua vai thì thêm `{tron:true}` để rê lại không va.
+
+- (8/16) Khối tóc hay mũ nghiêng trên đầu: xoay quanh chân tóc đang nhìn thấy (bù `tx` theo góc và độ nhấc), không quanh điểm cũ; lệch 0,46 là đã lòi góc và đọc thành mũ úp.
+- (8/16) Cúi đầu: tóc phủ tối đa khoảng 72% mặt, chừa cằm, nếu không thành đĩa xám hoặc khối đen.
+- (8/16) Đầu nghiêng cùng lúc với chi tiết bật thì hai góc trừ nhau; cho đầu nghiêng ít (khoảng 6 độ) để chi tiết là nhân vật chính.
+
+## Ý đã dùng
+| Icon | Động tác |
+|---|---|
+| `note` | Giấy tụt xuống rồi nhích lên từng nấc như máy đánh chữ, mỗi nấc gõ ra một dòng |
+| `note-2` | Nét ký vẽ ra một mạch, giấy xoay theo tay, đuôi vung |
+| `note-3` | Góc keo cuộn sâu vào giữa rồi miết phẳng |
+| `note-4` | Gió hất mép dưới, giấy đu quanh mép trên, hai dòng đi trễ |
+| `notes` | Tờ sau nhô lên, tờ trước tụt, rồi gõ xấp giấy cho bằng mép |
+| `page` | Khối ảnh tụt xuống rồi nhảy về góc trên, đẩy dòng ngắn dạt phải, dòng dài trượt trễ |
+| `page-2` | Trang trên lật quanh gáy trái rồi khép phập |
+| `report-file` | Chữ A nhảy lên, gạch chân quét ra đỡ rồi võng |
+| `square-dashed-text` | Bốn góc khung khép vào như máy quét, hai dòng chữ hiện theo, khung bật mở |
+| `tabs` | Hai thẻ phải thụt xuống rồi bật lên lần lượt như phím đàn |
+| `address-book` | Hai thẻ chữ cái bị ấn lút lần lượt, sổ chao quanh gáy theo từng cú |
+| `child` | Đòi bế: tay vung lên, chân đạp so le |
+| `child-head` | Mím miệng rồi há to cười, đầu lắc hai bên, lọn tóc nảy trễ |
+| `circle-user-sparkle-2` | Đốm kéo miệng hở chạy qua đỉnh đầu rồi vụt về bùng to, người ngoảnh theo |
+| `contacts` | Lướt danh thiếp: thẻ giữa trượt, hai vạch dạt và cao thấp theo |
+| `crowd` | Làn sóng khán đài: trái, giữa, phải nhổm lên lần lượt |
+| `doctor` | Mũ lệch sang bên, nhấc khỏi đầu, chụp lại ngay ngắn, thẻ nảy |
+| `house-user-2` | Người lách trái rồi lướt phải, vai hích vách làm nhà chao |
+| `id-badge` | Thẻ đu quanh kẹp treo |
+| `id-badge-2` | Thẻ bị kéo xuống, giữ, dây rút bật về |
+| `interview` | Hai người đổi lượt nói, đuôi bong bóng quét từ người này sang người kia |
+| `membership` | Thẻ xoay nghiêng rồi quay mặt lại chìa ra |
+| `msg-bubble-user` | Ngả ra lấy hơi, chúi tới, bong bóng phồng |
+| `octagon-user` | Biển lùi rồi ập tới, khựng, người bị xô ngược |
+| `people` | Ghé đầu thì thầm rồi bật thẳng |
+| `people-2` | Đổi hông qua lại, người phải trễ một nhịp |
+| `people-3` | Người sau nấp vào rồi ló ra nhìn |
+| `people-roof` | Mái sập xuống che, hai người thụp đầu, mái nhấc lên |
+| `people-roof-2` | Người lớn nghiêng ôm người bé, mái ngả theo |
+| `person` | Quay người một vòng rồi nhún gối |
+| `side-profile` | Mắt liếc xuống rồi nhìn xa, cổ rướn, đầu ngẩng, chớp mắt |
+| `side-profile-2` | Hai mặt ghé sát, nhắm mắt, giật mình bật ra |
+| `side-profile-connection` | Sóng lan từ chấm, đầu trái gật rồi đầu phải gật |
+| `side-profile-headphones` | Lắc đầu theo nhạc hai nhịp, đệm tai phồng theo |
+| `social-distancing` | Mũi tên co rồi duỗi, đẩy hai người ra |
+| `square-user` | Khung ảnh tuột đinh, sập quanh góc trên phải, được chỉnh ngay |
+| `square-user-sparkle-2` | Đốm lao vào gõ đầu, người thụp né rồi nhổm nhìn theo |
+| `take-selfie` | Khung ngắm nghiêng, người ngả ngược tạo dáng, dấu cộng xoay bật |
+| `trainer` | Thở ra xẹp vai, hít vào ngực phồng, khuỷu mở |
+| `user-alien` | Đầu nhấc khỏi vai chao như đĩa bay, mắt nở rồi nheo |
+| `person-dress` | Nhún vặn váy, vươn cao, váy xoè đảo hai bên |
+| `person-arrow-down` | Tên lao xuống, người hẫng chân, tụt theo rồi khuỵu gối |
+| `person-arrow-up` | Trùng gối sâu, tên phóng, người kiễng vươn dài |
+| `person-dress-arrow-down` | Tên rơi, gió hất tà phải rồi tà trái |
+| `person-dress-arrow-up` | Nhún, nhảy theo tên, đáp xuống thì váy xoè |
+| `user-construction-worker` | mũ bảo hộ nhấc khỏi đầu, khựng, chụp cộp xuống, vai lún |
+| `user-contact` | thẻ rung như có cuộc gọi, người trong thẻ thụp rồi trồi lên |
+| `user-crown` | vương miện sụp lệch che một bên mặt rồi được hất lại; tự do: nảy lên, rơi đội lệch |
+| `user-designer` | mũ xoay một vòng quanh đầu, vành quét tới đâu đốm loé tới đó |
+| `user-developer` | gõ hai nhịp, kính tụt hai nấc rồi được đẩy lên, hai ngoặc bung |
+| `user-arrow-left` | mũi tên nén như lò xo rồi lao sang trái húc vào vai, người trượt lùi, bật về đẩy tên ra |
+| `user-arrow-right` | người ngả kéo tên về lấy đà rồi quăng tới phóng tên sang phải, thân tên giãn dài |
+| `user-bubble-check` | nét tích quất ra làm bong bóng nảy ngửa quanh mũi đuôi, người cúi rướn lên nhìn |
+| `user-cap` | vành mũ sụp xuống mắt, hất ngược lên quanh gáy như ngả mũ chào, rồi chụp về |
+| `user-change` | hai người đi nửa vòng quanh nhau, hai mũi tên xoay theo |
+| `user-history` | người đạp vòng mũi tên quay ngược trọn vòng, bị cuốn lên một bên rồi trượt về |
+| `user-laptop` | ngả ra dựng màn hình, rồi chúi tới đọc |
+| `user-list` | ba dòng phóng ra lần lượt, người thụp theo từng nấc |
+| `user-long-hair` | quay phắt mặt, hai lọn xoè ngang trễ sau đầu; tự do: xoay trọn vòng thấy gáy |
+| `user-long-hair-2` | nghiêng rồi hất đầu, một lọn quất lên trễ |
+| `user-msg` | tin nhắn vỗ vai hai cái, người bật ngả rồi ngoái nhìn |
+| `user-music` | nốt nhảy chân sáo trái rồi phải, vai đu, cờ quất trễ |
+| `user-phone` | ống nghe nhấc lên áp tai, người gật rồi gác máy |
+| `user-position` | người giậm chân đúng tâm, vành gợn ra rồi co về ôm chân |
+| `user-short-hair` | thổi phù chéo lên, mái tóc bay về một phía |
+| `user-feather` | lông vũ mềm vươn lên quẹt má hai cái, người nhột né ra |
+| `user-focus` | người bước trái rồi phải, khung ngắm đuổi theo rồi sập khoá, người giật mình |
+| `user-gallery` | bốn chấm xoay nửa vòng, đầu ngó sang |
+| `user-globe` | cầu quay hai nấc kinh tuyến, người rướn cổ nhìn theo |
+| `user-group` | người giữa lùi rồi bước lên, hai người sau dạt ra |
+| `users-flag` | cờ tụt dọc cán rồi kéo vụt lên, hai người cúi rồi ngẩng chào |
+| `users-separation` | vách cuộn lên, hai người ghé đầu, vách sập làm hai người bật ra |
+| `users-shaking-hands` | hai bàn tay nhấc, giật xuống, lắc trả; khuỷu gập, người nhún |
+| `at-sign` | đuôi cuộn ngược còn nửa vòng rồi quăng ra ôm trọn chữ a |
+| `blog` | dòng cũ trôi lên một nấc, bút kéo ra dòng mới ở dưới |
+| `chat-bot` | robot nhắm mắt vít ăng ten rồi quất tới, mắt mở miệng há, bong bóng bật dậy |
+| `chat-bubble-arrow-right` | tên thụt vào lòng bong bóng rồi bắn ra, bong bóng giật ngửa |
+| `chat-bubble-clip` | kẹp nhảy lên bám mép, sức nặng kéo bong bóng chúi |
+| `chat-bubble-content` | cuộn chat: dòng dưới leo lên, dòng mới mọc ở dưới |
+| `chat-bubble-flag` | cờ cuộn quanh cán rồi bung, gió đẩy bong bóng ngửa |
+| `user-long-hair-3` | gió ập từ trái, chúi đầu đứng trụ, hai lọn tóc bay ngang như cờ |
+| `user-long-hair-4` | hai búi tóc là con lắc Newton gõ vào đầu |
+| `user-long-hair-badge` | thẻ ngực tuột một đầu ghim, đu đưa, bấm tách về |
+| `user-long-hair-shirt` | nóng, phẩy cổ áo hai cái, gió hất lọn tóc |
+| `user-mandalorian` | ăng ten bật dựng, mũ quay phắt trái sang phải, khoá mục tiêu |
+| `user-short-hair-shirt` | nới cà vạt trái phải cho giãn rồi siết phắt lên, cằm hếch |
+| `user-update` | ngủ gật, chấm lịm đi rồi bùng to, giật mình bật dậy |
+| `user-voice` | lấy hơi rồi chúi tới nói hai tiếng, mỗi tiếng một làn sóng |
+| `user-voice-2` | sóng hai bên bung cùng lúc, đầu rung như la to |
+| `users-2` | người trước ngã ngửa, người sau đỡ, giữ rồi đẩy dậy |
+| `users-3` | hai người so chiều cao, đổi bên cao thấp |
+| `users-5` | bé nhảy lên thơm má người lớn |
+| `users-6` | người giữa thụp trốn rồi bật lên ú oà, hai bên ngả ra |
+| `users-4` | người trái lấy đà huých sang trêu, bạn bị hất ngả ra |
+| `users-coin` | xu bật lên lật mở mặt ở đỉnh, hai người ngả nhường chỗ rồi chúi vào xem |
+| `user-short-hair-2` | lắc đầu, mái chéo văng sang bên kia rồi quăng về |
+| `user-short-hair-3` | tóc vuông ấn bẹp rồi vọt cao như lò xo |
+| `user-short-hair-4` | cúi gập đầu chào, tóc phủ xuống, ngẩng phắt |
+| `user-short-hair-5` | chỏm tóc bị vít cong rồi bật rung như thước |
+| `user-short-hair-badge` | đưa ngực quẹt thẻ, thẻ lướt thành vệt rồi trượt về |

@@ -10,9 +10,9 @@ const TRUOCF = "M19.6667 7.3333H12.3333C10.68 7.3333 9.3333 8.6787 9.3333 10.333
 const TRUOCD = "M9.3333 11C9.3333 9.3437 10.6771 8 12.3333 8H19.6667C21.3229 8 22.6667 9.3437 22.6667 11V16.3333C22.6667 17.8769 21.4996 19.1491 20 19.3151V21.6667C20 22.0625 19.7665 22.4211 19.4045 22.5812C19.0425 22.7413 18.6203 22.6728 18.3273 22.4067L14.9467 19.3333H12.3333C10.6771 19.3333 9.3333 17.9896 9.3333 16.3333V11Z";
 const SAUD = "M5 2H13.6664C15.6915 2 17.3331 3.6416 17.3331 5.6667V12.3333C17.3331 14.3584 15.6915 16 13.6664 16H9.1072L5.7371 19.6759C5.4584 19.9797 5.0217 20.0815 4.6374 19.932C4.2531 19.7824 4 19.4124 4 19V15.8624C2.4611 15.4276 1.3333 14.012 1.3333 12.3347V5.6667C1.3333 3.6411 2.9744 2 5 2Z";
 /** Hai bong bóng cụng nhau (nghiêng đầu vào nhau thì mới sát lại được mà không che mất lưng và đuôi bong bóng sau; trước so với sau tối đa khoảng -3, -1.4 khi nghiêng 9 và -11 độ): sau, truoc là chuyển động của từng cái quanh giữa thân nó. */
-export const cung = (dur, sau, truoc, khe = 1.05) => {
+export const cung = (dur, sau, truoc, khe = 1.05, v = 1.7) => {
   const s = { o: "9 9", ...sau }, t = { o: "16 13.3333", ...truoc }, S = theo(dur, s), T = theo(dur, t), F = mauDuong(TRUOC, 0.6), op = yenDong(dur);
-  const nua = (d, dau) => { const { kenh } = netNe(dur, { d, dau, M: S, vat: (x) => F.map(T(x)), khe }); return { ...khung(dur, s.o, "sau", (x) => ({ d: kenh(x) })), op: op.dong }; };
+  const nua = (d, dau) => { const { kenh } = netNe(dur, { d, dau, M: S, vat: (x) => F.map(T(x)), khe, v }); return { ...khung(dur, s.o, "sau", (x) => ({ d: kenh(x) })), op: op.dong }; };
   return { sau: s, truoc: t, yen: { o: s.o, up: "sau", op: op.yen }, tren: nua(TREN, [15.6339, 4.3333]), duoi: nua(DUOI, [6.4437, 17.4255]) };
 };
 const DUR = 900, veSau = (c) => net("yen", YEN, c) + net("tren", chia(TREN) + DU, c, AN) + net("duoi", chia(DUOI) + DU, c, AN);

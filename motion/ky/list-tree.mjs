@@ -22,8 +22,8 @@ export default {
   y: "Hai nhánh rụt về thân cây, hai ô xẹp lại thành hai dòng mỏng, rồi nhánh trên mọc vụt ra chạm dòng thứ nhất làm nó bật mở cao thành ô, nhánh dưới chạy tới chạm dòng thứ hai làm nó bật mở theo",
   spec: spec(DUR, {
     ...than(DUR, { nhanh1: "170S -1.9, 210L -1.9, 320F 0, 365O 1.7, 415L 1.7, 580G -.2, 700G 0", nhanh2: "190S -2.5, 310L -2.5, 440F 0, 485O 1.7, 535L 1.7, 700G -.2, 820G 0" }),
-    ...oDong(DUR, 1, { xep: "170S 1.5, 330L 1.5, 435G -1, 470L -1, 610G .25, 740G 0", o: { tx: "170S -1.6, 319L -1.6, 400O 1.3, 425L 1.3, 600G -.2, 730G 0" } }),
-    ...oDong(DUR, 2, { xep: "190S 1.5, 450L 1.5, 555G -1, 590L -1, 720G .25, 850G 0", o: { tx: "190S -1.6, 437L -1.6, 520O 1.3, 545L 1.3, 710G -.2, 840G 0" } }),
+    ...oDong(DUR, 1, { xep: "170S 1.5, 330L 1.5, 435G -1, 470L -1, 610G .25, 740G 0", o: { tx: "170S -1.6, 319L -1.6, 400O 1.3, 425L 1.3, 600G -.2, 730G 0", ty: "170S .8, 325L .8, 435G 0" } }),
+    ...oDong(DUR, 2, { xep: "190S 1.5, 450L 1.5, 555G -1, 590L -1, 720G .25, 850G 0", o: { tx: "190S -1.6, 437L -1.6, 520O 1.3, 545L 1.3, 710G -.2, 840G 0", ty: "190S -.8, 445L -.8, 555G 0" } }),
   }, { tron: true }),
   ve: {
     outline: o(1, true) + o(2, true) + nhanh(2),

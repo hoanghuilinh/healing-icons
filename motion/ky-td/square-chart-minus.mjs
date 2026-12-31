@@ -1,7 +1,7 @@
 import { spec } from "./_td.mjs";
 import goc, { O, truGoc } from "../ky/square-chart-minus.mjs";
 import { bieuDo } from "../ky/square-chart-heart.mjs";
-const DUR = 960, T = 300;
+const DUR = 900, T = 300;
 export default {
   y: "Dấu trừ co lại gần thành một chấm rồi phóng dài hết cỡ sang trái, xô ô biểu đồ dạt ngả hẳn ra, ba cột hạ xuống lần lượt từ phải sang trái thành bậc thang, dấu trừ thu về thì ô trượt về và các cột dâng lại",
   spec: spec(DUR, {

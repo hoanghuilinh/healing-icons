@@ -10,7 +10,7 @@ const SAUTD = "M21.5428 9.1876C21.3028 8.3143 20.5748 7.6543 19.6895 7.5036C18.3
 const bong = (than, dau, v) => `<path data-part="than1" fill="#000" stroke="#000" stroke-width="${v}" stroke-linejoin="round" d="${than}"/><path data-part="dau1" fill="#000" stroke="#000" stroke-width="${v}" d="${dau}"/>`;
 const D1 = tron(6.1253, 3.334, 2.3333), D2 = tron(17.8747, 3.334, 2.3333), D1T = tron(6.1361, 3, 3), D2T = tron(17.8773, 3, 3), VN = bong(TRUOC, D1, 5), VT = bong(TRUOCT, D1T, 3);
 export default {
-  y: "Người sau thụt vào nấp sau lưng người trước, chỉ còn hé nửa cái đầu, người trước bước tránh sang bên thì người sau ló ra nghiêng mình nhìn rồi đứng thẳng lại",
+  y: "Người sau thụt vào nấp sau lưng người trước, chỉ còn hé khoảng hai phần ba cái đầu, người trước bước tránh sang bên thì người sau ló ra nghiêng mình nhìn rồi đứng thẳng lại",
   spec: spec(960, {
     // Giữ lùi 0,18 khỏi mép khung lúc động.
     root: { o: "12 10", s: "3L .984, 958.4L .984, 959.6L 1" },

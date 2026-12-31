@@ -45,8 +45,8 @@ export const quay = (dur, goc, nhun, { doi: [t1, t2], nga = 3, dauDua = 0.9, dau
 const guong = (d) => d.replace(/(-?[\d.]+) (-?[\d.]+)/g, (_, x, y) => `${+(24 - x).toFixed(4)} ${y}`);
 const BAN = "M16.7933 15.0133C16.904 15.3707 16.7 15.752 16.3387 15.8547", GOI = "M13.0627 23C13.7733 23 14.3587 22.4427 14.3947 21.7333";
 const ghep = (to, c) => {
-  const n = (p, d) => net(p, d, c, AN), VAI = to ? "M13.95 8.5C14.5 8.6 14.9 8.95 15.03 9.43" : "M14.1707 9.176C14.6747 9.256 15.0867 9.6093 15.24 10.096", y = to ? 8.42 : 9.09, x = to ? 10 : 9.8293;
-  return n("dinh", `M${x} ${y}Q12 ${y - 0.17} ${24 - x} ${y}`) + n("de", "M10.9373 23H13.0627") + ["p", "t"].map((k) => { const g = k === "p" ? (d) => d : guong; return n(`vai${k}`, g(VAI)) + n(`ban${k}`, g(BAN)) + n(`goi${k}`, g(GOI)) + n(`tay${k}`, `M${to ? 11.3 : 12} 10H${12 + L.tay}`) + n(`nach${k}`, `M12 16H${12 + L.nach}`) + n(`chan${k}`, `M12 16H${12 + L.chan}`); }).join("") + (to ? mang("loi", "M10 7.9H14L15.1 9.3L16.65 15.8H7.35L8.9 9.3Z", c, AN) + mang("loic", "M8.8 14H15.2V21.5L14.3 23H9.7L8.8 21.5Z", c, AN) : "");
+  const n = (p, d) => net(p, d, c, AN), VAI = to ? "M13.95 8.5C14.5 8.6 14.9 8.95 15.03 9.43L15.24 10.096" : "M14.1707 9.176C14.6747 9.256 15.0867 9.6093 15.24 10.096", y = to ? 8.42 : 9.09, x = to ? 10 : 9.8293;
+  return n("dinh", `M${x} ${y}Q12 ${y - 0.17} ${24 - x} ${y}`) + n("de", "M10.9373 23H13.0627") + ["p", "t"].map((k) => { const g = k === "p" ? (d) => d : guong; return n(`vai${k}`, g(VAI)) + n(`ban${k}`, g(BAN)) + n(`goi${k}`, g(GOI)) + n(`tay${k}`, `M12 10H${12 + L.tay}`) + n(`nach${k}`, `M12 16H${12 + L.nach}`) + n(`chan${k}`, `M12 16H${12 + L.chan}`); }).join("") + (to ? mang("loi", "M10 7.9H14L15.1 9.3L16.65 15.8H7.35L8.9 9.3Z", c, AN) + mang("loic", "M8.8 14H15.2V21.5L14.3 23H9.7L8.8 21.5Z", c, AN) : "");
 };
 export default {
   y: "Người lùi sang trái vặn mình lấy đà rồi kiễng lên xoay một vòng: thấy nghiêng mặt sang phải, thấy lưng, thấy nghiêng mặt sang trái, tay phía sau văng theo, dừng nhìn thẳng và nhún gối cho vững",

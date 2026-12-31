@@ -55,10 +55,10 @@ export const nga4 = (dur, { cao, xoe, lui }) => {
 const chan = (c) => net("cp", "M20.3333 7v14", c, AN) + net("ct", "M3.6667 7v14", c, AN);
 const DUR = 960;
 export default {
-  y: "Mặt trước ép sát vào lưng lấy đà rồi đổ ngả hẳn ra phía người xem, mép trên xoè rộng, nẩy nhẹ một cái, rồi bị giật kéo khép phập lại làm cả bìa dúi xuống",
+  y: "Mặt trước ép sát vào lưng lấy đà rồi đổ ngả ra phía người xem, mép trên xoè rộng, khựng lại một nhịp, rồi bị giật khép phập làm cả bìa dúi xuống, mặt trước dội hé ra một cái rồi mới khít",
   spec: spec(DUR, {
-    root: { o: "12 22", sy: "150O .95, 185L .95, 300O 1, 625L 1, 690O .91, 800G 1.02, 890G 1", sx: "625L 1, 690O 1.03, 800G .99, 890G 1" },
-    ...nga4(DUR, { cao: "150O 9.9, 185L 9.9, 375F 16.8, 440O 15.8, 505G 16.5, 625F 9.8, 720G 10.7, 830G 10.3333", xoe: "150O -.7, 185L -.7, 375F 1.2, 505L 1.2, 625F -.5, 720G .1, 830G 0", lui: "150O 1.03, 185L 1.03, 390G .86, 505L .86, 640F 1.03, 760G 1" }),
+    root: { o: "12 22", sy: "150O .95, 190L .95, 310O 1, 560L 1, 615O .89, 715G 1.02, 800G .985, 880G 1", sx: "560L 1, 615O 1.03, 715G .99, 800G 1" },
+    ...nga4(DUR, { cao: "150O 9.9, 190L 9.9, 370F 15.5, 430O 14.6, 480G 15.2, 565F 9.8, 660O 12, 755F 10.1, 840G 10.3333", xoe: "150O -.7, 190L -.7, 370F 1.2, 480L 1.2, 565F -.5, 660O .3, 755F -.1, 840G 0", lui: "150O 1.03, 190L 1.03, 385G .87, 480L .87, 565F 1.06, 690G .99, 800G 1" }),
   }, { tron: true }),
   ve: {
     outline: net("lung", LUNG, 2) + chan(2) + net("yen", TRUOC) + veTam("m", R4, 1, { ruot: false }),

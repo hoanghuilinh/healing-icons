@@ -55,7 +55,7 @@ const DUR = 1000, T = 560, dia = (y) => `M18.6667 ${y - 5.3333}a5.3333 5.3333 0 
 const Y = { outline: 18, "outline-duo": 18, fill: 18.6667, "fill-duo": 17.3333 };
 const lui = (x) => `2L -.16, 95G -.16, 310G ${x}, ${T}L ${x}, ${T + 95}O -.16, 998.6L -.16, 999.3L 0`;
 const DAU = baBan({
-  dau: { o: "18.6667 18", s: `95O .9, 310G 1.02, ${T}L 1.02, ${T + 85}O .9, 810G 1`, tx: lui(-0.28), ty: lui(-0.2) },
+  dau: { o: "18.6667 18", s: `95O .9, 310G .99, ${T}L .99, ${T + 85}O .9, 810G 1`, tx: lui(-0.16), ty: lui(-0.16) },
   phut: { o: "18.6667 18", up: "dau", r: `70O -16, ${T + 15}S 367, 730G 360` },
   gio: { o: "18.6667 18", up: "dau", r: `95G -32, ${T + 15}S 5, 730G 0` },
 });
@@ -64,7 +64,7 @@ export default {
   y: "Kim đồng hồ vặn ngược lấy đà rồi quét trọn một vòng, kim giờ nhích theo, đúng lúc điểm giờ mặt đồng hồ giật làm cây ghim bật ngả ra, lắc qua lắc lại quanh mũi nhọn rồi đứng yên",
   spec: spec(DUR, {
     ...ghim(DUR, { cham: T, nghieng: -4.8, lac: 1.25, lun: 0.93, nhip: 0.88, tre: 0.8 }),
-    ...DAU, dauT: { ...DAU.dauT, ty: lui(-0.4).replaceAll("-.16", "-.18") }, // Fill sát mép dưới 24
+    ...DAU, dauT: { ...DAU.dauT, ty: lui(-0.18).replaceAll("-.16", "-.18") }, // Fill sát mép dưới 24
   }, { tron: true }),
   ve: veGhim({
     phai: ["M18.9671 9.682C18.6345 5.5709 15.1983 2.3333 11 2.3333", "M18.9707 9.695C18.5477 5.2808 14.9665 2.3333 11 2.3333"], duoi: ["", "C11.1359 21.6237 11.2885 21.5628 11.4533 21.4876"],

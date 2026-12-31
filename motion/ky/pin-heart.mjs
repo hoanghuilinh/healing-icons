@@ -9,11 +9,13 @@ const DUR = 880, T = 205, len = (y) => `2L -.16, 180L 0, 320O ${y}, 480G 0, 660G
 const tim = baBan({ dau: { o: "18.6667 18.4667", sx: "150O .88, 180L .88, 320O 1.09, 480G .93, 660G 1", sy: "150O .8, 180L .8, 320O 1.09, 480G .92, 660G 1", r: "150O 9, 180L 9, 320O -10, 480G 1, 600G 0", tx: "2L -.16, 180L -.16, 320O -.5, 480G -.16, 878.6L -.16, 879.3L 0", ty: len(-0.25) } });
 // Tim bóp rồi đập y như map-heart. Mép phải và đáy tim (Fill) chạm 24: lúc động giữ lùi vào 0,16.
 // Ghim dạt sang trái một chút lúc nảy để đuôi nét cách tim.
-const G = ghim(DUR, { cham: T, nghieng: -3.7, nhay: 1.1, dap: 270, lun: 0.93, lac: 0.6, nhip: 0.95, tre: -0.7 });
+const G = ghim(DUR, { cham: T, nghieng: -3.7, nhay: 1.1, dap: 270, lun: 0.96, lac: 0.6, nhip: 0.95, tre: -0.7 });
 export default {
   y: "Tim bóp vặn lại rồi đập thình một nhịp thật mạnh, hích cây ghim nảy bật khỏi mặt đất ngả ra, ghim rơi cắm lại xuống mũi nhọn, lắc nhẹ rồi yên",
   spec: spec(DUR, {
     ...G, than: { ...G.than, tx: `${T}L 0, ${T + 60}O -.35, ${T + 175}L -.35, ${T + 270}F 0` },
+    // Lỗ tròn dạt trái và lên lúc ghim cắm xuống, để ở Fill không thông với khoảng hở quanh tim.
+    vong: { ...G.vong, tx: `${T - 25}L 0, ${T + 60}O -.7, 400G -.45, 500G -.6, 590L -.6, 720G -.16, 878.6L -.16, 879.3L 0`, ty: `${T - 25}L 0, ${T + 75}O -.56, 440G -.1, 510O -.3, 590L -.3, 720G -.1, 878.6L -.1, 879.3L 0` },
     ...tim, dauT: { ...tim.dauT, ty: len(-0.7) },
   }, { tron: true }),
   ve: veGhim({

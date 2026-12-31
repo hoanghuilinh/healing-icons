@@ -13,25 +13,29 @@ const diem = (h) => Array.from({ length: 180 }, (_, i) => { const a = i * 2 * R,
 const GIUA = diem(0), duong = (P) => "M" + P.map(([x, y]) => `${n4(12 + x)} ${n4(20 + y)}`).join("L") + "Z";
 const VO = duong(diem(1).filter((_, i) => i % 3 === 0)), TR = diem(-1).filter((p) => Math.min(...GIUA.map((q) => Math.hypot(p[0] - q[0], p[1] - q[1]))) > 0.996), LONG = duong(TR), LX = Math.max(...TR.map((p) => p[0]));
 const DX = 12 - 6.552, dauY = (x, a, b) => -b * Math.sqrt(1 - Math.min(1, x / a) ** 2);
+const nghieng = (x, a, b) => Math.atan((b * x) / (a * a * Math.sqrt(1 - Math.min(0.999, x / a) ** 2))) / R, NGH = nghieng(DX, RX, RY);
+const catD = (h) => { const g = h * NGH * R, x0 = 12 + h * DX, y0 = 20 + dauY(DX, RX, RY); return "M" + [[0, -2.2], [2.4, -2.2], [2.4, 2], [0, 2]].map(([u, v]) => { const p = -h * u; return `${n4(x0 + p * Math.cos(g) - v * Math.sin(g))} ${n4(y0 + p * Math.sin(g) + v * Math.cos(g))}`; }).join("L") + "Z"; };
 /** Vành dưới chân. rong, cao: nở thêm (dương) hay thu lại (âm) của bán trục ngang và dọc. Hai đầu vành luôn đứng cạnh chân, không vòng qua mép ngoài. */
 export const vanh = (dur, rong, cao, [t1, t2] = [9, dur - 11]) => {
   const A = doc("tx", rong, dur), B = doc("ty", cao, dur), op = `0L 0, ${t1}L 0, ${t1 + 1}L 1, ${t2}L 1, ${t2 + 1}L 0`;
   const co = (o, f) => khung(dur, o, undefined, f), nam = (t) => ({ sx: (RX + A(t) + 1) / (RX + 1), sy: (RY + B(t) + 1) / (RY + 1) });
   const E = (t) => DX + 0.4 * Math.max(0, A(t)), mut = (h) => ({ ...co(`${n4(12 + h * DX)} ${n4(20 + dauY(DX, RX, RY))}`, (t) => ({ tx: h * (E(t) - DX), ty: dauY(E(t), RX + A(t), RY + B(t)) - dauY(DX, RX, RY) })), op });
+  // Đường cắt ở hai đầu luôn vuông góc với vành để đầu tròn che khít, không thò góc.
+  const cat = (h) => co(`${n4(12 + h * DX)} ${n4(20 + dauY(DX, RX, RY))}`, (t) => ({ tx: h * (E(t) - DX), ty: dauY(E(t), RX + A(t), RY + B(t)) - dauY(DX, RX, RY), r: h * (nghieng(E(t), RX + A(t), RY + B(t)) - NGH) }));
   return {
     dia: co("12 19.3333", nam), vo: { ...co("12 20", nam), op },
     long: co("12 20", (t) => ({ sx: (LX + A(t)) / LX, sy: (RY + B(t) - 1) / (RY - 1) })),
-    cua: co("12 20", (t) => ({ sx: E(t) / DX })), mt: mut(-1), mp: mut(1), yen: { o: "12 20", op: `0L 1, ${t1}L 1, ${t1 + 1}L 0, ${t2}L 0, ${t2 + 1}L 1` },
+    cua: co("12 20", (t) => ({ sx: (E(t) - 1.2) / (DX - 1.2) })), cat: cat(-1), cap: cat(1), mt: mut(-1), mp: mut(1), yen: { o: "12 20", op: `0L 1, ${t1}L 1, ${t1 + 1}L 0, ${t2}L 0, ${t2 + 1}L 1` },
   };
 };
 const cham = (x) => { const y = 20 + dauY(DX, RX, RY); return `M${n4(x - 1)} ${n4(y)}a1 1 0 1 0 2 0a1 1 0 1 0-2 0Z`; };
-const vanhN = (c) => khoet(den("long", LONG) + den("cua", `M${n4(12 - DX)} 8H${n4(12 + DX)}V20H${n4(12 - DX)}Z`), mang("vo", VO, c, AN)) + mang("mt", cham(12 - DX), c, AN) + mang("mp", cham(12 + DX), c, AN);
+const vanhN = (c) => khoet(den("long", LONG) + den("cua", `M${n4(13.2 - DX)} 8H${n4(10.8 + DX)}V20H${n4(13.2 - DX)}Z`) + den("cat", catD(-1)) + den("cap", catD(1)), mang("vo", VO, c, AN)) + mang("mt", cham(12 - DX), c, AN) + mang("mp", cham(12 + DX), c, AN);
 const VONGT = "M16.468 17.6131C16.5704 17.0703 17.0932 16.7133 17.636 16.8157 18.9548 17.0644 20.1129 17.4088 20.9685 17.8464 21.3951 18.0645 21.7945 18.33 22.0992 18.6587 22.4088 18.9927 22.6667 19.446 22.6667 20.0011 22.6667 20.8933 22.0227 21.5055 21.4533 21.8768 20.8419 22.2756 20.0232 22.5965 19.1012 22.8508 17.2429 23.3633 14.7327 23.6677 12 23.6677 9.2673 23.6677 6.757 23.3633 4.8988 22.8508 3.9767 22.5965 3.1581 22.2756 2.5467 21.8768 1.9774 21.5055 1.3333 20.8933 1.3333 20.0011 1.3333 19.4457 1.5915 18.9923 1.9012 18.6584 2.2061 18.3297 2.6058 18.0644 3.0326 17.8463 3.8885 17.4088 5.0473 17.0644 6.3668 16.8156 6.9095 16.7133 7.4324 17.0704 7.5347 17.6132 7.637 18.1559 7.2799 18.6788 6.7372 18.7811 5.51 19.0124 4.5595 19.312 3.9428 19.6271 3.6509 19.7763 3.4764 19.9076 3.3835 20.0019 3.4296 20.0488 3.5081 20.1161 3.6393 20.2017 4.0062 20.4409 4.6033 20.6947 5.4306 20.9228 7.071 21.3753 9.394 21.6677 12 21.6677 14.606 21.6677 16.9291 21.3753 18.5695 20.9228 19.3968 20.6947 19.9937 20.4409 20.3607 20.2017 20.492 20.116 20.5705 20.0487 20.6167 20.0017 20.5239 19.9076 20.3496 19.7763 20.0579 19.6271 19.4417 19.3119 18.4919 19.0124 17.2653 18.7811 16.7227 18.6787 16.3656 18.1557 16.468 17.6131Z";
 export default {
   y: "Người nhún xuống lấy đà, vành dưới chân thu lại chờ, nhấc mình lên rồi giậm cộp hai chân xuống đúng tâm, vành loé nở bung ra như gợn sóng, co về ôm chân, đầu lắc nhẹ xác nhận: đứng đúng chỗ này",
   spec: spec(940, {
-    ...vanh(940, "150G -2.3, 356L -2.3, 455O .95, 490L .95, 640G -.6, 760G 0", "150G -.12, 356L -.12, 440O .14, 490L .14, 640G -.08, 760G 0"),
-    than: { o: "12 20.6667", sy: "150G .91, 185L .91, 285O .935, 350F .935, 385O .905, 425L .905, 560G 1, 640G .985, 760G 1", sx: "150G 1.03, 185L 1.03, 285O .98, 350F .98, 385O 1.06, 425L 1.06, 560G 1", ty: "185L 0, 285O -1.15, 303L -1.15, 350F 0", r: "150G 3, 185L 3, 285O -7, 303L -7, 350F 0" },
+    ...vanh(940, "160G -2.9, 354L -2.9, 430O 1.15, 480L 1.15, 640G -.8, 760G 0", "160G 0, 354L 0, 430O .15, 480L .15, 640G 0"),
+    than: { o: "12 20.6667", sy: "150G .905, 180L .905, 280O .91, 350F .91, 372O .905, 430L .905, 550G 1, 640G .985, 760G 1", sx: "150G 1.03, 180L 1.03, 280O .97, 350F .97, 380O 1.08, 430L 1.08, 550G 1", ty: "150G -.1, 180L -.1, 285O -1.75, 306L -1.75, 350F 0", r: "150G 3, 180L 3, 285O -8, 306L -8, 350F 0" },
     dau: { o: "12 5", up: "than", ty: "120G -.15, 440L -.15, 560G 0", tx: "150G .3, 185L .3, 290O -.5, 355F .1, 440G 0, 510S -.9, 590S .8, 660S -.25, 740S 0" },
   }, { tron: true }),
   ve: {

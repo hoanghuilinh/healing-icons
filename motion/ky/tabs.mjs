@@ -7,7 +7,7 @@ export default {
   y: "Thẻ giữa rồi thẻ phải bị nhấn thụt xuống sau cửa sổ và bật lên lần lượt như hai phím đàn, cửa sổ lún nghiêng theo từng phím",
   spec: spec(DUR, {
     than: { o: "8 20.3333", ty: "145O .7, 230G .2, 335O 1.3, 365L 1.3, 530O -.4, 720G .15, 870G 0", r: "145O .8, 230G .3, 335O 2.6, 365L 2.6, 530O -1, 720G .3, 870G 0" },
-    ...the(DUR, "145O 1.6, 180L 1.6, 330O -1.8, 380L -1.8, 560G .4, 720G 0", "185L 0, 335O 1.6, 365L 1.6, 525O -2, 580L -2, 740G .4, 880G 0"),
+    ...the(DUR, "145O 1.1, 180L 1.1, 330O -1.8, 380L -1.8, 560G .4, 720G 0", "185L 0, 335O 1.1, 365L 1.1, 525O -2, 580L -2, 740G .4, 880G 0"),
   }, { tron: true }),
   ve: {
     ...goc,

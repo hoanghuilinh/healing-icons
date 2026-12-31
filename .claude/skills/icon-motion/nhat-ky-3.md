@@ -20,6 +20,10 @@
 - Nhóm nhiều người thụp nhổm (`crowd`): đầu hạ theo vai, đo mọi cặp đầu và vai, kể cả đầu người trước tới vai người sau; người giữa phải nhổm lên, chỉ thụp thì đứt làn sóng.
 - Thu cả hình để lấy chỗ trong khung: dùng S hoặc G kéo dài theo động tác, dùng O thì cả hình thụp trước và tranh mất nhịp lấy đà.
 - Nhờ người soát ghi ra động tác đọc được từ ảnh trước khi đọc dòng `y`: bắt được lỗi mà số đo không thấy.
+- Thẻ xoay quanh trục dọc (`membership`): góc tối đa khoảng 44 độ, mép xô chéo, viền là vỏ trừ lòng để luôn dày 2, chi tiết bên trong hẹp thêm theo tham số `hep` 0,95 để không dính viền. Chỉ co ngang đều thì người lạ đọc ra "bị bóp" (`person`).
+- Vật phồng ra (`msg-bubble-user`): lấy đà xẹp khoảng 0,65 là đủ và phải phồng vượt cỡ gốc, nếu không đọc ngược thành "hút vào".
+- Vai nghiêng: ở style nét dùng xoay và dời (xô làm nét dày mỏng 1,6 đến 2,5); ở style tô dùng xô quanh cạnh đáy cho đáy phẳng. Đặt hai tên bộ phận, cùng mốc thời gian.
+- Người nấp sau người khác (`people-3`): còn từ nửa đầu trở lên, ít hơn thì thành mẩu rời; ló ra dùng G hoặc S kéo dài, đừng để O nhảy hết trong một khung.
 
 ## Ý đã dùng
 | Icon | Động tác |
@@ -44,3 +48,8 @@
 | `house-user-2` | Người lách trái rồi lướt phải, vai hích vách làm nhà chao |
 | `id-badge` | Thẻ đu quanh kẹp treo |
 | `id-badge-2` | Thẻ bị kéo xuống, giữ, dây rút bật về |
+| `interview` | Hai người đổi lượt nói, đuôi bong bóng quét từ người này sang người kia |
+| `membership` | Thẻ xoay nghiêng rồi quay mặt lại chìa ra |
+| `msg-bubble-user` | Ngả ra lấy hơi, chúi tới, bong bóng phồng |
+| `octagon-user` | Biển lùi rồi ập tới, khựng, người bị xô ngược |
+| `people` | Ghé đầu thì thầm rồi bật thẳng |

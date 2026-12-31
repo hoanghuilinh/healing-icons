@@ -70,6 +70,9 @@
 - (8/17) Sóng cũ tan: cho trôi tiếp và mỏng dần từ mép trong, không mờ dần tại chỗ (thành vệt xám).
 - (8/17) Tóc Fill Duo khi đầu nghiêng: cắt theo vòng đầu, không để mảng tóc lòi ra ngoài.
 
+- (8/18) Đầu người sau tách khỏi đầu người trước: tách hẳn cho nhanh (10 đến 20 ms), đừng để vành mỏng dưới 0,8 kéo dài.
+- (8/18) Xu tung: mở tròn mặt ở đỉnh thì mới nhận ra là xu; vạch cạnh chỉ thoáng lúc lật. Có vật bay qua vai thì thêm `{tron:true}` để rê lại không va.
+
 ## Ý đã dùng
 | Icon | Động tác |
 |---|---|
@@ -163,3 +166,8 @@
 | `user-voice` | lấy hơi rồi chúi tới nói hai tiếng, mỗi tiếng một làn sóng |
 | `user-voice-2` | sóng hai bên bung cùng lúc, đầu rung như la to |
 | `users-2` | người trước ngã ngửa, người sau đỡ, giữ rồi đẩy dậy |
+| `users-3` | hai người so chiều cao, đổi bên cao thấp |
+| `users-5` | bé nhảy lên thơm má người lớn |
+| `users-6` | người giữa thụp trốn rồi bật lên ú oà, hai bên ngả ra |
+| `users-4` | người trái lấy đà huých sang trêu, bạn bị hất ngả ra |
+| `users-coin` | xu bật lên lật mở mặt ở đỉnh, hai người ngả nhường chỗ rồi chúi vào xem |

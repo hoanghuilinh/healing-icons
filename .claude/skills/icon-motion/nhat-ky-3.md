@@ -24,6 +24,9 @@
 - Vật phồng ra (`msg-bubble-user`): lấy đà xẹp khoảng 0,65 là đủ và phải phồng vượt cỡ gốc, nếu không đọc ngược thành "hút vào".
 - Vai nghiêng: ở style nét dùng xoay và dời (xô làm nét dày mỏng 1,6 đến 2,5); ở style tô dùng xô quanh cạnh đáy cho đáy phẳng. Đặt hai tên bộ phận, cùng mốc thời gian.
 - Người nấp sau người khác (`people-3`): còn từ nửa đầu trở lên, ít hơn thì thành mẩu rời; ló ra dùng G hoặc S kéo dài, đừng để O nhảy hết trong một khung.
+- Người quay quanh trục dọc (`person`): thân ghép từ các đoạn nét chỉ dời và xoay (không bóp ngang), tay sau văng ra, tay trước ép sát, mũi chân nhô, đầu dịch theo vai; mốc đổi hình nghỉ sang hình ghép đặt lệch khung 60 fps.
+- Bản tự do tối đa 4 đơn vị: bị vượt thì hạ cả hình hoặc thu vật rồi đo lại khe (`interview` hạ bong bóng thì đuôi gần chạm mặt).
+- Máy thiếu bộ nhớ khi ba agent cùng mở trình duyệt với lệnh 5 icon: mỗi lệnh 1 đến 2 icon.
 
 ## Ý đã dùng
 | Icon | Động tác |
@@ -53,3 +56,8 @@
 | `msg-bubble-user` | Ngả ra lấy hơi, chúi tới, bong bóng phồng |
 | `octagon-user` | Biển lùi rồi ập tới, khựng, người bị xô ngược |
 | `people` | Ghé đầu thì thầm rồi bật thẳng |
+| `people-2` | Đổi hông qua lại, người phải trễ một nhịp |
+| `people-3` | Người sau nấp vào rồi ló ra nhìn |
+| `people-roof` | Mái sập xuống che, hai người thụp đầu, mái nhấc lên |
+| `people-roof-2` | Người lớn nghiêng ôm người bé, mái ngả theo |
+| `person` | Quay người một vòng rồi nhún gối |

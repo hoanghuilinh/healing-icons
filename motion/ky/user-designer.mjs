@@ -12,7 +12,7 @@ const TRAI = [[10.6667, 6.3333], [8.156, 6.3333], [5.7814, 5.7546], [3.6667, 4.7
 const B = (dx) => { let a = 0, b = 1; for (let i = 0; i < 24; i++) { const m = (a + b) / 2; if (TAM - cat(TRAI, m)[0][3][0] < dx) a = m; else b = m; } return cat(TRAI, a)[0][3][1]; };
 const DAI = `M14.9053 5.7653C13.5547 6.136 12.1333 6.3333 10.6667 6.3333${c(TRONG)}`, VANH = `M${NGOAI[0].map((v) => v.toFixed(4)).join(" ")}${c(NGOAI)}`;
 const CHAN = TAM - NGOAI[0][0], MUI = TAM - 3.6667, soi = (d) => d.replace(/(-?[\d.]+) (-?[\d.]+)/g, (_, x, y) => `${(2 * TAM - x).toFixed(4)} ${y}`), VANHP = soi(VANH);
-const TRUOC = `M${(TAM - CHAN + 0.3).toFixed(3)} 5.9C8 8.6 13.4 8.6 ${(TAM + CHAN - 0.3).toFixed(3)} 5.9Q${TAM} 7 ${(TAM - CHAN + 0.3).toFixed(3)} 5.9Z`;
+const TRUOC = `M${(TAM - CHAN + 0.3).toFixed(3)} 5.9C8 7.75 13.4 7.75 ${(TAM + CHAN - 0.3).toFixed(3)} 5.9Q${TAM} 7 ${(TAM - CHAN + 0.3).toFixed(3)} 5.9Z`;
 /** Mũ xoay một vòng quanh trục dọc của đầu: `goc` là dãy mốc góc (0 là vành ở bên trái, 90 là vành ở trước mặt, 180 là bên phải, 270 là sau gáy). Vành luôn dày đủ nét, chỉ dài ngắn và trượt theo dải mũ. */
 export const xoayMu = (dur, goc) => {
   const G = track("r", goc, dur), g = (t) => (tai(G, t) * Math.PI) / 180;
@@ -22,20 +22,27 @@ export const xoayMu = (dur, goc) => {
   });
   return { vanh: ben(-1), vanhp: ben(1), truoc: khung(dur, `${TAM} 6`, "dau", (t) => { const s = Math.sin(g(t)); return { sy: Math.max(0.05, s), tx: -Math.cos(g(t)) * 1.1, op: s > 0.25 ? 1 : 0 }; }) };
 };
-const DUR = 960, loe = (a, to) => ({ deu: 90, s: `${a - 130}G .7, ${a}L .7, ${a + 110}O ${to}, ${a + 150}L ${to}, ${a + 310}G 1`, r: `${a - 130}G -15, ${a}L -15, ${a + 190}S 96, ${a + 320}G 90` });
+/** Nhịp xoay: vút qua bên trái, chậm lại lúc vành ngang trước mặt và sang bên phải, rồi vút qua sau gáy về chỗ. Nối các mốc bằng đường cong trơn, không khựng. */
+export const nhipXoay = (lay, qua) => {
+  const M = [[160, lay], [250, 38], [325, 84], [400, 132], [470, 182], [545, 285], [600, 350], [640, 360 + qua]], n = M.length, S = M.slice(1).map((m, i) => (m[1] - M[i][1]) / (m[0] - M[i][0]));
+  const D = M.map((_, i) => (i === 0 || i === n - 1 ? 0 : (2 * S[i - 1] * S[i]) / (S[i - 1] + S[i]))), o = [`130O ${lay}`, `160L ${lay}`];
+  for (let t = 172; t <= 640; t += 12) { const i = Math.min(n - 2, M.findLastIndex((m) => m[0] <= t)), h = M[i + 1][0] - M[i][0], u = (t - M[i][0]) / h; o.push(`${t}L ${((1 + 2 * u) * (1 - u) ** 2 * M[i][1] + u * (1 - u) ** 2 * h * D[i] + u * u * (3 - 2 * u) * M[i + 1][1] + u * u * (u - 1) * h * D[i + 1]).toFixed(2)}`); }
+  return `${o.join(", ")}, 790G 360`;
+};
+const DUR = 1000, loe = (a, to) => ({ deu: 90, s: `${a - 130}G .7, ${a}L .7, ${a + 110}O ${to}, ${a + 150}L ${to}, ${a + 310}G 1`, r: `${a - 130}G -15, ${a}L -15, ${a + 190}S 96, ${a + 320}G 90` });
 const AN = 'data-an="" opacity="0"', TRAN = 'stroke-width="2" stroke-linejoin="round" stroke="currentColor"';
 const mu = net("dau", DAI) + net("vanh", VANH) + net("vanhp", VANHP, 1, AN) + `<g data-an="" data-part="truoc" opacity="0"><path fill="currentColor" ${TRAN} d="${TRUOC}"/></g>`;
 const dom = (k) => mang("nho", NHO, k) + mang("lon", LON, k) + mang("cham", CHAM, k), lap = net("lap", LAP) + net("lap", DE);
 export default {
   y: "Vặn ngược mũ nồi rồi xoay vụt trọn một vòng quanh đầu, vành mũ quét ngang mặt, lướt qua đâu thì đốm sáng ở đó loé lên, máy tính nảy theo",
   spec: spec(DUR, {
-    dau: { o: "10.6667 12", r: "140O 4, 185L 4, 400S -5, 620G 3, 800G 0", tx: "140O -.4, 185L -.4, 400S .5, 620G 0" },
-    ...xoayMu(DUR, "140O -24, 175L -24, 590S 374, 760G 360"),
-    vai: { o: "10.6667 19.6667", ty: "175L 0, 380S .6, 650L .5, 820G 0" },
-    lap: { o: "15.6667 22.6667", ty: "330L 0, 440O .9, 480L .9, 630O -.5, 780G 0" },
-    cham: { o: "19 3", s: "250L 1, 350O 1.4, 420L 1.4, 640G 1", tx: "250L 0, 350O 2.2, 420L 2.2, 640G 0", ty: "250L 0, 350O -.9, 420L -.9, 640G 0" },
-    lon: { o: "20.6667 9.3333", ...loe(330, 1.1), tx: "60G -.16, 330L -.16, 440O -.48, 480L -.48, 640G -.2, 940L -.2, 958G 0", ty: "330L 0, 440O .2, 480L .2, 640G 0" },
-    nho: { o: "2.5 11.8333", ...loe(500, 1.15), tx: "60G .16, 500L .16, 610O .62, 650L .62, 810G .2, 940L .2, 958G 0", ty: "500L 0, 610O -.7, 650L -.7, 810G 0" },
+    dau: { o: "10.6667 12", r: "140O 4, 165L 4, 440S -5, 640G 3, 830G 0", tx: "140O -.4, 165L -.4, 440S .5, 640G 0" },
+    ...xoayMu(DUR, nhipXoay(-20, 12)),
+    vai: { o: "10.6667 19.6667", ty: "175L 0, 420S .6, 680L .5, 850G 0" },
+    lap: { o: "15.6667 22.6667", ty: "425L 0, 530O .9, 570L .9, 710O -.5, 850G 0" },
+    cham: { o: "19 3", s: "375L 1, 480O 1.4, 530L 1.4, 730G 1", tx: "375L 0, 480O 2.2, 530L 2.2, 730G 0", ty: "375L 0, 480O -.9, 530L -.9, 730G 0" },
+    lon: { o: "20.6667 9.3333", ...loe(425, 1.1), tx: "60G -.16, 425L -.16, 535O -.48, 575L -.48, 740G -.2, 980L -.2, 998G 0", ty: "425L 0, 535O .2, 575L .2, 740G 0" },
+    nho: { o: "2.5 11.8333", ...loe(590, 1.15), tx: "60G .16, 590L .16, 700O .62, 740L .62, 900G .2, 980L .2, 998G 0", ty: "590L 0, 700O -.55, 740L -.55, 900G 0" },
   }, { tron: true }),
   ve: {
     outline: net("dau", DAU) + mu + net("vai", VAI) + lap + dom(2),

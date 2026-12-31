@@ -14,16 +14,17 @@ const D = X2 - X1, DT = 12.3463;
 export const doiChan = (so, x, tre, { hong, nguoc, hep = 1, xa = 0, dau }) => {
   const [a0, a1, a2] = hong, tr = tre ? `${tre}L ` : "", M = [[120, "O", a0], [330, "S", a1], [415, "L", a1], [615, "S", a2], [690, "L", a2], [840, "S", 0]];
   const g = doc("r", (tre ? tr + "0, " : "") + M.map(([t, e, v]) => `${t + tre}${e} ${v}`).join(), DUR), mo_ = doc("tx", (tre ? tr + "0, " : "") + `${120 + tre}G 1, ${xa ? 790 : 690 + tre}L 1, ${xa ? 950 : 840 + tre}S 0`, DUR), LON = Math.max(...hong.map(Math.abs));
-  // Mũi bàn chân đang trụ đứng yên trên đất, mép kia hơi nhấc. Chân và mình cùng góc xoay, cùng bề ngang, chỉ xiên ngược nhau, nên hai góc hông luôn khớp khít.
+  // Mũi bàn chân đang trụ đứng yên trên đất, mép kia hơi nhấc. Chân và mình cùng góc xoay, cùng bề ngang, chỉ xiên ngược nhau, nên hai góc hông luôn khớp khít; bản tô có góc hông thấp hơn nên mình có bộ phận riêng (minht) xoay đúng ở góc đó.
   const f = (t) => {
     const g_ = g(t), m = mo_(t), r = g_ * 0.3, R = r * RAD, sx = 1 + (hep - 1) * m, k1 = -g_ * 0.75, k2 = g_ * (nguoc + 0.3), px = Math.sign(g_) * 1.35;
     const qua = (x, y, k) => { const X = x + y * Math.tan(k * RAD); return [X * Math.cos(R) - y * Math.sin(R), X * Math.sin(R) + y * Math.cos(R)]; };
-    const tx = px - px * Math.cos(R) + xa * m, ty = -px * Math.sin(R), [a, b] = qua(0, -7.6667, k1), [c, d] = qua(0, -8.5, k2), n = -g_ * RAD * 0.6;
-    return { tx, ty, r, sx, k1, k2, hx: tx + a, hy: ty + b + 7.6667, cx: tx + a + c + 4.5 * Math.sin(n) - (g_ / LON) * dau, cy: ty + b + d - 4.5 * Math.cos(n) + 20.6667 + (0.16 * Math.abs(g_)) / LON };
+    const tx = px - px * Math.cos(R) + xa * m, ty = -px * Math.sin(R), [a, b] = qua(0, -7.6667, k1), [a2, b2] = qua(0, -6.9025, k1), [c, d] = qua(0, -8.5, k2), n = -g_ * RAD * 0.6;
+    return { tx, ty, r, sx, k1, k2, hx: tx + a, hy: ty + b + 7.6667, fx: tx + a2, fy: ty + b2 + 6.9025, cx: tx + a + c + 4.5 * Math.sin(n) - (g_ / LON) * dau, cy: ty + b + d - 4.5 * Math.cos(n) + 20.6667 + (0.16 * Math.abs(g_)) / LON };
   };
   return {
     [`chan${so}`]: khung(DUR, `${x} 24`, undefined, (t) => { const c = f(t); return { tx: c.tx, ty: c.ty, r: c.r, k: c.k1, sx: c.sx }; }),
     [`minh${so}`]: khung(DUR, `${x} 16.3333`, undefined, (t) => { const c = f(t); return { tx: c.hx, ty: c.hy, r: c.r, k: c.k2, sx: c.sx }; }),
+    [`minht${so}`]: khung(DUR, `${x} 17.0975`, undefined, (t) => { const c = f(t); return { tx: c.fx, ty: c.fy, r: c.r, k: c.k2, sx: c.sx }; }),
     [`dau${so}`]: khung(DUR, `${x} 3.3333`, undefined, (t) => { const c = f(t); return { tx: c.cx, ty: c.cy }; }),
   };
 };
@@ -39,7 +40,7 @@ export default {
   ve: {
     outline: TRAI + net("chan2", doi(CHAN, D), 2) + net("minh2", doi(MINH, D), 2) + net("dau2", tron(X2, 3.3333, 2.3333), 2),
     "outline-duo": mo(0.3, mang("chan2", doi(CHANN, D), 2), mang("minh2", doi(MINH, D) + "Z", 2), mang("dau2", tron(X2, 3.3333, 2.3333), 2)) + TRAI + net("chan2", doi(CHAN, D)) + net("minh2", doi(MINH, D)) + net("dau2", tron(X2, 3.3333, 2.3333)),
-    fill: mang("chan1", CHANT) + mang("minh1", MINHT) + mang("dau1", tron(X1, 3, 3)) + mang("chan2", doi(CHANT, DT), 2) + mang("minh2", doi(MINHT, DT), 2) + mang("dau2", tron(18.1729, 3, 3), 2),
-    "fill-duo": mang("chan1", CHANT) + mang("minh1", MINHT) + mang("dau1", tron(X1, 3, 3)) + mo(0.4, mang("chan2", doi(CHANT, DT), 2), mang("minh2", doi(MINHT, DT), 2), mang("dau2", tron(18.1729, 3, 3), 2)),
+    fill: mang("chan1", CHANT) + mang("minht1", MINHT) + mang("dau1", tron(X1, 3, 3)) + mang("chan2", doi(CHANT, DT), 2) + mang("minht2", doi(MINHT, DT), 2) + mang("dau2", tron(18.1729, 3, 3), 2),
+    "fill-duo": mang("chan1", CHANT) + mang("minht1", MINHT) + mang("dau1", tron(X1, 3, 3)) + mo(0.4, mang("chan2", doi(CHANT, DT), 2), mang("minht2", doi(MINHT, DT), 2), mang("dau2", tron(18.1729, 3, 3), 2)),
   },
 };

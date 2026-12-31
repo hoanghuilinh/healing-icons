@@ -158,8 +158,8 @@
 | `user-long-hair-badge` | thẻ ngực tuột một đầu ghim, đu đưa, bấm tách về |
 | `user-long-hair-shirt` | nóng, phẩy cổ áo hai cái, gió hất lọn tóc |
 | `user-mandalorian` | ăng ten bật dựng, mũ quay phắt trái sang phải, khoá mục tiêu |
-| `user-short-hair-shirt` | siết cà vạt, cằm hếch |
-| `user-update` | chấm trạng thái phình như nhịp tín hiệu, người ngẩng lên |
-| `user-voice` | sóng âm phát từng cung, người chúi tới nói |
+| `user-short-hair-shirt` | nới cà vạt trái phải cho giãn rồi siết phắt lên, cằm hếch |
+| `user-update` | ngủ gật, chấm lịm đi rồi bùng to, giật mình bật dậy |
+| `user-voice` | lấy hơi rồi chúi tới nói hai tiếng, mỗi tiếng một làn sóng |
 | `user-voice-2` | sóng hai bên bung cùng lúc, đầu rung như la to |
 | `users-2` | người trước ngã ngửa, người sau đỡ, giữ rồi đẩy dậy |

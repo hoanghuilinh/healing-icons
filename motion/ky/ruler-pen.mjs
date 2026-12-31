@@ -8,19 +8,18 @@ const THUOCD = "M8.6332 2.4441C7.7221 1.5329 6.2446 1.5314 5.3333 2.4445L2.4435 
 const V1D = "M4.612 10.8023L3.1978 9.388L5.2929 7.2929C5.6834 6.9024 6.3166 6.9024 6.7071 7.2929C7.0976 7.6834 7.0976 8.3166 6.7071 8.7071L4.612 10.8023Z", V2D = "M14.612 20.8023L13.1978 19.388L15.2929 17.2929C15.6835 16.9024 16.3165 16.9024 16.7071 17.2929C17.0976 17.6835 17.0976 18.3165 16.7071 18.7071L14.612 20.8023Z";
 const DUOID = "M20.2836 9.172L21.2045 8.2511C22.7108 6.7448 22.7113 4.302 21.204 2.7965C19.6979 1.2907 17.2556 1.2901 15.7501 2.797L14.8293 3.7178Z";
 const THAND = "M14.8293 3.7178L4.3143 14.2329C3.8464 14.7008 3.5015 15.3999 3.2434 16.0515C2.9732 16.7335 2.748 17.4965 2.5691 18.1964C2.3891 18.8999 2.2508 19.5595 2.1576 20.0421C2.1109 20.284 2.0752 20.4827 2.0511 20.6219C2.039 20.6915 2.0297 20.7467 2.0235 20.7847C1.95 21.1173 2.0511 21.4676 2.2963 21.7104C2.536 21.948 2.8874 22.0505 3.2172 21.9779C3.2551 21.9716 3.3099 21.9624 3.3795 21.9503C3.5187 21.9261 3.7174 21.8905 3.9592 21.8437C4.4418 21.7505 5.1015 21.6123 5.805 21.4323C6.5048 21.2533 7.2678 21.0283 7.9499 20.758C8.6015 20.4999 9.3006 20.1551 9.7685 19.6871L20.2836 9.172Z";
-// Fill Duo: thước và nắp bút cùng nhạt nên quanh nắp chừa khe 1,3, chỉ lộ ra lúc bút tụt xuống ngang thước.
 const thuoc = (c) => khoet(den("but", BUT), net("thuoc", THUOC, c)) + net("thuoc", V1, c) + net("thuoc", V2, c);
-// Bút chỉ trượt dọc trục của nó (chéo 45 độ): đi lên là lùi lấy đà, đi xuống là kẻ. Thước quay quanh chỗ hai vật bắt chéo.
+// Bút chỉ trượt dọc trục của nó (chéo 45 độ): đi lên là lùi lấy đà, đi xuống là kẻ. Thước quay quanh chỗ hai vật bắt chéo và bị kéo xuống theo bút một chút, nên cạnh thước không leo tới nắp bút (Fill Duo hai mảng cùng nhạt, chạm là dính).
 export default {
   y: "Bút rút lên dọc thân lấy đà rồi miết một nhát dài thẳng xuống, cây thước nằm dưới bị kéo theo ngả ngược chiều, rồi bút nhấc về, thước bật lại nằm ngay",
   spec: spec(880, {
     but: { o: "12 12", tx: "30L 0, 195G 1.45, 240L 1.45, 420G -1.7, 480L -1.7, 680G .25, 810G 0", ty: "30L 0, 195G -1.45, 240L -1.45, 420G 1.7, 480L 1.7, 680G -.25, 810G 0" },
-    thuoc: { o: "12 12", r: "40L 0, 200G -6, 265L -6, 450G 17, 500L 17, 710G -2.5, 840G 0" },
+    thuoc: { o: "12 12", r: "40L 0, 200G -6, 265L -6, 450G 14, 500L 14, 710G -2.5, 840G 0", tx: "240L 0, 420G -.25, 480L -.25, 680G 0", ty: "240L 0, 420G .25, 480L .25, 680G 0" },
   }),
   ve: {
     outline: thuoc(2) + net("but", BUT) + net("but", NAP),
     "outline-duo": thuoc(1) + mang("but", NEN, 2, 'opacity=".3"') + net("but", BUT) + net("but", NAP),
     fill: thuoc(2) + mang("but", BUTT),
-    "fill-duo": khoet(den("but", DUOID, 'stroke="#000" stroke-width="2.6" stroke-linejoin="round"') + den("but", THAND), mang("thuoc", THUOCD, 2, 'opacity=".4"')) + mang("thuoc", V1D) + mang("thuoc", V2D) + mang("but", DUOID, 2, 'opacity=".4"') + mang("but", THAND),
+    "fill-duo": khoet(den("but", DUOID) + den("but", THAND), mang("thuoc", THUOCD, 2, 'opacity=".4"')) + mang("thuoc", V1D) + mang("thuoc", V2D) + mang("but", DUOID, 2, 'opacity=".4"') + mang("but", THAND),
   },
 };

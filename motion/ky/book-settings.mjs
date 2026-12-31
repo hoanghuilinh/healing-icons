@@ -16,19 +16,19 @@ export const moSach = (dur, { he, ngan, lun, duoi, khep }) => {
   const goc = ghi((t) => (g(t) * 180) / Math.PI, dur);
   return { bia: { o: "3.6667 17", r: goc, k: goc, sx: ghi((t) => S(t) / Math.cos(g(t)), dur), sy: ghi((t) => V(t) * Math.cos(g(t)), dur) }, sau: { o: "3.6667 19.3333", r: duoi }, goc: { o: "12 12", up: "bia", op: khep } };
 };
-const DUR = 920;
+const DUR = 980, R = "105O -14, 120L -14, 245S 50, 277O 45, 305L 45, 430S 95, 462O 90, 490L 90, 615S 140, 647O 135, 735L 135, 785O 140, 890G 135";
 export default {
   y: "Bánh răng trên bìa vặn ngược làm cuốn sách bị ép lại, rồi quay từng nấc một như núm khoá, mỗi nấc nhả bìa sách hé rộng thêm một chút, hết nấc thứ ba thì bìa sập xuống, cuốn sách bẹp nhẹ rồi nằm yên",
   spec: spec(DUR, {
-    root: { o: "12 22.6667", sy: "645L 1, 700O .955, 790G 1.008, 880G 1", sx: "645L 1, 700O 1.015, 790G 1" },
+    root: { o: "12 22.6667", sy: "735L 1, 787O .955, 870G 1.008, 945G 1", sx: "735L 1, 787O 1.015, 870G 1" },
     ...moSach(DUR, {
-      he: "130L 0, 225O 1.1, 295L 1.1, 380O 2.1, 445L 2.1, 535O 2.95, 570L 2.95, 645F 0",
-      ngan: "130L 1, 225O .98, 295L .98, 380O .96, 445L .96, 535O .93, 570L .93, 645F 1",
-      lun: "120O .95, 225O .92, 295L .92, 380O .895, 445L .895, 535O .875, 570L .875, 645F 1",
-      duoi: "130L 0, 225O 1.5, 295L 1.5, 380O 2.8, 445L 2.8, 535O 3.8, 570L 3.8, 645F 0", khep: "0L 1, 135L 1, 136L 0, 640L 0, 641L 1",
+      he: "120L 0, 240O 1.1, 305L 1.1, 425O 2.1, 490L 2.1, 610O 2.95, 660L 2.95, 735F 0",
+      ngan: "120L 1, 240O .98, 305L .98, 425O .96, 490L .96, 610O .93, 660L .93, 735F 1",
+      lun: "110O .95, 240O .92, 305L .92, 425O .895, 490L .895, 610O .875, 660L .875, 735F 1",
+      duoi: "120L 0, 240O 1.5, 305L 1.5, 425O 2.8, 490L 2.8, 610O 3.8, 660L 3.8, 735F 0", khep: "0L 1, 124L 1, 125L 0, 735L 0, 736L 1",
     }),
-    rang: { o: "12 9.6667", up: "bia", deu: 45, r: "115O -14, 130L -14, 232S 50, 268O 45, 295L 45, 385S 95, 420O 90, 445L 90, 535S 140, 570O 135, 645L 135, 700O 140, 820G 135" },
-    rangD: { o: "12 9.3333", up: "bia", deu: 45, r: "115O -14, 130L -14, 232S 50, 268O 45, 295L 45, 385S 95, 420O 90, 445L 90, 535S 140, 570O 135, 645L 135, 700O 140, 820G 135" },
+    rang: { o: "12 9.6667", up: "bia", deu: 45, r: R },
+    rangD: { o: "12 9.3333", up: "bia", deu: 45, r: R },
   }, { tron: true }),
   ve: {
     outline: net("sau", SAU) + net("bia", BIA) + net("rang", RANG, 2) + net("rang", VANH, 2),

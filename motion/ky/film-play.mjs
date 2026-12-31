@@ -13,7 +13,7 @@ const KHED = [-0.3333, 5.3333, 11, 16.6667, 22.3333, 28, 33.6667].map((x) => den
 export default {
   y: "Cuộn phim lùi lại một chút rồi hai hàng lỗ chạy ngang đúng hai ô và khựng lại, khung giật theo, nút phát được trớn lao tới",
   spec: spec(860, {
-    khung: { o, tx: "195L 0, 385S -1.2, 435G -1.2, 590G .2667, 720G 0" },
+    khung: { o, tx: "195L 0, 385S -.85, 435G -.85, 590G .2667, 720G 0" },
     // deu: hàng lỗ dừng ở bước lặp kế tiếp, hình trùng khít, chỉ răng cưa mép khác đi.
     phim: { o, deu: 360, up: "khung", tx: chay(3.75) },
     // Fill Duo: khe chui vào sau hai cạnh khung (rộng 1,5 như nét viền), nên góc bo luôn nguyên vẹn.

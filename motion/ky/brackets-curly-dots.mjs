@@ -27,11 +27,11 @@ export default {
   y: "Hai ngoặc nhọn nén xuống như lò xo đứng trên chân, mũi nhọn thụt theo, rồi bật giãn cao hơn cũ, hất cả hàng ba chấm văng lên, chấm giữa bay cao nhất và rơi sau cùng, chấm rơi xuống thì lò xo nhún thêm một nhịp nhẹ rồi yên",
   spec: spec(DUR, {
     ...loXo(DUR, {
-      vai: "135S 3.6, 165L 3.6, 300O -2, 350L -2, 510G .1, 590O 1, 710G -.25, 810G 0",
-      mui: "135S 1.8, 165L 1.8, 300O -1, 350L -1, 510G .05, 590O .5, 710G -.12, 810G 0",
+      vai: "135S 2.4, 165L 2.4, 300O -2, 350L -2, 510G .1, 590O 1, 710G -.25, 810G 0",
+      mui: "135S 1.2, 165L 1.2, 300O -1, 350L -1, 510G .05, 590O .5, 710G -.12, 810G 0",
       chan: "10L 0",
     }),
-    c1: tung(0, { T: 175, D: 320, C: 480, h: 5.6 }), c2: tung(1, { T: 180, D: 345, C: 535, h: 7.4 }), c3: tung(2, { T: 175, D: 320, C: 480, h: 5.6 }),
+    c1: tung(0, { T: 175, D: 320, C: 480, h: 5.6 }), c2: tung(1, { T: 170, D: 335, C: 535, h: 7.4 }), c3: tung(2, { T: 175, D: 320, C: 480, h: 5.6 }),
   }, { tron: true }),
   ve: veNgoac(ngoac),
 };

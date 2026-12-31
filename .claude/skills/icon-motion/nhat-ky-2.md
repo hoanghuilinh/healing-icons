@@ -117,3 +117,6 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Bản tô: đừng để lỗ đi theo dấu và lỗ giữ chỗ cũ chồng nhau (gai, mép răng sò, mảng trống khi dấu đi xa). Vẽ mảng đủ rồi để một lỗ của dấu tự cắt, hoặc kéo dài lỗ dưới dấu (`design-file-download`, `database-search`, `database-pen`).
 - Kính lúp: cán lệch dáng nghỉ không quá 15 độ, đứng thẳng là đọc ra ghim bản đồ (`database-search`).
 - Mắt xích lúc dồn: khe hai nửa từ 0,8 trở lên, đo từ 60 ms đầu; hẹp hơn thì một màu thành cục ở 24 px (`window-link`).
+- Hai chấm trên một gạch trong vật bẹp đọc thành mặt người: đừng nháy chấm lúc bẹp, dời sang lúc bật lên và để gạch ngắn (`window-minus`).
+- Cửa sổ nở, co: dời góc trong nét vẽ thay vì scale cả khung, nét giữ đúng 2,0 (`veCua`).
+- Dải đánh dấu trong bìa đang hé: giảm xiên của dải để khe tới mép bìa từ 0,8 trở lên (`notebook-bookmark`).

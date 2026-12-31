@@ -20,7 +20,8 @@ function o(x, b, ten) {
   const h = document.createElement("h3"); h.className = "text-sm font-medium"; h.textContent = ten; d.append(h);
   if (!x[b]) { const p = document.createElement("p"); p.className = "text-sm text-muted-foreground"; p.textContent = "Chưa làm bản này."; d.append(p); return d; }
   const nut = document.createElement("button"); nut.type = "button"; nut.className = `san ${b}`; nut.setAttribute("aria-label", `Chạy ${x.n}, ${ten.toLowerCase()}`);
-  nut.innerHTML = `<span class="khung"></span>` + ["to", "nho"].map((c) => `<svg viewBox="0 0 24 24" fill="none" class="${c}" data-b="${b}" aria-hidden="true"></svg>`).join("");
+  const svg = (c) => `<svg viewBox="0 0 24 24" fill="none" class="${c}" data-b="${b}" aria-hidden="true"></svg>`;
+  nut.innerHTML = `<span class="khung"></span>${b === "td" ? `<span class="khung ngoai"></span>` : ""}${svg("to")}${svg("nho")}<span class="that" aria-hidden="true"><span>${svg("")}</span><span>${svg("")}Xem thêm</span></span>`;
   $$("svg", nut).forEach((s) => { s._x = x; veSvg(s, x); });
   nut.addEventListener("pointerenter", (e) => e.pointerType === "mouse" && $$("svg", nut).forEach(chay));
   nut.addEventListener("click", () => $$("svg", nut).forEach(chay));
@@ -68,6 +69,8 @@ const xem = new IntersectionObserver((ds) => ds.forEach((d) => { d.target._thay 
 $("#dot").addEventListener("change", () => { nho.ghi("dot", $("#dot").value); $("#tim").value = ""; hien(); });
 let henTim; $("#tim").addEventListener("input", () => { clearTimeout(henTim); henTim = setTimeout(hien, 200); });
 $$("input[name=loc],input[name=st]").forEach((r) => r.addEventListener("change", hien));
+$("#that").checked = nho.doc("that") === "1"; const doiThat = () => { document.body.classList.toggle("xem-that", $("#that").checked); nho.ghi("that", $("#that").checked ? "1" : ""); };
+$("#that").addEventListener("change", () => { doiThat(); $("#het").click(); }); doiThat();
 $("#het").addEventListener("click", () => $$(".the").filter((a) => a._thay).forEach((a) => $$("svg[data-b]", a).forEach(chay)));
 hien();
 

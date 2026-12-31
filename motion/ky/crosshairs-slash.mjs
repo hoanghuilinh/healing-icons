@@ -20,8 +20,8 @@ export const chemNgam = (dur, { a, b, khoa, co, ra, xoay, giat = 0.45, goc = 17.
 };
 /** Vòng ngắm bán kính r: nửa trên liền, nửa dưới lúc chạy là hai cung từ giữa ra hai đầu ("yen" là nửa dưới lúc nghỉ). */
 export const vong = (r, c = 1, goc = 17.5) => net("tren", cung(r, 135, 315), c) + net("yen", cung(r, -goc, 90 + goc), c) + net("kp", cung(r, 45, -45), c, AN) + net("kt", cung(r, 45, 135), c, AN);
-/** Khoét khe hở 2 dưới vạch, dài ngắn cùng vạch. */
-export const KHE = dai("khe", -1.5, 3);
+/** Khoét khe hở 2 dưới vạch, dài ngắn cùng vạch. Lấn hẳn qua mép nửa dưới (-,8) để ở cỡ nhỏ không sót sợi mờ theo mép. */
+export const KHE = dai("khe", -4, 3);
 export { VACH };
 
 // ---- crosshairs-slash ----

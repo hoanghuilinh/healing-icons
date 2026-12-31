@@ -66,10 +66,16 @@ export const quayDat = (dur, { q, tx = "0L 0", ty = "0L 0", vung, khe = 4, vanh,
   const vien = [["vt", cat("vt", V(225, 360 + vanh[0]), than)], ["vd", cat("vd", V(225, vanh[1]), than)]];
   // Bờ bắc vẽ từ cả hai đầu: dấu chen vào giữa thì hai phía vẫn còn.
   const bac = diem(BO_BAC), BO = [["ta", diem(BO_TAY)], ["do", diem(BO_DONG)], ["ba", bac], ["bn", [...bac].reverse()]];
+  // Bản sao nào nằm hẳn ngoài quả đất thì ẩn: nó chờ cách icon tới 24 đơn vị, ngoài cả vùng mặt nạ, trình duyệt để lọt một vệt mảnh sang icon bên cạnh.
+  const hien = (k) => {
+    const co = (t) => t > 0 && t < dur - 2 && BO.some(([, D]) => D.some(([x, y]) => Math.hypot(x - 12 + tai(Q, t) + VONG * k, y - 12) < 13)), m = ["0L 0"];
+    for (let t = 1, a = false; t < dur; t++) { const b = co(t); if (b !== a) m.push(...(t > 1 ? [`${t - 1}L ${a ? 1 : 0}`] : []), `${t}L ${b ? 1 : 0}`); a = b; }
+    return m.join(", ");
+  };
   for (const k of lap) {
-    const i = k + 1, doi = (t) => [tai(Q, t) + tai(X, t) + VONG * k, tai(Y, t)];
-    ve.push(...BO.map(([p, D]) => [p + i, cat(p + i, D, doi)]));
-    bp["dat" + i] = { ...khung(dur, "12 12", undefined, (t) => { const [a, b] = doi(t); return { tx: a, ty: b }; }, [...moc, ...them]), op }; delete bp["dat" + i].up;
+    const i = k + 1, doi = (t) => [tai(Q, t) + tai(X, t) + VONG * k, tai(Y, t)], opLap = hien(k);
+    ve.push(...BO.map(([p, D]) => { const x = [p + i, cat(p + i, D, doi)]; bp[p + i].op = opLap; return x; }));
+    bp["dat" + i] = { ...khung(dur, "12 12", undefined, (t) => { const [a, b] = doi(t); return { tx: a, ty: b }; }, [...moc, ...them]), op: opLap }; delete bp["dat" + i].up;
   }
   return { bp, vien, bo: ve, dat: lap.map((k) => "dat" + (k + 1)), nam };
 };

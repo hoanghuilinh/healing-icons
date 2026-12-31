@@ -32,7 +32,7 @@ Lấy đà mạnh hơn động tác chính; động tác chính xong sau 60 đ�
 - Nhóm đầu tiên của B và C: xong thì push, nhắn phiên A, chờ A xem rồi mới coi cách làm là đạt; trong lúc chờ thì viết ý và làm nháp nhóm kế tiếp.
 - Xong mỗi đợt: push, nhắn phiên A một tin ngắn (nhóm đã xong, icon còn yếu, chỗ lệch luật, mục chưa kiểm), rồi sang đợt kế tiếp của mình. Báo Linh là việc của A.
 - Hàm dùng chung: chỉ phiên có icon chứa hàm được sửa. Cần đổi hàm hay công cụ của phiên khác thì nhắn A.
-- Hết hạn mức: không dùng phần tính thêm tiền. Khi tạo phiên, đặt một lịch nhắc cho chính phiên mình (mỗi 3 giờ) để tự làm tiếp sau khi hạn mức đặt lại; được nhắc mà việc vẫn đang chạy thì bỏ qua. Xong hết phần được giao thì tắt lịch.
+- Hết hạn mức: không dùng phần tính thêm tiền. Mỗi phiên có một lịch nhắc mỗi giờ (phiên A đã đặt cho cả ba, Linh duyệt 31/12/2026: phút 19, 31, 43) để tự làm tiếp sau khi hạn mức đặt lại; được nhắc mà việc vẫn đang chạy thì bỏ qua. Xong hết phần được giao thì tắt lịch.
 
 ## Giới hạn
 - Chỉ sửa `motion/ky/<icon được giao>.mjs`, `motion/ky-td/<icon được giao>.mjs` và file ghi riêng của phiên. Không sửa `icons/`, bộ máy, công cụ, web, gói npm. Thấy cần thì báo phiên 1.

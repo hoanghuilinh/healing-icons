@@ -1,6 +1,6 @@
 import { spec } from "./_td.mjs";
 import goc, { vong2 } from "../ky/route-alert.mjs";
-const DUR = 980, T = 310;
+const DUR = 880, T = 310;
 export default {
   y: "Dấu than thu mình nhấc lên rồi nện thật mạnh xuống lòng vòng tròn, cả vòng lún sâu kéo hai đoạn đường hai bên võng gập theo như dây căng, đường bật vòng nảy vọt ngược lên rồi rung nhỏ dần và căng thẳng lại",
   spec: spec(DUR, {

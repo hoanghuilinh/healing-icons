@@ -10,9 +10,9 @@ export const DUR = 940;
 /** Quai và đệm tai đều đi theo sọ ("so"); đệm chỉ phồng lép quanh giữa nó, đầu dưới của quai dài ngắn theo mép trên đệm nên không chọc vào lòng đệm. */
 export const nghe = ({ dau, dem }) => { const P = track("s", dem.s, DUR); return spec(DUR, { ...gatVuon(DUR, dau), quai: khung(DUR, "11.6667 2.5277", "so", (t) => ({ sy: (7.4723 - 3 * lay(P, t) - 1.5 * Math.abs(1 - lay(P, t))) / 4.4723 })), quaid: { o: "11.6667 7", up: "so" }, dem: { o: "11.6667 10", up: "so", ...dem } }, { tron: true }); };
 export default {
-  y: "Nghe nhạc phiêu theo điệu: đầu ngửa lấy đà rồi gật thật mạnh, ngửa lên, gật nhịp thứ hai nhẹ hơn, đệm tai phồng lên đúng lúc từng nhịp dội xuống",
+  y: "Nghe nhạc phiêu theo điệu: đầu rụt ra sau rồi đẩy cằm chúi tới, rụt lại, đẩy tới nhịp thứ hai nhẹ hơn, đệm tai phồng lên đúng lúc từng nhịp dội xuống",
   spec: nghe({
-    dau: { r: "130O -5, 290G 11, 330L 11, 460G -4, 600G 8, 630L 8, 790G -1, 890G 0", tx: "130O -.5, 290G .05, 330L .05, 460G -.4, 600G .2, 630L .2, 790G 0", ty: "130O -.4, 290G .5, 330L .5, 460G -.4, 600G .4, 630L .4, 790G 0" },
+    dau: { r: "130O -5, 290G 11, 330L 11, 460G -4, 600G 8, 630L 8, 790G -1, 890G 0", tx: "130O -1.2, 290G .05, 330L .05, 460G -1.3, 600G .2, 630L .2, 790G 0", ty: "130O -.4, 290G .5, 330L .5, 460G -.4, 600G .4, 630L .4, 790G 0" },
     dem: { s: "130O .86, 220G .86, 310O 1.2, 460G .88, 530G .88, 620O 1.17, 790G .98, 890G 1" },
   }),
   // Bản Outline gốc vẽ tai nghe dưới nét sọ.

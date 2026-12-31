@@ -27,7 +27,7 @@ export const phat = ({ pha, cham, dau1, dau2 }, ngoai = 8.5, bay = 1) => {
   return spec(DUR, { ...bp, song: { o, op: O }, yen: { o, op: Y }, cham: { o, ...cham }, dau1: { o: "2.3333 21.6667", ...dau1 }, dau2: { o: "21.6667 21.6667", ...dau2 } }, { tron: true });
 };
 const den0 = `<path fill="#000" d="M-60-60H84V84H-60Z"/>`, quat = `<path fill="#000" fill-rule="evenodd" d="${QUAT}"/>`;
-const song = (c) => net("yen", S1, c) + net("yen", S2, c) + khoet(den0 + VONG.map((j) => trang(`vo${j + 1}`, DIA) + den(`lo${j + 1}`, DIA)).join("") + quat + VONG.map((j) => trang(`a${j + 1}`, CHAM) + trang(`b${j + 1}`, CHAM)).join(""), mang("song", "M0 0H24V12H0Z", c, AN), "s") + mang("cham", CHAM, c);
+const song = (c) => net("yen", S1, c) + net("yen", S2, c) + khoet(den0 + VONG.map((j) => trang(`vo${j + 1}`, DIA) + den(`lo${j + 1}`, DIA)).join("") + quat + VONG.map((j) => trang(`a${j + 1}`, CHAM) + trang(`b${j + 1}`, CHAM)).join(""), mang("song", "M-12 -12H36V12H-12Z", c, AN), "s") + mang("cham", CHAM, c);
 const E1 = tron(3.3333, 12.3333, 1), E2 = tron(20.6667, 12.3333, 1);
 const dau = () => net("dau1", MAT1) + mang("dau1", E1) + net("dau2", MAT2) + mang("dau2", E2);
 export default {

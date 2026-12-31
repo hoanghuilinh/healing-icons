@@ -8,8 +8,8 @@ const DUR = 920;
 export default {
   y: "Kẹp nhấc khỏi góc thư, há ra, nắp thư phồng lên vì được thả, rồi kẹp thọc xuống ngoạm lấy góc, vòng thép siết lại, nắp sập kín và cả lá thư trĩu góc xuống rồi bật về",
   spec: spec(DUR, kepThu(DUR, {
-    kep: { o: "19.6667 23", tx: "15L -.1, 210S -1.7, 260L -1.7, 385F -.4, 500O -1.1, 660G -.16, 917L -.16, 919L 0", ty: "15L -.1, 210S -1.75, 260L -1.75, 385F -.16, 917L -.16, 919L 0", r: "210S -20, 260L -20, 385F 1, 500O 5, 660G -1.5, 800G 0", sy: "40L 1, 210S 1.06, 330L 1.06, 450O .88, 600G 1.02, 720G 1" },
-    than: { o: "4 5.3333", r: "385L 0, 500O 4.5, 670G -1.2, 810G 0" },
+    kep: { o: "19.6667 23", tx: "15L -.1, 210S -.8, 260L -.8, 385F -.4, 500O -1.1, 660G -.16, 917L -.16, 919L 0", ty: "15L -.1, 210S -.9, 260L -.9, 385F -.16, 917L -.16, 919L 0", r: "210S -13, 260L -13, 385F 1, 500O 5, 660G -1.5, 800G 0", sy: "40L 1, 210S 1.06, 330L 1.06, 450O .88, 600G 1.02, 720G 1" },
+    than: { o: "4 5.3333", ty: "30L 0, 220S -1.3, 270L -1.3, 395F 0", r: "30L 0, 220S -2.5, 270L -2.5, 395F 0, 500O 4.5, 670G -1.2, 810G 0" },
     nap: "40L 0, 230O -1.8, 300L -1.8, 410F .5, 560G -.2, 680G 0",
   }), { tron: true }),
   ve: vePhongBi({ y: 12, x: 12.3333, ho: `<path data-part="kep" fill="none" stroke="#000" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" d="${KEP}"/>` + den("che", "M30 14.1H22.7L22.1 14.25L20.4 12.45V40H30Z"), dau: (c) => net("kep", KEP, c) }),

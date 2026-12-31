@@ -12,16 +12,16 @@ export const theoXien = (dur, p) => {
   return (t) => { const g = (v("r", t, 0) * Math.PI) / 180, c = Math.cos(g), n = Math.sin(g), x = Math.tan((v("k", t, 0) * Math.PI) / 180), s = v("s", t, 1), a = v("sx", t, 1) * s, b = v("sy", t, 1) * s, X = ox + v("tx", t, 0), Y = oy + v("ty", t, 0); return ([px, py]) => { const w = (py - oy) * b, u = (px - ox) * a + x * w; return [X + u * c - w * n, Y + u * n + w * c]; }; };
 };
 /** Các bộ phận của phong bì. than: chuyển động cả thư; nap: dãy mốc độ hé của nắp (âm là hé lên, đơn vị); vat(t): đường gấp khúc của dấu lúc t (toạ độ khung), day: nửa bề dày nét của dấu;
- * che: ở Fill Duo, góc phải dưới lộ ra dần từ trên xuống theo cạnh phải (nhân mấy lần), để không có mảnh vụn tách rời bên kia dấu; trong ho thêm một mảng den("che", ...) sát mép khoảng hở lúc nghỉ.
+ * che: ở Fill Duo, góc phải dưới lộ ra dần từ trên xuống theo cạnh phải (nhân mấy lần), để không có mảnh vụn tách rời bên kia dấu; trong ho thêm một mảng den("che", ...) sát mép khoảng hở lúc nghỉ. che cũng nhận hàm (l, m) => ({ tx, ty }): dấu dời sang phải l, xuống dưới m so với thư.
  * y, x: chỗ dứt của cạnh phải và cạnh đáy lúc nghỉ; khe: mép tới mép giữa lượt; hep: [cạnh phải, cạnh đáy] mọc thêm tối đa mấy đơn vị; dy: cả phong bì vẽ cao hay thấp hơn mấy đơn vị (envelope-phone là -.6667). */
 export const phongBiNe = (dur, { than, nap, vat, day = 1, y, x, khe = 1.4, hep = [5, 9], dy = 0, v = 1.7, che = 0 }) => {
   const M = theoXien(dur, than), op = yenDong(dur), he = (f) => nap.split(",").map((m) => { const [a, b] = m.trim().split(" "); return `${a} ${+f(+b).toFixed(4)}`; }).join(", ");
   const canh = (d, dau, xa) => { const { kenh } = netNe(dur, { d, dau, M, vat, day, khe, xa: () => xa, v }); return { ...khung(dur, than.o, "than", (t) => ({ d: kenh(t) })), op: op.dong }; };
   const K = che && netNe(dur, { d: `M21.6667 ${7 + dy}V${18.5 + dy}`, dau: [21.6667, y], M, vat, day, khe, xa: () => hep[0], v }).ngon, nguoc = (t) => { const [a, b] = K(t), [e, f] = M(t)([21.6667, 7 + dy]), [g, h] = M(t)([21.6667, 8 + dy]); return 7 + dy + Math.hypot(a - e, b - f) / Math.hypot(g - e, h - f); };
   // Dấu lệch sang phải bao nhiêu so với thư: mảng che đi theo để không khoét vào chỗ dấu vừa rời.
-  const giua = (t) => { const Q = vat(t); return Q.reduce((s, p) => s + p[0], 0) / Q.length; }, lech = (t) => giua(t) - giua(0) - M(t)([18, 18])[0] + 18;
+  const giua = (t, k) => { const Q = vat(t); return Q.reduce((s, p) => s + p[k], 0) / Q.length; }, lech = (t, k = 0) => giua(t, k) - giua(0, k) - M(t)([18, 18])[k] + 18;
   return {
-    ...(che ? { che: khung(dur, "22 12", "than", (t) => ({ tx: Math.max(0, lech(t)), ty: che * (nguoc(t) - y) })) } : {}),
+    ...(che ? { che: khung(dur, "22 12", "than", (t) => (typeof che === "function" ? che(lech(t), lech(t, 1)) : { tx: Math.max(0, lech(t)), ty: che * (nguoc(t) - y) })) } : {}),
     than, yen: { o: than.o, up: "than", op: op.yen }, tren: canh(vienTren(dy), [21.6667, y], hep[0]), duoi: canh(vienDuoi(dy), [x, 19.6667 + dy], hep[1]),
     nap: { o: `12 ${7.6667 + dy}`, up: "than", ty: he((h) => h), sx: he((h) => 1 - Math.abs(h) * 0.0115) },
     napd: { o: `12 ${6.2667 + dy}`, up: "than", sy: he((h) => 1 + h * 0.1675) },
@@ -53,9 +53,9 @@ export const tenGian = (dur, mui, chot) => {
   };
 };
 const ten = (c) => net("mui", DAU, c) + net("cany", CANY, c) + net("can", CAN, c, AN);
-const HO = [["mui", DAU, ""], ["cany", CANY, ""], ["can", CAN, AN]].map(([p, d, a]) => `<path data-part="${p}" fill="none" stroke="#000" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" d="${d}" ${a}/>`).join("") + den("che", "M30 13.85H22.7L21.75 12.95L19.7 12.1V40H30Z");
+const HO = [["mui", DAU, ""], ["cany", CANY, ""], ["can", CAN, AN]].map(([p, d, a]) => `<path data-part="${p}" fill="none" stroke="#000" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" d="${d}" ${a}/>`).join("") + den("che", "M30 12.85H23.7A1 1 0 0 1 22.7 13.85H18V40H30Z");
 /** Mũi tên kéo thư: mui, chot như tenGian; than, nap như phongBiNe. */
-export const keoThu = (dur, { mui, chot, than, nap, hep }) => { const { parts, vat } = tenGian(dur, mui, chot); return { ...phongBiNe(dur, { than, nap, vat, y: 11.5533, x: 12.5696, hep, che: 1 }), ...parts }; };
+export const keoThu = (dur, { mui, chot, than, nap, hep }) => { const { parts, vat } = tenGian(dur, mui, chot); return { ...phongBiNe(dur, { than, nap, vat, y: 11.5533, x: 12.5696, hep, che: (l) => { const u = Math.min(1, Math.max(0, -l / 2.5)); return { tx: l > 0 ? l : -u, ty: l > 0 ? 6 * l : 2.15 * u }; } }), ...parts }; };
 const DUR = 900;
 export default {
   y: "Mũi tên rụt vào gầm thư lấy đà, dồn thư ngả lui, rồi vọt ra căng dài như dây thun, giật cả lá thư chồm theo, tới nơi thì phanh gấp, thư chúi đầu tới trước và nắp bật hé rồi sập lại",

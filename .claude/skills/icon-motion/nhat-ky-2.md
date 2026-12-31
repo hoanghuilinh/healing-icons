@@ -137,3 +137,6 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Giấy cắm trong khay mà nghiêng quá 8 độ thì chân giấy thò khỏi mép khay: dời ngang bù và thu ngang nhẹ (`archive-content-2`).
 - Bản tô: hai khe trắng (quanh kẹp và quanh mũi tên) đừng để chạm nhau, phần giữa thành mảnh rời. Bỏ hẳn khe quanh kẹp, chỉ để lòng kẹp lắc là đủ đọc (`clipboard-arrow-in`).
 - Dòng chữ rút lấy đà: rút êm và tối đa khoảng 0,65; rút 0,85 trong 50 ms đọc ra là bị xoá (`clipboard-content`).
+- Vách khay xoè quá 13 độ đọc ra cái xô; 9 đến 13 là đủ thấy nhường đường (`archive-export`).
+- Mũi tên tròn quay: cung chỉ ngắn lúc lấy đà, dài lại ngay khi bắt đầu quay, không thì đọc ra mũi tên cong (`archive-sync`).
+- Khe trắng ở bản tô khi hai mảng đen rời nhau: mở và tắt gọn trong một khung hình, chừa góc còn dính, tránh sợi tóc chớp (`box-archive`).

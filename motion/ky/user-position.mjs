@@ -1,4 +1,4 @@
-import { spec, net, mang, AN } from "./_dung.mjs";
+import { spec, net, mang, khoet, den, AN } from "./_dung.mjs";
 import { khung } from "./file.mjs";
 import { doc } from "../ky-td/_td.mjs";
 const R = Math.PI / 180, RX = 9.6667, RY = 2.6667, n4 = (v) => +v.toFixed(4);
@@ -8,40 +8,36 @@ const VONG = "M17.4507 17.7973C19.996 18.2773 21.6667 19.0853 21.6667 20 21.6667
 const DAUT = "M12.0017 5.3333C13.4737 5.3333 14.6684 4.1387 14.6684 2.6667 14.6684 1.1947 13.4737 0 12.0017 0 10.5297 0 9.335 1.1947 9.335 2.6667 9.335 4.1387 10.5297 5.3333 12.0017 5.3333Z", THANT = "M8.712 14.7665 8.9294 18.4705C9.0027 19.7012 10.0254 20.6665 11.2587 20.6665H12.744C13.9787 20.6665 15.0013 19.7012 15.0747 18.4705L15.292 14.7679C16.048 14.5519 16.8861 14.4213 17.2853 13.6532 17.496 13.2466 17.5293 12.7652 17.376 12.3346L16.24 9.1159C15.7213 7.6519 14.3333 6.6706 12.7867 6.6706H11.2174C9.6667 6.6706 8.2787 7.6546 7.7627 9.1172L6.6267 12.3346C6.4747 12.7666 6.5067 13.2479 6.7174 13.6545 7.114 14.4251 7.9559 14.5529 8.712 14.7665Z";
 const DAUD = "M12 4.6673C13.288 4.6673 14.3333 3.622 14.3333 2.334 14.3333 1.046 13.288.0007 12 .0007 10.712.0007 9.6667 1.046 9.6667 2.334 9.6667 3.622 10.712 4.6673 12 4.6673Z", THAND = "M8.712 14.1 8.9294 17.804C9.0027 19.0347 10.0254 20 11.2587 20H12.744C13.9787 20 15.0013 19.0347 15.0747 17.804L15.292 14.1013C16.048 13.8853 16.8861 13.7547 17.2853 12.9867 17.496 12.58 17.5293 12.0987 17.376 11.668L16.24 8.4493C15.7213 6.9853 14.3333 6.004 12.7867 6.004H11.2174C9.6667 6.004 8.2787 6.988 7.7627 8.4507L6.6267 11.668C6.4747 12.1 6.5067 12.5813 6.7174 12.988 7.114 13.7585 7.9559 13.8864 8.712 14.1Z";
 const DIA = "M4.8987 16.4839C6.7569 15.9712 9.2673 15.6667 12 15.6667 14.7327 15.6667 17.2431 15.9712 19.1013 16.4839 20.0233 16.7383 20.842 17.0592 21.4533 17.4581 22.0227 17.8296 22.6667 18.4417 22.6667 19.334 22.6667 20.2264 22.0227 20.8384 21.4533 21.2099 20.8419 21.6087 20.0232 21.9295 19.1012 22.1839 17.2429 22.6964 14.7327 23.0007 12 23.0007 9.2673 23.0007 6.757 22.6964 4.8988 22.1839 3.9767 21.9295 3.1581 21.6087 2.5467 21.2099 1.9774 20.8384 1.3333 20.2264 1.3333 19.334 1.3333 18.4417 1.9773 17.8296 2.5466 17.4581 3.158 17.0592 3.9766 16.7383 4.8987 16.4839Z";
-// Vòng lúc động: hai nhánh từ giữa mép trước vòng ra sau lưng người, mỗi nhánh thò thụt đầu nét theo chân nên khe tới chân không đổi. Cung chẻ nhỏ 6 độ.
-const BUOC = 6, DEN = 330, diem = (a, h) => [12 - h * RX * Math.sin(a * R), 20 + RY * Math.cos(a * R)];
-const nhanh = (h) => { let d = `M12 ${n4(20 + RY)}`; for (let a = BUOC; a <= DEN; a += BUOC) { const [x, y] = diem(a, h); d += `A${RX} ${RY} 0 0 ${h > 0 ? 1 : 0} ${n4(x)} ${n4(y)}`; } return d; };
-const DAI = [0]; for (let a = 1; a <= DEN; a++) { const p = diem(a, 1), q = diem(a - 1, 1); DAI.push(DAI[a - 1] + Math.hypot(p[0] - q[0], p[1] - q[1])); }
-const phan = (a) => { const i = Math.floor(a); return (DAI[i] + (DAI[Math.min(DEN, i + 1)] - DAI[i]) * (a - i)) / DAI[DEN]; };
-// Góc trên vòng của đầu nét khi nó cách tâm một khoảng x về phía của nhánh (x lớn là xa tâm).
-const gocX = (x) => 180 - Math.asin(Math.max(-0.45, Math.min(0.985, x / RX))) / R;
-const NGHI = 12 - 6.552;
-/** Người đứng trên đĩa. x: chỗ đứng, nghieng: độ nghiêng của đĩa, nga: người ngả bù, cao: nhảy lên, nhun: co giãn dọc. Chân luôn đi theo mặt đĩa, ra gần mép thì lùi vào trong một chút để không chạm vành trước. */
-export const thangBang = (dur, { x, nghieng, nga, cao = "0L 0", nhun = "0L 1", dau, lun = "0L 0" }, [t1, t2] = [9, dur - 11]) => {
-  const X = doc("tx", x, dur), G = doc("r", nghieng, dur), C = doc("ty", cao, dur), Y = doc("ty", lun, dur), N = doc("r", nga, dur), hien = `0L 0, ${t1}L 0, ${t1 + 1}L 1, ${t2}L 1, ${t2 + 1}L 0`;
-  const vong = khung(dur, "12 20", undefined, (t) => ({ r: G(t), ty: Y(t) })), canh = (h) => ({ ...vong, ...khung(dur, "12 20", undefined, (t) => ({ r: G(t), ty: Y(t), d: (1 - phan(gocX(NGHI + 0.25 * Math.min(1, Math.abs(X(t))) - h * (X(t) + 0.08 * N(t)) + 0.34 * Math.max(0, -h * G(t))))) / 1.01 })), op: hien });
+// Vành lúc động là mảng elip ngoài trừ lòng trong, hai mép co giãn riêng nên vành luôn dày 2 dù nở hay thu; khe hở sau lưng và hai đầu tròn là bộ phận riêng.
+const diem = (h) => Array.from({ length: 180 }, (_, i) => { const a = i * 2 * R, x = RX * Math.cos(a), y = RY * Math.sin(a), u = Math.cos(a) / RX, v = Math.sin(a) / RY, l = Math.hypot(u, v); return [x + (h * u) / l, y + (h * v) / l]; });
+const GIUA = diem(0), duong = (P) => "M" + P.map(([x, y]) => `${n4(12 + x)} ${n4(20 + y)}`).join("L") + "Z";
+const VO = duong(diem(1).filter((_, i) => i % 3 === 0)), TR = diem(-1).filter((p) => Math.min(...GIUA.map((q) => Math.hypot(p[0] - q[0], p[1] - q[1]))) > 0.996), LONG = duong(TR), LX = Math.max(...TR.map((p) => p[0]));
+const DX = 12 - 6.552, dauY = (x, a, b) => -b * Math.sqrt(1 - Math.min(1, x / a) ** 2);
+/** Vành dưới chân. rong, cao: nở thêm (dương) hay thu lại (âm) của bán trục ngang và dọc. Hai đầu vành luôn đứng cạnh chân, không vòng qua mép ngoài. */
+export const vanh = (dur, rong, cao, [t1, t2] = [9, dur - 11]) => {
+  const A = doc("tx", rong, dur), B = doc("ty", cao, dur), op = `0L 0, ${t1}L 0, ${t1 + 1}L 1, ${t2}L 1, ${t2 + 1}L 0`;
+  const co = (o, f) => khung(dur, o, undefined, f), nam = (t) => ({ sx: (RX + A(t) + 1) / (RX + 1), sy: (RY + B(t) + 1) / (RY + 1) });
+  const E = (t) => DX + 0.4 * Math.max(0, A(t)), mut = (h) => ({ ...co(`${n4(12 + h * DX)} ${n4(20 + dauY(DX, RX, RY))}`, (t) => ({ tx: h * (E(t) - DX), ty: dauY(E(t), RX + A(t), RY + B(t)) - dauY(DX, RX, RY) })), op });
   return {
-    dia: vong, yen: { ...vong, op: `0L 1, ${t1}L 1, ${t1 + 1}L 0, ${t2}L 0, ${t2 + 1}L 1` }, vt: canh(1), vp: canh(-1),
-    than: { ...khung(dur, "12 20", undefined, (t) => ({ tx: X(t), ty: X(t) * Math.tan(G(t) * R) - 0.045 * X(t) ** 2 - 0.035 * Math.abs(N(t)) * Math.min(1, Math.abs(X(t))) + C(t) + Y(t) })), r: nga, sy: nhun },
-    dau: { ...dau, o: "12 7", up: "than" },
+    dia: co("12 19.3333", nam), vo: { ...co("12 20", nam), op },
+    long: co("12 20", (t) => ({ sx: (LX + A(t)) / LX, sy: (RY + B(t) - 1) / (RY - 1) })),
+    cua: co("12 20", (t) => ({ sx: E(t) / DX })), mt: mut(-1), mp: mut(1), yen: { o: "12 20", op: `0L 1, ${t1}L 1, ${t1 + 1}L 0, ${t2}L 0, ${t2 + 1}L 1` },
   };
 };
-const vongN = (c) => net("yen", VONG, c) + net("vt", nhanh(1), c, AN) + net("vp", nhanh(-1), c, AN);
+const cham = (x) => { const y = 20 + dauY(DX, RX, RY); return `M${n4(x - 1)} ${n4(y)}a1 1 0 1 0 2 0a1 1 0 1 0-2 0Z`; };
+const vanhN = (c) => khoet(den("long", LONG) + den("cua", `M${n4(12 - DX)} 8H${n4(12 + DX)}V20H${n4(12 - DX)}Z`), mang("vo", VO, c, AN)) + mang("mt", cham(12 - DX), c, AN) + mang("mp", cham(12 + DX), c, AN);
 const VONGT = "M16.468 17.6131C16.5704 17.0703 17.0932 16.7133 17.636 16.8157 18.9548 17.0644 20.1129 17.4088 20.9685 17.8464 21.3951 18.0645 21.7945 18.33 22.0992 18.6587 22.4088 18.9927 22.6667 19.446 22.6667 20.0011 22.6667 20.8933 22.0227 21.5055 21.4533 21.8768 20.8419 22.2756 20.0232 22.5965 19.1012 22.8508 17.2429 23.3633 14.7327 23.6677 12 23.6677 9.2673 23.6677 6.757 23.3633 4.8988 22.8508 3.9767 22.5965 3.1581 22.2756 2.5467 21.8768 1.9774 21.5055 1.3333 20.8933 1.3333 20.0011 1.3333 19.4457 1.5915 18.9923 1.9012 18.6584 2.2061 18.3297 2.6058 18.0644 3.0326 17.8463 3.8885 17.4088 5.0473 17.0644 6.3668 16.8156 6.9095 16.7133 7.4324 17.0704 7.5347 17.6132 7.637 18.1559 7.2799 18.6788 6.7372 18.7811 5.51 19.0124 4.5595 19.312 3.9428 19.6271 3.6509 19.7763 3.4764 19.9076 3.3835 20.0019 3.4296 20.0488 3.5081 20.1161 3.6393 20.2017 4.0062 20.4409 4.6033 20.6947 5.4306 20.9228 7.071 21.3753 9.394 21.6677 12 21.6677 14.606 21.6677 16.9291 21.3753 18.5695 20.9228 19.3968 20.6947 19.9937 20.4409 20.3607 20.2017 20.492 20.116 20.5705 20.0487 20.6167 20.0017 20.5239 19.9076 20.3496 19.7763 20.0579 19.6271 19.4417 19.3119 18.4919 19.0124 17.2653 18.7811 16.7227 18.6787 16.3656 18.1557 16.468 17.6131Z";
 export default {
-  y: "Người bước sang trái làm mặt đĩa chúi xuống bên đó, loạng choạng ngả người giữ thăng bằng, vội chạy sang phải làm đĩa lật lại, rồi về đứng đúng giữa vòng, đĩa chòng chành một cái mới yên",
-  spec: spec(960, thangBang(960, {
-    x: "130G .9, 160L .9, 350G -4.1, 430L -4.1, 610S 2.8, 640L 2.8, 780S -.2, 880G 0",
-    nghieng: "160L 0, 390G -7, 455L -7, 650S 6, 690L 6, 810S -1.5, 910G 0",
-    nga: "130G 4, 160L 4, 290G -6, 420O 9, 450L 9, 570S -4, 670S -7, 800S 1, 900G 0",
-    nhun: "130G .95, 170L .95, 290G .95, 400O .91, 480G .91, 640L .93, 690O .91, 800G .98, 900G 1",
-    lun: "160L 0, 370G -.15, 700L -.15, 860G 0",
-    dau: { tx: "150G .3, 300S 1, 430S -.9, 590S -.6, 690S .9, 830S 0", ty: "80G -.12, 740L -.12, 830G 0" },
-  }), { tron: true }),
+  y: "Người nhún xuống lấy đà, vành dưới chân thu lại chờ, nhấc mình lên rồi giậm cộp hai chân xuống đúng tâm, vành loé nở bung ra như gợn sóng, co về ôm chân, đầu lắc nhẹ xác nhận: đứng đúng chỗ này",
+  spec: spec(940, {
+    ...vanh(940, "150G -2.3, 356L -2.3, 455O .95, 490L .95, 640G -.6, 760G 0", "150G -.12, 356L -.12, 440O .14, 490L .14, 640G -.08, 760G 0"),
+    than: { o: "12 20.6667", sy: "150G .91, 185L .91, 285O .935, 350F .935, 385O .905, 425L .905, 560G 1, 640G .985, 760G 1", sx: "150G 1.03, 185L 1.03, 285O .98, 350F .98, 385O 1.06, 425L 1.06, 560G 1", ty: "185L 0, 285O -1.15, 303L -1.15, 350F 0", r: "150G 3, 185L 3, 285O -7, 303L -7, 350F 0" },
+    dau: { o: "12 5", up: "than", ty: "120G -.15, 440L -.15, 560G 0", tx: "150G .3, 185L .3, 290O -.5, 355F .1, 440G 0, 510S -.9, 590S .8, 660S -.25, 740S 0" },
+  }, { tron: true }),
   ve: {
-    outline: vongN(2) + net("than", THAN) + net("dau", DAU),
-    "outline-duo": mang("than", THAN, 2, 'opacity=".3"') + vongN(1) + net("than", THAN) + net("dau", DAU),
-    fill: mang("yen", VONGT, 2) + net("vt", nhanh(1), 2, AN) + net("vp", nhanh(-1), 2, AN) + mang("than", THANT) + mang("dau", DAUT),
+    outline: net("yen", VONG, 2) + vanhN(2) + net("than", THAN) + net("dau", DAU),
+    "outline-duo": mang("than", THAN, 2, 'opacity=".3"') + net("yen", VONG) + vanhN(1) + net("than", THAN) + net("dau", DAU),
+    fill: mang("yen", VONGT, 2) + vanhN(2) + mang("than", THANT) + mang("dau", DAUT),
     "fill-duo": mang("dia", DIA, 2, 'opacity=".4"') + mang("than", THAND) + mang("dau", DAUD),
   },
 };

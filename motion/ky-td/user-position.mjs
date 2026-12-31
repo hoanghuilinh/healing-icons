@@ -1,15 +1,11 @@
 import { spec } from "./_td.mjs";
-import goc, { thangBang } from "../ky/user-position.mjs";
+import goc, { vanh } from "../ky/user-position.mjs";
 export default {
-  y: "Người nhún rồi nhảy bổng sang trái, đáp xuống làm mặt đĩa chúi hẳn một bên, loạng choạng ngả người giữ thăng bằng, nhảy phóc sang phải làm đĩa lật lại, rồi nhảy về đứng giữa vòng, đĩa chòng chành mới yên",
-  spec: spec(1000, thangBang(1000, {
-    x: "130G .9, 160L .9, 330S -5, 420L -5, 590S 4.4, 650L 4.4, 790S 0",
-    nghieng: "325L 0, 400O -12, 440L -12, 585S -5, 660O 11, 680L 11, 785S 3, 870O -3, 950G 0",
-    nga: "130G 5, 160L 5, 250S -13, 345S 4, 430S 10.5, 510S 10, 600S -6, 670S -12, 790S 3, 900G 0",
-    cao: "130G 0, 160L 0, 240O -1.8, 330F 0, 385O -.4, 430L -.4, 505O -1.7, 590F 0, 620O -.4, 655L -.4, 720O -1.8, 790F 0",
-    nhun: "130G .86, 160L .86, 240O 1.05, 330F 1, 385O .85, 430L .86, 505O 1.05, 590F 1, 640O .87, 720O 1.05, 790F 1, 840O .92, 940G 1",
-    dau: { tx: "150G .3, 260S .9, 345S -1, 440S -1, 520S -.9, 610S .9, 680S 1, 800S -.2, 900S 0", ty: "80G -.32, 780L -.32, 900G 0" },
-    lun: "325L 0, 385O .15, 470G 0, 585L 0, 645O .15, 720G 0, 785L 0, 835O .4, 940G 0",
-  }), { tron: true }),
+  y: "Người nhún sâu, vành dưới chân thu lại chờ, bật nhảy bổng lên nghiêng mình rồi giậm mạnh hai chân xuống đúng tâm, vành bung rộng ra ngoài như gợn sóng, co về ôm chân, đầu lắc xác nhận: đứng đúng chỗ này",
+  spec: spec(960, {
+    ...vanh(960, "150G -2.6, 371L -2.6, 480O 3.4, 505L 3.4, 660G -1, 790G 0", "150G -.12, 371L -.12, 470O 1.1, 505L 1.1, 660G -.12, 790G 0"),
+    than: { o: "12 20.6667", sy: "150G .84, 185L .84, 290O 1.04, 365F 1.02, 400O .82, 435L .82, 580G 1.04, 680G .98, 800G 1", sx: "150G 1.07, 185L 1.07, 290O .96, 365F .97, 400O 1.12, 435L 1.12, 580G .98, 680G 1", ty: "185L 0, 290O -2.8, 310L -2.8, 365F 0", r: "150G 5, 185L 5, 290O -12, 310L -12, 365F 0" },
+    dau: { o: "12 5", up: "than", ty: "120G -.3, 325L -.3, 362F -.9, 460L -.9, 580G 0", tx: "150G .5, 185L .5, 290O -.9, 370F .2, 450G 0, 525S -1.3, 610S 1.2, 685S -.4, 780S 0" },
+  }, { tron: true }),
   ve: goc.ve,
 };

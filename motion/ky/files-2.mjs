@@ -5,32 +5,34 @@ import { diem } from "./database-minus.mjs";
 import { theo } from "./pin-pen.mjs";
 const SAU = "M8.3333 14.3333H4.3333c-.736 0-1.3333-.5973-1.3333-1.3333V3.6667c0-.736.5973-1.3333 1.3333-1.3333H9.6667l2.6667 2.6667v1.3333", GOCS = "M9 2.3333V5H11.6667";
 const TRUOC = "M21 12.3333v8c0 .736-.5973 1.3333-1.3333 1.3333h-6.6667c-.736 0-1.3333-.5973-1.3333-1.3333v-9.3333c0-.736.5973-1.3333 1.3333-1.3333h5.3333l2.6667 2.6667Z", GOCT = "M18.3333 9.6667V12.3333H21";
-// Tờ sau lúc động là hai nét cùng xuất phát ở mép trên, mỗi nét đi vòng một bên xuống đáy, đầu nét luôn dừng cách tờ trước đúng bằng khe lúc nghỉ, nên tờ sau luôn đủ mép trên và góc gập.
-const NUA = { trai: "M7 2.3333H4.3333C3.5973 2.3333 3 2.9307 3 3.6667V13C3 13.736 3.5973 14.3333 4.3333 14.3333H11C11.736 14.3333 12.3333 13.736 12.3333 13V10", phai: "M6 2.3333H9.6667L12.3333 5V13C12.3333 13.736 11.736 14.3333 11 14.3333H4.3333C3.5973 14.3333 3 13.736 3 13V10" };
-const KHE = 3.3333, V = 2.4;
+// Tờ sau lúc động là hai nét cùng xuất phát ở mép trên: "trai" đi vòng bên trái xuống hết đáy, "phai" qua góc gập xuống cạnh phải. Đầu nét luôn cách tờ trước ít nhất bằng khe lúc nghỉ; hai tờ tách hẳn thì hai nét gặp nhau ở đáy thành tờ giấy kín.
+const NUA = { trai: "M7 2.3333H4.3333C3.5973 2.3333 3 2.9307 3 3.6667V13C3 13.736 3.5973 14.3333 4.3333 14.3333H11", phai: "M6 2.3333H9.6667L12.3333 5V13C12.3333 13.736 11.736 14.3333 11 14.3333H9" };
+const KHE = 3.3333, V = 2.4, CUNG = 2.0944 + 3.5; // CUNG: phần cuối của "phai" kể từ ngay trên góc bo dưới phải
 const mau = (d) => { const P = diem(d), D = [0]; for (let i = 1; i < P.length; i++) D.push(D[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1])); return { P, D }; };
-/** Hai tờ đi ngược chiều nhau: sau, truoc là { tx, ty, r }. */
-export const haiTo = (dur, sau, truoc) => {
-  const S = theo(dur, { o: "7.6667 8.3333", ...sau }), T = ["tx", "ty", "r"].map((k) => (truoc[k] ? track(k, truoc[k], dur) : null)), [ox, oy] = [16.3333, 15.6667];
+/** Hai tờ giấy quanh đáy của mình: sau, truoc là { tx, ty, r, sx, sy }; ho: { sx, sy } cỡ khoảng hở quanh tờ trước ở Fill Duo. */
+export const haiTo = (dur, sau, truoc, ho) => {
+  const OS = "7.6667 15.3333", OT = "16.3333 22.6667", S = theo(dur, { o: OS, ...sau }), T = Object.fromEntries(Object.entries(truoc).map(([k, m]) => [k, track(k, m, dur)])), v = (k, t, n) => (T[k] ? tai(T[k], t) : n);
   // Khoảng cách từ một điểm tới đường viền tờ trước (chữ nhật bo góc 1,3333), âm là nằm trong.
-  const xa = (t) => { const [tx, ty, r] = T.map((k) => (k ? tai(k, t) : 0)), g = (-r * Math.PI) / 180, c = Math.cos(g), s = Math.sin(g); return ([x, y]) => { const a = x - ox - tx, b = y - oy - ty, u = Math.abs(a * c - b * s) - 3.3333, w = Math.abs(a * s + b * c) - 4.6667; return Math.hypot(Math.max(u, 0), Math.max(w, 0)) + Math.min(0, Math.max(u, w)) - 1.3333; }; };
-  const n = Math.round(dur * 0.06), nua = (d) => {
+  const xa = (t) => { const g = (-v("r", t, 0) * Math.PI) / 180, c = Math.cos(g), s = Math.sin(g), kx = v("sx", t, 1), ky = v("sy", t, 1), X = 16.3333 + v("tx", t, 0), Y = 22.6667 + v("ty", t, 0); return ([x, y]) => { const a = x - X, b = y - Y, u = Math.abs(a * c - b * s) - 4.6667 * kx + 1.3333, w = Math.abs(a * s + b * c + 7 * ky) - 6 * ky + 1.3333; return Math.hypot(Math.max(u, 0), Math.max(w, 0)) + Math.min(0, Math.max(u, w)) - 1.3333; }; };
+  const n = Math.round(dur * 0.06), nua = (d, cung) => {
     const { P, D } = mau(d), L = D.at(-1);
     const R = Array.from({ length: n + 1 }, (_, i) => { const t = (dur * i) / n, m = S(t), f = xa(t); for (let j = 1; j < P.length; j++) { const h = f(m(P[j])) - KHE + 0.0005; if (h < 0) { const g = f(m(P[j - 1])) - KHE + 0.0005; return D[j - 1] + (D[j] - D[j - 1]) * (g / (g - h)); } } return L; });
-    // Đầu nét mọc ra nhanh nhất V đơn vị mỗi khung hình, lúc phải nhường chỗ thì rút ngay.
+    // Đầu nét đi nhanh nhất V đơn vị mỗi khung hình, luôn về phía ngắn hơn; không dừng lưng chừng ở góc bo để khỏi thành mấu cong.
     for (let i = 1; i <= n; i++) R[i] = Math.min(R[i], R[i - 1] + V);
     for (let i = n - 1; i >= 0; i--) R[i] = Math.min(R[i], R[i + 1] + V);
-    return { ...khung(dur, "7.6667 8.3333", "sau", (t) => ({ d: (1 - R[Math.round((t * n) / dur)] / L) / 1.01 })), op: `0L 0, 1L 1, ${dur - 1}L 1, ${dur}L 0` };
+    if (cung) for (let i = 0; i <= n; i++) if (R[i] < L - 0.01 && R[i] > L - cung) R[i] = L - cung;
+    return { ...khung(dur, OS, "sau", (t) => ({ d: (1 - R[Math.round((t * n) / dur)] / L) / 1.01 })), op: `0L 0, 1L 1, ${dur - 1}L 1, ${dur}L 0` };
   };
-  return { sau: { o: "7.6667 8.3333", ...sau }, truoc: { o: "16.3333 15.6667", ...truoc }, goc: { o: "7.6667 8.3333", up: "sau", op: `0L 1, 1L 0, ${dur - 1}L 0, ${dur}L 1` }, trai: nua(NUA.trai), phai: nua(NUA.phai) };
+  return { sau: { o: OS, ...sau }, truoc: { o: OT, ...truoc }, quanh: { o: OT, ...truoc, ...ho }, goc: { o: OS, up: "sau", op: `0L 1, 1L 0, ${dur - 1}L 0, ${dur}L 1` }, trai: nua(NUA.trai), phai: nua(NUA.phai, CUNG) };
 };
-const quanh = den("truoc", "M13 6.6667H19.3333A4.3333 4.3333 0 0 1 24 11V20.3333A4.3333 4.3333 0 0 1 19.6667 24.6667H13A4.3333 4.3333 0 0 1 8.6667 20.3333V11A4.3333 4.3333 0 0 1 13 6.6667Z"), khe = den("truoc", TRUOC) + `<path data-part="truoc" fill="none" stroke="#000" stroke-width="4.6667" d="${TRUOC}"/>`;
+const quanh = den("quanh", "M13 6.6667H19.3333A4.3333 4.3333 0 0 1 24 11V20.3333A4.3333 4.3333 0 0 1 19.6667 24.6667H13A4.3333 4.3333 0 0 1 8.6667 20.3333V11A4.3333 4.3333 0 0 1 13 6.6667Z"), khe = den("truoc", TRUOC) + `<path data-part="truoc" fill="none" stroke="#000" stroke-width="4.6667" d="${TRUOC}"/>`;
 const vien = (c) => net("goc", SAU, c) + net("trai", chia(NUA.trai), c, AN) + net("phai", chia(NUA.phai), c, AN), sau = (c) => vien(c) + khoet(khe, net("sau", GOCS, c) + mang("sau", GOCS + "L9 2.3333Z", c), "g"), truoc = net("truoc", TRUOC) + net("truoc", GOCT) + mang("truoc", GOCT + "L18.3333 9.6667Z"); // góc gập lót kín để không hở sọc giữa ba nét
 export default {
-  y: "Hai tờ giấy nằm chéo rướn ra xa nhau lấy đà, rồi trượt ngang ngược chiều qua mặt nhau: tờ sau vọt sang phải, tờ trước vọt sang trái, chững lại ở hai góc đối diện rồi trượt về khép khít chỗ cũ",
+  y: "Hai tờ giấy cùng nhấc lên và tách ra, rơi xuống mặt bàn dỗ cho bằng đáy: tờ trước chạm trước, tờ sau rơi thẳng xuống đứng ngang hàng bên trái, cả hai bẹp nhẹ rồi nẩy, tờ sau bật trở lên chỗ cao cũ",
   spec: spec(900, haiTo(900,
-    { tx: "125O -1.1, 380G 8, 430L 8, 610G -.7, 760G 0", ty: "125O 0, 380G -.4, 430L -.4, 610G 0", r: "125O -3, 270G 6, 380G 0, 430L 0, 520G -5, 610G 1, 760G 0" },
-    { tx: "125O 1.1, 380G -8, 430L -8, 610G .7, 760G 0", ty: "125O 0, 380G .4, 430L .4, 610G 0", r: "125O 3, 270G -6, 380G 0, 430L 0, 520G 5, 610G -1, 760G 0" }), { tron: true }),
+    { tx: "150S -1.75, 560L -1.75, 710G 0", ty: "140O -.75, 185L -.75, 395F 7.5, 470O 7.5, 700G -.6, 820G 0", sx: "150S .94, 560L .94, 710G 1", sy: "185L 1, 385F 1.04, 440O .87, 540G 1.03, 700G 1" },
+    { tx: "150S 1.75, 560L 1.75, 710G 0", ty: "150O -2, 175L -2, 325F .2, 385L .2, 475O -1.1, 590F 0", sx: "150S .94, 560L .94, 710G 1", sy: "175L 1, 320F 1.03, 370O .9, 475G 1.03, 590F 1, 640O .96, 760G 1" },
+    { sx: "20L 1, 130S .86, 560L .86, 720G 1", sy: "20L 1, 130S .92, 560L .92, 720G 1" }), { tron: true }),
   ve: {
     outline: sau(2) + truoc,
     "outline-duo": sau(1) + mang("truoc", TRUOC, 2, 'opacity=".3"') + truoc,

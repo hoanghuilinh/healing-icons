@@ -9,11 +9,11 @@ export const rangChay = (R) => Object.fromEntries(R.map(({ di: [a, b], cao, sap:
 export default {
   y: "Bốn răng cài so le chạy vọt lên dọc tờ giấy, răng trên cùng đi trước và cao nhất, rồi rơi xuống cài khớp lần lượt từ dưới lên, mỗi răng khớp vào là tờ giấy bị siết hẹp thêm một nấc, khoá xong thì giấy phồng về",
   spec: spec(900, {
-    than: { o: "12 22.6667", sy: "95O .965, 300O 1.025, 380L 1.025, 590G 1.035, 740G .99, 860G 1", sx: "95O 1.03, 300O .99, 385L .99, 425O .965, 445L .965, 485O .94, 505L .94, 545O .915, 560L .915, 605O .885, 630L .885, 760G 1.02, 870G 1" },
-    ...gap(900, "95O 1.08, 300O .85, 560L .85, 610O .68, 760G 1.08, 870G 1"),
+    than: { o: "12 22.6667", sy: "95O .965, 300O 1.025, 380L 1.025, 590G 1.035, 740G .99, 860G 1", sx: "95O 1.03, 300O .99, 385L .99, 430O .965, 437L .965, 465O .94, 472L .94, 500O .915, 510L .915, 585O .885, 630L .885, 760G 1.02, 870G 1" },
+    ...gap(900, "95O 1.08, 300O .85, 530L .85, 590O .68, 760G 1.08, 870G 1"),
     ...rangChay([
-      { di: [90, 290], cao: 8, sap: [385, 560], nay: 0.5 }, { di: [120, 305], cao: 6, sap: [365, 505], nay: 0.45 },
-      { di: [150, 320], cao: 4, sap: [350, 445], nay: 0.4 }, { di: [180, 325], cao: 2, sap: [325, 385], nay: 0 },
+      { di: [90, 290], cao: 8, sap: [295, 503], nay: 0.5 }, { di: [120, 305], cao: 6, sap: [315, 470], nay: 0.45 },
+      { di: [150, 320], cao: 4, sap: [330, 435], nay: 0.4 }, { di: [180, 325], cao: 2, sap: [325, 385], nay: 0 },
     ]),
   }, { tron: true }),
   ve: {

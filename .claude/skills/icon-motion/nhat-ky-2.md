@@ -146,3 +146,6 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Vật chính lặn khuất hẳn rồi mọc lại: khuất tối đa khoảng 90 đến 120 ms, lặn nhanh dần để không còn mảnh vụn (`file-image`).
 - Nét mực thu lại sau khi viết: thu trong khoảng 50 ms rồi tắt hẳn khi còn dưới khoảng 3,4 đơn vị, không thì thành dấu tích rồi thành cục (`file-feather`).
 - Cờ nốt nhạc phất hai khúc: khúc ngoài lệch tối đa khoảng 7 độ, trễ khoảng 12 ms; hơn thì gãy khuỷu (`file-music`).
+- Hai tờ dỗ cho bằng đáy: phải có ít nhất khoảng 60 đến 90 ms hai đáy đứng ngang nhau trên mặt bàn; nẩy ngay thì đọc ra nhún so le (`files-2`).
+- Tờ sau có viền hở theo tờ trước: khi hai tờ tách hẳn thì khép thành tờ kín, đừng để viền rút còn cái móc (`files-2`).
+- khe.cjs in -0,06 ở mốc cuối là báo giả với icon có nét ẩn lúc nghỉ: bỏ mốc cuối.

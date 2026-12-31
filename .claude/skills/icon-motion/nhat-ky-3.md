@@ -66,6 +66,10 @@
 - (8/14) Dải mềm (tóc, dây) uốn mạnh cần 6 đến 7 đốt; 4 đốt gập như khuỷu tay.
 - (8/14) Trùng ý trong cùng họ thì đổi hẳn vật hành động (hai búi tóc thành con lắc, cổ áo phẩy gió), không chỉ đổi nhịp.
 
+- (8/17) Hai người đẩy nhau: cần ngã, đỡ, giữ chung khoảng 65 ms, rồi người đẩy khởi hành trước 20 đến 30 ms. Thiếu nhịp giữ thì đọc thành ngả rồi tự bật.
+- (8/17) Sóng cũ tan: cho trôi tiếp và mỏng dần từ mép trong, không mờ dần tại chỗ (thành vệt xám).
+- (8/17) Tóc Fill Duo khi đầu nghiêng: cắt theo vòng đầu, không để mảng tóc lòi ra ngoài.
+
 ## Ý đã dùng
 | Icon | Động tác |
 |---|---|
@@ -154,3 +158,8 @@
 | `user-long-hair-badge` | thẻ ngực tuột một đầu ghim, đu đưa, bấm tách về |
 | `user-long-hair-shirt` | nóng, phẩy cổ áo hai cái, gió hất lọn tóc |
 | `user-mandalorian` | ăng ten bật dựng, mũ quay phắt trái sang phải, khoá mục tiêu |
+| `user-short-hair-shirt` | siết cà vạt, cằm hếch |
+| `user-update` | chấm trạng thái phình như nhịp tín hiệu, người ngẩng lên |
+| `user-voice` | sóng âm phát từng cung, người chúi tới nói |
+| `user-voice-2` | sóng hai bên bung cùng lúc, đầu rung như la to |
+| `users-2` | người trước ngã ngửa, người sau đỡ, giữ rồi đẩy dậy |

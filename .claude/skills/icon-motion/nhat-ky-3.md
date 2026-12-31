@@ -9,7 +9,7 @@
 - Tấm giấy bị hất quanh mép trên: mép dưới rủ xong rồi góc mới qua 0, nếu không tờ giấy trông như bị bóp dẹt (`note-4`).
 - Vạch là tờ giấy phía sau: tách xa quá khoảng 5 hoặc nghiêng quá 5 độ thì thành nắp bật (`notes`).
 - Dòng chữ gõ lại: giữ dòng đầu còn khoảng 40%, đừng để mặt giấy trống (`note`).
-- Vật mở ra lộ vật phía sau (`page-2`): vật trước chỉ được hẹp lại đúng lúc viền vật sau hiện, mảng nhạt bật tắt cùng mốc với viền; lệch một khung là mép ngoài nháy.
+- Vật mở ra lộ vật phía sau (`page-2`): vật trước giữ nguyên bề ngang tới đúng mốc viền vật sau hiện, rồi nhảy 1 ms sang dáng đã hé 3 đơn vị, mốc đặt ngay trước một khung 60 fps; mảng nhạt luôn nằm dưới, không bật tắt riêng.
 - Đệm cạnh chữ đang bay (`report-file`): gạch co ngắn lúc chữ bật để giữ khe, dài đủ trước khi chữ đáp.
 - Vật trượt tới sát vạch ở mép khung (`contacts`): vạch dạt ra và thấp xuống, đừng để bị trùm mất; thẻ thu nhẹ khoảng 0,9 để có chỗ.
 - Đốm chạy trong khe khoét ở Fill Duo (`circle-user-sparkle-2`): đo cả đầu tới mép khuyết và đốm tới nền, bản nét đạt chưa chắc bản tô đạt.

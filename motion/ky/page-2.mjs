@@ -12,7 +12,7 @@ const RONG = 16.6667, NGANG = 11.3333, DO = 180 / Math.PI;
 export const lat = (dur, S, tren, duoi, [tu, den_], [mo_, khep], them = []) => {
   const T = track("s", S, dur), f = (t) => { const s = tai(T, t), h = Math.sqrt(Math.max(0, 1 - s * s)); return { s, dx: -RONG * (1 - s), a: -tren * h, b: duoi * h }; };
   const HIEN = `0L 0, ${tu}L 0, ${tu + 1}L 1, ${den_}L 1, ${den_ + 1}L 0`, k = (o, g, op = HIEN) => ({ ...khung(dur, o, undefined, (t) => g(f(t)), them), op });
-  // Viền trang dưới chỉ hiện khi mép tờ lật đã cách nó 3 đơn vị: hai nét không dính nhau thành vệt dày.
+  // Viền trang dưới chỉ hiện khi mép tờ lật đã cách nó 3 đơn vị: hai nét không dính nhau thành vệt dày. S phải nhảy giữa 1 và 0.82 đúng 1 ms từ mo_ và từ khep.
   const HO = `0L 0, ${mo_}L 0, ${mo_ + 1}L 1, ${khep}L 1, ${khep + 1}L 0`;
   const canh = (y, d) => [`6.3333 ${y}`, (p) => { const x = NGANG + p.dx; return { r: Math.atan2(p[d], x) * DO, sx: Math.hypot(x, p[d]) / NGANG }; }];
   const goc = (x, y, d, di = 0) => [`${x} ${y}`, (p) => ({ tx: di * p.dx, ty: di * p[d], r: Math.atan2(p[d], NGANG + p.dx) * DO })];
@@ -37,10 +37,10 @@ const CHE = to((n, d) => den(n + "k", d, AN)) + net4((n, d) => netDen(n + "k", d
 const tam = (c) => khoet(chu((n, d) => netDen(n, d)) + CHE, mang("than", DAC, c), "d") + (c === 1 ? khoet(chu((n, d) => netDen(n, d)), "@", "t") : "@").replace("@", to((n, d) => mang(n, d, c, AN)) + net4((n, d) => net(n, d, c, AN)) + netM((n, d) => net(n, d, c, AN)));
 export default {
   y: "Quyển sổ nhích sang phải lấy đà, trang trên lật hé lên quanh mép trái để lộ trang dưới, rồi khép phập xuống, sổ giật theo",
-  // Đoạn hai mép còn sát nhau (nét dính thành vệt dày) đi qua trong một khung hình.
+  // Đoạn hai mép còn sát nhau (nét dính thành vệt dày) nhảy qua trong 1 ms, đúng lúc viền trang dưới bật tắt: mép phải không thụt vào, mảng xám không ló ra. Mốc nằm ngay trước khung 116,7 và 566,7 ms.
   spec: spec(880, {
     root: { o: "12 12", tx: "125O 1.3, 370O -.4, 440L -.4, 580F .9, 625O 1.35, 770G -.25, 860G 0", r: "125O 2, 250O 0, 540L 0, 578F 1, 635O 4, 780G -.8, 865G 0" },
-    ...lat(880, "110L 1, 114L .97, 124L .82, 370O .55, 440L .55, 556F .8, 566L .97, 572L 1", 1.05, 1.05, [101, 588], [124, 556], [110, 114, 124, 370, 440, 556, 566, 572]),
+    ...lat(880, "115L 1, 116L .82, 370O .55, 440L .55, 565F .82, 566L 1", 1.05, 1.05, [101, 588], [115, 565], [115, 116, 370, 440, 565, 566]),
   }, { tron: true }),
   ve: {
     outline: vien(1) + chu((n, d) => net(n, d, 2)),

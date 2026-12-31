@@ -143,3 +143,6 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Nét của vật nằm sau vật khác chỉ được dài ra đúng lúc vật che chạm xuống, trong một khung hình; dài sớm thì thành cục mọc ngoài mép (`copy-delete`).
 - Mũi tên màu chạy sâu vào hình tô: chừa đuôi ngoài hình ít nhất khoảng 1,5 đơn vị, không thì mũi tên như cụt đuôi (`file-arrow-in`).
 - Màn hình nhảy hoặc nén trên chân đế: kiểm khe đáy màn tới đế, giữ từ 0,7 (`desktop-arrow-up`).
+- Vật chính lặn khuất hẳn rồi mọc lại: khuất tối đa khoảng 90 đến 120 ms, lặn nhanh dần để không còn mảnh vụn (`file-image`).
+- Nét mực thu lại sau khi viết: thu trong khoảng 50 ms rồi tắt hẳn khi còn dưới khoảng 3,4 đơn vị, không thì thành dấu tích rồi thành cục (`file-feather`).
+- Cờ nốt nhạc phất hai khúc: khúc ngoài lệch tối đa khoảng 7 độ, trễ khoảng 12 ms; hơn thì gãy khuỷu (`file-music`).

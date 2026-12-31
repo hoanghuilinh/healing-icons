@@ -1,0 +1,63 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bản tự do và bản trong khung</title>
+<meta name="claude:search" content="So sánh hai bản chuyển động của 10 icon Healing Icons: bản giữ trong khung 24 x 24 và bản tự do được tràn khung. Đổi style, đổi tốc độ, chạy lại từng icon, xem cả ở cỡ 24 px trong nút.">
+<!-- ===== HL KIT HEAD v7 (shadcn preset b2pjIZwOW: Luma, Neutral, Green, Inter) ===== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/basecoat-css@1.4.3/dist/basecoat-luma.cdn.min.css">
+<style>
+:root{--primary:oklch(0.527 0.154 150.069);--primary-foreground:oklch(0.982 0.018 155.826);--secondary:oklch(0.967 0.001 286.375);--secondary-foreground:oklch(0.21 0.006 285.885);--sidebar-primary:oklch(0.627 0.194 149.214);--sidebar-primary-foreground:oklch(0.982 0.018 155.826);--chart-1:oklch(0.871 0.15 154.449);--chart-2:oklch(0.723 0.219 149.579);--chart-3:oklch(0.627 0.194 149.214);--chart-4:oklch(0.527 0.154 150.069);--chart-5:oklch(0.448 0.119 151.328);--font-sans:"Inter","Noto Sans JP",ui-sans-serif,system-ui,sans-serif;--radius:0.625rem;--radius-sm:calc(var(--radius)*.6);--radius-md:calc(var(--radius)*.8);--radius-lg:var(--radius);--radius-xl:calc(var(--radius)*1.4);--radius-2xl:calc(var(--radius)*1.8);--radius-3xl:calc(var(--radius)*2.2);--radius-4xl:calc(var(--radius)*2.6)}
+.dark{--accent:oklch(0.269 0 0);--primary:oklch(0.448 0.119 151.328);--primary-foreground:oklch(0.982 0.018 155.826);--secondary:oklch(0.274 0.006 286.033);--secondary-foreground:oklch(0.985 0 0);--sidebar-primary:oklch(0.723 0.219 149.579);--sidebar-primary-foreground:oklch(0.982 0.018 155.826)}
+body{font-family:var(--font-sans)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>
+<style type="text/tailwindcss">
+@custom-variant dark (&:where(.dark, .dark *));
+@layer base{*,::before,::after{border-color:var(--border)}}
+@theme inline{--color-background:var(--background);--color-foreground:var(--foreground);--color-card:var(--card);--color-card-foreground:var(--card-foreground);--color-popover:var(--popover);--color-popover-foreground:var(--popover-foreground);--color-primary:var(--primary);--color-primary-foreground:var(--primary-foreground);--color-secondary:var(--secondary);--color-secondary-foreground:var(--secondary-foreground);--color-muted:var(--muted);--color-muted-foreground:var(--muted-foreground);--color-accent:var(--accent);--color-accent-foreground:var(--accent-foreground);--color-destructive:var(--destructive);--color-border:var(--border);--color-input:var(--input);--color-ring:var(--ring);--color-chart-1:var(--chart-1);--color-chart-2:var(--chart-2);--color-chart-3:var(--chart-3);--color-chart-4:var(--chart-4);--color-chart-5:var(--chart-5);--radius-sm:calc(var(--radius) * .6);--radius-md:calc(var(--radius) * .8);--radius-lg:var(--radius);--radius-xl:calc(var(--radius) * 1.4);--radius-2xl:calc(var(--radius) * 1.8);--radius-3xl:calc(var(--radius) * 2.2);--radius-4xl:calc(var(--radius) * 2.6);--font-sans:var(--font-sans)}
+</style>
+<script>(()=>{const r=document.documentElement,m=matchMedia('(prefers-color-scheme: dark)'),s=()=>{const t=r.dataset.theme;r.classList.toggle('dark',t==='dark'||(!t&&m.matches))};s();m.addEventListener('change',s);new MutationObserver(s).observe(r,{attributes:true,attributeFilter:['data-theme']})})()</script>
+<script src="https://cdn.jsdelivr.net/npm/basecoat-css@1.4.3/dist/js/all.min.js" defer></script>
+<!-- ===== /HL KIT HEAD ===== -->
+<style>
+@media(min-width:640px){.thanh{position:sticky;top:0;z-index:10}}
+.san{position:relative;display:grid;place-items:center;height:232px;border-radius:var(--radius-2xl);background:var(--muted);cursor:pointer;width:100%;border:0;color:inherit}
+.san:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+.san svg{width:104px;height:104px;display:block}
+.san .khung{position:absolute;width:104px;height:104px;inset:0;margin:auto;outline:1px dashed color-mix(in oklab,var(--foreground) 28%,transparent)}
+.ky svg{overflow:hidden}.td svg,.nut svg{overflow:visible}.nut svg{width:24px;height:24px}.nut.trong svg{overflow:hidden}
+</style></head>
+<body class="bg-background text-foreground antialiased"><main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col gap-6">
+<header class="flex flex-col gap-2 max-w-2xl"><h1 class="text-3xl font-semibold tracking-tight">Bản tự do và bản trong khung</h1><p class="text-muted-foreground">Bản trong khung không vượt khung 24 x 24 (đường nét đứt). Bản tự do cùng hình, cùng ý, được tràn khung khi cần. Rê chuột hoặc chạm vào ô để chạy.</p></header>
+<div class="thanh bg-background flex flex-wrap items-center gap-3 py-3">
+<fieldset><legend class="sr-only">Style</legend><div class="button-group">
+<label class="btn" data-variant="outline" data-size="sm"><input type="radio" name="st" id="st-0" value="outline" checked>Outline</label>
+<label class="btn" data-variant="outline" data-size="sm"><input type="radio" name="st" id="st-1" value="outline-duo">Outline Duo</label>
+<label class="btn" data-variant="outline" data-size="sm"><input type="radio" name="st" id="st-2" value="fill">Fill</label>
+<label class="btn" data-variant="outline" data-size="sm"><input type="radio" name="st" id="st-3" value="fill-duo">Fill Duo</label></div></fieldset>
+<fieldset><legend class="sr-only">Tốc độ</legend><div class="button-group">
+<label class="btn" data-variant="outline" data-size="sm"><input type="radio" name="td" id="td-0" value="1" checked>1x</label>
+<label class="btn" data-variant="outline" data-size="sm"><input type="radio" name="td" id="td-1" value="0.5">0,5x</label>
+<label class="btn" data-variant="outline" data-size="sm"><input type="radio" name="td" id="td-2" value="0.25">0,25x</label></div></fieldset>
+<button type="button" class="btn" data-variant="outline" data-size="sm" id="het">Chạy tất cả</button></div>
+<div id="ds" class="grid gap-8"><p class="text-muted-foreground">Đang tải icon...</p></div></main>
+<script type="module">
+import { playKeyframes } from "./js/motion-runtime.js";
+const $ = (q, g = document) => g.querySelector(q), $$ = (q, g = document) => [...g.querySelectorAll(q)];
+const chon = (n) => $(`input[name=${n}]:checked`).value;
+const icons = await (await fetch("icons.json")).json();
+let so = 0;
+const svg = (i, b) => `<svg viewBox="0 0 24 24" aria-hidden="true" data-i="${i}" data-b="${b}"></svg>`;
+const o = (x, i, b, t) => `<div class="flex flex-col gap-2"><h3 class="text-sm font-medium">${t}</h3><button type="button" class="san ${b}" aria-label="Chạy ${x.n}, ${t.toLowerCase()}"><span class="khung"></span>${svg(i, b)}</button><p class="text-sm text-muted-foreground">${x[b].y}.</p><div><button type="button" class="btn nut ${b === "ky" ? "trong" : ""}" data-variant="outline">${svg(i, b)}<span>Cỡ 24 px</span></button></div></div>`;
+$("#ds").innerHTML = icons.map((x, i) => `<section class="flex flex-col gap-3" id="${x.n}"><h2 class="text-lg font-semibold">${x.n}</h2><div class="grid gap-4 sm:grid-cols-2">${o(x, i, "ky", "Trong khung")}${o(x, i, "td", "Tự do")}</div></section>`).join("");
+const ve = () => $$("svg[data-i]").forEach((s) => { s.innerHTML = icons[s.dataset.i].ve[chon("st")].replaceAll("ID", "k" + so++); });
+const chay = (s) => { playKeyframes(s, icons[s.dataset.i][s.dataset.b].spec); s.getAnimations({ subtree: true }).forEach((a) => { a.playbackRate = +chon("td"); }); };
+ve();
+$$(".san,.nut").forEach((b) => { const s = $("svg[data-i]", b); b.addEventListener("pointerenter", (e) => e.pointerType === "mouse" && chay(s)); b.addEventListener("click", () => chay(s)); });
+$$("input[name=st]").forEach((r) => r.addEventListener("change", ve));
+$("#het").addEventListener("click", () => $$("svg[data-i]").forEach(chay));
+// Cuộn tới thì chạy một lượt, hai bản cùng lúc để dễ so.
+const xem = new IntersectionObserver((ds) => ds.forEach((d) => { if (d.isIntersecting) { xem.unobserve(d.target); setTimeout(() => $$("svg[data-i]", d.target).forEach(chay), 250); } }), { threshold: 0.5 });
+$$("section").forEach((s) => xem.observe(s));
+document.body.dataset.ok = "";
+</script></body></html>

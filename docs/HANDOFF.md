@@ -20,6 +20,8 @@ Trạng thái hiện tại và việc tiếp theo. Cập nhật cuối mỗi phi
 - Phép đo thêm: `scripts/motion-vat/nhoe.cjs` (nhoè lúc đổi hình), `giat.cjs` (nhảy ở cuối), `khung.cjs` (vượt khung).
 - `book-open` Outline trên web đang sai gáy (SVGO bỏ đoạn `h0`), đã sửa ở `scripts/lib/svg-normalize.ts` trên nhánh này.
 - Lỗi có sẵn trên web đang chạy: rê chuột lại giữa chừng thì icon quay nhiều bị văng (157 trên 172 icon thử). Đã sửa ở `src/lib/motion-runtime.ts` trên nhánh này; cần gộp và phát hành gói npm mới tới người dùng, chờ Linh bảo.
+- **Khung 24 x 24 (31/12/2026)**: 540 file `motion/ky/` đã nhân 4/3, so số ở 401 thời điểm khớp bản cũ. `xem.ts` đo ở 72 điểm ảnh (3 mỗi đơn vị); 54 như cũ thì báo lệch sai.
+- **Bản tự do**: `motion/ky-td/<tên>.mjs` (10 icon thử), mượn hình `ve` của `motion/ky`, chỉ viết lại chuyển động; kiểm bằng `npm run motion:ky -- <tên> <thư mục> --tu-do`. Trang so hai bản: https://claude.ai/artifact/78GYoDFvnMt8AFNLBzrD9M (riêng tư), dựng bằng `scripts/motion-compare/tu-do.ts`. Chờ Linh duyệt rồi mới làm đợt 6.
 - Trang so sánh: https://claude.ai/artifact/2aaSrXAb8XMQEpvMvJ44Mo, cách dựng ở `scripts/motion-compare/README.md`.
 - Còn lại: nối `motion/ky/` vào web, gói npm, Animated SVG, Lottie; thử Safari, Firefox.
 

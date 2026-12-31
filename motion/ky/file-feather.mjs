@@ -1,5 +1,5 @@
-import { spec, net, mang, den, AN } from "./_dung.mjs";
-import { gap, netGoc, nenDuo, trangTo, trangDuo, netDen } from "./file.mjs";
+import { spec, net, mang, den, track, AN } from "./_dung.mjs";
+import { gap, tai, netGoc, nenDuo, trangTo, trangDuo, netDen } from "./file.mjs";
 import { diemTheo, vienHo, netVien, dauNet, rai } from "./file-clip.mjs";
 import { vietNet } from "./pin-pen.mjs";
 const LONG = "M14.3333 23C14.3333 23 15.2427 15.012 23 14.3333C21.0933 16.5867 23 21 18 21", LONGN = "M23 14.3333C20.7081 16.4249 24.0459 22.4773 14.9452 20.6972 17.0813 15.1121 21.5092 14.3556 23 14.3333Z";
@@ -8,7 +8,10 @@ const LONGT = "M23.8887 13.8731C23.7025 13.5137 23.3327 13.3021 22.9135 13.3372C
 const MEP = "M11.3533 22.66C11.756 19.268 14.3653 12.8867 21.3333 11.5427", MEP_DAI = [[11.1, 30], ...rai(MEP, 0.4), [30, 11]];
 /** Lông viết bằng vietNet (ngòi của pin-pen) dời về ngòi 14.3333 23; nang: dòng viết cao hơn ngòi lúc nghỉ bao nhiêu; k: thân lông võng trễ theo tay viết; r: góc nghiêng cả lông. */
 export const longViet = (dur, o, { nang, than, k, r }) => {
-  const B = vietNet(o), but = { ...B.but, o: "14.3333 23", k, r, ty: B.but.ty.replace(/([\d.]+)([A-Z]) (-?[\d.]+)/g, (_, t, e, v) => `${t}${e} ${+t >= o.T0 && +t <= o.T1 ? +(+v - nang).toFixed(3) : v}`) };
+  // Mực thu về còn dưới 3,4 đơn vị thì tắt hẳn, không để lại cục ở ngòi.
+  const B0 = vietNet(o), [A, het] = o.thu, D = track("d", B0.muc.d, dur), P = [...B0.net.matchAll(/([\d.]+) ([\d.]+)/g)].map((m) => [+m[1], +m[2]]), dai = P.reduce((s, q, i) => (i ? s + Math.hypot(q[0] - P[i - 1][0], q[1] - P[i - 1][1]) : 0), 0);
+  let tat = A; while (tat < het - 1 && (1 + tai(D, tat)) * dai > 3.4) tat++;
+  const B = { ...B0, muc: { ...B0.muc, op: `${o.T0 - 1}L 0, ${o.T0}L 1, ${tat - 1}L 1, ${tat}L 0` }, thay: (t) => (t >= tat ? [] : B0.thay(t)) }, but = { ...B.but, o: "14.3333 23", k, r, ty: B.but.ty.replace(/([\d.]+)([A-Z]) (-?[\d.]+)/g, (_, t, e, v) => `${t}${e} ${+t >= o.T0 && +t <= o.T1 ? +(+v - nang).toFixed(3) : v}`) };
   const M = diemTheo(dur, but), doi = ([x, y]) => [x + 1, y + 0.3333 - nang], ho = (t) => { const v = B.thay(t); return [{ d: MEP_DAI.map(M(t)), r: 0 }, ...(v.length ? [{ d: v.map(doi), r: 2.6 }] : [])]; };
   return { bp: { than, long: but, muc: B.muc, chu: dauNet(dur, { than, duong: "M7.6667 13H13.6667", dau: [13.6667, 13], ho, khe: 1.6 }), ...vienHo(dur, { than, phai: [20.3333, 10.7572], duoi: [10.4984, 21.6667], ho }) }, muc: B.net.replace(/([\d.]+) ([\d.]+)/g, (_, x, y) => doi([+x, +y]).map((v) => v.toFixed(2)).join(" ")) };
 };
@@ -22,7 +25,7 @@ export const veLong = (muc) => {
     "fill-duo": trangDuo(HO) + net("than", L1) + net("chu", L2) + m + mang("long", LONGT),
   };
 };
-const DUR = 940, L = longViet(DUR, { x: 9.1, rong: 5.6, cao: 0.9, song: 1, goc: [0, 0], T0: 180, T1: 560, dau: [[2, "L", -0.14, -0.14, 0], [95, "O", -2, -1.5, 0]], dat: "G", thu: [572, 645], ve: [[635, "G", 1.15, -0.5, 0], [800, "G", -0.35, -0.1, 0], [880, "G", -0.14, -0.14, 0], [DUR - 3, "L", -0.14, -0.14, 0], [DUR - 1, "L", 0, 0, 0]] }, {
+const DUR = 940, L = longViet(DUR, { x: 9.1, rong: 5.6, cao: 0.9, song: 1, goc: [0, 0], T0: 180, T1: 560, dau: [[2, "L", -0.14, -0.14, 0], [95, "O", -2, -1.5, 0]], dat: "G", thu: [575, 625], ve: [[635, "G", 1.15, -0.5, 0], [800, "G", -0.35, -0.1, 0], [880, "G", -0.14, -0.14, 0], [DUR - 3, "L", -0.14, -0.14, 0], [DUR - 1, "L", 0, 0, 0]] }, {
   nang: 0.4, k: "180L 0, 300S -5, 480S 5, 640S 4, 790S 0", r: "95O 7, 180L 7, 370S 1.5, 550S -11, 640S -10.5, 800G 1, 880G 0",
   than: { o: "20.3333 8.3333", r: "110L 0, 280S 5.4, 350S 5.4, 560S -1.8, 620S -1.8, 780G .6, 890G 0", ty: "110L 0, 280S .15, 350S .15, 560S 0" },
 });

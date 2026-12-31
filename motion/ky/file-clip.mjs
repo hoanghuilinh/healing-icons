@@ -1,4 +1,4 @@
-import { spec, net, mang, den, track, AN } from "./_dung.mjs";
+import { spec, net, den, track, AN } from "./_dung.mjs";
 import { gap, khung, tai, netGoc, nenDuo, trangTo, trangDuo, netDen } from "./file.mjs";
 import { chia, dodai } from "./link-2-slash.mjs";
 // ===== Dùng chung cho các trang giấy khuyết góc dưới phải (file-clip, file-feather, file-music) =====

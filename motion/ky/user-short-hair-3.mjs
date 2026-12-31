@@ -9,7 +9,7 @@ export default {
   y: "Mái tóc vuông bị ấn bẹp dí xuống đầu, cổ rụt vai lún, vừa buông tay thì khối tóc bật vọt lên cao như cột lò xo, tụt xuống hơi bẹp một cái rồi đứng vuông vức lại",
   spec: spec(880, {
     dau: { o: "12 14.6667", ty: "190G 1.5, 235L 1.5, 370O 1.25, 475L 1.25, 640G .5, 760G 0" },
-    toc: { o: "12 8", up: "dau", ty: "190G 1.95, 235L 1.95, 370O -2.32, 475L -2.25, 620G .9, 735G -.3, 840G 0" },
+    toc: { o: "12 8", up: "dau", ty: "190G 1.95, 235L 1.95, 370O -2.32, 475L -2.25, 625G .9, 800G 0" },
     vai: { o: "12 22.3333", ty: "190G .9, 235L .9, 370O .7, 475L .7, 640G .2, 760G 0", sy: "190G .84, 235L .84, 370O .92, 475L .92, 640G .95, 770G 1" },
   }, { tron: true }),
   ve: {

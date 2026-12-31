@@ -35,9 +35,9 @@ export const moc = (M) => (t) => { const i = M.findIndex((m) => t <= m[0]); if (
 export default {
   y: "Chỏm tóc vểnh bị vít cong xuống che trán, vừa buông ra thì quất ngược lên rồi rung bần bật như cây thước bị búng, đầu lắc theo từng nhịp, rung nhỏ dần rồi yên",
   spec: spec(920, {
-    dau: { o: "12 14.6667", r: "190G 4, 225L 4, 345G 15, 465G 4, 570G 6, 690G -1, 820G 0", ty: "190G .4, 225L .4, 345G 1.1, 465G .8, 570G .6, 700G 0" },
-    ...chom(920, moc([[0, 0], [185, 52], [225, 52], [355, -40], [465, 27], [565, -17], [655, 9], [740, -4], [815, 0]])),
-    vai: { o: "12 22.3333", sy: "190G .94, 225L .94, 345G .87, 465G .93, 570G .92, 700G 1" },
+    dau: { o: "12 14.6667", r: "190G 4, 225L 4, 345G 6, 465G 1, 570G 3, 690G -1, 820G 0", ty: "190G .4, 225L .4, 345G 1.7, 465G 1.2, 570G .7, 700G 0" },
+    ...chom(920, moc([[0, 0], [185, 42], [225, 42], [355, -48], [465, 27], [565, -17], [655, 9], [740, -4], [815, 0]])),
+    vai: { o: "12 22.3333", ty: "225L 0, 345G .7, 465G .5, 570G .2, 700G 0", sy: "190G .94, 225L .94, 345G .87, 465G .9, 570G .93, 700G 1" },
   }, { tron: true }),
   ve: {
     outline: net("dau", CAM) + net("dau", TRAN) + toc(NGHIN) + net("vai", VAI, 2),

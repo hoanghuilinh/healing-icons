@@ -30,8 +30,8 @@ const vien = (c) => net("goc", SAU, c) + net("trai", chia(NUA.trai), c, AN) + ne
 export default {
   y: "Hai tờ giấy cùng nhấc lên và tách ra, rơi xuống mặt bàn dỗ cho bằng đáy: tờ trước chạm trước, tờ sau rơi thẳng xuống đứng ngang hàng bên trái, cả hai bẹp nhẹ rồi nẩy, tờ sau bật trở lên chỗ cao cũ",
   spec: spec(900, haiTo(900,
-    { tx: "150S -1.75, 560L -1.75, 710G 0", ty: "140O -.75, 185L -.75, 395F 7.5, 470O 7.5, 700G -.6, 820G 0", sx: "150S .94, 560L .94, 710G 1", sy: "185L 1, 385F 1.04, 440O .87, 540G 1.03, 700G 1" },
-    { tx: "150S 1.75, 560L 1.75, 710G 0", ty: "150O -2, 175L -2, 325F .2, 385L .2, 475O -1.1, 590F 0", sx: "150S .94, 560L .94, 710G 1", sy: "175L 1, 320F 1.03, 370O .9, 475G 1.03, 590F 1, 640O .96, 760G 1" },
+    { tx: "150S -1.75, 560L -1.75, 710G 0", ty: "140O -.75, 185L -.75, 395F 7.5, 505O 7.5, 700G -.6, 820G 0", sx: "150S .94, 560L .94, 710G 1", sy: "185L 1, 385F 1.04, 440O .87, 540G 1.03, 700G 1" },
+    { tx: "150S 1.75, 560L 1.75, 710G 0", ty: "150O -2, 175L -2, 325F .2, 362O -.5, 405F .2, 500L .2, 590G 0", sx: "150S .94, 560L .94, 710G 1", sy: "175L 1, 320F 1.03, 345O .95, 390G 1, 440O .9, 540G 1.02, 640G 1" },
     { sx: "20L 1, 130S .86, 560L .86, 720G 1", sy: "20L 1, 130S .92, 560L .92, 720G 1" }), { tron: true }),
   ve: {
     outline: sau(2) + truoc,

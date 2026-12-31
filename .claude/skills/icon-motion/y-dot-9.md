@@ -45,3 +45,4 @@
 | 6 | xong hai bản, đã soát độc lập và sửa. language đổi ý: hai chữ chạy trọn vòng quanh nhau như đu quay. Hàm chung: `roiNay`, `reoThu`, `xapThu`, `hoiDap`, `vongChu` | envelope-phone rung nhỏ ở 16 px trong khung |
 | 7 | ĐANG VIẾT, `message.mjs` trong repo là bản nháp (nhóm 8 nhập hàm từ đó) | |
 | 8 | viết xong hai bản, đã xem ảnh, CHỜ SOÁT ĐỘC LẬP. clip, flag, quote nhập từ `message.mjs` (nhóm 7): nhóm 7 sửa thì đo lại cả ba. Hàm chung: `lonKep`, `lon`, `doiDong`, `keoCo`, `vungTen`, `haiGiot`, `giotRoi` | message-clip nhịp siết khó thấy ở 16 px |
+| 9 | viết xong hai bản, đã xem ảnh, CHỜ SOÁT ĐỘC LẬP. msg-2 đổi ý: giọt bật dậy đứng trên góc nhọn. Hàm chung: `msg-arrow-right.mjs` (`tronNe`, `veTronNe` cho msg-clip, msg-flag; `banTen`), `messages.mjs` (`cung`), `message-writing.mjs` (`baBi`), `message-smile.mjs` (`nhech`) | msg-arrow-right góc cắt nhỏ ở Fill lúc cuốn vào |

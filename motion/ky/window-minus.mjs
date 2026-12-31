@@ -5,14 +5,14 @@ import { truNgang } from "./map-minus.mjs";
 const LIEN = "M5 3.6667H19C20.4728 3.6667 21.6667 4.8606 21.6667 6.3333V17.6667C21.6667 19.1395 20.4728 20.3333 19 20.3333H5C3.5272 20.3333 2.3333 19.1395 2.3333 17.6667V6.3333C2.3333 4.8606 3.5272 3.6667 5 3.6667Z";
 const TT = "M2.3333 6.4V6.3333C2.3333 4.8606 3.5272 3.6667 5 3.6667H5.0667", TP = "M18.9333 3.6667H19C20.4728 3.6667 21.6667 4.8606 21.6667 6.3333V6.4", DP = "M21.6667 17.6V17.6667C21.6667 19.1395 20.4728 20.3333 19 20.3333H18.9333", DT = "M5.0667 20.3333H5C3.5272 20.3333 2.3333 19.1395 2.3333 17.6667V17.6";
 const PHANG = AN + ' style="stroke-linecap:butt"', tron = (x, y, r) => `M${x} ${y - r}a${r} ${r} 0 1 0 0 ${2 * r}a${r} ${r} 0 1 0 0 ${-2 * r}`;
-const NHAY = (t) => `${t}G 1, ${t + 80}O .5, ${t + 190}G 1.2, ${t + 300}G 1`;
-/** Bộ phận của cửa sổ. trai, phai, tren, day: dãy mốc dời của bốn cạnh; n1, n2: lúc chấm trái, chấm phải nháy. */
-export const boGoc = (dur, { trai, phai, tren, day, n1, n2 }) => {
+const NHAY = (t, nay) => `${t}G 1, ${t + 80}O .5, ${t + 190}G ${nay}, ${t + 300}G 1`;
+/** Bộ phận của cửa sổ. trai, phai, tren, day: dãy mốc dời của bốn cạnh; n1, n2: lúc chấm trái, chấm phải nháy; nay: chấm nẩy to mấy lần. */
+export const boGoc = (dur, { trai, phai, tren, day, n1, n2, nay = 1.2 }) => {
   const [l, r, t, b] = [trai, phai, tren, day].map((m) => { const K = track("tx", m, dur); return (x) => tai(K, x); }), n = Math.round(dur / 10);
   const ghi = (f) => Array.from({ length: n + 1 }, (_, i) => (dur * i) / n).map((x) => `${+x.toFixed(2)}L ${f(x).toFixed(4)}`).join(", ");
   const op = `0L 0, 1L 1, ${dur - 3}L 1, ${dur - 2}L 0`, L = ghi(l), R = ghi(r), T = ghi(t), B = ghi(b), goc = (x, y) => ({ o: "12 12", tx: x, ty: y, op });
   const rong = (w) => ghi((x) => 1 + (r(x) - l(x)) / w), cao = (h) => ghi((x) => 1 + (b(x) - t(x)) / h), ngang = (y) => ({ o: "5 12", tx: L, ty: y, sx: rong(14), op }), doc = (x) => ({ o: "12 6.3333", tx: x, ty: T, sy: cao(11.3333), op });
-  const c = Object.fromEntries([["c1", 5.6667, 7, n1], ["c2", 9, 7, n2], ["t1", 5.3333, 6.6667, n1], ["t2", 9.3333, 6.6667, n2], ["d1", 5, 6.3333, n1], ["d2", 8.3333, 6.3333, n2]].map(([k, x, y, m]) => [k, { o: `${x} ${y}`, up: "neo", s: NHAY(m) }]));
+  const c = Object.fromEntries([["c1", 5.6667, 7, n1], ["c2", 9, 7, n2], ["t1", 5.3333, 6.6667, n1], ["t2", 9.3333, 6.6667, n2], ["d1", 5, 6.3333, n1], ["d2", 8.3333, 6.3333, n2]].map(([k, x, y, m]) => [k, { o: `${x} ${y}`, up: "neo", s: NHAY(m, nay) }]));
   return {
     lien: { o: "12 12", op: `0L 1, 1L 0, ${dur - 3}L 0, ${dur - 2}L 1` }, neo: { o: "12 12", tx: L, ty: T },
     tt: goc(L, T), tp: goc(R, T), dp: goc(R, B), dt: goc(L, B), ct: ngang(T), cd: ngang(B), cl: doc(L), cr: doc(R),
@@ -41,15 +41,16 @@ export const veCua = (dau, lo, thung) => {
 export const DAI = 13.3333, NGHI = "M15.3333 13H8.6667", DONG = `M15.3333 13H${(15.3333 - DAI).toFixed(4)}`;
 /** moc: [lúc, đường cong, đầu trái, đầu phải]; ty: dãy mốc dời dọc. */
 export const truGiuaCua = (dur, moc, ty) => { const k = truNgang(dur, moc.map(([t, e, a, b]) => [t, e, a + 7.6667, b + 7.6667]), { ty }); return { tru: { ...k.tru, o: "12 13" }, trun: { ...k.trun, o: "12 13" } }; };
-const DUR = 860;
+const DUR = 940;
 export default {
-  y: "Dấu trừ co về giữa, cửa sổ rướn cao lên, rồi dấu trừ bật dài ra thì cả cửa sổ sập xuống đáy, lùn và hẹp lại như bị thu nhỏ, hai chấm nháy lần lượt, rồi cửa sổ bật cao về cỡ cũ",
+  y: "Dấu trừ co về giữa, cửa sổ rướn cao lên, rồi dấu trừ bật dài ra thì cả cửa sổ sập xuống đáy, lùn và hẹp lại như bị thu nhỏ, rồi cửa sổ bật cao về cỡ cũ, hai chấm nháy lần lượt",
   spec: spec(DUR, {
+    // Lúc bẹp: gạch ngắn lại, nằm xa chấm và chấm không nháy, nếu không trông như mặt người.
     ...boGoc(DUR, {
-      trai: "150O -.5, 215L -.5, 400S 1.6, 465L 1.6, 630G -.4, 770G 0", phai: "150O .5, 215L .5, 400S -1.6, 465L -1.6, 630G .4, 770G 0",
-      tren: "150O -1.1, 215L -1.1, 400S 7.2, 465L 7.2, 630G -1.1, 770G 0", day: "150O -.3, 215L -.3, 400S 2.2, 465L 2.2, 630G -.4, 770G 0", n1: 430, n2: 510,
+      trai: "150O -.5, 215L -.5, 400S 1.3, 470L 1.3, 650G -.4, 800G 0", phai: "150O .5, 215L .5, 400S -1.3, 470L -1.3, 650G .4, 800G 0",
+      tren: "150O -1.1, 215L -1.1, 400S 5.9, 470L 5.9, 650G -1.1, 800G 0", day: "150O -.3, 215L -.3, 400S 2.2, 470L 2.2, 650G -.4, 800G 0", n1: 550, n2: 630,
     }),
-    ...truGiuaCua(DUR, [[0, "L", 8.6667, 15.3333], [150, "O", 10.9, 13.1], [190, "L", 10.9, 13.1], [345, "S", 7.4, 16.6], [465, "L", 7.4, 16.6], [630, "G", 8.9, 15.1], [770, "G", 8.6667, 15.3333]], "150O -.6, 215L -.6, 400S 5.35, 465L 5.35, 630G -.75, 770G 0"),
+    ...truGiuaCua(DUR, [[0, "L", 8.6667, 15.3333], [150, "O", 10.9, 13.1], [190, "L", 10.9, 13.1], [290, "S", 7.4, 16.6], [360, "G", 8.5, 15.5], [470, "L", 8.5, 15.5], [650, "G", 8.8, 15.2], [800, "G", 8.6667, 15.3333]], "150O -.6, 215L -.6, 400S 6, 470L 6, 650G -.75, 800G 0"),
   }, { tron: true }),
   ve: veCua((c) => net("trun", NGHI, c) + net("tru", DONG, c, AN), netDen("trun", NGHI) + netDen("tru", DONG, 2, AN), "m10 6H8.6667c-.552 0-1-.448-1-1s.448-1 1-1h6.6667c.552 0 1 .448 1 1s-.448 1-1 1Z"),
 };

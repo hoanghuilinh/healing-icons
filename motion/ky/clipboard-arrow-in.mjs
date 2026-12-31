@@ -14,7 +14,7 @@ export default {
   spec: spec(900, {
     ten: { o: "15 13.6667", tx: "140O 2.2, 170L 2.2, 325F -3.2, 420O -4.4, 475L -4.4, 660G .5, 790G 0" },
     ...bangHo("12 3.6667", { r: "315L 0, 420O 8, 465L 8, 630G -3, 780G 0", tx: "315L 0, 420O -.6, 465L -.6, 630G .2, 780G 0" }, undefined, undefined, { sx: "260L 1, 400O 2, 490L 2, 700G 1" }),
-    ...boKep({ r: "320L 0, 380O -10, 455G 4, 530G -8, 605G 6, 695G -3, 780G 0", mo: [[320, 370, 690, 780]] }),
+    ...boKep({ r: "320L 0, 380O -10, 455G 4, 530G -8, 605G 6, 695G -3, 780G 0", mo: [] }),
   }, { tron: true }),
   // Fill: khe quanh mũi tên đi theo mũi tên, khe ở miệng bảng đi theo bảng.
   ve: veBang({ vien: [["v2", V2("C18.4733 21.6667 19.6667 20.4733 19.6667 19V17.6667")], ["v1", V1]], lo: netDen("ten", MUI, 6) + netDen("ten", CAN, 6) + netDen("cua", "M18 13.6667H19.6667", 6) }, (c) => net("ten", MUI, c) + net("ten", CAN, c)),

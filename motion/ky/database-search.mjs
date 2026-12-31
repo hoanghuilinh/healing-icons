@@ -18,7 +18,7 @@ export const kinhTru = (dur, vong, { r, s }, ty, moc = []) => {
 const DUR = 940, LO = (p) => den(p, "M18 12a6 6 0 1 0 0 12a6 6 0 1 0 0-12");
 export default {
   y: "Kính lúp lia một vòng dọc bên hông trụ để dò rồi áp lại chỗ cũ, kính soi tới tầng nào thì tầng đó nhô lên: vành dưới, vành giữa, rồi mặt đĩa, kính đi qua thì tầng đó hạ xuống",
-  spec: spec(DUR, kinhTru(DUR, { T0: 110, T1: 610, len: [0.2, -4], vao: [-1.5, -0.3], ra: 0.4, buong: 8, da: `2L -.16, ${DUR - 2}L -.16, ${DUR - 1}L 0` },
+  spec: spec(DUR, kinhTru(DUR, { T0: 110, T1: 610, len: [0.2, -3.3], vao: [-1.5, -0.3], ra: 0.4, buong: 8, da: `2L -.16, ${DUR - 2}L -.16, ${DUR - 1}L 0` },
     { r: "110O -10, 260G 0, 480L 0, 620G -6, 740G 1, 840G 0", s: "110O .88, 270G 1.04, 440L 1.04, 620G .93, 780G 1" },
     { day: "160L 0, 260O -1.5, 420S .3, 540G 0", giua: "245L 0, 345O -1.8, 510S .4, 640G 0", dia: "310L 0, 410O -1.55, 600S .5, 740G 0" }, [2, DUR - 2, DUR - 1]), { tron: true }),
   ve: tru({ giua: chia(HINH.giua), day: chia(HINH.day), khoi2: KHOI2D, ho: LO("kinh") + netDen("kinh", "M18 18L30 30", 12) }, (c, s) =>

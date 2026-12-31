@@ -11,12 +11,13 @@ const HINH = [
   ["vuong", "M10.8 13.3333H8.5333C7.8707 13.3333 7.3333 13.8707 7.3333 14.5333V16.8C7.3333 17.4627 7.8707 18 8.5333 18H10.8C11.4627 18 12 17.4627 12 16.8V14.5333C12 13.8707 11.4627 13.3333 10.8 13.3333Z"],
 ];
 /** Tờ thiết kế (họ design-file-*) ở bốn style. Bộ phận: "than" mặt giấy và khoảng khuyết, "vien" viền từ góc vát vòng qua trái tới đầu hở ở đáy, "canh" cạnh phải có đầu hở (hai nét này né dấu), "tamgiac", "tron", "vuong" ba hình trên giấy, đi theo than.
- * phai: cạnh phải dừng ở y nào; day: cạnh đáy dừng ở x nào; ho: các lỗ khoét quanh dấu, đi theo dấu; dau(màu, style). */
-export const veThietKe = ({ phai, day, ho }, dau) => {
+ * phai: cạnh phải dừng ở y nào; day: cạnh đáy dừng ở x nào; ho: các lỗ khoét quanh dấu, đi theo dấu; giu: lỗ đi theo tờ giấy, chỉ ở Outline Duo, để mặt nhạt không thò quá đầu nét đáy; dau(màu, style). */
+export const veThietKe = ({ phai, day, ho, giu = "" }, dau) => {
+  const loMat = ho.replaceAll('data-part="duoi"', 'data-part="duoim"') + giu;
   const vien = net("vien", chia(vienGiay(day))) + net("canh", canhPhai(phai)), hinh = HINH.map(([n, d]) => mang(n, d)).join(""), lo = ho;
   return {
     outline: vien + hinh + dau(2, "outline"),
-    "outline-duo": khoet(lo, mang("than", NEN, 2, 'opacity=".3"'), "n") + vien + hinh + dau(1, "outline-duo"),
+    "outline-duo": khoet(loMat, mang("than", NEN, 2, 'opacity=".3"'), "n") + vien + hinh + dau(1, "outline-duo"),
     fill: khoet(HINH.map(([n, d]) => den(n, d)).join("") + lo, mang("than", TO), "f") + dau(2, "fill"),
     "fill-duo": khoet(lo, mang("than", TO, 2, 'opacity=".4"'), "d") + hinh + dau(1, "fill-duo"),
   };
@@ -40,7 +41,10 @@ const TEN = "M23 19.6667L19.6667 23L16.3333 19.6667M19.6667 22.6667V16.3333", CH
 /** Mũi tên và tờ giấy: ten, than là hai bộ phận; hai cạnh hở tự né mũi tên. duoi: phần lỗ khoét kéo từ hai cánh xuống dưới, để mũi tên nhấc lên thì góc giấy phía dưới không lòi ra thành gai; lúc nghỉ nằm gọn trong lỗ của mũi tên. */
 export const taiVe = (dur, ten, than, khe) => {
   const dau = { o: "19.6667 24", ...ten }, M = theo(dur, dau), t2 = { o: "12 22.6667", ...than };
-  return { dau, duoi: { o: "19.6667 19.6667", up: "dau", s: `0L 1, 125L 2.5, ${dur - 180}L 2.5, ${dur - 40}G 1` }, than: t2, ...neGiay(dur, t2, CHO, (t) => { const m = M(t); return [{ d: [[23, 19.6667], [19.6667, 23], [16.3333, 19.6667]].map(m), r: 1 }, { d: [m([19.6667, 22.6667]), m([19.6667, 16.3333])], r: 1 }]; }, khe) };
+  const duoi = { o: "19.6667 19.6667", up: "dau", s: `0L 1, 125L 2.5, ${dur - 180}L 2.5, ${dur - 40}G 1` };
+  // Outline Duo: mặt giấy nhạt không được thò quá đầu nét đáy, nên phần lỗ này không dạt ngang theo mũi tên, và thấp hơn một chút để không sát hình tròn.
+  const duoim = { ...duoi, ty: `0L 0, 125L 1.2, ${dur - 180}L 1.2, ${dur - 40}G 0`, tx: dau.tx.replace(/ (-?)([\d.]+)(?=,|$)/g, (_, a, b) => ` ${a || !+b ? "" : "-"}${b}`) };
+  return { dau, duoi, duoim, than: t2, ...neGiay(dur, t2, CHO, (t) => { const m = M(t); return [{ d: [[23, 19.6667], [19.6667, 23], [16.3333, 19.6667]].map(m), r: 1 }, { d: [m([19.6667, 22.6667]), m([19.6667, 16.3333])], r: 1 }]; }, khe) };
 };
 const DUR = 920, T = 350;
 export default {
@@ -51,5 +55,5 @@ export default {
       { ty: `${T - 8}L 0, ${T + 65}O 1.05, ${T + 105}L 1.05, 640G -.2, 780G 0`, r: `${T - 8}L 0, ${T + 65}O 1.3, ${T + 105}L 1.3, 640G -.6, 780G 0` }),
     ...nayHinh(T, { tre: 45 }),
   }, { tron: true }),
-  ve: veThietKe({ ...CHO, ho: netDen("dau", TEN, 6) + netDen("duoi", "M18.3333 19.6667L19.6667 21L21 19.6667V25.4H18.3333Z", 2.4, 'style="fill:#000"') }, (c) => net("dau", TEN, c)),
+  ve: veThietKe({ ...CHO, ho: netDen("dau", TEN, 6) + netDen("duoi", "M18.3333 19.6667L19.6667 21L21 19.6667V25.4H18.3333Z", 2.4, 'style="fill:#000"'), giu: netDen("than", "M23 19.6667L19.6667 23L16.3333 19.6667", 6) }, (c) => net("dau", TEN, c)),
 };

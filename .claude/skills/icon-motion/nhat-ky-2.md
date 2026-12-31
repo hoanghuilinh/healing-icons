@@ -133,3 +133,5 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Lỗ khoét trong bản tô trượt theo phối cảnh: giãn quá khoảng 1,3 lần là đổi hẳn hình (viên ngọc thành cái hộp), dù nét ở bản viền trượt nhiều hơn vẫn ổn (`gem-sparkle`).
 - Các bậc cao thấp cùng lún: giữ chênh lệch từ 1 đơn vị trở lên ở mọi lúc, không thì nhập khối (`ranking-star`).
 - Tia lửa cháy theo ngòi: cho đi trước đầu ngòi khoảng 1,3 đơn vị, nằm ngay trên đầu ngòi là dính cục ở một màu (`bomb-sparkle`).
+- Hai vật vốn chồng nhau: hoặc luôn chồng, hoặc tách hẳn từ 1 đơn vị; lưng chừng là khe sợi tóc nhấp nháy (`image-depth-sparkle`).
+- Giấy cắm trong khay mà nghiêng quá 8 độ thì chân giấy thò khỏi mép khay: dời ngang bù và thu ngang nhẹ (`archive-content-2`).

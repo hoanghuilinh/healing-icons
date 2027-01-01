@@ -90,6 +90,9 @@
 - **Hai mũi tên ngắn đối nhau** (11/2): ngạnh xoè quá 8 độ khi thân ngắn thì đọc thành ")(". Đuôi phải luôn thò ra sau ngạnh; giữ đỉnh gần đứng yên, để đuôi dồn vào.
 - **Vòng mũi tên và tâm** (11/2): co giãn bằng `s` làm nét dày mỏng thấy rõ. Tâm 0,82 đến 1,15, cung 0,92 đến 1,08 thì ở 24 px không thấy.
 - **Ba cung rượt nhau** (11/2): khoảng trống giữa hai cung nhắm dưới 100 độ, quá 150 là mất cân và nền duo trông như lệch.
+- **Vật đạp lên vật** (11/7): khe lúc chạm phải giữ gần như không đổi tới khi bật (0,9 đến 1,3); nở ra giữa chừng thì nhìn như vật dưới tự né. Ở 16 px khe 0,86 kéo dài nhoè thành một khối.
+- **Dấu góc nghiêng hay uốn** (11/12): nghiêng quá 8 độ thì `chevron-left` đọc thành góc chéo; cánh cong úp vào vạch thì thành hai dấu góc lồng nhau, mất vạch. Cánh ngắn nhất 4,6, ngắn hơn là mẩu vụn ở 16 px.
+- **Hai góc bung ra** (11/12): cạnh dài thêm tối đa khoảng 6, quá nữa khép thành ô vuông, hết là dấu góc.
 
 ## Ý đã dùng
 | Icon | Động tác |

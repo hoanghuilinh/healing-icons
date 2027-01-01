@@ -12,6 +12,6 @@ const P = {
 };
 export default {
   y: "Như ép khuôn bánh: bốn mẩu dang ra, hai bên ập vào cộp một tiếng làm trên dưới phòi ra, rồi trên dưới ập xuống cộp tiếng nữa cho khít, cả bốn dội nhẹ ra",
-  spec: ep(920, { x: "180S 2.4, 210L 2.4, 325S -.72, 500L -.72, 640S .9, 790S -.15, 890G 0", y: "180S 2, 260L 2, 345S 2.6, 375L 2.6, 490S -.72, 515L -.72, 655S .9, 800S -.15, 895G 0", r: "300L 0, 365S 7, 470S 0" }),
+  spec: ep(920, { x: "180S 2.4, 210L 2.4, 325S -.72, 500L -.72, 640S .9, 790S -.15, 890G 0", y: "180S 2, 305L 2, 372S 2.6, 380L 2.6, 497S -.72, 522L -.72, 660S .9, 800S -.15, 895G 0", r: "312L 0, 375S 7, 477S 0" }),
   ve: veGocs([["b", BON.b, P.TP, 2], ["d", BON.d, P.DT, 2], ["a", BON.a, P.TT, 1], ["c", BON.c, P.DP, 1]]),
 };

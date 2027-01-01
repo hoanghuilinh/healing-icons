@@ -45,12 +45,12 @@ export const veGocs = (ds, bep = false) => {
 };
 /** Bốn tam giác ở bốn góc: a trên trái, b trên phải, c dưới phải, d dưới trái. */
 export const BON = { a: hinhGoc([4, 4], [1, 1], 4.528), b: hinhGoc([20, 4], [-1, 1], 4.528), c: hinhGoc([20, 20], [-1, -1], 4.528), d: hinhGoc([4, 20], [1, -1], 4.528) };
-/** Chốt bung: bốn góc cùng bị nén `nen` vào giữa xong lúc `t0`; chốt nào tới lượt (gio: ms bật của a, b, c, d) thì văng ra `ra` trong `lau` ms (quãng nén + ra chia cho lau giữ dưới .054 để không nhảy khung), cả cụm còn lại bị giật lùi `giat` về phía đối diện. */
-export const chot = (D, { nen, t0, gio, ra, giat, nghieng, ve, lau = 125 }) => {
+/** Chốt bung: bốn góc cùng bị nén `nen` vào giữa xong lúc `t0`; chốt nào tới lượt (gio: ms bật của a, b, c, d) thì văng ra `ra` trong `lau` ms (quãng nén + ra chia cho lau giữ dưới .054 để không nhảy khung), cả cụm còn lại bị giật lùi `giat` về phía đối diện. Chốt bung sớm chờ ở ngoài tới `giu` (còn trôi ra thêm .3 và bớt nghiêng một phần tư, không chết cứng) để có lúc cả bốn cùng mở, rồi cùng về. */
+export const chot = (D, { nen, t0, gio, ra, giat, nghieng, ve, giu, lau = 125 }) => {
   const phat = Object.entries(gio).map(([k, t]) => [BON[k].n, hamMoc(`${t}L 0, ${t + 65}S ${-giat}, ${t + 200}S 0`, D)]), lac = (i) => (t) => phat.reduce((s, [n, f]) => s + n[i] * f(t), 0);
-  return dao(D, Object.entries(BON).map(([k, T]) => { const g = gio[k], d = k === "a" || k === "c" ? 1 : -1; return [k, T, {
-    tien: `${t0}S ${-nen}, ${g}L ${-nen}, ${g + lau}S ${ra}, ${g + lau + 25}L ${ra}, ${ve[0]}S ${-ra * 0.13}, ${ve[1]}G 0`, x: lac(0), y: lac(1),
-    r: `${g}L 0, ${g + lau - 15}S ${nghieng * d}, ${g + lau + 135}S ${-nghieng * 0.3 * d}, ${ve[0]}G 0`,
+  return dao(D, Object.entries(BON).map(([k, T]) => { const g = gio[k], d = k === "a" || k === "c" ? 1 : -1, h = Math.max(g + lau + 25, giu); return [k, T, {
+    tien: `${t0}S ${-nen}, ${g}L ${-nen}, ${g + lau}S ${ra - 0.3}, ${h}S ${ra}, ${ve[0]}S ${-ra * 0.13}, ${ve[1]}G 0`, x: lac(0), y: lac(1),
+    r: `${g}L 0, ${g + lau - 15}S ${nghieng * d}, ${h - 10}S ${nghieng * 0.75 * d}, ${ve[0] - 60}S ${-nghieng * 0.25 * d}, ${ve[0] + 50}G 0`,
   }]; }));
 };
 const P = {
@@ -60,7 +60,7 @@ const P = {
   TT: { net: "M3.6667 8.528V4c0-.184.1493-.3333.3333-.3333h4.528c.2973 0 .4453.3587.236.5693l-4.528 4.528c-.2093.2093-.5693.0613-.5693-.236Z", to: "M8.528 2.6667H4c-.7347 0-1.3333.5987-1.3333 1.3333v4.528c0 .5413.3227 1.0253.8227 1.232.1667.0693.34.1027.512.1027.3467 0 .6853-.136.9413-.3907l4.528-4.528c.3827-.3827.496-.9533.2893-1.4533s-.6907-.8227-1.232-.8227Z" },
 };
 export default {
-  y: "Bốn góc bị nén chụm vào giữa như bốn chốt lò xo cài chặt, rồi từng chốt tuột bung ra góc của mình theo thế bắt chéo, mỗi cú bung giật cả cụm còn lại lùi về phía đối diện",
-  spec: chot(940, { nen: 2.1, t0: 185, gio: { a: 225, c: 295, b: 365, d: 435 }, ra: 2.7, giat: 0.55, nghieng: 9, ve: [750, 885] }),
+  y: "Bốn góc bị nén chụm vào giữa như bốn chốt lò xo cài chặt, rồi từng chốt tuột bung ra góc của mình theo thế bắt chéo, mỗi cú bung giật cả cụm còn lại lùi về phía đối diện, tới khi cả bốn cùng mở thì thu về",
+  spec: chot(940, { nen: 2.1, t0: 185, gio: { a: 225, c: 295, b: 365, d: 435 }, ra: 2.2, giat: 0.55, nghieng: 9, giu: 585, ve: [780, 900] }),
   ve: veGocs([["b", BON.b, P.TP, 2], ["d", BON.d, P.DT, 2], ["a", BON.a, P.TT, 1], ["c", BON.c, P.DP, 1]]),
 };

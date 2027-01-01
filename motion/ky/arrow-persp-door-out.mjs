@@ -14,7 +14,7 @@ export default {
   y: "Cửa phối cảnh kéo giãn ra hít hơi, rút mũi tên lùi vào trong, rồi cạnh xa sập bẹp tới như ống bễ bị bóp, phụt mũi tên bắn ra khỏi miệng cửa, cửa nằm bẹp một nhịp rồi phồng lại, mũi tên lùi về chỗ",
   spec: spec(DUR, {
     ...tenManh(DUR, HINH, {
-      mui: "165S -2.3, 220L -2.3, 335F 1.4, 385O 2.2, 430L 2.2, 620S -.4, 780S 0", duoi: "165S -1.3, 215L -1.3, 345F 2.4, 405O 2.8, 440L 2.8, 630S -.4, 790S 0", cup: "165S -14, 225L -14, 325S 11, 400O -5, 600S 0",
+      mui: "165S -2.3, 250L -2.3, 365F 1.4, 412O 2.2, 445L 2.2, 620S -.4, 780S 0", duoi: "165S -1.3, 215L -1.3, 345F 2.4, 405O 2.8, 440L 2.8, 630S -.4, 790S 0", cup: "165S -14, 225L -14, 325S 11, 400O -5, 600S 0",
     }),
     ...cuaMem(DUR, CUA, XEP, { o: "20.28 12", tx: "322L 0, 385O -1, 455L -1, 640S .2, 800S 0" }),
   }, { tron: true }),

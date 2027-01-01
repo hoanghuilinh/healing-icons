@@ -1,6 +1,6 @@
 import { spec } from "./_dung.mjs";
 import { tenManh, vachVong, veManh } from "./arrow-down-to-line.mjs";
-export const HINH = { mui: [7.6667, 12], huong: [-1, 0], dai: 12.6667, toi: 19, canh: 7.5425, vach: { tam: [3.6667, 12], huong: [-1, 0], dai: 16.6667, khuc: 6 } };
+export const HINH = { mui: [7.6667, 12], huong: [-1, 0], dai: 12.6667, toi: 19, canh: 7.5425, vach: { tam: [3.6667, 12], huong: [-1, 0], dai: 16.6667, khuc: 0 } };
 /** Đường gốc bản tô lúc nghỉ [fill, fill-duo]. */
 export const TEN = [
   "M20.3333 11H10.0813l3.6267-3.6267c.3907-.3907.3907-1.024 0-1.4147s-1.024-.3907-1.4147 0l-5.3333 5.3333c-.3907.3907-.3907 1.024 0 1.4147l5.3333 5.3333c.1947.1947.4507.2933.7067.2933s.512-.0973.7067-.2933c.3907-.3907.3907-1.024 0-1.4147l-3.6267-3.6267h10.252c.552 0 1-.448 1-1s-.448-1-1-1Z",
@@ -12,7 +12,7 @@ export default {
   y: "Mũi tên nhích lùi rồi trượt nhanh về phía vạch, chợt xoè hai cánh phanh gấp, mũi khựng lại sát vạch mà không chạm, đuôi còn trớn dồn ngắn vào đầu như xe phanh dúi, giật giật hai nhịp rồi giãn về chỗ",
   spec: spec(DUR, {
     ...tenManh(DUR, HINH, {
-      mui: "150S -1.3, 185L -1.3, 310F .5, 350O 1.2, 480L 1.2, 640S -.3, 780S 0", duoi: "150S -2.2, 205L -2.2, 335F 3.4, 400O 7.2, 480S 4.6, 545S 5.3, 690S -.5, 800S 0", cup: "150S 5, 220L 5, 320O -13, 480L -13, 640S 0",
+      mui: "150S -1.7, 185L -1.7, 310F .5, 350O 1.2, 480L 1.2, 640S -.3, 780S 0", duoi: "150S -2.5, 205L -2.5, 335F 3.4, 400O 7.2, 480S 4.6, 545S 5.3, 690S -.5, 800S 0", cup: "150S 5, 220L 5, 320O -13, 480L -13, 640S 0",
     }),
     ...vachVong(DUR, HINH.vach, {}),
   }, { tron: true }),

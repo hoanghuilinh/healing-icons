@@ -4,19 +4,20 @@ import { tenManh, veManh } from "./arrow-down-to-line.mjs";
 import { sangMau2 } from "./arrow-move-to-bottom.mjs";
 // ===== Dùng chung: cửa phối cảnh mềm (arrow-persp-door-in, arrow-persp-door-out) =====
 // Viền cửa là một nét liền vẽ sẵn theo nhiều nấc biến dạng, mỗi khung hình hiện đúng một nấc, nên góc không hở, nét luôn dày 2. Nấc lấy từ chính các giá trị mà hai bản đi qua.
-// C: { lui: cửa nằm lệch trái bao nhiêu, uon(u, v, p): điểm dời [dx, dy] khi độ biến dạng là p (u: 0 ở miệng cửa, 1 ở cạnh xa; v: -1 trên, 1 dưới), cac: [[dur, dãy mốc p], ...] của mọi bản, sai: nửa bề rộng một nấc, chiThan: bản tô chỉ khoét quanh thân mũi tên }.
-const so = (n) => +n.toFixed(2), khungSo = (dur) => Math.round(dur * 0.06), ten = (p) => (p ? `c${p < 0 ? "a" : "d"}${Math.round(Math.abs(p) * 100)}` : "cua0");
+// C: { lui: cửa nằm lệch trái bao nhiêu, uon(u, v, p): điểm dời [dx, dy] khi độ biến dạng là p (u: 0 ở miệng cửa, 1 ở cạnh xa; v: -1 trên, 1 dưới), cac: [[dur, dãy mốc p], ...] của mọi bản, sai: nửa bề rộng một nấc (gần hình gốc thì nấc mịn gấp đôi), chiThan: bản tô chỉ khoét quanh thân mũi tên }.
+const DOI = 0.55, so = (n) => +n.toFixed(2), khungSo = (dur) => Math.round(dur * 0.06), ten = (p) => (p ? `c${p < 0 ? "a" : "d"}${Math.round(Math.abs(p) * 100)}` : "cua0");
 /** Các nấc: 0 (hình gốc), hai đầu mút và vừa đủ nấc để khung nào cũng lệch không quá sai. */
 export const nacCua = ({ cac, sai }) => {
-  const V = cac.flatMap(([dur, m]) => { const f = doc("tx", m, dur), n = khungSo(dur); return Array.from({ length: n + 1 }, (_, i) => f((dur * i) / n)); }), lon = Math.max(...V), nho = Math.min(...V), ra = [0];
-  for (const h of [1, -1]) { const D = V.map((v) => v * h).filter((v) => v > sai).sort((a, b) => a - b); while (D.length) { const a = D[0], W = D.filter((v) => v <= a + 2 * sai), m = (a + W.at(-1)) / 2; ra.push(+(h * m).toFixed(3)); D.splice(0, W.length); } }
+  const V = cac.flatMap(([dur, m]) => { const f = doc("tx", m, dur), n = khungSo(dur); return Array.from({ length: n + 1 }, (_, i) => f((dur * i) / n)); }), lon = Math.max(...V), nho = Math.min(...V), ra = [0], min = 0.3 * Math.max(lon, -nho);
+  for (const h of [1, -1]) { const D = V.map((v) => v * h).filter((v) => v > sai).sort((a, b) => a - b); while (D.length) { const a = D[0], W = D.filter((v) => v <= a + (a < min ? sai : 2 * sai)), m = (a + W.at(-1)) / 2; ra.push(+(h * m).toFixed(3)); D.splice(0, W.length); } }
   return ra.map((p) => (p && Math.abs(p - lon) < sai ? +lon.toFixed(3) : p && Math.abs(p - nho) < sai ? +nho.toFixed(3) : p));
 };
 /** Bộ phận của cửa: cua mang mọi nấc (dời, nghiêng liên tục), mỗi nấc chỉ bật tắt ở giữa hai khung hình. */
 export const cuaMem = (dur, C, moc, cho = {}) => {
   const f = doc("tx", moc, dur), N = nacCua(C), n = khungSo(dur), doan = [], o = cho.o ?? "20.3333 12", up = Object.keys(cho).length ? { up: "cua" } : {};
-  for (let i = 0; i <= n; i++) { const v = f((dur * i) / n), m = i > n - 2 ? 0 : N.reduce((a, b) => (Math.abs(b - v) < Math.abs(a - v) ? b : a)); if (doan.at(-1)?.m !== m) doan.push({ m, t: i && Math.round((dur * (i - 0.4)) / n) }); }
-  const op = (m) => doan.map((d, i) => (d.m !== m ? "" : `${i ? `${d.t}L 0, ${d.t + 1}L 1` : "0L 1"}${doan[i + 1] ? `, ${doan[i + 1].t}L 1, ${doan[i + 1].t + 1}L 0` : ""}`)).filter(Boolean).join(", ");
+  for (let i = 0; i <= n; i++) { const v = f((dur * i) / n), m = i > n - 2 ? 0 : N.reduce((a, b) => (Math.abs(b - v) < Math.abs(a - v) ? b : a)); if (doan.at(-1)?.m !== m) doan.push({ m, t: i && (dur * (i - 0.162)) / n }); }
+  // Nấc mới hiện trong DOI ms, nấc cũ tắt ngay sau đó. samplePlan bỏ mốc cách mốc trước từ 0,5 ms trở xuống nên DOI phải hơn 0,5; track() tự lùi mốc tắt 1 ms nên ở đây viết sớm 1 ms.
+  const ms = (t) => +t.toFixed(3), op = (m) => doan.map((d, i) => { const e = doan[i + 1]?.t + DOI - 1; return d.m !== m ? "" : `${i ? `${ms(d.t)}L 0, ${ms(d.t + DOI)}L 1` : "0L 1"}${doan[i + 1] ? `, ${ms(e)}L 1, ${ms(e + DOI)}L 0` : ""}`; }).filter(Boolean).join(", ");
   return { ...(up.up ? { cua: { o, ...cho } } : {}), ...Object.fromEntries([...new Set(doan.map((d) => d.m))].map((m) => [ten(m), { o: "12 12", ...up, op: (m === doan[0].m ? "" : "0L 0, ") + op(m) }])) };
 };
 /** Viết gọn đường vẽ: toạ độ tương đối, hai số lẻ. */

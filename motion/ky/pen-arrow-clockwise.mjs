@@ -23,9 +23,9 @@ const DUR = 1100;
 export default {
   y: "Bút là compa: nét cũ cuộn hết về ngòi, rồi ngòi tì ra vành quay vụt một vòng quanh tâm, nét mới mọc dài ra theo sau ngòi, vẽ xong thì đầu nét vọt tiếp lên góc và bung ra mũi tên, bút nhún rồi yên",
   spec: compa(DUR, {
-    but: `183.333S -24, ${quayDeu(13, 37, -24, 366)}, 766.667G 360`, voi: "183.333S 2.3, 583.333L 2.3, 700G 0", nga: "216.667L 0, 383.333S -14, 616.667S 3, 766.667G 0",
-    dau: `183.333S -124.8, ${quayDeu(13, 42, -124.8, 367.9)}, 866.667G 360`, duoi: `183.333S 150, ${quayDeu(18, 44, 150, 364, 4, 5)}, 900G 360`,
-    canh: "83.333S .93, 650L .93, 766.667O 0",
+    but: `183.333S -24, ${quayDeu(11, 36, -24, 386.6)}, 783.333S 360`, voi: "183.333S 2.3, 566.667L 2.3, 716.667G 0", nga: "183.333L 0, 333.333S -14, 600S 3, 766.667G 0",
+    dau: `183.333S -124.8, ${quayDeu(11, 40, -124.8, 367.9)}, 833.333G 360`, duoi: `183.333S 90, ${quayDeu(15, 42, 90, 364, 4, 5)}, 866.667G 360`,
+    canh: "83.333S .93, 616.667L .93, 733.333O 0",
   }),
   ve: {
     outline: vong(1) + net("but", BUT, 2), "outline-duo": vong(1) + mang("but", BUT, 2, 'opacity="0.3"') + net("but", BUT),

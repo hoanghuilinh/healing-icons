@@ -54,4 +54,4 @@ Phạm vi (phiên A chuyển lời Linh, 01/01/2027): làm trọn đủ 20 nhóm
 | 11/18 | circle-coin-in, circle-coin-out, circle-conversion, circle-dollar-down, circle-dollar-in | đã soát, đang sửa | |
 | 11/17 | circle-chevron-expand, circle-chevron-expand-2, circle-chevron-left, circle-chevron-right, circle-chevron-up | xong | soát độc lập 2 lần; circle-chevron-expand lúc co thành lục giác hở khoảng 100 ms; expand-2 ở 16 px hơi dày lúc co; dữ liệu 26 đến 44 KB; chưa xem chạy thật, Lottie, Safari, Firefox |
 | 11/20 | circle-half-arrow-up, circle-half-dashed-arrow-right, circle-login, circle-logout, circle-open-arrow-down | xong | soát độc lập 2 lần; circle-login ở 16 px đọc ra vào rồi vặn, ý khoá yếu; half-dashed ở 16 px Fill Duo vòng xoay mờ, sửa nhịp nhỏ cuối cùng bản trong khung chưa soát độc lập; chưa xem chạy thật, Lottie, Safari, Firefox |
-| 11/19 | circle-dollar-out, circle-dollar-up, circle-half-arrow-down, circle-half-arrow-left, circle-half-arrow-right | đã soát, đang sửa | |
+| 11/19 | circle-dollar-out, circle-dollar-up, circle-half-arrow-down, circle-half-arrow-left, circle-half-arrow-right | đã sửa, đang soát lần hai | |

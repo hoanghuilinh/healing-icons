@@ -5,7 +5,7 @@ import { DOLA, DOLA_NET, DOLA_TO, ep, khuyet, nghiSom, soi } from "./circle-doll
 // Vòng cũng là sợi nét đốt ngắn nên nở, xẹp bao nhiêu nét vẫn dày 2.
 const G = [55.85, 302.94], RAD = Math.PI / 180, R = 9.6667, DAY = 21.6667;
 const doi = (x) => DOLA.map((m) => m.map((d) => (d.tu ? { tu: [d.tu[0] - x, d.tu[1]], den: [d.den[0] - x, d.den[1]] } : { ...d, tam: [d.tam[0] - x, d.tam[1]] })));
-const S = soi("s", DOLA), E = soi("e", doi(4 / 3)), V = soi("v", [[{ tam: [12, 12], r: R, g: G, n: 13 }]]);
+const S = soi("s", DOLA), E = soi("e", doi(4 / 3).map((m) => m.map((d) => (d.n ? { ...d, n: 4 } : d)))), V = soi("v", [[{ tam: [12, 12], r: R, g: G, n: 9 }]]);
 const A = ten("a", [20.3333, 6.3333], [20.3333, 17.6667], [[23, 9], [17.6667, 9]], { them: 2, xoe: true });
 /** Đồng tiền nở quanh đáy. vong: cỡ cả vòng; cao: kéo cao thêm; dola: cỡ riêng của ký hiệu; x, y: dời; mep: đầu trên của vòng rút lại nhường ngạnh mũi tên, độ; lech: dời ngang riêng của Fill Duo (hình gốc vẽ sát mép trái). */
 const dang = ({ vong = 1, cao = 1, dola = 1, x = 0, y = 0, mep = 0, lech = x }) => {
@@ -21,15 +21,15 @@ export const no = (dur, t, moc) => {
   const nen = (k, o) => ({ o, ...Object.fromEntries(Object.keys(D[0][1][k]).map((n) => [n, D.map(([m, d]) => `${m} ${+d[k][n].toFixed(4)}`).join(", ")])) });
   return spec(dur, { ...nghiSom(dur), ...A.di(dur, t), ...di(V, "v"), ...di(S, "s"), ...di(E, "e"), vg: nen("nen", `12 ${DAY}`), vf: nen("nenF", "10.6667 22.6667"), kh: { o: "12 12", ty: A.doc(t.mui).ty } }, { tron: true });
 };
-const a = { vong: 0.83, cao: 0.95, dola: 0.82, mep: 9, lech: 0.6 }, b = { vong: 0.92, dola: 1, x: -0.4, mep: 15, lech: 0.5 }, c = { vong: 1.015, dola: 1.24, x: -0.95, mep: 20, lech: 0.35 };
+const a = { vong: 0.83, cao: 0.95, dola: 0.82, mep: 9, lech: 0.6 }, b = { vong: 0.92, dola: 1, x: -0.4, mep: 15, lech: 0.5 }, c = { vong: 1.015, dola: 1.2, x: -0.95, mep: 20, lech: 0.25 };
 const CUNG = "m17.4267 20.0013c-1.5467 1.052-3.4147 1.6653-5.4267 1.6653-5.3387 0-9.6667-4.328-9.6667-9.6667S6.6613 2.3333 12 2.3333c1.9387 0 3.744.5707 5.2573 1.5533";
 export default {
   y: "Giá lên: mũi tên nhún xuống làm đồng tiền xẹp lại dưới đáy, rồi leo hai bậc, mỗi bậc đồng tiền nở phồng lên một nấc như bánh trong lò, ký hiệu đô la to dần theo, căng đầy một nhịp rồi xì nhẹ về cỡ cũ",
   spec: no(960, {
-    mui: "170S -1.7, 190L -1.7, 305S 1.6, 370L 1.6, 500S 4.3, 565L 4.3, 830S -.25, 930G 0",
-    duoi: "170S -1.7, 190L -1.7, 305S .9, 370L 1.6, 500S 3.4, 565L 4.3, 830S -.25, 930G 0",
-    xoe: "170S 0, 190L 0, 305S -5, 370L 0, 500S -6, 565L 0, 830L 0, 930L 0",
-  }, [["180S", a], ["235L", a], ["345S", b], ["415L", b], ["545S", c], ["595L", c], ["840S", { vong: 0.985, dola: 0.97, mep: 3, lech: 0.15 }], ["935G", {}]]),
+    mui: "170S -1.7, 190L -1.7, 305S 1.6, 370L 1.6, 500S 4.3, 610L 4.3, 830S -.25, 930G 0",
+    duoi: "170S -1.7, 190L -1.7, 305S .9, 370L 1.6, 500S 3.4, 610L 4.3, 830S -.25, 930G 0",
+    xoe: "170S 0, 190L 0, 305S -5, 370L 0, 500S -6, 610L 0, 830L 0, 930L 0",
+  }, [["180S", a], ["235L", a], ["345S", b], ["415L", b], ["545S", c], ["595L", c], ["840S", { vong: 0.985, dola: 0.97, mep: 3, lech: 0.07 }], ["935G", {}]]),
   ve: {
     outline: net("yen", CUNG) + V.net(1) + TEN.map((d) => net("yen", d, 2)).join("") + A.net(2) + net("yen", DOLA_NET) + S.net(1),
     "outline-duo": khoet('<path fill="#000" d="M20.3333-8h20v40h-20z"/>', mang("vg", DIA9, 2, 'opacity=".3"'), "n") + net("yen", CUNG) + V.net(1) + TEN.map((d) => net("yen", d)).join("") + A.net(1) + net("yen", DOLA_NET) + S.net(1),

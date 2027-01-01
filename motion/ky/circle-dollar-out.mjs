@@ -15,16 +15,16 @@ export const gat = (dur, { ten: t, khe, vong, dola }) => spec(dur, {
 }, { tron: true });
 const dola = net("yen", DOLA_NET) + S.net(1), lo = khuyet(TEN.join(""), true), mui = (c) => TEN.map((d) => net("yen", d, c)).join("") + A.net(c);
 export default {
-  y: "Như gạt công tắc: đồng tiền vặn nghiêng mình ép mũi tên lùi vào miệng vòng, ghì một nhịp, rồi lật phắt qua mặt kia, cạnh xu quất trúng đuôi bắn tên ra ngoài, vòng giật lùi",
+  y: "Như gạt công tắc: đồng tiền vặn nghiêng mình ép mũi tên lùi vào miệng vòng, ghì một nhịp, rồi khép phắt lại và bung rộng ra, cạnh xu quất trúng đuôi bắn tên ra ngoài, vòng giật lùi",
   spec: gat(920, {
     ten: {
-      mui: "230S -3.4, 335L -3.5, 460S -.2, 510L -.2, 640S -.6, 840G -.13, 885G 0",
-      duoi: "230S -2, 335L -2.1, 460S 1, 510L 1, 640S -.6, 840G -.13, 885G 0",
-      xoe: "230S 2, 335L 2, 460S -6, 510L 4, 640S 0, 840L 0, 885L 0",
-      ty: "230S -.5, 335L -.5, 460S -.4, 510L -.4, 640S -.13, 840L -.13, 885G 0",
+      mui: "230S -4, 335L -4.1, 430S -.15, 510L -.15, 640S -.6, 840G -.13, 885G 0",
+      duoi: "230S -2.4, 335L -2.5, 430S -.5, 510S 1, 640S -.6, 840G -.13, 885G 0",
+      xoe: "230S 2, 335L 2, 430S -6, 510S 4, 640S 0, 840L 0, 885L 0",
+      ty: "230S -.5, 335L -.5, 430S -.4, 510L -.4, 640S -.13, 840L -.13, 885G 0",
     },
-    khe: { tx: "230S -2, 335L -2, 460S 0", ty: "230S -.4, 335L -.4, 460S 0" },
-    dola: [["230S", { ngang: 0.7, r: -9, dat: [-0.9, -0.9] }], ["285L", { ngang: 0.66, r: -10, dat: [-0.9, -0.9] }], ["355F", { ngang: 0.3, r: -4, dat: [-0.7, -0.9] }], ["470O", { ngang: 1.16, r: 9, dat: [0, -0.4] }], ["510L", { ngang: 1.16, r: 9, dat: [0, -0.4] }], ["700S", { ngang: 0.94, r: -3 }], ["860G", {}]],
+    khe: { tx: "230S -2.5, 335L -2.5, 430S 0", ty: "230S -.4, 335L -.4, 430S 0" },
+    dola: [["230S", { ngang: 0.7, r: -9, dat: [-1.35, -1.35] }], ["285L", { ngang: 0.66, r: -10, dat: [-1.35, -1.35] }], ["355F", { ngang: 0.45, r: -4, dat: [-1.2, -1.3] }], ["470O", { ngang: 1.16, r: 9, dat: [0, -0.4] }], ["510L", { ngang: 1.16, r: 9, dat: [0, -0.4] }], ["700S", { ngang: 0.94, r: -3 }], ["860G", {}]],
     vong: { he: "230S 9, 345L 9, 440S 8, 510L 8, 710S -1.5, 850G 0", he2: "345L 0, 440S 7, 510L 7, 710S -1.5, 850G 0", dat: "130L 0, 240S .4, 345L .4, 460S 1.5, 510L 1.5, 710S -.25, 850G 0" },
   }),
   ve: {

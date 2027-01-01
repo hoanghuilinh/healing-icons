@@ -114,6 +114,8 @@
 - **Vòng dạt thì dấu bên trong phải tính theo vòng** (11/16, circle-caret-left tự do): dấu tính theo khung mà vòng đã dạt 4,8 thì dấu nằm sai phía trong vòng, trái nghĩa.
 - **Leo bằng cách đạp hai bên** (11/16, circle-caret-up): cú ngang phải chậm hơn cú vọt, nếu không ở 16 px chỉ thấy lắc.
 - **Hai dấu góc trong vòng** (11/16, `gocTron`): expand `h` 225 và 45, expand-2 `h` 315 và 135, `L: 4`, `tien` tối đa 2.
+- **Dấu góc trong vòng nghiêng** (11/17, circle-chevron-left): nghiêng từ 10 độ trông như kim đồng hồ; giữ tối đa 6, tự do 8.
+- **Nhiều nhịp thì nhịp cuối mạnh nhất** (11/17, circle-chevron-up, -right tự do): nhịp cuối bằng nhịp trước, hoặc cú lùi nhanh bằng cú húc, thì không thấy cao trào.
 
 ## Ý đã dùng
 | Icon | Động tác |

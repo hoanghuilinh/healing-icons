@@ -225,3 +225,6 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Cạnh có khe hở mà vừa mở khe vừa lõm môi quá đoạn thẳng của cạnh thì đầu môi gập thành mấu: giảm độ mở trong lúc lõm, hoặc để môi về 0 khi khe đang mở hết.
 - Khe lúc GIỮ lâu (trên 100 ms) nên từ 0,9 đơn vị: 0,7 thì ở 16 px chỉ còn nửa điểm ảnh, hai vật nhoè thành một khối xám.
 - Vật nhỏ lăn trong một khung có hình khác (mặt trời với núi): đo khe cả trên đường đi, không chỉ ở điểm dừng; chỗ chạm hay nằm giữa đường.
+- Mũi co rúm: giữ cánh từ 0,8 cỡ gốc và không khép góc, 0,62 kèm khép 8 độ thì 16 px thành cục.
+- Hàng ngang dịch dọc lúc dừng thì cho dịch tròn điểm ảnh ở 24 px (1 đơn vị, không .7): nét giữ sắc, không hoá xám.
+- Vật lật mặt như đồng xu: vòng nét 2 đường kính nhỏ chỉ bóp tới khi còn thấy lỗ, và lật hai lần là đủ đọc.

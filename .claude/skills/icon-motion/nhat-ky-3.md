@@ -293,3 +293,8 @@
 | `aspect-ratio-vertical` | rèm cuốn đáy lên rồi rơi dài, mép trên giật theo |
 | `aspect-ratio-vertical-2` | khung ngồi thụp, vươn lên, nhấc chân, rơi đứng lại |
 | `branch-merge` | hai dòng xe nhập làn, nhánh trườn nhập vào dòng rồi mũi vọt |
+| `circle-caret-down` | que nhún pogo, cắm mũi bẹp rồi bật, nẩy cái nhỏ |
+| `circle-caret-left` | bi trong chảo, lên vách phải, qua đáy, vút lên vách trái |
+| `circle-caret-right` | nút phát, đĩa lún rồi phồng, tam giác nhoài tới |
+| `circle-caret-up` | leo vách hẹp đạp trái phải rồi vọt chạm nóc |
+| `circle-chevron-down` | cánh choãi nong vòng bè ngang rồi gập chúi xuống |

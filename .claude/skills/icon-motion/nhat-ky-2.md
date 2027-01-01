@@ -223,3 +223,5 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Thu nhỏ cả hình để vừa khung thì thu không đều (.81 ngang, .9 dọc): nét ngang giữ được độ dày, ở 24 px bớt mảnh hẳn so với thu đều .81.
 - Style Fill: mũi lấy đà hay dừng ngay trên mép thân thì bị cắt hai màu, 24 px thấy vụn: rút ngắn cú lấy đà cho ngạnh nằm trọn một bên, chỉ vượt mép lúc đi nhanh.
 - Cạnh có khe hở mà vừa mở khe vừa lõm môi quá đoạn thẳng của cạnh thì đầu môi gập thành mấu: giảm độ mở trong lúc lõm, hoặc để môi về 0 khi khe đang mở hết.
+- Khe lúc GIỮ lâu (trên 100 ms) nên từ 0,9 đơn vị: 0,7 thì ở 16 px chỉ còn nửa điểm ảnh, hai vật nhoè thành một khối xám.
+- Vật nhỏ lăn trong một khung có hình khác (mặt trời với núi): đo khe cả trên đường đi, không chỉ ở điểm dừng; chỗ chạm hay nằm giữa đường.

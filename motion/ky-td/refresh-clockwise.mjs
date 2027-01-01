@@ -10,7 +10,7 @@ export default {
   y: "Hai con rắn giành vòng: con trên phóng dài gần kín vòng, ép con dưới co ngắn bật văng ra ngoài, con dưới lách trở vào rồi phóng dài trả lại, ép con trên văng ra phía kia, vòng vẫn trườn xuôi kim đồng hồ rồi hai con chia đều",
   spec: spec(DUR, haiKhuc(DUR, HINH, {
     vong: { r: R, s: "100S .96, 883.333L .96, 1050S 1" }, gian: "100S -7, 116.667L -7, 350S 52, 625S -52, 816.667S 3, 966.667S 0",
-    nen: { s2: "100S .95, 250S .92, 783.333L .92, 966.667S 1" },
+    nen: { s2: "100S .98, 783.333L .98, 966.667S 1" },
     b: vang(79.7, "200L 0, 350O 2.3, 383.333L 2.3, 500S 0"), a: vang(259.7, "466.667L 0, 616.667O 2.3, 650L 2.3, 783.333S 0"),
   }), { tron: true }),
   ve: goc.ve,

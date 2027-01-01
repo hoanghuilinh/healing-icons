@@ -228,3 +228,6 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Mũi co rúm: giữ cánh từ 0,8 cỡ gốc và không khép góc, 0,62 kèm khép 8 độ thì 16 px thành cục.
 - Hàng ngang dịch dọc lúc dừng thì cho dịch tròn điểm ảnh ở 24 px (1 đơn vị, không .7): nét giữ sắc, không hoá xám.
 - Vật lật mặt như đồng xu: vòng nét 2 đường kính nhỏ chỉ bóp tới khi còn thấy lỗ, và lật hai lần là đủ đọc.
+- Cán mũi đổi theo nấc mà đầu mũi chạy liên tục: cán vẽ ngắn 0,9 để giấu đầu trong mũi, nếu không ở 120, 144 Hz đầu cán lòi thành cục ở chóp.
+- Hai vạch tách ra rồi chụm lại một đầu thì đọc thành chữ cái (V, Λ): đã tách là phải rời nhau tới hết lượt.
+- Mũi trong hộp hở góc mà ngửa đúng 45 độ thì hai cánh khép với cạnh hộp thành ô vuông kín: dừng ở khoảng 14 độ.

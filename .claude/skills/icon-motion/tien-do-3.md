@@ -52,5 +52,5 @@ Phạm vi (phiên A chuyển lời Linh, 01/01/2027): làm trọn đủ 20 nhóm
 | 11/5 | aspect-ratio-square, aspect-ratio-square-2, aspect-ratio-vertical, aspect-ratio-vertical-2, branch-merge | xong | soát độc lập 2 lần; square-2 thoáng giống < > khoảng hai khung; hai icon dọc nằm ngang lúc lấy đà; branch-merge đậm lên 1 ms cuối lượt; chưa xem chạy thật, Lottie, Safari, Firefox |
 | 11/16 | circle-caret-down, circle-caret-left, circle-caret-right, circle-caret-up, circle-chevron-down | xong | soát độc lập 2 lần; circle-chevron-down lúc choãi thoáng thành vạch ở 16 px khoảng 35 ms; circle-caret-left tự do khe 0,82; chưa xem chạy thật, Lottie, Safari, Firefox |
 | 11/18 | circle-coin-in, circle-coin-out, circle-conversion, circle-dollar-down, circle-dollar-in | đang làm | |
-| 11/17 | circle-chevron-expand, circle-chevron-expand-2, circle-chevron-left, circle-chevron-right, circle-chevron-up | đã soát, đang sửa | |
+| 11/17 | circle-chevron-expand, circle-chevron-expand-2, circle-chevron-left, circle-chevron-right, circle-chevron-up | đã sửa, đang soát lần hai | |
 | 11/20 | circle-half-arrow-up, circle-half-dashed-arrow-right, circle-login, circle-logout, circle-open-arrow-down | làm xong bản đầu, đang soát | |

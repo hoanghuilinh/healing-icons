@@ -3,9 +3,9 @@ export const G = [[225, 8.3333], [45, 15.6667]].map(([h, d]) => gocTron(h, { d: 
 export default {
   y: "Như hai khuỷu tay chống căng vành thun: hai góc co vào giữa bẹt ra, thúc bật ra chạm thành, rồi gồng đẩy tiếp kéo vòng dài thành bầu dục chéo, hết sức thì vành thun bóp hai góc về chỗ",
   spec: nhipGocTron(G, 860, [0, 25].map((t) => ({
-    tien: `165S -1.8, ${190 + t}L -1.8, ${325 + t}S 1.65, 510S 2.9, 550L 2.9, 750S -.3, 850G 0`,
+    tien: `165S -1.8, ${190 + t}L -1.8, ${325 + t}S 1.52, 510S 2.78, 550L 2.78, 750S -.3, 850G 0`,
     m: `165S 21, ${190 + t}L 21, ${325 + t}S 6, 510S -4, 550L -4, 750S 4, 850G 0`,
-    l: `165S .5, ${190 + t}L .5, ${325 + t}S 0, 510S .9, 550L .9, 750S 0`,
+    l: `165S .5, ${190 + t}L .5, ${325 + t}S 0, 510S .6, 550L .6, 750S 0`,
   })), {
     h: 45,
     doc: "315L 0, 520S .13, 555L .13, 745S -.035, 850G 0",

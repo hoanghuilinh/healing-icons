@@ -4,11 +4,11 @@ export default {
   y: "Như người kẹt trong thùng đạp từng bên: góc trên vung khuỷu hích ra ghì vào thành, góc dưới co thêm một nhịp rồi vung ra đạp thành bên kia, cả hai cùng chống căng vòng, rồi buông về",
   spec: nhipGocTron(G, 940, [{
     tien: "145S -1.8, 160L -1.8, 290S 1.4, 370S 2.45, 570L 2.45, 820S -.25, 930G 0",
-    ma: "145S 30, 160L 30, 300S -14, 400S -4, 560L -4, 820S 2, 930G 0",
+    ma: "145S 20, 160L 20, 300S -14, 400S -4, 560L -4, 820S 2, 930G 0",
     mb: "145S -10, 160L -10, 300S 10, 400S -4, 560L -4, 820S 2, 930G 0",
   }, {
     tien: "145S .7, 160L .7, 320S -2.4, 365L -2.4, 545S 2.3, 580L 2.3, 820S -.25, 930G 0",
-    ma: "160S 0, 320S 36, 365L 36, 515S -14, 600S -4, 820S 2, 930G 0",
+    ma: "160S 0, 320S 24, 365L 24, 515S -14, 600S -4, 820S 2, 930G 0",
     mb: "160S 0, 320S 0, 365L 0, 515S 8, 600S -4, 820S 2, 930G 0",
   }], {
     h: 315,

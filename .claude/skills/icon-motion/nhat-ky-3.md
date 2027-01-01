@@ -319,3 +319,8 @@
 | `circle-login` | vào phòng khoá cửa, tên vào hẳn, vòng xoay miệng đi rồi mở lại |
 | `circle-logout` | sập cửa, đuôi quất ra, miệng vòng khép sau lưng |
 | `circle-open-arrow-down` | thả dây dọi, tên rơi, đầu hở của vòng chạy lùi |
+| `circle-coin-in` | tên thọc vào, xu lăn lên góc cụng thành, vòng giật, xu lăn ngược về |
+| `circle-coin-out` | tên ép xu bẹp như đệm lò xo, xu bung bắn tên đi |
+| `circle-conversion` | hai nửa vòng trượt ngược chiều, mũi tên phóng qua nhau |
+| `circle-dollar-down` | tên rơi từng nấc, đồng tiền bẹp dần xuống đáy |
+| `circle-dollar-in` | tên bơm từng nhịp, dấu đô la phồng dần rồi xì về |

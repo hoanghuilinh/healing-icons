@@ -12,18 +12,18 @@ const CHU = [[7.3, 10.7], [13, 16.5]], Y = 16.7, LUI = 0.6, DUOI = 3;
 const muc = CHU.map(([a, b]) => `M${a} ${Y}H${b}v1v-2`);
 /** Viết hai chữ: bút đáp xuống, đẩy một nét, nhấc nhảy sang, đẩy nét nữa, rồi bay về; mỗi nét mọc đúng dưới ngòi và rút về theo tay lúc bút bay về.
  * T: [lấy đà, đáp, hết chữ 1, đáp lại, hết chữ 2, bay về quá chỗ, về hẳn]; nhay: nhảy cao mấy đơn vị; len: nhấc lên lúc rời chữ 2; goc: góc bút ở [lấy đà, đầu 1, cuối 1, đầu 2, cuối 2]; da: [x, y] lấy đà. */
-export const vietHai = (dur, { T: [a, b, c, d, e, f, g], nhay, len = 0.5, goc, da, ve = [0.5, -0.4], cd = 0.88, khe = 1.2, o }) => {
+export const vietHai = (dur, { T: [a, b, c, d, e, f, g], nhay, len = 1.4, goc, da, ve = [0.5, -0.4], cd = 0.88, khe = 1.2, o }) => {
   const [[p, q], [r, s]] = CHU;
   const tay = ([nx, ny], s0) => ({
     o: `${nx} ${ny}`,
     tx: `${a}S ${da[0]}, ${b}G ${p - nx}, ${c}S ${q - nx}, ${d}S ${r - nx}, ${e}S ${s - nx}, ${e + 25}L ${s - nx}, ${f}G ${-ve[0]}, ${g}G 0`,
     ty: `${a}S ${da[1]}, ${b}F ${Y - ny}, ${c}L ${Y - ny}, ${(c + d) / 2}O ${Y - ny - nhay}, ${d}F ${Y - ny}, ${e + 25}L ${Y - ny}, ${e + 95}S ${+(Y - ny - len).toFixed(3)}, ${f}G ${ve[1]}, ${g}G 0`,
-    r: `${a}S ${goc[0]}, ${b}G ${goc[1]}, ${c}S ${goc[2]}, ${d}S ${goc[3]}, ${e}S ${goc[4]}, ${e + 50}L ${goc[4]}, ${f + 10}G 1.5, ${g}G 0`,
+    r: `${a}S ${goc[0]}, ${b}G ${goc[1]}, ${c}S ${goc[2]}, ${d}S ${goc[3]}, ${e}S ${goc[4]}, ${e + 30}L ${goc[4]}, ${f - 15}G 1.5, ${g}G 0`,
     ...(s0 < 1 ? { s: `${a}L 1, ${b}G ${s0}, ${e + 100}L ${s0}, ${f}G 1` } : {}),
   });
   const but = tay([10.3333, 13.6667], 1), butd = tay([8.6, 15.4], cd), X = track("tx", but.tx, dur), B = theo(dur, but), P = mauDuong(BUT, 0.5);
-  const net1 = (i, t0, t1, ru) => { const [m, n] = CHU[i], L = n - m + DUOI; return { ...khung(dur, `${m} ${Y}`, undefined, (t) => { const x = tai(X, Math.min(Math.max(t, t0), t1)) + 10.3333, dai = Math.max(0, x - m - LUI), k = Math.min(1, Math.max(0, (t - ru) / 95)); return { d: Math.min(0.995, 1 - (dai * (1 - k * k * (3 - 2 * k))) / L) / 1.01 }; }), op: `${t0 + 25}L 0, ${t0 + 26}L 1, ${ru + 90}L 1, ${ru + 91}L 0` }; };
-  return { but, butd, muc1: net1(0, b, c, e + 100), muc2: net1(1, d, e, e + 40), ...oNe(dur, o, motLan((t) => P.map(B(t))), { tren: [11.6771, 3.6667], duoi: [20.3333, 12.3229], khe, hep: [5.5, 5.5], v: 2.4 }) };
+  const net1 = (i, t0, t1, ru, rut = 95) => { const [m, n] = CHU[i], L = n - m + DUOI; return { ...khung(dur, `${m} ${Y}`, undefined, (t) => { const x = tai(X, Math.min(Math.max(t, t0), t1)) + 10.3333, dai = Math.max(0, x - m - LUI), k = Math.min(1, Math.max(0, (t - ru) / rut)); return { d: Math.min(0.995, 1 - (dai * (1 - k * k * (3 - 2 * k))) / L) / 1.01 }; }), op: `${t0 + 25}L 0, ${t0 + 26}L 1, ${ru + rut - 5}L 1, ${ru + rut - 4}L 0` }; };
+  return { but, butd, muc1: net1(0, b, c, e + 75), muc2: net1(1, d, e, e + 5, 75), ...oNe(dur, o, motLan((t) => P.map(B(t))), { tren: [11.6771, 3.6667], duoi: [20.3333, 12.3229], khe, hep: [5.5, 5.5], v: 2.4 }) };
 };
 const veMuc = net("muc1", muc[0], 1, AN) + net("muc2", muc[1], 1, AN);
 const DUR = 940;

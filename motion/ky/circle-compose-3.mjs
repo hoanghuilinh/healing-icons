@@ -23,6 +23,16 @@ const nua = (Q, f) => Q.flatMap((p, i) => { const q = Q[(i + 1) % Q.length], a =
 const khoanh = (d) => { const P = mauDuong(d, 0.7), vong = (Q) => (Q.length > 2 ? `M${Q.map((p) => p.map(n3).join(" ")).join("L")}Z` : ""), lat = (a, b) => nua(nua(P, (p) => U(p) - a), (p) => b - U(p)); return Array.from({ length: CAT.length + 1 }, (_, j) => vong(lat(CAT[j - 1] ?? -9, CAT[j] ?? 99)) + (j ? vong(nua(lat(CAT[j - 1] - 2.1, CAT[j - 1] + 0.3), (p) => (j === 2 ? 1.2 : 9) - V(p))) : "")); };
 export const LONGF = "M22.5607 2.8035C22.7325 2.48 22.7137 2.0885 22.5117 1.7829C22.3097 1.4773 21.9568 1.3066 21.5919 1.338C15.4583 1.8657 11.9003 5.1921 9.8915 8.4908C7.9048 11.7533 7.4201 14.9985 7.3441 15.5197C7.2644 16.0663 7.6428 16.5739 8.1893 16.6536C8.7358 16.7332 9.2435 16.3548 9.3231 15.8083C9.3588 15.5639 9.5115 14.5396 9.9506 13.1738C10.2239 13.2183 10.497 13.2654 10.7702 13.3124C11.3212 13.4073 11.8724 13.5023 12.4263 13.5765C14.1012 13.8007 15.8799 13.7679 17.3457 13.0829C18.0391 12.759 18.6352 12.3018 19.1067 11.7038C17.6393 11.4924 16.3783 10.7424 15.8003 10.2639C16.8363 10.2639 17.9197 10.2185 18.8723 9.9322C19.4451 9.7601 19.9671 9.4981 20.4031 9.1282C20.9679 8.6488 21.3931 7.9884 21.6224 7.1078C21.7869 6.4759 21.8747 5.819 21.9772 5.1749C22.0141 4.9426 22.0492 4.7219 22.0844 4.518C22.2181 3.7428 22.3548 3.1912 22.5607 2.8035Z";
 const VIEN = mauDuong(LONGF, 0.6).filter((p) => U(p) > 4); // bỏ phần ngòi: ngòi ở trong lòng, không mở miệng vòng hay miệng ô
+// Bỏ bớt mốc của kênh tính sẵn từng khung (nhiều mẩu nhân nhiều mốc thì máy chậm khựng lúc bắt đầu): chỉ giữ mốc lệch quá sai số mắt thấy được.
+const SAI = { r: 0.3, k: 1.5, tx: 0.03, ty: 0.03, s: 0.003, sx: 0.02, sy: 0.02, d: 0.0008 };
+export const thua = (parts) => Object.fromEntries(Object.entries(parts).map(([ten, p]) => [ten, Object.fromEntries(Object.entries(p).map(([q, v]) => {
+  const m = SAI[q] && v.split(",").map((x) => x.trim().split("L ").map(Number));
+  if (!m || m.length < 4 || m.flat().some(Number.isNaN)) return [q, v];
+  if (m.every(([, u]) => Math.abs(u - (q[0] === "s" ? 1 : 0)) < SAI[q])) return [];
+  const giu = new Set([0, m.length - 1]), chia = (a, b) => { let x = ten === "long" && q === "r" ? 0.15 : SAI[q], k = 0; for (let i = a + 1; i < b; i++) { const d = Math.abs(m[i][1] - m[a][1] - ((m[b][1] - m[a][1]) * (m[i][0] - m[a][0])) / (m[b][0] - m[a][0])); if (d > x) { x = d; k = i; } } if (k) { giu.add(k); chia(a, k); chia(k, b); } };
+  chia(0, m.length - 1);
+  return [q, m.filter((_, i) => giu.has(i)).map(([t, u]) => `${t}L ${u}`).join(", ")];
+}).filter((x) => x.length))]));
 /** Chiếc lông: tua là đường mép dưới [4 điểm], nhat là lòng lông của Outline Duo, dac là hình đặc của Fill Duo. ve: bốn cách vẽ; dong(dur, long, khop): long là chuyển động của cả chiếc, khop là góc uốn của ngòi rồi ba khớp; vat(t): đường viền lông lúc t cho netNe. */
 export const longVu = (tua, nhat, dac = LONGF) => {
   const than = [...cat("s", SONG), ...cat("m", MEP), ...cat("n", MEP2)], nets = [...than, ...cat("t", tua)];
@@ -54,12 +64,12 @@ const DIA = "M12 1.3333C6.1091 1.3333 1.3333 6.1089 1.3333 12S6.1091 22.6667 12 
 const TREN = cungHo(236, 20), DUOI = cungHo(236, 236 + 262);
 const LONG = longVu([[19.2387, 8.7133], [18.806, 12.0779], [16.212, 12.8957], [13.3031, 12.6676]], "M21.6667 2.3333C14.2567 2.8357 10.5621 8.7177 9.641 11.5959C10.3656 12.1372 12.5664 13.0839 15.5737 12.5402C18.5809 11.9965 19.3312 9.743 19.3304 8.6842C21.6087 7.2833 20.5048 5.1183 21.6667 2.3333Z");
 /** Lông quét quanh tâm vòng: quet là dãy mốc góc (độ, âm là ngược chiều kim đồng hồ), xa(goc): đẩy lông dọc trục ra mấy đơn vị, co(goc): độ co, goc là hướng thật của ngọn (kể cả phần uốn); vong: chuyển động của vòng. Miệng vòng luôn chạy theo lông: đầu nét phía trước rút, đầu phía sau mọc theo. */
-export const quet = (dur, { goc, xa, co = () => 1, khop, vong, khe = 1.3 }) => {
+export const quet = (dur, { goc, xa, co = () => 1, khop, vong, khe = 1.4 }) => {
   const T = track("r", goc, dur), K = khop.map((k) => track("r", k, dur)), op = yenDong(dur);
   const long = khung(dur, "12 12", undefined, (t) => { const r = tai(T, t), g = (45 - r) / DO, n = r + CAT.reduce((m, u, j) => m + tai(K[j + 1], t) * (1 - u / 18.86), 0), x = xa(n); return { tx: x * Math.cos(g), ty: -x * Math.sin(g), r, s: co(n) }; });
   const { parts, vat } = LONG.dong(dur, long, khop), V = theo(dur, vong);
   const canh = (d, dau) => { const { kenh } = netNe(dur, { d, dau, M: V, vat, day: 0, khe, v: 3 }); return { ...khung(dur, vong.o, "vong", (t) => ({ d: kenh(t) })), op: op.dong }; };
-  return { ...parts, vong, yen: { o: vong.o, up: "vong", op: op.yen }, tren: canh(TREN, [11.2619, 2.3611]), duoi: canh(DUOI, [21.5635, 13.4176]) };
+  return thua({ ...parts, vong, yen: { o: vong.o, up: "vong", op: op.yen }, tren: canh(TREN, [11.2619, 2.3611]), duoi: canh(DUOI, [21.5635, 13.4176]) });
 };
 const veVong = (yen = net("yen", VONG)) => yen + net("tren", TREN + DU, 1, AN) + net("duoi", DUOI + DU, 1, AN);
 const DUR = 940, eo = (r) => Math.sin((Math.min(84, Math.max(0, -r)) / 84) * Math.PI) ** 0.8;

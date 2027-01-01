@@ -38,10 +38,11 @@ export const dongHo = (dur, cungs, moc) => {
   for (const k of ["phut", "gio"]) { const r = f(moc[k]), n = f(moc[`n${k}`]), L = k === "phut" ? 5.6667 : 5.2705; bp[k] = { ...K((t) => ({ ...nen(t), r: r(t), d: (1 - (L * (1 - n(t))) / (L + DU)) / 1.01 })), op: op.dong }; }
   return { ...gon({ ...bp, nen: K(nen) }), yen: { o: O, op: op.yen } };
 };
-/** Bốn style. gio: đầu kim giờ lúc nghỉ (mặc định 4 giờ); nghi: { net, kim, to, kimTo } là nét vòng, nét kim ở bản nét và khối vòng, khối kim ở bản tô, lấy `d` từ `public/svg/` để hình nghỉ trùng từng điểm ảnh; them: hình vẽ thêm (chấm, chữ), hàm (màu vòng, style). */
-export const veDongHo = (cungs, { gio = [16.3333, 15], nghi, them = () => "" }) => {
-  const C = Object.entries(cungs);
-  const vong = (c, to) => (to ? mang("yen", nghi.to, c) : net("yen", nghi.net, c)) + C.map(([n, k]) => net(`${n}c`, cung(k, k.dai + THEM), c, AN) + NGANH.map((g, i) => net(`${n}n${i}`, `M${chu(chop(k))}L${chu(dauNganh(k, g))}`, c, AN)).join("")).join("");
+/** Nét vòng có mũi: hình nghỉ và phần động. nghi: { net, to }; trả hàm (màu, 1 nếu là bản tô). */
+export const veVongCung = (cungs, nghi) => (c, to) => (to ? mang("yen", nghi.to, c) : net("yen", nghi.net, c)) + Object.entries(cungs).map(([n, k]) => net(`${n}c`, cung(k, k.dai + THEM), c, AN) + NGANH.map((g, i) => net(`${n}n${i}`, `M${chu(chop(k))}L${chu(dauNganh(k, g))}`, c, AN)).join("")).join("");
+/** Bốn style. vongDam: vòng màu 1 ở Fill Duo, chỉ hình vẽ thêm là mờ. gio: đầu kim giờ lúc nghỉ (mặc định 4 giờ); nghi: { net, kim, to, kimTo } là nét vòng, nét kim ở bản nét và khối vòng, khối kim ở bản tô, lấy `d` từ `public/svg/` để hình nghỉ trùng từng điểm ảnh; them: hình vẽ thêm (chấm, chữ), hàm (màu vòng, style). */
+export const veDongHo = (cungs, { gio = [16.3333, 15], nghi, them = () => "", vongDam = false }) => {
+  const vong = veVongCung(cungs, nghi);
   const l = doDai(gio), [u, v] = gio.map((z) => (z - 12) / l);
   // Ba đơn vị cuối của kim không bao giờ vẽ tới, chỉ nới khung bao cho Chromium khỏi cắt cứng mép nét thẳng đứng.
   const kim = (c, to) => (to ? mang("yen", nghi.kimTo, c) : net("yen", nghi.kim, c)) + net("phut", "M12 12V6.3333h1h-2", c, AN) + net("gio", `M12 12L${chu(gio)}L${chu([gio[0] + 3 * u, gio[1] + 3 * v])}`, c, AN);
@@ -50,7 +51,7 @@ export const veDongHo = (cungs, { gio = [16.3333, 15], nghi, them = () => "" }) 
     outline: kim(2) + vong(1) + them(1, "outline"),
     "outline-duo": mang("nen", DIA, 2, 'opacity=".3"') + kim(1) + vong(1) + them(1, "outline-duo"),
     fill: kim(2, 1) + vong(1, 1) + them(1, "fill"),
-    "fill-duo": kim(1, 1) + mo(0.4, vong(2, 1), them(2, "fill-duo")),
+    "fill-duo": kim(1, 1) + (vongDam ? vong(1, 1) + mo(0.4, them(2, "fill-duo")) : mo(0.4, vong(2, 1), them(2, "fill-duo"))),
   };
 };
 export const muot = (u) => u * u * (3 - 2 * u), em = (u) => 1 - (1 - u) ** 2;

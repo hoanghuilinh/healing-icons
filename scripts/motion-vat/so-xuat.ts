@@ -76,6 +76,14 @@ export async function soXuat(page: Page, art: Art, style: string, { times: n = 1
       if (json) lottie.loadAnimation({ container: cell(i, 3, ""), renderer: "svg", loop: false, autoplay: false, animationData: JSON.parse(json) }).goToAndStop((t / 1000) * 60, true);
       for (const a of document.getAnimations()) if (a.playState === "running") { a.pause(); a.currentTime = t; }
     });
+    // Đóng băng dáng rồi bỏ hoạt cảnh: trình duyệt vẽ phần đang có hoạt cảnh ở lớp riêng, răng cưa khác đi 1 đến 2% dù dáng y hệt.
+    const all = document.getAnimations(), pose = new Map<SVGElement, string[]>();
+    for (const a of all) {
+      const el = (a.effect as KeyframeEffect).target as SVGElement, s = getComputedStyle(el);
+      pose.set(el, [s.transform, s.opacity, s.strokeDashoffset]);
+    }
+    for (const a of all) { a.oncancel = null; a.onfinish = null; a.cancel(); }
+    for (const [el, [transform, opacity, strokeDashoffset]] of pose) Object.assign(el.style, { animation: "none", transform, opacity, strokeDashoffset });
   }, { body, spec, times, built, json, free, C, PAD, U });
   const shot = await page.screenshot();
   const { data, info } = await sharp(shot).greyscale().raw().toBuffer({ resolveWithObject: true });

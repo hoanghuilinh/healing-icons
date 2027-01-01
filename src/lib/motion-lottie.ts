@@ -6,6 +6,7 @@
 // Khung hình lấy từ lõi (samplePlan, 60 fps), ghép thành đoạn easing bezier của Lottie (xem animated()).
 import { FRAME } from "./icon-types.ts";
 import { loopSpec, pauseOf, planFor, samplePlan, type KeyframeSpec, type Sample } from "./motion-core.ts";
+import { withRest } from "./motion-css.ts";
 import { attr, bboxOf, isLayer, parseSvgBody, strokedShapes, type XNode } from "./svg-node.ts";
 
 const FR = 60;
@@ -371,13 +372,16 @@ function fitSeg(ts: number[], vs: number[][], i: number, j: number, tol: number)
   }
   return { m0, m1 };
 }
+// Chuyển động mới (kind "ky") đổi hình trong khoảng 1 ms: đường cong kéo qua quãng đó vẫn trúng mọi mẫu nhưng vọt lung tung ở giữa, nên ngắt ở đó.
+let cutFast = false; // gán lại ở đầu mỗi lần lottieOf
 function animated(times: number[], vals: number[][], tol: number) {
+  const fast = (n: number) => cutFast && times[n] - times[n - 1] < 0.12 && vals[n].some((v, d) => Math.abs(v - vals[n - 1][d]) > tol);
   if (vals.every((v) => v.every((x, j) => Math.abs(x - vals[0][j]) < 1e-6))) return st(vals[0].length === 1 ? vals[0][0] : vals[0]);
   const k: Kf[] = [];
   let i = 0;
   while (i < times.length - 1) {
     let j = i + 1, seg: Seg = fitSeg(times, vals, i, j, tol)!;
-    for (let n = j + 1; n < times.length; n++) {
+    for (let n = j + 1; n < times.length && !fast(n) && !fast(j); n++) {
       const f = fitSeg(times, vals, i, n, tol);
       if (!f) break;
       j = n;
@@ -422,6 +426,7 @@ function ks(o: Num2 | null, samples: Sample[], key: "root" | "up" | "part", lag:
  */
 export function lottieOf(body: string, spec: KeyframeSpec, opts: { name: string; color: string; loop?: boolean }) {
   if (opts.loop) spec = loopSpec(spec);
+  cutFast = spec.kind === "ky";
   const kids = parseSvgBody(body);
   grads = new Map(kids.flatMap((n) => (n.tag === "defs" ? n.children : [])).filter((n) => n.tag === "linearGradient").map((n) => [attr(n, "id") ?? "", n]));
   const color = opts.color;
@@ -469,7 +474,7 @@ export function lottieOf(body: string, spec: KeyframeSpec, opts: { name: string;
         stroked: strokedShapes(n, inh.stroke).length > 0,
       });
       // Mẫu 60 fps đầy đủ: animated() tự ghép thành ít đoạn easing.
-      const samples = plan ? samplePlan(plan, spec.dur) : [];
+      const samples = plan ? withRest(samplePlan(plan, spec.dur), spec, attr(n, "data-an") !== null) : [];
       const lag = plan?.lag ?? 0;
       // Trim Paths cho bộ phận vẽ nét (d của chính nó) hoặc preset draw (mọi nét bên trong).
       const trimOf = (stroked: boolean) => {

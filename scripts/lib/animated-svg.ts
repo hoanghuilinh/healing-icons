@@ -13,6 +13,7 @@ export function staticAnimatedSvg(body: string, spec: KeyframeSpec, opts: { cls:
       part: attr(n, "data-part"),
       color2: attr(n, "data-color") === "color-2" || n.children.some((c) => attr(c, "data-color") === "color-2"),
       bbox: () => bboxOf(n),
+      an: attr(n, "data-an") !== null,
       opacity: attr(n, "data-an") !== null ? 1 : parseFloat(attr(n, "opacity") ?? "1"),
       stroked: strokedShapes(n, stroke).length > 0,
       dashSelf: () => setAttr(n, "pathLength", "1"),

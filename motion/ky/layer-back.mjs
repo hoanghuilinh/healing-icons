@@ -47,10 +47,10 @@ const gom = (ve) => ve.replace(/(?:<path [^>]*\/>){4,}/g, (c) => {
   return ra;
 });
 export const lopTen = (dur, H, moc) => {
-  const lo = ["a", "b"].filter((k) => H[k]), D = (m) => Object.fromEntries(["ty", "tx", "r", "cong"].map((k) => [k, m?.[k] ? doc("tx", m[k], dur) : () => 0])), F = Object.fromEntries(lo.map((k) => [k, D(moc[k])])), T = Object.fromEntries(["mui", "duoi", "cup"].map((k) => [k, moc.ten[k] ? doc("tx", moc.ten[k], dur) : () => 0]));
+  const lo = ["a", "b"].filter((k) => H[k]), D = (m) => Object.fromEntries(["ty", "tx", "r", "sy", "cong"].map((k) => [k, m?.[k] ? doc(k === "sy" ? k : "tx", m[k], dur) : () => +(k === "sy")])), F = Object.fromEntries(lo.map((k) => [k, D(moc[k])])), T = Object.fromEntries(["mui", "duoi", "cup"].map((k) => [k, moc.ten[k] ? doc("tx", moc.ten[k], dur) : () => 0]));
   const me = moc.me ?? "12 12", nga = moc.nga ? { r: doc("tx", moc.nga.r, dur), tx: moc.nga.tx ? doc("tx", moc.nga.tx, dur) : () => 0 } : { r: () => 0, tx: () => 0 };
   const xoay = ([x, y], [a, b], r) => { const c = Math.cos(r * RAD), i = Math.sin(r * RAD); return [a + (x - a) * c - (y - b) * i, b + (x - a) * i + (y - b) * c]; };
-  const C = (k, t) => { const v = F[k].cong(t); return Math.abs(v) < 0.06 ? 0 : (Math.abs(v) < 1 ? Math.round(v * 8) / 8 : Math.round(v * 5) / 5); }, dat = (k, t) => ([x, y]) => { const [u, v] = xoay([x, y], [12, 0], F[k].r(t)); return [u + F[k].tx(t), v + H[k] + F[k].ty(t)]; };
+  const C = (k, t) => { const v = F[k].cong(t); return Math.abs(v) < 0.06 ? 0 : (Math.abs(v) < 1 ? Math.round(v * 8) / 8 : Math.round(v * 5) / 5); }, dat = (k, t) => ([x, y]) => { const [u, v] = xoay([x, y * F[k].sy(t)], [12, 0], F[k].r(t)); return [u + F[k].tx(t), v + H[k] + F[k].ty(t)]; };
   const chop = H.ten.chop, h = Math.sign(chop[1] - H.ten.duoi[1]), M = me.split(" ").map(Number);
   const tenLuc = (t) => { const o = [12, chop[1] + h * T.mui(t)], q = (p) => { const [x, y] = xoay(p, M, nga.r(t)); return [x + nga.tx(t), y]; }; return { than: [q(o), q([12, H.ten.duoi[1] + h * T.duoi(t)])], canh: H.ten.canh.map(([x, y], i) => [q(o), q(xoay([x, y + h * T.mui(t)], o, Math.sign((x - 12) * -h) * T.cup(t)))]) }; };
   // Mốc đổi hình không rơi vào khung nào của màn 60, 120, 144 Hz.
@@ -62,7 +62,7 @@ export const lopTen = (dur, H, moc) => {
   const vien = (k, t) => {
     const S = thoi(C(k, t)), A = dat(k, t), te = tenLuc(t), kia = k === "a" ? "b" : "a", m = chia(t), nguong = H[kia] ? KHE * Math.sqrt(k === "a" ? m : 1 - m) : 0, O = nguong ? mau(thoi(C(kia, t))).map(dat(kia, t)) : null, den = O && (k === "a" ? m === 1 : m === 0);
     return conThay(S, (p) => {
-      const q = A(p); let v = Math.max(cuoi(q, te.than) - cachDoan(q, te.than), 2.9 - Math.min(...te.canh.map((e) => cachDoan(q, e))));
+      const q = A(p); let v = Math.max(cuoi(q, te.than) - cachDoan(q, te.than), (H.b ? 3.05 : 2.9) - Math.min(...te.canh.map((e) => cachDoan(q, e))));
       if (O) v = Math.max(v, den && trong(q, O) ? 9 : nguong - Math.min(...O.map((e, i) => cachDoan(q, [e, O[(i + 1) % O.length]]))));
       return v;
     });
@@ -74,6 +74,8 @@ export const lopTen = (dur, H, moc) => {
   const V = lo.map((k) => cuon(k, "v", vien)), K = lo.map((k) => cuon(k, "k", (q, t) => ghi(thoi(C(q, t)), true)));
   // Dáng hiện cùng lúc thì chung một nhãn: dữ liệu mốc không lặp.
   K.forEach((m, i) => m.forEach((p) => { const q = V[i].find((v) => JSON.stringify(v[2]) === JSON.stringify(p[2])); if (q) p[0] = q[0]; }));
+  // Mảng nhạt của tấm b hiện đúng khung viền của nó hiện lại.
+  const tN = F.b && Math.min(...V[1].flatMap(([, d, x]) => (d && x.op ? [...x.op.matchAll(/([\d.]+)L 0, [\d.]+L 1/g)].map((m) => +m[1]) : [])).filter((t) => t > tK - 17));
   const goc = Object.fromEntries(lo.map((k) => { const { cong, ...m } = moc[k] ?? {}; return ["p" + k, { o: `12 ${H[k]}`, ...m }]; }));
   const con = (L, ten = "") => Object.fromEntries(L.flatMap((m, i) => m.map(([p, , x]) => [p + ten, { o: "0 0", up: "p" + lo[i], ...x }])));
   const dich = (d, y) => d.replace(/([A-Z ])(-?[\d.]+) (-?[\d.]+)/g, (_, a, x, v) => `${a}${x} ${s(+v + y)}`);
@@ -81,17 +83,21 @@ export const lopTen = (dur, H, moc) => {
   const dt = (t) => `${t}L`, op = (x, y) => `0L ${x}, ${dt(DOI - 0.5)} ${x}, ${dt(DOI + 0.5)} ${y}`, hai = lo.length > 1, t3 = moc.toi ? [moc.toi[0], moc.toi[1], tranh(moc.toi[2])] : [0, 1], bat = (m, x, y) => `0L ${x}, ${dt(m)} ${x}, ${dt(m + 1)} ${y}`;
   const ten = nhe(tenKeo(dur, H.ten, moc.ten)); if (moc.nga) for (const p of Object.values(ten)) p.up = "nga";
   // Hai tấm: khối đặc không đổi dáng nên mặt nạ, mảng nhạt dùng chung bộ phận của tấm, chỉ thêm độ mờ.
-  const them = hai ? { ma: { ...goc.pa, op: op(1, 0) }, mb: { ...goc.pb, op: op(0, 1) }, na: { ...goc.pa, op: `0L 1, ${dt(t3[0])} 1, ${dt(t3[1])} 0` }, nb: { ...goc.pb, op: bat(tK, 0, 1) }, da: { ...goc.pa, op: `0L 1, ${dt(t3[0])} 1, ${dt(t3[1])} .5` }, db: { ...goc.pb, op: `0L 0, ${dt(DOI - 10)} 0, ${dt(DOI + 80)} 1` }, sa: { ...goc.pa, op: bat(t3[2], 1, 0) }, ca: { ...goc.pa, op: bat(t3[2], 0, 1) }, sb: { ...goc.pb, op: bat(tB, 0, 1) }, cb: { ...goc.pb, op: bat(tA, 1, 0) }, ma2: { ...goc.pa, op: `0L 0, ${dt(tA)} 0, ${dt(tA + 1)} 1, ${dt(DOI - 0.5)} 1, ${dt(DOI + 0.5)} 0` }, mb2: { ...goc.pb, op: `0L 0, ${dt(DOI - 0.5)} 0, ${dt(DOI + 0.5)} 1, ${dt(t3[2])} 1, ${dt(t3[2] + 1)} 0` } } : {};
+  const them = hai ? { ma: { ...goc.pa, op: op(1, 0) }, mb: { ...goc.pb, op: op(0, 1) }, na: { ...goc.pa, op: `0L 1, ${dt(t3[0])} 1, ${dt(t3[1])} 0` }, nb: { ...goc.pb, op: `0L 0, ${dt(tN)} 0, ${dt(tN + 0.6)} 1` }, da: { ...goc.pa, op: `0L 1, ${dt(t3[0])} 1, ${dt(t3[1])} .5` }, db: { ...goc.pb, op: `0L 0, ${dt(DOI - 10)} 0, ${dt(DOI + 80)} 1` }, sa: { ...goc.pa, op: bat(t3[2], 1, 0) }, ca: { ...goc.pa, op: bat(t3[2], 0, 1) }, sb: { ...goc.pb, op: bat(tB, 0, 1) }, cb: { ...goc.pb, op: bat(tA, 1, 0) }, ma2: { ...goc.pa, op: `0L 0, ${dt(tA)} 0, ${dt(tA + 1)} 1, ${dt(DOI - 0.5)} 1, ${dt(DOI + 0.5)} 0` }, mb2: { ...goc.pb, op: `0L 0, ${dt(DOI - 0.5)} 0, ${dt(DOI + 0.5)} 1, ${dt(t3[2])} 1, ${dt(t3[2] + 1)} 0` } } : {};
   const V2 = (k) => dich(ghi([khuc(thoi(0)[2], 0.5, 1), ...thoi(0).slice(3, 6), khuc(thoi(0)[6], 0, 0.5)]), H[k]), TF = { ...H.ten, duoi: [12, H.duoiTo ?? H.ten.duoi[1]] }; // nửa viền phía trước: dải lộ ra của tấm nằm dưới ở bản Fill
   const KT = (k) => dich(ghi(thoi(0), true), H[k]), denT = (w) => (p, d, x = "") => `<path data-part="${p}" fill="#000" stroke="#000" stroke-width="${w}" stroke-linejoin="round" d="${d}" ${x}/>`;
   const veVien = V.map((m, i) => veL(m, i, (p, d, x) => net(p, d, 1, x))).join(""), khe = veTen(TF, 1, (p, d, x) => netDen(p, d, /^canh/.test(p) ? 5 : 6, x));
   const gomHet = (ve) => Object.fromEntries(Object.entries(ve).map(([k, v]) => [k, gom(v)]));
+  // Lúc đuôi rút lên gần hết tấm a, khe chỉ chừa một cầu mảnh ở đỉnh: khoét luôn cầu đó.
+  const day = (t) => TF.duoi[1] + T.duoi(t) - 3 - (H.a + F.a.ty(t) - 6.16 * F.a.sy(t)), DAU = 300, tC = H.b && h > 0 && tim((t) => t > DAU && day(t) < 2.4);
+  if (tC) them.cau = { o: "0 0", ty: moc.ten.duoi, op: `0L 0, ${dt(tranh(tC))} 0, ${dt(tranh(tC) + 1)} 1, ${dt(tranh(tim((t) => t > tC && day(t) < -1.5)))} 1, ${dt(tranh(tim((t) => t > tC && day(t) < -1.5)) + 1)} 0` };
+  const cau = tC ? netDen("cau", `M12 ${s(TF.duoi[1])}V${s(TF.duoi[1] - 2.8)}`, 6, AN) : "";
   return {
     spec: spec(dur, { ...goc, ...con(V), ...(hai ? {} : con(K)), ...them, ...(moc.nga ? { nga: { o: me, ...moc.nga } } : {}), ...ten }, { tron: true }),
     ve: gomHet({
       outline: veVien + veTen(H.ten, 2),
       "outline-duo": mo(0.3, hai ? mang("na", KT("a"), 2) + mang("nb", KT("b"), 2, AN) : veL(K[0], 0, (p, d, x) => mang(p, d, 2, x))) + veVien + veTen(H.ten, 1),
-      fill: (hai ? khoet(khe + denT(4.6)("mb", KT("b"), AN) + denT(5.65)("mb2", KT("b"), AN), dac("sa", KT("a")) + net("ca", V2("a"), 1, AN), "f") + khoet(khe + denT(4.6)("ma", KT("a")) + denT(5.65)("ma2", KT("a"), AN), net("cb", V2("b")) + dac("sb", KT("b"), 1, AN), "g") : khoet(khe, veL(K[0], 0, (p, d, x) => dac(p, d, 1, x)), "f")) + veTen(TF, 2),
+      fill: (hai ? khoet(khe + cau + denT(4.6)("mb", KT("b"), AN) + denT(5.65)("mb2", KT("b"), AN), dac("sa", KT("a")) + net("ca", V2("a"), 1, AN), "f") + khoet(khe + denT(4.6)("ma", KT("a")) + denT(5.65)("ma2", KT("a"), AN), net("cb", V2("b")) + dac("sb", KT("b"), 1, AN), "g") : khoet(khe, veL(K[0], 0, (p, d, x) => dac(p, d, 1, x)), "f")) + veTen(TF, 2),
       "fill-duo": (hai ? mo(0.4, khoet(denT(2)("mb", KT("b"), AN), dac("da", KT("a"), 2), "d")) + khoet(denT(2)("ma", KT("a")), mo(0.2, dac("pb", KT("b"), 2)) + mo(0.25, dac("db", KT("b"), 2, AN)), "e") : mo(0.4, veL(K[0], 0, (p, d, x) => dac(p, d, 2, x)))) + veTen(H.ten, 1),
     }),
   };
@@ -101,9 +107,9 @@ export const H = { a: 8.1662, b: 12.5, ten: { chop: [12, 23], canh: [[15, 20], [
 export default {
   y: "Mũi tên móc vào lớp trên, nhấc lên rồi giật tuột nó xuống trước mặt như rút lá bài, lớp dưới trồi lên thế chỗ, rồi lá bài bị rút luồn ngược vào nằm dưới cùng, chồng lớp dập khẽ một nhịp",
   ...lopTen(900, H, {
-    a: { ty: "140S -1.3, 175L -1.3, 350S 7.4, 445L 7.4, 585S 3.7, 730S 4.334", tx: "185L 0, 345S 1.5, 440L 1.5, 575S 0" },
-    b: { ty: "140S -.4, 175L -.4, 350S -6.2, 445L -6.2, 590S -4.95, 740S -4.334", tx: "185L 0, 345S -1.5, 440L -1.5, 575S 0" },
-    ten: { mui: "140S -1.4, 175L -1.4, 330S 0", duoi: "140S -1.3, 175L -1.3, 350S 7.4, 385L 7.4, 450O -.8, 560S -.7, 720S 0" },
-    doi: 458, chuyen: 1, toi: [455, 570, 560],
+    a: { ty: "140S -1.3, 175L -1.3, 350S 9.1, 468L 9.1, 605S 3.7, 745S 4.334", tx: "292L 0, 400S 1.95, 464L 1.95, 590S 0", sy: "200L 1, 350S .9, 466L .9, 600S 1" },
+    b: { ty: "140S -.4, 175L -.4, 350S -6.75, 468L -6.75, 610S -4.95, 755S -4.334", tx: "292L 0, 400S -1.95, 464L -1.95, 590S 0", sy: "200L 1, 350S .9, 466L .9, 600S 1" },
+    ten: { mui: "140S -1.4, 175L -1.4, 330S 0", duoi: "140S -1.3, 175L -1.3, 348S 8.8, 364L 8.8, 462S -.8, 580S -.7, 735S 0" },
+    doi: 462, chuyen: 1, toi: [462, 580, 575],
   }),
 };

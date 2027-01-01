@@ -24,11 +24,12 @@ export const ep = ({ o = [12, 12], h = 90, doc = 1, ngang = 1, r = 0, dat = [0, 
 };
 export const soi = (k, manh, { goi = 0.25, tron = false, kin = false } = {}) => {
   const dot = [];
+  // a2, b2: cung vẽ gối thêm `goi` sang đốt kề; đầu mút ngoài cùng của sợi hở thì không, kẻo đầu nét thò ra.
   for (const doan of manh) {
     const ds = doan.flatMap((m) => {
       if (m.tu) return [{ a: m.tu, b: m.den }];
       const [g0, g1] = m.g, q = (g) => [m.tam[0] + m.r * Math.cos(g * RAD), m.tam[1] + m.r * Math.sin(g * RAD)];
-      return Array.from({ length: m.n }, (_, i) => { const u = g0 + ((g1 - g0) * i) / m.n, v = g0 + ((g1 - g0) * (i + 1)) / m.n, e = (goi / m.r / RAD) * Math.sign(g1 - g0); return { a: q(u), b: q(v), a2: q(u - e), b2: q(v + e), r: m.r, xuoi: g1 > g0 ? 1 : 0 }; });
+      return Array.from({ length: m.n }, (_, i) => { const u = g0 + ((g1 - g0) * i) / m.n, v = g0 + ((g1 - g0) * (i + 1)) / m.n, e = (goi / m.r / RAD) * Math.sign(g1 - g0); return { a: q(u), b: q(v), a2: q(kin || i || m !== doan[0] ? u - e : u), b2: q(kin || i < m.n - 1 || m !== doan.at(-1) ? v + e : v), r: m.r, xuoi: g1 > g0 ? 1 : 0 }; });
     });
     ds.forEach((d, i) => {
       const L = Math.hypot(d.b[0] - d.a[0], d.b[1] - d.a[1]), g = Math.atan2(d.b[1] - d.a[1], d.b[0] - d.a[0]), dau = tron || (!kin && (i === 0 || i === ds.length - 1));
@@ -92,7 +93,7 @@ export const xep = (dur, t, moc) => {
   for (const k of ["w0", "w1", "c0", "c1"]) for (const n of Object.keys(M[0][1][k])) bo[k][n] = M.filter(([, b], i) => !i || i === M.length - 1 || [i - 1, i + 1].some((j) => Math.abs(M[j][1][k][n] - b[k][n]) > 1e-4)).map(([u, b]) => `${so(u, 1)}L ${so(b[k][n])}`).join(", ");
   return spec(dur, { ...nghiSom(dur), ...A.di(dur, t), ...bo, vm: { o: "12 12", ...HIEN(dur) }, ...S.di(dur, D.map(([m, d]) => [m, d.s])), ...E2.di(dur, D.map(([m, d]) => [m, d.e])), kh: { o: "12 12", ty: t.mui } }, { tron: true });
 };
-const n1 = { vong: 0.91, dola: 0.92, be: 1.02, ha: 0.6, dat: [-0.3, 0], mep: 10, lech: 0.35 }, n2 = { vong: 0.79, dola: 0.8, be: 1.06, ha: 1.3, dat: [-0.5, 0], mep: 26, lech: 0.75 };
+const n1 = { vong: 0.91, dola: 0.92, be: 1.02, ha: 0.6, dat: [-0.3, 0], mep: 10, lech: 0.35 }, n2 = { vong: 0.79, dola: 0.87, be: 1.06, ha: 1.3, dat: [-0.5, 0], mep: 26, lech: 0.75 };
 const TEN = ["M17.6667 15 20.3333 17.6667 23 15", "M20.3333 17.6667V6.3333"], CUNG = "M17.4267 3.9987C15.88 2.9467 14.012 2.3333 12 2.3333 6.6613 2.3333 2.3333 6.6613 2.3333 12S6.6613 21.6667 12 21.6667C13.9387 21.6667 15.744 21.096 17.2573 20.1133";
 export default {
   y: "Giá rơi: mũi tên nhích lên rồi tụt xuống từng bậc, mỗi bậc đồng tiền xẹp đi một nấc như lốp xì hơi, ký hiệu đô la bị đè bẹp xuống theo, rồi đồng tiền từ từ căng lại và tên leo về",

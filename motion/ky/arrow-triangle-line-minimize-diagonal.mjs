@@ -3,7 +3,7 @@ import { veTamGiac } from "./arrow-triangle-line-down.mjs";
 import { mui } from "./arrow-triangle-line-expand.mjs";
 import { haiMui } from "./arrow-triangle-line-expand-diagonal.mjs";
 // ===== Dùng chung với -2: hai mũi tên tam giác ở hai góc khung, chỉ vào nhau =====
-/** Mũi tên ở góc (h, v) của khung (1 là phải, xuống; -1 là trái, lên), chỉ vào tâm. Hai đỉnh lúc nghỉ cách nhau 4,88; mỗi bên tiến 1,85 thì còn khoảng 1,1. */
+/** Mũi tên ở góc (h, v) của khung (1 là phải, xuống; -1 là trái, lên), chỉ vào tâm. Hai đỉnh lúc nghỉ cách nhau 4,88; mỗi bên tiến 1,63 thì còn khoảng 1,6. */
 export const vao = (h, v, toi = 14) => ({ ...mui(-h, -v, toi), goc: [12 + 5.5 * h, 12 + 5.5 * v] });
 export const HAI = [
   { p: "d", H: vao(-1, 1), mau: [2, 2], bep: true, dau: "M9.6667 19.8613v-5.1947c0-.184-.1493-.3333-.3333-.3333H4.1387c-.2973 0-.4453.3587-.236.5693l5.1947 5.1947c.2093.2093.5693.0613.5693-.236Z", fill: [[2, "M9.3333 13.3333H4.1387c-.54 0-1.024.3227-1.232.8227-.2067.5-.0933 1.0693.2893 1.4533l1.8907 1.8907-2.1267 2.1267c-.3907.3907-.3907 1.024 0 1.4147.1947.1947.4507.2933.7067.2933s.512-.0973.7067-.2933l2.1267-2.1267 1.8893 1.8893c.2547.256.5947.392.9427.392.172 0 .3453-.0333.5107-.1013.5013-.2067.824-.6907.824-1.232v-5.1947c0-.7347-.5973-1.3333-1.3333-1.3333Z"]], duo: [[2, "M9.3333 13.3333H4.1387C3.5973 13.3333 3.1133 13.6559 2.9067 14.1559 2.8373 14.3225 2.804 14.496 2.804 14.6679 2.804 15.0145 2.94 15.3535 3.1947 15.6093L5.0857 17.5003 2.9597 19.6263C2.5691 20.0169 2.5691 20.6497 2.9597 21.0403 3.3504 21.4308 3.9832 21.4309 4.3737 21.0403L6.4997 18.9143 8.3907 20.8052C8.7733 21.188 9.344 21.3013 9.844 21.0945 10.344 20.8877 10.6667 20.4037 10.6667 19.8624V14.6664C10.6667 13.9317 10.068 13.3333 9.3333 13.3333Z"]] },
@@ -11,14 +11,14 @@ export const HAI = [
 ];
 /** Miếng góc ăn sâu vào trong thêm 0,4 như arrow-triangle-line-expand-diagonal, để chỗ nối với hai thanh không lộ chấm nhạt. */
 export const gocSau = (ve) => Object.fromEntries(Object.entries(ve).map(([k, s]) => [k, s.replaceAll("M11.6 12L", "M11.2 12L")]));
-const DUR = 900;
-// Lúc ép đỉnh đứng yên nên mui = bep + 1,8. gat: đầu lắc về bên nào lúc dội.
+const DUR = 950;
+// Lúc ép đỉnh đứng yên nên mui = bep + 1,6. gat: đầu lắc về bên nào lúc dội.
 const lao = (tre, gat) => ({
-  mui: `${150 + tre}S -2.1, ${170 + tre}L -2.1, 285F 1.85, 335O 2.7, 360L 2.7, 500O -2.5, 680S .5, 840S 0`, duoi: `${150 + tre}S -2.5, ${190 + tre}L -2.5, 310F 2.2, 345O 2.7, 365L 2.7, 510O -3.3, 690S .4, 845S 0`,
-  bep: "285L 0, 335O .95, 360L .95, 500O 0", phinh: "285L 0, 335O .8, 360L .8, 500O 0", lac: `360L 0, 460O ${9 * gat}, 620S ${-4 * gat}, 780S 0`,
+  mui: `${150 + tre}S -2.1, ${170 + tre}L -2.1, 285F 1.63, 335O 2.48, 430L 2.48, 580O -1.4, 745S .3, 890S 0`, duoi: `${150 + tre}S -2.5, ${190 + tre}L -2.5, 310F 2, 345O 2.5, 435L 2.5, 590O -1.9, 755S .25, 895S 0`,
+  bep: "285L 0, 335O .95, 430L .95, 570O 0", phinh: "285L 0, 335O .8, 430L .8, 570O 0", lac: `430L 0, 535O ${9 * gat}, 690S ${-4 * gat}, 835S 0`,
 });
 export default {
-  y: "Hai mũi tên lùi ra hai góc rồi lao vút vào nhau, húc đầu đánh cộp ở giữa, cả hai đầu bẹp bè ra, rồi dội ngược về hai góc, đầu còn lắc lư choáng váng, xong nhích vào yên chỗ",
+  y: "Hai mũi tên lùi ra hai góc rồi lao vút vào nhau, húc đầu đánh cộp ở giữa, cả hai đầu bẹp bè ra, ghì nhau một thoáng rồi dội nhẹ trở ra, đầu còn lắc lư choáng váng, xong nhích vào yên chỗ",
   spec: spec(DUR, haiMui(DUR, HAI, [lao(0, 1), lao(0, 1)]), { tron: true }),
   ve: gocSau(veTamGiac(HAI)),
 };

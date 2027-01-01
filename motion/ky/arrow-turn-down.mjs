@@ -66,9 +66,9 @@ export const TO = {
 const DUR = 950;
 // Mũi không lùi vào khúc cua: cánh dài gấp ba bán kính cua nên sẽ dính vào đoạn đuôi thành một cục. Cái chạy tới khúc cua là đuôi, và dừng ngay trước khúc cong để hình không thành mũi tên xuống.
 export default {
-  y: "Mũi tên lùi trên đường cua như xe cài số lùi, đuôi thò dài ra, rồi lao tới: mũi phóng thẳng xuống, đuôi bị kéo chạy theo rút gần hết đoạn ngang, chỉ còn ló cái móc cong, rồi trườn ngược lại dài ra về chỗ",
+  y: "Mũi tên lùi trên đường cua như xe cài số lùi, đuôi thò dài ra, rồi lao tới: mũi phóng thẳng xuống, đuôi bị kéo chạy theo làm đoạn ngang ngắn lại thành cái móc, rồi trườn ngược lại dài ra về chỗ",
   spec: spec(DUR, duongCua(DUR, HINH, {
-    mui: "180S -6.6, 200L -6.6, 305F 1.9, 345O 2.4, 480L 2.4, 720S -.6, 890S 0", duoi: "180S -2.7, 225L -2.7, 350F 3.7, 410O 4.2, 480L 4.2, 740S -.7, 895S 0",
+    mui: "180S -6.6, 200L -6.6, 305F 1.9, 345O 2.4, 480L 2.4, 720S -.6, 890S 0", duoi: "180S -2.7, 225L -2.7, 350F 2.8, 410O 3.3, 480L 3.3, 740S -.7, 895S 0",
     cup: "200L 0, 290F 8, 350O -5, 480S 0",
   }), { tron: true }),
   ve: veCua(HINH, TO),

@@ -50,6 +50,6 @@ Gần hết đợt là mũi tên với một vật. Nguy cơ lớn nhất: 100 i
 | 1 | xong hai bản, đã soát độc lập và sửa. Hàm ở `circle-open-arrow-down-left.mjs`: `hinhVong(góc, h)`, `vongTen`, `veVongTen` | Fill Duo của left, down-left nhẹ vì đĩa không có khe để khép |
 | 4 | xong hai bản, đã soát độc lập và sửa. Hàm cho dollar-value-up: `hinhGia`, `giaTien`, `veGia` ở `dollar-value-down.mjs` | sorting-2 ngạnh rụt lúc qua góc; transaction, currency trong khung đồng tiền dời ít |
 | 2 | xong hai bản, đã soát độc lập và sửa. Hàm cho nhóm 3, 12: `dongHo`, `veDongHo` ở `clock-rotate-clockwise.mjs`, `nac` ở `clock-rotate-anticlockwise.mjs` | anticlockwise nấc đầu hai kim vẫn thành V hẹp; up-left 29/41 KB, anticlockwise 36/43 KB |
-| 6 | đang viết, bản nháp có thể chưa kiểm | |
 | 3 | xong hai bản, đã soát độc lập và sửa. Hàm: `hinhMay`, `mayMem`, `tenMay`, `veMayTen` ở `cloud-download-2.mjs`; `tat` ở `clock-rotate-clockwise-3.mjs`; `dao` ở `conversion.mjs` | hai đồng hồ kim chập khoảng hai khung; clock-3 tự do 28 KB |
 | 5 | viết xong hai bản, CHỜ SOÁT ĐỘC LẬP. double-chevron-right đổi ý: hai con mực xoè hút nước rồi phụt | dollar-value-up 40/43 KB, trong khung tiền chỉ nẩy 0,5; double-chevron-right 36/42 KB |
+| 6 | viết xong hai bản, CHỜ SOÁT ĐỘC LẬP. Hàm: `hopMieng`, `veHopMieng`, `nhe` ở `download-2.mjs`; `cuaHe`, `veCuaHe` ở `enter-door.mjs`; `veNha`, `veCuaNha` ở `enter-home.mjs` | download-2 40/54 KB, bụng hơi gãy khúc khi phóng to |

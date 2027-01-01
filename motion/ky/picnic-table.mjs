@@ -4,7 +4,7 @@ const n4 = (v) => +v.toFixed(4), DAI = Math.hypot(4, 14), NGHI = Math.atan2(4, 1
 const ha = (a) => 14 - DAI * Math.cos(NGHI + a * DO);
 const moc = (M, f) => M.map(([t, e, v]) => `${t}${e} ${n4(f(v))}`).join(", ");
 /** Bàn dã ngoại. ngh: [lúc, đường cong, độ] nghiêng cả bàn, âm là tựa chân trái, dương là tựa chân phải (phải đi qua 0 bằng một mốc riêng); doai: độ doãi của hai chân; dua: độ chân phải đu lúc nhấc khỏi đất; tx, nhac: dời ngang và nhấc cả bàn. */
-export const banGap = (dur, { ngh, doai, dua, tx = "0L 0", nhac = "0L 0", ghe = 1.7 }) => {
+export const banGap = (dur, { ngh, doai, dua, tx = "0L 0", nhac = "0L 0", ghe = 0.6 }) => {
   const ty = moc(doai, ha), chan = (x, r) => ({ o: `${x} 5`, up: "than", ty, r });
   return spec(dur, {
     than: { o: "3.6667 20", r: moc(ngh, (v) => v), ty: nhac === "0L 0" ? moc(ngh, (v) => (v > 0 ? -16.6667 * Math.sin(v * DO) : 0)) : nhac, tx },

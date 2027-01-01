@@ -12,12 +12,13 @@ const B = bangNac(DUR, HINH.bang);
 export default {
   y: "Kim đồng hồ đo: mũi tên xoay quanh đuôi nằm gần ngang về trái, rồi vọt lên quá góc chạm kịch vạch, mặt đồng hồ nẩy lên một cái, kim rung rung nhỏ dần rồi đứng đúng vạch",
   spec: spec(DUR, {
-    root: { o: "12 12", tx: "366.667L 0, 416.667O -.9, 516.667S .5, 616.667S -.3, 733.333S 0", ty: "366.667L 0, 416.667O -1.9, 516.667S .9, 616.667S -.5, 733.333S 0" },
+    root: { o: "12 12", tx: "366.667L 0, 416.667O -.5, 516.667S .3, 616.667S -.2, 733.333S 0", ty: "366.667L 0, 416.667O -1.1, 516.667S .5, 616.667S -.3, 733.333S 0" },
     ...B.bp,
     ...tenManh(DUR, HINH.ten, {
+      mui: "166.667S -.6, 216.667L -.6, 366.667F 0",
       duoi: "900L 0",
       nghieng: "166.667S -34, 216.667L -34, 366.667G 16, 400L 16, 500S -9, 600S 6, 700S -3, 800S 1.5, 900S 0",
-      x: "166.667S 1.4, 216.667L 1.4, 366.667F 0",
+      x: "166.667S .7, 216.667L .7, 366.667F 0",
       y: "216.667L 0, 366.667F .45, 400L .45, 500S 0",
     }, HINH.ten.dai),
   }, { tron: true }),

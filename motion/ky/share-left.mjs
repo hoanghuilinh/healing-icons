@@ -6,15 +6,15 @@ import { gomNac } from "./reuse.mjs";
 // ===== Mũi tên cong là cái cần: cán cắm trong hộp, thân vẽ sẵn theo nấc nên nét luôn dày 2, đầu mũi dính ở ngọn và chạy liên tục =====
 const so = (n) => +n.toFixed(1), RAD = Math.PI / 180, CUNG = (5.3333 * Math.PI) / 2, THANG = 4.6667, GOC = [12.3333, 12], NGON = [2.3333, 6.6667];
 /** [x, y, nga, cuon, ru, dai]: cán dời x y, ngả nga độ (dương là ngửa sang phải), phần cong cuộn cuon độ (90 lúc nghỉ), đoạn ngọn rủ thêm ru độ, dai: dài bao nhiêu lần. */
-const can = ([x, y, nga, cuon, ru, dai]) => {
+const can = ([x, y, nga, cuon, ru, dai], ngan = 0) => {
   let p = [GOC[0] + x, GOC[1] + y], h = nga * RAD; const D = [p], R = [];
-  for (const [l, g] of [[CUNG * dai, cuon * RAD], [THANG * dai, ru * RAD]]) {
+  for (const [l, g] of [[CUNG * dai, cuon * RAD], [THANG * dai - ngan, ((ru * (THANG * dai - ngan)) / (THANG * dai)) * RAD]]) {
     const k = h - g, c = Math.abs(g) < 1e-4 ? l : (2 * l * Math.sin(g / 2)) / g, m = (h + k) / 2;
     p = [p[0] + c * Math.sin(m), p[1] - c * Math.cos(m)]; h = k; D.push(p); R.push([Math.abs(g) < 0.02 ? 0 : l / Math.abs(g), g]);
   }
   return { D, R, ngon: p, g: -(h / RAD) };
 };
-const P = (p) => p.map(so).join(" "), duong = (k) => { const { D, R } = can(k); return `M${P(D[0])}` + R.map(([r, g], i) => (r ? `A${so(r)} ${so(r)} 0 0 ${g > 0 ? 0 : 1} ${P(D[i + 1])}` : `L${P(D[i + 1])}`)).join(""); };
+const P = (p) => p.map(so).join(" "), duong = (k) => { const { D, R } = can(k, 0.9); return `M${P(D[0])}` + R.map(([r, g], i) => (r ? `A${so(r)} ${so(r)} 0 0 ${g > 0 ? 0 : 1} ${P(D[i + 1])}` : `L${P(D[i + 1])}`)).join(""); };
 const KENH = ["x", "y", "nga", "cuon", "ru", "dai"], NGHI = [0, 0, 0, 90, 0, 1], xa = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 /** Mốc viết lệch so với lúc nghỉ (dai viết theo lần, nghỉ là 0). cau: { x, y, nga, cuon, ru, dai }; gat: đầu mũi gật thêm (độ, dương theo kim đồng hồ); hop: kênh của hộp, xoay quanh giữa đáy. */
 export const quangCan = (dur, { cau, gat = "1L 0", hop }, sai = 0.3, yen = 0.1) => {
@@ -37,8 +37,8 @@ export const veCan = (nac) => {
 // ===== share-left =====
 const DUR = 950, B = quangCan(DUR, {
   cau: {
-    x: "200S -1.1, 283.333L -1.1, 400S 0", y: "200S 2.2, 300L 2.2, 400S 0", nga: "200S 24, 250L 24, 400S -11, 466.667L -11, 633.333S 2, 783.333S 0",
-    cuon: "200S -14, 250L -14, 300S -17, 416.667S 6, 466.667L 6, 633.333S -4, 783.333S 0", ru: "200S -6, 250L -6, 300S -8, 433.333S 14, 483.333L 14, 650S -4, 800S 0",
+    x: "200S .9, 283.333L .9, 400S 0", y: "200S 1.5, 300L 1.5, 400S 0", nga: "200S 14, 250L 14, 400S -11, 466.667L -11, 633.333S 2, 783.333S 0",
+    cuon: "200S -8, 250L -8, 300S -10, 416.667S 6, 466.667L 6, 633.333S -4, 783.333S 0", ru: "200S -4, 250L -4, 300S -5, 433.333S 11, 483.333L 11, 650S -4, 800S 0",
   },
   hop: { r: "200S 6.5, 283.333L 6.5, 433.333S -7, 483.333L -7, 650S 1.5, 800S 0" },
 });

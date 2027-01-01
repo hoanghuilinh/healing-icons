@@ -39,7 +39,7 @@ export const HINH = {
 const DUR = 900, B = muiLon(DUR, {
   lon: { tx: "33.333L 0, 200S 2.4, 433.333L 2.4, 616.667S 0", r: "50L 0, 200S -7, 250L -7, 383.333S 8, 433.333L 8, 600S -2, 750S 0" },
   duoi: { x: "150S -3.6, 433.333L -2.6, 633.333S -.4, 800S 0", y: "200S -12, 250L -12, 383.333S 2, 433.333L 2, 600S -1.5, 750S 0" },
-  phu: { tx: "200S 3.45, 283.333L 3.45, 433.333O .05, 516.667L .05, 650S .8, 800S 0", r: "200S -7, 250L -7, 383.333S 6, 433.333L 6, 600S -2, 750S 0" },
+  phu: { tx: "200S 3.3, 283.333L 3.3, 433.333O .05, 516.667L .05, 650S .8, 800S 0", r: "200S -7, 250L -7, 383.333S 6, 433.333L 6, 600S -2, 750S 0" },
 });
 export default {
   y: "Mũi lớn vặn mình vểnh cao đuôi lên rồi quất mạnh xuống, gió quất thổi dấu phụ đang nép sát đầu dạt phắt đi trước một quãng, mũi lớn lướt theo, hút dấu phụ về lại sát đầu",

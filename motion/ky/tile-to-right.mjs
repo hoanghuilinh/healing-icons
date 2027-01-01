@@ -3,6 +3,7 @@ import { xo, gon } from "./tile-to-bottom.mjs";
 export default {
   y: "Đẩy tủ: mũi tên húc vào lưng tấm, tấm chúi nghiêng tựa đầu vào vách như cái thang còn chân ì lại, mũi tên ghì thêm thì chân tủ trượt theo, tấm dựng phắt sát vách làm vách lùi ra, rồi tủ lắc về chỗ",
   ...gon(xo(900, "phai", {
+    ngaLo: 0.75,
     tam: { o: "18.6667 16.6667", di: "215L 0, 320O -1.3, 372L -1.3, 452F 1.85, 520L 1.85, 680S -.5, 800S 0", r: "215L 0, 320O 15, 372L 15, 438S 0, 540L 0, 660S -4, 780S 0", sx: "448L 1, 495O .74, 550S .9, 640S 1.06, 730S 1" },
     phong: { vong: "450L 0, 495O .2, 530L .2, 660S -.2, 760S 0" },
     h: { r: "452L 0, 510O 1.2, 540L 1.2, 690S -.5, 800S 0" },

@@ -1,9 +1,8 @@
 import { keoDau } from "../ky/tool-arrow.mjs";
 export default {
-  y: "Công cụ vẽ mũi tên: gốc ghim chặt, đầu tam giác nhích lên rồi bị nắm kéo quét rộng xuống bên phải giữ nguyên sải tay, thân dẻo cong vống trễ theo sau, dừng ngắm một nhịp, rồi thân bật thẳng, đầu mũi phóng về đường chéo, vươn dài quá đà, quật ngược một cái rồi yên",
-  ...keoDau(980, {
-    r: "140S -5, 172L -5, 410S 30, 468S 31, 610S -7, 760S 2, 890S 0",
-    cong: "140S -.6, 178L -.6, 290S -2.6, 415S .8, 468L .8, 540S 2.8, 640S -1.6, 790S 0",
-    dai: "140S -.8, 178L -.8, 410S -.3, 468L -.3, 610S 2.6, 770S 0",
-  }, [0.25, 0.25]),
+  y: "Kéo chuột vẽ mũi tên: gốc ghim ở điểm vừa bấm, đầu mũi thu về sát gốc rồi được kéo vụt ra hết sải tay, quét một cung lớn xuống gần ngang bên phải, lưỡng lự một chút, rồi hít phắt về đúng 45 độ, vươn dài quá đà, bật qua bật lại rồi yên",
+  ...keoDau(960, {
+    r: "215S -18, 425S 28, 475S 29, 575S -6, 690S 2.5, 800S 0",
+    dai: "215S -13.3, 425S .2, 475L .2, 575S 2.8, 690S -.5, 800S 0",
+  }),
 };

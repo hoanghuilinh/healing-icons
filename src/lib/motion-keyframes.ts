@@ -5,7 +5,7 @@ import dataFiles from "@/generated/data-files.json";
 import type { KeyframeSpec } from "./motion-core";
 
 export type { Track, PartSpec, KeyframeSpec } from "./motion-core";
-export { baseOpacity, isColor2, strokedShapes, playKeyframes } from "./motion-runtime";
+export { baseOpacity, isColor2, movers, strokedShapes, playKeyframes } from "./motion-runtime";
 
 let cache: Record<string, KeyframeSpec> | null = null;
 let loading: Promise<Record<string, KeyframeSpec>> | null = null;

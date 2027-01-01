@@ -178,3 +178,4 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Vật rơi khỏi vạch: muốn khe dưới 4 mà vẫn rơi sâu thì để thân giãn dài lúc rơi, đuôi theo sau (`arrow-down-from-line`).
 - Hai nét song song sát nhau dưới 0,5 đơn vị thì ở 16 và 24 px thành một vạch dày: để hẳn khe hoặc che hẳn (`arrow-door-out-2`, `arrow-door-out-3`).
 - Nét cong vẽ sẵn theo nhiều độ võng, mỗi khung hiện một nét: hết gợn mép; đổi nét đúng giữa hai khung của lưới 60 (`arrow-bold-right-from-line`).
+- Vật né thì cái đuổi phải chạy trước 15 đến 20 ms, né trước là ngược nhân quả (`arrow-dot-rotate-anticlockwise` tự do).

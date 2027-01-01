@@ -23,7 +23,7 @@ export default {
   y: "Mũi tên vòng nhích lùi lấy đà rồi chạy trọn một vòng ngược chiều kim đồng hồ, quét qua đáy thì dòng cuối bị xoá ngược, qua bên phải thì dòng giữa, qua đỉnh thì dòng đầu, về tới chỗ thì ba dòng viết lại lần lượt",
   spec: hoanTac(1000, {
     r: "140S 16, 160L 16, 652S -367, 800G -360", s: "140S .935, 630L .935, 820G 1", duoi: "140S .06, 160L .06, 300S .11, 450L .11, 690S 0", gai: "140S .28, 600L .28, 790G 0",
-    dong: ["385L 1, 515S .14, 590L .14, 755O 1.06, 870G 1", "320L 1, 455S .14, 635L .14, 800O 1.06, 905G 1", "255L 1, 380S .22, 680L .22, 840O 1.1, 940G 1"],
+    dong: ["385L 1, 515S .54, 545L .54, 715O 1.06, 840G 1", "320L 1, 455S .3, 595L .3, 765O 1.06, 880G 1", "255L 1, 380S .34, 645L .34, 810O 1.1, 920G 1"],
   }),
   ve: {
     outline: chu(2, chuYen(2)) + vong(1, vongYen),

@@ -10,7 +10,7 @@ const THAN = "M12.3333 16.3333V4.5H14.3333H10.3333", DAI = 17.8333, TRAN = 6.6, 
 /** Số lăn như đồng hồ số. lan: số vòng số đã lăn qua (âm là lùi lại), dừng ở số nguyên `so`, tối đa 2; ca: cả ô. */
 export const lanSo = (dur, { lan, so, ca }) => {
   const T = track("tx", lan, dur), op = yenDong(dur), kep = (x) => Math.min(1, Math.max(0, x)), n4 = (x) => Math.max(0, x);
-  const vi = (k, t) => { const s = (k - tai(T, t)) * BUOC, chan = Math.min(SAN, 16.3333 + s), ngon = Math.max(TRAN, 7.6667 + s); return { chan, ngon, dai: chan - ngon, tay: kep((chan === SAN ? (SAN - ngon) / 3.4 : 1) * (1 - n4(TRAN - 7.6667 - s) / 3)) }; };
+  const vi = (k, t) => { const s = (k - tai(T, t)) * BUOC, chan = Math.min(SAN, 16.3333 + s), ngon = Math.max(TRAN, 7.6667 + s); return { chan, ngon, dai: chan - ngon, tay: kep((chan === SAN ? (SAN - ngon) / 3.4 : 1) * (1 - n4(TRAN - 7.6667 - s) / 7)) }; };
   // Hiện và tắt dứt khoát trong 1 ms, không mờ dần.
   const hien = (f, k) => { const m = ["0L 0"]; let cu = 0; for (let t = 1; t <= dur - 2; t++) { const x = t < dur - 2 && f(vi(k, t)) ? 1 : 0; if (x !== cu) { if (t > 1) m.push(`${t - 1}L ${cu}`); m.push(`${t}L ${x}`); cu = x; } } return m.join(", "); };
   const bp = CO.flatMap((k) => {

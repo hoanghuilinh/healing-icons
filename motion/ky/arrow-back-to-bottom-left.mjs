@@ -6,7 +6,7 @@ import { doc } from "../ky-td/_td.mjs";
 // ---- Gốc của họ arrow-back-to-*: một sợi dây chạy quanh khung, đầu kia là mũi tên. Mọi số viết cho hướng dưới trái, ba hướng kia là soi gương qua 12 12.
 //   spec: khungTen(DUR, H, { dau, duoi, khung, canh, lech, root }), ve: veKhungTen(H, { than, dau }); H = [h, v]: h = -1 mũi chỉ sang trái, 1 sang phải; v = 1 mũi ở đáy, -1 ở đỉnh.
 // Hai nét nối nhau ở giữa cạnh có mũi: `dt` từ đó tới mũi, `dd` từ đó vòng quanh khung tới đuôi, mỗi nét dài ngắn bằng d nên nét luôn dày 2. `dt` không có đầu tròn (đầu kia đã có mũi che) để chỗ nối không nổi hạt.
-const GIUA = 13, Y = 17.6667, MUI = [5.0107, 17.656], DT = [3, 11.6667], THEM = 3.6, n4 = (x) => +x.toFixed(4), DO = 180 / Math.PI;
+const GIUA = 13, Y = 17.6667, MUI = [5.0107, 17.656], DT = [3, 11.6667], THEM = 3.6, HUT = 0.3, n4 = (x) => +x.toFixed(4), DO = 180 / Math.PI;
 const VONG = `M${GIUA} ${Y}H18.3333C19.8067 17.6667 21 16.4733 21 15V7.6667C21 6.1933 19.8067 5 18.3333 5H5.6667C4.1933 5 3 6.1933 3 7.6667V11.6667`, VD = dodai(VONG), VDAI = `${VONG}V${n4(DT[1] + THEM)}`;
 const NEN = "M2.6667 7.6667C2.6667 6.1939 3.8606 5 5.3333 5H18.3333C19.8061 5 21 6.1939 21 7.6667V14.6667C21 16.1395 19.8061 17.3333 18.3333 17.3333H5.3333C3.8606 17.3333 2.6667 16.1395 2.6667 14.6667V7.6667Z";
 /** Soi gương một đường vẽ (M, L, H, V, C viết hoa). */
@@ -17,12 +17,14 @@ const cho = (q) => { const l = 4, c = 4.18; if (q <= l) return [3, 11.6667 - q];
 export const khungTen = (dur, H, { dau, duoi, khung: K = "1L 0", canh, root }) => {
   const [h, v] = H, P = doc("tx", dau, dur), Q = doc("tx", duoi, dur), B = doc("tx", K, dur), op = yenDong(dur), o = "12 12", m = `${n4(h < 0 ? MUI[0] : 24 - MUI[0])} ${n4(v > 0 ? MUI[1] : 24 - MUI[1])}`, so = (moc, k) => moc.replace(/([\d.]+[A-Z]) (-?[\d.]+)/g, (_, t, x) => `${t} ${n4(x * k)}`);
   const LD = dodai(guong(H, VDAI) + DU), LT = dodai(guong(H, `M${GIUA} ${Y}H-1`) + DU), tx = so(K, h);
+  // Mũi phóng rất nhanh ngay sau mỗi mốc: lấy mẫu dày ở đó để đầu `dt` không chạy trước mũi; đầu ấy còn dừng thấp hơn mũi HUT đơn vị.
+  const day = [dau, K].flatMap((x) => x.split(",").map(parseFloat)).flatMap((t) => [0, 3, 6, 10, 15, 22, 30, 40].map((a) => t + a)).filter((t) => t > 0 && t < dur);
   // Lớp nhạt: phần không còn dây bao thì khuất theo, mép là đường thẳng từ góc có mũi tới đuôi dây.
   const quet = khung(dur, `${n4(h < 0 ? 2.6667 : 21.3333)} ${n4(v > 0 ? 17.5 : 6.5)}`, undefined, (t) => { const [x, y] = cho(Math.max(0, Q(t))); return { tx: h * B(t), r: -h * v * Math.atan2(x - 3, 17.5 - y) * DO }; });
   return spec(dur, {
     ...(root ? { root } : {}), yen: { o, op: op.yen }, nen: { o, tx }, quet,
     dd: { ...khung(dur, o, undefined, (t) => ({ d: (1 - (VD - Q(t)) / LD) / 1.01 })), tx, op: op.dong },
-    dt: { ...khung(dur, o, undefined, (t) => ({ d: (1 - (GIUA - MUI[0] + P(t) - B(t)) / LT) / 1.01 })), tx, op: op.dong },
+    dt: { ...khung(dur, o, undefined, (t) => ({ d: (1 - (GIUA - MUI[0] - HUT + P(t) - B(t)) / LT) / 1.01 }), day), tx, op: op.dong },
     ...Object.fromEntries([["ca", -1], ["cb", 1]].map(([n, k]) => [n, { o: m, tx: so(dau, h), ...(canh ? { r: so(canh, k * h * v) } : {}), op: op.dong }])),
   }, { tron: true });
 };

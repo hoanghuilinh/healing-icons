@@ -66,4 +66,4 @@ Gần hết đợt là mũi tên với một vật. Nguy cơ lớn nhất: 100 i
 | 17 | xong hai bản, đã soát độc lập và sửa. move-obj-left đổi ý: đuôi tên kéo tấm cao su rồi bựt. Hàm: `hinhDut`, `veDut`, `banLoXo` ở `move-obj-down-2.mjs`; `but` ở `move-obj-left.mjs`; `nemLao` ở `move-obj-right.mjs` | left, right tự do 33 KB; down-2 ở 16 px khung nén như hai ngoặc; down-right dễ gợi follow-obj-down-right |
 | 18 | xong hai bản, đã soát độc lập và sửa. move-obj-up-2 đổi ý: hề trong hộp; move-obj-up-left: con quay. Hàm: `oVuong`, `veMui`, `muiDi`, `tho` ở `obj-size-increase.mjs`; `na`, `hopHe`, `quay`, `dieu` ở bốn file kia | move-obj-up 35/43, -up-2 30/35, obj-size-increase 34/36 KB |
 | 19 | xong hai bản, đã soát độc lập và sửa. obj-size-reduce đổi ý: rèn phôi; -reduce-y: đóng vali. Hàm: `deo` ở `obj-size-increase-x.mjs` (giữ khe mũi với cả dáng trước và dáng sau) | dữ liệu 27 đến 45 KB; reduce Outline Duo vẫn đặc lúc siết ở 24 px |
-| 20 | đang viết, bản nháp có thể chưa kiểm | |
+| 20 | viết xong hai bản, CHỜ SOÁT ĐỘC LẬP | dữ liệu 26 đến 41 KB |

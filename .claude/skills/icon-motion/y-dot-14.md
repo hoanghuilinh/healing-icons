@@ -54,5 +54,5 @@ Ba nguy cơ lớn nhất: hơn hai mươi icon "ký hiệu trong ô vuông" cùn
 | 6 | xong hai bản, đã soát độc lập và sửa. Hàm: `theTab` ở `tab-close.mjs`, `DANG` ở `tab-open.mjs`, `thutLe`, `veLe` ở `text-outdent-left.mjs`, `muaRoi` ở `three-arrows-down.mjs` | text-outdent-left trong khung nhẹ ở 24 px; tab-open trong khung mũi chỉ lên 1,2; three-arrows-down trong khung giọt giữa chỉ rơi 2,3 |
 | 7 | bốn icon xong hai bản, đã soát độc lập và sửa; three-way-arrow-merge đổi ý (gập ô), chờ soát lần hai cùng nhóm 8. Hàm: `doiTen`, `veDoi` (đội nhiều mũi) ở `three-arrows-left.mjs`; `don` ở `three-way-arrow-merge.mjs`; `no`, `uon` (nhánh uốn bằng chuỗi khúc) ở `three-way-arrow-split.mjs` | split lúc nở còn gợi mỏ neo ở 16 px; merge cùng họ ý khép nhánh với `merge`; left trong khung đầu đàn chỉ tới 2,5 |
 | 8 | đang viết, bản nháp có thể chưa kiểm | |
-| 9 | đang viết, bản nháp có thể chưa kiểm | |
+| 9 | viết xong hai bản, CHỜ SOÁT ĐỘC LẬP. Hàm: `capTen`, `veCap`, `giaGao` ở `two-arrows-down.mjs`; `phun` ở `u-turn-to-down.mjs` | |
 | 10 | đang viết, bản nháp có thể chưa kiểm | |

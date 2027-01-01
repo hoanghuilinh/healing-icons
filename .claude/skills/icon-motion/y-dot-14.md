@@ -53,7 +53,7 @@ Ba nguy cơ lớn nhất: hơn hai mươi icon "ký hiệu trong ô vuông" cùn
 | 5 | xong hai bản, đã soát độc lập và sửa. Hàm: `cungMui`, `dola`, `veDola`, `quayVot`, `duoiRut` (đuôi cung chạy liền bằng nét đứt) ở `subscription.mjs`; `thucDuoi` ở `subscription-2.mjs`; `doiCho` ở `swap.mjs`; `nhoO` ở up-left, `thoiTieu` ở up-right | swap đồng dưới nhảy 4,6 và 4,9 một khung lúc vọt, Fill Duo một khung cùng xám; up-left Fill hơi giống con diều |
 | 6 | xong hai bản, đã soát độc lập và sửa. Hàm: `theTab` ở `tab-close.mjs`, `DANG` ở `tab-open.mjs`, `thutLe`, `veLe` ở `text-outdent-left.mjs`, `muaRoi` ở `three-arrows-down.mjs` | text-outdent-left trong khung nhẹ ở 24 px; tab-open trong khung mũi chỉ lên 1,2; three-arrows-down trong khung giọt giữa chỉ rơi 2,3 |
 | 7 | xong hai bản, đã soát độc lập và sửa; three-way-arrow-merge đổi ý (gập ô), đã soát hai lần. Hàm: `doiTen`, `veDoi` (đội nhiều mũi) ở `three-arrows-left.mjs`; `don` ở `three-way-arrow-merge.mjs`; `no`, `uon` (nhánh uốn bằng chuỗi khúc) ở `three-way-arrow-split.mjs` | split lúc nở còn gợi mỏ neo ở 16 px; merge cùng họ ý khép nhánh với `merge`; left trong khung đầu đàn chỉ tới 2,5 |
-| 8 | đang viết, bản nháp có thể chưa kiểm | |
+| 8 | viết xong hai bản, CHỜ SOÁT ĐỘC LẬP. Hàm: `xo`, `gon` ở `tile-to-bottom.mjs`; `keoDau` ở `tool-arrow.mjs` | |
 | 9 | xong hai bản, đã soát độc lập và sửa. Hàm: `capTen`, `veCap`, `giaGao` ở `two-arrows-down.mjs`; `phun` ở `u-turn-to-down.mjs` | cú vỗ của two-arrows-left trong khung nhẹ ở 24 px; mũi dài trong khung chỉ đi khoảng 2,5; rơ moóc không có cáp nhìn thấy |
 | 10 | đang viết, bản nháp có thể chưa kiểm | |
 | 11 | đang viết, bản nháp có thể chưa kiểm | |

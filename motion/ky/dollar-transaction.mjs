@@ -17,10 +17,10 @@ const CUNG = [["g1", 135, 1, 50.0297, 0], ["g2", 135, -1, 50.0297, 1], ["g3", -4
 export const giangTien = (dur, moc) => {
   const f = (k, n = 0) => (moc[k] ? doc(n ? "s" : "tx", moc[k], dur) : () => n), tien = f("tien"), lan = f("lan"), a = f("a"), b = f("b"), bop = f("bop", 1), op = yenDong(dur), DOI = [1, 2, dur - 3, dur - 2];
   const ten = (g) => khung(dur, O, undefined, (t) => ({ tx: g(t) })), ho = (g, [x, y]) => khung(dur, `${x} ${y}`, undefined, (t) => ({ tx: g(t), s: bop(t) })), dong = ten(tien);
-  const KHE = Math.min(...DUONG.map((d) => xaDoan(diem(185.0297), d)));
+  const KHE = Math.min(...DUONG.map((d) => xaDoan(diem(185.0297), d))), hep = (t) => KHE - 6 * (1 - bop(t)); // vành hở bóp lại thì đầu viền mọc theo cho kín mép nền
   const cung = ([, g0, h, , ben]) => {
     const xa = (t, g) => { const [x, y] = diem(g0 + h * g), p = ben ? [24 - (x + tien(t) - b(t)), 24 - y] : [x + tien(t) - a(t), y]; return Math.min(...DUONG.map((d) => xaDoan(p, d))); };
-    return { ...khung(dur, O, undefined, (t) => { let l = 0; while (l < TOI - 1 && xa(t, l + 0.5) > KHE) l += 0.5; let u = l + 0.5; for (let i = 0; i < 14; i++) { const m = (l + u) / 2; if (xa(t, m) > KHE) l = m; else u = m; } return { tx: tien(t), d: (1 - l / TOI) / 1.01 }; }, DOI), op: op.dong };
+    return { ...khung(dur, O, undefined, (t) => { let l = 0; while (l < TOI - 1 && xa(t, l + 0.5) > hep(t)) l += 0.5; let u = l + 0.5; for (let i = 0; i < 14; i++) { const m = (l + u) / 2; if (xa(t, m) > hep(t)) l = m; else u = m; } return { tx: tien(t), d: (1 - l / TOI) / 1.01 }; }, DOI), op: op.dong };
   };
   return nhe(gon({
     a: ten(a), b: ten(b), ha: ho(a, TA), hb: ho(b, TB), dong, do: khung(dur, O, undefined, (t) => ({ tx: tien(t), r: lan(t) })), yen: { ...dong, op: op.yen }, mat: { ...dong, op: op.dong },
@@ -33,20 +33,20 @@ const DOT = "m13 16.6621v.3379c0 .5521-.4479 1-1 1s-1-.4479-1-1v-.3333h-1.3333c-
 const A = "M4.3333 7.6667 1 4.3333 4.3333 1M1.3333 4.3333H7.6667", B = "M19.6667 16.3333 23 19.6667 19.6667 23M22.6667 19.6667H16.3333";
 const V1 = "m2.37 11.1524c-.0243.2793-.0367.562-.0367.8476 0 5.3385 4.3279 9.6667 9.6667 9.6667.2891 0 .5737-.0183.8564-.0433", V2 = "m21.6231 12.8639c.0253-.2852.0436-.5723.0436-.8639 0-5.3385-4.3279-9.6667-9.6667-9.6667-.2871 0-.5713.0125-.8521.0371";
 const NEN = "m12 2.3333c-.6684 0-1.7889.3989-1.7197.5209.244.4301.3864.9497.3864 1.4791 0 1.6543-1.3464 3-3 3h-.3516c.0117.11.0183.2213.0183.3333 0 .8015-.3125 1.5547-.8789 2.1211-.5664.5671-1.3203.8789-2.1211.8789-.4963 0-1.0692-.124-1.4941-.3529-.1416-.0763-.5059 1.018-.5059 1.6863 0 5.3385 4.328 9.6667 9.6667 9.6667.6684 0 1.8063-.4001 1.7429-.5079-.2577-.4393-.4096-.9465-.4096-1.4921 0-1.6543 1.3464-3 3-3h.3516c-.0117-.11-.0183-.2213-.0183-.3333 0-.8015.3125-1.5547.8789-2.1211.5664-.5671 1.3203-.8789 2.1211-.8789.5188 0 1.0139.1373 1.4532.3864.1211.0687.5468-1.0515.5468-1.7197 0-5.3385-4.328-9.6667-9.6667-9.6667Z", DIA = "m12 1.3333c-.9927 0-1.95.1465-2.8625.4017.908.5163 1.5292 1.4811 1.5292 2.5983 0 1.6543-1.3464 3-3 3h-.3516c.0117.11.0183.2213.0183.3333 0 .8015-.3125 1.5547-.8789 2.1211-.5664.5671-1.3203.8789-2.1211.8789s-1.5547-.3119-2.1211-.8789l-.5128-.5127c-.2309.8715-.3661 1.7816-.3661 2.7249 0 5.8815 4.7852 10.6667 10.6667 10.6667.9925 0 1.9499-.1465 2.8623-.4017-.9081-.5163-1.5289-1.4811-1.5289-2.5983 0-1.6543 1.3457-3 3-3h.3516c-.0124-.11-.0183-.2213-.0183-.3333 0-.8015.3119-1.5547.8789-2.1211.5664-.5671 1.3196-.8789 2.1211-.8789s1.5547.3119 2.1211.8789l.5128.5127c.2309-.8715.3661-1.7816.3661-2.7249 0-5.8815-4.7852-10.6667-10.6667-10.6667Z", tron = (r) => `M${12 - r} 12A${r} ${r} 0 0 1 ${12 + r} 12A${r} ${r} 0 0 1 ${12 - r} 12Z`;
-const ho = (k) => netDen(`${k}a`, A, 6) + netDen(`${k}b`, B, 6); // "h": vành hở bóp lại, chỉ bản Fill cần vì dấu đô là lỗ
+const ho = (k) => netDen(`${k}a`, A, 6) + netDen(`${k}b`, B, 6); // "n" là vành hở lúc nghỉ, "h" là vành bóp lại lúc động
 const mat = (goc, r, c, id, k = "") => mang("yen", goc, c) + khoet(ho(k), mang("mat", tron(r), c, AN), id);
 const DUR = 900;
 export default {
   y: "Hai mũi tên giằng nhau đồng tiền: mũi trái chùng dây rồi giật, đồng tiền lăn sang trái lôi theo mũi phải, mũi phải ghì lại giật mạnh hơn, đồng tiền lăn nghiêng hẳn sang phải kéo tuột mũi trái vào, rồi dây cân và đồng tiền đứng thẳng",
   spec: spec(DUR, giangTien(DUR, {
-    a: "90S 1.1, 190F .15, 255L .15, 290L .3, 430F 2.1, 530L 2.1, 700G .15, 898L .15, 899L 0", b: "90S -.3, 215F -1.9, 260L -1.9, 395F -.15, 898L -.15, 899L 0",
-    tien: "100L 0, 205F -.9, 265L -.9, 425F 1, 480O 1.15, 535L 1.15, 715G -.3, 850G 0", lan: "100L 0, 215F -6, 265L -6, 430F 17, 495O 23, 540L 23, 735G -4, 870G 0",
-    bop: "0L 1, 120G .85, 600L .85, 800G 1",
+    a: "90S 1.1, 180F .15, 300L .15, 450F 2.2, 545L 2.2, 700G .15, 898L .15, 899L 0", b: "90S -.15, 120L -.15, 225F -1.7, 265L -1.7, 375F -.15, 898L -.15, 899L 0",
+    tien: "100L 0, 205F -1.05, 265L -1.05, 425F 1, 480O 1.15, 535L 1.15, 715G -.3, 850G 0", lan: "100L 0, 215F -10, 265L -10, 430F 22, 495O 30, 540L 30, 735G -5, 870G 0",
+    bop: "0L 1, 120G .83, 600L .83, 800G 1",
   }), { tron: true }),
   ve: {
     outline: net("yen", V1) + net("yen", V2) + vien + net("do", DO, 2) + net("a", A, 2) + net("b", B, 2),
-    "outline-duo": mo(0.3, mat(NEN, 9.6667, 2, "n")) + net("yen", V1) + net("yen", V2) + vien + net("do", DO) + net("a", A) + net("b", B),
+    "outline-duo": mo(0.3, mat(NEN, 9.6667, 2, "n", "h")) + net("yen", V1) + net("yen", V2) + vien + net("do", DO) + net("a", A) + net("b", B),
     fill: khoet(den("do", DOT), mat(DIA, 10.6667, 1, "f", "h"), "d") + net("a", A, 2) + net("b", B, 2),
-    "fill-duo": mo(0.4, mat(DIA, 10.6667, 2, "f")) + mang("do", DOT) + net("a", A) + net("b", B),
+    "fill-duo": mo(0.4, mat(DIA, 10.6667, 2, "f", "h")) + mang("do", DOT) + net("a", A) + net("b", B),
   },
 };

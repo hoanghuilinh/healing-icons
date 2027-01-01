@@ -57,7 +57,7 @@ const T2 = "M12.0001 22.6667C6.1798 22.6667 1.4962 18.1113 1.3373 12.2955 1.323 
 const XUT = "M12.0002 6.6667C8.5802 6.6667 6.0002 8.2427 6.0002 10.3333V13.6667C6.0002 15.7573 8.5802 17.3333 12.0002 17.3333 15.4201 17.3333 18.0001 15.7573 18.0001 13.6667V10.3333C18.0001 8.2427 15.4201 6.6667 12.0002 6.6667ZM12.0002 8.6667C14.4055 8.6667 16.0001 9.6693 16.0001 10.3333 16.0001 10.9973 14.4055 12 12.0002 12 9.5948 12 8.0002 10.9973 8.0002 10.3333 8.0002 9.6693 9.5948 8.6667 12.0002 8.6667Z";
 const DUR = 920;
 export default {
-  y: "Hai mũi tên lùi lại lấy đà rồi quét nửa vòng đổi chỗ cho nhau, chồng xu lún xuống rồi bị hất tung, lộn nhào trọn một vòng trên không (ngửa tròn mặt, nằm ngang, lại ngửa), rơi xuống lún nhẹ cho mũi tên thắng lại",
+  y: "Hai mũi tên lùi lại lấy đà rồi quét nửa vòng đổi chỗ cho nhau, chồng xu lún xuống rồi lật tại chỗ trọn một vòng (ngửa tròn mặt, nằm ngang, lại ngửa), lún nhẹ thêm một cái khi mũi tên thắng lại",
   spec: spec(DUR, doiXu(DUR, {
     quay: "180S 16, 205L 16, 560S -188, 740G -178.8, 860G -180", thu: "180S .9, 590L .9, 840G .1, 919L .1, 920L 0", cova: "0L 1, 180S .945, 590L .945, 840G 1",
     lat: "180S -9, 235L -9, 570S 372, 730G 357.5, 850G 360", cao: 2.5,

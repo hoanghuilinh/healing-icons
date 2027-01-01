@@ -119,6 +119,9 @@
 - **Nét đứt xoay** (11/20, circle-half-dashed-arrow-right): mỗi nấc bằng đúng bước lặp thì trùng hình cũ, vòng trông đứng yên; chỗ dừng phải lệch khỏi bước lặp.
 - **Nối nhiều khúc nét** (11/20, `DEU`): gối 0,5 còn vệt nhạt ở khớp; gối 3 thì hết.
 - **Hình gốc nằm sát mép khung** (11/20, circle-login): bung nhanh ngay mili giây đầu dễ lấn mép; cho nhích vào trong từ mốc 1 ms.
+- **Phồng chữ ghép từ đốt** (11/18, circle-dollar-in): phồng từ 1,25 lộ răng cưa ở cung và nhọn ở đầu nét; thêm đốt riêng cho icon đó và chấm tròn ở đầu nét.
+- **Dấu phồng cạnh chỗ khuyết ở Fill** (11/18): đo dải đặc còn lại ở mọi mốc, từ 0,3 đơn vị; Outline không lộ lỗi này.
+- **Nền Outline Duo khi cung rút ngắn** (11/18, circle-conversion): nền lòi góc vuông ở đầu cung; đừng rút cung, chỉ trượt.
 
 ## Ý đã dùng
 | Icon | Động tác |

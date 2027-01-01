@@ -221,3 +221,5 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Vật chạy liên tục cạnh khung đổi dáng theo nấc 60 Hz: đo khe ở 60, 75, 90, 120, 144 Hz, tính cả dáng trước và dáng sau mốc đổi; khe thoáng qua từ 0,25 (bài học phiên A).
 - Cánh mũi khép thêm lúc chạy qua chỗ chật phải khép dần (nửa quãng khoảng 20 đơn vị đường đi): khép gấp thì cộng với góc cua thành quay quá 21 độ mỗi khung, motion:ky báo nhảy hình.
 - Thu nhỏ cả hình để vừa khung thì thu không đều (.81 ngang, .9 dọc): nét ngang giữ được độ dày, ở 24 px bớt mảnh hẳn so với thu đều .81.
+- Style Fill: mũi lấy đà hay dừng ngay trên mép thân thì bị cắt hai màu, 24 px thấy vụn: rút ngắn cú lấy đà cho ngạnh nằm trọn một bên, chỉ vượt mép lúc đi nhanh.
+- Cạnh có khe hở mà vừa mở khe vừa lõm môi quá đoạn thẳng của cạnh thì đầu môi gập thành mấu: giảm độ mở trong lúc lõm, hoặc để môi về 0 khi khe đang mở hết.

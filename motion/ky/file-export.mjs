@@ -38,17 +38,17 @@ const ve = (F) => {
   const vien = net("than", TRAI) + net("than", DUOI) + vePhim(F, ([b], a, part) => net(part, "M" + canh(b), 1, a)), n = (c) => (p, d, a) => net(p, d, c, a), them = (v) => vePhim(F, ([b], a, part) => (b > 0 ? v(part, tamP(b), a) : ""));
   return {
     outline: netGoc(1) + ten(n(2), "", 12.3333) + vien,
-    "outline-duo": mo(0.3, khoet(den("gm", TAM), mang("than", TRANGN, 2) + vePhim(F, ([b], a, part) => (b > 0 ? mang(part, `M${canh(b)}L15 20V9Z`, 2, a) : "")), "n") + mang("gn", TAM, 2, AN)) + netGoc(1) + ten(n(1), "", 12.3333) + vien,
-    fill: khoet(den("lo", LO) + ten((p, d, a) => netDen(p, d, 6, a), "f", 11.6667), mang("than", KHOI) + them((p, d, a) => mang(p, d, 1, a)), "f") + mang("gt", "M17.2 1.3333H18.9333C20.2667 1.3333 21.3333 2.4 21.3333 3.7333V5.4667Z", 1, AN) + ten(n(2), "f", 11.6667),
+    "outline-duo": mo(0.3, khoet(den("gm", TAM), mang("than", TRANGN, 2) + vePhim(F, ([b], a, part) => (b > 0 ? mang(part, `M${canh(b)}L15 20V9Z`, 2, a) : "")), "n")) + netGoc(1) + ten(n(1), "", 12.3333) + vien,
+    fill: khoet(den("lo", LO) + ten((p, d, a) => netDen(p, d, 6, a), "f", 11.6667), mang("than", KHOI) + them((p, d, a) => mang(p, d, 1, a)), "f") + ten(n(2), "f", 11.6667),
     // Fill Duo: khúc móc dưới luồn ra sau trang giấy.
     "fill-duo": mo(0.4, mang("than", KHOI, 2) + them((p, d, a) => mang(p, d, 2, a))) + mang("gd", GD) + ten(n(1), "", 12.3333, false) + khoet(den("than", "M4 16.6667H40V60H4Z"), net("yen", `M${XD} ${Y}` + MOC0) + net("moc", MOC, 1, AN), "m"),
   };
 };
 export default {
-  y: "Mũi tên như con rắn cuộn đuôi lùi dọc theo khúc móc, rồi trườn vút vào trang, đuôi chạy vòng hết khúc móc tuột theo thành mũi tên thẳng, đầu thúc vào cạnh phải làm giấy phồng ra, góc gập bật mở phẳng ra, rồi nó lùi ra cuộn đuôi lại vào móc, giấy chùng xuống và góc gập lại như cũ",
+  y: "Mũi tên như con rắn cuộn đuôi lùi dọc theo khúc móc, rồi trườn vút vào trang, đuôi chạy vòng hết khúc móc tuột theo thành mũi tên thẳng, đầu thúc vào cạnh phải làm giấy phồng ra, góc gập bị luồng gió ép xẹp, rồi nó lùi ra cuộn đuôi lại vào móc, giấy chùng xuống và góc gập bật lên như cũ",
   ...ran(960, {
-    mui: "175S -2.6, 215L -2.6, 345F 6, 415O 8, 490L 7.9, 690S -.5, 840G 0", duoi: "175S -2, 215L -2, 385S 9, 450O 10.6, 500L 10.5, 720S -.5, 870G 0", cup: "175S 12, 215L 12, 300S 16, 420O -5, 500L -4, 680G 0",
+    mui: "175S -2.6, 215L -2.6, 345F 6, 415O 8, 490L 7.9, 690S -.5, 840G 0", duoi: "175S -2, 215L -2, 385S 9, 450O 10.6, 500L 10.5, 720S -.5, 870G 0", cup: "175S 12, 215L 12, 300S 16, 345L 16, 420S 5, 500L 5, 680S 0",
     giay: { o: "12 22.6667", r: "175S -1.5, 345L -1.5, 420O 3, 490L 3, 680S -1.2, 840G 0", tx: "345L 0, 420O .5, 490L .5, 680S -.2, 830G 0" },
-    phong: "345L 0, 415O 1.5, 490L 1.4, 600S 0", goc: "322L 1, 405S -1, 500L -1, 670S 1.12, 790S .93, 900S 1",
+    phong: "345L 0, 415O 1.5, 490L 1.4, 600S 0", goc: "262L 1, 365S .5, 520L .5, 650S 1.1, 770S .93, 880S 1",
   }),
 };

@@ -7,10 +7,13 @@ import { nhe } from "./download-2.mjs";
 // Vật mềm đổi dáng thì vẽ sẵn từng dáng bằng một đường liền, mỗi khung hình hiện đúng một dáng: không có chỗ ghép nên viền không gợn, nét luôn dày 2.
 // Dời, xoay vẫn là mốc liên tục ở bộ phận mẹ (`up`). f(t) trả mảng số của dáng, buoc là nấc làm tròn từng số: dáng trùng nhau dùng chung một hình, nấc 0,1 mắt không thấy.
 // DÙNG  const P = phim(DUR, "h", f, [0.1, 0.1], "me"); spec(DUR, { ...P.bp, me: {...} }); ve: vePhim(P, (so, them, part) => net(part, duong(so), 1, them))
+// Lúc đổi dáng có 2 ms cả hai dáng cùng hiện (track ở _dung.mjs): mốc đổi chọn sao cho màn 60, 120, 144 Hz không có khung nào rơi vào đó, kẻo thấy hai dáng chồng nhau.
+const HZ = [60, 120, 144], ho = (b) => HZ.every((z) => { const g = 1000 / z; return Math.ceil((b - 0.6) / g) * g > b + 2.6; });
+const mocDoi = (giua) => { for (let i = 0; i < 9; i++) for (const b of [Math.round(giua) - 1 - i, Math.round(giua) - 1 + i]) if (ho(b)) return b; throw Error(`không có mốc đổi dáng quanh ${giua} ms`); };
 export const phim = (dur, ten, f, buoc, up) => {
   const n = Math.round(dur * 0.06), h = dur / n / 2, D = new Map(), chot = (t) => f(t).map((v, i) => +(Math.round(v / buoc[i]) * buoc[i]).toFixed(3) + 0);
   const nghi = JSON.stringify(chot(0)); D.set(nghi, []);
-  for (let k = 0; k <= n; k++) { const q = k === n ? nghi : JSON.stringify(chot((dur * k) / n)), a = Math.round(Math.max(0, (dur * k) / n - h)), b = Math.round(Math.min(dur, (dur * k) / n + h)); if (!D.has(q)) D.set(q, []); const m = D.get(q); if (m.length && m.at(-1)[1] === a) m.at(-1)[1] = b; else m.push([a, b]); }
+  for (let k = 0; k <= n; k++) { const q = k === n ? nghi : JSON.stringify(chot((dur * k) / n)), a = k ? mocDoi((dur * k) / n - h) : 0, b = k < n ? mocDoi((dur * k) / n + h) : dur; if (!D.has(q)) D.set(q, []); const m = D.get(q); if (m.length && m.at(-1)[1] === a) m.at(-1)[1] = b; else m.push([a, b]); }
   const bp = {}, hinh = [...D].map(([q, m], i) => {
     const moc = []; for (const [a, b] of m) { moc.push(...(a ? [[a, 0], [a + 1, 1]] : [[0, 1]])); if (b < dur) moc.push([b, 1], [b + 1, 0]); }
     if (moc[0][0]) moc.unshift([0, 0]);
@@ -19,6 +22,8 @@ export const phim = (dur, ten, f, buoc, up) => {
   });
   return { bp, hinh };
 };
+/** Bản tô cần hình nghỉ vẽ riêng (khối gốc): `y` chỉ hiện lúc nghỉ, dáng nghỉ của cuốn phim đổi tên thêm đuôi f và chỉ hiện khi đang chạy. */
+export const nghiRieng = (P, dur, y = "y") => { const [n] = P.hinh[0], b = P.bp[n]; return { [y]: { o: "12 12", op: `0L 1, 1L 0, ${dur - 3}L 0, ${dur - 2}L 1` }, [n + "f"]: { ...b, op: `${b.op.replace("0L 1", "0L 0, 1L 1")}, ${dur - 3}L 1, ${dur - 2}L 0` } }; };
 export const vePhim = (P, ve) => P.hinh.map(([part, so], i) => ve(so, i ? AN : "", part)).join("");
 /** Mảng tô cộng viền dày 2 cùng màu: dáng đặc nở ra 1 đơn vị quanh đường giữa nét. c: 1, 2 hoặc "#000". */
 export const dac = (part, d, c = 1, them = "") => { const m = c === 2 ? "var(--hi-c2,currentColor)" : c === 1 ? "currentColor" : c; return `<path ${c === 2 ? 'data-color="color-2" ' : ""}data-part="${part}" ${c === 2 ? `style="fill:${m};stroke:${m}"` : `fill="${m}" stroke="${m}"`} stroke-width="2" stroke-linejoin="round" d="${d}" ${them}/>`; };
@@ -43,8 +48,8 @@ export const loNuong = (dur, moc, ten) => {
 export default {
   y: "Mũi tên ấn xuống lòng hộp như lát bánh mì vào lò, hộp thóp eo bóp một cái, mũi tên bật vọt cả đuôi ra khỏi miệng, hai mép hộp ngậm kín lại sau lưng nó, hộp phình ra lún xuống rồi hé miệng đón đuôi mũi tên về",
   ...loNuong(900, {
-    bop: "160S -.75, 215L -.75, 330S 1.65, 365L 1.65, 480S -.75, 640S .3, 780G 0", ngam: "335L 0, 400S 1, 520L 1, 610S 0", nhay: "160S .5, 215L .5, 320S 0, 400O 1.1, 520L 1, 680S -.25, 810G 0",
+    bop: "160S -.75, 215L -.75, 330S 1.65, 365L 1.65, 480S -.75, 640S .3, 780G 0", ngam: "335L 0, 400S 1, 520L 1, 610S 0", nhay: "160S .5, 215L .5, 320S 0, 400O .85, 520L .8, 680S -.25, 810G 0",
   }, {
-    mui: "160S -2.2, 200L -2.2, 320S .5, 540L .5, 690S -.5, 820G 0", duoi: "160S -2.6, 210L -2.6, 360F 8.3, 400O 8.9, 520L 8.7, 700S -.6, 830G 0", cup: "205L 0, 270S 4, 380O -5, 520L -4, 660G 0",
+    mui: "160S -2.2, 200L -2.2, 320S .38, 540L .38, 690S -.5, 820G 0", duoi: "160S -2.6, 210L -2.6, 360F 8.3, 400O 8.9, 520L 8.7, 700S -.6, 830G 0", cup: "205L 0, 270S 4, 380O -5, 520L -4, 660G 0",
   }),
 };

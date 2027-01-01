@@ -245,3 +245,8 @@
 | `arrows-to-line-x` | trái húc, phải húc trả, vạch võng qua lại |
 | `arrows-to-line-y` | kẹp vạch như bàn cán, vạch dài ra, nhả thì co phắt |
 | `arrows-transaction` | ngạnh gạt xu chéo qua lại; tự do hai vợt quật xu |
+| `chevron-minimize-diagonal-2` | ổ khoá: dạt chéo, trượt ngang khớp rồi trượt dọc khớp |
+| `chevron-reduce-x` | hai mỏ chim mổ qua mổ lại |
+| `chevron-reduce-y` | hàm há lệch rồi cắn, nghiến ngược chiều |
+| `chevron-right` | kẹp tóc bị bóp hai nấc, bung, vọt phải |
+| `chevron-right-to-line` | húc cọc, cọc ngả quanh chân rồi bật hất trả |

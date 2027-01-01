@@ -3,18 +3,20 @@ import { CHAY, NGHI, ten } from "./arrows-opposite-direction-x.mjs";
 import { lun } from "./circle-arrow-down.mjs";
 // Gốc của vòng tròn HỞ MIỆNG (circle-arrow-out, circle-login, circle-logout, circle-open-arrow-*). Cách dùng:
 //   const V = vongHe({ tam: [12, 12], r: 9.6667, h: 180, he: [33.48, 33.48] });
+//     huong (tuỳ chọn): hướng lực của dat, doc, mặc định ngược miệng. Hướng chéo thì nét được vẽ xoay sẵn ngược lại để bù góc trong lun, nên phải khai ở vongHe, đừng đổi ở di
 //     h: hướng của miệng, độ (180 trái, 270 lên). he: nửa góc hở lúc nghỉ của mép thứ nhất (phía theo chiều kim đồng hồ từ miệng) và mép thứ hai; hai mép lệch nhau được
 //   V.net(màu)        nét động: hai nửa vòng nối ở lưng, mỗi nửa tự dài ngắn để mép miệng chạy dọc vòng, nét dày 2
 //   V.di(dur, { he, he2, dat, doc, ngang, huong })   he: miệng hé thêm mỗi bên, độ (dương là hé, âm là khép, -he[0] là ngậm kín); he2 cho riêng mép thứ hai; còn lại như nhipVong ở circle-arrow-down.mjs, lực theo `huong` (mặc định ngược miệng)
 //   Kèm bộ phận `vg` cho nền tròn mờ của Outline Duo. Cỡ giữ .94 tới 1.06 vì ở đây nét co theo vòng.
 const RAD = Math.PI / 180, so = (v) => +v.toFixed(4);
-export const vongHe = ({ tam: [x, y] = [12, 12], r = 9.6667, h = 180, he: [a, b = a] }) => {
-  const p = (g) => `${so(x + r * Math.cos(g * RAD))} ${so(y + r * Math.sin(g * RAD))}`, lung = h + 180;
+export const vongHe = ({ tam: [x, y] = [12, 12], r = 9.6667, h = 180, he: [a, b = a], huong: luc = (h + 180) % 360 }) => {
+  const xoay = luc % 90 ? luc : 0, p = (g) => `${so(x + r * Math.cos((g - xoay) * RAD))} ${so(y + r * Math.sin((g - xoay) * RAD))}`, lung = h + 180;
   // Mép thứ nhất ở góc h + a: nửa vòng đi từ lưng, giảm góc tới h. Mép thứ hai ở h - b. Chẻ khúc 10 độ vì Chromium vẽ hụt nét chạy trên cung dài.
   const nua = [-1, 1].map((q) => `M${p(lung)}` + Array.from({ length: 18 }, (_, i) => `A${r} ${r} 0 0 ${q > 0 ? 1 : 0} ${p(lung + q * 10 * (i + 1))}`).join(""));
   return {
     net: (c) => nua.map((d, i) => net(`v${i + 1}`, d, c, AN)).join(""),
-    di: (dur, { he = "1L 0", he2 = he, huong = lung % 360, ...v }) => {
+    di: (dur, { he = "1L 0", he2 = he, huong = luc, ...v }) => {
+      if ((huong % 90 || xoay) && huong !== luc) throw Error("hướng lực chéo phải khai ở vongHe({ huong })");
       const L = lun(dur, { h: huong, ...v }, r, [x, y], r), d = (m, g) => `0L ${so(g / 181.8)}, ${m}`.replace(/(\s)(-?[\d.]+)(?=,|$)/g, (s, k, w, i) => (i < 4 ? s : k + so(Math.max(0, +w + g) / 181.8)));
       return { v1: { ...L, d: d(he, a), ...CHAY(dur) }, v2: { ...L, d: d(he2, b), ...CHAY(dur) }, vg: L };
     },

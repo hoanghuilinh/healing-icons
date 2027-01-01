@@ -2,12 +2,13 @@ import { spec, net, mang, mo } from "./_dung.mjs";
 import { NGHI, ten } from "./arrows-opposite-direction-x.mjs";
 import { vongHe } from "./circle-arrow-in.mjs";
 // Tên đi RA khỏi vòng hở (miệng 180 độ, hở 55.85 độ mỗi bên). Dùng lại: phut(dur, { ten: { mui, duoi, xoe }, vong: { he, dat, doc, ngang } });
-//   `mui`, `duoi` dương là đi ra (sang trái); `dat` dương là vòng lùi sang phải; he như vongHe (-55.85 là ngậm kín).
+//   Vòng, tên khác cỡ hay khác hướng: phut(dur, { ten, vong }, { V: vongHe({...}), A: ten("a", đỉnh, đuôi, [hai ngạnh], { them: 2, xoe: true }) }); ve dùng V.net, A.net của chính chúng.
+//   `mui`, `duoi` dương là đi theo hướng mũi chỉ; `dat` dương là vòng lùi ngược miệng; he như vongHe (-55.85 là ngậm kín).
 export const V = vongHe({ h: 180, he: [55.846] });
 export const A = ten("a", [2.3333, 12], [15, 12], [[6.6667, 7.6667], [6.6667, 16.3333]], { them: 2, xoe: true });
 const CHUAN = "M6.572 4A9.6 9.6 0 0 1 12 2.333c5.339 0 9.667 4.328 9.667 9.667S17.339 21.667 12 21.667A9.6 9.6 0 0 1 6.572 20", TEN = ["M6.6667 7.6667 2.3333 12 6.6667 16.3333", "M2.3333 12H15"];
 const DIA = "M2.3333 12a9.6667 9.6667 0 1 0 19.3333 0a9.6667 9.6667 0 1 0 -19.3333 0Z";
-export const phut = (dur, { ten: t, vong }) => spec(dur, { ...NGHI(dur), ...V.di(dur, vong), ...A.di(dur, t) }, { tron: true });
+export const phut = (dur, { ten: t, vong }, { V: v = V, A: a = A } = {}) => spec(dur, { ...NGHI(dur), ...v.di(dur, vong), ...a.di(dur, t) }, { tron: true });
 export default {
   y: "Mũi tên bị hút vào sâu trong vòng, miệng vòng mím lại, má phồng lên, rồi vòng bóp mạnh phụt tên bắn ra khe, miệng bật toang, vòng giật lùi",
   spec: phut(900, {

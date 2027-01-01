@@ -1,25 +1,25 @@
 import { spec, net, mang } from "./_dung.mjs";
-import { ten } from "./arrows-opposite-direction-x.mjs";
+import { ten, tuyen } from "./arrows-opposite-direction-x.mjs";
 import { nhipVong, veVong } from "./circle-arrow-down.mjs";
 // Hai tên cắm đuôi vào thành vòng, chỉ dài ngắn như cần pít tông. Fill Duo ở hình gốc đặt hai tên lệch .6667 và thò đuôi khỏi đĩa nên có cặp riêng (c, d).
-//   pitTong(dur, { trai, phai, lan, goc })   trai: tên trái thò xuống; phai: tên phải thò lên (dương là thò ra, tối đa 1,35, hai bên cùng thụt thì cộng lại tối đa 1,28)
-//     lan: vòng lăn sang phải; goc: hai tên nghiêng theo vòng, độ
-const cap = (k, x, mui, duoi) => [1, -1].map((q, i) => { const p = (a, b) => [12 - q * a, 12 + q * b]; return ten(k[i], p(x, mui), p(x, duoi), [p(x + 2.6667, mui - 2.6667), p(x - 2.6667, mui - 2.6667)], { them: 2 }); });
+//   pitTong(dur, { trai, phai, lan, goc, cao, hep })   trai: tên trái thò xuống; phai: tên phải thò lên (dương là thò ra, tối đa 1,4, vòng cao thêm .08 thì 1,75, hai bên cùng thụt thì cộng lại tối đa 1,28)
+//     lan: vòng lăn sang phải; goc: hai tên nghiêng theo vòng, độ; cao, hep: vòng dài theo chiều dọc và co theo chiều ngang, đuôi tên bám theo thành
+const cap = (k, x, mui, duoi) => [1, -1].map((q, i) => { const p = (a, b) => [12 - q * a, 12 + q * b]; return ten(k[i], p(x, mui), p(x, duoi), [p(x + 2.6667, mui - 2.6667), p(x - 2.6667, mui - 2.6667)], { them: 3 }); });
 const [A, B] = cap("ab", 3, 4.6667, -9.192), [C, D] = cap("cd", 3.6667, 4.6667, -10.6667);
 const TEN = "M9 2.808V16.6667M6.3333 14 9 16.6667 11.6667 14M15 21.192V7.3333M17.6667 10 15 7.3333 12.3333 10", hai = (c) => A.net(c) + B.net(c);
 const KHE = `<path data-part="lac" d="M9 5V-3M15 19V27" fill="none" stroke="#000" stroke-width="2"/>`;
-export const pitTong = (dur, { trai, phai, lan, goc }) => {
-  const V = nhipVong(dur, { h: 0, dat: lan }), di = (T, mui) => T.di(dur, { mui, duoi: mui.replace(/(\s)-?[\d.]+(?=,|$)/g, "$1" + "0"), up: "lac" });
-  return spec(dur, { ...V, lac: { o: "12 12", tx: V.vg.tx, r: goc }, ...di(A, trai), ...di(B, phai), ...di(C, trai), ...di(D, phai) }, { tron: true });
+export const pitTong = (dur, { trai, phai, lan, goc, cao, hep }) => {
+  const V = nhipVong(dur, { h: 0, dat: lan, ...(cao ? { ngang: cao } : {}), ...(hep ? { doc: hep } : {}) }), di = (T, mui, y) => T.di(dur, { mui, duoi: cao ? tuyen(cao, -y) : mui.replace(/(\s)-?[\d.]+(?=,|$)/g, "$1" + "0"), up: "lac" });
+  return spec(dur, { ...V, lac: { o: "12 12", tx: V.vg.tx, r: goc }, ...di(A, trai, 9.192), ...di(B, phai, 9.192), ...di(C, trai, 10.6667), ...di(D, phai, 10.6667) }, { tron: true });
 };
 const V = veVong({ net: TEN, dong: hai, to: "M12 1.3333c-.684 0-1.3507.0707-2 .1947V14.252l.96-.96c.3907-.3907 1.024-.3907 1.4147 0s.3907 1.024 0 1.4147l-2.6667 2.6667c-.1947.1947-.4507.2933-.7067.2933s-.512-.0973-.7067-.2933l-2.6667-2.6667c-.3907-.3907-.3907-1.024 0-1.4147s1.024-.3907 1.4147 0l.96.96V2.1187C4.096 3.7053 1.3333 7.5333 1.3333 12c0 5.8813 4.7853 10.6667 10.6667 10.6667.684 0 1.3507-.0707 2-.1947V9.748l-.96.96c-.3907.3907-1.024.3907-1.4147 0s-.3907-1.024 0-1.4147l2.6667-2.6667c.3907-.3907 1.024-.3907 1.4147 0l2.6667 2.6667c.3907.3907.3907 1.024 0 1.4147-.1947.1947-.4507.2933-.7067.2933s-.512-.0973-.7067-.2933l-.96-.96v12.1347c3.904-1.5867 6.6667-5.4147 6.6667-9.8813 0-5.8813-4.7853-10.6667-10.6667-10.6667Z" });
 export default {
-  y: "Như máy hai xi lanh: pít tông trái thụt sâu rồi đóng xuống làm vòng lăn nghiêng sang trái, pít tông phải đang thò lên liền thụt xuống rồi đóng lên hất vòng lăn trả sang phải, cả hai rút về, vòng lắc rồi đứng yên",
+  y: "Như máy hai xi lanh: pít tông trái thụt sâu rồi đóng xuống làm vòng nghiêng nhẹ sang trái, pít tông phải đang thò lên liền thụt xuống rồi đóng lên hích vòng trả sang phải, cả hai rút về, vòng lắc rồi đứng yên",
   spec: pitTong(940, {
-    trai: "150S -2.3, 165L -2.3, 295S 1.35, 480L 1.35, 760S -.2, 890G 0",
-    phai: "150S 1.15, 280L 1.15, 400S -2.4, 415L -2.4, 550S 1.35, 600L 1.35, 810S -.2, 890G 0",
-    lan: "150S .35, 265L .35, 410S -1.25, 515L -1.25, 665S .95, 680L .95, 820S -.15, 900G 0",
-    goc: "150S 2, 265L 2, 410S -7, 515L -7, 665S 4.2, 680L 4.2, 820S -.8, 900G 0",
+    trai: "150S -2.4, 165L -2.4, 295S 1.4, 480L 1.4, 760S -.2, 890G 0",
+    phai: "150S 1.2, 280L 1.2, 400S -2.6, 415L -2.6, 550S 1.4, 600L 1.4, 810S -.2, 890G 0",
+    lan: "150S .15, 265L .15, 400S -.6, 515L -.6, 655S .5, 680L .5, 820S -.1, 900G 0",
+    goc: "150S .8, 265L .8, 400S -3, 515L -3, 655S 2.4, 680L 2.4, 820S -.4, 900G 0",
   }),
   ve: {
     outline: net("yen", TEN, 2) + hai(2) + V.outline.replace(net("yen", TEN, 2) + hai(2), ""),

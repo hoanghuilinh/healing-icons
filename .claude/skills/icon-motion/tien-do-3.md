@@ -51,3 +51,4 @@ Phạm vi (phiên A chuyển lời Linh, 01/01/2027): làm trọn đủ 20 nhóm
 | 11/15 | circle-arrow-left, circle-arrow-out, circle-arrow-right, circle-arrow-up, circle-arrows-opposite-direction | xong | soát độc lập 2 lần; opposite-direction đuôi tên lồi khỏi vòng 0,2 tôi sửa sau lần soát cuối, tự kiểm đạt; Outline Duo ở 16 px pít tông đọc yếu nhất; circle-arrow-out tự do Outline Duo lộ nền nhạt ở miệng; chưa xem chạy thật, Lottie, Safari, Firefox |
 | 11/5 | aspect-ratio-square, aspect-ratio-square-2, aspect-ratio-vertical, aspect-ratio-vertical-2, branch-merge | đang làm | |
 | 11/16 | circle-caret-down, circle-caret-left, circle-caret-right, circle-caret-up, circle-chevron-down | đang làm | |
+| 11/18 | circle-coin-in, circle-coin-out, circle-conversion, circle-dollar-down, circle-dollar-in | đang làm | |

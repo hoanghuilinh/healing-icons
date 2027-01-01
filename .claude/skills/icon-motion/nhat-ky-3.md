@@ -300,3 +300,8 @@
 | `circle-caret-right` | nút phát, đĩa lún rồi phồng, tam giác nhoài tới |
 | `circle-caret-up` | leo vách hẹp đạp trái phải rồi vọt chạm nóc |
 | `circle-chevron-down` | cánh choãi nong vòng bè ngang rồi gập chúi xuống |
+| `circle-chevron-expand` | hai góc co vào giữa rồi bật chạm thành, gồng kéo vòng thành bầu dục chéo |
+| `circle-chevron-expand-2` | góc trên hích ghì trước, góc dưới đạp thành bên kia sau |
+| `circle-chevron-left` | lật trang, dấu vòng qua đỉnh, cánh rê sau, úp sang trái |
+| `circle-chevron-right` | hích vai hai cú, nhẹ rồi mạnh, vòng bẹp và dạt |
+| `circle-chevron-up` | chim vỗ cánh hai đến ba nhịp nhấc cả lồng |

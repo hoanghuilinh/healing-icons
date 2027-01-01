@@ -93,6 +93,7 @@
 - **Vật đạp lên vật** (11/7): khe lúc chạm phải giữ gần như không đổi tới khi bật (0,9 đến 1,3); nở ra giữa chừng thì nhìn như vật dưới tự né. Ở 16 px khe 0,86 kéo dài nhoè thành một khối.
 - **Dấu góc nghiêng hay uốn** (11/12): nghiêng quá 8 độ thì `chevron-left` đọc thành góc chéo; cánh cong úp vào vạch thì thành hai dấu góc lồng nhau, mất vạch. Cánh ngắn nhất 4,6, ngắn hơn là mẩu vụn ở 16 px.
 - **Hai góc bung ra** (11/12): cạnh dài thêm tối đa khoảng 6, quá nữa khép thành ô vuông, hết là dấu góc.
+- **Trôi về nhà** (11/12): đoạn về không được nhanh hơn nhịp chính, nếu không mắt thấy icon "bật lùi". Đo thẳng tốc độ đỉnh, kéo dài đoạn về.
 
 ## Ý đã dùng
 | Icon | Động tác |
@@ -222,3 +223,8 @@
 | `caret-left` | ngả sau chới với trên góc đáy, đổ ập chúi sang trái |
 | `caret-left-from-line` | ngả lưng đập góc vào vạch, vạch võng hất bay |
 | `caret-left-to-line` | giật hai nấc, nấc sau đập vạch, vạch đẩy trả |
+| `chevron-left` | đuôi cá: cánh trên quất trước, cánh dưới theo, vọt sang trái |
+| `chevron-left-to-line` | đỉnh khựng trước vạch, hai cánh theo đà úp tới, vạch đẩy trả |
+| `chevron-maximize-diagonal` | khép thành cửa sổ nhỏ rồi cạnh dài ra thành khung lớn |
+| `chevron-maximize-diagonal-2` | nắp chai lò xo: ấn, vặn quanh tâm, bật ra |
+| `chevron-minimize-diagonal` | thước dây kéo căng rồi cạnh rút về đỉnh |

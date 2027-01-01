@@ -77,6 +77,14 @@
 - (8/16) Cúi đầu: tóc phủ tối đa khoảng 72% mặt, chừa cằm, nếu không thành đĩa xám hoặc khối đen.
 - (8/16) Đầu nghiêng cùng lúc với chi tiết bật thì hai góc trừ nhau; cho đầu nghiêng ít (khoảng 6 độ) để chi tiết là nhân vật chính.
 
+- **Mũi tên đổi dài** (11/1): mốc của ngạnh (`xoe`) phải trùng mốc của đỉnh (`mui`), lệch là thân lòi khỏi khớp lúc lao. Hàm `ten` nay tự cho thân và ngạnh chung lưới mốc.
+- **Hai mũi tên gặp nhau** (11/1): khe dưới khoảng 2 đơn vị thì ở 16 px hai đầu mũi thành một bông hoa thị. Cho phanh trước khi chạm, khe khoảng 1,95 vẫn đọc ra "thu vào".
+- **Khởi hành** (11/1): mốc đầu dùng `O` từ 0 ms là vật đi hơn 1 đơn vị ngay khung đầu, mắt thấy giật. Dùng `S`, hoặc đứng yên 10 đến 15 ms rồi mới đi.
+- **Khe chạy quanh khung** (11/11): nét nối sau khe phải dừng trước đỉnh mũi tên 0,6 đến 1, chạm đỉnh là lòi cục tròn. Outline Duo: nền nhạt lộ qua khe, co nền còn khoảng 0,915 thì gần hết, co nữa hở kẽ ở góc bo.
+- **Vật đập vào nhiều dấu** (11/11): dấu đầu tiên phải chờ viên bi tới mới bật. Các dấu sau bật sớm khoảng 15 ms vẫn tự nhiên vì bi đang đà.
+- **Dấu góc uốn** (11/11): từ khoảng 15 độ dùng 5 đốt, 3 đốt lộ gãy khúc.
+- **Phép đo đạt chưa chắc hình đạt** (11/6): đổi cách vẽ có thể làm con số nhỏ đi mà tốc độ thật vẫn vậy. Báo lỗi thì sửa chuyển động; thấy phép đo không hợp thì báo rõ.
+
 ## Ý đã dùng
 | Icon | Động tác |
 |---|---|
@@ -180,3 +188,13 @@
 | `user-short-hair-4` | cúi gập đầu chào, tóc phủ xuống, ngẩng phắt |
 | `user-short-hair-5` | chỏm tóc bị vít cong rồi bật rung như thước |
 | `user-short-hair-badge` | đưa ngực quẹt thẻ, thẻ lướt thành vệt rồi trượt về |
+| `arrows-left-right-trail` | tên vọt bỏ rơi chấm, chấm kéo vệt đuổi sát đuôi thúc tên bật thêm |
+| `arrows-opposite-direction-x` | lách qua nhau, ngạnh móc ngạnh, ghì căng rồi tuột móc văng ra |
+| `arrows-opposite-direction-y` | một sợi dây vắt ròng rọc, bên dài ra bên ngắn lại, giằng đi giật lại |
+| `arrows-reduce-diagonal` | dang ra hai góc rồi lao vào, phanh gấp trước khi chạm, khối sau bị ép dẹt |
+| `arrows-reduce-diagonal-2` | xoáy trọn vòng vào tâm như nước xuống cống rồi nhả ra |
+| `check-box-arrow` | dấu tích quất khung thả xung chạy quanh dây, hích mũi tên vọt ra |
+| `chevron-all-directions` | viên bi giữa đập lần lượt bốn dấu, dấu xoè ra nẩy đi |
+| `chevron-down` | chim đậu: khép cánh rơi, quạt cánh hãm lại |
+| `chevron-expand-x` | hai ngọn dính giữa, đỉnh kéo căng như kẹo kéo rồi tuột |
+| `chevron-expand-y` | hai lá nhíp ép cong bẹt rồi bung ra |

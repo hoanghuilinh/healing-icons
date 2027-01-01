@@ -7,10 +7,10 @@ const NET_A = net("yen", "M10.3333 9.0133V3H16.3467") + net("yen", "M10.3333 3 2
 const vien = (c) => NET_A + NET_B.map((d) => net("yen", d, c)).join("") + veCheo("a", A) + veCheo("b", B, c);
 const DUR = 950;
 export default {
-  y: "Hai mũi tên huých nhau: mũi trên giật lùi, cánh đập vào cánh mũi dưới hất nó phóng tới, mũi dưới dừng lại rồi giật lùi huých trả, hất mũi trên phóng tới, xong cả hai về chỗ",
+  y: "Hai mũi tên huých nhau: mũi trên rướn lên lấy đà rồi giật lùi, cánh đập vào cánh mũi dưới hất nó phóng tới, đuôi văng lên, mũi dưới dừng lại rồi giật lùi huých trả, hất mũi trên phóng tới, xong cả hai về chỗ",
   spec: spec(DUR, { yen: yen(DUR), ...chumCheo(DUR, [
-    { p: "a", H: A, moc: { mui: "66.67S .7, 166.67F -4.3, 200L -4.3, 350S -2, 483.33L -2, 566.67O 2.7, 633.33L 2.7, 783.33S -.4, 900S 0", duoi: "66.67S .5, 166.67F -2.5, 200L -2.5, 350S -1.5, 500L -1.5, 600O 2.2, 633.33L 2.2, 800S -.4, 916.67S 0", cup: "166.67L 0, 200O 6, 333.33S 0, 483.33L 0, 533.33O 8, 666.67S 0" } },
-    { p: "b", H: B, moc: { mui: "200L 0, 283.33O 2.7, 333.33L 2.7, 450F -2.3, 483.33L -2.3, 683.33S .5, 850S 0", duoi: "200L 0, 316.67O 2.2, 333.33L 2.2, 450F -2, 483.33L -2, 700S .4, 866.67S 0", cup: "200L 0, 250O 8, 383.33S 0, 450L 0, 483.33O 6, 616.67S 0" } },
+    { p: "a", H: A, moc: { mui: "83.33S 1.8, 183.33F -4.3, 216.67L -4.3, 366.67S -2, 500L -2, 583.33O 2.2, 650L 2.2, 800S -.4, 916.67S 0", duoi: "83.33S 1.4, 183.33F -2.5, 216.67L -2.5, 366.67S -1.5, 516.67L -1.5, 616.67O 2, 650L 2, 816.67S -.4, 933.33S 0", cup: "183.33L 0, 216.67O 6, 350S 0, 500L 0, 550O 6, 683.33S 0", nghieng: "500L 0, 583.33O 9, 733.33S -3, 866.67S 0" } },
+    { p: "b", H: B, moc: { mui: "216.67L 0, 300O 2.2, 350L 2.2, 466.67F -2.3, 500L -2.3, 700S .5, 866.67S 0", duoi: "216.67L 0, 333.33O 2, 350L 2, 466.67F -1.9, 500L -1.9, 716.67S .4, 883.33S 0", cup: "216.67L 0, 266.67O 6, 400S 0, 466.67L 0, 500O 6, 633.33S 0", nghieng: "216.67L 0, 300O 9, 350L 9, 450S 0" } },
   ]) }, { tron: true }),
   ve: {
     outline: vien(2), "outline-duo": vien(1),

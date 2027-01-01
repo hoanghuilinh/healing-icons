@@ -24,7 +24,7 @@ export const nemLao = (dur, { thup, nga, di, cam, buong, ten }) => {
 export default {
   y: "Tấm cao là vận động viên ném lao: khuỵu thụp xuống, ngả người ra sau ghì lấy đuôi mũi tên, rồi bật dậy rướn cao quá cỡ, chúi cả người tới phóng mũi tên vọt đi, loạng choạng ngả lại rồi đứng thẳng",
   ...nemLao(940, {
-    thup: "185S 4.9, 228L 4.9, 335F -1.05, 440L -1.05, 620S .7, 770S 0", nga: "185S -6, 228L -6, 345F 12, 375O 13, 450L 13, 650S -3, 800S 0", di: "185S -.7, 228L -.7, 345F .7, 450L .7, 650S 0", cam: "185S 1.5, 400L 1.5", buong: 335,
+    thup: "185S 3.7, 228L 3.7, 335F -1.05, 440L -1.05, 620S .7, 770S 0", nga: "185S -6, 228L -6, 345F 12, 375O 13, 450L 13, 650S -3, 800S 0", di: "185S -.7, 228L -.7, 345F .7, 450L .7, 650S 0", cam: "185S 1.5, 400L 1.5", buong: 335,
     ten: { mui: "335L .5, 385O 1.4, 490L 1.4, 690G -.35, 850G 0", duoi: "335L .5, 400O 3.6, 490L 3.6, 700G -.35, 860G 0", cup: "228L 0, 320S 9, 390O -7, 490L -7, 670G 0" },
   }),
 };

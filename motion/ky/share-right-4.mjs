@@ -3,6 +3,7 @@ import { doc } from "../ky-td/_td.mjs";
 import { gon, gonMoc, nutCua, yenNghi } from "./arrow-trend-down.mjs";
 import { netNac } from "./redo-2.mjs";
 import { gomNac } from "./reuse.mjs";
+import { nhan } from "./pict-in-pict-bottom-left.mjs";
 // ===== Mũi tên cong là con cá: thân ba đốt uốn được, vẽ liền nét theo nấc; khay là mặt nước: đáy võng, hai đầu gợn =====
 const so = (n) => +n.toFixed(1), RAD = Math.PI / 180, DOT = [4.4506, 4.4506, 5.6667], DUOI = [9, 13.6667], DAU = [20.3333, 8], GIUA = [14.6667, 10.5];
 const KENH = ["x", "y", "nga", "c1", "c2", "c3", "dai"], NGHI = [0, 0, 0, 45, 45, 0, 1];
@@ -27,13 +28,15 @@ export const caNhay = (dur, { ca: M, gat = "1L 0", nuoc, khay: KH }, sai = 0.5, 
   const f = KENH.map((k, i) => { const g = M[k] ? doc("tx", M[k], dur) : () => 0; return (t) => NGHI[i] + g(t); }), at = (t) => f.map((g) => g(t)), G = doc("tx", gat, dur), nut = nutCua(...Object.values(M), gat);
   // Dời và nghiêng cả con cá nằm ở bộ phận "ca", nấc chỉ tả phần uốn nên ít nấc.
   const uon = (t) => at(t).map((v, i) => (i < 3 ? 0 : v)), Z = gomNac(dur, uon, NGHI, (p, q) => { const a = ca(p).D, b = ca(q).D; return Math.max(...a.map((v, i) => xa(v, b[i]))); }, "n", sai, yen);
-  const V = doc("tx", nuoc, dur), Y = gomNac(dur, (t) => [V(t)], [0], (p, q) => Math.abs(p[0] - q[0]), "k", 0.4, 0.1);
+  const V = doc("tx", nuoc, dur), Y = gomNac(dur, (t) => [V(t)], [0], (p, q) => Math.abs(p[0] - q[0]), "k", sai - 0.05, yen);
   const nho = new Map(), D = (t) => { if (!nho.has(t)) nho.set(t, ca(at(t))); return nho.get(t); }, up = KH ? { up: "khay" } : {};
   return { nac: [Z.nac, Y.nac], spec: spec(dur, {
     yen: yenNghi(dur), ca: gon({ o: DUOI.join(" "), tx: M.x, ty: M.y, r: M.nga }), ...Object.fromEntries(Object.entries(Z.parts).map(([k, v]) => [k, { ...v, up: "ca" }])), ...(KH ? { khay: gon({ o: "12 20.3333", ...KH }) } : {}), ...Object.fromEntries(Object.entries(Y.parts).map(([k, v]) => [k, gon({ ...v, ...up })])),
     dau: gon({ o: DAU.join(" "), tx: gonMoc((t) => D(t).mui[0] - DAU[0], dur, 0.04, nut, 0, 2), ty: gonMoc((t) => D(t).mui[1] - DAU[1], dur, 0.04, nut, 0, 2), r: gonMoc((t) => D(t).g - 90 + G(t), dur, 0.5, nut, 0, 1) }),
   }, { tron: true }) };
 };
+/** Cuộn (âm) và duỗi (dương) thân bằng một dãy mốc chung cho ba đốt, V là độ duỗi từng đốt: lúc nào cũng đi trên cùng một dãy dáng nên ít nấc. */
+export const duoiThan = (m, V) => Object.fromEntries(V.map((k, i) => ["c" + (i + 1), nhan(m, k)]));
 const KHAY = "M3.6667 14.3333v3.3333c0 1.4733 1.1933 2.6667 2.6667 2.6667H20.3333", THAN = "M20 8h-5.3333c-3.1293 0-5.6667 2.5373-5.6667 5.6667", MUI = "M16 3.6667 20.3333 8 16 12.3333";
 export const veCa = ([nac, nacK]) => {
   const ten = (c) => net("ny", THAN, c) + netNac(nac, "n", than, c) + net("dau", MUI, c), nuoc = (c) => net("ky", KHAY, c) + netNac(nacK, "k", khay, c);
@@ -44,9 +47,8 @@ export const BP = { than: ["ny", ...Array.from({ length: 40 }, (_, i) => "n" + i
 // ===== share-right-4 =====
 const DUR = 1000, B = caNhay(DUR, {
   ca: {
-    x: "183.333S -1.2, 216.667L -1.2, 366.667O -1.5, 433.333L -1.5, 583.333S .6, 750S -.2, 883.333S 0", y: "183.333S 3, 216.667L 3, 366.667O -1.7, 433.333L -1.7, 583.333S -1, 733.333S .4, 883.333S 0",
-    nga: "183.333S -16, 216.667L -16, 350S 42, 433.333L 42, 600S 30, 766.667S -5, 900S 0", c1: "183.333S 12, 216.667L 12, 350S -38, 433.333L -38, 600S -14, 766.667S 4, 900S 0",
-    c2: "183.333S 16, 216.667L 16, 350S -33, 433.333L -33, 600S 0, 766.667S 2, 900S 0", c3: "183.333S -14, 216.667L -14, 350S 6, 433.333S 10, 600S 6, 766.667S -4, 900S 0", dai: "183.333S -.1, 216.667L -.1, 350O .02, 600S 0",
+    x: "183.333S -1.2, 216.667L -1.2, 366.667O -1.5, 433.333L -1.5, 583.333S 0, 750S -.2, 883.333S 0", y: "183.333S 3, 216.667L 3, 366.667O -1.7, 433.333L -1.7, 583.333S -1, 733.333S .4, 883.333S 0",
+    nga: "183.333S -16, 216.667L -16, 350S 42, 433.333L 42, 600S 42, 766.667S -5, 900S 0", ...duoiThan("183.333S -.4, 216.667L -.4, 350S 1, 433.333L 1, 600S .35, 766.667S -.1, 900S 0", [-36, -34, 7]),
   },
   nuoc: "183.333S 1.7, 216.667L 1.7, 316.667O -1.3, 433.333S .6, 550S 0, 666.667O 1.3, 783.333S -.5, 900S 0",
 });

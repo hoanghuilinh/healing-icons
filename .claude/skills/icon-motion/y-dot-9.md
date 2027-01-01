@@ -34,6 +34,8 @@
 19. `arrow-back-to-bottom-right` cả khung giật lùi rồi mũi hất sang phải. `arrow-back-to-up-left` mũi kéo khung bật ngược như dây chun. `arrow-back-to-up-right` đuôi co, mũi vọt, khung méo theo rồi thẳng. `arrow-bold-down` rơi nặng, bẹp đầu mũi khi chạm rồi đứng. `arrow-bold-down-from-line` bám vạch kéo giãn như dây chun rồi rứt ra rơi.
 20. `arrow-bold-down-to-line` nện xuống vạch, vạch võng. `arrow-bold-left` hít vào rồi phụt sang trái, đuôi rung. `arrow-bold-left-from-line` đạp vạch lấy đà bật đi, vạch lùi. `arrow-bold-left-to-line` lao vào vạch, dội lại hai nhịp nhỏ dần. `arrow-bold-right` thân kéo dài trước, mũi vọt, đuôi rút theo như sâu đo.
 
+Ghi cho nhóm 19, 20 (01/01/2027): phiên B có hàm vẽ mũi tên nhẹ `tenManh`, `vachVong`, `veManh` ở `motion/ky/arrow-down-to-line.mjs` (nét thẳng là một nét liền, đổi độ dài bằng kênh `d`, chỉ lúc cong mới hiện chuỗi khúc; 96 KB còn khoảng 25 KB). Gộp nhánh B trước khi giao hai nhóm này, kiểm hàm đã soát xong chưa.
+
 ## Tiến độ
 | Nhóm | Trạng thái | Chỗ yếu |
 |---|---|---|

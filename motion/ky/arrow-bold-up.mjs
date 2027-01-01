@@ -10,8 +10,8 @@ export default {
   y: "Mũi tên ngồi thụp xuống thân lùn lại, phóng vọt lên như tên lửa, thân căng dài, hai cánh cụp ra sau, đuôi nhấc bổng, rồi xoè cánh hãm lại hạ êm xuống đất",
   spec: spec(DUR, {
     ...tenDam(DUR, HINH, {
-      mui: "190S -4.6, 235L -4.6, 330O 1.1, 450L 1.05, 640S -1.3, 690L -1.3, 840G 0", duoi: "190S -1, 280L -1, 400O 4.2, 450L 4.2, 640S -.4, 780G 0",
-      bep: "190S .9, 235L .9, 310O 0", xoe: "190S .6, 235L .6, 310O -.7, 430L -.7, 540S .7, 640L .6, 780G 0", cup: "190S -.5, 235L -.5, 315O 1.4, 420L 1.4, 530S -1.1, 640L -.9, 780G 0",
+      mui: "190S -4.6, 235L -4.6, 330O 1.1, 450S 1.05, 640S -1.3, 690L -1.3, 840G 0", duoi: "190S -1, 280L -1, 400O 4.2, 450L 4.2, 640S -.4, 780G 0",
+      bep: "190S .9, 235L .9, 310O 0", xoe: "190S .6, 235L .6, 310O -.7, 430L -.7, 540S .7, 640S .6, 780G 0", cup: "190S -.5, 235L -.5, 315O 1.4, 420L 1.4, 530S -1.1, 640S -.9, 780G 0",
     }),
   }, { tron: true }),
   ve: veTenDam(HINH),

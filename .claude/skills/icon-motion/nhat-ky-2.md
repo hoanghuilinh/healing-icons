@@ -173,3 +173,35 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Đổi độ dài nét thẳng bằng kênh `d` (nét chạy) trên một nét liền, nhẹ và sạch hơn ghép khúc; `up` chỉ lồng được một cấp (`arrow-down-to-line`).
 - Sóng chạy qua chuỗi chấm trên vòng: chỉ 2 đến 3 chấm rời vòng cùng lúc, nhiều hơn là vòng méo (`arrow-dotted-rotate-anticlockwise`).
 - Mũi tên chéo nghiêng quá khoảng 15 độ thì ở cỡ nhỏ đọc thành hướng khác (`arrow-down-left`).
+- `doc()` đã sửa 01/01/2027: mốc `L` đi đều tới giá trị cuối (trước đó nhảy thẳng).
+- Hình ghép nhiều khúc: `DUR` là bội của 50 ms để mốc trùng lưới 60 khung, lệch lưới thì khớp bị răng cưa (`arrow-down-right`).
+- Vật rơi khỏi vạch: muốn khe dưới 4 mà vẫn rơi sâu thì để thân giãn dài lúc rơi, đuôi theo sau (`arrow-down-from-line`).
+- Hai nét song song sát nhau dưới 0,5 đơn vị thì ở 16 và 24 px thành một vạch dày: để hẳn khe hoặc che hẳn (`arrow-door-out-2`, `arrow-door-out-3`).
+- Nét cong vẽ sẵn theo nhiều độ võng, mỗi khung hiện một nét: hết gợn mép; đổi nét đúng giữa hai khung của lưới 60 (`arrow-bold-right-from-line`).
+- Vật né thì cái đuổi phải chạy trước 15 đến 20 ms, né trước là ngược nhân quả (`arrow-dot-rotate-anticlockwise` tự do).
+- Vật bị ném đi: khe phải tăng ngay từ lúc rời tay, khe tụt xuống là tay đuổi kịp vật (`arrow-from-corner-up-left`).
+- Tên xuyên vạch quá khoảng 200 ms thì đọc thành icon khác (`arrow-left-from-line` với `arrow-through-line-*`).
+- Lớp `<g>` bọc nhiều bộ phận phải có `data-lop=""`, thiếu thì bộ máy bỏ qua mà lệnh kiểm vẫn báo đạt: phải nhìn ảnh (`arrow-move-to-bottom`).
+- Hình thay nhau theo nấc: đổi 11,3 ms sau khung 60 Hz, trong 0,6 ms (bộ máy bỏ mốc cách nhau từ 0,5 ms trở xuống, ngắn hơn là bị kéo thành mờ cả khung); đo phải qua `samplePlan`, không đo trên số khai báo (`vachCong` ở `arrow-bold-right-from-line`).
+- Phanh sát vạch thì vạch phải đứng yên, vạch oằn là đọc thành bị húc (`arrow-left-to-line`).
+- `tenManh`: chỉ đưa `x`, `y` mà không có `mui` hoặc `duoi` thì thân bị vẽ dài hết cỡ `toi`; thêm mốc `duoi`.
+- Cánh đập phải chạy trước thân 30 đến 50 ms, cùng mốc mà thân dùng cong O, cánh dùng cong S thì mình bay trước cánh (`arrow-symbol-down-left`).
+- Hai cánh luân phiên phải lệch pha 60 đến 80 ms, không thì thành đầu mũi lắc cả khối (`arrow-symbol-left`).
+- Vòng có đĩa nhạt (Outline Duo): cung co dưới khoảng 200 độ là đĩa lộ ra như vật rời (`arrow-rotate-anticlockwise`).
+- Lớp che phải phủ hết hình to nhất của từng style: đĩa Fill Duo to hơn vòng nét nên che theo vòng là lòi vụn (`arrow-through-circle-right`).
+- Vạch bị mũi tên kéo mà gập thành chữ V song song đầu mũi là đọc ra hai mũi tên chồng nhau: cho võng tròn, biên độ thấp (`arrow-through-line-up`).
+- Đường xu hướng không được duỗi thẳng hẳn và mũi lên không được nằm thấp hơn khớp trước quá lâu: mất nghĩa trend (`arrow-trend-up`).
+- Chùm bốn mũi tên xoay qua tư thế chữ thập khi đang thu là đọc thành icon di chuyển: bung ngay trong lúc xoay (`arrow-triangle-line-expand`).
+- `tamGiac` có `bep` ở hướng chéo: góc nhảy giữa 180 và -180 độ, dùng `haiMui` (đã nối góc sẵn) ở arrow-triangle-line-expand-diagonal.mjs. Bật `bep` ở ve mà spec thiếu `bep` thì đầu mũi biến mất, motion:ky vẫn in đạt: phải nhìn ảnh.
+- Vật đối xứng quay quanh trục chỉ thấy phập phồng: thêm lắc nghiêng lệch pha một phần tư vòng thì hai lần khép khác nhau, đọc ra quay (`arrow-triangle-line-left`).
+- Mũi tên rẽ: đừng cho mũi đi qua khúc cong, cánh dài gấp ba bán kính cua nên dính đuôi thành cục; rút đuôi chỉ tới khi còn cái móc (`arrow-turn-down`).
+- Icon thu nhỏ: cú dội ra phải nhỏ hơn cú lao vào và giữ chạm từ 120 ms, không thì đọc ngược thành mở rộng (`arrow-triangle-line-minimize-diagonal`).
+- Cú đụng phải giữ sát 35 đến 50 ms (2 đến 3 khung ở 60 Hz), ngắn hơn là mắt không thấy đụng (`arrows-converge`).
+- Vật trước khoét vật sau: lúc lùi kiểm xem vật sau có bị cắt thành mẩu rời không (`arrows-bold-opposite-direction`).
+- Nét thẳng đứng hoặc ngang khi xoay nhẹ bị Chromium vẽ răng cưa và cắt phẳng đầu vì khung bao ôm sát: thêm đoạn phụ không vẽ tới (`NOI` ở `arrow-turn-down-2`), chụp phóng to ở mốc nghiêng nhất để kiểm.
+- Các bộ phận nối nhau mà mốc riêng lệch lưới 16,667 ms thì khớp hở một khung ở đoạn nhanh: dùng chung mốc và đặt trên lưới 60 Hz (`arrow-turn-right`).
+- Đầu mũi chạy men góc bo: lùi quá góc là cánh nằm bẹt, hình đọc thành chữ Ω. Lấy đà bằng ép khung, mũi quay không quá 30 độ (`arrows-converge`).
+- Mũi tên chui qua khe khoét: nép cánh vào thân trước khi tới chỗ giao, không thì cánh bị cắt thành vụn (`arrows-cross`).
+- Vạch phồng: bụng phải rộng gần hết vạch, vai thoải; bụng hẹp mà cao đọc thành hạt cườm xâu trên dây (`arrows-from-line-y`).
+- Ý "tự vẽ": thân vươn trước, cánh mọc sau. Thân và cánh co giãn cùng lúc đọc thành phóng to thu nhỏ (`arrows-expand-diagonal-6`).
+- Hai nhóm làm song song trong cùng họ: sau khi cả hai xong phải đặt bản tự do cạnh nhau ở 24 px, dễ trùng cốt truyện (`arrows-expand-diagonal` và `-5`).

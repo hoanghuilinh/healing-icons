@@ -88,6 +88,11 @@ Trạng thái: giao (agent đang làm) > viết > soát > sửa > xong. Quy trì
 
 Đợt 3 đã xong đủ 100 icon. Ý đợt 5 ở `y-dot-5.md`, đợt 7 ở `y-dot-7.md`.
 
+## Việc kế tiếp (Linh quyết định 01/01/2027, phiên A báo)
+1. Làm xong đợt 10.
+2. Làm lại icon khó đọc của đợt 7, soát độc lập như một nhóm: `folder-2` (hai bản), `folder-send` (bản trong khung), `license` (bản trong khung), `lasso-sparkle` (hai bản, khó đọc ở 16 px). Xong nhắn A cập nhật trang duyệt.
+3. Đợt 13, 15, 17, 19... (số lẻ). Phiên A làm số chẵn, phiên C dừng sau đợt 11 vì ba phiên hay hết hạn mức 5 giờ.
+
 ## Mốc dừng (30/12/2026)
 Phiên 1 chuyển lời Linh: làm đủ 100 nhóm (mỗi phiên 50) rồi tạm nghỉ cho Linh kiểm tra, duyệt xong mới làm tiếp. **Phiên 2 đã xong đủ 50 nhóm (250 icon): đợt 100 nhóm 11 đến 20, đợt 3, đợt 5. Đang dừng chờ Linh duyệt.** Lịch tự chạy có gọi thì chỉ trả lời một dòng.
 Duyệt xong thì làm tiếp: soát nhóm 7/1 (bản đầu đã có), rồi nhóm 7/2 trở đi theo `y-dot-7.md`.

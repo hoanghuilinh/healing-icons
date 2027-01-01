@@ -5,7 +5,7 @@ import { DOLA, DOLA_NET, DOLA_TO, ep, khuyet, nghiSom, soi } from "./circle-doll
 // Vòng cũng là sợi nét đốt ngắn nên nở, xẹp bao nhiêu nét vẫn dày 2.
 const G = [55.85, 302.94], RAD = Math.PI / 180, R = 9.6667, DAY = 21.6667;
 const doi = (x) => DOLA.map((m) => m.map((d) => (d.tu ? { tu: [d.tu[0] - x, d.tu[1]], den: [d.den[0] - x, d.den[1]] } : { ...d, tam: [d.tam[0] - x, d.tam[1]] })));
-const S = soi("s", DOLA), E = soi("e", doi(4 / 3).map((m) => m.map((d) => (d.n ? { ...d, n: 4 } : d)))), V = soi("v", [[{ tam: [12, 12], r: R, g: G, n: 9 }]]);
+const S = soi("s", DOLA), E = soi("e", doi(4 / 3).map((m) => m.map((d) => (d.n ? { ...d, n: 4 } : d)))), V = soi("v", [[{ tam: [12, 12], r: R, g: G, n: 16 }]]);
 const A = ten("a", [20.3333, 6.3333], [20.3333, 17.6667], [[23, 9], [17.6667, 9]], { them: 2, xoe: true });
 /** Đồng tiền nở quanh đáy. vong: cỡ cả vòng; cao: kéo cao thêm; dola: cỡ riêng của ký hiệu; x, y: dời; mep: đầu trên của vòng rút lại nhường ngạnh mũi tên, độ; lech: dời ngang riêng của Fill Duo (hình gốc vẽ sát mép trái). */
 const dang = ({ vong = 1, cao = 1, dola = 1, x = 0, y = 0, mep = 0, lech = x }) => {

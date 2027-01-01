@@ -9,10 +9,10 @@ export const danXep = (dur, { tren, duoi, cao, quay }) => {
   return spec(dur, nhe(bat(dur, quay ? xoay(goc, HW, doc("tx", quay, dur)) : goc, HW)), { tron: true });
 };
 export default {
-  y: "Đàn xếp: hai bên ép vào nhau làm khung cao lên, phía trên khép sát hơn, rồi kéo phắt ra hai phía, trên xoè trước như nan quạt, dưới mở theo sau trong khi trên khép bớt, khung dẹt xuống, ép lại một nhịp rồi yên",
+  y: "Đàn xếp: hai bên ép nhẹ vào lấy hơi, rồi kéo phắt ra hai phía, phía trên xoè trước như nan quạt, phía dưới mở theo sau, tới khi cả bốn góc cùng dang hết tay thì khung bè rộng và dẹt xuống, khép lại một nhịp rồi yên",
   spec: danXep(900, {
-    tren: "165S -2.45, 205L -2.45, 335O 1, 400L 1, 530S -.4, 690G .3, 850G 0", duoi: "165S -1.3, 265L -1.3, 335S -1.9, 400L -1.9, 530O 1, 590L 1, 730G -.5, 860G 0",
-    cao: "165S 1.7, 205L 1.7, 350O -1.1, 560L -1.1, 700G .5, 850G 0",
+    tren: "165S -1.4, 205L -1.4, 325O 1, 375L 1, 470S .3, 550O 1, 615L 1, 740G -.4, 860G 0", duoi: "165S -.7, 255L -.7, 325S -1.1, 375L -1.1, 470O 1, 615L 1, 750G -.45, 870G 0",
+    cao: "165S .8, 205L .8, 340O -1.1, 450L -1.1, 550O -1.35, 615L -1.35, 740G .4, 860G 0",
   }),
   ve: veBat(HW),
 };

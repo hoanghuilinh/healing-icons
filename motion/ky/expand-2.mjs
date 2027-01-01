@@ -14,10 +14,10 @@ export const giang = (dur, { cang, bop, dat, quay }, H = H2) => {
   return spec(dur, nhe(q ? bat(dur, xoay(goc, H, q), H, xoay(duoi, H, q, (i) => D0[i])) : bat(dur, goc, H, duoi)), { tron: true });
 };
 export default {
-  y: "Hai đội kéo co: mũi trên phải lôi cả tấm về phía mình, mũi dưới trái giật ngược lại, rồi cả hai cùng ghì hết sức, tấm vuông bị kéo dài thành hình thoi, hai góc trống bị lôi thụt vào và bẹt ra, buông tay thì bật vuông trở lại",
+  y: "Hai đội kéo co: mũi trên phải lôi cả tấm về phía mình, mũi dưới trái giật ngược lại, rồi cả hai cùng ghì hết sức, hai mũi vươn hết cỡ ra hai góc, tấm vuông căng dài theo đường chéo, hai góc trống bẹt ra, buông tay thì bật vuông trở lại",
   spec: giang(900, {
-    cang: "115S -.1, 145L -.1, 245O .07, 290L .07, 390O .07, 425L .07, 540O .21, 590L .21, 710G -.06, 850G 0",
-    bop: "115S -.08, 145L -.08, 245O .05, 290L .05, 390O .05, 425L .05, 540O .23, 590L .23, 710G -.07, 850G 0",
+    cang: "115S -.1, 145L -.1, 245O .07, 290L .07, 390O .07, 425L .07, 540O .27, 595L .27, 710G -.06, 850G 0",
+    bop: "115S -.08, 145L -.08, 245O .05, 290L .05, 390O .05, 425L .05, 540O .09, 595L .09, 710G -.07, 850G 0",
     dat: "135L 0, 245O 2, 285L 2, 390S -2, 425L -2, 530O 0",
   }),
   ve: veBat(H2, [1, 3], [0, 2]),

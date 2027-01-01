@@ -173,3 +173,4 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Đổi độ dài nét thẳng bằng kênh `d` (nét chạy) trên một nét liền, nhẹ và sạch hơn ghép khúc; `up` chỉ lồng được một cấp (`arrow-down-to-line`).
 - Sóng chạy qua chuỗi chấm trên vòng: chỉ 2 đến 3 chấm rời vòng cùng lúc, nhiều hơn là vòng méo (`arrow-dotted-rotate-anticlockwise`).
 - Mũi tên chéo nghiêng quá khoảng 15 độ thì ở cỡ nhỏ đọc thành hướng khác (`arrow-down-left`).
+- `doc()` đã sửa 01/01/2027: mốc `L` đi đều tới giá trị cuối (trước đó nhảy thẳng).

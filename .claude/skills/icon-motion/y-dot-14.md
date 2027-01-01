@@ -47,3 +47,4 @@ Ba nguy cơ lớn nhất: hơn hai mươi icon "ký hiệu trong ô vuông" cùn
 | Nhóm | Trạng thái | Yếu |
 |---|---|---|
 | 1 | đang viết, bản nháp có thể chưa kiểm | |
+| 2 | đang viết, bản nháp có thể chưa kiểm | |

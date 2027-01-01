@@ -43,13 +43,13 @@ const veHo = HO.map(([x, y, a, b], i) => { const q = (f, v) => `${so(x + f * a -
 const SAU = "M11.6667 6.3333H9V2.992C9 2.3906 8.268 2.0973 7.852 2.5307L1.9227 8.7173C1.5934 9.0613 1.5934 9.604 1.9227 9.948L4.6667 12.8108";
 const TRUOC = "M16.148 7.864 22.0773 14.0507C22.4067 14.3947 22.4067 14.9373 22.0773 15.2813L16.148 21.468C15.732 21.9013 15 21.608 15 21.0067V17.6653H9.6667C8.9307 17.6653 8.3333 17.068 8.3333 16.332V12.9987C8.3333 12.2627 8.9307 11.6653 9.6667 11.6653H15V8.324C15 7.7227 15.732 7.4307 16.148 7.864Z";
 const KHE = 1.33, vien = (c) => net("yen", SAU, c) + khoet(veHo + ve("f", KHE), ve("s", "net", c)) + net("yen", TRUOC) + ve("f", "net");
-const DUR = 900, MUI_S = "190S -2.6, 250L -2.6, 345F .55, 450L .55, 590S -.5, 750S 0";
+const DUR = 900, MUI_S = "190S -1.4, 250L -1.4, 345F .55, 450L .55, 590S -.5, 750S 0", LAN = "90S -.88, 230L -.88, 380S 0";
 export default {
   y: "Mũi trước trườn lùi đè lên mũi sau, mũi sau lùi chui xuống dưới, rồi cả hai lướt vụt qua nhau mỗi mũi một ngả, đuôi còn níu lại làm thân giãn dài, bật theo rồi cả hai nhún về chỗ",
   spec: spec(DUR, {
     yen: yenNghi(DUR),
-    ...muiDam(DUR, "f", { mui: "190S -4.6, 210L -4.6, 310F .55, 420L .55, 560S -.5, 720S 0", duoi: "190S -1.5, 245L -1.5, 350F 1, 400O 1.3, 560S -.4, 720S 0" }),
-    ...muiDam(DUR, "s", { mui: MUI_S, duoi: "190S -2.4, 285L -2.4, 385F 1, 435O 1.3, 590S -.4, 750S 0" }), ...dauHo(DUR, MUI_S, "90S 1, 610L 1, 750S 0", [90, 610]),
+    ...muiDam(DUR, "f", { mui: "190S -4, 210L -4, 310F .55, 420L .55, 560S -.5, 720S 0", duoi: "190S -.9, 245L -.9, 350F 1, 400O 1.3, 560S -.4, 720S 0", lech: LAN }),
+    ...muiDam(DUR, "s", { mui: MUI_S, duoi: "30L 1.6, 85L 1.6, 200S -.8, 262L -.8, 365F 1, 435O 1.3, 590S -.4, 750S 0", lech: LAN }), ...dauHo(DUR, MUI_S, "90S 1, 610L 1, 750S 0", [90, 610]),
   }, { tron: true }),
   ve: {
     outline: vien(2), "outline-duo": mo(0.3, mang("yen", TRUOC, 2), ve("f", "long")) + vien(1),

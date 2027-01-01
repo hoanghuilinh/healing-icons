@@ -12,10 +12,10 @@ export default {
   y: "Mũi tên nhún người bật nhảy, đầu cụng trần, vạch trần bị hất nẩy lên khỏi chỗ rồi rơi cạch về, còn mũi tên mất đà buông mình rơi nhẹ, chân chạm đất nhún một cái rồi đứng thẳng",
   spec: spec(DUR, {
     ...tenManh(DUR, HINH, {
-      mui: "140S -1.6, 155L -1.6, 250F 1.3, 290O 1.5, 560S -1.25, 760S .2, 850S 0", duoi: "140S .5, 165L .5, 262F 3.4, 310O 3.9, 500F -.1, 850L 0",
+      mui: "140S -1.6, 155L -1.6, 250F 1.22, 290O 1.5, 560S -1.25, 760S .2, 850S 0", duoi: "140S .5, 165L .5, 262F 3.4, 310O 3.9, 500F -.1, 850L 0",
       cup: "140S -6, 155L -6, 240F 5, 290O -9, 440S 4, 570S -6, 760S 0",
     }),
-    ...vachVong(DUR, HINH.vach, { di: "140S -.45, 155L -.45, 245S 0, 250L 0, 345O 2.15, 455F -.15, 540O .3, 640F 0", lac: "250L 0, 345O 2.6, 455F 0, 540O -1.2, 640F 0" }),
+    ...vachVong(DUR, HINH.vach, { di: "140S -.2, 155L -.2, 245S 0, 250L 0, 345O 2.15, 455F -.15, 540O .3, 640F 0", lac: "250L 0, 345O 2.6, 455F 0, 540O -1.2, 640F 0" }),
   }, { tron: true }),
   ve: veManh(HINH, TEN),
 };

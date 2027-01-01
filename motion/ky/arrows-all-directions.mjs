@@ -27,7 +27,7 @@ export const capVong = (a, b) => { const n = Math.ceil(Math.log(b / a) / Math.lo
 export const veVongNo = ([x, y], cap, c) => cap.map((r, i) => net(`no${i}`, `M${x - r} ${y}a${r} ${r} 0 1 1 ${2 * r} 0a${r} ${r} 0 1 1 ${-2 * r} 0z`, c, AN)).join("");
 
 // ---- arrows-all-directions ----
-export const TAM = [12, 12, 3], CAP = capVong(1.85, 4.3);
+export const TAM = [12, 12, 3], CAP = capVong(1.85, 4.05);
 /** Thứ tự bị hất: chéo qua chéo lại, không chạy quanh vòng. */
 export const BON = [["a", 1, -1], ["b", -1, 1], ["c", -1, -1], ["d", 1, 1]].map(([p, h, v]) => ({ p, H: hinhCheo(h, v, [12 + 9 * h, 12 + 9 * v], { dai: 6.1282, canh: 4.6667, toi: 14, khuc: 0 }) }));
 const DIA = "M12 15C13.6568 15 15 13.6568 15 12 15 10.3431 13.6568 9 12 9 10.3431 9 9 10.3431 9 12 9 13.6568 10.3431 15 12 15Z";
@@ -43,9 +43,9 @@ const DUR = 900;
 export default {
   y: "Vòng giữa co rút lại nén hơi, hút bốn mũi tên chúi đầu vào, rồi nổ phồng hất bốn mũi văng ra bốn góc lần lượt chéo qua chéo lại, vòng xẹp xuống, các mũi lùi về chỗ",
   spec: spec(DUR, {
-    yen: yenNghi(DUR), ...vongNo(DUR, TAM, CAP, "170S -1.2, 190L -1.2, 248F .05, 338L .05, 420O 1.3, 450L 1.3, 620S -.35, 790S 0"),
+    yen: yenNghi(DUR), ...vongNo(DUR, TAM, CAP, "160S -1.2, 175L -1.2, 232F .8, 265O 1, 430L 1, 610S -.35, 780S 0"),
     ...chumTen(DUR, BON.map((m, i) => ({ ...m, moc: {
-      mui: treSau("170S -1.5, 205L -1.5, 275F 2.1, 325O 2.65, 440L 2.65, 640S -.35, 790S 0", 190, i * 22), duoi: treSau("170S -.5, 228L -.5, 300F 1.3, 350O 2, 440L 2, 640S -.35, 790S 0", 190, i * 22), cup: treSau("170S -5, 205L -5, 270F 7, 380O 0", 190, i * 22),
+      mui: treSau("160S -1.5, 208L -1.5, 275F 2.1, 325O 2.65, 430L 2.65, 625S -.35, 780S 0", 190, i * 30), duoi: treSau("160S .25, 222L .25, 300F 1.3, 350O 2, 430L 2, 625S -.35, 780S 0", 190, i * 30), cup: treSau("160S -5, 208L -5, 270F 7, 380O 0", 190, i * 30),
     } }))),
   }, { tron: true }),
   ve: {

@@ -30,7 +30,7 @@ const J = 12.6667, V = 3.6667, H0 = 6.3333, T = { chop: [21.6667, 12], canh: [[1
 /** hinh: { mo: con khoá tuột tới bao nhiêu khi k = -1, toac: nhánh dang thêm; kep: con khoá lùi bao nhiêu khi k = 1, khep: nhánh khép vào; lui, vao: gốc nhánh lùi ra (k = -1), chạy vào (k = 1) }. */
 const choKhoa = (h, k) => J + (k < 0 ? -k * h.mo : -k * h.kep);
 const nhanh = (h, k) => {
-  const x = choKhoa(h, k), a = H0 + (k < 0 ? -k * h.toac : -k * h.khep), w = V * (1 - 0.18 * k), g = V + (k < 0 ? k * h.lui : k * h.vao), l = Math.hypot(w, a), c = Math.min(1.5377, 0.42 * l), u = [w / l, a / l], cx = x - w;
+  const x = choKhoa(h, k), a = H0 + (k < 0 ? -k * h.toac : -k * h.khep), w = V * (1 - 0.18 * k), l = Math.hypot(w, a), cx = x - w, c = Math.min(1.5377, 0.42 * l, Math.max(0.95, cx - V)), u = [w / l, a / l], g = Math.min(V + (k < 0 ? k * h.lui : k * h.vao), cx - c); // gốc nhánh không bao giờ vượt qua đầu cung, kẻo nét giật lùi
   const nua = (d) => [[g, 12 - d * a], [cx - c, 12 - d * a], [cx - c * 0.38, 12 - d * a], [cx + u[0] * c * 0.38, 12 - d * (a - u[1] * c * 0.38)], [cx + u[0] * c, 12 - d * (a - u[1] * c)]].map((p) => p.map(s).join(" "));
   const t = nua(1), b = nua(-1);
   return `M${t[0]}H${t[1].split(" ")[0]}C${t[2]} ${t[3]} ${t[4]}L${s(x)} 12L${b[4]}C${b[3]} ${b[2]} ${b[1]}H${s(g)}`;

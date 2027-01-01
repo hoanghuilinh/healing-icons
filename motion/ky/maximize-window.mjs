@@ -22,9 +22,9 @@ export const gianhCho = (dur, { e, b, oMe, ten, nac = 0.13 }) => {
   };
 };
 export default {
-  y: "Cửa sổ lớn co rúm lại, mũi tên bị dồn lùi ngắn ngủn về phía ô nhỏ, rồi mũi tên lao chéo lên húc vào góc cửa sổ lớn, kéo cửa sổ nở bung hết cỡ, hai mép vươn theo, ô nhỏ bị lấn xẹp về góc, rồi cả hai trả chỗ cho nhau",
+  y: "Cửa sổ lớn co rúm lại, mũi tên bị dồn lùi về phía ô nhỏ, rồi mũi tên lao chéo lên húc vào góc cửa sổ lớn, kéo cửa sổ nở bung hết cỡ, hai mép vươn theo, ô nhỏ bị lấn xẹp về góc, rồi cả hai trả chỗ cho nhau",
   ...gianhCho(900, {
     e: "185S -1.5, 292L -1.5, 395O 1.1, 490L 1.1, 680G -.24, 820G 0", b: "292L 0, 420O 1, 510L 1, 690G -.06, 820G 0", oMe: { tx: "292L 0, 420O .5, 510L .5, 690G 0", ty: "292L 0, 420O .9, 510L .9, 690G 0" },
-    ten: { mui: "185S -1.9, 210L -1.9, 292F .4, 415O 2.8, 490L 2.8, 690G -.4, 830G 0", duoi: "220L 0, 440O 1.5, 500L 1.5, 700G -.1, 840G 0" },
+    ten: { mui: "185S -1.5, 215L -1.5, 292F .4, 415O 2.8, 490L 2.8, 690G -.4, 830G 0", duoi: "283L 0, 440O 1.5, 500L 1.5, 700G -.1, 840G 0" },
   }),
 };

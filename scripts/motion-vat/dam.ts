@@ -1,12 +1,16 @@
-// Tìm khung hình mà hai vật đâm vào nhau ở màn 75, 90, 120, 144 Hz trong khi ở 60 Hz quanh lúc đó vẫn cách nhau từ 0,2 đơn vị
-// (vật chạy liên tục bằng transform, còn khung đổi dáng theo mốc rời nên chậm một khung hình). Không mở trình duyệt: dựng lại đúng tư thế
-// mà motion-runtime.ts đưa cho trình duyệt (khung đã rút gọn, nối thẳng giữa hai khung), đo khe mép tới mép theo hình học.
-// node --experimental-strip-types --no-warnings scripts/motion-vat/dam.ts <tên,tên | tệp .mjs> [--tu-do] [--khe60 0.2]
-// Mỗi dòng: tên, bản, style, ms, Hz, độ sâu, hai bộ phận, khe nhỏ nhất ở 60 Hz quanh đó (17 ms mỗi bên), nguyên nhân:
-//   "dáng trễ"  đổi sang dáng của 17 ms sau (hoặc trước) thì hết đâm: đúng lỗi khung đổi dáng chậm
-//   "cử động"   hai vật chạm nhau thật trong khoảng giữa hai khung 60 Hz (cú chạm theo ý, hoặc hai đường đi sát nhau)
+// Tìm chỗ hai vật rời nhau đâm vào nhau lúc chuyển động. Không mở trình duyệt: dựng lại đúng tư thế mà motion-runtime.ts đưa cho
+// trình duyệt (khung đã rút gọn, nối thẳng giữa hai khung), đo khe mép tới mép theo hình học. Hai nhóm, mỗi dòng một ca:
+//   1. Chỉ thấy ở màn 75, 90, 120, 144 Hz (ở 60 Hz quanh lúc đó vẫn cách từ 0,2 đơn vị): vật chạy liên tục bằng transform, còn khung đổi
+//      dáng theo mốc rời nên chậm một khung hình. Cột cuối: "dáng trễ" là đổi sang dáng của 17 ms sau (hoặc trước) thì hết đâm,
+//      "cử động" là hai vật chạm nhau trong khoảng giữa hai khung 60 Hz.
+//   2. "chạm ở cả 60 Hz" (hoặc "sát ở 60 Hz" nếu khe ở đó còn 0 đến 0,2): đâm nhau ở mọi màn, sâu từ 0,15. Mỗi cặp một dòng cho mỗi lần
+//      chạm, kèm khoảng ms. Nhiều ca là cố ý (hai mảnh của một hình, vật chui sau vật, bút chạm nét) nên phải nhìn hình mới kết luận.
+// node --experimental-strip-types --no-warnings scripts/motion-vat/dam.ts <tên,tên | tệp .mjs> [--tu-do] [--khe60 0.2] [--chi-tan-so] [--lau]
+//   --khe60 0.05  nhóm 1 tính cả ca vốn đi sát nhau ở 60 Hz;  --chi-tan-so  bỏ nhóm 2
+//   --lau         nhóm 2 thêm cặp chạm nhau từ 20% số khung (mặc định bỏ: vốn là một vật, tờ giấy lật, vạch gạch tựa vào hình)
+// Cột: tên, bản, style, ms, Hz, độ sâu, hai bộ phận, khe nhỏ nhất ở 60 Hz quanh đó (17 ms mỗi bên), loại.
 // Không đo: nét bị mặt nạ khoét đúng chỗ chạm, hai phần chạm nhau sẵn lúc nghỉ (thân và cánh mũi, dấu nằm trên mảng nền Duo), bộ phận ẩn.
-// Các dáng thay nhau của một vật (o0, o1, o2... có track op) tính là một vật. Khe ở 60 Hz vốn dưới 0,2 thì không báo.
+// Các dáng thay nhau của một vật (o0, o1, o2... có track op) tính là một vật.
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { planFor, samplePlan, simplify, type KeyframeSpec, type Plan, type Sample, type Track } from "../../src/lib/motion-core.ts";
@@ -15,7 +19,7 @@ import { attr, bboxOf, isLayer, parseSvgBody, strokedShapes, type XNode } from "
 import { flatten, inside } from "../lib/atoms.ts";
 import { mat, mul, type M, type P } from "./geo.ts";
 
-const HZ = [75, 90, 120, 144], GAN = 17, SAI = 0.01, XA = 9, NGHI = 0.05, DINH = 0.2;
+const HZ = [75, 90, 120, 144], GAN = 17, SAI = 0.01, XA = 9, NGHI = 0.05, DINH = 0.2, SAU60 = 0.15, CHI = process.argv.includes("--chi-tan-so"), LAU = process.argv.includes("--lau");
 /** Ở 60 Hz phải cách nhau từ chừng này mới coi là "không thấy"; đổi bằng --khe60 0.05 để xem cả ca vốn đi sát nhau. */
 const KHE60 = process.argv.includes("--khe60") ? Number(process.argv[process.argv.indexOf("--khe60") + 1]) : 0.2;
 const DV: M = [1, 0, 0, 1, 0, 0];
@@ -37,8 +41,8 @@ const vong = (cx: number, cy: number, rx: number, ry: number): P[] => Array.from
 function duongOf(n: XNode): P[][] {
   const f = (k: string) => Number(attr(n, k) ?? 0);
   if (n.tag === "path") return pathBeziers(attr(n, "d") ?? "").map((b) => {
-    const d = flatten(b, 8);
-    if (b.c) d.push(d[0]);
+    // Đường khép kín: đoạn cuối về điểm đầu có thể là cung (chữ S hay C cuối cùng), không phải đoạn thẳng.
+    const d = flatten(b.c ? { ...b, v: [...b.v, b.v[0]], i: [...b.i, b.i[0]], o: [...b.o, [0, 0]] } : b, 8);
     return d.filter((p, i) => { const a = d[i - 1], c = d[i + 1]; return !a || !c || Math.abs((p[0] - a[0]) * (c[1] - a[1]) - (p[1] - a[1]) * (c[0] - a[0])) > 1e-7 || (p[0] - a[0]) * (c[0] - p[0]) + (p[1] - a[1]) * (c[1] - p[1]) < 0; });
   });
   if (n.tag === "circle") return [vong(f("cx"), f("cy"), f("r"), f("r"))];
@@ -155,7 +159,7 @@ function kheOf(A: Dat, B: Dat): Khe | null {
   return { ...r, k: r.k - day };
 }
 
-export type Ca = { ms: number; hz: number; sau: number; a: string; b: string; khe60: number; tre: boolean };
+export type Ca = { ms: number; hz: number; sau: number; a: string; b: string; khe60: number; tre: boolean; /** nhóm 2: khoảng ms hai vật chạm nhau */ suot?: [number, number] };
 export function damOf(body: string, spec: KeyframeSpec): Ca[] {
   const { vat, lo } = docIcon(body, spec), V = [...vat], nho = new Map<Hinh, Map<number, Dang>>();
   const dang = (h: Hinh, t: number) => { let m = nho.get(h); if (!m) nho.set(h, (m = new Map())); let g = m.get(t); if (!g) m.set(t, (g = dangAt(h.dong, t))); return g; };
@@ -176,38 +180,46 @@ export function damOf(body: string, spec: KeyframeSpec): Ca[] {
     const k60 = (t: number) => { if (!luu.has(t)) { const c = canh(t), r = nhoNhat(c[i], c[j]); luu.set(t, r === undefined ? undefined : r ? r.k : XA); } return luu.get(t); };
     if ([0, 5, spec.dur - 5, spec.dur].some((t) => (k60(t) ?? XA) < NGHI)) continue;
     let ca: Ca | null = null;
-    const cac: Ca[] = [];
-    for (const hz of HZ) for (const t of khung(hz)) {
+    const cac: Ca[] = [], chung: Ca[] = [];
+    for (const hz of CHI ? HZ : [60, ...HZ]) for (const t of khung(hz)) {
       const c = canh(t), r = nhoNhat(c[i], c[j]);
       if (!r || r.k > -SAI) continue;
       const gan = F60.filter((x) => Math.abs(x - t) <= GAN).map(k60).filter((x): x is number => x !== undefined);
-      if (!gan.length || Math.min(...gan) < KHE60) continue;
+      const khe60 = Math.min(...gan), nhom2 = khe60 < KHE60;
+      if (!gan.length || (nhom2 ? CHI || r.k > -SAU60 : hz === 60)) continue;
       if (biKhoet(r.A, giua(r.B, r.b, r.a), t) || biKhoet(r.B, giua(r.A, r.a, r.b), t)) continue;
+      if (nhom2) { chung.push({ ms: t, hz, sau: -r.k, a: V[i][0], b: V[j][0], khe60, tre: false }); continue; }
       const tre = [GAN, -GAN].some((e) => { const q = nhoNhat(hien(V[i][1], t, t + e), hien(V[j][1], t, t + e)); return q === null || (!!q && q.k > Math.max(0, r.k + 0.1)); });
-      ca = { ms: t, hz, sau: -r.k, a: V[i][0], b: V[j][0], khe60: Math.min(...gan), tre };
+      ca = { ms: t, hz, sau: -r.k, a: V[i][0], b: V[j][0], khe60, tre };
       const cu = cac.find((x) => Math.abs(x.ms - t) <= GAN);
       if (!cu) cac.push(ca); else if (ca.sau > cu.sau) Object.assign(cu, ca);
     }
-    if (!cac.length) continue;
+    if (!cac.length && !chung.length) continue;
     // Chạm nhau ở nhiều khung 60 Hz thì vốn là một vật hoặc chồng lên nhau theo ý (tờ giấy lật, vạch gạch tựa vào hình).
     const ca60 = F60.map(k60).filter((x): x is number => x !== undefined), dinh = ca60.filter((x) => x < NGHI).length / ca60.length;
     if (dinh < DINH) ra.push(...cac);
+    if (dinh >= DINH && !LAU) continue;
+    // Gom các khung liền nhau thành một lần chạm, giữ khung sâu nhất.
+    chung.sort((a, b) => a.ms - b.ms);
+    for (const x of chung) { const cu = ra.at(-1); if (cu?.suot && cu.a === x.a && cu.b === x.b && x.ms - cu.suot[1] <= 2 * GAN) { const s: [number, number] = [cu.suot[0], x.ms]; if (x.sau > cu.sau + 0.005) Object.assign(cu, x); cu.khe60 = Math.min(cu.khe60, x.khe60); cu.suot = s; } else ra.push({ ...x, suot: [x.ms, x.ms] }); }
   }
-  return ra.sort((a, b) => b.sau - a.sau);
+  return ra.sort((a, b) => +!!a.suot - +!!b.suot || b.sau - a.sau);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   const a = process.argv.slice(2), R = path.resolve(import.meta.dirname, "../.."), BAN = a.includes("--tu-do") ? "ky-td" : "ky";
   const ten = a.filter((x, i) => !x.startsWith("--") && a[i - 1] !== "--khe60").join(",").split(/[\s,]+/).filter(Boolean);
-  let so = 0;
+  let so = 0, so2 = 0;
   for (const n of ten) {
     const tep = n.endsWith(".mjs") ? path.resolve(n) : path.join(R, "motion", BAN, `${n}.mjs`);
     try {
       const K = (await import(pathToFileURL(tep).href)).default as { ve: Record<string, string>; spec: KeyframeSpec };
       const c = ["outline", "fill-duo"].flatMap((st) => damOf(K.ve[st], K.spec).map((x) => ({ st, ...x })));
-      if (c.length) so++;
-      for (const x of c) console.log([path.basename(n, ".mjs"), path.basename(path.dirname(tep)), x.st, `${x.ms.toFixed(1)} ms`, `${x.hz} Hz`, `sâu ${x.sau.toFixed(2)}`, `${x.a} / ${x.b}`, `60 Hz khe ${x.khe60 >= XA ? "xa" : x.khe60.toFixed(2)}`, x.tre ? "dáng trễ" : "cử động"].join("\t"));
+      if (c.some((x) => !x.suot)) so++;
+      if (c.some((x) => x.suot)) so2++;
+      for (const x of c) console.log([path.basename(n, ".mjs"), path.basename(path.dirname(tep)), x.st, `${x.ms.toFixed(1)} ms`, `${x.hz} Hz`, `sâu ${x.sau.toFixed(2)}`, `${x.a} / ${x.b}`, `60 Hz khe ${x.khe60 >= XA ? "xa" : x.khe60.toFixed(2)}`, x.suot ? `${x.khe60 < 0 ? "chạm ở cả" : "sát ở"} 60 Hz, ${x.suot.map((t) => t.toFixed(0)).join(" đến ")} ms` : x.tre ? "dáng trễ" : "cử động"].join("\t"));
     } catch (e) { console.log(`${n}\t${BAN}\tlỗi: ${(e as Error).message}`); process.exitCode = 1; }
   }
   console.error(`${so} trên ${ten.length} icon có ca đâm`);
+  if (!CHI) console.error(`${so2} icon có ca chạm ở cả 60 Hz (nhìn hình mới biết lỗi hay cố ý)`);
 }

@@ -31,7 +31,7 @@ export const bungLeu = (dur, { gap, ra, to, vach, h }, nac = [0.33, 0.35]) => {
 export default {
   y: "Lều tự bung: bốn gọng ở góc gập khuỷu chụm vào giữa, vải khung chùng lõm theo, rồi bốn gọng cùng bật mở, khuỷu thúc vào bốn góc khung, vải bị giật căng rộng ra quá cỡ, phồng nhẹ một cái rồi nằm yên",
   ...bungLeu(860, {
-    gap: "150S 26, 182L 26, 290S -8, 420L -8, 590S 4, 720S 0", ra: "150S -.7, 182L -.7, 244F .7, 335O 2.5, 430L 2.5, 600S -.3, 750S 0",
+    gap: "150S 20, 182L 20, 290S -8, 420L -8, 590S 4, 720S 0", ra: "150S -.55, 182L -.55, 244F .7, 335O 2.5, 430L 2.5, 600S -.3, 750S 0",
     to: "150S -.6, 230L -.6, 320O 2.1, 430L 2.1, 620S 0", vach: "150S -.45, 230L -.45, 250L -.45, 335S .35, 430S .2, 600S 0",
   }),
 };

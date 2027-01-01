@@ -46,11 +46,12 @@ Ba nguy cơ lớn nhất: hơn hai mươi icon "ký hiệu trong ô vuông" cùn
 ## Tiến độ
 | Nhóm | Trạng thái | Yếu |
 |---|---|---|
-| 1 | bốn icon xong hai bản, đã soát độc lập và sửa; square-arrow-up-left-2 đổi ý (rắn hổ mang mổ), chờ soát lần hai cùng nhóm 4. Hàm: `hop4`, `veHop`, `veTenKhung`, `leo` ở `square-arrow-up.mjs`; `kieng`, `nhay`, `bat` ở up-left, up-right, up-right-2 | up trong khung chỉ lên 2,2; up-left tự do vẫn hơi hình thoi ở 24 px |
+| 1 | xong hai bản, đã soát độc lập và sửa; square-arrow-up-left-2 đổi ý (rắn hổ mang mổ), đã soát hai lần. Hàm: `hop4`, `veHop`, `veTenKhung`, `leo` ở `square-arrow-up.mjs`; `kieng`, `nhay`, `bat` ở up-left, up-right, up-right-2 | up trong khung chỉ lên 2,2; up-left tự do vẫn hơi hình thoi ở 24 px; up-left-2 tự do 27,2 KB |
 | 2 | xong hai bản, đã soát độc lập và sửa. Đổi ý: caret-left lá bài lật nửa vòng bay vào vách, chevron-down sách rơi gáy. Hàm: `nhipHop`, `veHop`, `duongHop`, `hopCaret`, `roi` ở `square-caret-down.mjs` (hộp vách mềm); `hopChevron`, `gocTron` ở `square-chevron-down.mjs`; `lat` ở `square-caret-left.mjs` | caret-right hai nấc giật khó đọc ở 16 px; caret-up đỉnh hơi giống vòm cửa |
 | 3 | xong hai bản, đã soát độc lập và sửa. chevron-right đổi ý: băng chuyền. Hàm: `rung` ở `square-chevron-left.mjs`, `bangChuyen` ở `square-chevron-right.mjs`, `oHat`, `pitTong`, `mem` ở `square-dotted-arrow-bottom-left.mjs`, `biA` ở `square-dotted-arrow-bottom-right.mjs` | chevron-right khoảng 3 khung thấy mẩu dấu ở hai vách; chevron-left lúc ghì hơi giống mũi lệch ở 24 px |
-| 4 | viết xong hai bản, CHỜ SOÁT ĐỘC LẬP. Hàm: `tenVung`, `khuyet`, `hatRoi`, `bua` ở top-left; `namCham` ở top-right; `bungLeu` ở `square-expand.mjs`; `tenO`, `truotRay` ở down-left; `cuaQuat` ở down-right | |
+| 4 | xong hai bản, đã soát độc lập và sửa. Hàm: `tenVung`, `khuyet`, `hatRoi`, `bua` ở top-left; `namCham` ở top-right; `bungLeu` ở `square-expand.mjs`; `tenO`, `truotRay` ở down-left; `cuaQuat` ở down-right | top-right Outline Duo mảng nhạt vểnh góc nhọn lúc mũi chúi; expand lúc gom gần hình lá; hạt nhỏ ở 16 px khó thấy |
 | 5 | xong hai bản, đã soát độc lập và sửa. Hàm: `cungMui`, `dola`, `veDola`, `quayVot`, `duoiRut` (đuôi cung chạy liền bằng nét đứt) ở `subscription.mjs`; `thucDuoi` ở `subscription-2.mjs`; `doiCho` ở `swap.mjs`; `nhoO` ở up-left, `thoiTieu` ở up-right | swap đồng dưới nhảy 4,6 và 4,9 một khung lúc vọt, Fill Duo một khung cùng xám; up-left Fill hơi giống con diều |
 | 6 | xong hai bản, đã soát độc lập và sửa. Hàm: `theTab` ở `tab-close.mjs`, `DANG` ở `tab-open.mjs`, `thutLe`, `veLe` ở `text-outdent-left.mjs`, `muaRoi` ở `three-arrows-down.mjs` | text-outdent-left trong khung nhẹ ở 24 px; tab-open trong khung mũi chỉ lên 1,2; three-arrows-down trong khung giọt giữa chỉ rơi 2,3 |
 | 7 | đang viết, bản nháp có thể chưa kiểm | |
 | 8 | đang viết, bản nháp có thể chưa kiểm | |
+| 9 | đang viết, bản nháp có thể chưa kiểm | |

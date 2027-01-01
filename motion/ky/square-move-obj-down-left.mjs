@@ -26,9 +26,11 @@ const vien = ([a, b]) => o(13.6667 - a, 3.6667 + b, 20.3333 - b, 10.3333 + a, R,
 const vienO = (q) => (q[0] || q[1] ? vien(q) : "M20.3333 9A1.3333 1.3333 0 0 1 19 10.3333H15A1.3333 1.3333 0 0 1 13.6667 9V5A1.3333 1.3333 0 0 1 15 3.6667");
 const loO = ([a, b]) => o(12 - a, 5.3333 + b, 18.6667 - b, 12 + a, R, R, R);
 const dacO = ([a, b]) => o(12 - a, 2.6667 + b, 21.3333 - b, 12 + a, 2.3333, mem(b, 3.6667, 2.3333), mem(b, 0.02, 2.3333));
+/** Khe giữa viền ô và viền khung: mảnh hơn 0,7 thì ở cỡ nhỏ thành góc đen, nên nhảy thẳng từ còn chồng nhau sang hở hẳn. */
+const neKhe = (b) => (b > 1.65 && b < 2.75 ? (b < 2.2 ? 1.65 : 2.75) : Math.max(0, b));
 /** truoc, sau: mốc góc dưới trái và góc trên phải của ô; ten: mốc mũi tên (mui, duoi, cup), đuôi luôn cách ô ít nhất `khe`; h: cả khối. */
 export const truotRay = (dur, { truoc, sau, ten, h, khe = 0.75, nac = [0.47, 0.43] }) => {
-  const [A, B] = [truoc, sau].map((m) => doc("tx", m, dur)), F = dangNe(dur, "o", giuNac(dur, (t) => [A(t), Math.max(0, B(t))], nac), [0.05, 0.05], { tranh: Object.values(h) }), M = tenO(T, [-1, 1]);
+  const [A, B] = [truoc, sau].map((m) => doc("tx", m, dur)), g = giuNac(dur, (t) => [A(t), Math.max(0, B(t))], nac), F = dangNe(dur, "o", (t) => { const [a, b] = g(t); return [a, neKhe(b)]; }, [0.05, 0.05], { tranh: Object.values(h) }), M = tenO(T, [-1, 1]);
   return {
     spec: spec(dur, { root: { o: "12 12", ...h }, ...F.bp, ...nhe(tenNe(dur, T, ten, [{ P: F, ve: (q) => vien(q), dau: "duoi" }], khe).bp) }, { tron: true }),
     ve: {
@@ -40,8 +42,8 @@ export const truotRay = (dur, { truoc, sau, ten, h, khe = 0.75, nac = [0.47, 0.4
 export default {
   y: "Cục thạch trên ray chéo: ô nép chặt vào góc phòng, mũi tên phóng trước tới góc dưới trái, mép trước của ô bị giằng dài theo, mép sau dính góc rồi mới tuột, cả ô trượt ào xuống dồn vào đuôi mũi tên làm căn phòng chúi theo, rồi ô co về dập lại đúng góc cũ",
   ...truotRay(900, {
-    truoc: "145S -.75, 190L -.75, 345O 2.8, 440L 2.8, 625S -.5, 750S 0", sau: "255L 0, 400O 2.5, 430L 2.5, 575F 0",
-    ten: { mui: "145S -.9, 170L -.9, 275O 1.8, 440L 1.8, 640S -.35, 790S 0", duoi: "145S -.5, 180L -.5, 330O 2.1, 430L 2.1, 640S -.35, 790S 0", cup: "170L 0, 275O 4, 440L 4, 640S 0" },
+    truoc: "145S -.75, 190L -.75, 345O 1.95, 440L 1.95, 625S -.5, 750S 0", sau: "255L 0, 395O 3.2, 430L 3.2, 585S 0",
+    ten: { mui: "145S -.9, 170L -.9, 275O 1.3, 440L 1.3, 640S -.35, 790S 0", duoi: "145S -.5, 180L -.5, 330O 2.1, 430L 2.1, 640S -.35, 790S 0" },
     h: { tx: "300L 0, 410O -1.7, 460L -1.7, 580S -.2, 670S .55, 800S 0", ty: "300L 0, 410O 1.7, 460L 1.7, 580S .2, 670S -.5, 800S 0", r: "300L 0, 410O -4, 460L -4, 580S 0, 670S 1.5, 800S 0" },
   }),
 };

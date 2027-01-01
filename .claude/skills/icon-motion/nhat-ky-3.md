@@ -87,6 +87,9 @@
 - **Vạch bị võng hay dây bật** (11/6): vẽ một hình liền trong mask (hai nửa, mép cong), đừng xếp chuỗi mảnh, sẽ thành chuỗi hạt ở 24 px. Đo thẳng độ dịch của đỉnh vạch: quá khoảng 2 đơn vị ngay khung đầu là thấy nhảy; bật ngược dùng `S` trong 110 ms (còn 0,75) thay `O` trong 85 ms (2,09).
 - **Tam giác bo góc nghiêng** (11/6): tối đa 13 độ, hơn nữa góc lộ khía và mất hướng.
 - **Icon nhiều mặt nạ** (`page-2`): bước rê lại của `motion:ky` dựng 1.092 bản một trang nên trình duyệt sập. Chạy bước đó chia phần nhỏ, không bỏ qua.
+- **Hai mũi tên ngắn đối nhau** (11/2): ngạnh xoè quá 8 độ khi thân ngắn thì đọc thành ")(". Đuôi phải luôn thò ra sau ngạnh; giữ đỉnh gần đứng yên, để đuôi dồn vào.
+- **Vòng mũi tên và tâm** (11/2): co giãn bằng `s` làm nét dày mỏng thấy rõ. Tâm 0,82 đến 1,15, cung 0,92 đến 1,08 thì ở 24 px không thấy.
+- **Ba cung rượt nhau** (11/2): khoảng trống giữa hai cung nhắm dưới 100 độ, quá 150 là mất cân và nền duo trông như lệch.
 
 ## Ý đã dùng
 | Icon | Động tác |
@@ -206,3 +209,8 @@
 | `caret-down` | cắm mũi xuống đất, chao trên mũi như con quay sắp đổ |
 | `caret-down-from-line` | quả lắc treo dưới vạch, kéo vạch võng rồi rứt ra rơi, vạch bật lên |
 | `caret-down-to-line` | bổ xuống như mũi đục, vạch võng rồi hất ngược lên |
+| `arrows-reduce-x` | đàn xếp: kéo dang ra rồi hai đuôi bóp dồn vào |
+| `arrows-reduce-y` | tên trên rơi như búa, tên dưới lún rồi hất trả |
+| `arrows-rotate-center` | tâm co rồi đập, xung đẩy hai cung văng nửa vòng |
+| `arrows-spin` | ba cung húc đuôi nhau nối tiếp, chạy trọn vòng |
+| `arrows-through-line-x` | thân bị giằng qua lại, hai nửa vạch ngả theo |

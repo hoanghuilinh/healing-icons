@@ -1,8 +1,8 @@
 import { spec, net, mang, mo, AN } from "./_dung.mjs";
 import { doc } from "../ky-td/_td.mjs";
 import { nacTheo, netNac } from "./redo-2.mjs";
-// Hai vạch là hai môi, vẽ sẵn theo nấc mím (nacTheo). mim: 1 là giữa môi cách nhau 0,75, hai khoé cong ra ngoài; âm là môi phồng ra hai phía.
-const GIUA = 0.95, so = (n) => +n.toFixed(2), nguoc = (m) => m.replace(/(-?[\d.]+)(?=\s*(,|$))/g, (x) => -x || 0);
+// Hai vạch là hai môi, vẽ sẵn theo nấc mím (nacTheo). mim: 1 là giữa môi cách nhau 1,27, hai khoé cong ra ngoài; âm là môi phồng ra hai phía.
+const GIUA = 0.7, so = (n) => +n.toFixed(2), nguoc = (m) => m.replace(/(-?[\d.]+)(?=\s*(,|$))/g, (x) => -x || 0);
 const moi = (k) => { const [q, x = 0] = `${k}`.split("_").map(Number), m = q * GIUA, e = q > 0 ? -1.5 * q : -0.4 * q, v = m - e, c = (v * v) / 12.5; return { giua: 9.6667 + m, khoe: 9.6667 + e, co: c, x: so(12 + 2 * x) }; };
 const net2 = (k) => { const { giua: g, khoe: e, co, x } = moi(k), a = so(3.6667 + co), b = so(20.3333 - co), y = so(2 * g - e); return `M${a} ${so(e)}Q${x} ${y} ${b} ${so(e)}M${a} ${so(24 - e)}Q${x} ${so(24 - y)} ${b} ${so(24 - e)}`; };
 const long = (k) => { const { giua: g, khoe: e, co, x } = moi(k), a = so(4 + co), b = so(20 - co), y = so(2 * g - e); return `M${a} ${so(e)}Q${x} ${y} ${b} ${so(e)}V${so(24 - e)}Q${x} ${so(24 - y)} ${a} ${so(24 - e)}Z`; };
@@ -23,7 +23,7 @@ export const veMoi = (nac) => {
   };
 };
 const DUR = 900, B = mimMoi(DUR, {
-  mim: "150L 0, 183.333L 0, 300S 1, 383.333L 1, 466.667O -.7, 600S .2, 733.333S 0", mui: { ty: "133.333S -.6, 183.333F .9, 300S 2.2, 383.333L 2.2, 466.667O -.85, 533.333S -.9, 700S .3, 816.667S 0" },
+  mim: "150L 0, 183.333L 0, 300S 1, 383.333L 1, 466.667O -.7, 600S .2, 733.333S 0", mui: { ty: "133.333S -.6, 183.333F .9, 300S 1.9, 383.333L 1.9, 466.667O -.85, 533.333S -.9, 700S .3, 816.667S 0" },
 });
 export default {
   y: "Hai vạch là hai môi: hai mũi nhọn lùi nhẹ rồi cùng ấn vào, môi cong mím lại sát nhau còn hai khoé vểnh ra, nín một nhịp rồi môi bật phồng trả, hất hai mũi dội ra, rung nhẹ rồi phẳng",

@@ -8,16 +8,17 @@ import { tai } from "./file.mjs";
 //     Mảng tô và mảng mờ (`tf`) theo cùng ba góc. Không cần bẹp thì bỏ `bep`: chỉ còn vật cứng.
 //   T = hinhTam(H, bo, R): `bo` là tâm bo ba góc ở hướng xuống, R là bán kính bo của nét giữa (caret lớn 1,3333; caret nhỏ 0,3333).
 //   lanGoc(T, i, r, dur): bộ { o, r, tx, ty } để đổ, chao trên góc i mà không trượt (góc bo lăn trên mặt đất). Đổ quanh cạnh thì đưa thẳng `o` là chân cạnh (chanGoc).
-//   veVach("v", [P, Q], c), vach(dur, "v", [P, Q], H, vong): vạch võng `vong(t)` đơn vị về hướng H, hai đầu vạch đứng yên.
+//   veVach("v", [P, Q], c, { H, cho }), vach(dur, "v", [P, Q], H, vong, { cho }): vạch võng `vong(t)` đơn vị về hướng H, hai đầu vạch đứng yên.
+//   Giới hạn nghiêng: tam giác gần đều nên quá 14,4 độ là đọc ra hướng khác (▷). Giữ tối đa 13 độ; muốn mạnh hơn thì thêm tx, ty.
 // Icon dùng bep hay vach phải khai { tron: true }.
-const DO = 180 / Math.PI, so = (n, k = 3) => +n.toFixed(k), N = 8;
+const DO = 180 / Math.PI, so = (n, k = 3) => +n.toFixed(k);
 /** Xoay một vectơ theo hướng H. */
 export const huong = (H, [x, y]) => { const c = Math.round(Math.cos(H / DO)), s = Math.round(Math.sin(H / DO)); return [x * c - y * s, x * s + y * c]; };
 /** Đọc dãy mốc như hàm theo ms. */
 export const hamMoc = (moc, dur) => { const T = track("t", moc, dur); return (t) => tai(T, t); };
 const luoi = (dur) => dur / Math.max(2, Math.round(dur * 0.06));
-/** Mốc đổi hình phải nằm giữa hai khung 60 hình/giây của máy chạy (cách mốc khung dưới 0,5 ms thì bị bỏ, nét mờ nửa khung): lùi a, đẩy b tới chỗ an toàn. */
-const lechLuoi = ([a, b], dur) => { const g = luoi(dur), xau = (t) => { const r = t % g; return r < 2 || r > g - 4; }; while (a > 1 && xau(a)) a--; while (b < dur - 3 && xau(b)) b++; return [a, b]; };
+/** Mốc đổi hình phải nằm giữa hai khung 60 và 120 hình/giây của máy chạy (cách mốc khung dưới 0,5 ms thì bị bỏ, nét mờ nửa khung): lùi a, đẩy b tới chỗ an toàn. */
+const lechLuoi = ([a, b], dur) => { const g = luoi(dur) / 2, xau = (t) => [g, 1000 / 120].some((k) => t % k < 1.5 || t % k > k - 3); while (a > 1 && xau(a)) a--; while (b < dur - 3 && xau(b)) b++; return [a, b]; };
 /** Ghi hàm thành dãy mốc trùng khung 60 hình/giây của lượt rồi bỏ các mốc nằm sẵn trên đường thẳng (lệch dưới `lech`), cho dữ liệu nhẹ. */
 export const ghiGon = (f, a, b, dur = b, lech = 0.012) => {
   const g = luoi(dur), P = [a, ...Array.from({ length: Math.round(dur / g) }, (_, i) => i * g).filter((t) => t > a + 1 && t < b - 1), b].map((t) => [t, f(t)]), n = P.length - 1, giu = [P[0]];
@@ -68,34 +69,49 @@ export const tamGiac = (dur, T, ten, cung, bep, quang = [0, dur]) => {
 };
 /** Bẹp theo trục mũi. sau: cạnh đáy dồn về phía mũi (âm là kéo giãn), xoe: hai góc đáy dạt ra mỗi bên, mui: mũi thụt vào; đều là hàm theo ms. */
 export const bepMui = ({ sau = () => 0, xoe = () => 0, mui = () => 0 }) => (t) => [[-xoe(t), sau(t)], [xoe(t), sau(t)], [0, -mui(t)]];
-/** Vạch thẳng từ P tới Q: nét liền lúc nghỉ và các mảnh lúc võng. */
-export const veVach = (ten, [P, Q], c = 1) => {
-  // Mảnh cắt phẳng, chồng 0,42 mỗi đầu: ít hơn thì hở sọc ở 48 px, nhiều hơn thì mép ngoài chỗ võng gợn bậc; hai mảnh ngoài cùng là mảng tô có đầu tròn.
-  const L = Math.hypot(Q[0] - P[0], Q[1] - P[1]), u = [(Q[0] - P[0]) / L, (Q[1] - P[1]) / L], w = L / N, q = (x, y) => `${so(P[0] + u[0] * x - u[1] * y)} ${so(P[1] + u[1] * x + u[0] * y)}`;
-  return net(`${ten}y`, `M${q(0, 0)}L${q(L, 0)}`, c) + Array.from({ length: N }, (_, i) => {
-    const a = i * w - 0.42, b = (i + 1) * w + 0.42;
-    return i && i < N - 1 ? netPhang(`${ten}${i}`, `M${q(a, 0)}L${q(b, 0)}`, c, AN) : mang(`${ten}${i}`, i ? `M${q(a, -1)}L${q(L, -1)}A1 1 0 0 1 ${q(L, 1)}L${q(a, 1)}Z` : `M${q(b, 1)}L${q(0, 1)}A1 1 0 0 1 ${q(0, -1)}L${q(b, -1)}Z`, c, AN);
-  }).join("");
+// Vạch võng là một hình tô liền, mép trơn: hai nửa (gãy ở chỗ đặt lực `cho`) xoay theo dây cung; phần cong thêm là một múi cubic co giãn theo độ võng,
+// cộng vào mép lồi (trắng) và cắt khỏi mép lõm (đen) trong mặt nạ. Nhờ vậy không có chuỗi mảnh chồng mép; độ dày lệch dưới 4%.
+// Múi vẽ sẵn ở độ võng VON, nên co giãn 1 là võng VON đơn vị.
+const VON = 2;
+const mui = (p) => { const D = p * (1 - p) * (1 - p * p - (1 - p) ** 2), a = (1 - p) * (1 - (1 - p) ** 2) / D, b = (1 - p) / D; const q = 1 - p, a2 = (1 - q) * (1 - (1 - q) ** 2) / D, b2 = (1 - q) / D;
+  // Nửa đầu tính từ P, nửa sau tính từ Q; y = a x - b x^3 (1 ở chỗ đặt lực), bớt dây cung x / p.
+  return [[p, a, b], [q, a2, b2]].map(([x, m, n]) => ({ x, goc: m, y: (u) => (m - 1 / x) * u - n * u ** 3, dy: (u) => m - 1 / x - 3 * n * u * u })); };
+/** Độ dốc cuối vạch (ở Q) khi võng 1 đơn vị, chia chiều dài vạch: góc của vật gắn ở Q là -atan(võng * docCuoi / dài). */
+export const docCuoi = (cho) => mui(cho)[1].goc;
+/** Vạch thẳng từ P tới Q: nét liền lúc nghỉ và hình võng. H, cho phải giống lúc gọi `vach`. nghi: hình nghỉ riêng của icon (data-part `<ten>y`) nếu không phải nét thẳng. */
+// DU: nửa vạch lấn qua khớp giữa vừa đủ phủ khe nêm ở mép lồi; mép lõm thì múi đen dừng sớm 0,15 để hai nửa không cắt chéo nhau.
+export const veVach = (ten, [P, Q], c = 1, { H = 0, cho = 0.5, nghi } = {}) => {
+  const L = Math.hypot(Q[0] - P[0], Q[1] - P[1]), n = huong(H, [0, 1]), DU = 0.3;
+  const nua = mui(cho).map((m, k) => {
+    const G = k ? Q : P, u = (k ? P : Q).map((v, i) => (v - G[i]) / L), d = m.x * L, e = k ? "b" : "a", chieu = u[0] * n[1] - u[1] * n[0] > 0 ? 0 : 1;
+    const q = (s, y) => `${so(G[0] + u[0] * s + n[0] * y)} ${so(G[1] + u[1] * s + n[1] * y)}`;
+    const cung = (s0, s1, mep, day) => { const w = (s1 - s0) / 3, [y0, y1] = [s0, s1].map((s) => m.y(s / L) * VON), [t0, t1] = [s0, s1].map((s) => (m.dy(s / L) / L) * VON); return `M${q(s0, mep + y0)}C${q(s0 + w, mep + y0 + t0 * w)} ${q(s1 - w, mep + y1 - t1 * w)} ${q(s1, mep + y1)}L${q(s1, mep - day)}L${q(s0, mep - day)}Z`; };
+    const to = (part, mau, duong) => `<path data-part="${ten}${e}${part}" fill="${mau}" d="${duong}"/>`;
+    return [`<path data-part="${ten}${e}" fill="#fff" d="M${q(0, 1)}L${q(d, 1)}L${q(d + DU, 0.5)}L${q(d + DU, -0.5)}L${q(d, -1)}L${q(0, -1)}A1 1 0 0 ${chieu} ${q(0, 1)}Z"/>` + to("1", "#fff", cung(0, d + DU, 1, 1.6)) + to("2", "#fff", cung(0, d + DU, -1, 1.6)), to("3", "#000", cung(-0.15, d - 0.15, -1, 6)) + to("4", "#000", cung(-0.15, d - 0.15, 1, 6))];
+  });
+  return (nghi ?? net(`${ten}y`, `M${P[0]} ${P[1]}L${Q[0]} ${Q[1]}`, c)) + `<mask id="ID${ten}" maskUnits="userSpaceOnUse" x="-12" y="-12" width="48" height="48">${nua[0][0]}${nua[1][0]}${nua[0][1]}${nua[1][1]}</mask><g data-lop="" mask="url(#ID${ten})">${mang(`${ten}m`, "M-12-12h48v48h-48z", c, AN)}</g>`;
 };
-/** Lực đặt ở phần `cho` (0 đến 1) của vạch: cong như thanh kê hai đầu. */
-const vongThanh = (u, cho) => { const f = (x, p) => (x <= p ? (1 - p) * x * (1 - x * x - (1 - p) ** 2) : p * (1 - x) * (1 - (1 - x) ** 2 - p * p)); return f(u, cho) / f(cho, cho); };
-export const vach = (dur, ten, [P, Q], H, vong, { cho = 0.5, up, o = "12 12" } = {}) => {
-  // Chỉ đổi sang mảnh khi võng quá 0,08 (nhỏ hơn thì mắt không thấy), nên phần lớn lượt là một nét liền.
-  let a = 1, b = dur - 3; while (a < b && Math.abs(vong(a + 1)) < 0.08) a++; while (b > a && Math.abs(vong(b - 1)) < 0.08) b--;
+/** vong(t): độ võng về hướng H (âm là vồng ngược). cung: { tx, ty } dời cả vạch (`<ten>y` cũng đi theo). cho: chỗ đặt lực, 0 đến 1 tính từ P. */
+export const vach = (dur, ten, [P, Q], H, vong, { cho = 0.5, cung = {} } = {}) => {
+  // Chỉ đổi sang hình võng khi lệch quá 0,1 (nhỏ hơn thì mắt không thấy), nên phần lớn lượt là một nét liền.
+  let a = 1, b = dur - 3; while (a < b && Math.abs(vong(a + 1)) < 0.1) a++; while (b > a && Math.abs(vong(b - 1)) < 0.1) b--;
   [a, b] = lechLuoi([a, b], dur);
-  const n = huong(H, [0, 1]), L = Math.hypot(Q[0] - P[0], Q[1] - P[1]), w = L / N, chieu = Math.sign((Q[0] - P[0]) * n[1] - (Q[1] - P[1]) * n[0]), them = up ? { up } : {};
-  const y = (t, i) => vong(t) * vongThanh(i / N, cho);
-  return { [`${ten}y`]: { o, ...them, op: doi([a, b], false) }, ...Object.fromEntries(Array.from({ length: N }, (_, i) => {
-    const g = P.map((v, j) => so(v + ((Q[j] - v) * (i + 0.5)) / N)), m = (t) => (y(t, i) + y(t, i + 1)) / 2;
-    return [`${ten}${i}`, { o: g.join(" "), ...them, op: doi([a, b], true), ...kenh({ ...(n[0] ? { tx: (t) => n[0] * m(t) } : { ty: (t) => n[1] * m(t) }), r: (t) => chieu * Math.atan2(y(t, i + 1) - y(t, i), w) * DO }, a, b, dur) }];
-  })) };
+  const L = Math.hypot(Q[0] - P[0], Q[1] - P[1]), n = huong(H, [0, 1]), doc = n[0] ? "sx" : "sy", ngang = n[0] ? "sy" : "sx", K = {};
+  // Múi không dùng ở chiều võng này thì tắt hẳn: co về 0 vẫn để lại một sợi mảnh.
+  const tat = (dau) => { const M = [[0, 0]]; let v = 0; for (let t = a; t <= b; t++) { const w = vong(t) * dau > 0 ? 1 : 0; if (w !== v) { M.push([t, v], [t + 0.6, w]); v = w; } } return M.slice(1).map(([t, x]) => `${t}L ${x}`).join(", ").replace(/^/, M[1]?.[0] > 0 ? "0L 0, " : ""); }, che = { 1: tat(1), "-1": tat(-1) };
+  mui(cho).forEach((m, k) => {
+    const G = k ? Q : P, u = (k ? P : Q).map((v, i) => (v - G[i]) / L), e = ten + (k ? "b" : "a"), d = m.x * L, chieu = Math.sign(u[0] * n[1] - u[1] * n[0]);
+    K[e] = { o: G.map((v) => so(v)).join(" "), ...cung, ...kenh({ r: (t) => chieu * Math.atan2(vong(t), d) * DO, [ngang]: (t) => Math.hypot(vong(t), d) / d }, a, b, dur) };
+    [[1, 1], [-1, -1], [-1, 1], [1, -1]].forEach(([mep, dau], i) => { K[`${e}${i + 1}`] = { o: `${so(G[0] + n[0] * mep)} ${so(G[1] + n[1] * mep)}`, up: e, ...(che[dau] ? { op: che[dau] } : { op: "0L 0" }), ...kenh({ [doc]: (t) => (dau > 0 ? Math.max(0, vong(t)) : Math.min(0, vong(t))) / VON }, a, b, dur) }; });
+  });
+  return { [`${ten}y`]: { o: "12 12", ...cung, op: doi([a, b], false) }, [`${ten}m`]: { o: "12 12", op: doi([a, b], true) }, ...K };
 };
 
 export const DON = [[5.3, 7.6667], [18.7, 7.6667], [12, 18.2312]];
 const T = hinhTam(0, DON), D = 920;
 export default {
   y: "Tam giác được nhấc nghiêng lên, rơi cắm mũi xuống đất, mũi lún bẹp, cả khối nặng chao hẳn sang phải trên đầu mũi như con quay sắp đổ rồi gượng đứng lại",
-  spec: spec(D, tamGiac(D, T, "t", { o: "12 18.231", r: "175S -9, 300F -4, 325L -3, 520S 16.5, 550L 16.5, 740S -4, 880G 0", tx: "175S .6, 300F 0, 325L 0, 520S -1, 550L -1, 740S .3, 880G 0", ty: "175S -2.6, 300F 0" },
+  spec: spec(D, tamGiac(D, T, "t", { o: "12 18.231", r: "175S -9, 300F -4, 325L -3, 520S 13, 550L 13, 740S -4, 880G 0", tx: "175S -.9, 300F -.6, 325L -.6, 520S .5, 550L .5, 740S -.3, 880G 0", ty: "175S -2.6, 300F 0" },
     bepMui({ sau: hamMoc("298L 0, 345O 1.6, 460S -.3, 560G 0", D), xoe: hamMoc("298L 0, 345O .55, 460S -.1, 560G 0", D) }), [297, 561]), { tron: true }),
   ve: veTam({
     net: "M13.1267 18.9453 19.8267 8.3813C20.3893 7.4933 19.752 6.3333 18.7 6.3333H5.3C4.2493 6.3333 3.6107 7.4933 4.1733 8.3813L10.8733 18.9453C11.3973 19.7707 12.6013 19.7707 13.1253 18.9453H13.1267Z",

@@ -3,9 +3,9 @@ export const HUONG = [-1, -1];
 export default {
   y: "Đuôi dây thụp xuống nấp sau góc khung, rồi vọt lên chọc vào dưới cằm mũi tên, mũi giật mình bật ngửa chạy lùi dọc cạnh trên, hai cánh xoè ra, xong đuôi rụt về và mũi tên lao lại góc trên trái",
   spec: khungTen(920, HUONG, {
-    dau: "170S 1.5, 306L 1.75, 410O -5, 460L -5, 650S .7, 800S 0", duoi: "165S 4, 200L 4, 296F -3.35, 350L -3.35, 540S 1.6, 720S -.3, 850S 0",
-    khung: "170S .4, 306L .4, 395O -1, 460L -1, 650S .3, 800S 0", canh: "170S 5, 240L 5, 300S 0, 380O -9, 465L -8, 620S 6, 780S 0",
-    root: { o: "12 12", ty: "170S .6, 200L .6, 296F -.1, 380O -.6, 460L -.6, 620S .3, 780S 0" },
+    dau: "170S 1.6, 300L 1.85, 318L 1.85, 435O -5, 470L -5, 650S .7, 800S 0", duoi: "165S 4, 200L 4, 296F -3.5, 355L -3.5, 540S 1.6, 720S -.3, 850S 0",
+    khung: "170S .4, 200L .4, 296F 0, 318L 0, 415O -1, 470L -1, 650S .3, 800S 0", canh: "170S 5, 240L 5, 296S 0, 318L 0, 395O -9, 470L -8, 620S 6, 780S 0",
+    root: { o: "12 12", ty: "170S .6, 200L .6, 296F -.1, 318L -.1, 400O -.6, 465L -.6, 620S .3, 780S 0" },
   }),
   ve: veKhungTen(HUONG, {
     fill: [

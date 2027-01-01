@@ -8,7 +8,7 @@ export default {
   y: "Hai cánh khép sát vào thân thành mũi lao nhọn trong lúc mũi tên lùi lại, phóng vút sang phải cánh vẫn khép, đuôi đuổi kịp, rồi từng cánh bật ra lần lượt như lưỡi dao bấm, mỗi cánh bật làm thân giật nhẹ",
   spec: spec(DUR, {
     ...canhRieng(tenManh(DUR, HINH, {
-      mui: "150S -1.7, 316.667S 2.4, 466.667L 2.4, 716.667S -.4, 833.333S 0", duoi: "150S -1.7, 166.667L -1.7, 366.667S 4.2, 483.333S 2.4, 716.667S -.4, 833.333S 0", nghieng: "383.333L 0, 450O 3, 516.667O -3, 633.333S 1, 750S 0",
+      mui: "150S -1.7, 300F 2.4, 466.667L 2.4, 716.667S -.4, 833.333S 0", duoi: "150S -1.7, 166.667L -1.7, 366.667F 4.2, 483.333S 2.4, 716.667S -.4, 833.333S 0", nghieng: "383.333L 0, 450O 3, 516.667O -3, 633.333S 1, 750S 0",
     }), "133.333S 22, 383.333L 22, 483.333S -14, 600S 2, 733.333S 0", "133.333S 22, 466.667L 22, 566.667S -14, 683.333S 2, 816.667S 0"),
   }, { tron: true }),
   ve: veCong(HINH, {

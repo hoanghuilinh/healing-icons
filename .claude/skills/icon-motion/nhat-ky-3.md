@@ -109,6 +109,8 @@
 - **Vạch cong ở đỉnh** (11/10): độ cong trên khoảng 3,5 thì đỉnh vạch khuyết chữ V, nét còn 1,5; giữ tối đa khoảng 3,4.
 - **Cú hụt yếu hơn cú chính** (11/10, caret-up-to-line): làm hụt trước rồi mới được thì cú hụt phải chậm hơn cú chính.
 - **Cùng nghiêng qua lại** (11/10, caret-up và caret-up-from-line): hai icon cùng họ mà cùng nghiêng cùng lúc thì ở 16 px như một; một bên phải đổi sang động tác dọc.
+- **Vòng lắc lấn át dấu bên trong** (11/15, circle-arrows-opposite-direction): vòng nghiêng quá khoảng 3 độ (tự do 7) thì ở 16 px chỉ thấy vòng lắc, mất động tác của mũi tên bên trong.
+- **Miệng vòng hở của các icon vòng** (11/15): circle-login, -logout miệng trái `he` 33,05; circle-coin-in, -out miệng 45 độ `he` 39,87.
 
 ## Ý đã dùng
 | Icon | Động tác |

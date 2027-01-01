@@ -488,7 +488,7 @@ export function lottieOf(body: string, spec: KeyframeSpec, opts: { name: string;
         stroked: strokedShapes(n, inh.stroke).length > 0,
       });
       // Mẫu 60 fps đầy đủ: animated() tự ghép thành ít đoạn easing.
-      const samples = plan ? withRest(samplePlan(plan, spec.dur), spec, attr(n, "data-an") !== null) : [];
+      let samples = plan ? withRest(samplePlan(plan, spec.dur), spec, attr(n, "data-an") !== null) : [];
       const lag = plan?.lag ?? 0;
       // Trim Paths cho bộ phận vẽ nét (d của chính nó) hoặc preset draw (mọi nét bên trong).
       const trimOf = (stroked: boolean) => {
@@ -501,7 +501,10 @@ export function lottieOf(body: string, spec: KeyframeSpec, opts: { name: string;
         return { ty: "tm", s: animated(at, ds.map((d) => [clamp(-d)]), TOL.trim), o: st(0), m: 1, e: animated(at, ds.map((d) => [clamp(1 - d)]), TOL.trim) };
       };
       // Chi tiết chỉ hiện lúc động (data-an, hình tĩnh để opacity 0): độ mờ do layer quyết định.
-      const shown = plan?.op && attr(n, "data-an") !== null ? { ...n, attrs: n.attrs.filter(([a]) => a !== "opacity") } : n;
+      // Độ mờ vượt 100% so với lúc nghỉ (chấm mờ sáng rực lên): Lottie chặn độ mờ layer ở 100, nên đưa cả độ mờ gốc vào layer.
+      const rest = parseFloat(attr(n, "opacity") ?? "1"), over = !!plan?.op && attr(n, "data-an") === null && rest < 1 && samples.some((s) => (s.op ?? 1) > 1.001);
+      if (over) samples = samples.map((s) => ({ ...s, op: (s.op ?? 1) * rest }));
+      const shown = plan?.op && (over || attr(n, "data-an") !== null) ? { ...n, attrs: n.attrs.filter(([a]) => a !== "opacity") } : n;
       const g = group(shown, color, inh, plan ? trimOf : null);
       if (!g) return;
       // Chuyển động gốc: phần tử có cùng chuyển động gốc (cùng tâm, cùng độ trễ) dùng chung một null layer; đứng yên thì gắn thẳng vào layer phóng.

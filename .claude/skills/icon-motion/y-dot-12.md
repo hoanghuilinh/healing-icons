@@ -55,3 +55,5 @@ Gần hết đợt là mũi tên với một vật. Nguy cơ lớn nhất: 100 i
 | 6 | viết xong hai bản, CHỜ SOÁT ĐỘC LẬP. Hàm: `hopMieng`, `veHopMieng`, `nhe` ở `download-2.mjs`; `cuaHe`, `veCuaHe` ở `enter-door.mjs`; `veNha`, `veCuaNha` ở `enter-home.mjs` | download-2 40/54 KB, bụng hơi gãy khúc khi phóng to |
 | 9 | xong hai bản, đã soát độc lập và sửa. Hàm: `gocRoi`, `veGocRoi`, `chamDeo`, `veCham`, `veoNet`, `doi` ở `focus.mjs`; `nan` ở `focus-center.mjs`; `ngoam` ở `folder-import.mjs`; `bayVao` ở `folder-import-2.mjs`; `hinhTheo`, `vatTheo`, `veVat`, `veTheo`, `om` ở `follow-obj-down.mjs` (di=true cho move-obj) | folder-import-2 phóng to còn bậc nhỏ ở góc khuyết một, hai khung; follow-obj-down 32/41 KB, tấm cong là các đường liền thay nhau từng khung (gọi `veTheo(H, { cong: [DUR, mốc] })`) |
 | 7 | viết xong hai bản, CHỜ SOÁT ĐỘC LẬP. exit-door đổi ý: tên tông cửa. Hàm cho nhóm 11, 12: `bat`, `veBat`, `veGoc4`, `veTamBat`, `tuMoc`, `xoay` ở `expand.mjs` | exit-door trong khung tên chỉ ra 1,15; expand-2, expand-3 34 đến 39 KB |
+| 8 | đang viết, bản nháp có thể chưa kiểm | |
+| 10 | đang viết, bản nháp có thể chưa kiểm | |

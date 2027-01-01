@@ -31,11 +31,37 @@ Siết bản tự do còn tối đa 4 đơn vị (Linh chốt 31/12/2026): đã 
 
 ## Đợt 11
 
+Phạm vi (phiên A chuyển lời Linh, 01/01/2027): làm trọn đủ 20 nhóm đợt 11 rồi dừng, không sang đợt 14, không viết ý trước. Xong thì ghi tiến độ, bài học, icon yếu, push, nhắn A một tin.
+
 | Nhóm | Icon | Trạng thái | Ghi chú |
 |---|---|---|---|
 | 11/1 | arrows-left-right-trail, arrows-opposite-direction-x, arrows-opposite-direction-y, arrows-reduce-diagonal, arrows-reduce-diagonal-2 | xong | soát độc lập 2 lần; chưa xem chạy thật, Lottie, Safari, Firefox |
-| 11/2 | arrows-reduce-x, arrows-reduce-y, arrows-rotate-center, arrows-spin, arrows-through-line-x | đang làm | |
+| 11/2 | arrows-reduce-x, arrows-reduce-y, arrows-rotate-center, arrows-spin, arrows-through-line-x | xong | soát độc lập 2 lần; rotate-center nét đổi dày nhẹ (không thấy ở 24 px); chưa xem chạy thật, Lottie, Safari, Firefox |
+| 11/3 | arrows-through-line-y, arrows-to-center, arrows-to-line-x, arrows-to-line-y, arrows-transaction | xong | soát độc lập 2 lần; to-center ở 16 px lúc bóp gần thành chấm khoảng 100 ms; to-line-y tự do cú dập 2,57 mỗi khung; transaction trong khung nhẹ nhất nhóm; chưa xem chạy thật, Lottie, Safari, Firefox |
 | 11/6 | branch-out, caret-all-directions, caret-down, caret-down-from-line, caret-down-to-line | xong | soát độc lập 2 lần; chưa xem chạy thật, Lottie, Safari, Firefox |
-| 11/7 | caret-expand-x, caret-expand-y, caret-left, caret-left-from-line, caret-left-to-line | đang làm | |
+| 11/7 | caret-expand-x, caret-expand-y, caret-left, caret-left-from-line, caret-left-to-line | xong | soát độc lập 2 lần; caret-expand-y ở 16 px Outline Duo lúc đạp gần thành một khối; chưa xem chạy thật, Lottie, Safari, Firefox |
+| 11/8 | caret-maximize, caret-maximize-diagonal, caret-maximize-diagonal-2, caret-minimize, caret-minimize-diagonal | xong | soát độc lập 2 lần; hai icon diagonal ở 16 px Outline Duo khe mờ xám lúc áp; chưa xem chạy thật, Lottie, Safari, Firefox |
 | 11/11 | check-box-arrow, chevron-all-directions, chevron-down, chevron-expand-x, chevron-expand-y | xong | soát độc lập 2 lần; chưa xem chạy thật, Lottie, Safari, Firefox |
-| 11/12 | chevron-left, chevron-left-to-line, chevron-maximize-diagonal, chevron-maximize-diagonal-2, chevron-minimize-diagonal | đang làm | |
+| 11/12 | chevron-left, chevron-left-to-line, chevron-maximize-diagonal, chevron-maximize-diagonal-2, chevron-minimize-diagonal | xong | soát độc lập 2 lần; chevron-left tự do chỉnh nhịp sau lần soát cuối, đã đo và xem lại; chưa xem chạy thật, Lottie, Safari, Firefox |
+| 11/13 | chevron-minimize-diagonal-2, chevron-reduce-x, chevron-reduce-y, chevron-right, chevron-right-to-line | xong | soát độc lập 2 lần; chevron-right-to-line Outline Duo 16 px giống chữ K 0,24 đến 0,38 giây; chevron-right 16 px gần ngoặc nhọn khoảng 0,1 giây; chưa xem chạy thật, Lottie, Safari, Firefox |
+| 11/9 | caret-minimize-diagonal-2, caret-reduce-x, caret-reduce-y, caret-right, caret-right-from-line | xong | soát độc lập 2 lần; góc nét phóng từ khoảng 200 px hơi đậm (xem nhật ký); chưa xem chạy thật, Lottie, Safari, Firefox |
+| 11/4 | arrows-up-right-down-left, ascending-sorting, ascending-sorting-2, aspect-ratio-horizontal, aspect-ratio-horizontal-2 | xong | soát độc lập 2 lần; arrows-up-right-down-left tự do giảm vặn còn 13 độ theo người soát, bản cuối tôi tự kiểm; ascending-sorting-2 mất ngạnh khoảng 60 ms mỗi lần qua góc; aspect-ratio-horizontal-2 thoáng giống số 2 |
+| 11/14 | chevron-square-all-directions, chevron-up, chevron-up-right-down-left, circle-arrow-down, circle-arrow-in | xong | soát độc lập 2 lần; chevron-square ở 16 px nhịp sập nhẹ; vòng hơi xám ở màn 1x cỡ 16, 20 px do trình duyệt; chưa xem chạy thật, Lottie, Safari, Firefox |
+| 11/10 | caret-right-to-line, caret-up, caret-up-from-line, caret-up-right-down-left, caret-up-to-line | xong | soát độc lập 2 lần; caret-up-right-down-left quay xong 71%; caret-right-to-line tự do đỉnh dây còn 1,71; góc nét hơi gờ lúc bẹp như cả họ; chưa xem chạy thật, Lottie, Safari, Firefox |
+| 11/15 | circle-arrow-left, circle-arrow-out, circle-arrow-right, circle-arrow-up, circle-arrows-opposite-direction | xong | soát độc lập 2 lần; opposite-direction đuôi tên lồi khỏi vòng 0,2 tôi sửa sau lần soát cuối, tự kiểm đạt; Outline Duo ở 16 px pít tông đọc yếu nhất; circle-arrow-out tự do Outline Duo lộ nền nhạt ở miệng; chưa xem chạy thật, Lottie, Safari, Firefox |
+| 11/5 | aspect-ratio-square, aspect-ratio-square-2, aspect-ratio-vertical, aspect-ratio-vertical-2, branch-merge | xong | soát độc lập 2 lần; square-2 thoáng giống < > khoảng hai khung; hai icon dọc nằm ngang lúc lấy đà; branch-merge đậm lên 1 ms cuối lượt; chưa xem chạy thật, Lottie, Safari, Firefox |
+| 11/16 | circle-caret-down, circle-caret-left, circle-caret-right, circle-caret-up, circle-chevron-down | xong | soát độc lập 2 lần; circle-chevron-down lúc choãi thoáng thành vạch ở 16 px khoảng 35 ms; circle-caret-left tự do khe 0,82; chưa xem chạy thật, Lottie, Safari, Firefox |
+| 11/18 | circle-coin-in, circle-coin-out, circle-conversion, circle-dollar-down, circle-dollar-in | xong | soát độc lập 2 lần; circle-dollar-in dải đen Fill mỏng nhất 0,26, nhịp bơm giữa bản tự do yếu nhất, 54 / 58 KB; circle-conversion Outline Duo còn mẩu nhạt rất mờ ở mép giữa, rõ hơn ở bản tự do; chưa xem chạy thật, Lottie, Safari, Firefox |
+| 11/17 | circle-chevron-expand, circle-chevron-expand-2, circle-chevron-left, circle-chevron-right, circle-chevron-up | xong | soát độc lập 2 lần; circle-chevron-expand lúc co thành lục giác hở khoảng 100 ms; expand-2 ở 16 px hơi dày lúc co; dữ liệu 26 đến 44 KB; chưa xem chạy thật, Lottie, Safari, Firefox |
+| 11/20 | circle-half-arrow-up, circle-half-dashed-arrow-right, circle-login, circle-logout, circle-open-arrow-down | xong | soát độc lập 2 lần; circle-login ở 16 px đọc ra vào rồi vặn, ý khoá yếu; half-dashed ở 16 px Fill Duo vòng xoay mờ, sửa nhịp nhỏ cuối cùng bản trong khung chưa soát độc lập; chưa xem chạy thật, Lottie, Safari, Firefox |
+| 11/19 | circle-dollar-out, circle-dollar-up, circle-half-arrow-down, circle-half-arrow-left, circle-half-arrow-right | xong | soát độc lập 2 lần; circle-dollar-up nâng vòng lên 16 đốt sau lần soát cuối, tự kiểm đạt, 76 / 86 KB; chưa xem chạy thật, Lottie, Safari, Firefox |
+
+## Kết đợt 11 (01/01/2027): đủ 20 nhóm, 100 icon, mỗi icon hai bản. Dừng, không sang đợt 14.
+
+Mọi nhóm đã soát độc lập. Nên xem lại trước nếu cần nâng:
+- **Nặng:** circle-dollar-up 76 / 86 KB; arrows-expand-y, circle-dollar-in, circle-dollar-out tới khoảng 59 KB.
+- **Cỡ 16 px yếu:** circle-half-dashed-arrow-right (Fill Duo vòng xoay mờ), circle-login (ý khoá), caret-expand-y và hai icon maximize-diagonal (Outline Duo gần dính), chevron-right-to-line (thoáng giống chữ K), check-box-arrow.
+- **Nghĩa yếu:** circle-dollar-out trong khung (tên chỉ về tới chỗ nghỉ), minimize-diagonal-2, arrows-reduce-x.
+- **Nhìn kỹ mới thấy:** circle-dollar-up tự do dấu đô la gợn lúc phồng nhất từ 96 px; circle-conversion tự do Outline Duo còn mẩu nhạt ở mép giữa; circle-arrow-out tự do Outline Duo lộ nền ở miệng; circle-dollar-in Fill dải đen mỏng nhất 0,26.
+- **Sửa nhỏ cuối cùng chỉ tự kiểm, chưa ai soát lại:** arrows-up-right-down-left tự do, chevron-left tự do, circle-arrows-opposite-direction, circle-half-dashed-arrow-right trong khung, circle-dollar-up.
+- **Chưa kiểm ở mọi nhóm:** Safari, Firefox, 120 Hz, rê chuột thật, Lottie, xem chạy thời gian thực.

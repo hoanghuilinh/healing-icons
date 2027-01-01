@@ -6,6 +6,8 @@ import { khung, tai } from "./file.mjs";
 //   spec: spec(dur, { ...NGHI(dur), ...A.di(dur, { mui, duoi, xoe, up, ty }) }, { tron: true })
 // `mui`, `duoi` là quãng đi dọc hướng chỉ (dương là đi tới) của đỉnh mũi và đuôi: hai số khác nhau thì thân dài ngắn thật, nét luôn dày 2, mũi luôn dính thân.
 // Hai dãy cùng mốc giờ và cùng đường cong thì ghi thẳng, khác mốc thì lấy mẫu: nên viết cùng mốc cho file gọn.
+// `xoe` phải trùng mốc với `mui` ở đoạn lao nhanh: máy chạy lấy mẫu tại đúng mốc của từng bộ phận, lệch mốc là thân lòi khỏi khớp ngạnh.
+// Hàm tự cho thân và ngạnh chung một lưới mốc (qua kênh op) để khỏi lệch, nhưng vẫn nên viết trùng cho file gọn.
 // Hình gốc hiện lúc nghỉ (bộ phận `yen`), nét động chỉ hiện lúc chạy. Bốn style dùng chung nét động vì bản tô trùng nét dày 2.
 const so = (n) => +n.toFixed(4), P = ([x, y]) => `${so(x)} ${so(y)}`;
 const tach = (moc) => `0L 0, ${moc}`.split(",").map((x) => { const [, t, v] = /^\s*([\d.]+[OGFPSL]?)\s+(\S+)/.exec(x); return [t, +v]; });
@@ -19,13 +21,13 @@ export const vach = (k, dau, duoi, them = 3) => {
     u, doc,
     net: (c) => net(`${k}t`, `M${P(dau)}L${P(duoi.map((v, i) => v - u[i] * them))}`, c, AN),
     /** Các bộ phận: mui, duoi (dãy mốc), up, và kênh khác như ty, r cho cả mũi tên. */
-    di: (dur, { mui, duoi: sau = mui, up, ...khac }) => {
+    di: (dur, { mui, duoi: sau = mui, up, luoi = [], ...khac }) => {
       const a = tach(mui), b = tach(sau), d = (f, r) => (them + f - r) / D / 1.01;
       const cung = a.length === b.length && a.every(([t], i) => t === b[i][0]);
       const A = track("t", mui, dur), B = track("t", sau, dur);
       const rut = cung ? a.map(([t, v], i) => `${t} ${so(d(b[i][1], v))}`).join(", ") : khung(dur, "", "", (t) => ({ d: d(tai(B, t), tai(A, t)) })).d;
       if (track("d", rut, dur).some((m) => m[1] < -1e-3 || m[1] > 0.99)) throw Error(`nét ${k}: thân dài quá (tăng them) hoặc đuôi vượt mũi`);
-      return { [`${k}t`]: { o: "12 12", ...(up ? { up } : {}), ...doc(mui), ...khac, d: rut, ...CHAY(dur) } };
+      return { [`${k}t`]: { o: "12 12", ...(up ? { up } : {}), ...doc(mui), ...khac, d: rut, ...CHAY(dur, [mui, sau, ...luoi]) } };
     },
   };
 };
@@ -37,13 +39,16 @@ export const ten = (k, mui, duoi, [n1, n2], { them = 3, xoe = false } = {}) => {
     ...T,
     net: (c) => T.net(c) + dau.map(([m, n]) => net(k + m, n ? `M${P(n)}L${P(mui)}` : `M${P(n1)}L${P(mui)}L${P(n2)}`, c, AN)).join(""),
     di: (dur, { xoe: goc = "1L 0", ...v }) => {
-      const { duoi: _, up, mui: m, ...khac } = v, chung = { ...(up ? { up } : {}), ...T.doc(m), ...khac, ...CHAY(dur) };
-      return { ...T.di(dur, v), ...Object.fromEntries(dau.map(([ten2], i) => [k + ten2, { o: P(mui), ...chung, ...(xoe ? { r: tuyen(goc, i ? -phia : phia) } : {}) }])) };
+      const { duoi: sau = v.mui, up, mui: m, ...khac } = v, luoi = xoe ? [goc] : [], chung = { ...(up ? { up } : {}), ...T.doc(m), ...khac, ...CHAY(dur, [m, sau, ...luoi]) };
+      return { ...T.di(dur, { ...v, luoi }), ...Object.fromEntries(dau.map(([ten2], i) => [k + ten2, { o: P(mui), ...chung, ...(xoe ? { r: tuyen(goc, i ? -phia : phia) } : {}) }])) };
     },
   };
 };
-/** Nét động hiện suốt lượt, tắt ở hai đầu. */
-export const CHAY = (dur) => ({ op: `0L 0, 1L 1, ${dur - 2}L 1, ${dur - 1}L 0` });
+/** Nét động hiện suốt lượt, tắt ở hai đầu. luoi: các dãy mốc mà mọi mảnh của một mũi tên phải cùng lấy mẫu. */
+export const CHAY = (dur, luoi = []) => {
+  const T = [...new Set(luoi.flatMap((m) => tach(m).map(([t]) => parseFloat(t))))].filter((t) => t > 2 && t < dur - 3).sort((a, b) => a - b);
+  return { op: ["0L 0", "1L 1", ...T.map((t) => `${t}L 1`), `${dur - 2}L 1`, `${dur - 1}L 0`].join(", ") };
+};
 /** Hình gốc: chỉ hiện lúc nghỉ. */
 export const NGHI = (dur) => ({ yen: { o: "12 12", op: `0L 1, 1L 0, ${dur - 2}L 0, ${dur - 1}L 1` } });
 /** Bốn style từ các mảnh. Outline và Fill: mảnh `phu` lên màu 2; Fill Duo: mảnh `phu` mờ .4 và nằm dưới. nen: khối mờ sau Outline Duo. */

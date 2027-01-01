@@ -18,10 +18,10 @@ export const oHat = (dur, T, HAT, { ten, hat: di, nen }) => {
     ve: { outline: cac(1) + veTen(T, 2), "outline-duo": mo(0.3, F ? lopDang(F, nen.ve, "mang", 2) : mang("o", nen, 2)) + cac(1) + veTen(T, 1), fill: cac(1) + veTen(T, 2), "fill-duo": mo(0.4, cac(2)) + veTen(T, 1) },
   };
 };
-/** Đường mềm đi qua mọi điểm P, tiếp tuyến liền, nối tiếp từ P[0]; goc: thứ tự các điểm là góc bo (đường lượn qua trước góc, bo tới 2,67 mỗi cạnh). */
-export const mem = (P, goc) => {
+/** Đường mềm đi qua mọi điểm P, tiếp tuyến liền, nối tiếp từ P[0]; goc: thứ tự các điểm là góc bo (đường lượn qua trước góc, bo tới `bo` mỗi cạnh). */
+export const mem = (P, goc, bo = 2.6667) => {
   const G = new Set(goc), n = P.length, x1 = (v) => `${+v.toFixed(1) + 0}`.replace(/^(-?)0\./, "$1."), xa = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]), huong = (a, b) => { const l = xa(a, b) || 1; return [(b[0] - a[0]) / l, (b[1] - a[1]) / l]; };
-  const Q = P.flatMap((p, i) => { if (!G.has(i)) return [{ p, h: huong(P[Math.max(0, i - 1)], P[Math.min(n - 1, i + 1)]) }]; return [P[i - 1], P[i + 1]].map((q, j) => { const l = Math.min(2.6667, 0.6 * xa(p, q)), u = huong(p, q); return { p: [p[0] + u[0] * l, p[1] + u[1] * l], h: j ? u : [-u[0], -u[1]], ra: j ? 0 : 1, l }; }); });
+  const Q = P.flatMap((p, i) => { if (!G.has(i)) return [{ p, h: huong(P[Math.max(0, i - 1)], P[Math.min(n - 1, i + 1)]) }]; return [P[i - 1], P[i + 1]].map((q, j) => { const l = Math.min(bo, 0.6 * xa(p, q)), u = huong(p, q); return { p: [p[0] + u[0] * l, p[1] + u[1] * l], h: j ? u : [-u[0], -u[1]], ra: j ? 0 : 1, l }; }); });
   let [x, y] = P[0].map((v) => +v.toFixed(2)), d = "", cu = null;
   for (let i = 0; i < Q.length - 1; i++) {
     const a = Q[i], b = Q[i + 1], l = xa(a.p, b.p) / 3, [e, f] = a.ra ? [a.l * 0.55, b.l * 0.55] : [l, l];

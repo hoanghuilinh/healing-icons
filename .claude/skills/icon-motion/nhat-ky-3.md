@@ -116,6 +116,9 @@
 - **Hai dấu góc trong vòng** (11/16, `gocTron`): expand `h` 225 và 45, expand-2 `h` 315 và 135, `L: 4`, `tien` tối đa 2.
 - **Dấu góc trong vòng nghiêng** (11/17, circle-chevron-left): nghiêng từ 10 độ trông như kim đồng hồ; giữ tối đa 6, tự do 8.
 - **Nhiều nhịp thì nhịp cuối mạnh nhất** (11/17, circle-chevron-up, -right tự do): nhịp cuối bằng nhịp trước, hoặc cú lùi nhanh bằng cú húc, thì không thấy cao trào.
+- **Nét đứt xoay** (11/20, circle-half-dashed-arrow-right): mỗi nấc bằng đúng bước lặp thì trùng hình cũ, vòng trông đứng yên; chỗ dừng phải lệch khỏi bước lặp.
+- **Nối nhiều khúc nét** (11/20, `DEU`): gối 0,5 còn vệt nhạt ở khớp; gối 3 thì hết.
+- **Hình gốc nằm sát mép khung** (11/20, circle-login): bung nhanh ngay mili giây đầu dễ lấn mép; cho nhích vào trong từ mốc 1 ms.
 
 ## Ý đã dùng
 | Icon | Động tác |

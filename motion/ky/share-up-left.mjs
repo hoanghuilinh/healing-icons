@@ -76,14 +76,14 @@ export const BP = { ten: "tl,ct,cp", hop: ["ny", ...Array.from({ length: 40 }, (
 // ===== share-up-left =====
 export const H = hinhShare(-1);
 // Hai mép đi chung một dãy mốc (và các kênh khác là dãy đó nhân hệ số khi được): đi, về qua cùng những nấc ấy nên dữ liệu nhẹ.
-const DUR = 1000, MEP = "50L 0, 150S 2.2, 166.667L 2.2, 250S -1.6, 416.667L -1.6, 500S 2.2, 516.667L 2.2, 566.667O 0";
+const DUR = 1000, MEP = "50L 0, 150S 2.2, 166.667L 2.2, 250S -1.6, 416.667L -1.6, 500S 2.2, 516.667L 2.2, 566.667O 1, 733.333L 1, 883.333S 0";
 const B = hopMem(DUR, H, {
   ten: {
     mui: "133.333S -5.6, 200L -5.6, 300O -1, 400L -1, 466.667S -6, 533.333L -6, 633.333O 3.3, 733.333L 3.3, 883.333S -.3, 966.667S 0",
     duoi: "133.333S -4, 200L -4, 300O -1.4, 400L -1.4, 466.667S -4.4, 533.333L -4.4, 650O 3.5, 733.333L 3.5, 883.333S -.3, 966.667S 0",
     nghieng: "200L 0, 283.333S -7, 316.667L -7, 383.333S 7, 400L 7, 466.667S 0", cup: "133.333S 8, 183.333L 8, 266.667S 0, 400L 0, 466.667S 10, 533.333L 10, 616.667O 0",
   }, tam: 11,
-  mem: { ma: MEP, mb: MEP, xoe: "533.333L 0, 600O 1.1, 733.333L 1.1, 883.333S 0", gan: nhan(MEP, 0.5) },
+  mem: { ma: MEP, mb: MEP, xoe: "533.333L 0, 600O .8, 733.333L .8, 883.333S 0", gan: nhan(MEP, 0.5) },
 });
 export default {
   y: "Chuột thò đầu khỏi hang: mũi tên rụt sâu vào hộp, miệng hang khép nhỏ lại, ló đầu ra ngó sang hai bên, giật mình rụt vào lần nữa rồi lao vút ra góc, hai mép hang bị hất bật ra",

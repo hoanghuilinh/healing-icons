@@ -8,7 +8,7 @@ import { doc as docMoc } from "../ky-td/_td.mjs";
 //   TÊN    tenKeo(DUR, H.ten, { mui, duoi, lech, cup, nghieng }) của arrow-diagonal-in.mjs.
 //   VẬT    vatTheo(DUR, H, moc): doc (đi dọc hướng mũi, dương là theo mũi), ngang (dạt sang bên phải của hướng mũi), r (xoay quanh tâm vật, độ), sx, sy (chỉ dùng cho ô vuông, nhẹ thôi vì nét co theo),
 //          cong (chỉ tấm): hai đầu tấm vểnh ngược chiều mũi chừng ấy đơn vị, giữa tấm đứng yên; âm là oằn theo chiều mũi. Dùng từ -3 tới 5. Nên cho về 0 sớm (khoảng 78% lượt) để tấm liền lại thành hình nghỉ.
-//          Tấm cong là một bộ hình vẽ sẵn, mỗi hình một độ cong, thay nhau từng khung hình: mỗi hình là một đường liền bằng cung tròn nên bề dày luôn đúng, không có chỗ nối.
+//          Tấm cong là một bộ hình vẽ sẵn, mỗi hình một độ cong, thay nhau từng khung hình (`nacHinh`, đổi ở chỗ không trùng khung hình nào của màn 60, 120, 144 Hz): mỗi hình là một đường liền bằng cung tròn nên bề dày luôn đúng, không có chỗ nối.
 //          (Bản cũ ghép 8 khúc bị gợn như chuỗi hạt: mép các khúc chồng nhau làm điểm ảnh ở mép đậm gấp đôi, tấm càng thẳng càng rõ.)
 //   VẼ     ve: veTheo(H, { cong: [DUR, mốc cong] }), đúng mốc đã đưa cho vatTheo; không cong thì bỏ. Nhớ { tron: true }. om(DUR, tên, vật) của follow-obj-down trả sẵn cả { spec, ve }.
 //   Khe lúc nghỉ từ mũi tới vật (mép tới mép): follow thẳng 2. Muốn đọc ra chạm thì lúc chạm khe 0,2 đến 0,5: follow thẳng là mui đi trước doc 1,5 đến 1,8.
@@ -21,22 +21,39 @@ export const hinhTheo = ([a, b], di = false) => {
   const Q = (u, v) => [so(12 + a * u), so(12 + b * v)], [c, t] = di ? [8.3333, -4.6667] : [-1.6667, 4.6667];
   return { h: [a * Math.SQRT1_2, b * Math.SQRT1_2], ten: { chop: Q(c, c), canh: [Q(c - 6.0133, c), Q(c, c - 6.0133)], duoi: Q(c - 6.6667, c - 6.6667) }, vat: { tam: Q(t, t), dai: 7.3333, day: 7.3333, bo: 1.3333 } };
 };
-/** Các độ cong tấm đi qua: [[tên, độ cong, [[lúc hiện, lúc ẩn]...]]...], mỗi khung hình một độ cong làm tròn 0,1 (cong nhiều thì 0,2); độ cong 0 là hình nghỉ "vyen". */
-const nac = (dur, cong) => {
-  const f = docMoc("tx", cong, dur), n = Math.round(dur * 0.06), g = dur / n, M = new Map();
+/** Hình vẽ sẵn thay nhau từng khung hình. chon(ms) trả về [tên, dữ liệu]; tranh: các mốc của bộ phận mang nó (`up`). Trả về [[tên, dữ liệu, op]...], mọi hình ghép lại không khung nào trống.
+ *  Bộ đọc mốc bỏ mốc cách mốc trước dưới 0,5 ms nên không đổi tức thì được: mỗi lần đổi vẫn mất DOI ms (hình mới hiện đủ rồi hình cũ mới tắt).
+ *  Vì vậy quãng đổi được đặt ở chỗ cách mọi khung hình của màn 60, 120 và 144 Hz hơn 1 ms: khung nào cũng chỉ thấy đúng một hình. */
+const DOI = 1.6, GAN = 0.56;
+export const nacHinh = (dur, chon, tranh = []) => {
+  const F = 1000 / 60, g = dur / Math.round(dur * 0.06), M = new Map();
+  const xa = (t) => Math.min(...[60, 120, 144].map((h) => { const q = 1000 / h, d = t - Math.floor(t / q) * q; return Math.min(d, q - d - DOI); }));
+  const sat = (t) => [0, 0.6, 1, DOI].some((k) => { const d = t + k, e = d - Math.floor(d / g + 1e-6) * g; return e < GAN || tranh.some((m) => d - m > 1e-6 && d - m < GAN); });
+  const cho = (i) => { let tot = null, x = 0; for (let t = (i - 1) * F; t < i * F; t += 0.05) if (!sat(t) && xa(t) > x) { x = xa(t); tot = t; } if (x < 1) throw Error(`không có chỗ đổi hình ở ${i * F} ms`); return +tot.toFixed(2); };
   let cu = null;
-  for (let i = 0; i <= n; i++) {
-    const v = i < n ? f(i * g) : 0, c = Math.abs(v) < 1 ? Math.round(v * 10) / 10 : Math.round(v * 5) / 5, k = c ? `k${c < 0 ? "m" : ""}${Math.round(Math.abs(c) * 10)}` : "vyen";
-    // Mốc đổi đặt giữa hai khung hình: sát khung hình dưới 0,5 ms thì máy chạy bỏ mất mốc và hai hình cùng mờ.
-    if (k !== cu) { const t = i ? +((i - 1) * g + 4).toFixed(1) : 0; if (cu) M.get(cu).luc.at(-1)[1] = t; if (!M.has(k)) M.set(k, { c, luc: [] }); M.get(k).luc.push([t, dur]); cu = k; }
+  for (let i = 0; i * F < dur; i++) {
+    const [k, v] = chon(i * F);
+    if (k === cu) continue;
+    const t = i ? cho(i) : 0;
+    if (cu) M.get(cu).luc.at(-1)[1] = t;
+    if (!M.has(k)) M.set(k, { v, luc: [] });
+    M.get(k).luc.push([t, dur]); cu = k;
   }
-  return [...M].map(([k, { c, luc }]) => [k, c, luc]);
+  // 0,6 ms mờ dần; `track` tự để phần sắp ẩn ở lại thêm 1 ms.
+  const s = (t) => `${t.toFixed(2)}L 0, ${(t + 0.6).toFixed(2)}L 1`, e = (t) => `${t.toFixed(2)}L 1, ${(t + 0.6).toFixed(2)}L 0`;
+  return [...M].map(([k, { v, luc }]) => [k, v, (luc[0][0] ? "0L 0, " : "") + luc.map(([x, y]) => `${x ? s(x) : "0L 1"}${y < dur ? `, ${e(y)}` : ""}`).join(", ")]);
 };
+/** Các độ cong tấm đi qua: [[tên, độ cong, op]...], mỗi khung hình một độ cong làm tròn 0,1 (cong nhiều thì 0,2); độ cong 0 là hình nghỉ "vyen". */
+const nac = (dur, cong, tranh) => {
+  const f = docMoc("tx", cong, dur);
+  return nacHinh(dur, (t) => { const v = f(t), c = Math.abs(v) < 1 ? Math.round(v * 10) / 10 : Math.round(v * 5) / 5; return [c ? `k${c < 0 ? "m" : ""}${Math.round(Math.abs(c) * 10)}` : "vyen", c]; }, tranh);
+};
+const lucMoc = (...m) => m.filter(Boolean).flatMap((s) => s.split(",").map((x) => parseFloat(x)));
 export const vatTheo = (dur, H, { doc, ngang, cong, ...them }) => {
   const [a, b] = H.h, V = H.vat, o = V.tam.join(" "), gon = (k, m, v) => (m && Math.abs(v) > 1e-6 ? { [k]: doi(m, (x) => x * v) } : {});
   const vat = { o, ...gon("tx", doc, a), ...gon("ty", doc, b), ...gon("tx2", ngang, -b), ...gon("ty2", ngang, a), ...them };
   if (!cong) return { vat };
-  return { vat, ...Object.fromEntries(nac(dur, cong).map(([k, , luc]) => [k, { o, up: "vat", op: (luc[0][0] ? "0L 0, " : "") + luc.map(([x, y]) => `${x ? `${x}L 0, ${x + 1}L 1` : "0L 1"}${y < dur ? `, ${y}L 1, ${y + 1}L 0` : ""}`).join(", ") }])) };
+  return { vat, ...Object.fromEntries(nac(dur, cong, lucMoc(doc, ngang, ...Object.values(them))).map(([k, , op]) => [k, { o, up: "vat", op }])) };
 };
 /** Vật ở một kiểu vẽ. ve(tên, d, them) là hàm vẽ; no: nở ra mỗi phía (bản tô 1). */
 export const veVat = (H, ve, { cong, no = 0 } = {}) => {

@@ -231,3 +231,5 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Cán mũi đổi theo nấc mà đầu mũi chạy liên tục: cán vẽ ngắn 0,9 để giấu đầu trong mũi, nếu không ở 120, 144 Hz đầu cán lòi thành cục ở chóp.
 - Hai vạch tách ra rồi chụm lại một đầu thì đọc thành chữ cái (V, Λ): đã tách là phải rời nhau tới hết lượt.
 - Mũi trong hộp hở góc mà ngửa đúng 45 độ thì hai cánh khép với cạnh hộp thành ô vuông kín: dừng ở khoảng 14 độ.
+- Thân mũi đổi theo nấc thì ngạnh phải vẽ liền trong nấc thân; ngạnh chạy liên tục thì ở 75 đến 144 Hz cuối thân lòi khỏi chóp tới 2 đơn vị, dam.ts không bắt được vì hai bộ phận vốn chạm nhau.
+- Đo cả khe XA: mũi về phải sớm hơn hoặc cùng lúc hộp phồng lại, không thì rời nhau 5 đến 6 đơn vị.

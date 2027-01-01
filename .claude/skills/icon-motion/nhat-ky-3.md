@@ -251,3 +251,8 @@
 | `chevron-reduce-y` | hàm há lệch rồi cắn, nghiến ngược chiều |
 | `chevron-right` | kẹp tóc bị bóp hai nấc, bung, vọt phải |
 | `chevron-right-to-line` | húc cọc, cọc ngả quanh chân rồi bật hất trả |
+| `caret-minimize-diagonal-2` | bướm vỗ cánh quanh tâm rồi bay chéo lên |
+| `caret-reduce-x` | kẹp quả hạch: quay quanh chốt dưới, gồng, vỡ thì sập |
+| `caret-reduce-y` | đồng hồ cát nghiêng trên góc đáy, đổ về, khối trên đè bẹp khối dưới |
+| `caret-right` | nút phát bị ấn nhỏ đều rồi bật chạy tới |
+| `caret-right-from-line` | vạch là ngón tay búng lưng tam giác, nhẹ rồi mạnh |

@@ -40,10 +40,10 @@ export const phongBia = (dur, { dau, duoi, than, v = 3 }) => {
 const vien = net("yen", LUNG + "12.1253") + net("yen", MAT) + net("vl", chia(VL), 1, AN) + net("vp", chia(VP), 1, AN) + net("vd", chia(VD), 1, AN);
 const DUR = 920;
 export default {
-  y: "Mũi tên lùi sâu vào góc bìa lấy đà, tấm bìa cứng khuỵu xuống ngả ra sau, rồi mũi tên phóng vụt ra, cả tấm bìa chồm theo dựng đứng trên góc đáy phải, đổ ập trở lại xuống đất và nằm yên",
+  y: "Mũi tên lùi thật sâu vào bìa như kéo dây cung, tấm bìa chúi về phía trước ôm lấy nó, rồi mũi tên phóng vụt ra kéo theo cái đuôi dài thành vệt, phản lực hất tấm bìa giật lùi ngả ngửa ra sau, đuôi thu về, bìa đổ lại chỗ cũ",
   spec: spec(DUR, phongBia(DUR, {
-    dau: `2L -.13, 190S -3, 235L -3, 350F -.13, ${DUR - 3}L -.13, ${DUR - 1}L 0`, duoi: "190S -1.4, 250L -1.4, 330F -1.7, 415O 1.7, 460L 1.7, 610G -.3, 730G 0",
-    than: lanBia(DUR, { r: "190S -4, 240L -4, 350S 0, 375L 0, 500O 8, 535L 8, 675F 0, 755O -1.2, 850G 0", sy: "190S .9, 240L .9, 350O 1, 670L 1, 720O .94, 830G 1", sx: "190S 1.03, 240L 1.03, 350O 1, 670L 1, 720O 1.02, 830G 1" }),
+    dau: `2L -.13, 190S -5, 235L -5, 305F -.13, ${DUR - 3}L -.13, ${DUR - 1}L 0`, duoi: "190S -3.2, 250L -3.2, 305F -2.7, 335L -2.7, 440O 1.2, 480L 1.2, 620G -.3, 740G 0",
+    than: lanBia(DUR, { r: "190S 4, 240L 4, 285S 1, 415O -9, 470L -9, 620F 0, 700O .8, 800G 0", tx: "190S .4, 240L .4, 285S 0, 415O -.2, 470L -.2, 620G 0", sy: "190S .94, 240L .94, 350O 1, 615L 1, 670O .95, 790G 1", sx: "190S .97, 240L .97, 285L .97, 415O .9, 470L .9, 620G 1" }),
   }), { tron: true }),
   ve: {
     outline: vien + ten(2),

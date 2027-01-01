@@ -125,6 +125,7 @@
 - **Ký hiệu quay mặt** (11/19, circle-dollar-out): bề ngang dưới khoảng 0,45 thì dấu $ gãy thành hai mẩu; dừng ở 0,45.
 - **`motion:ky` không bắt được bộ phận mất hẳn** (11/19): lồng `<g data-part>` trong nhau thì bên trong không hiện mà vẫn in "đạt"; `giat`, `nhoe` mới báo. Luôn chạy cả hai và nhìn Fill Duo.
 - **Đường cong nối nhau** (11/19, circle-half-arrow-down, -right tự do): `O` nối ngay sau `F` làm giật một khung ở chỗ nối; chậm đoạn sau lại.
+- **Vòng ghép từ đốt khi co giãn** (11/19, circle-dollar-up): 9 đốt thành đa giác ở 96 px, 16 đốt gần hết gợn; đừng bớt đốt để nhẹ dữ liệu.
 
 ## Ý đã dùng
 | Icon | Động tác |
@@ -324,3 +325,8 @@
 | `circle-conversion` | hai nửa vòng trượt ngược chiều, mũi tên phóng qua nhau |
 | `circle-dollar-down` | tên rơi từng nấc, đồng tiền bẹp dần xuống đáy |
 | `circle-dollar-in` | tên bơm từng nhịp, dấu đô la phồng dần rồi xì về |
+| `circle-dollar-out` | dấu đô la vặn nghiêng ép tên lùi, bật nở ra bắn tên đi, vòng giật lùi |
+| `circle-dollar-up` | tên leo từng bậc, cả đồng tiền nở quanh đáy |
+| `circle-half-arrow-down` | tên rơi vào bát, bát lăn tròng trành |
+| `circle-half-arrow-left` | giương cung chậm, ghì, buông phựt |
+| `circle-half-arrow-right` | găng chìa ra đón, tên chạm thì lùi và khép ngón |

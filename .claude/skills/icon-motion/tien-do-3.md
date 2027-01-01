@@ -54,4 +54,14 @@ Phạm vi (phiên A chuyển lời Linh, 01/01/2027): làm trọn đủ 20 nhóm
 | 11/18 | circle-coin-in, circle-coin-out, circle-conversion, circle-dollar-down, circle-dollar-in | xong | soát độc lập 2 lần; circle-dollar-in dải đen Fill mỏng nhất 0,26, nhịp bơm giữa bản tự do yếu nhất, 54 / 58 KB; circle-conversion Outline Duo còn mẩu nhạt rất mờ ở mép giữa, rõ hơn ở bản tự do; chưa xem chạy thật, Lottie, Safari, Firefox |
 | 11/17 | circle-chevron-expand, circle-chevron-expand-2, circle-chevron-left, circle-chevron-right, circle-chevron-up | xong | soát độc lập 2 lần; circle-chevron-expand lúc co thành lục giác hở khoảng 100 ms; expand-2 ở 16 px hơi dày lúc co; dữ liệu 26 đến 44 KB; chưa xem chạy thật, Lottie, Safari, Firefox |
 | 11/20 | circle-half-arrow-up, circle-half-dashed-arrow-right, circle-login, circle-logout, circle-open-arrow-down | xong | soát độc lập 2 lần; circle-login ở 16 px đọc ra vào rồi vặn, ý khoá yếu; half-dashed ở 16 px Fill Duo vòng xoay mờ, sửa nhịp nhỏ cuối cùng bản trong khung chưa soát độc lập; chưa xem chạy thật, Lottie, Safari, Firefox |
-| 11/19 | circle-dollar-out, circle-dollar-up, circle-half-arrow-down, circle-half-arrow-left, circle-half-arrow-right | đã sửa, đang soát lần hai | |
+| 11/19 | circle-dollar-out, circle-dollar-up, circle-half-arrow-down, circle-half-arrow-left, circle-half-arrow-right | xong | soát độc lập 2 lần; circle-dollar-up nâng vòng lên 16 đốt sau lần soát cuối, tự kiểm đạt, 76 / 86 KB; chưa xem chạy thật, Lottie, Safari, Firefox |
+
+## Kết đợt 11 (01/01/2027): đủ 20 nhóm, 100 icon, mỗi icon hai bản. Dừng, không sang đợt 14.
+
+Mọi nhóm đã soát độc lập. Nên xem lại trước nếu cần nâng:
+- **Nặng:** circle-dollar-up 76 / 86 KB; arrows-expand-y, circle-dollar-in, circle-dollar-out tới khoảng 59 KB.
+- **Cỡ 16 px yếu:** circle-half-dashed-arrow-right (Fill Duo vòng xoay mờ), circle-login (ý khoá), caret-expand-y và hai icon maximize-diagonal (Outline Duo gần dính), chevron-right-to-line (thoáng giống chữ K), check-box-arrow.
+- **Nghĩa yếu:** circle-dollar-out trong khung (tên chỉ về tới chỗ nghỉ), minimize-diagonal-2, arrows-reduce-x.
+- **Nhìn kỹ mới thấy:** circle-dollar-up tự do dấu đô la gợn lúc phồng nhất từ 96 px; circle-conversion tự do Outline Duo còn mẩu nhạt ở mép giữa; circle-arrow-out tự do Outline Duo lộ nền ở miệng; circle-dollar-in Fill dải đen mỏng nhất 0,26.
+- **Sửa nhỏ cuối cùng chỉ tự kiểm, chưa ai soát lại:** arrows-up-right-down-left tự do, chevron-left tự do, circle-arrows-opposite-direction, circle-half-dashed-arrow-right trong khung, circle-dollar-up.
+- **Chưa kiểm ở mọi nhóm:** Safari, Firefox, 120 Hz, rê chuột thật, Lottie, xem chạy thời gian thực.

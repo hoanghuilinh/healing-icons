@@ -99,6 +99,8 @@
 - **Nét ngang dùng `d` mà xoay** (11/3): bị răng cưa; bẻ dọc đoạn giấu ở cuối nét, giữ tổng dài (`arrows-through-line-y.mjs`).
 - **Bung từng cái một** (11/8, caret-maximize): cái bung trước phải chờ ở ngoài tới khi cái cuối ra, rồi cùng về; không thì giữa lượt trông xộc xệch, không đọc ra "phóng to".
 - **Ép thì phòi đúng lúc chạm** (11/8, caret-minimize): hai bên chưa khép mà trên dưới đã phòi thì mất nhân quả.
+- **Lấy đà không được nhanh hơn động tác chính** (11/13): icon "thu vào" mà dạt ra nhanh hơn trượt vào thì đọc ngược nghĩa. So tốc độ hai đoạn.
+- **Cú sập bằng `F`** (11/13, chevron-reduce-y): `F` dốc đứng ở cuối, nhảy 3 đơn vị mỗi khung dù kéo dài; dùng `S`.
 
 ## Ý đã dùng
 | Icon | Động tác |

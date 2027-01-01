@@ -9,9 +9,9 @@ const DUR = 950;
 export default {
   y: "Xe bẻ lái gấp sang trái: mũi rướn chếch lên như còn đi thẳng, đánh lái phắt một cái, thân quật theo quá đà chúi xuống, chỉnh lái ngược lại hơi lố lên, rồi thẳng đường",
   spec: spec(DUR, khopCua(DUR, HINH, {
-    mui: "160S -5.4, 220L -5.4, 340F -.3, 380O .6, 560S -.4, 740S 0",
-    gocM: "160S 13, 225L 13, 340F -14, 385O -17, 560S 7, 730S -2, 870S 0", gocD: "225L 0, 390S -9, 570S 5, 750S 0",
-    lac: "160S 3, 250O -8, 330S -4, 400S 12, 560S -5, 720S 0"
+    mui: "166.67S -5.4, 216.67L -5.4, 333.33F -.3, 383.33O .6, 566.67S -.4, 733.33S 0",
+    gocM: "166.67S 13, 233.33L 13, 333.33F -14, 383.33O -17, 566.67S 7, 733.33S -2, 866.67S 0", gocD: "233.33L 0, 383.33S -9, 566.67S 5, 750S 0",
+    lac: "166.67S 3, 250O -8, 333.33S -4, 400S 12, 566.67S -5, 716.67S 0"
   }), { tron: true }),
   ve: veKhop(HINH, TO),
 };

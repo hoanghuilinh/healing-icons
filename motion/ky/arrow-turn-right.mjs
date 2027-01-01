@@ -9,9 +9,9 @@ const DUR = 1000;
 export default {
   y: "Xe tăng tốc ra khỏi cua: ghì lại sát cua, đạp ga vọt một số, khựng nhịp sang số, vọt tiếp số nữa, mỗi lần vọt đầu xe bốc lên, thân bị kéo dài vì đuôi còn bám chỗ cũ, rồi đuôi trườn theo và đầu xe hạ xuống",
   spec: spec(DUR, khopCua(DUR, HINH, {
-    mui: "160S -7.4, 185L -7.4, 275F -3.4, 335O -3.9, 365L -3.9, 455F 1.3, 500O 1.8, 700S -.7, 880S 0",
-    duoi: "160S -1.5, 470S -2.2, 570G 2.5, 740S -.6, 900S 0",
-    gocM: "160S 2, 185L 2, 270O -6, 355S 2, 450O -9, 520L -9, 660G 2.5, 820S 0", cup: "185L 0, 265F 7, 335O -3, 365L -3, 445F 9, 510O -4, 660S 0"
+    mui: "166.67S -7.4, 183.33L -7.4, 266.67F -3.4, 333.33O -3.9, 366.67L -3.9, 450F 1.3, 500O 1.8, 700S -.7, 883.33S 0",
+    duoi: "166.67S -1.5, 466.67S -2.2, 566.67G 2.5, 733.33S -.6, 900S 0",
+    gocM: "166.67S 2, 183.33L 2, 266.67O -6, 350S 2, 450O -9, 516.67L -9, 666.67G 2.5, 816.67S 0", cup: "183.33L 0, 266.67F 7, 333.33O -3, 366.67L -3, 450F 9, 516.67O -4, 666.67S 0"
   }), { tron: true }),
   ve: veKhop(HINH, TO),
 };

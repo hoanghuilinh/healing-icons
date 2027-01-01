@@ -6,13 +6,13 @@ import { banLe, khopCua, veKhop } from "./arrow-turn-down-2.mjs";
 // Đoạn mũi mềm như vòi nước: bướu sóng chạy từ khúc cua ra tới mũi. Lúc có sóng, mỗi khung hình hiện một nét cong liền vẽ sẵn (NAC nấc), cả bó co giãn theo chiều dài đoạn mũi bằng sx (nét nằm gần ngang nên độ dày không đổi), lật sy để sóng úp xuống; lúc thẳng là một nét thẳng. Mũi theo tiếp tuyến ở đầu vòi.
 const NAC = 17, CAO = 2.5, RONG = 20, DO = 180 / Math.PI, so = (n) => +n.toFixed(4), so2 = (n) => +n.toFixed(2);
 /** Độ lệch của vòi ở chỗ s (0 tới dai) khi sóng đi được k phần đường (0 tới 1). */
-const lech = (s, k, dai) => { const u = (s + RONG / 2 - k * (dai + RONG)) / RONG, x = Math.min(1, s / 7); return k <= 0 || k >= 1 || Math.abs(u) >= 0.5 ? 0 : -CAO * Math.cos(u * Math.PI) ** 2 * x * x * (3 - 2 * x); };
+const lech = (s, k, dai) => { const u = (s + RONG / 2 - k * (dai + RONG)) / RONG, x = Math.min(1, s / 10); return k <= 0 || k >= 1 || Math.abs(u) >= 0.5 ? 0 : -CAO * Math.cos(u * Math.PI) ** 2 * x * x * (3 - 2 * x); };
 const doc2 = (s, k, dai) => (lech(s + 0.01, k, dai) - lech(s - 0.01, k, dai)) / 0.02, pha = (i) => i / (NAC + 1);
-/** song: [{ tu, lat }]: sóng bắt đầu ở khung tu (khung 60 Hz), dài NAC khung; lat: úp xuống (chỉ cho sóng cuối, cách sóng trước ít nhất 4 khung để bó nét kịp lật lúc đang ẩn). Chỉ dùng cho hình có đoạn mũi nằm ngang sang phải. */
+/** song: [{ tu, lat }]: sóng bắt đầu ở khung tu (khung 60 Hz), dài NAC khung; lat: úp xuống (chỉ cho sóng cuối, bắt đầu sau sóng trước ít nhất NAC + 3 khung để bó nét kịp lật lúc đang ẩn). Chỉ dùng cho hình có đoạn mũi nằm ngang sang phải. */
 export const voiNuoc = (dur, H, moc, song, tuy) => {
   const o = khopCua(dur, H, moc, tuy), R = banLe(H), D = R.dM, mui = doc("tx", moc.mui, dur), lac = moc.lac ? doc("tx", moc.lac, dur) : () => 0, KH = dur / Math.round(dur * 0.06), moi = (i) => mocDoi(i, dur);
   const bat = (i) => `${moi(i)}L 0, ${so(moi(i) + 0.6)}L 1`, tat = (i) => `${so(moi(i) - 1)}L 1, ${so(moi(i) - 0.4)}L 0`;
-  o.voi = gon({ o: R.Q.map(so).join(" "), sx: gonMoc((t) => 1 + mui(t) / D, dur, 0.004, nutCua(moc.mui), 1), sy: song.some((w) => w.lat) ? `0L 1, ${song.flatMap((w, i) => (i && w.lat ? [`${so(moi(song[i - 1].tu + NAC + 1) + 2)}L 1, ${so(moi(w.tu + 1) - 2)}L -1`] : [])).join(", ")}, ${dur - 150}L -1, ${dur - 50}L 1` : undefined });
+  o.voi = gon({ o: R.Q.map(so).join(" "), sx: gonMoc((t) => 1 + mui(t) / D, dur, 0.004, nutCua(moc.mui), 1), sy: song.some((w) => w.lat) ? `0L 1, ${song.flatMap((w, i) => (i && w.lat ? [`${so(moi(song[i - 1].tu + NAC + 1) + 0.7)}L 1, ${so(moi(w.tu + 1) - 0.1)}L -1`] : [])).join(", ")}, ${dur - 150}L -1, ${dur - 50}L 1` : undefined });
   for (let i = 1; i <= NAC; i++) o["v" + i] = { o: R.Q.map(so).join(" "), up: "voi", op: "0L 0, " + song.map((w) => `${bat(w.tu + i)}, ${tat(w.tu + i + 1)}`).join(", ") };
   o.db.op = `0L 0, 1L 1, ${song.map((w) => `${tat(w.tu + 1)}, ${bat(w.tu + NAC + 1)}`).join(", ")}, ${dur - 3}L 1, ${dur - 2}L 0`;
   // Nét cong đổi theo khung, mũi đi liên tục: mũi lấy pha sớm hơn nét một phần tư khung.

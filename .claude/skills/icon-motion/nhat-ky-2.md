@@ -192,3 +192,4 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Vạch bị mũi tên kéo mà gập thành chữ V song song đầu mũi là đọc ra hai mũi tên chồng nhau: cho võng tròn, biên độ thấp (`arrow-through-line-up`).
 - Đường xu hướng không được duỗi thẳng hẳn và mũi lên không được nằm thấp hơn khớp trước quá lâu: mất nghĩa trend (`arrow-trend-up`).
 - Chùm bốn mũi tên xoay qua tư thế chữ thập khi đang thu là đọc thành icon di chuyển: bung ngay trong lúc xoay (`arrow-triangle-line-expand`).
+- `tamGiac` có `bep` ở hướng chéo: góc nhảy giữa 180 và -180 độ, dùng `lienGoc`. Bật `bep` ở ve mà spec thiếu `bep` thì đầu mũi biến mất, motion:ky vẫn in đạt: phải nhìn ảnh.

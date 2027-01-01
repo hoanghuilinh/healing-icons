@@ -209,3 +209,4 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Vẽ lại một vòng: giữ cung trên khoảng 110 độ lúc ngắn nhất, ngắn hơn thì bút cộng cung thành chữ "e" (`pen-arrow-clockwise`).
 - Vật bị hất phải còn gần vật hất (khe không quá 4): văng xa thì thành hai vật không liên quan (`orientation-portrait`).
 - Nút phát gần như tam giác đều: nghiêng quá khoảng 10 độ là đọc thành chỉ hướng khác ở 16 px; muốn thấy bị cuốn thì cho trôi vòng nhỏ thay vì nghiêng (`play-rotate-clockwise`).
+- Nền mờ Outline Duo trong vòng: nhỏ hơn vòng là hở vành trắng như quả bóng rời, to hơn thì ló ở khe; cho nở sớm theo lúc hai cung giãn (`refresh-2`).

@@ -1,0 +1,44 @@
+// máy chủ + trình duyệt dùng chung. /o/: bộ xuất hiện tại; /p/: bản vá thử
+const fs=require('fs'),http=require('http'),nm=require('module');const T=__dirname,R='/home/user/healing-icons';
+const {chromium}=require('playwright');
+const rep=(s,a,b)=>{if(!s.includes(a))throw Error('khong thay: '+a.slice(0,60));return s.replace(a,()=>b)};
+const src=(v,f)=>{let s=fs.readFileSync(`${T}/lib/${f}.ts`,'utf8');
+ if(f==='motion-export'){s=rep(s,'import { baseOpacity, isColor2, loadKeyframes, strokedShapes } from "./motion-keyframes";','import { baseOpacity, isColor2, movers, strokedShapes } from "./motion-runtime.ts"; const loadKeyframes=async()=>{}; const specFor=()=>null;');s=rep(s,'import { specFor } from "./motion-play";','');
+  if(v!=='o'){s=rep(s,'(Array.from(host.children) as SVGGraphicsElement[]).map((el) => ({','movers(host).map((el,k) => (el.classList.add("k"+(k+1)),{');s=rep(s,'let inner = host.innerHTML;','let inner = host.innerHTML.replaceAll("ID", cls+"-m");')}}
+ if(f==='motion-css'&&v!=='o'){s=rep(s,'`.${cls}${hov}>:nth-child(${k + 1})`','`.${cls}${hov} .k${k + 1}`');s=rep(s,'`.${cls}>:nth-child(${k + 1}){stroke-dasharray:1 2}`','`.${cls} .k${k + 1}{stroke-dasharray:1 2}`');s=rep(s,'`.${cls}>*{transform-box','`.${cls} *{transform-box')}
+ if(f==='motion-lottie'&&v!=='o'){
+  s=rep(s,'op: num(prop(n, "opacity"), 1),','op: attr(n, "data-an") !== null ? 1 : num(prop(n, "opacity"), 1),');
+  const a=s.indexOf('  const layers: object[] = [];\n  const nulls');const b=s.indexOf('  kids.forEach((n, k) => {');const c=s.indexOf('  layers.reverse();');const d=s.indexOf('  return {\n    v: "5.7.4"');
+  const head=s.slice(a,b),body=s.slice(b,c),end=s.slice(c,d);
+  const bodyP=rep(body,'  kids.forEach((n, k) => {',`  nodes.forEach((n, k) => {
+    if (n.tag === "mask" || n.tag === "defs") return;
+    if (n.tag === "g" && attr(n, "data-lop") !== null) {
+      const id = /#([^)]+)/.exec(attr(n, "mask") ?? "")?.[1], ref = comp(n.children);
+      layers.push({ ...base, ty: 0, refId: ref, w: FRAME * SCALE, h: FRAME * SCALE, nm: "lop", ks: { ...st0, o: st(100 * parseFloat(attr(n, "opacity") ?? "1")) }, ...(id ? { tt: 3 } : {}) });
+      if (id) layers.push({ ...base, ty: 0, refId: comp(masks.get(id).children), w: FRAME * SCALE, h: FRAME * SCALE, nm: "khoet", td: 1, ks: st0 });
+      return;
+    }`);
+  s=s.slice(0,a)+`  const assets: any[] = []; const st0 = { a: st([0,0,0]), p: st([0,0,0]), s: st([100,100,100]), r: st(0), o: st(100) };
+  const masks = new Map<string, any>(); const tim = (ns: any[]) => ns.forEach((n) => { if (n.tag === "mask") masks.set(attr(n, "id"), n); tim(n.children); }); tim(kids);
+  const scale = { ...base, ty: 3, ind: 1, nm: "scale", ks: { a: st([0, 0, 0]), p: st([0, 0, 0]), s: st([SCALE * 100, SCALE * 100, 100]), r: st(0), o: st(100) } };
+  const comp = (ns: any[]) => { const id = "c" + (assets.length + 1); const o: any = { id, layers: [] }; assets.push(o); o.layers = lam(ns); return id; };
+  const lam = (nodes: any[]) => {
+`+head+bodyP+end+`  return [scale, ...layers];\n  };\n  const ra = lam(kids);\n`+s.slice(d).replace('assets: [],','assets,').replace(/layers: \[\{ \.\.\.base[^\n]*\n/,'layers: ra,\n');
+ }
+ if(f==='motion-core'&&v!=='o'){s=rep(s,'  for (let i = 0; i < track.length - 1; i++) {\n    const [t0, v0, e] = track[i],','  let lo = 0, hi = track.length - 1;\n  while (lo < hi) { const m = (lo + hi) >> 1; if (track[m][0] < t) lo = m + 1; else hi = m; }\n  for (let i = Math.max(0, lo - 1); i < track.length - 1; i++) {\n    const [t0, v0, e] = track[i],');s=rep(s,'export function stateAt(spec: PartSpec, t: number): State {','let nT = -1, nho = new Map();\nexport function stateAt(spec: PartSpec, t: number): State {\n  if (t !== nT) { nT = t; nho.clear(); }\n  let c = nho.get(spec); if (!c) nho.set(spec, (c = stateAt0(spec, t))); return c;\n}\nfunction stateAt0(spec: PartSpec, t: number): State {')}
+ if(f==='svg-node'&&v!=='o')s=rep(s,'  const root: XNode','  body = body.replace(/=\'([^\'"]*)\'/g, \'="$1"\');\n  const root: XNode');
+ if(v==='s'&&f==='motion-css'){s=rep(s,'simplify(samplePlan(plan, dur))','simpG(samplePlan(plan, dur), plan, el.bbox())');s+=`
+const ap=(v,[ox,oy],p)=>{if(!v.length)return p;const r=v[0]*Math.PI/180,k=Math.tan(v[5]*Math.PI/180);let x=(p[0]-ox)*v[3],y=(p[1]-oy)*v[4];x+=k*y;return[Math.cos(r)*x-Math.sin(r)*y+ox+v[1],Math.sin(r)*x+Math.cos(r)*y+oy+v[2]]};
+const lerp=(a,b,u)=>a.map((x,i)=>x+(b[i]-x)*u);
+function simpG(fr,plan,b){const P=[[b.x-1,b.y-1],[b.x+b.width+1,b.y-1],[b.x-1,b.y+b.height+1],[b.x+b.width+1,b.y+b.height+1]];const Z=[0,0];
+const pos=(r,u,q)=>P.map(p=>ap(r,plan.rootO??Z,ap(u,plan.upO??Z,ap(q,plan.partO??Z,p))));const goc=fr.map(s=>pos(s.root,s.up,s.part));
+const ok=(i,j)=>{const a=fr[i],c=fr[j];for(let k=i+1;k<j;k++){const s=fr[k],u=(s.t-a.t)/(c.t-a.t);if(a.d!==null&&Math.abs(a.d+(c.d-a.d)*u-s.d)>.004)return false;if(a.op!==null&&Math.abs(a.op+(c.op-a.op)*u-s.op)>.01)return false;const an=s.op!==null&&s.op<.001;if(an)continue;const q=pos(lerp(a.root,c.root,u),lerp(a.up,c.up,u),lerp(a.part,c.part,u));if(q.some((p,n)=>Math.hypot(p[0]-goc[k][n][0],p[1]-goc[k][n][1])>.02))return false}return true};
+const keep=[fr[0]];let i=0;while(i<fr.length-1){let j=i+1;while(j+1<fr.length&&ok(i,j+1))j++;keep.push(fr[j]);i=j}return keep}`}
+ if(v==='s'&&f==='motion-lottie')s=rep(s,'{ p: 0.0067, s: 0.15, r: 0.15, o: 0.5, trim: 0.2 }','{ p: 0.02, s: 0.3, r: 0.2, o: 1, trim: 0.4 }');
+ return nm.stripTypeScriptTypes(s).replace(/from "\.\/([a-z0-9-]+)(\.ts)?"/g,'from "./$1.js"').replace(/import SPRINGS from .*;/,'const SPRINGS={};')};
+exports.src=src;
+exports.mo=async()=>{const sv=http.createServer((q,r)=>{const m=/\/([ops])\/([a-z0-9-]+)\.js/.exec(q.url);r.setHeader('content-type',m?'text/javascript':q.url.endsWith('.js')?'text/javascript':'text/html');try{r.end(m?src(m[1],m[2]):q.url==='/lw.js'?fs.readFileSync(T+'/lottie_light.min.js'):'<!doctype html><body style="margin:0;background:#fff;color:#000">')}catch(e){console.error(e.message);r.statusCode=500;r.end()}});await new Promise(d=>sv.listen(0,d));
+ const b=await chromium.launch();const u=`http://localhost:${sv.address().port}/`;return{b,u,dong:async()=>{await b.close();sv.close()}}};
+exports.icon=async(d,n)=>(await import(`${T}/motion/${d}/${n}.mjs`)).default;
+exports.TEN='trash rocket page-2 thread feather-plus arrow-back-to-bottom-right paper-plane-fast message-forward pen-writing-5 paperclip-2 archive-2 clock-rotate-clockwise circle-open-arrow-right currency-exchange dollar-value-down folder-send license person-dress take-selfie heart'.split(' ');
+exports.tenTd=n=>({'feather-plus':'file-feather',heart:'heart-2-plus'})[n]??n;

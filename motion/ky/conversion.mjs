@@ -15,10 +15,10 @@ export const dao = (dur, { mui, duoi, bat, gian }) => {
 };
 const DUR = 900;
 export default {
-  y: "Hai nét là hai lưỡi dao bấm: cùng rụt lùi về phía đuôi, ngạnh gập sát thân, rồi phóng ngược chiều nhau, đúng lúc hai mũi lướt qua mặt nhau thì hai ngạnh bật tách ra và hai lưỡi giãn khỏi nhau một chút, lao tới hết cỡ rồi khựng lại, ngạnh rung về chỗ",
+  y: "Hai nét là hai lưỡi dao bấm: cùng rụt lùi về phía đuôi, ngạnh khép bớt, rồi phóng ngược chiều nhau, đúng lúc hai thân trượt ngang qua mặt nhau thì hai ngạnh bật xoè ra và hai lưỡi giãn khỏi nhau một chút, lao quá đà rồi trượt về khớp như cũ",
   spec: dao(DUR, {
-    mui: "175S -9.6, 215L -9.6, 395S 1.6, 450L 1.6, 640S -.4, 790S 0", duoi: "175S -1.4, 215L -1.4, 395S 2, 450L 2, 640S -.4, 790S 0",
-    bat: "175S -16, 215L -16, 262L -16, 375O 15, 450L 13, 640S -5, 790S 0", gian: "175S -.3, 215L -.3, 262L -.3, 375O 1.1, 450L .9, 640S 0",
+    mui: "165S -6.8, 205L -6.8, 385S 1.6, 445L 1.6, 640S -.4, 790S 0", duoi: "165S -1.5, 205L -1.5, 385S 2, 445L 2, 640S -.4, 790S 0",
+    bat: "165S -9, 205L -9, 318L -9, 405O 15, 455L 13, 640S -5, 790S 0", gian: "165S -.3, 205L -.3, 318L -.3, 405O 1.1, 455L .9, 640S 0",
   }),
   ve: veBo([
     { net: "M3.6667 9.6667 20.3333 9.6667 14.3333 3.6667", dong: (c) => bo(A.net(c), "a2"), to: "M3.6667 10.6667h16.6666a1 1 0 0 0 .924-.6173c.1533-.3733.0693-.804-.2173-1.0893l-6-6.0001c-.3907-.3907-1.024-.3907-1.4147 0s-.3907 1.024 0 1.4147l4.2933 4.2933H3.6667c-.552 0-1 .448-1 1s.448 1 1 1Z" },

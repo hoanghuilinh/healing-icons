@@ -1,18 +1,18 @@
 import { spec } from "./_dung.mjs";
-import { dongHo, veDongHo, muot } from "./clock-rotate-clockwise.mjs";
+import { dongHo, veDongHo, muot, em } from "./clock-rotate-clockwise.mjs";
 import { quay, deu } from "./circle-dashed-clock.mjs";
 export const C = { a: { goc: 337.73, dai: 336.13, h: 1 } };
-const DUR = 1000;
+const DUR = 960;
 export default {
-  y: "Mũi tên vòng là núm lên dây cót: vặn ngược chậm hai nấc nặng tay, kim bị kéo căng lùi theo, rồi nhả ra, vòng bung trả về quá đà còn kim phút được thả quay vù trọn một vòng, hất kim giờ một cái rồi dừng ở đúng 12 giờ",
+  y: "Mũi tên vòng là núm lên dây cót: vặn ngược hai nấc, nấc nào cũng khựng lại, kim bị kéo căng lùi theo, rồi nhả ra, vòng bung trả về quá đà còn kim phút được thả quay vù trọn một vòng, hất kim giờ một cái rồi dừng ở đúng 12 giờ",
   spec: spec(DUR, dongHo(DUR, C, {
     a: {
-      quay: quay([[0, 0], [125, -48, muot], [150, -50, muot], [255, -96, muot], [280, -98, muot], [480, 16, (u) => deu(u, 0.3)], [690, -4, muot], [850, 0, muot], [DUR, 0, muot]]),
-      duoi: "125S 10, 150L 10, 255S 18, 280L 18, 430O -4, 700G 0", cup: "110S 6, 640L 6, 820G 0", gai: "110S .14, 640L .14, 820G 0",
+      quay: quay([[0, 0], [78, -48, muot], [130, -48, muot], [202, -96, em], [254, -96, muot], [450, 16, (u) => deu(u, 0.3)], [650, -4, muot], [810, 0, muot], [DUR, 0, muot]]),
+      duoi: "78S 10, 130L 10, 202O 18, 254L 18, 400O -4, 660G 0", cup: "78S 6, 610L 6, 790G 0", gai: "78S .14, 610L .14, 790G 0",
     },
-    phut: quay([[0, 0], [125, -10, muot], [150, -11, muot], [255, -22, muot], [275, -22, muot], [648, 369, (u) => deu(u, 0.14)], [800, 360, muot], [DUR, 360, muot]]),
-    gio: "125S -5, 150L -5, 255S -12, 395L -12, 480O 16, 660S -3, 820G 0",
-    nphut: "110S .23, 640L .23, 820G 0", ngio: "110S .38, 640L .38, 820G 0", s: "110S .946, 640L .946, 820G 1",
+    phut: quay([[0, 0], [78, -11, muot], [130, -11, muot], [202, -22, em], [248, -22, muot], [618, 369, (u) => deu(u, 0.14)], [770, 360, muot], [DUR, 360, muot]]),
+    gio: "78S -5, 130L -5, 202O -12, 365L -12, 450O 16, 630S -3, 790G 0",
+    nphut: "78S .23, 610L .23, 790G 0", ngio: "78S .38, 610L .38, 790G 0", s: "78S .946, 610L .946, 790G 1",
   }), { tron: true }),
   ve: veDongHo(C, { nghi: {
     net: "M21.6629 12.2703c-.1432 5.2137-4.4146 9.3964-9.6629 9.3964-5.3387 0-9.6667-4.328-9.6667-9.6667S6.6613 2.3333 12 2.3333c4.0127 0 7.4536 2.445 8.9156 5.9252M21.4933 4.4067l-.544 3.9266-3.9253-.5426", kim: "M12 6.3333V12l4.3333 3",

@@ -2,21 +2,24 @@ import { spec } from "./_dung.mjs";
 import { dongHo, veDongHo, muot, em } from "./clock-rotate-clockwise.mjs";
 import { quay, deu } from "./circle-dashed-clock.mjs";
 export const C = { a: { goc: 337.73, dai: 156.12, h: 1 }, b: { goc: 157.73, dai: 156.12, h: 1 } };
-const KHE = 23.88;
-/** Hai cung như hai bàn tay vỗ nhau. ma, mb: mốc góc quay của từng cung; khe: [hẹp nhất, rộng nhất] (độ) giữa mũi này và đuôi kia; đuôi cung tự co hay dài ra để giữ khe trong khoảng đó. */
-export const tat = (ma, mb, [hep, rong] = [15, 42]) => {
-  const A = quay(ma), B = quay(mb), giu = (g) => (g < KHE ? Math.max(hep, g) : Math.min(rong, g)) - g;
-  return { a: { quay: A, duoi: (t) => giu(KHE + A(t) - B(t)) }, b: { quay: B, duoi: (t) => giu(KHE + B(t) - A(t)) } };
+export const KHE = 23.88;
+/** Hai cung như hai bàn tay vỗ nhau. ma, mb: mốc góc quay của từng cung; khe1: khe từ mũi a tới đuôi b, khe2: từ mũi b tới đuôi a (độ, nghỉ KHE); đuôi cung tự co hay dài ra (tối đa 20) cho đúng khe. */
+export const tat = (ma, mb, khe1, khe2) => {
+  const A = quay(ma), B = quay(mb), k1 = quay(khe1), k2 = quay(khe2);
+  return { a: { quay: A, duoi: (t) => k2(t) - KHE - A(t) + B(t) }, b: { quay: B, duoi: (t) => k1(t) - KHE - B(t) + A(t) } };
 };
+export const lao = (u) => u * u, bat = (u) => 1 - (1 - u) ** 1.7;
 const DUR = 980, T = tat(
-  [[0, 0], [125, -16, em], [215, 12, (u) => u * u], [395, 92, muot], [585, 189, (u) => deu(u, 0.3)], [770, 180, muot], [DUR, 180, muot]],
-  [[0, 0], [125, -12, em], [205, -13, muot], [400, 122, (u) => deu(u, 0.3)], [585, 186, muot], [780, 180, muot], [DUR, 180, muot]],
+  [[0, 0], [125, -16, em], [216, 11, lao], [382, 104, muot], [600, 188, bat], [770, 180, muot], [DUR, 180, muot]],
+  [[0, 0], [125, -12, em], [216, -12, muot], [382, 125, (u) => deu(u, 0.25)], [600, 187, muot], [770, 180, muot], [DUR, 180, muot]],
+  [[0, KHE], [125, 27, em], [216, 15, lao], [275, 31, bat], [382, 30, muot], [600, KHE, muot], [DUR, KHE, muot]],
+  [[0, KHE], [125, 21, em], [216, 30, muot], [320, 28, muot], [382, 15, lao], [450, 31, bat], [620, KHE, muot], [DUR, KHE, muot]],
 ), cn = { cup: "110S 6, 600L 6, 790G 0", gai: "110S .14, 600L .14, 790G 0" };
 export default {
   y: "Hai cung tên như hai bàn tay tát kim quay: tay này vung tới vỗ vào đuôi tay kia, tay kia vọt đi hất kim nửa vòng rồi vỗ ngược lại, tay này nhận đà hất nốt nửa vòng nữa, hai tay đổi chỗ cho nhau và kim dừng đúng 12 giờ",
   spec: spec(DUR, dongHo(DUR, C, {
     a: { ...T.a, ...cn }, b: { ...T.b, ...cn },
-    phut: quay([[0, 0], [125, -14, em], [210, -14, em], [408, 172, (u) => deu(u, 0.2)], [610, 369, (u) => deu(u, 0.2)], [765, 360, muot], [DUR, 360, muot]]),
+    phut: quay([[0, 0], [125, -14, em], [210, -14, em], [410, 172, (u) => deu(u, 0.2)], [614, 369, (u) => deu(u, 0.2)], [765, 360, muot], [DUR, 360, muot]]),
     gio: "125S -8, 300L -8, 375O 12, 480S 0, 520L 0, 610O 10, 780G 0",
     nphut: "110S .23, 600L .23, 790G 0", ngio: "110S .38, 600L .38, 790G 0", s: "110S .946, 600L .946, 790G 1",
   }), { tron: true }),

@@ -1,10 +1,10 @@
 import { spec, net, mang, mo, AN } from "./_dung.mjs";
-import { doc, ghi, tach } from "../ky-td/_td.mjs";
+import { doc, tach } from "../ky-td/_td.mjs";
 // ---- Dùng chung cho mũi tên đậm (arrow-bold-*). Hình viết theo hướng chỉ: f chạy theo mũi (đuôi nhỏ, đầu lớn), v chạy ngang, trục mũi tên ở v = 0.
 // Viền chẻ thành năm góc bo (đầu mũi, hai cánh, hai góc đuôi), hai khớp cổ và bảy cạnh thẳng nối giữa; góc chỉ dời và xoay, cạnh chỉ dài ngắn dọc theo chính nó,
-// nên kéo, bẹp, xoè thế nào nét vẫn đúng 2 và góc bo không méo. Vạch chẻ thành nhiều khúc xếp theo cung tròn, giữ nguyên chiều dài.
+// nên kéo, bẹp, xoè thế nào nét vẫn đúng 2 và góc bo không méo. Vạch là một loạt cung liền nét vẽ sẵn (từng độ võng), mỗi lúc chỉ hiện một cung, giữ nguyên chiều dài.
 //   spec: spec(DUR, { ...tenDam(DUR, HINH, moc), ...vachCong(DUR, HINH, mocVach) }, { tron: true }), ve: veTenDam(HINH)
-// HINH: huong ("phai" hay "len"), ten (GOC_NGAN, GOC_TO...), vach (f và dai), net / khoi / khoiDuo là đường gốc của icon.
+// HINH: huong ("phai" hay "len"), ten (GOC_NGAN, GOC_TO...), vach (f, dai, vong: độ võng nhỏ nhất và lớn nhất ở cả hai bản), net / khoi / khoiDuo là đường gốc của icon.
 /** Mũi tên dài có vạch sau đuôi (…-from-line). mui: [f, v, f điều khiển, v điều khiển]; canh: đầu xiên, hai điểm điều khiển, đầu thẳng; co: f của cổ; h: nửa bề rộng thân; duoi: f của đuôi. */
 export const TEN_TU_VACH = { mui: [21.5547, 0.5213, 21.8893, 0.2547], canh: [14.0813, 6.472, 13.644, 6.82, 13, 6.5093, 13, 5.9506], co: 13, h: 3, duoi: 6.3333 };
 /** Mũi tên có vạch trước mũi (…-to-line). */
@@ -17,6 +17,16 @@ const diem = (G) => {
   return { mt: [G.mui[0], -G.mui[1]], mp: [G.mui[0], G.mui[1]], x: [a, b], dk1: [c, d], dk2: [e, f], y: [g, h], n: [G.co, G.h], giua: [(a + 3 * c + 3 * e + g) / 8, (b + 3 * d + 3 * f + h) / 8], d1: [G.duoi + R, G.h], d2: [G.duoi, G.h - R] };
 };
 const guong = ([f, v]) => [f, -v];
+// Số khung 60 hình mỗi giây của lượt, đúng lưới mà bộ máy lấy mẫu: mốc nằm trên lưới thì không bị bộ máy gộp mất.
+const KHUNG = (dur) => Math.round(dur * 0.06);
+/** Ghi hàm theo thời gian thành dãy mốc thẳng, bỏ mốc nào nội suy lại sai dưới "sai" (mẫu là từng khung hình). */
+const gon = (f, dur, sai) => {
+  const n = KHUNG(dur), T = Array.from({ length: n + 1 }, (_, i) => (dur * i) / n), V = T.map(f), giu = [0];
+  const chia = (a, b) => { let m = 0, x = 0; for (let i = a + 1; i < b; i++) { const e = Math.abs(V[i] - V[a] - ((V[b] - V[a]) * (i - a)) / (b - a)); if (e > x) { x = e; m = i; } } if (x > sai) { chia(a, m); chia(m, b); } else giu.push(b); };
+  chia(0, n);
+  return giu.map((i) => `${+T[i].toFixed(3)}L ${+V[i].toFixed(3)}`).join(", ");
+};
+const SAI = { tx: 0.012, ty: 0.012, r: 0.05, k: 0.05, sx: 0.0015, sy: 0.0015 };
 const HIEN = (dur) => ({ op: `0L 0, 1L 1, ${dur - 3}L 1, ${dur - 2}L 0` });
 /**
  * Bộ phận của mũi tên theo các dãy mốc (quãng, mặc định 0): mui: cả đầu mũi đi tới; duoi: đuôi đi tới (thân tự dài ngắn theo hai số này); bep: chóp bị ấn lùi vào đầu mũi;
@@ -39,16 +49,16 @@ export const tenDam = (dur, { huong, ten: G }, moc, tam = 12) => {
     }
     return { P, a, dai: (G.co + mui - G.duoi - duoi - R) / (G.co - G.duoi - R), day: cung([G.duoi + R + duoi, 0]) };
   };
-  const n = Math.round(dur / 16.5), L = Array.from({ length: n + 1 }, (_, i) => dang((dur * i) / n)), G1 = (f) => ghi((t) => f(L[Math.min(n, Math.round((t / dur) * n))]), dur);
-  const dich = (p0, f) => { const q0 = M(p0); return { o: q0.map(so).join(" "), tx: G1((d) => M(f(d))[0] - q0[0]), ty: G1((d) => M(f(d))[1] - q0[1]) }; };
+  const n = KHUNG(dur), L = Array.from({ length: n + 1 }, (_, i) => dang((dur * i) / n)), G1 = (f, k) => gon((t) => f(L[Math.min(n, Math.round((t / dur) * n))]), dur, SAI[k]);
+  const dich = (p0, f) => { const q0 = M(p0); return { o: q0.map(so).join(" "), tx: G1((d) => M(f(d))[0] - q0[0], "tx"), ty: G1((d) => M(f(d))[1] - q0[1], "ty") }; };
   const o = {}, H = { t: guong, p: (p) => p };
-  const khoi = (k, p0) => { o[k] = { ...dich(p0, (d) => d.P[k].f(p0)), r: G1((d) => d.P[k].g * DO), ...HIEN(dur) }; };
+  const khoi = (k, p0) => { o[k] = { ...dich(p0, (d) => d.P[k].f(p0)), r: G1((d) => d.P[k].g * DO, "r"), ...HIEN(dur) }; };
   khoi("mui", [G.mui[0], 0]); khoi("co", [G.co, 0]); khoi("duoi", [G.duoi, 0]);
   // Cạnh vẽ nằm ngang từ điểm đầu, xoay về hướng thật rồi co giãn dọc theo chính nó.
-  const canh = (ten, [ka, a], [kb, b]) => { const v0 = tru(M(b), M(a)), g0 = goc(v0), l0 = Math.hypot(...v0), V = (d) => tru(M(d.P[kb].f(b)), M(d.P[ka].f(a))); o[ten] = { ...dich(a, (d) => d.P[ka].f(a)), r: G1((d) => (g0 + vong(goc(V(d)) - g0)) * DO), sx: G1((d) => Math.hypot(...V(d)) / l0), ...HIEN(dur) }; };
+  const canh = (ten, [ka, a], [kb, b]) => { const v0 = tru(M(b), M(a)), g0 = goc(v0), l0 = Math.hypot(...v0), V = (d) => tru(M(d.P[kb].f(b)), M(d.P[ka].f(a))); o[ten] = { ...dich(a, (d) => d.P[ka].f(a)), r: G1((d) => (g0 + vong(goc(V(d)) - g0)) * DO, "r"), sx: G1((d) => Math.hypot(...V(d)) / l0, "sx"), ...HIEN(dur) }; };
   const tam3 = (ten, A) => {
     const S = A.map(([, p]) => M(p)), [p0, q0, s0] = S, [a, b] = tru(q0, p0), [c, e] = tru(s0, p0), DT = a * e - b * c, MT = (d) => { const [p, q, s] = A.map(([k, z]) => M(d.P[k].f(z))), [u, w] = tru(q, p), [i, j] = tru(s, p); return tach((u * e - i * b) / DT, (w * e - j * b) / DT, (i * a - u * c) / DT, (j * a - w * c) / DT); };
-    o[ten] = { ...dich(A[0][1], (d) => d.P[A[0][0]].f(A[0][1])), ...Object.fromEntries(["r", "k", "sx", "sy"].map((k) => [k, G1((d) => MT(d)[k])])), ...HIEN(dur) };
+    o[ten] = { ...dich(A[0][1], (d) => d.P[A[0][0]].f(A[0][1])), ...Object.fromEntries(["r", "k", "sx", "sy"].map((k) => [k, G1((d) => MT(d)[k], k)])), ...HIEN(dur) };
   };
   for (const [k, h] of Object.entries(H)) {
     khoi("c" + k, h(CT));
@@ -56,26 +66,33 @@ export const tenDam = (dur, { huong, ten: G }, moc, tam = 12) => {
     tam3("l" + k, longTam(D, G, k));
   }
   // Hai thành thân (và lòng thân ở bản tô) là một bộ phận, dài ngắn dọc trục.
-  o.than = { ...dich([G.duoi + R, 0], (d) => d.day), r: G1((d) => d.a * DO), [huong === "phai" ? "sx" : "sy"]: G1((d) => d.dai), ...HIEN(dur) };
+  o.than = { ...dich([G.duoi + R, 0], (d) => d.day), r: G1((d) => d.a * DO, "r"), [huong === "phai" ? "sx" : "sy"]: G1((d) => d.dai, "sx"), ...HIEN(dur) };
   return { yen: { o: "12 12", op: `0L 1, 1L 0, ${dur - 3}L 0, ${dur - 2}L 1` }, ...o };
 };
 // Lòng đầu mũi là hai tam giác chồng nhau ở giữa: chóp, một cánh, khớp cổ bên kia.
 const longTam = (D, G, k) => { const h = k === "t" ? guong : (p) => p; return [["mui", [G.mui[0], 0]], ["c" + k, h(D.giua)], ["co", h(guong(D.n))]]; };
-// Số khúc của vạch: đủ cho cung trông tròn mà ít phần tử phải chạy.
-const KHUC = (dai) => (dai < 10 ? 5 : 7);
-/** Bộ phận của vạch: di: hai đầu vạch đi tới; vong: giữa vạch võng thêm so với hai đầu (dương là về phía mũi chỉ); lac: cả vạch chao (độ) quanh giữa. */
-export const vachCong = (dur, { huong, vach: { f: F, dai } }, moc) => {
-  const [di, vg, lac] = ["di", "vong", "lac"].map((k) => (moc[k] ? doc("tx", moc[k], dur) : () => 0)), M = HUONG[huong], N = KHUC(dai);
-  // Vạch chưa hề động (hay đã yên hẳn) thì vẫn là nét gốc liền một mảnh (yenv), chỉ đổi sang các khúc trong quãng nó cong.
-  const CO = Array.from({ length: Math.floor(dur / 5) }, (_, i) => i * 5).filter((t) => Math.abs(di(t)) + Math.abs(vg(t)) + Math.abs(lac(t)) > 0.004), T0 = Math.max(0, CO[0] - 5), T1 = Math.min(dur - 3, CO.at(-1) + 5);
-  const yenv = { o: "12 12", op: `0L 1, ${T0 ? `${T0}L 1, ` : ""}${T0 + 1}L 0, ${T1}L 0, ${T1 + 1}L 1` }, DN = { op: `0L 0, ${T0 ? `${T0}L 0, ` : ""}${T0 + 1}L 1, ${T1}L 1, ${T1 + 1}L 0` };
-  // Độ cong của cung dài "dai" có độ võng s.
-  const cong = (s) => { const y = Math.abs(s); if (y < 1e-4) return 0; let a = 0, b = Math.PI / dai; for (let i = 0; i < 40; i++) { const k = (a + b) / 2; if ((1 - Math.cos((k * dai) / 2)) / k < y) a = k; else b = k; } return Math.sign(s) * a; };
-  return { yenv, ...Object.fromEntries(Array.from({ length: N }, (_, i) => {
-    const s = dai * ((i + 0.5) / N - 0.5), o = M([F, s]);
-    const f = (t) => { const g = vg(t), k = cong(g), a = lac(t) / DO, c = Math.cos(a), z = Math.sin(a), p = k ? [g - (1 - Math.cos(k * s)) / k, Math.sin(k * s) / k] : [0, s], q = M([F + di(t) + p[0] * c - p[1] * z, p[0] * z + p[1] * c]); return [q[0] - o[0], q[1] - o[1], (k * s + a) * DO]; };
-    return ["v" + i, { o: o.map(so).join(" "), tx: ghi((t) => f(t)[0], dur), ty: ghi((t) => f(t)[1], dur), r: ghi((t) => f(t)[2], dur), ...DN }];
-  })) };
+// Các độ võng vẽ sẵn: gần thẳng thì dày hơn vì mắt bắt được từng nấc.
+const MUC = [0.1, 0.22, 0.36, 0.52, 0.7, 0.9, 1.1, 1.3, 1.5, 1.7, 1.9, 2.1, 2.3, 2.5];
+const mucCua = ([a, b]) => [...MUC.filter((m) => m < 0.1 - a).map((m) => -m).reverse(), 0, ...MUC.filter((m) => m < b + 0.1)];
+const tenMuc = (m) => (m ? `v${m < 0 ? "a" : "d"}${Math.round(Math.abs(m) * 100)}` : "yenv");
+/** Độ cong của cung dài "dai" có độ võng s. */
+const congCua = (s, dai) => { const y = Math.abs(s); if (y < 1e-4) return 0; let a = 0, b = Math.PI / dai; for (let i = 0; i < 40; i++) { const k = (a + b) / 2; if ((1 - Math.cos((k * dai) / 2)) / k < y) a = k; else b = k; } return Math.sign(s) * a; };
+/**
+ * Bộ phận của vạch: di: hai đầu vạch đi tới; vong: giữa vạch võng thêm so với hai đầu (dương là về phía mũi chỉ); lac: cả vạch chao (độ) quanh giữa.
+ * "vach" mang mọi cung (dời, chao liên tục); mỗi cung chỉ bật tắt, cung đang hiện là nấc gần độ võng thật nhất. Cung đặt theo chỗ đứng trung bình (2/3 độ võng) nên đổi nấc lệch không quá 0,07.
+ */
+export const vachCong = (dur, { huong, vach: { f: F, vong: VG } }, moc) => {
+  const [di, vg, lac] = ["di", "vong", "lac"].map((k) => (moc[k] ? doc("tx", moc[k], dur) : () => 0)), M = HUONG[huong], o0 = M([F, 0]), CAC = mucCua(VG);
+  const cho = (t) => { const a = lac(t) / DO, g = (vg(t) * 2) / 3; return tru(M([F + di(t) + g * Math.cos(a), g * Math.sin(a)]), o0); };
+  const o = o0.map(so).join(" "), gan = (g) => CAC.reduce((p, q) => (Math.abs(q - g) < Math.abs(p - g) ? q : p)), doan = [];
+  // Đổi cung ở giữa hai khung hình, để khung nào cũng chỉ thấy đúng một cung.
+  const n = KHUNG(dur);
+  for (let i = 0; i <= n; i++) { const m = i > n - 2 ? 0 : gan(vg((dur * i) / n)); if (doan.at(-1)?.m !== m) doan.push({ m, t: i && Math.round((dur * (i - 0.5)) / n) }); }
+  const op = (m) => doan.map((d, i) => (d.m !== m ? "" : `${i ? `${d.t}L 0, ${d.t + 1}L 1` : "0L 1"}${doan[i + 1] ? `, ${doan[i + 1].t}L 1, ${doan[i + 1].t + 1}L 0` : ""}`)).filter(Boolean).join(", ");
+  return {
+    vach: { o, tx: gon((t) => cho(t)[0], dur, SAI.tx), ty: gon((t) => cho(t)[1], dur, SAI.ty), ...(moc.lac ? { r: gon(lac, dur, SAI.r) } : {}) },
+    ...Object.fromEntries([...new Set(doan.map((d) => d.m))].map((m) => [tenMuc(m), { o, up: "vach", op: (m === doan[0].m ? "" : "0L 0, ") + op(m) }])),
+  };
 };
 /** Bốn style. */
 export const veTenDam = ({ huong, ten: G, vach, net: NET, khoi: KHOI, khoiDuo = KHOI }) => {
@@ -103,10 +120,10 @@ export const veTenDam = ({ huong, ten: G, vach, net: NET, khoi: KHOI, khoiDuo = 
     + Object.entries(H).map(([k, h]) => nhom("c" + k, bo(h(D.x), h(D.dk1), h(D.dk2), h(D.y), h(D.mp), h(D.n), c)) + thanh("x" + k, h(D.mp), h(D.x), c) + thanh("b" + k, h(D.n), h(D.y), c)).join("");
   const vachVe = (c) => {
     if (!vach) return "";
-    const N = KHUC(vach.dai), l = vach.dai / N, F = vach.f;
-    return net("yenv", `M${p([F, -vach.dai / 2])}L${p([F, vach.dai / 2])}`, c) + Array.from({ length: N }, (_, i) => {
-      const s = vach.dai * ((i + 0.5) / N - 0.5), a = s - l / 2 - (i && 0.04), b = s + l / 2 + (i < N - 1 && 0.04), o = (r, x, y) => `M${[[F - r, x], [F + r, x], [F + r, y], [F - r, y]].map(p).join("L")}Z`;
-      return nhom("v" + i, dac(o(1, a, b), c), dac(o(0.75, i ? a - 0.7 : a, i < N - 1 ? b + 0.7 : b), c), dac(cham([F, s - l / 2], i ? 0.9 : 1) + (i < N - 1 ? "" : cham([F, s + l / 2], 1)), c));
+    const { f: F, dai: l } = vach;
+    return mucCua(vach.vong).map((m) => {
+      const k = congCua(m, l), h = k ? Math.sin((k * l) / 2) / k : l / 2, e = F - (m * 2) / 3, r = k && so(1 / Math.abs(k));
+      return net(tenMuc(m), `M${p([e, -h])}${m ? `A${r} ${r} 0 0 ${m > 0 ? 1 : 0} ` : "L"}${p([e, h])}`, c, m ? AN : "");
     }).join("");
   };
   return {
@@ -119,7 +136,7 @@ export const veTenDam = ({ huong, ten: G, vach, net: NET, khoi: KHOI, khoiDuo = 
 
 // ---- arrow-bold-right-from-line ----
 export const HINH = {
-  huong: "phai", ten: TEN_TU_VACH, vach: { f: 2.3333, dai: 6 },
+  huong: "phai", ten: TEN_TU_VACH, vach: { f: 2.3333, dai: 6, vong: [-1.25, 1] },
   net: "M14.0813 18.472L21.5547 12.5214C21.8893 12.2547 21.8893 11.7454 21.5547 11.4787L14.0813 5.528C13.644 5.18 13 5.4907 13 6.0494V9H7.6667C6.9307 9 6.3333 9.5974 6.3333 10.3334V13.6667C6.3333 14.4027 6.9307 15 7.6667 15H13V17.9507C13 18.5093 13.6453 18.82 14.0813 18.472Z",
   khoi: "M22.1787 10.696L14.704 4.7453C14.1987 4.3427 13.5227 4.268 12.9427 4.548C12.3613 4.828 12 5.404 12 6.0493V8H7.6667C6.38 8 5.3333 9.0467 5.3333 10.3333V13.6667C5.3333 14.9533 6.38 16 7.6667 16H12V17.9507C12 18.596 12.3613 19.172 12.9427 19.452C13.176 19.564 13.424 19.6187 13.6693 19.6187C14.0373 19.6187 14.4013 19.4947 14.704 19.2547L22.1773 13.304C22.576 12.9853 22.8053 12.5107 22.8053 12C22.8053 11.4893 22.5773 11.0147 22.1787 10.696Z",
 };
@@ -128,9 +145,9 @@ export default {
   y: "Mũi tên tựa lưng vào vạch từ từ kéo lui, vạch oằn ra sau như dây cung căng hết cỡ, rồi dây bật phụt mũi tên vọt đi, dây còn rung qua lại mấy nhịp rồi lặng",
   spec: spec(DUR, {
     ...tenDam(DUR, HINH, {
-      mui: "235S -3.4, 280L -3.4, 380O 1, 470L 1, 690G 0", duoi: "235S -1.6, 285L -1.6, 405O 1.75, 470L 1.75, 690G 0", cup: "280L 0, 335O .9, 440G -.3, 600G 0",
+      mui: "235S -3.4, 280L -3.4, 385O 1, 470L 1, 690G 0", duoi: "235S -1.6, 285L -1.6, 325F -.1, 420O 1.55, 470L 1.55, 690G 0", cup: "280L 0, 335O .9, 440G -.3, 600G 0",
     }),
-    ...vachCong(DUR, HINH, { di: "235S -.28, 280L -.28, 370S .5, 450G .1, 600G 0", vong: "235S -.75, 280L -.75, 370S 1, 445S -.6, 520S .45, 595S -.3, 670S .15, 745S 0" }),
+    ...vachCong(DUR, HINH, { di: "235S -.28, 280L -.28, 345S .5, 470L .5, 640G 0", vong: "235S -.75, 280L -.75, 345S 1, 440S -.4, 520S .45, 595S -.3, 670S .15, 745S 0" }),
   }, { tron: true }),
   ve: veTenDam(HINH),
 };

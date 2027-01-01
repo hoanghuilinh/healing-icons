@@ -240,3 +240,8 @@
 | `caret-maximize-diagonal-2` | đá lửa: quẹt dọc khe rồi toé ra |
 | `caret-minimize` | ép khuôn hai nhịp: ngang rồi dọc, phòi bên kia |
 | `caret-minimize-diagonal` | hai con dê húc, ghì sừng, hất con dưới |
+| `arrows-through-line-y` | thụp như cái kích rồi rướn dài, hai nửa vạch bật sang bên |
+| `arrows-to-center` | bốn mũi bóp bóng nhỏ lại, bóng phồng hất ra |
+| `arrows-to-line-x` | trái húc, phải húc trả, vạch võng qua lại |
+| `arrows-to-line-y` | kẹp vạch như bàn cán, vạch dài ra, nhả thì co phắt |
+| `arrows-transaction` | ngạnh gạt xu chéo qua lại; tự do hai vợt quật xu |

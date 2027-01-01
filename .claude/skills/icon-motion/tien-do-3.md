@@ -37,7 +37,7 @@ Phạm vi (phiên A chuyển lời Linh, 01/01/2027): làm trọn đủ 20 nhóm
 |---|---|---|---|
 | 11/1 | arrows-left-right-trail, arrows-opposite-direction-x, arrows-opposite-direction-y, arrows-reduce-diagonal, arrows-reduce-diagonal-2 | xong | soát độc lập 2 lần; chưa xem chạy thật, Lottie, Safari, Firefox |
 | 11/2 | arrows-reduce-x, arrows-reduce-y, arrows-rotate-center, arrows-spin, arrows-through-line-x | xong | soát độc lập 2 lần; rotate-center nét đổi dày nhẹ (không thấy ở 24 px); chưa xem chạy thật, Lottie, Safari, Firefox |
-| 11/3 | arrows-through-line-y, arrows-to-center, arrows-to-line-x, arrows-to-line-y, arrows-transaction | đã sửa, đang soát lần hai | |
+| 11/3 | arrows-through-line-y, arrows-to-center, arrows-to-line-x, arrows-to-line-y, arrows-transaction | xong | soát độc lập 2 lần; to-center ở 16 px lúc bóp gần thành chấm khoảng 100 ms; to-line-y tự do cú dập 2,57 mỗi khung; transaction trong khung nhẹ nhất nhóm; chưa xem chạy thật, Lottie, Safari, Firefox |
 | 11/6 | branch-out, caret-all-directions, caret-down, caret-down-from-line, caret-down-to-line | xong | soát độc lập 2 lần; chưa xem chạy thật, Lottie, Safari, Firefox |
 | 11/7 | caret-expand-x, caret-expand-y, caret-left, caret-left-from-line, caret-left-to-line | xong | soát độc lập 2 lần; caret-expand-y ở 16 px Outline Duo lúc đạp gần thành một khối; chưa xem chạy thật, Lottie, Safari, Firefox |
 | 11/8 | caret-maximize, caret-maximize-diagonal, caret-maximize-diagonal-2, caret-minimize, caret-minimize-diagonal | xong | soát độc lập 2 lần; hai icon diagonal ở 16 px Outline Duo khe mờ xám lúc áp; chưa xem chạy thật, Lottie, Safari, Firefox |
@@ -45,3 +45,4 @@ Phạm vi (phiên A chuyển lời Linh, 01/01/2027): làm trọn đủ 20 nhóm
 | 11/12 | chevron-left, chevron-left-to-line, chevron-maximize-diagonal, chevron-maximize-diagonal-2, chevron-minimize-diagonal | xong | soát độc lập 2 lần; chevron-left tự do chỉnh nhịp sau lần soát cuối, đã đo và xem lại; chưa xem chạy thật, Lottie, Safari, Firefox |
 | 11/13 | chevron-minimize-diagonal-2, chevron-reduce-x, chevron-reduce-y, chevron-right, chevron-right-to-line | đã sửa, đang soát lần hai | |
 | 11/9 | caret-minimize-diagonal-2, caret-reduce-x, caret-reduce-y, caret-right, caret-right-from-line | đang làm | |
+| 11/4 | arrows-up-right-down-left, ascending-sorting, ascending-sorting-2, aspect-ratio-horizontal, aspect-ratio-horizontal-2 | đang làm | |

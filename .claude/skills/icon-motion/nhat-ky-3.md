@@ -94,6 +94,9 @@
 - **Dấu góc nghiêng hay uốn** (11/12): nghiêng quá 8 độ thì `chevron-left` đọc thành góc chéo; cánh cong úp vào vạch thì thành hai dấu góc lồng nhau, mất vạch. Cánh ngắn nhất 4,6, ngắn hơn là mẩu vụn ở 16 px.
 - **Hai góc bung ra** (11/12): cạnh dài thêm tối đa khoảng 6, quá nữa khép thành ô vuông, hết là dấu góc.
 - **Trôi về nhà** (11/12): đoạn về không được nhanh hơn nhịp chính, nếu không mắt thấy icon "bật lùi". Đo thẳng tốc độ đỉnh, kéo dài đoạn về.
+- **Bung từ thế đứng yên** (11/3): `O` sau một quãng giữ nhảy 2 đến 2,7 đơn vị ngay khung đầu; dùng `S` (còn 1,3 đến 1,4) mà vẫn đọc là bung.
+- **Vật nhỏ qua lại giữa hai tên** (11/3, arrows-transaction): vật và hai tên cùng dạt một phía thì cả icon như lắc nhẹ. Cho vật đi chéo, xa hơn, hai tên đi ít hơn.
+- **Nét ngang dùng `d` mà xoay** (11/3): bị răng cưa; bẻ dọc đoạn giấu ở cuối nét, giữ tổng dài (`arrows-through-line-y.mjs`).
 
 ## Ý đã dùng
 | Icon | Động tác |

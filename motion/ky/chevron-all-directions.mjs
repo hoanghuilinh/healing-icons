@@ -4,7 +4,7 @@ const H = { L: 4.2426 };
 export const BON = [["n", { ...H, d: [12, 2.3333], h: 270 }], ["p", { ...H, d: [21.6667, 12], h: 0 }], ["x", { ...H, d: [12, 21.6667], h: 90 }], ["t", { ...H, d: [2.3333, 12], h: 180 }]];
 /** Một dấu bị bi đập ở mốc T: bật ra xa di, xoè mo độ rồi khép lại. */
 export const bat = (T, di, mo, k = 1) => ({ tien: `${T}L 0, ${T + 75 * k}O ${di}, ${T + 215 * k}G ${-0.16 * di}, ${T + 330 * k}G 0`, m: `${T}L 0, ${T + 80 * k}O ${mo}, ${T + 220 * k}G ${-0.4 * mo}, ${T + 335 * k}G 0` });
-const DUR = 940, MOC = [215, 335, 455, 575], D = 2;
+const DUR = 940, MOC = [205, 320, 435, 550], D = 2;
 const TRON = "M12 14.667a2.667 2.667 0 1 0 0-5.334 2.667 2.667 0 0 0 0 5.334", DIA = "M12 15.6667a3.6667 3.6667 0 1 0 0-7.3333 3.6667 3.6667 0 0 0 0 7.3333", DIA2 = "M12 15.6667C14.0251 15.6667 15.6667 14.0251 15.6667 12 15.6667 9.975 14.0251 8.3333 12 8.3333 9.975 8.3333 8.3333 9.975 8.3333 12 8.3333 14.0251 9.975 15.6667 12 15.6667Z";
 const TO = [
   "M12.7067 1.6267c-.3907-.3907-1.024-.3907-1.4147 0l-3 3c-.3907.3907-.3907 1.024 0 1.4147s1.024.3907 1.4147 0l2.2933-2.2933 2.2933 2.2933c.1947.1947.4507.2933.7067.2933s.512-.0973.7067-.2933c.3907-.3907.3907-1.024 0-1.4147l-3-3Z",
@@ -16,8 +16,8 @@ const goc = veGoc(BON.map(([ten, hinh], i) => ({ ten, hinh, to: TO[i] })));
 export default {
   y: "Tâm là viên bi: tụt lấy đà rồi bật lên trên, sang phải, xuống dưới, sang trái, đập dấu nào dấu đó xoè ra nẩy đi, xong bi lăn về giữa",
   spec: spec(DUR, {
-    bi: { o: "12 12", ty: `105S .9, ${MOC[0]}G ${-D}, ${MOC[1]}S 0, ${MOC[2]}S ${D}, ${MOC[3]}S 0`, tx: `${MOC[0]}L 0, ${MOC[1]}S ${D}, ${MOC[2]}S 0, ${MOC[3]}S ${-D}, 740G .35, 870G 0` },
-    ...Object.assign({}, ...BON.map(([ten, hinh], i) => nhipGoc(ten, hinh, bat(MOC[i], 1.15, 18), DUR))),
+    bi: { o: "12 12", ty: `105S .9, ${MOC[0]}G ${-D}, ${MOC[1]}S 0, ${MOC[2]}S ${D}, ${MOC[3]}S 0`, tx: `${MOC[0]}L 0, ${MOC[1]}S ${D}, ${MOC[2]}S 0, ${MOC[3]}S ${-D}, 710G .35, 850G 0` },
+    ...Object.assign({}, ...BON.map(([ten, hinh], i) => nhipGoc(ten, hinh, bat(MOC[i], 1.17, 27), DUR))),
   }, { tron: true }),
   ve: {
     outline: '<circle data-part="bi" data-color="color-2" cx="12" cy="12" r="2.667" fill="none" stroke-width="2" style="stroke:var(--hi-c2,currentColor)"/>' + goc.outline,

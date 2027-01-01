@@ -1,7 +1,7 @@
 import { spec, net, mang, mo, AN } from "./_dung.mjs";
 import { doc } from "../ky-td/_td.mjs";
 // Gốc của cả họ chevron. Dấu góc là hai lá mềm chung một khớp ở đỉnh; lúc nghỉ là path gốc, lúc động là các đốt nét dày 2, đầu tròn.
-//   hình   { d: [x, y] đỉnh, h: hướng chỉ (độ: 0 phải, 90 xuống, 180 trái, 270 lên), L: dài một cánh, m: nửa góc mở (45), n: số đốt mỗi cánh (1 thẳng, 3 uốn được), them: đoạn dài thêm tối đa }
+//   hình   { d: [x, y] đỉnh, h: hướng chỉ (độ: 0 phải, 90 xuống, 180 trái, 270 lên), L: dài một cánh, m: nửa góc mở (45), n: số đốt mỗi cánh (1 thẳng, 3 khi uốn dưới 15 độ, 5 khi uốn từ 15 độ vì 3 đốt lộ khúc gãy), them: đoạn dài thêm tối đa }
 //   nhịp   mỗi mục là dãy mốc "150S -3, ..." hoặc hàm (ms) => số:
 //          tien (tới trước theo hướng chỉ), x, y (dời theo khung), m (mở thêm mỗi cánh, độ, âm là khép), c (uốn từ gốc tới ngọn, độ, dương là ngọn oằn ra), l (dài thêm)
 //          riêng từng cánh: ma mb, ca cb, la lb. Cánh a: xuống = phải, lên = trái, phải = trên, trái = dưới. ma dương và mb âm bằng nhau = cả dấu xoay quanh đỉnh theo chiều kim đồng hồ.

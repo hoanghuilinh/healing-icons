@@ -1,8 +1,16 @@
 # Nối chuyển động mới vào web, SVG động, Lottie: kết quả thử 20 icon (01/01/2027)
 
-Linh duyệt thử trước khi làm tiếp hàng trăm icon. Thử 20 icon x 4 style x 12 thời điểm, chạy trên bản chép. **Icon không phải sửa; bộ xuất phải sửa trước khi nối.** Bản vá thử (chạy đúng cả 20 icon): `noi-vao-web-va-thu.txt`, chỉ để tham khảo.
+Linh duyệt thử trước khi làm tiếp hàng trăm icon. Thử 20 icon x 4 style x 12 thời điểm, chạy trên bản chép. **Icon không phải sửa; bộ xuất phải sửa trước khi nối (đã sửa, còn mục 5).** Bản vá thử (chạy đúng cả 20 icon): `noi-vao-web-va-thu.txt`, chỉ để tham khảo.
 
-## Lỗi bộ xuất
+## Đã sửa (01/01/2027, mục 1, 2, 3, 4, 6 ở cuối file)
+- Chuyển động cũ không đổi: 14.012 SVG động và 14.012 Lottie giống từng byte. `motion-core.ts`, `motion-runtime.ts` không sửa nên gói npm không đổi.
+- Kết quả 31 icon mẫu (có 9 icon lớp gộp có `transform`, `follow-obj-down`, `follow-obj-right`) và 40 icon ngẫu nhiên x 4 style x 13 thời điểm: SVG động lệch tối đa 0,55%, Lottie trung vị 1,2%; chỉ `conversion` quá 10% (15,3%, răng cưa ở hai nét ngang, nhìn không khác). Bản tự do, 20 icon: SVG tối đa 0,96%.
+- `follow-obj-down`, `follow-obj-right`: ở 60, 120, 144 Hz không khung nào trống hay có hai hình chồng, cả SVG động và Lottie.
+- So lại: `node --experimental-strip-types scripts/motion-vat/so-xuat.ts <tên,tên> [--tu-do] [--ngau 40] [--anh <thư mục>]`, không cần build.
+- Khi nối: chọn bản bằng `artFor({ ky, td }, "inline" | "img" | "lottie")`, bản tự do nhúng thẳng thì gọi `animatedSvg` với `free: true`.
+- Còn lưu ý: hai bản chép y hệt của cùng một file trên một trang vẫn chung id mặt nạ (kiểu hover thì mặt nạ của bản thứ hai chạy theo bản đầu).
+
+## Lỗi bộ xuất (lúc thử, nay đã sửa)
 | Lỗi | Icon dính | Chỗ trong mã |
 |---|---|---|
 | Animated SVG: phần nằm trong `g[data-lop]` và `mask` đứng yên, có khi mất hình | 16/20 | `src/lib/motion-export.ts:36`, `motion-css.ts:22,49`, `scripts/icons-build.ts:261` |
@@ -21,11 +29,11 @@ Linh duyệt thử trước khi làm tiếp hàng trăm icon. Thử 20 icon x 4 
 SVG động trung vị 3,7 KB, lớn nhất 15,7; Lottie 3,4 và 15. Cả 990 icon thô: 88 MB và 114 MB. Bớt mốc 0,02 đơn vị không lợi cho SVG; nới `TOL` của Lottie giảm khoảng 24%.
 
 ## Thứ tự sửa khi nối
-1. SVG động: duyệt phần tử bằng `movers()` (`motion-runtime.ts:18`), chọn bằng class thay `:nth-child`, độ mờ gốc của `data-an` là 1, thay `ID` bằng mã riêng từng file; `icons-build.ts` cần bản `movers` cho `XNode`.
-2. Lottie: mỗi `g[data-lop]` thành một precomp mang độ mờ và `transform` của nó; mỗi mask thành precomp luma matte (`td:1`, `tt:3`).
-3. `svg-node.ts`: nhận nháy đơn.
-4. Bản tự do: `overflow:visible` cho SVG nhúng; ảnh `<img>` và Lottie dùng bản trong khung.
+1. **Xong.** SVG động: duyệt phần tử bằng `movers()` (`motion-runtime.ts:18`), chọn bằng class thay `:nth-child`, độ mờ gốc của `data-an` là 1, thay `ID` bằng mã riêng từng file; `icons-build.ts` cần bản `movers` cho `XNode`.
+2. **Xong.** Lottie: mỗi `g[data-lop]` thành một precomp mang độ mờ và `transform` của nó; mỗi mask thành precomp luma matte (`td:1`, `tt:3`).
+3. **Xong.** `svg-node.ts`: nhận nháy đơn.
+4. **Xong.** Bản tự do: `overflow:visible` cho SVG nhúng; ảnh `<img>` và Lottie dùng bản trong khung.
 5. Khởi động: sửa `samplePlan` (nhớ kết quả, tìm mốc nhị phân), tính sẵn lúc trình duyệt rảnh.
-6. `motion:verify`: so theo `movers` hoặc điểm ảnh (nay chỉ so con trực tiếp của `<svg>`), thêm icon có mask.
+6. **Xong.** `motion:verify`: so theo `movers` hoặc điểm ảnh (nay chỉ so con trực tiếp của `<svg>`), thêm icon có mask.
 
 Chưa kiểm: Safari, Firefox, điện thoại thật, Lottie ngoài lottie-web, SVGO có giữ `mask` và `data-lop` không, kiểu hover.

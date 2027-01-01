@@ -22,9 +22,9 @@ import { strToU8, zipSync } from "fflate";
 import { normalizeSvg } from "./lib/svg-normalize.ts";
 import { STYLES, STYLE_LABELS, VIEW_BOX, type IconMeta, type StyleId } from "../src/lib/icon-types.ts";
 import { UI_ICONS } from "./ui-icons.ts";
-import { attr, bboxOf, parseSvgBody, serialize, setAttr, strokedShapes } from "../src/lib/svg-node.ts";
+import { parseSvgBody, serialize } from "../src/lib/svg-node.ts";
 import { lottieOf } from "../src/lib/motion-lottie.ts";
-import { animationCss, type ExportEl } from "../src/lib/motion-css.ts";
+import { staticAnimatedSvg } from "./lib/animated-svg.ts";
 import { resolveSpec } from "../src/lib/motion-presets.ts";
 import { tagAtoms } from "./lib/atoms.ts";
 import type { KeyframeSpec } from "../src/lib/motion-core.ts";
@@ -257,23 +257,7 @@ for (const icon of sorted) {
     const body = icon.bodies[style];
     if (!body) continue;
     const spec = resolveSpec(resolvedKf[icon.name], icon.name, icon.category, style, fits[icon.name]);
-    const kids = parseSvgBody(body);
-    const els: ExportEl[] = kids.map((n) => ({
-      part: attr(n, "data-part"),
-      color2: attr(n, "data-color") === "color-2" || n.children.some((c) => attr(c, "data-color") === "color-2"),
-      bbox: () => bboxOf(n),
-      opacity: parseFloat(attr(n, "opacity") ?? "1"),
-      stroked: strokedShapes(n).length > 0,
-      dashSelf: () => setAttr(n, "pathLength", "1"),
-      dashShapes: () => {
-        const shapes = strokedShapes(n);
-        shapes.forEach((x) => setAttr(x, "pathLength", "1"));
-        return shapes.length;
-      },
-    }));
-    const cls = `hi-${icon.name}-${style}`;
-    const css = animationCss(els, spec, cls, "loop");
-    const out = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="${VIEW_BOX}" class="${cls}">${serialize(kids)}<style>${css}</style></svg>\n`;
+    const out = `${staticAnimatedSvg(body, spec, { cls: `hi-${icon.name}-${style}`, trigger: "loop" })}\n`;
     animBytes += out.length;
     writeFileSync(path.join(animDir, style, `${icon.name}.svg`), out);
   }

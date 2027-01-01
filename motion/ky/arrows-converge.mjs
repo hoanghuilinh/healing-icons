@@ -34,15 +34,15 @@ const ve = (c) => (khoet(nuaDen(12.07), net("ak", NUA, c, AN), "a") + khoet(nuaD
 const mui = () => [["a", 1], ["b", -1]].map(([p, h]) => { const x = h > 0 ? MUI[0] : 24 - MUI[0]; return [["t", -1], ["d", 1]].map(([k, v]) => net(p + k, `M${so(x)} ${MUI[1]}L${so(x - h * CANH)} ${so(MUI[1] + v * CANH)}`, 1, AN)).join(""); }).join("");
 const KHUNG = "M10.0107 18.3333H5C3.5267 18.3333 2.3333 17.14 2.3333 15.6667V8.3333C2.3333 6.86 3.5267 5.6667 5 5.6667H19C20.4733 5.6667 21.6667 6.86 21.6667 8.3333V15.6667C21.6667 17.14 20.4733 18.3333 19 18.3333H14.0107";
 const DAU = net("yen", "M17 15.3333 14.0107 18.3227 17 21.3133M7.02 15.3333 10.0107 18.3227 7.02 21.3133"), vien = (c) => net("yen", KHUNG, c) + ve(c) + DAU + mui();
-/** Lòng mờ của Outline Duo: khung hở thì cạn, hai đầu gặp nhau thì đầy lại. */
-export const longKhung = (vao, op) => ({ nen: { o: "12 12", sx: nhan(vao, -1 / 9.6667, 1), op } });
-const DUR = 950, VAO = "110S 1.95, 465L 1.95, 555O -.6, 725S .15, 870S 0";
+/** Lòng mờ của Outline Duo: co giãn theo khung, luôn hiện vì hai đầu mũi không lùi quá cạnh dưới. */
+export const longKhung = (vao) => ({ nen: { o: "12 12", sx: nhan(vao, -1 / 9.6667, 1) } });
+const DUR = 870, VAO = "200S 1.95, 385L 1.95, 475O -.6, 645S .15, 790S 0";
 export default {
-  y: "Hai đầu mũi tên lùi men theo cạnh dưới ra tới hai góc khung, khung thót lại, rồi cả hai phóng vòng qua góc dưới lao vào nhau, đụng đánh cộp ở giữa, ép sát một thoáng rồi dội ra làm khung phình hai bên rồi nằm yên",
+  y: "Hai đầu mũi tên lùi ra hai phía dọc cạnh dưới, khung bị ép thót lại, rồi cả hai phóng vụt lao vào nhau, đụng đánh cộp ở giữa, ép sát một thoáng rồi dội ra làm khung phình hai bên rồi nằm yên",
   spec: spec(DUR, {
-    yen: yenNghi(DUR), ...longKhung(VAO, "0L 1, 30L 1, 130S 0, 465L 0, 550O 1"),
-    ...nuaKhung(DUR, "a", { mui: "215S -4.5, 250L -4.5, 350F -4.1, 403L -1.9, 422L -1.45, 465L -1.45, 565O -.35, 725S .1, 870S 0", vao: VAO, cup: "220L 0, 425S 7, 465L 7, 520O -12, 715S 0" }),
-    ...nuaKhung(DUR, "b", { mui: "228S -4.5, 258L -4.5, 350F -4.1, 403L -1.9, 422L -1.45, 465L -1.45, 565O -.35, 725S .1, 870S 0", vao: VAO, cup: "245L 0, 425S 7, 465L 7, 520O -12, 715S 0" }),
+    yen: yenNghi(DUR), ...longKhung(VAO),
+    ...nuaKhung(DUR, "a", { mui: "228S -3.5, 264L -3.5, 342L -1.45, 385L -1.45, 485O -.35, 645S .1, 790S 0", vao: VAO, cup: "200L 0, 345S 7, 385L 7, 440O -12, 635S 0" }),
+    ...nuaKhung(DUR, "b", { mui: "236S -3.5, 272L -3.5, 342L -1.45, 385L -1.45, 485O -.35, 645S .1, 790S 0", vao: VAO, cup: "200L 0, 345S 7, 385L 7, 440O -12, 635S 0" }),
   }, { tron: true }),
   ve: {
     outline: vien(2),

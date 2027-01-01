@@ -102,6 +102,8 @@
 - **Lấy đà không được nhanh hơn động tác chính** (11/13): icon "thu vào" mà dạt ra nhanh hơn trượt vào thì đọc ngược nghĩa. So tốc độ hai đoạn.
 - **Cú sập bằng `F`** (11/13, chevron-reduce-y): `F` dốc đứng ở cuối, nhảy 3 đơn vị mỗi khung dù kéo dài; dùng `S`.
 - **Góc nét họ caret lúc bẹp** (11/9): phóng từ khoảng 200 px thấy chỗ nối hơi đậm. Đã đo: đường tâm khớp tới 0,006 đơn vị, chỗ đậm là hai mép khử răng cưa chồng nhau. Đã thử rút đoạn lấn (0,25 xuống 0,04) và siết sai số: gần như không khác, tốn thêm 20 đến 30% dữ liệu, nên giữ nguyên.
+- **Hàm vòng kín** (11/14, `circle-arrow-down.mjs`): `nhipVong`, `veVong`, `lun`, `tenTron(h)`, `nhipTen`; đã dựng thử hướng 0, 90, 180, 270, nét vòng 1,94 đến 2,05. Vòng hơi xám ở màn 1x cỡ 16, 20 px là do trình duyệt làm mềm lớp động, không phải lỗi hàm.
+- **Nảy trả không nhanh hơn cú rơi** (11/14, circle-arrow-down tự do): icon chỉ xuống mà nảy lên nhanh hơn thì nghĩa bị yếu.
 
 ## Ý đã dùng
 | Icon | Động tác |

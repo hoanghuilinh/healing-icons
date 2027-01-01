@@ -82,18 +82,53 @@ export const veHopMieng = (H, T, dac = false) => {
     "fill-duo": mo(0.4, K(2)) + veTen(T, 1),
   };
 };
+// ===== Hộp vẽ liền một đường: khi vách phồng cong thì mỗi dáng là một đường kín cung thật, thay nhau từng khung (không mối nối, không gãy khúc) =====
+// H và moc như hopMieng. parts: { ...hopLien(dur, H, moc), ...tenKeo(...) }; ve: veHopLien(dur, H, moc, T). Dáng gần như đứng yên thì gộp chung một đường.
+// Lúc đổi hình tránh các khung của màn 60, 90, 120, 144 Hz (quãng đổi 1,6 ms: hình mới hiện đủ trong 0,6 ms rồi `track` mới tắt hình cũ; để 0,6 chứ không 1 vì sai số số thực làm `track` bỏ sót), để khung nào cũng đúng một hình.
+// Bộ nướng khung (samplePlan) lấy mẫu đều rồi bỏ mốc nào cách mẫu trước dưới 0,5 ms: mốc bị bỏ là hai hình mờ chéo suốt một khung, nên tránh cả chỗ đó.
+const docDoi = (t, dur) => {
+  const g = dur / Math.round(dur * 0.06), du = (x, k) => x - Math.floor(x / k + 1e-6) * k, hong = (x) => [0, 0.6, 1, 1.6].some((k) => du(x + k, g) < 0.56);
+  const xa = (x) => Math.min(...[60, 90, 120, 144].map((hz) => { const k = 1000 / hz, u = du(x, k); return Math.min(u, k - u - 1.6); }));
+  let tot = null;
+  for (let x = Math.max(2, t - 7); x < t + 7; x += 0.1) { const y = +x.toFixed(1); if (!hong(y) && (tot === null || xa(y) > xa(tot))) tot = y; }
+  return tot;
+};
+const dangLien = (dur, H, moc) => {
+  const f = ["nhay", "lun", "ha", "khep", "phinh", "vong"].map((k) => (moc[k] ? doc("tx", moc[k], dur) : () => 0)), K60 = 1000 / 60, n = Math.ceil((dur - 8) / K60), T = (i) => (i ? docDoi(i * K60 - 8.5, dur) : 0), ra = [];
+  for (let i = 0; i < n; i++) {
+    const v = f.map((g) => g(Math.min(dur, i * K60))), cu = ra.at(-1);
+    if (cu && v.every((x, j) => Math.abs(x - cu.v[j]) < (j === 2 ? 0.4 : 0.02))) cu.b = T(i + 1); else ra.push({ v, a: T(i), b: T(i + 1) });
+  }
+  return ra;
+};
+export const hopLien = (dur, H, moc) => {
+  const yen = { o: "12 12", op: `0L 1, 1L 0, ${dur - 4}L 0, ${dur - 3}L 1` }, m = dangLien(dur, H, moc), gio = (x) => +x.toFixed(1);
+  return { hy: yen, fy: yen, ...Object.fromEntries(m.map(({ a, b }, i) => [`k${i}`, { o: "12 12", op: [i ? `0L 0, ${gio(a)}L 0, ${gio(a + 0.6)}L 1` : "0L 0, 1L 1", i < m.length - 1 ? `${gio(b)}L 1, ${gio(b + 0.6)}L 0` : `${dur - 4}L 1, ${dur - 3}L 0`].join(", ") }])) };
+};
+const duongLien = (H, [nhay, lun, ha, khep, phinh, vong]) => {
+  const c1 = [H.x1 + R, H.y1 + R + nhay + lun], c2 = [H.x1 + R, H.y2 - R + nhay], pv = goc2(phinh, c2[1] - c1[1]), pd = goc2(vong, H.x2 - H.x1 - 2 * R), P = (c, g) => [c[0] + R * Math.cos(g * RAD), c[1] + R * Math.sin(g * RAD)], x2 = (n) => +n.toFixed(2);
+  const goc = P(c1, 270 - ha), l = H.mep - R + khep, moi = [goc[0] + l * Math.cos(ha * RAD), goc[1] - l * Math.sin(ha * RAD)], a = P(c1, 180 + pv), b = P(c2, 180 - pv), c = P(c2, 90 + pd), soi = ([x, y]) => [24 - x, y], w = (p) => p.map(x2).join(" ");
+  // Cung nối hai điểm, tiếp tuyến liền với góc bo ở hai đầu (q: góc nghiêng ở đầu cung, dương là phồng ra).
+  const cung = (p, d, q) => { const r = Math.hypot(d[0] - p[0], d[1] - p[1]) / 2 / Math.sin(Math.abs(q) * RAD); return Math.abs(q) < 0.15 ? `L${w(d)}` : `A${x2(r)} ${x2(r)} 0 0 ${q > 0 ? 0 : 1} ${w(d)}`; }, bo = (d) => `A${x2(R)} ${x2(R)} 0 0 0 ${w(d)}`;
+  return { d: `M${w(moi)}L${w(goc)}${bo(a)}${cung(a, b, pv)}${bo(c)}${cung(c, soi(c), pd)}${bo(soi(b))}${cung(soi(b), soi(a), pv)}${bo(soi(goc))}L${w(soi(moi))}`, moi, mieng: (len) => `L${x2(24 - moi[0])} ${x2(moi[1] - len)}Q12 ${x2(moi[1] - len + 2.4 * Math.max(0, Math.sin(ha * RAD)))} ${x2(moi[0])} ${x2(moi[1] - len)}Z` };
+};
+/** Bốn style của hộp vẽ liền, bản Fill là nét như Outline. */
+export const veHopLien = (dur, H, moc, T) => {
+  const m = dangLien(dur, H, moc).map(({ v }) => duongLien(H, v)), moi_ = (g) => m.map((q, i) => g(`k${i}`, q)).join("");
+  const nghi = /d="([^"]+)"/.exec(vienHop(H, nenNet, true))[1], vien = net("hy", nghi) + moi_((k, q) => net(k, q.d, 1, AN)), nen = mang("fy", khoi(H.x1, H.x2, H.nen, H.y2, R), 2) + moi_((k, q) => mang(k, q.d + q.mieng(H.y1 - H.nen), 2, AN));
+  const dac = mang("fy", khoi(H.x1 - 1, H.x2 + 1, H.y1 - 1, H.y2 + 1, R + 1), 2) + moi_((k, q) => net(k, q.d + q.mieng(0), 2, AN).replace('fill="none"', "").replace('style="stroke:', 'style="fill:var(--hi-c2,currentColor);stroke:'));
+  return { outline: vien + veTen(T, 2), "outline-duo": mo(0.3, nen) + vien + veTen(T, 1), fill: vien + veTen(T, 2), "fill-duo": mo(0.4, dac) + veTen(T, 1) };
+};
 // ===== download-2 =====
-const H = { x1: 3, x2: 21, y1: 4.3333, y2: 19.6667, mep: 4.6667, nen: 4, khuc: 4, vach: 5 }, T = { chop: [12, 15.6667], canh: [[16, 11.6667], [8, 11.6667]], duoi: [12, 4.3333] };
-/** nuot: mọi bộ phận của một lượt nuốt; ten: mốc mũi tên; h: hộp nhiều khúc hơn khi phồng mạnh (vẽ bằng veNuot(h)). */
-export const HOP = H, veNuot = (h) => veHopMieng(h, T);
-export const nuot = (dur, moc, ten, h = H) => spec(dur, nhe({ ...hopMieng(dur, h, moc), ...tenKeo(dur, T, ten) }), { tron: true });
+const H = { x1: 3, x2: 21, y1: 4.3333, y2: 19.6667, mep: 4.6667, nen: 4 }, T = { chop: [12, 15.6667], canh: [[16, 11.6667], [8, 11.6667]], duoi: [12, 4.3333] };
+/** nuot: { spec, ve } của một lượt nuốt; moc: mốc của hộp; ten: mốc mũi tên. */
+export const nuot = (dur, moc, ten) => ({ spec: spec(dur, { ...hopLien(dur, H, moc), ...nhe(tenKeo(dur, T, ten)) }, { tron: true }), ve: veHopLien(dur, H, moc, T) });
 export default {
   y: "Hai mép hộp há ngược lên, mũi tên rụt lại rồi lao tọt cả đuôi vào trong, hai mép ngậm kín miệng, bụng hộp phồng tròn nuốt ực một cái, rồi miệng ợ bật ra cho đuôi mũi tên thò lên như cũ",
-  spec: nuot(960, {
+  ...nuot(960, {
     ha: "165S 24, 315L 24, 385G -7, 510L -7, 600S 15, 760G -2, 870G 0", khep: "315L 0, 385G 4.35, 510L 4.35, 580G 0",
     phinh: "165S -.4, 320L -.4, 420O 1.5, 510L 1.4, 650G -.3, 800G 0", vong: "320L 0, 420O 1.3, 510L 1.2, 650G -.25, 800G 0", nhay: "320L 0, 420O .6, 510L .6, 640G -.3, 800G 0",
   }, {
-    mui: "165S -2.8, 205L -2.8, 325F 1.2, 400O 2.5, 510L 2.5, 650G -.7, 810G 0", duoi: "165S -2.1, 210L -2.1, 335F 4.2, 400O 5.4, 515L 5.4, 655G -.8, 815G 0", cup: "205L 0, 300S 8, 400O -5, 510L -5, 640G 0",
+    mui: "165S -2.8, 205L -2.8, 325F .7, 405O 2.5, 510L 2.5, 650G -.7, 810G 0", duoi: "165S -2.1, 210L -2.1, 335F 3.7, 405O 5.4, 515L 5.4, 655G -.8, 815G 0", cup: "205L 0, 300S 8, 400O -5, 510L -5, 640G 0",
   }),
-  ve: veHopMieng(H, T),
 };

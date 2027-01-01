@@ -15,7 +15,7 @@ export default {
   y: "Mũi tên sà vào lòng góc khung, hai cạnh góc khép lại như vòng tay ôm siết lấy, hai cánh mũi tên thu vào, ôm một lúc rồi góc mở rộng tay nhả ra cho mũi tên trượt về",
   spec: spec(DUR, tenVaoGoc(DUR, HINH, {
     ten: { mui: "110S -1.2, 130L -1.2, 300G 2.4, 540S 2.6, 560L 2.6, 730S -.9, 900S 0", duoi: "110S -.4, 135L -.4, 330G 3, 570L 3, 750S -.9, 910S 0", cup: "265L 0, 400S 11, 550L 11, 640O -5, 820S 0" },
-    goc: { khep: "215L 0, 395S 17, 450S 15, 510S 17.5, 535L 17.5, 665O -9, 800S 3, 930S 0", di: "215L 0, 395S -.8, 535L -.8, 665O .9, 820S 0" },
+    goc: { khep: "215L 0, 395S 14, 450S 12, 510S 14.5, 535L 14.5, 665O -9, 800S 3, 930S 0", di: "215L 0, 395S -.8, 535L -.8, 665O .9, 820S 0" },
   }), { tron: true }),
   ve: veRoiGoc(HINH, VE),
 };

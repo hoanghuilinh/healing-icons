@@ -9,16 +9,16 @@ const TEN = [
 ];
 /** Hai nửa vạch là hai mảnh văng: mỗi mảnh xoay quanh chính giữa nó; nửa trên (vd) và nửa dưới (vn) ghi mốc riêng. Xoay hết nửa vòng thì trùng hình cũ nên không phải quay ngược về. */
 export const manhVang = (tren, duoi) => ({ vd: { o: "11 7.8333", deu: 180, tx: tren.x, ty: tren.y, r: tren.r }, vn: { o: "11 18.1667", deu: 180, tx: duoi.x, ty: duoi.y, r: duoi.r } });
-const DUR = 950;
+const DUR = 900;
 export default {
   y: "Mũi tên rút lùi, hai cánh móc kéo vạch lùi theo, rồi đâm thủng: thân xé toạc vạch, hai nửa vạch văng bật ra hai phía lộn nửa vòng, rồi chập lại kẹp lấy thân mũi tên",
   spec: spec(DUR, {
     ...tenManh(DUR, HINH, {
-      mui: "170S -3.4, 205L -3.4, 295F 1.4, 340O 2.2, 480L 2.2, 690S -.4, 850S 0", duoi: "170S -1, 215L -1, 315F .8, 400O 3.6, 490L 3.6, 710S -.5, 860S 0", cup: "205L 0, 290F 14, 370O -5, 580S 0",
+      mui: "125S -4.3, 160L -4.3, 250F 1.4, 295O 2.2, 435L 2.2, 645S -.4, 805S 0", duoi: "130S -1, 170L -1, 270F .8, 355O 3.6, 445L 3.6, 665S -.5, 815S 0", cup: "160L 0, 245F 14, 325O -5, 535S 0",
     }),
     ...manhVang(
-      { x: "62L 0, 172S -1.7, 300L -1.7, 420S 1.6, 455L 1.6, 640S 0", y: "242L 0, 362S -5.5, 455L -5.5, 640S .2, 710S -.3, 810S 0", r: "246L 0, 366L -88, 455L -104, 640S -187, 725S -177, 825S -180" },
-      { x: "62L 0, 172S -1.7, 250L -1.7, 390S 2, 420L 2, 590S 0", y: "245L 0, 340O 3.1, 430L 3.1, 595S -.1, 665S .25, 775S 0", r: "242L 0, 350L 84, 430L 102, 595S 190, 680S 176, 790S 180" }),
+      { x: "40L 0, 128S -2.6, 255L -2.6, 375S 1.6, 410L 1.6, 595S 0", y: "197L 0, 317S -5.5, 410L -5.5, 595S .2, 665S -.3, 765S 0", r: "201L 0, 321L -88, 410L -104, 595S -187, 680S -177, 780S -180" },
+      { x: "40L 0, 128S -2.6, 205L -2.6, 345S 2, 375L 2, 545S 0", y: "200L 0, 295O 3.1, 385L 3.1, 550S -.1, 620S .25, 730S 0", r: "197L 0, 305L 84, 385L 102, 550S 190, 635S 176, 745S 180" }),
   }, { tron: true }),
   ve: veXuyen(HINH, TEN, { vd: "M11 3.6667V12", vn: "M11 20.3333V16" }),
 };

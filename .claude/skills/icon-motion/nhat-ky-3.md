@@ -268,3 +268,8 @@
 | `chevron-up-right-down-left` | khép thành hình thoi, nụ phồng tròn, nở như hoa |
 | `circle-arrow-down` | tên rơi, vòng lún bẹp như nệm rồi hất nhẹ |
 | `circle-arrow-in` | miệng há, tên luồn vào, ngậm kín, nuốt, hé lại |
+| `arrows-up-right-down-left` | căng tấm vải, bốn mũi kéo lần lượt, mũi đối diện bị lôi vào |
+| `ascending-sorting` | tên thụp rồi vọt, ba dòng dài ra từ dưới lên, tên đội dòng trên |
+| `ascending-sorting-2` | tên trườn qua góc, húc dòng đầu, các dòng đổ xuống một nấc |
+| `aspect-ratio-horizontal` | khung bóp thành khung đứng rồi kéo giãn thành màn rạp |
+| `aspect-ratio-horizontal-2` | khung đổ nghiêng, hai góc phóng ra đập khung ngay lại |

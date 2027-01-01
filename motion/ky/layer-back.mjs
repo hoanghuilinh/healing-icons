@@ -61,10 +61,15 @@ export const lopTen = (dur, H, moc) => {
   const cuoi = ([x, y], [[a, b], [e, f]]) => ((x - e) * (e - a) + (y - f) * (f - b) > 0 ? 3.3 : 3.97);
   const vien = (k, t) => {
     const S = thoi(C(k, t)), A = dat(k, t), te = tenLuc(t), kia = k === "a" ? "b" : "a", m = chia(t), nguong = H[kia] ? KHE * Math.sqrt(k === "a" ? m : 1 - m) : 0, O = nguong ? mau(thoi(C(kia, t))).map(dat(kia, t)) : null, den = O && (k === "a" ? m === 1 : m === 0);
+    const LAN = H.b ? [-1, -0.67, -0.33, 0.33, 0.67, 1].map((e) => t + (e * 1000) / 60).filter((x) => x > 0 && x < dur && t > 0).map((x) => {
+      const A2 = dat(k, x), t2 = tenLuc(x), n2 = chia(x), O2 = (k === "a" ? n2 : 1 - n2) > 0.5 ? mau(thoi(C(kia, x))).map(dat(kia, x)) : null;
+      return (p) => { const q = A2(p); let d = Math.min(cachDoan(q, t2.than), ...t2.canh.map((e) => cachDoan(q, e))); if (O2) d = trong(q, O2) ? -9 : Math.min(d, ...O2.map((e, i) => cachDoan(q, [e, O2[(i + 1) % O2.length]]))); return 2.2 - d; };
+    }) : [];
     return conThay(S, (p) => {
       const q = A(p); let v = Math.max(cuoi(q, te.than) - cachDoan(q, te.than), (H.b ? 3.05 : 2.9) - Math.min(...te.canh.map((e) => cachDoan(q, e))));
       if (O) v = Math.max(v, den && trong(q, O) ? 9 : nguong - Math.min(...O.map((e, i) => cachDoan(q, [e, O[(i + 1) % O.length]]))));
-      return v;
+      // Dáng này còn hiện tới lúc đổi sang dáng sau, có thể gần một khung hình trước và sau t: ở khoảng đó nét vẫn không được chạm tấm kia hay mũi tên (tim tới tim ít nhất 2,2).
+      return LAN.reduce((m, n) => Math.max(m, n(p)), v);
     });
   };
   // Tấm dưới ở bản Fill: dải lộ ra mỏng dưới 0,6 thì ẩn hẳn. tA: lúc sắp bị che kín, tB: lúc ló ra phía sau.

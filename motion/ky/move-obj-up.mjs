@@ -6,6 +6,7 @@ import { hinhTheo } from "./follow-obj-down.mjs";
 import { noi } from "./follow-obj-up.mjs";
 import { lopDang } from "./import.mjs";
 import { dangNe } from "./merge.mjs";
+import { tenNe } from "./open-external.mjs";
 import { doc, ghi } from "../ky-td/_td.mjs";
 export const H = hinhTheo([0, -1], true);
 // Tấm là dây ná cao su: hai đầu giữ ngang chỗ cũ, giữa bị kéo võng thành chữ V bo tròn (không phải cung tròn như tấm đệm của follow-obj-down), dài thêm bằng toạ độ nên bề dày luôn đúng 4.
@@ -21,13 +22,15 @@ const day = (no) => ([s]) => {
   return `M${P(-1, 0, -D)}${A(GAP - D, 0, P(1, 0, -D))}L${P(1, e - B, -D)}${A(B, 1, P(1, e, B - D))}L${P(1, e, D - B)}${A(B, 1, P(1, e - B, D))}L${P(1, 0, D)}${A(GAP + D, 1, P(-1, 0, D))}L${P(-1, e - B, D)}${A(B, 1, P(-1, e, D - B))}L${P(-1, e, B - D)}${A(B, 1, P(-1, e - B, -D))}Z`;
 };
 const CHAM = 1.4; // đuôi tên hạ chừng này thì chạm mặt tấm (khe còn 0,6)
-/** keo: mốc đuôi tên bị kéo xuống (dương là xuống), tới lúc tha; vong: mốc võng của tấm từ lúc tha; nhac: hai đầu tấm nhấc lên bao nhiêu phần của độ võng; buong: lúc đuôi tên rời tấm; duoi: mốc đuôi tên từ lúc đó (dương là lên); buoc: nấc độ võng. */
-export const na = (dur, { keo, tha, vong, nhac, buong, mui, duoi, cup, buoc = 0.3 }) => {
+/** keo: mốc đuôi tên bị kéo xuống (dương là xuống), tới lúc tha; vong: mốc võng của tấm từ lúc tha; nhac: hai đầu tấm nhấc lên bao nhiêu phần của độ võng; buong: lúc đuôi tên rời tấm; duoi: mốc đuôi tên từ lúc đó (dương là lên); buoc: nấc độ võng; ne: đuôi tên giữ khe với cả dáng tấm trước lẫn sau mỗi lần đổi dáng (tấm đổi theo khung hình 60 Hz, tên chạy liên tục). */
+export const na = (dur, { keo, tha, vong, nhac, buong, mui, duoi, cup, buoc = 0.3, ne = false }) => {
   const K = doc("tx", keo, dur), V = doc("tx", vong, dur), U = doc("tx", duoi, dur), S = (t) => (t <= tha ? Math.max(0, K(t) - CHAM) / (1 - nhac) : V(t)), giua = (t) => S(t) * (1 - nhac);
   const o = H.vat.tam.join(" "), vat = nhe({ vat: khung(dur, o, undefined, (t) => ({ ty: -nhac * S(t) })) }).vat, P = dangNe(dur, "v", (t) => [S(t)], [buoc], { up: "vat", o, tranh: [vat.ty] });
+  const ten = { mui, cup, duoi: ghi((t) => (t <= tha ? -K(t) : t <= buong ? -giua(t) - CHAM : U(t)), dur) }, dv = doc("ty", vat.ty, dur);
+  const T = ne ? tenNe(dur, H.ten, ten, [{ P, ve: day(0), dich: (t) => [0, dv(t)], dau: "duoi" }]).bp : tenKeo(dur, H.ten, ten);
   const to = (m, no) => lopDang(P, day(no), "mang", m), nv = lopDang(P, day(0), "net");
   return {
-    spec: spec(dur, { vat, ...P.bp, ...nhe(tenKeo(dur, H.ten, { mui, cup, duoi: ghi((t) => (t <= tha ? -K(t) : t <= buong ? -giua(t) - CHAM : U(t)), dur) })) }, { tron: true }),
+    spec: spec(dur, { vat, ...P.bp, ...nhe(T) }, { tron: true }),
     ve: noi({ outline: nv + veTen(H.ten, 2), "outline-duo": mo(0.3, to(2, 0)) + nv + veTen(H.ten, 1), fill: to(1, 1) + veTen(H.ten, 2), "fill-duo": mo(0.4, to(2, 1)) + veTen(H.ten, 1) }, H.ten),
   };
 };

@@ -208,3 +208,4 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Vòng xoay quanh trục đứng: bề rộng nhỏ nhất khoảng 0,3 và còn thấy lỗ, dẹt hẳn thì thành que; nền mờ và mọi nấc hình lấy bề rộng từ cùng một hàm, nấc chỉ đổi dấu lúc đang ẩn (`lasso-sparkle`).
 - Vẽ lại một vòng: giữ cung trên khoảng 110 độ lúc ngắn nhất, ngắn hơn thì bút cộng cung thành chữ "e" (`pen-arrow-clockwise`).
 - Vật bị hất phải còn gần vật hất (khe không quá 4): văng xa thì thành hai vật không liên quan (`orientation-portrait`).
+- Nút phát gần như tam giác đều: nghiêng quá khoảng 10 độ là đọc thành chỉ hướng khác ở 16 px; muốn thấy bị cuốn thì cho trôi vòng nhỏ thay vì nghiêng (`play-rotate-clockwise`).

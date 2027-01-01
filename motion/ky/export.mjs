@@ -28,27 +28,29 @@ export const vePhim = (P, ve) => P.hinh.map(([part, so], i) => ve(so, i ? AN : "
 /** Mảng tô cộng viền dày 2 cùng màu: dáng đặc nở ra 1 đơn vị quanh đường giữa nét. c: 1, 2 hoặc "#000". */
 export const dac = (part, d, c = 1, them = "") => { const m = c === 2 ? "var(--hi-c2,currentColor)" : c === 1 ? "currentColor" : c; return `<path ${c === 2 ? 'data-color="color-2" ' : ""}data-part="${part}" ${c === 2 ? `style="fill:${m};stroke:${m}"` : `fill="${m}" stroke="${m}"`} stroke-width="2" stroke-linejoin="round" d="${d}" ${them}/>`; };
 // ===== export: hộp mềm hở miệng trên =====
-const X1 = 4.3333, Y1 = 9.6667, Y2 = 21.6667, R = 2.6667, K = 1.4733, T = { chop: [12, 1.6667], canh: [[16, 5.6667], [8, 5.6667]], duoi: [12, 16] }, s = (n) => +n.toFixed(3);
+const X1 = 4.3333, Y1 = 9.6667, Y2 = 21.6667, R = 2.6667, K = 1.4733, T = { chop: [12, 1.6667], canh: [[16, 5.6667], [8, 5.6667]], duoi: [12, 16] }, s = (n) => +n.toFixed(2);
 /** bop: eo hộp thóp vào (âm là phình ra); ngam: 0 miệng như lúc nghỉ, 1 hai môi mím kín. kin: đường khép kín cho mảng tô, tren: mép trên nhích lên. */
 const hop = ([bop, ngam], kin = false, tren = 0) => {
-  const e = bop < 0, a = X1 + (e ? 0.9 : 0.55) * bop, w = X1 + (e ? 0.95 : 1.25) * bop, b = X1 + (e ? 0.9 : 0.3) * bop, y = Y1 - 0.45 * bop - tren, yA = y + R, yB = Y2 - R, m = (yA + yB) / 2, h = (m - yA) / 2, moi = kin ? 12 : a + 4 + (11.7 - a - 4) * ngam;
-  const ben = (g, xuong) => { const P = [[a + R, y], [a + R - K, y], [a, yA - K], [a, yA], [a, yA + h], [w, m - h], [w, m], [w, m + h], [b, yB - h], [b, yB], [b, yB + K], [b + R - K, Y2], [b + R, Y2]].map(([x, q]) => `${s(g(x))} ${s(q)}`), Q = xuong ? P : P.reverse(); return Q[0] + Q.slice(1).map((p, i) => (i % 3 ? " " : "C") + p).join(""); };
+  const e = bop < 0, a = X1 + (e ? 0.9 : 0.55) * bop, w = X1 + (e ? 0.95 : 1.25) * bop, b = X1 + (e ? 0.9 : 0.3) * bop, y = Y1 - 0.45 * bop - tren, yA = y + R, yB = Y2 - R, m = (yA + yB) / 2, h = (m - yA) / 2, hE = (m - yA) * 0.65, mo0 = a + 4 - 0.3 * Math.max(0, bop), moi = kin ? 12 : mo0 + (11.7 - mo0) * ngam; // eo bóp thì hai môi né ra cho đuôi mũi tên qua
+  const ben = (g, xuong) => { const P = [[a + R, y], [a + R - K, y], [a, yA - K], [a, yA], [a, yA + h], [w, m - hE], [w, m], [w, m + hE], [b, yB - h], [b, yB], [b, yB + K], [b + R - K, Y2], [b + R, Y2]].map(([x, q]) => `${s(g(x))} ${s(q)}`), Q = xuong ? P : P.reverse(); return Q[0] + Q.slice(1).map((p, i) => (bop || i < 3 || i > 8 ? (i % 3 ? " " : "C") + p : i === 8 ? `V${p.split(" ")[1]}` : "")).join(""); };
   return `M${s(24 - moi)} ${s(y)}L${ben((x) => 24 - x, true)}L${ben((x) => x, false)}${kin ? "Z" : `L${s(moi)} ${s(y)}`}`;
 };
 /** moc: bop, ngam, nhay (cả hộp lún xuống); ten: mốc mũi tên. */
 export const loNuong = (dur, moc, ten) => {
-  const f = ["bop", "ngam"].map((k) => doc("tx", moc[k], dur)), P = phim(dur, "h", (t) => f.map((g) => g(t)), [0.15, 0.2], "hop"), H = (c, kin = true, tren = 0) => vePhim(P, (q, them, part) => dac(part, hop(q, kin, tren), c, them));
+  const f = ["bop", "ngam"].map((k) => doc("tx", moc[k], dur)), P = phim(dur, "h", (t) => f.map((g) => g(t)), [0.15, 0.2], "hop");
+  // Hộp khép kín không phụ thuộc miệng ngậm hay há nên có cuốn phim riêng, ít dáng hơn.
+  const PK = phim(dur, "k", (t) => [f[0](t)], [0.15], "hop"), H = (c) => vePhim(PK, ([b], them, part) => dac(part, hop([b, 0], true), c, them));
   // Bản Fill: phần mũi tên nằm trong hộp là lỗ khoét, phần trên mép hộp là màu 2; cánh tên không bao giờ xuống dưới mép nên ranh giới là một đường ngang đi theo mép.
-  const nen = vePhim(P, (q, them, part) => mang(part, hop(q, true, 0.3333), 2, them)), vien = vePhim(P, (q, them, part) => net(part, hop(q), 1, them)), denN = (p, d, a) => netDen(p, d, 2, a);
+  const nen = vePhim(PK, ([b], them, part) => mang(part, hop([b, 0], true, 0.3333), 2, them)), vien = vePhim(P, (q, them, part) => net(part, hop(q), 1, them)), denN = (p, d, a) => netDen(p, d, 2, a);
   return {
-    spec: spec(dur, { ...P.bp, hop: { o: "12 21.6667", ty: moc.nhay }, ...nhe({ ...tenKeo(dur, T, ten), mep: khung(dur, "12 12", "hop", (t) => ({ ty: -0.45 * f[0](t) })) }) }, { tron: true }),
+    spec: spec(dur, { ...P.bp, ...PK.bp, hop: { o: "12 21.6667", ty: moc.nhay }, ...nhe({ ...tenKeo(dur, T, ten), mep: khung(dur, "12 12", "hop", (t) => ({ ty: -0.45 * f[0](t) })) }) }, { tron: true }),
     ve: { outline: vien + veTen(T, 2), "outline-duo": mo(0.3, nen) + vien + veTen(T, 1), fill: khoet(veTen(T, 1, denN), H(1), "f") + khoet(den("mep", "M-40 8.6667H64V64H-40Z"), veTen(T, 2), "g"), "fill-duo": mo(0.4, H(2)) + veTen(T, 1) },
   };
 };
 export default {
   y: "Mũi tên ấn xuống lòng hộp như lát bánh mì vào lò, hộp thóp eo bóp một cái, mũi tên bật vọt cả đuôi ra khỏi miệng, hai mép hộp ngậm kín lại sau lưng nó, hộp phình ra lún xuống rồi hé miệng đón đuôi mũi tên về",
   ...loNuong(900, {
-    bop: "160S -.75, 215L -.75, 330S 1.65, 365L 1.65, 480S -.75, 640S .3, 780G 0", ngam: "335L 0, 400S 1, 520L 1, 610S 0", nhay: "160S .5, 215L .5, 320S 0, 400O .85, 520L .8, 680S -.25, 810G 0",
+    bop: "160S -.75, 215L -.75, 330S 1.65, 365L 1.65, 480S -.75, 640S .1, 780G 0", ngam: "352L 0, 415S 1, 520L 1, 610S 0", nhay: "160S .5, 215L .5, 320S 0, 400O .85, 520L .8, 680S -.25, 810G 0",
   }, {
     mui: "160S -2.2, 200L -2.2, 320S .38, 540L .38, 690S -.5, 820G 0", duoi: "160S -2.6, 210L -2.6, 360F 8.3, 400O 8.9, 520L 8.7, 700S -.6, 830G 0", cup: "205L 0, 270S 4, 380O -5, 520L -4, 660G 0",
   }),

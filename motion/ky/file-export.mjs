@@ -47,8 +47,8 @@ const ve = (F) => {
 export default {
   y: "Mũi tên như con rắn cuộn đuôi lùi dọc theo khúc móc, rồi trườn vút vào trang, đuôi chạy vòng hết khúc móc tuột theo thành mũi tên thẳng, đầu thúc vào cạnh phải làm giấy phồng ra, góc gập bị luồng gió ép xẹp, rồi nó lùi ra cuộn đuôi lại vào móc, giấy chùng xuống và góc gập bật lên như cũ",
   ...ran(960, {
-    mui: "175S -2.6, 215L -2.6, 345F 6, 415O 8, 490L 7.9, 690S -.5, 840G 0", duoi: "175S -2, 215L -2, 385S 9, 450O 10.6, 500L 10.5, 720S -.5, 870G 0", cup: "175S 12, 215L 12, 300S 16, 345L 16, 420S 5, 500L 5, 680S 0",
+    mui: "175S -1.6, 215L -1.6, 345F 6, 395O 8, 450S 7.2, 495L 7.2, 690S -.5, 840G 0", duoi: "175S -2, 215L -2, 385S 9, 450O 10.6, 500L 10.5, 720S -.5, 870G 0", cup: "175S 12, 215L 12, 300S 16, 345L 16, 420S 10, 500L 10, 680S 0",
     giay: { o: "12 22.6667", r: "175S -1.5, 345L -1.5, 420O 3, 490L 3, 680S -1.2, 840G 0", tx: "345L 0, 420O .5, 490L .5, 680S -.2, 830G 0" },
-    phong: "345L 0, 415O 1.5, 490L 1.4, 600S 0", goc: "262L 1, 365S .5, 520L .5, 650S 1.1, 770S .93, 880S 1",
+    phong: "345L 0, 415O 1.5, 490L 1.4, 600S 0", goc: "262L 1, 365S .5, 515L .5, 650S 1.1, 770S .93, 880S 1",
   }),
 };

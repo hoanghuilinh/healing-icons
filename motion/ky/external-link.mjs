@@ -41,7 +41,9 @@ export const khoan = (dur, moc, ten, tu, toi) => {
   const D = [mot("tren", 0), mot("tren", 1), mot("duoi", 0), mot("duoi", 1)], P = phim(dur, "v", (t) => D.map((h) => h(t)), [0.25, 0.25, 0.25, 0.25], "khung");
   // Bản tô: góc trên phải bị bẩy mất theo đúng hai đầu viền của bản Outline.
   // Hai cạnh của góc mở khép cùng nhịp; gần khép kín thì hai mẩu bo rút ra ngoài mép, để mép cong của khung liền lại sạch.
-  const X0 = (t) => 19 - tai("tren", DAI.tren - Math.max(0, D[1](t)))[0], Y0 = (t) => { const v = Math.max(0, D[3](t)); return v + 2.6667 * Math.min(1, v / 3); }, CAC = Array.from({ length: n + 1 }, (_, i) => (dur * i) / n), XM = Math.max(...CAC.map(X0)), YM = Math.max(...CAC.map(Y0));
+  // Rộng hơn đầu viền 1,2 cho đầu tên nằm gọn trong góc; quãng mới bật và sắp sập, hẹp dưới 2,5 thì bỏ cho góc không còn vết cắn.
+  const rut = (t) => 19 - tai("tren", DAI.tren - Math.max(0, D[1](t)))[0], MO = Array.from({ length: n + 1 }, (_, i) => (dur * i) / n).filter((t) => rut(t) > 2.5), no = (v, t) => (t < MO[0] - 1 || t > MO.at(-1) + 1 ? 0 : v + 1.2);
+  const X0 = (t) => no(19 - tai("tren", DAI.tren - Math.max(0, D[1](t)))[0], t), Y0 = (t) => { const v = Math.max(0, D[3](t)); return no(v + 2.6667 * Math.min(1, v / 3), t); }, CAC = Array.from({ length: n + 1 }, (_, i) => (dur * i) / n), XM = Math.max(...CAC.map(X0)), YM = Math.max(...CAC.map(Y0));
   const mo1 = (t) => Math.min(X0(t) / XM, Y0(t) / YM), X = (t) => -XM * mo1(t), Y = (t) => YM * mo1(t), lui = (v) => 1.4 * (1 - Math.min(1, Math.max(0, (v - 3.6667) / 1.2))), K = (h) => khung(dur, "12 12", "khung", h);
   const k = moc.day.split(",").map((m) => { const [t, v] = m.trim().split(" "); return [t, +v / V2]; }), dich = (h) => k.map(([t, v]) => `${t} ${(h * v).toFixed(3)}`).join(", ");
   return {
@@ -68,7 +70,7 @@ export default {
     day: "160S -.5, 200L -.5, 255L 0, 285O .7, 335L .7, 430O -.7, 530L -.5, 700S .2, 830S 0",
     ho1: "334L 0, 375O 3.6, 440S 3, 690L 3, 691L 0", ho2: "0L 4.2426, 340L 4.2426, 400S 3, 560L 3, 740S 4.2426",
   }, {
-    mui: "160S -3.2, 200L -3.2, 268F 2.9, 335L 3.3, 420O 9.6, 540L 9.6, 720S -.6, 840G 0", duoi: "215L 0, 280S 1.2, 335L 1.6, 450S 9.4, 545L 9.2, 730S -.3, 850G 0",
-    cup: "160S 6, 200L 6, 260S 31, 280S 22, 305S 31, 325S 24, 345S 31, 375L 30, 475S -5, 530L -3, 610S 24, 660L 20, 760S 0",
+    mui: "160S -2, 200L -2, 268F 2.9, 335L 3.3, 420O 9.6, 540L 9.6, 720S -.6, 840G 0", duoi: "215L 0, 280S 1.2, 335L 1.6, 450S 9.4, 545L 9.2, 730S -.3, 850G 0",
+    cup: "160S 6, 200L 6, 260S 31, 280S 22, 305S 31, 325S 24, 345S 31, 375L 30, 475S -5, 525L -3, 585S 28, 660L 22, 760S 0",
   }, 334, 760),
 };

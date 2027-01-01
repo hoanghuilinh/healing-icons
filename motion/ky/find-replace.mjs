@@ -45,7 +45,7 @@ const ve = (PA, PB, c0) => {
   };
 };
 export default {
-  y: "Hai mũi tên cong vung lùi rồi lần lượt gõ vào hai hình và bật ra: hình vuông bị gõ xoay một phần tư vòng hoá thành hình tròn, hình tròn bị gõ nảy ra góc hoá thành hình vuông, đổi vai một nhịp rồi cả hai xoay trở lại hình cũ",
+  y: "Hai mũi tên cong vung lùi rồi lần lượt gõ vào hai hình và bật ra: hình vuông bị gõ xoay một phần tư vòng hoá thành hình tròn, hình tròn bị gõ nảy ra ngoài một chút rồi vuông góc dần thành hình vuông, đổi vai một nhịp rồi hình vuông xoay nốt về chỗ, hình kia bo tròn trở lại",
   ...goHoa(960, {
     m1: { vung: "165S -24, 200L -24, 300F 3, 345L 3, 450S -4, 560L -4, 720S 2, 850S 0", go: "200L 0, 300F 1.6, 335L 1.6, 440S 0, 850L 0", duoi: "165S .5, 200L .5, 340S 2.2, 460S .6, 720S 0" },
     m2: { vung: "190S -17, 240L -17, 360F 3, 395L 3, 500S -4, 600L -4, 750S 2, 880S 0", go: "240L 0, 360F 1.6, 385L 1.6, 480S -.6, 610L -.6, 760S 0", duoi: "190S 1.7, 240L 1.7, 390S 2.4, 500S 1, 760S 0" },

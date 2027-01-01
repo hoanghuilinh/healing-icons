@@ -15,7 +15,7 @@ export default {
   y: "Số 1 thụp xuống, nét hất khép sát vào thân như người nép tay, rồi bật dậy vươn cao hẳn lên và vung tay ra như bước lên bục nhất, vòng tròn bị đạp lún xuống rồi nảy lên đỡ, số hạ về",
   spec: vuon(860, {
     cao: "150S 2.5, 185L 2.5, 350O -2.3, 455L -2.2, 620G .4, 800G 0",
-    tay: "150S -24, 185L -24, 335O 17, 455G 13, 630G -5, 800G 0",
+    tay: "150S -12, 185L -12, 335O 17, 455G 13, 630G -5, 800G 0",
     ca: { o: "12 12", ty: "150S .5, 185L .5, 300O 1.1, 480S -1, 660G .25, 820G 0" },
   }),
   ve: {

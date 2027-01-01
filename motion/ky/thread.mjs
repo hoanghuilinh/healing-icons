@@ -22,8 +22,10 @@ export const cuonChi = (dur, { quay, keo, ong, vay, them }) => {
   const Q = track("tx", quay, dur), K = track("tx", keo, dur), op = yenDong(dur), A = duoiDai(DUOIT, them[0]), B = duoiDai(GOCF, them[1]), chi = { o: "12 12", up: "ong" };
   // Lớp chỉ ló ra từ đầu trái dưới đĩa trên (v), chui vào đĩa dưới cũng từ đầu trái (w): nét thu theo d nên đầu luôn tròn. Dải nền nhạt giữa hai lớp (t, u) ló ra cùng lớp trên nó, chui đi cùng lớp dưới nó.
   const ra = (y) => kep((3.3 + y) / 2.6667), vao = (y) => kep((y - 8.6) / 2.6667), yL = (i, t) => BUOC * (i + tai(Q, t));
-  const mot = (f) => gon({ ...khung(dur, "12 12", "ong", f), op: op.dong });
-  const len = (i, them) => mot((t) => { const y = yL(i, t), d = y + them > 8.4 ? 1 : 1 - ra(y); return { ty: Math.min(11.3, Math.max(-3.3, y)), d: d / 1.01 }; }), xuong = (i, them) => mot((t) => { const y = yL(i, t), d = y + them > 8.4 ? vao(y + them) : 1; return { ty: Math.min(11.3, Math.max(-3.3, y)), d: d / 1.01 }; });
+  // Đổi từ nét vẽ xuôi sang nét vẽ ngược: nét mới hiện đủ từ 7,9, nét cũ chỉ tắt ở 8,5 trong 1 ms, nên không khung nào hở.
+  const doi = (i, them) => Array.from({ length: dur }, (_, t) => t).filter((t) => yL(i, t) + them > 8.5 !== yL(i, t + 1) + them > 8.5).flatMap((t) => [t, t + 1]);
+  const mot = (f, them) => gon({ ...khung(dur, "12 12", "ong", f, them), op: op.dong });
+  const len = (i, them) => mot((t) => { const y = yL(i, t), d = y + them > 8.5 ? 1 : 1 - ra(y); return { ty: Math.min(11.3, Math.max(-3.3, y)), d: d / 1.01 }; }, doi(i, them)), xuong = (i, them) => mot((t) => { const y = yL(i, t), d = y + them > 7.9 ? vao(y + them) : 1; return { ty: Math.min(11.3, Math.max(-3.3, y)), d: d / 1.01 }; }, doi(i, them));
   const lop = Object.fromEntries(TU.flatMap((i) => [[`v${i + 2}`, len(i, 0)], [`w${i + 2}`, xuong(i, 0)], ...(i < 2 ? [[`t${i + 2}`, len(i, BUOC)], [`u${i + 2}`, xuong(i, BUOC)]] : [])]));
   return spec(dur, {
     ong: { o: "12 21.6667", ...ong }, yen: { ...chi, op: op.yen }, dong: { ...chi, op: op.dong }, ...lop,

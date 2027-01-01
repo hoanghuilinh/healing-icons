@@ -4,10 +4,10 @@ import { hinhTheo, vatTheo, veTheo } from "./follow-obj-down.mjs";
 export const H = hinhTheo([0, -1]);
 /** Tấm xoay quanh điểm tựa giữa mặt dưới (nơi mũi đội vào). */
 export const doi2 = (dur, ten, vat) => spec(dur, { ...tenKeo(dur, H.ten, ten), ...vatTheo(dur, H, { o: "12 8.6667", ...vat }) }, { tron: true });
-/** Thân tên thẳng đứng hay nằm ngang: 9 đơn vị cuối (chỗ không bao giờ vẽ tới) bẻ ngang qua lại cho khung bao rộng ra, nếu không Chromium cắt sát mép nét làm thân nghiêng bị răng cưa. Tổng chiều dài giữ nguyên. */
+/** Thân tên thẳng đứng hay nằm ngang: 9 đơn vị cuối (chỗ không bao giờ vẽ tới) bẻ ngang qua lại cho khung bao rộng ra, nếu không Chromium cắt sát mép nét làm thân nghiêng bị răng cưa. Tổng chiều dài giữ nguyên. Sửa mọi thân: cả thân nhìn thấy lẫn thân trong mặt nạ. */
 export const noi = (ve, { chop: [x, y], duoi: [p, q] }) => {
   const l = Math.hypot(p - x, q - y), u = (p - x) / l, v = (q - y) / l, S = (z) => +z.toFixed(4) + 0, n = l + 5, b = (k) => `l${S(-v * k)} ${S(u * k)}`, d = `M${x} ${y}l${S(u * n)} ${S(v * n)}${b(2.25)}${b(-4.5)}${b(2.25)}`;
-  return Object.fromEntries(Object.entries(ve).map(([k, s]) => [k, s.replace(/(data-part="can"[^>]* d=")[^"]*/, `$1${d}`)]));
+  return Object.fromEntries(Object.entries(ve).map(([k, s]) => [k, s.replace(/(data-part="can"[^>]* d=")[^"]*/g, `$1${d}`)]));
 };
 const DUR = 1000;
 export default {

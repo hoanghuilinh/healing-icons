@@ -216,3 +216,6 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Kim đồng hồ đo: trục kim phải gần đứng yên và bảng chỉ giật nhẹ, không thì đọc ra hộp nẩy (`rect-arrow-up-left`).
 - Hai icon cùng quay trọn vòng một chiều thì phải khác đường tăng tốc (một cái nhanh dần, một cái vọt ngay rồi chậm dần), không thì nửa sau trùng nhau dù nửa đầu khác (`refresh-3`, `refresh-anticlockwise`).
 - Đổi nhịp quay là đổi góc ở từng thời điểm: kênh phóng to đi kèm có thể đẩy mũi ra ngoài khung, phải chạy lại `khung.cjs`.
+- Hai mũi quay lưng vào nhau: cánh chỉ được khép khi mũi đã tách ra, không thì đè nhau thành hình thoi kín một khung (`resize-x`).
+- Gom nấc theo tốc độ: lúc gần đứng yên phải cho lệch ít hơn lúc nhanh, không thì cuối lượt giật về chỗ (`gomNac`, tham số `yen`).
+- Vật chạy liên tục cạnh khung đổi dáng theo nấc 60 Hz: đo khe ở 60, 75, 90, 120, 144 Hz, tính cả dáng trước và dáng sau mốc đổi; khe thoáng qua từ 0,25 (bài học phiên A).

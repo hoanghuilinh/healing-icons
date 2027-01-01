@@ -28,7 +28,7 @@ export const veChong = (nac) => {
 };
 const DUR = 900, B = chongTay(DUR, {
   vach: { tx: "166.667S 1.9, 250L 1.9, 383.333O -.1, 466.667L -.1, 583.333S .55, 716.667S -.1, 816.667S 0", cong: "100L 0, 166.667S -.9, 250L -.9, 383.333O 2.25, 466.667L 2.25, 583.333S -.7, 716.667S .15, 816.667S 0" },
-  mui: { tx: "50L 0, 166.667S 2, 264L 2, 383.333O -2.55, 466.667L -2.55, 583.333S .7, 733.333S 0" }, gap: "50L 0, 166.667S -20, 250L -20, 366.667O 14, 466.667L 14, 600S -5, 733.333S 0",
+  mui: { tx: "50L 0, 166.667S 2, 264L 2, 383.333O -2.55, 466.667L -2.55, 583.333S .7, 733.333S 0" }, gap: "50L 0, 166.667S -20, 270L -20, 383.333O 14, 466.667L 14, 600S -5, 733.333S 0",
 });
 export default {
   y: "Người chống tay trong khe hẹp: hai vách ép vào làm hai khuỷu tay bẹt ra, gồng một nhịp rồi duỗi phắt, hai mũi nhọn lại thúc hai vách lùi xa cong vồng ở giữa, vách bật thẳng đẩy tay co về",

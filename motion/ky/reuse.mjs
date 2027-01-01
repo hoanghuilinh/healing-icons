@@ -17,18 +17,18 @@ const long = (gap, co) => {
   const { a, b, C, T, S } = goc(16, gap, co), Q = (k, l) => cong(cong(C, a, k), b, l), r = R + (gap > 0 ? 0.3 : -0.1) * gap, U = r / Math.tan((45 + gap) * RAD);
   return ve([["M", Q(0, T)], ["A", Q(T, 0), R], ["L", Q(S - U, 0)], ["A", Q(S, U), r], ["L", Q(S, S - T)], ["A", Q(S - T, S), R], ["L", Q(U, S)], ["A", Q(0, S - U), r]], 1);
 };
-/** Gom các khung hình thành ít nấc: at(t) là bộ số lúc t, nghi là bộ số lúc nghỉ, lech(p, q) là hai bộ số lệch nhau bao nhiêu đơn vị. Trả { parts, nac: [bộ số...] } như nacTheo. */
-export const gomNac = (dur, at, nghi, lech, dau, sai = 0.32) => {
+/** Gom các khung hình thành ít nấc: at(t) là bộ số lúc t, nghi là bộ số lúc nghỉ, lech(p, q) là hai bộ số lệch nhau bao nhiêu đơn vị. yen: mức lệch cho phép lúc gần đứng yên (nhỏ thì lúc lắng không giật về chỗ). Trả { parts, nac: [bộ số...] } như nacTheo. */
+export const gomNac = (dur, at, nghi, lech, dau, sai = 0.32, yen = sai) => {
   const N = [nghi], F = Array.from({ length: Math.round(dur * 0.06) + 1 }, (_, i) => (i * 50) / 3), toc = (t) => lech(at(Math.max(0, t - 50 / 3)), at(Math.min(dur, t + 50 / 3))) / 2;
   // Chạy nhanh thì mắt không thấy lệch: gom lúc chậm trước, lúc nhanh cho lệch thêm.
-  F.map((t) => [t, toc(t)]).sort((p, q) => p[1] - q[1]).forEach(([t, v]) => { const x = at(t); if (!N.some((n) => lech(n, x) <= Math.min(0.6, sai + 0.35 * v))) N.push(x); });
+  F.map((t) => [t, toc(t)]).sort((p, q) => p[1] - q[1]).forEach(([t, v]) => { const x = at(t); if (!N.some((n) => lech(n, x) <= Math.min(0.6, (v < 0.3 ? yen : sai) + 0.35 * v))) N.push(x); });
   const Z = nacTheo(dur, (t) => { const x = at(t), i = N.indexOf(N.reduce((p, q) => (lech(q, x) < lech(p, x) ? q : p))); return i ? `${i}` : ""; }, dau);
   return { parts: Z.parts, nac: Z.nac.map((k) => N[+k]) };
 };
 /** gap, mui, co: dãy mốc góc gập, đầu mũi vươn (dương) hay thụt, cỡ cạnh. Mỗi khung hình hiện đúng một nấc vẽ sẵn nên nét luôn dày 2, góc luôn bo đều. */
-export const gapThung = (dur, { gap, mui, co = "1L 1", root }, sai) => {
+export const gapThung = (dur, { gap, mui, co = "1L 1", root }, sai, yen) => {
   const G = doc("tx", gap, dur), M = doc("tx", mui, dur), K = doc("s", co, dur);
-  const Z = gomNac(dur, (t) => [G(t), M(t), K(t)], [0, 0, 1], (p, q) => Math.max(0.2 * Math.abs(p[0] - q[0]), Math.abs(p[1] - q[1]), 11 * Math.abs(p[2] - q[2])), "n", sai);
+  const Z = gomNac(dur, (t) => [G(t), M(t), K(t)], [0, 0, 1], (p, q) => Math.max(0.2 * Math.abs(p[0] - q[0]), Math.abs(p[1] - q[1]), 11 * Math.abs(p[2] - q[2])), "n", sai, yen);
   return { nac: Z.nac, spec: spec(dur, { ...(root ? { root } : {}), ...Z.parts }, { tron: true }) };
 };
 const NHOM = (c, d) => net("x", "", c).replace(/^<path /, '<g data-lop="" ').replace(/ ?data-part="x"/, "").replace(/ d="".*$/, ">") + d + "</g>";

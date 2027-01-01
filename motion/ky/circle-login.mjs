@@ -19,13 +19,13 @@ export const diaHo = ({ tam, r = 7.3333, V, A, ranh, loe = false }) => {
       for (const k of ["v1", "v2"]) Object.assign(W[k], q);
       return {
         ...W, dd: L, // Rãnh không vặn quá đích: lúc đó nó phải nằm khuất dưới thân tên.
-        rk: { ...chi, ...qr, ...(rut ? { tx: cong2(chi.tx, rut, dur) } : {}), ...CHAY(dur) }, ...(loe ? Object.fromEntries([["ra", -1], ["rb", 1]].map(([k, s]) => [k, { ...chi, r: cong2(qr.r, tuyen(L2, s), dur), ...CHAY(dur) }])) : {}), ...A.di(dur, t),
+        rk: { ...chi, ...qr, ...(rut ? { tx: cong2(chi.tx, rut, dur) } : {}), ...CHAY(dur) }, ...(loe ? Object.fromEntries([["ra", -1], ["rb", 1], ["rc", -0.5], ["rd", 0.5]].map(([k, s]) => [k, { ...chi, r: cong2(qr.r, tuyen(L2, s), dur), ...CHAY(dur) }])) : {}), ...A.di(dur, t),
         // Lỗ khoét mở trước khi đĩa động hiện và đóng sau khi đĩa tắt, hình nghỉ gối lên hai phía.
         vm: { o: "12 12", op: `0L 0, 1L 0, 2L 1, ${dur - 3}L 1, ${dur - 2}L 0` }, yen: { o: "12 12", op: `0L 1, 2L 1, 3L 0, ${dur - 5}L 0, ${dur - 4}L 1` },
       };
     },
     ve: ({ cung, net: n, to, dia, tenDuo, ranhDuo = true, tenSau = false }) => {
-      const ten4 = (c) => n.map((d) => net("yen", d, c)).join("") + A.net(c), rk = (w) => (loe ? ["rk", "ra", "rb"] : ["rk"]).map((k) => `<path data-part="${k}" fill="none" stroke="#000" stroke-width="${w}" stroke-linecap="round" d="${ranh}" ${AN}/>`).join("");
+      const ten4 = (c) => n.map((d) => net("yen", d, c)).join("") + A.net(c), rk = (w) => (loe ? ["rk", "ra", "rb", "rc", "rd"] : ["rk"]).map((k) => `<path data-part="${k}" fill="none" stroke="#000" stroke-width="${w}" stroke-linecap="round" d="${ranh}" ${AN}/>`).join("");
       return {
         outline: tenSau ? ten4(2) + net("yen", cung) + V.net(1) : net("yen", cung) + V.net(1) + ten4(2),
         "outline-duo": mang("vg", DIA(r), 2, 'opacity=".3"') + net("yen", cung) + V.net(1) + ten4(1),
@@ -41,16 +41,16 @@ const A = ten("a", [15, 12], [1, 12], [[11.6667, 15.3333], [11.6667, 8.6667]], {
 export const D = diaHo({ tam: [13, 12], V, A, ranh: "M4 12H6.3", loe: true });
 export const khoa = (dur, k) => spec(dur, D.di(dur, k), { tron: true });
 export default {
-  y: "Như vào phòng rồi khoá cửa: mũi tên rụt mũi lấy đà, chui tọt cả đuôi vào trong vòng, vòng vặn miệng lên trên khoá lại sau lưng, giữ một nhịp, rồi vặn về cho đuôi tên duỗi ra",
-  spec: khoa(1040, {
+  y: "Như vào phòng rồi khoá cửa: mũi tên rụt mũi lấy đà, chui tọt cả đuôi vào trong vòng, vòng vừa há vừa vặn miệng lên trên khoá lại sau lưng, giữ một nhịp, rồi vặn về cho đuôi tên duỗi ra",
+  spec: khoa(1080, {
     ten: {
-      mui: "150S -2, 170L -2, 340S 2.2, 420S 1.9, 760L 1.9, 930S 0",
-      duoi: "1L .2, 200L .2, 395S 8.9, 760L 8.9, 960S .2, 1030L .2, 1040L 0",
+      mui: "1L .1, 150S -2, 170L -2, 340S 2.2, 420S 1.9, 800L 1.9, 990S 0",
+      duoi: "1L .2, 200L .2, 395S 8.9, 810L 8.9, 1050S .2, 1070L .2, 1080L 0",
       xoe: "150S -10, 170L -10, 340S -6, 420S 0",
     },
     vong: { he: "120S 15, 210L 15, 350S 0", dat: "325L 0, 420S .9, 600S 0", doc: "1L 0" },
-    xoay: "380L 0, 590S 98, 640L 98, 860S -5, 960G 0",
-    loe: "380L 0, 540S 5, 660L 5, 800S 0",
+    xoay: "380L 0, 590S 98, 630L 98, 890S -4, 980G 0",
+    loe: "380L 0, 540S 11, 650L 11, 820S 0",
   }),
   ve: D.ve({
     cung: "M6.853 8a7.333 7.333 0 0 1 13.48 4 7.333 7.333 0 0 1-13.48 4",

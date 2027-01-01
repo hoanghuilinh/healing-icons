@@ -1,19 +1,21 @@
 import { spec, net, mang, mo, AN } from "./_dung.mjs";
 import { NGHI, CHAY, ten, tuyen } from "./arrows-opposite-direction-x.mjs";
-import { doc } from "../ky-td/_td.mjs";
+import { doc, ghi } from "../ky-td/_td.mjs";
 const R = 9.6667, RAD = Math.PI / 180, P = (g) => `${+(12 + R * Math.cos(g * RAD)).toFixed(4)} ${+(12 + R * Math.sin(g * RAD)).toFixed(4)}`;
 // Tám đoạn đứt cách nhau 45 độ: bốn đoạn bên trái có sẵn ở hình gốc, bốn đoạn còn lại nấp dưới nửa vòng liền, chỉ hiện khi ló ra khỏi đầu cung.
 const TAM = [112.4, 157.7, 202.3, 247.6, 292.5, 337.5, 22.5, 67.5], NUA = 11.3, MEP = 78.6;
 export const A = ten("a", [16.3333, 12], [7.6667, 12], [[13, 8.6667], [13, 15.3333]], { them: 3, xoe: true });
-/** quay: góc của dãy nét đứt (dưới 15 độ mỗi khung); ten: như ten(...).di; cung: nửa vòng liền dạt sang phải. */
-export const nhaChot = (dur, { quay, ten: t, cung }) => {
-  const Q = doc("r", quay, dur), dut = {};
+/** quay: góc của dãy nét đứt (dưới 15 độ mỗi khung); ten: như ten(...).di; cung: nửa vòng liền dạt sang phải;
+ *  theo: [a, b] đoạn đứt đầu tiên dạt theo cung tới a rồi nhả dần tới b (ms), để mối nối không lộ gai.
+ *  Chỗ dừng của quay nên lệch 18 đến 27 độ so với bội số 45: trùng bội số thì y hệt hình nghỉ, khoảng khác thì nét đứt chạm nửa chừng đầu cung. */
+export const nhaChot = (dur, { quay, ten: t, cung, theo }) => {
+  const C = doc("x", cung, dur), Q = doc("r", quay, dur), dut = {};
   TAM.forEach((g, i) => {
     // Đoạn nấp dưới cung liền thì dạt theo cung. Nằm trọn dưới cung liền thì tắt, để mép cung không đậm lên.
     const lo = (x) => { const a = Math.abs(((g + Q(x) + 540) % 360) - 180); return a > MEP - NUA + 0.35; };
     let op = `0L 0, 1L ${lo(1) ? 1 : 0}`, cu = lo(1);
     for (let x = 2; x < dur - 3; x++) if (lo(x) !== cu) { op += `, ${x}L ${cu ? 1 : 0}, ${x + 1}L ${cu ? 0 : 1}`; cu = !cu; x++; }
-    dut[`d${i}`] = { o: "12 12", r: quay, ...(i > 3 ? { tx: cung } : {}), op: `${op}, ${dur - 2}L ${cu ? 1 : 0}, ${dur - 1}L 0` };
+    dut[`d${i}`] = { o: "12 12", r: quay, ...(i > 3 ? { tx: cung } : !i && theo ? { tx: ghi((x) => C(x) * (1 - Math.min(1, Math.max(0, (x - theo[0]) / (theo[1] - theo[0])))), dur) } : {}), op: `${op}, ${dur - 2}L ${cu ? 1 : 0}, ${dur - 1}L 0` };
   });
   return spec(dur, { ...NGHI(dur), ...dut, cl: { o: "12 12", tx: cung, ...CHAY(dur) }, vg: { o: "12 12", tx: tuyen(cung, 0.5), sx: tuyen(cung, 1 / 19.3333, 1) }, ...A.di(dur, t) }, { tron: true });
 };
@@ -27,9 +29,9 @@ const GOC = [2, 3, 1, 0].map((i) => DUT.split("M").filter(Boolean)[i]).map((d) =
 const dong = (c) => TAM.map((g, i) => net(`d${i}`, GOC[i] ?? `M${P(g - NUA)}A${R} ${R} 0 0 1 ${P(g + NUA)}`, c, AN)).join("") + net("cl", CUNG, c, AN);
 const vong = net("yen", DUT + CUNG) + dong(1), ten4 = (c) => TEN.map((d) => net("yen", d, c)).join("") + A.net(c);
 export default {
-  y: "Như lên dây cót: nét đứt nhảy ngược từng nấc quanh vòng, mỗi nấc kéo mũi tên lùi thêm một khấc, rồi chốt bật, nét đứt chạy ù xuôi về chui dưới nửa vòng liền, tên phóng tới hích nó dạt sang phải",
+  y: "Như lên dây cót: nét đứt nhảy ngược từng nấc quanh vòng, mỗi lần khựng lệch hẳn chỗ cũ, kéo mũi tên lùi thêm một khấc, rồi chốt bật, nét đứt chạy ù xuôi về chui dưới nửa vòng liền, tên phóng tới hích nó dạt sang phải",
   spec: nhaChot(920, {
-    quay: "110S -45, 132L -45, 245S -90, 272L -90, 470S 5, 680S -1, 820G 0",
+    quay: "110S -25, 132L -25, 245S -67, 272L -67, 470S 5, 680S -1, 820G 0",
     ten: {
       mui: "110S -1.5, 132L -1.5, 245S -3.2, 285L -3.2, 440S 2.6, 480L 2.6, 690S -.35, 840G 0",
       duoi: "110S -1.2, 132L -1.2, 245S -2.5, 285L -2.5, 460S 2.1, 480L 2.1, 690S -.35, 840G 0",

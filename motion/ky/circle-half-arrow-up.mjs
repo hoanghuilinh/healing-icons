@@ -12,6 +12,8 @@ import { doc } from "../ky-td/_td.mjs";
 //     nen    { dat, doc, ngang } cho nền mờ, như lun ở circle-arrow-down.mjs; mặc định dạt theo dat và hẹp lại theo cup
 //   khuc (ở nuaVong): các khớp [góc tính từ đỉnh, phần gập]. Mặc định gập gần đỉnh như ô. Muốn cả cung cong đều như cánh cung: khuc: DEU
 //   Mũi tên: const A = tenNua(h) là mũi của hình gốc chỉ theo h (up, và các hướng khác khi mũi chỉ về đỉnh); mũi chỉ ngược thì tự dùng ten(...) với toạ độ trong icons/.
+//   Giới hạn cup để khe giữa hai đầu cung và ngạnh tên từ 0,8 khi mũi không tiến quá chỗ nghỉ: khớp mặc định 16 (ngạnh cụp 15 độ và mũi lùi 3,2 thì được 24), DEU 24.
+//   Mũi tiến 3 thì vòm phải dạt theo (dat), không thì mũi chạm đỉnh cung.
 //   Khi không dạt, gập, xoay thì cung trùng khít hình gốc; lúc nghỉ vẫn dùng nét gốc (bộ phận `yen`) nên thêm NGHI(dur) vào spec.
 const RAD = Math.PI / 180, so = (v) => +v.toFixed(3);
 export const DEU = [[0, 1 / 12], [15, 1 / 6], [30, 1 / 6], [45, 1 / 6], [60, 1 / 6], [75, 1 / 6]];
@@ -29,8 +31,8 @@ export const nuaVong = ({ h = 270, tam: [x, y] = [12, 12], r = 9.6667, khuc = [[
   const u = [Math.cos(h * RAD), Math.sin(h * RAD)], BEN = [-1, 1];
   return {
     net: (c) => BEN.map((q, j) => khuc.map(([a], i) => {
-      const cuoi = i === khuc.length - 1, b = cuoi ? 90 : khuc[i + 1][0] + 0.5, s = `data-part="n${j + 1}${i}" fill="none" stroke-width="2"`, mu = c === 2 ? 'data-color="color-2" style="stroke:var(--hi-c2,currentColor)"' : 'stroke="currentColor"';
-      // Khúc giữa cụt đầu, gối nhau nửa độ; chỉ khúc đầu (ở đỉnh) và khúc cuối có đầu tròn.
+      const cuoi = i === khuc.length - 1, b = cuoi ? 90 : khuc[i + 1][0] + 3, s = `data-part="n${j + 1}${i}" fill="none" stroke-width="2"`, mu = c === 2 ? 'data-color="color-2" style="stroke:var(--hi-c2,currentColor)"' : 'stroke="currentColor"';
+      // Khúc giữa cụt đầu, gối nhau 3 độ (ít hơn thì khớp hở vệt nhạt); chỉ khúc đầu (ở đỉnh) và khúc cuối có đầu tròn.
       return `<path ${s} ${mu} stroke-linecap="${cuoi || !i ? "round" : "butt"}" stroke-linejoin="round" d="M${P(h + q * a)}A${r} ${r} 0 0 ${q > 0 ? 1 : 0} ${P(h + q * b)}" ${AN}/>`;
     }).join("")).join(""),
     di: (dur, { cup = "1L 0", cup2 = cup, dat = "1L 0", ngangDat = "1L 0", xoay = "1L 0", truc = [x, y], nen = {} }) => {

@@ -3,8 +3,8 @@ export const HUONG = [-1, -1];
 export default {
   y: "Hai mũi cùng co rúm về góc, góc lún xuống, rồi mũi trên bung lên trước, mũi trái bung ra sau, mỗi mũi vọt quá một chút rồi thu về",
   spec: gocTheo(850, HUONG, {
-    b: "180S -3.1, 235L -3.1, 335O 2.1, 440L 2.1, 610G -.5, 760G 0",
-    a: "195S -3.1, 330L -3.1, 430O 2.1, 510L 2.1, 680G -.5, 830G 0",
+    b: "180S -2.5, 235L -2.5, 335O 2.1, 440L 2.1, 610G -.5, 760G 0",
+    a: "195S -2.5, 330L -2.5, 430O 2.1, 510L 2.1, 680G -.5, 830G 0",
     root: { tx: "190S .9, 330L .9, 420O 1.1, 510L 1.1, 680G -.1, 830G 0", ty: "190S .9, 235L .9, 325O 1.1, 440L 1.1, 610G -.1, 760G 0" },
   }),
   ve: veGoc(HUONG, [

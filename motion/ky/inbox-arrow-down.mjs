@@ -27,9 +27,9 @@ const TEN = "M12 11V3.6667M15.3333 7.6667L12 11L8.6667 7.6667", TEND = "M12 11.6
 export default {
   y: "Mũi tên co mình nhấc lên, hai vách khay xoè ra đón, rồi mũi tên rơi tọt vào khay làm miệng khay võng sâu như tấm lưới, kéo hai vách chụm vào; miệng khay bật lên hất nhẹ mũi tên về chỗ",
   spec: spec(900, {
-    ten: { o: "12 11", ty: "180O -2.4, 220L -2.4, 345F 1.1, 430O 3, 465L 3, 600O -1, 740G .2, 850G 0", sy: "180O .82, 225L .82, 345F 1.04, 430O .94, 465L .94, 600O 1.03, 740G 1" },
+    ten: { o: "12 11", ty: "180O -1.95, 220L -1.95, 345F 1.1, 430O 3, 465L 3, 600O -1, 740G .2, 850G 0", sy: "180O .82, 225L .82, 345F 1.04, 430O .94, 465L .94, 600O 1.03, 740G 1" },
     ...khayHop({
-      khay: { ty: "325L 0, 415O 1.4, 465L 1.4, 600O -.5, 740G 0" }, mieng: "335L 0, 430O 1.5, 465L 1.6, 580O -1.2, 710G .3, 830G 0",
+      khay: { ty: "180O -.6, 220L -.6, 345F .1, 415O 1.4, 465L 1.4, 600O -.5, 740G 0" }, mieng: "335L 0, 430O 1.5, 465L 1.6, 580O -1.2, 710G .3, 830G 0",
       vach: "180O -4, 335L -4, 440O 7, 470L 7, 610O -2.5, 750G 0",
     }),
   }, { tron: true }),

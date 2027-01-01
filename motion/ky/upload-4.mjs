@@ -20,7 +20,7 @@ export const hatChao = (dur, { vong, toe, ...khay }, ten, nac = [0.25, 3]) => {
 export default {
   y: "Xóc chảo hất bánh: chảo chúi sang trái hạ xuống lấy đà, rồi giật ngửa vọt lên thúc vào đuôi mũi tên, mũi tên bay bổng chao nghiêng trên không, chảo hạ xuống ngay ngắn chờ sẵn, mũi tên rơi tõm vào lòng, đáy chảo trĩu xuống đỡ rồi nâng nó về chỗ",
   ...hatChao(940, {
-    ty: "165S .9, 190L .9, 258F -2.3, 300O -2.6, 440S -.4, 588S -1.6, 665O 1, 820S 0", r: "165S -8, 190L -8, 275S 7, 310O 9, 460S -2, 590S 0", vong: "165S .5, 190L .5, 262S -.4, 400S 0, 592L 0, 665O 1.7, 700L 1.6, 850S 0", toe: "165S -4, 190L -4, 290S 8, 440S 0, 592L 0, 665O -12, 700L -11, 850S 0",
+    ty: "165S .9, 190L .9, 258F -2.3, 300O -2.6, 440S -.4, 588S -1.6, 665O 1, 820S 0", r: "165S -8, 190L -8, 275S 7, 310O 9, 460S -2, 590S 0", vong: "165S .5, 190L .5, 262S 0, 592L 0, 665O 1.7, 700L 1.6, 850S 0", toe: "165S -4, 190L -4, 290S 8, 440S 0, 592L 0, 665O -12, 700L -11, 850S 0",
   }, {
     mui: "165S -1.2, 246L -1.2, 262L -.5, 375O 2.4, 450L 2.4, 600F -1, 665O -1.5, 850S 0", duoi: "165S -2.5, 246L -2.5, 262L -1.8, 395O 4.4, 450L 4.3, 600F -2.1, 665O -3.2, 850S 0", nghieng: "165S -5, 236L -5, 390O 9, 450L 9, 610S -3, 740S 1, 860S 0", cup: "236L 0, 290S 8, 400O -5, 480L -5, 620S 4, 700O -5, 850S 0",
   }),

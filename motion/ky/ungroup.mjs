@@ -10,8 +10,8 @@ export const tach = (dur, { goc, quay, nga, hut }, ten) => ({
   ve: { outline: manh(1) + veTen(T, 2), "outline-duo": manh(1) + veTen(T, 1), fill: manh(1) + veTen(T, 2), "fill-duo": manh(1) + mo(0.4, veTen(T, 2)) },
 });
 export default {
-  y: "Hai mảnh khung hút nhau như nam châm: mũi tên lùi lấy đà, húc lồng khít vào góc trên phải đẩy góc ấy bật văng ra, mảnh chữ L bị hút kiễng lên ngả theo, tới lúc đứt lực hút thì đổ phịch về chỗ, rồi góc trên phải cũng trôi về",
+  y: "Hai mảnh khung hút nhau như nam châm: mũi tên lùi lấy đà, húc lồng khít vào góc trên phải đẩy góc ấy bật văng ra, mảnh chữ L bị hút kiễng lên ngả theo, tới lúc đứt lực hút thì đổ phịch xuống và bật lùi, hai mảnh rời hẳn nhau, rồi mới trôi về lắp lại",
   ...tach(900, {
-    goc: "150S -.3, 251L -.3, 360O 2.2, 480L 2.2, 690G -.2, 820S 0", nga: "150S -.8, 262L -.8, 400O 6.6, 440L 6.6, 560F -1.2, 660S .5, 790S 0", hut: "262L 0, 400O .3, 440L .3, 560F 0",
-  }, { mui: "150S -1.7, 185L -1.7, 251F 2.9, 360O 6.4, 475L 6.4, 690G -.5, 830S 0", duoi: "150S -1.2, 190L -1.2, 290F 3, 385O 5.7, 480L 5.7, 700G -.3, 830S 0", cup: "185L 0, 240S 8, 340O 0" }),
+    goc: "150S -.3, 251L -.3, 360O 2.2, 590L 2.2, 770G -.15, 860S 0", nga: "150S -.8, 262L -.8, 385O 5.5, 410L 5.5, 515F -.9, 620S .4, 760S 0", hut: "262L 0, 385O .3, 410L .3, 515F -.5, 560O -1.1, 620L -1, 800S 0",
+  }, { mui: "150S -1.7, 185L -1.7, 251F 2.9, 360O 6.4, 515L 6.3, 720G -.5, 850S 0", duoi: "150S -1.2, 190L -1.2, 290F 3, 385O 5.7, 520L 5.6, 730G -.3, 850S 0", cup: "185L 0, 240S 8, 340O 0" }),
 };

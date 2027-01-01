@@ -56,5 +56,5 @@ Ba nguy cơ lớn nhất: hơn hai mươi icon "ký hiệu trong ô vuông" cùn
 | 8 | bốn icon xong hai bản, đã soát độc lập và sửa; tool-arrow đổi ý (kéo chuột vẽ mũi tên rồi hít về 45 độ), chờ soát lần hai cùng nhóm 10. Hàm: `xo`, `gon` ở `tile-to-bottom.mjs`; `keoDau` ở `tool-arrow.mjs` | tile-to-left trong khung nhẹ; tile-to-bottom tự do lúc toác còn gợi cái túi; tile-to-right gần `chevron-right-to-line` |
 | 9 | xong hai bản, đã soát độc lập và sửa. Hàm: `capTen`, `veCap`, `giaGao` ở `two-arrows-down.mjs`; `phun` ở `u-turn-to-down.mjs` | cú vỗ của two-arrows-left trong khung nhẹ ở 24 px; mũi dài trong khung chỉ đi khoảng 2,5; rơ moóc không có cáp nhìn thấy |
 | 10 | viết xong hai bản, CHỜ SOÁT ĐỘC LẬP. Hàm: `noiDay`, `soiDay`, `chuU`, `XE` ở `u-turn-to-left.mjs`; `ROI`, `quat` ở right; `MOC`, `moiCau` ở up; `canhCay` ở `undo.mjs`; `cuonBang` ở `undo-2.mjs` | |
-| 11 | đang viết, bản nháp có thể chưa kiểm | |
+| 11 | viết xong hai bản, CHỜ SOÁT ĐỘC LẬP. Hàm: `hopHo`, `duongHo`, `veHo` (hộp hở nóc), `tenDung`, `veDung` (mũi đứng) ở `upload-2.mjs`; `loNuong` ở `upload-3.mjs`; `hatChao` ở `upload-4.mjs`; `tach` ở `ungroup.mjs`; `quayLai` ở `undo-3.mjs` | |
 | 12 | đang viết, bản nháp có thể chưa kiểm | |

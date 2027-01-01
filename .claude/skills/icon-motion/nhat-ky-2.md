@@ -189,3 +189,4 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Hai cánh luân phiên phải lệch pha 60 đến 80 ms, không thì thành đầu mũi lắc cả khối (`arrow-symbol-left`).
 - Vòng có đĩa nhạt (Outline Duo): cung co dưới khoảng 200 độ là đĩa lộ ra như vật rời (`arrow-rotate-anticlockwise`).
 - Lớp che phải phủ hết hình to nhất của từng style: đĩa Fill Duo to hơn vòng nét nên che theo vòng là lòi vụn (`arrow-through-circle-right`).
+- Vạch bị mũi tên kéo mà gập thành chữ V song song đầu mũi là đọc ra hai mũi tên chồng nhau: cho võng tròn, biên độ thấp (`arrow-through-line-up`).

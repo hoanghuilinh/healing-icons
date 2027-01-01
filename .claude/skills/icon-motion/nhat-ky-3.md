@@ -308,3 +308,8 @@
 | `circle-chevron-left` | lật trang, dấu vòng qua đỉnh, cánh rê sau, úp sang trái |
 | `circle-chevron-right` | hích vai hai cú, nhẹ rồi mạnh, vòng bẹp và dạt |
 | `circle-chevron-up` | chim vỗ cánh hai đến ba nhịp nhấc cả lồng |
+| `circle-half-arrow-up` | bật ô, mũi tên kéo vòm cụp rồi đâm lên, vòm bung |
+| `circle-half-dashed-arrow-right` | lên dây cót, nét đứt giật lùi từng nấc rồi nhả, tên bắn đẩy nửa vòng |
+| `circle-login` | vào phòng khoá cửa, tên vào hẳn, vòng xoay miệng đi rồi mở lại |
+| `circle-logout` | sập cửa, đuôi quất ra, miệng vòng khép sau lưng |
+| `circle-open-arrow-down` | thả dây dọi, tên rơi, đầu hở của vòng chạy lùi |

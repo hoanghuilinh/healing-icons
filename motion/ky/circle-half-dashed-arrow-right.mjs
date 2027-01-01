@@ -31,7 +31,7 @@ const vong = net("yen", DUT + CUNG) + dong(1), ten4 = (c) => TEN.map((d) => net(
 export default {
   y: "Như lên dây cót: nét đứt nhảy ngược từng nấc quanh vòng, mỗi lần khựng lệch hẳn chỗ cũ, kéo mũi tên lùi thêm một khấc, rồi chốt bật, nét đứt chạy ù xuôi về chui dưới nửa vòng liền, tên phóng tới hích nó dạt sang phải",
   spec: nhaChot(920, {
-    quay: "110S -25, 132L -25, 245S -67, 272L -67, 470S 5, 680S -1, 820G 0",
+    quay: "110S -25, 132L -25, 258S -67, 272L -67, 470S 5, 680S -1, 820G 0",
     ten: {
       mui: "110S -1.5, 132L -1.5, 245S -3.2, 285L -3.2, 440S 2.6, 480L 2.6, 690S -.35, 840G 0",
       duoi: "110S -1.2, 132L -1.2, 245S -2.5, 285L -2.5, 460S 2.1, 480L 2.1, 690S -.35, 840G 0",

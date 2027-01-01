@@ -27,6 +27,7 @@ Lấy đà mạnh hơn động tác chính; động tác chính xong sau 60 đ�
 | B | `claude/motion-phien-2` | 7, 10, 13, 16... | `y-dot-7.md`, `y-dot-10.md`..., `tien-do-2.md`, `nhat-ky-2.md` |
 | C | `claude/motion-phien-3` (tạo từ `claude/motion-theo-vat`) | 8, 11, 14, 17... | `y-dot-8.md`, `y-dot-11.md`..., `tien-do-3.md`, `nhat-ky-3.md` |
 
+- **Linh quyết định 01/01/2027: rút còn hai phiên** vì ba phiên luôn hết hạn mức 5 giờ. C làm trọn đợt 11 rồi dừng; B làm xong đợt 10, sửa `folder-2`, `folder-send`, `license`, `lasso-sparkle` (đợt 7), rồi đợt 13, 15, 17... (số lẻ); A làm 12, 14, 16... (số chẵn). Bảng trên chỉ còn đúng tới đợt 13.
 - Mỗi nhánh chỉ một phiên push. B và C bắt đầu, và trước mỗi đợt mới, chạy `git fetch origin claude/motion-theo-vat && git merge --no-edit FETCH_HEAD`. Phiên A gộp nhánh B, C về sau mỗi đợt.
 - Mỗi icon hai bản, giao theo `dieu-phoi.md`, soát theo `soat.md`; ghép ảnh nhiều icon bằng `scripts/motion-vat/dai.py`.
 - Nhóm đầu tiên của B và C: xong thì push, nhắn phiên A, chờ A xem rồi mới coi cách làm là đạt; trong lúc chờ thì viết ý và làm nháp nhóm kế tiếp.

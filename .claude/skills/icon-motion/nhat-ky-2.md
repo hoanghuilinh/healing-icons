@@ -181,3 +181,4 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Vật né thì cái đuổi phải chạy trước 15 đến 20 ms, né trước là ngược nhân quả (`arrow-dot-rotate-anticlockwise` tự do).
 - Vật bị ném đi: khe phải tăng ngay từ lúc rời tay, khe tụt xuống là tay đuổi kịp vật (`arrow-from-corner-up-left`).
 - Tên xuyên vạch quá khoảng 200 ms thì đọc thành icon khác (`arrow-left-from-line` với `arrow-through-line-*`).
+- Lớp `<g>` bọc nhiều bộ phận phải có `data-lop=""`, thiếu thì bộ máy bỏ qua mà lệnh kiểm vẫn báo đạt: phải nhìn ảnh (`arrow-move-to-bottom`).

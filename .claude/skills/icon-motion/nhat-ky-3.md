@@ -106,6 +106,9 @@
 - **Nảy trả không nhanh hơn cú rơi** (11/14, circle-arrow-down tự do): icon chỉ xuống mà nảy lên nhanh hơn thì nghĩa bị yếu.
 - **Danh sách dài ngắn** (11/4, ascending-sorting): các dòng co, dài lệch nhịp vẫn phải giữ đúng thứ tự dài ngắn ở mọi khung, nếu không thì mất nghĩa "tăng dần".
 - **Khung đổi tỉ lệ** (11/4, `aspect-ratio-horizontal.mjs` `tyLe`): nét 2, góc bo giữ nguyên; đã thử cả khung vuông và khung đứng.
+- **Vạch cong ở đỉnh** (11/10): độ cong trên khoảng 3,5 thì đỉnh vạch khuyết chữ V, nét còn 1,5; giữ tối đa khoảng 3,4.
+- **Cú hụt yếu hơn cú chính** (11/10, caret-up-to-line): làm hụt trước rồi mới được thì cú hụt phải chậm hơn cú chính.
+- **Cùng nghiêng qua lại** (11/10, caret-up và caret-up-from-line): hai icon cùng họ mà cùng nghiêng cùng lúc thì ở 16 px như một; một bên phải đổi sang động tác dọc.
 
 ## Ý đã dùng
 | Icon | Động tác |

@@ -233,3 +233,8 @@
 | `chevron-maximize-diagonal` | khép thành cửa sổ nhỏ rồi cạnh dài ra thành khung lớn |
 | `chevron-maximize-diagonal-2` | nắp chai lò xo: ấn, vặn quanh tâm, bật ra |
 | `chevron-minimize-diagonal` | thước dây kéo căng rồi cạnh rút về đỉnh |
+| `caret-maximize` | bốn chốt nén rồi bung lần lượt, chờ nhau ở ngoài, cùng về |
+| `caret-maximize-diagonal` | áp thành bánh vuông, bẻ toác một đầu khe, gãy văng |
+| `caret-maximize-diagonal-2` | đá lửa: quẹt dọc khe rồi toé ra |
+| `caret-minimize` | ép khuôn hai nhịp: ngang rồi dọc, phòi bên kia |
+| `caret-minimize-diagonal` | hai con dê húc, ghì sừng, hất con dưới |

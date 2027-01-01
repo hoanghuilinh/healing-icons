@@ -206,3 +206,5 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Ý "tự vẽ": thân vươn trước, cánh mọc sau. Thân và cánh co giãn cùng lúc đọc thành phóng to thu nhỏ (`arrows-expand-diagonal-6`).
 - Hai nhóm làm song song trong cùng họ: sau khi cả hai xong phải đặt bản tự do cạnh nhau ở 24 px, dễ trùng cốt truyện (`arrows-expand-diagonal` và `-5`).
 - Vòng xoay quanh trục đứng: bề rộng nhỏ nhất khoảng 0,3 và còn thấy lỗ, dẹt hẳn thì thành que; nền mờ và mọi nấc hình lấy bề rộng từ cùng một hàm, nấc chỉ đổi dấu lúc đang ẩn (`lasso-sparkle`).
+- Vẽ lại một vòng: giữ cung trên khoảng 110 độ lúc ngắn nhất, ngắn hơn thì bút cộng cung thành chữ "e" (`pen-arrow-clockwise`).
+- Vật bị hất phải còn gần vật hất (khe không quá 4): văng xa thì thành hai vật không liên quan (`orientation-portrait`).

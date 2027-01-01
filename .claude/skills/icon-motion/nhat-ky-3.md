@@ -288,3 +288,8 @@
 | `circle-arrow-right` | vòng lăn như bánh xe, tên trễ lại rồi trượt tới, ngả nghiêng giữ thăng bằng |
 | `circle-arrow-up` | khinh khí cầu trĩu xuống rồi bốc lên, đáy rời đất sau |
 | `circle-arrows-opposite-direction` | máy hai xi lanh, hai pít tông đóng so le, vòng nghiêng nhẹ theo |
+| `aspect-ratio-square` | hai góc ngắm bấm khung nhỏ từng nấc rồi cùng bung to, luôn vuông |
+| `aspect-ratio-square-2` | hai góc quay như núm két rồi cài vào, khung giật |
+| `aspect-ratio-vertical` | rèm cuốn đáy lên rồi rơi dài, mép trên giật theo |
+| `aspect-ratio-vertical-2` | khung ngồi thụp, vươn lên, nhấc chân, rơi đứng lại |
+| `branch-merge` | hai dòng xe nhập làn, nhánh trườn nhập vào dòng rồi mũi vọt |

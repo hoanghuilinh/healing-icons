@@ -6,7 +6,7 @@ import { tenManh, CHEO } from "./arrow-down-to-line.mjs";
 // ===== Dùng chung cho họ rect-arrow-*: tấm bảng mềm và mũi tên chơi trên bảng. Bốn góc bo chỉ dời, bốn cạnh dài ngắn dọc theo chính nó, nên bảng kéo, dồn thế nào nét vẫn dày 2 và góc không méo. =====
 //   spec: spec(DUR, { ...bang(DUR, HINH.bang, mốc), ...tenManh(DUR, HINH.ten, mốc) }, { tron: true }), ve: veBang(HINH, { fill, duo })
 // HINH.bang: [x trái, y nóc, x phải, y đáy] theo tim nét; góc bo 2,6667. HINH.ten: như tenManh (mui, huong, dai, toi, canh).
-const so = (n) => +n.toFixed(4), R = 2.6667, CH = 1, L = R + CH;
+const so = (n) => +n.toFixed(4), R = 2.6667, CH = 1, L = R + CH, GOI = 0.1;
 /** Mốc (mặc định 0): trai, phai, tren, day: cạnh dời bao nhiêu (theo trục khung, dương là phải, xuống). khung: { o, r, k, tx, ty, s } của riêng tấm bảng (mũi không theo; muốn cả hai cùng nghiêng thì dùng root). */
 export const bang = (dur, [x0, y0, x1, y1], moc = {}, khung) => {
   const ten = ["trai", "phai", "tren", "day"];
@@ -29,18 +29,18 @@ const NOI = (x, y) => `M${so(x - 3)} ${so(y - 3)}h0ZM${so(x + 3)} ${so(y + 3)}h0
 /** Các mảnh viền, cùng một màu. */
 const vien = ([x0, y0, x1, y1]) => {
   const goc = (k, x, y, i, j) => net(k, `M${x} ${so(y + j * L)}v${so(-j * CH)}a${R} ${R} 0 0 ${i * j > 0 ? 1 : 0} ${so(i * R)} ${so(-j * R)}h${so(i * CH)}${NOI(x + i, y + j)}`, 1, AN).replace('linecap="round"', 'linecap="butt"');
-  // Cạnh: chồng trọn bề rộng 0,1, thêm lưỡi hẹp hơn chui vào góc.
-  const thanh = (k, x, y, l, doc) => mang(k, (doc ? `M${so(x - 1)} ${so(y - 0.1)}h2v${so(l + 0.2)}h-2ZM${so(x - 0.9)} ${so(y - 0.8)}h1.8v${so(l + 1.6)}h-1.8Z` : `M${so(x - 0.1)} ${so(y - 1)}h${so(l + 0.2)}v2h${so(-l - 0.2)}ZM${so(x - 0.8)} ${so(y - 0.9)}h${so(l + 1.6)}v1.8h${so(-l - 1.6)}Z`) + NOI(x, y), 1, AN);
+  // Cạnh: chồng lên góc rất ít (GOI) ở mép (chồng nhiều thì mép mờ bị tô hai lần, ở 24 px lộ cục), chỉ có lưỡi hẹp lùi vào 0,5 chui vào góc che khe.
+  const thanh = (k, x, y, l, doc) => mang(k, (doc ? `M${so(x - 1)} ${so(y - GOI)}h2v${so(l + 2 * GOI)}h-2ZM${so(x - 0.5)} ${so(y - 0.8)}h1v${so(l + 1.6)}h-1Z` : `M${so(x - GOI)} ${so(y - 1)}h${so(l + 2 * GOI)}v2h${so(-l - 2 * GOI)}ZM${so(x - 0.8)} ${so(y - 0.5)}h${so(l + 1.6)}v1h${so(-l - 1.6)}Z`) + NOI(x, y), 1, AN);
   return goc("tt", x0, y0, 1, 1) + goc("tp", x1, y0, -1, 1) + goc("dp", x1, y1, -1, -1) + goc("dt", x0, y1, 1, -1) + thanh("en", x0 + L, y0, x1 - x0 - 2 * L) + thanh("ed", x0 + L, y1, x1 - x0 - 2 * L) + thanh("el", x0, y0 + L, y1 - y0 - 2 * L, 1) + thanh("er", x1, y0 + L, y1 - y0 - 2 * L, 1);
 };
-/** Mảng đặc, ra ngoài tim nét v đơn vị: bốn đĩa ở góc và hai tấm bắt chéo. Tấm lx (ngang) cao trọn, ly (dọc) rộng trọn: co giãn theo tim nét, phần v thừa lệch không đáng kể nhờ đĩa góc phủ. */
+/** Mảng đặc, ra ngoài tim nét v đơn vị: bốn góc và hai tấm bắt chéo. Tấm lx (ngang) cao trọn, ly (dọc) rộng trọn: co giãn theo tim nét, phần v thừa lệch không đáng kể nhờ miếng góc phủ. */
 const khoi = ([x0, y0, x1, y1], v, c) => {
-  const r = so(R + v), dia = (k, x, y) => mang(k, `M${so(x)} ${so(y - r)}a${r} ${r} 0 1 0 0 ${so(2 * r)}a${r} ${r} 0 1 0 0 ${so(-2 * r)}Z`, c, AN), hop = (k, a, b, e, f) => mang(k, `M${so(a)} ${so(b)}H${so(e)}V${so(f)}H${so(a)}Z` + NOI(a, b), c, AN), thanh = (k, x, y, l, doc) => mang(k, (doc ? `M${so(x - v)} ${so(y)}h${so(v + 1.5)}v${so(l)}h${so(-v - 1.5)}Z` : `M${so(x)} ${so(y - v)}v${so(v + 1.5)}h${so(l)}v${so(-v - 1.5)}Z`), c, AN);
-  const nguoc = (k, x, y, l, doc) => mang(k, doc ? `M${so(x + v)} ${so(y)}h${so(-v - 1.5)}v${so(l)}h${so(v + 1.5)}Z` : `M${so(x)} ${so(y + v)}v${so(-v - 1.5)}h${so(l)}v${so(v + 1.5)}Z`, c, AN), W = x1 - x0 - 2 * L, H = y1 - y0 - 2 * L;
-  // Góc: đĩa cộng chân dài 1,2 chui dưới cạnh. Cạnh: dải bề rộng v + 1,5 đi theo mép. Lòng: hai tấm bắt chéo.
-  const chan = (k, x, y, i, j) => mang(k, `M${so(x)} ${so(y - j * r)}h${so(i * 1.2)}v${so(j * r)}h${so(-i * 1.2)}ZM${so(x - i * r)} ${so(y)}v${so(j * 1.2)}h${so(i * r)}v${so(-j * 1.2)}Z`, c, AN);
+  const r = so(R + v), hop = (k, a, b, e, f) => mang(k, `M${so(a)} ${so(b)}H${so(e)}V${so(f)}H${so(a)}Z` + NOI(a, b), c, AN), thanh = (k, x, y, l, doc) => mang(k, (doc ? `M${so(x - v)} ${so(y - GOI)}h${so(v + 1.5)}v${so(l + 2 * GOI)}h${so(-v - 1.5)}ZM${so(x - v + 0.3)} ${so(y - 0.8)}h${so(v + 1)}v${so(l + 1.6)}h${so(-v - 1)}Z` : `M${so(x - GOI)} ${so(y - v)}v${so(v + 1.5)}h${so(l + 2 * GOI)}v${so(-v - 1.5)}ZM${so(x - 0.8)} ${so(y - v + 0.3)}v${so(v + 1)}h${so(l + 1.6)}v${so(-v - 1)}Z`), c, AN);
+  const nguoc = (k, x, y, l, doc) => mang(k, doc ? `M${so(x + v)} ${so(y - GOI)}h${so(-v - 1.5)}v${so(l + 2 * GOI)}h${so(v + 1.5)}ZM${so(x + v - 0.3)} ${so(y - 0.8)}h${so(-v - 1)}v${so(l + 1.6)}h${so(v + 1)}Z` : `M${so(x - GOI)} ${so(y + v)}v${so(-v - 1.5)}h${so(l + 2 * GOI)}v${so(v + 1.5)}ZM${so(x - 0.8)} ${so(y + v - 0.3)}v${so(-v - 1)}h${so(l + 1.6)}v${so(v + 1)}Z`, c, AN), W = x1 - x0 - 2 * L, H = y1 - y0 - 2 * L;
+  // Góc: một miếng liền cung và hai đoạn thẳng dài CH, chạm khít dải cạnh, cộng hai lưỡi lùi vào 0,8 chui dưới cạnh và lòng. Cạnh: dải bề rộng v + 1,5 đi theo mép, có lưỡi lùi vào che khe. Lòng: hai tấm bắt chéo.
+  const goc = (k, x, y, i, j) => mang(k, `M${so(x + i * CH)} ${so(y - j * r)}H${so(x)}A${r} ${r} 0 0 ${i * j > 0 ? 0 : 1} ${so(x - i * r)} ${so(y)}V${so(y + j * CH)}H${so(x + i * CH)}ZM${so(x + i * 2.2)} ${so(y - j * (r - 0.8))}H${so(x)}V${so(y + j * 2.2)}H${so(x + i * 2.2)}ZM${so(x + i * 2.2)} ${so(y)}H${so(x - i * (r - 0.8))}V${so(y + j * 2.2)}H${so(x + i * 2.2)}Z`, c, AN);
   const G = [["tt", x0 + R, y0 + R, 1, 1], ["tp", x1 - R, y0 + R, -1, 1], ["dp", x1 - R, y1 - R, -1, -1], ["dt", x0 + R, y1 - R, 1, -1]];
-  return G.map(([k, x, y, i, j]) => dia(k, x, y) + chan(k, x, y, i, j)).join("") + (v ? thanh("en", x0 + L, y0, W) + nguoc("ed", x0 + L, y1, W) + thanh("el", x0, y0 + L, H, 1) + nguoc("er", x1, y0 + L, H, 1) : "") + hop("lx", x0 + R, y0, x1 - R, y1) + hop("ly", x0, y0 + R, x1, y1 - R);
+  return G.map(([k, x, y, i, j]) => goc(k, x, y, i, j)).join("") + (v ? thanh("en", x0 + L, y0, W) + nguoc("ed", x0 + L, y1, W) + thanh("el", x0, y0 + L, H, 1) + nguoc("er", x1, y0 + L, H, 1) : "") + hop("lx", x0 + R, y0, x1 - R, y1) + hop("ly", x0, y0 + R, x1, y1 - R);
 };
 /** Bốn style. fill: cả hình bản Fill; duo: mũi tên bản Fill Duo; lechDuo: mũi bản Fill Duo vẽ lệch so với ba bản kia [x, y]. */
 export const veBang = ({ bang: B, ten: T }, { fill, duo, lechDuo = [0, 0] }) => {

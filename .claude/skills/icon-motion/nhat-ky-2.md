@@ -200,3 +200,4 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Vật trước khoét vật sau: lúc lùi kiểm xem vật sau có bị cắt thành mẩu rời không (`arrows-bold-opposite-direction`).
 - Nét thẳng đứng hoặc ngang khi xoay nhẹ bị Chromium vẽ răng cưa và cắt phẳng đầu vì khung bao ôm sát: thêm đoạn phụ không vẽ tới (`NOI` ở `arrow-turn-down-2`), chụp phóng to ở mốc nghiêng nhất để kiểm.
 - Các bộ phận nối nhau mà mốc riêng lệch lưới 16,667 ms thì khớp hở một khung ở đoạn nhanh: dùng chung mốc và đặt trên lưới 60 Hz (`arrow-turn-right`).
+- Đầu mũi chạy men góc bo: lùi quá góc là cánh nằm bẹt, hình đọc thành chữ Ω. Lấy đà bằng ép khung, mũi quay không quá 30 độ (`arrows-converge`).

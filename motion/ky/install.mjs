@@ -4,7 +4,6 @@ import { yenDong } from "./chats.mjs";
 import { doc } from "../ky-td/_td.mjs";
 import { nhe } from "./download-2.mjs";
 import { chan, LONG, MAND } from "./desktop-arrow-down.mjs";
-import { dangDoi, veDang } from "./import.mjs";
 // ===== Dùng chung: màn hình hở mép trên có mũi tên cắm vào (install, install-2) =====
 // Màn ("man") nhích, nghiêng quanh tâm; chân đế ("de") và cổ chân ("cot", dài lên trong lòng màn, bị màn che) là của desktop-arrow-down. Mũi tên vẽ bằng ve(part, d, them) để dùng cả cho lỗ khoét.
 export const VIEN = "M16 3.6667H19C20.4733 3.6667 21.6667 4.86 21.6667 6.3333V14.3333C21.6667 15.8067 20.4733 17 19 17H5C3.5267 17 2.3333 15.8067 2.3333 14.3333V6.3333C2.3333 4.86 3.5267 3.6667 5 3.6667H8";
@@ -19,26 +18,27 @@ export const veCaiDat = (ten, nen = LONG) => {
   };
 };
 // ===== install: mũi tên xoay quanh trục như đinh vít =====
-const s = (n) => +n.toFixed(2), RAD = Math.PI / 180, DAI = 14, BUOC = 15;
+const s = (n) => +n.toFixed(2), RAD = Math.PI / 180, DAI = 14;
 const KIEU = { outline: ["", 13, 3.6667], fill: ["f", 13, 6.3333], "fill-duo": ["d", 14, 7.3333] };
-/** Hai cánh nhìn hơi từ trên xuống: lúc xoay, mỗi đầu cánh đi theo một hình bầu dục, cánh gần thấp xuống, cánh xa nhấc lên. Bề ngang không hẹp dưới 0,32 để đầu tên không mất lúc xoay ngang. */
-const canh = (goc, y) => { const c = Math.cos(goc * RAD), u = 3.3333 * (c < -1e-6 ? -1 : 1) * Math.max(0.32, Math.abs(c)), v = 1.5 * Math.sin(goc * RAD); return `M${s(12 + u)} ${s(y - 3.3333 + v)}L12 ${y}L${s(12 - u)} ${s(y - 3.3333 - v)}`; };
+const CANH = Math.hypot(3.3333, 3.3333), DAI_C = 6.2;
+/** Hai cánh nhìn hơi từ trên xuống lúc xoay: cánh bên phải (h = 1) hẹp lại khi quay ngang, một cánh thấp xuống còn cánh kia nhấc lên. Chạy liền bằng góc và chiều dài (không đổi hình) nên màn tần số nào cũng chỉ thấy một đầu tên. */
+const canh = (goc, h) => { const c = Math.abs(Math.cos(goc * RAD)), u = 3.3333 * (0.35 + 0.65 * c), v = 3.3333 - h * 0.8 * Math.sin(2 * goc * RAD); return { r: h * (Math.atan2(u, v) / RAD - 45), d: (1 - Math.hypot(u, v) / DAI_C) / 1.01 }; };
 /** ten: { mui, duoi, duoif (đuôi ở hai bản tô), xoay (độ, kết thúc ở bội số của 180) }; man: { tx, ty, r }: mũi tên nghiêng theo r khi theo = 1. */
 export const vanVit = (dur, ten, man, de, o = "12 10.3333") => {
   const f = (k, n = "tx") => (ten[k] ? doc(n, ten[k], dur) : () => 0), mui = f("mui"), xoay = f("xoay"), theo = f("theo"), r = doc("r", man.r ?? "0L 0", dur), tx = doc("tx", man.tx ?? "0L 0", dur), ty = doc("ty", man.ty ?? "0L 0", dur), op = yenDong(dur);
-  const P = dangDoi(dur, "x", (t) => [(((Math.round(xoay(t) / BUOC) * BUOC) % 180) + 180) % 180], [BUOC], { o, up: "ten" });
+  const doiMoc = [1, 2, dur - 3, dur - 2], cn = (h) => ({ up: "ten", op: op.dong, ...khung(dur, `12 13`, "ten", (t) => canh(xoay(t), h), doiMoc) });
   const cho = (t) => ({ tx: theo(t) * tx(t), ty: mui(t) + theo(t) * ty(t), r: theo(t) * r(t) });
   const can = (k, y, d) => { const l = y - d, du = f(k); return { o, up: "ten", op: op.dong, ...khung(dur, o, "ten", (t) => ({ d: (1 - (l + mui(t) - du(t)) / (l + DAI)) / 1.01 }), [1, 2, dur - 3, dur - 2]) }; };
   return {
-    spec: spec(dur, { man: { o, ...man }, de, cot: { o: "12 20.3333" }, ...P.bp, ...nhe({ ten: khung(dur, o, undefined, cho), cany: { o, up: "ten", op: op.yen }, can: can("duoi", 13, 3.6667), canf: can("duoif", 13, 6.3333) }) }, { tron: true }),
-    ve: veCaiDat((k, ve) => { const [, y, d] = KIEU[k]; return veDang(P, ([g], p, t) => ve(p, canh(g, y), t)) + ve("cany", `M12 ${y}V${d}`) + ve(k === "outline" ? "can" : "canf", `M12 ${y}V${s(d - DAI)}`, AN); }),
+    spec: spec(dur, { man: { o, ...man }, de, cot: { o: "12 20.3333" }, ...nhe({ ten: khung(dur, o, undefined, cho), dy: { o, up: "ten", op: op.yen }, ca: cn(1), cb: cn(-1), cad: { ...cn(1), o: "12 14" }, cbd: { ...cn(-1), o: "12 14" }, cany: { o, up: "ten", op: op.yen }, can: can("duoi", 13, 3.6667), canf: can("duoif", 13, 6.3333) }) }, { tron: true }),
+    ve: veCaiDat((k, ve) => { const [, y, d] = KIEU[k]; const e = k === "fill-duo" ? "d" : "", l = (DAI_C / CANH) * 3.3333; return ve("dy", `M15.3333 ${s(y - 3.3333)}L12 ${y}L8.6667 ${s(y - 3.3333)}`) + ve("ca" + e, `M12 ${y}L${s(12 + l)} ${s(y - l)}`, AN) + ve("cb" + e, `M12 ${y}L${s(12 - l)} ${s(y - l)}`, AN) + ve("cany", `M12 ${y}V${d}`) + ve(k === "outline" ? "can" : "canf", `M12 ${y}V${s(d - DAI)}`, AN); }),
   };
 };
 export default {
   y: "Mũi tên vặn ngược nửa vòng nhô lên, rồi xoáy vù vù như đinh vít ngập dần vào màn hình, tới lúc siết chặt thì kéo cả màn hình vặn nghiêng theo một cái, màn bật ngược lại rồi đứng thẳng trên cổ chân",
   ...vanVit(960, {
     mui: "190S -2.6, 215L -2.6, 480S 1.3, 560L 1.3, 740S -.3, 870G 0", duoi: "190S -2.4, 215L -2.4, 480S 1.6, 560L 1.6, 740S -.3, 870G 0", duoif: "190S -4.9, 215L -4.9, 480S 1.3, 560L 1.3, 740S -.3, 870G 0",
-    xoay: "190S -180, 215L -180, 510S 360", theo: "430L 0, 470L 1",
+    xoay: "190S -180, 215L -180, 247S -167, 470L 156, 512S 180", theo: "430L 0, 470L 1",
   }, { r: "190S -2.5, 250L -2.5, 430S 1.5, 470F 2, 560O 9.5, 720S -3.5, 860G 0", ty: "430L 0, 520O .2, 720S -.3, 860G 0" },
   { o: "12 20.3333", sx: "460L 1, 540O 1.1, 720S .97, 860G 1" }),
 };

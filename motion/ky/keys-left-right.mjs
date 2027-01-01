@@ -17,7 +17,7 @@ export const phimBam = (dur, moc, dung = false) => {
   for (const [k, x, h, e, d] of PHIM) {
     const ten = [["o", 1], ["l", -1], ["n", 0]];
     for (const [t0, n] of ten) bp[t0 + k] = khung(dur, P2(x, 12), undefined, (t) => doi(h * d(t), 0, 1 - e(t) / (4.6667 + n), 1 - e(t) / (5 + n)));
-    bp["m" + k] = khung(dur, P2(x + h * 1.3333, 12), undefined, (t) => { const v = Math.max(0, e(t)); return { ...doi(h * (d(t) - v * 0.42), 0), d: (v * 0.24) / 1.01 }; });
+    bp["m" + k] = khung(dur, P2(x + h * 1.3333, 12), undefined, (t) => { const v = Math.max(0, e(t)); return { ...doi(h * (d(t) - v * 0.42), 0), d: (v * 0.1) / 1.01 }; });
     bp["y" + k] = { o: "12 12", op: op.yen }; bp["m" + k].op = op.dong;
   }
   const hai = (t0, n, ve) => PHIM.map(([k, x]) => ve(t0 + k, o(x, n))).join(""), mui = (ve) => PHIM.map(([k, x, h]) => { const c = P2(x + h * 1.3333, 12), [u, v] = [-1, 1].map((i) => P2(x - h * 0.3333, 12 + i * 1.6667)); return ve("y" + k, `M${u}L${c}L${v}`) + ve("m" + k, `M${c}L${u}`, AN) + ve("m" + k, `M${c}L${v}`, AN); }).join("");
@@ -33,10 +33,10 @@ export const phimBam = (dur, moc, dung = false) => {
   };
 };
 export default {
-  y: "Cụm phím như miếng bập bênh: bấm phím trái thì nó lún nhỏ lại, phím phải nhô lên, hai phím mờ nghiêng về bên trái; rồi bấm mạnh phím phải thì tất cả lật ngược sang phải, sau cùng bập bênh về thăng bằng",
+  y: "Cụm phím như miếng bập bênh, bấm hai lần: bấm phím trái thì nó lún nhỏ lại, phím phải nhô lên, hai phím mờ nghiêng về bên trái; rồi bấm mạnh hơn phím phải thì tất cả lật ngược sang phải, sau cùng bập bênh về thăng bằng",
   ...phimBam(900, {
-    a: "60G -.15, 185S 1.2, 250L 1.2, 400S -.5, 500L -.5, 660S .3, 800G 0", b: "105L 0, 200S -.5, 250L -.5, 385S 1.3, 490L 1.3, 660S -.2, 800G 0",
-    da: "30O -.27, 130L -.27, 195S 0, 250L 0, 385S -.85, 515L -.85, 650S -.16, 884L -.16, 900L 0", db: "40O -.15, 100S -.25, 175S -.85, 265L -.85, 400S 0, 500L 0, 650S -.5, 710L -.5, 860G -.16, 884L -.16, 900L 0",
-    nga: "60G -2, 190S 8, 250L 8, 395S -11, 500L -11, 660S 3, 800G 0", vao: "50G .35, 190S .4, 250L .4, 310S .25, 400S .6, 500L .6, 660S .2, 800G 0",
+    a: "45L 0, 185S .7, 245L .7, 395S -.45, 500L -.45, 660S .25, 800G 0", b: "95L 0, 200S -.4, 245L -.4, 385S .85, 490L .85, 660S -.05, 800G 0",
+    da: "30O -.12, 130L -.12, 195S 0, 245L 0, 385S -.68, 515L -.68, 660S -.16, 790L -.16, 900S 0", db: "40O -.15, 100S -.2, 175S -.62, 260L -.62, 395S 0, 500L 0, 650S -.35, 790S -.16, 900S 0",
+    nga: "60G -2, 190S 6, 250L 6, 395S -8.5, 500L -8.5, 660S 2.5, 800G 0", vao: "50G .2, 190S .25, 500L .25, 660S .2, 800L .14, 900S 0",
   }),
 };

@@ -20,9 +20,9 @@ export const mocKeo = (dur, ten, man, de, goc = "12 1") => {
   };
 };
 export default {
-  y: "Mũi tên rút lên, hai cánh móc vào hai mép khe nhấc bổng cả màn hình khỏi cổ chân, rồi thả lao xuống, màn rơi theo chìm ngập cổ chân tới sát đế, đế bẹt ra, rồi màn nổi trồi lên và đứng yên",
+  y: "Mũi tên rút lên, hai cánh móc vào mép trên nhấc bổng cả màn hình khỏi cổ chân, màn đung đưa dưới móc, rồi thả lao xuống, màn rơi theo chìm ngập cổ chân tới sát đế, đế bẹt ra, rồi màn nổi trồi lên và đứng yên",
   ...mocKeo(920, {
-    mui: "120S -3.1, 205S -4.6, 240L -4.6, 355F 2, 420O 2.1, 455L 2.1, 620S -.6, 780S 0", duoi: "8L .12, 120S .25, 245L .25, 360F 2.2, 430O 2.6, 455L 2.6, 620S .25, 780S .14, 915L .14",
-  }, { ty: "112L 0, 205S -1.5, 250L -1.5, 385F 1.1, 455L 1.1, 620S -.6, 780S 0" },
-  { sx: "375L 1, 440O 1.2, 470L 1.2, 620S .96, 760G 1", sy: "375L 1, 440O .85, 470L .85, 620S 1" }),
+    mui: "118S -3.1, 200S -4.6, 226L -4.6, 343F 2, 410O 2.1, 445L 2.1, 615S -.6, 780S 0", duoi: "3L .15, 8L .2, 118S .25, 230L .25, 348F 2.2, 418O 2.6, 445L 2.6, 615S .25, 780S .14, 915L .14",
+  }, { ty: "110L 0, 200S -1.5, 234L -1.5, 370F 1.1, 445L 1.1, 615S -.6, 780S 0", r: "110L 0, 195S 3.6, 285S -3.2, 370S 0" },
+  { sx: "360L 1, 428O 1.2, 458L 1.2, 620S .96, 760G 1", sy: "360L 1, 428O .85, 458L .85, 620S 1" }),
 };

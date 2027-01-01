@@ -1,9 +1,8 @@
-import { spec, net, khoet, den, mang, mo, AN } from "./_dung.mjs";
+import { spec, khoet, den, mo, AN } from "./_dung.mjs";
 import { netDen } from "./file.mjs";
 import { doc } from "../ky-td/_td.mjs";
 import { tenKeo, veTen } from "./arrow-diagonal-in.mjs";
 import { nhe } from "./download-2.mjs";
-import { dac } from "./export.mjs";
 import { nacHinh } from "./follow-obj-down.mjs";
 // ===== Dùng chung: cuốn dáng (import, install; dành cho các vật mềm đổi dáng khác) =====
 // f(t) trả mảng số của dáng ở ms t, buoc là nấc làm tròn từng số. Mỗi khung hình hiện đúng một dáng vẽ liền, đổi dáng bằng nacHinh nên không nháy ở 60, 120, 144 Hz.
@@ -11,6 +10,11 @@ import { nacHinh } from "./follow-obj-down.mjs";
 export const dangDoi = (dur, ten, f, buoc, { o = "12 12", up, tranh = [] } = {}) => {
   const M = nacHinh(dur, (t) => { const v = f(t).map((x, i) => +(Math.round(x / buoc[i]) * buoc[i]).toFixed(3) + 0); return [v.join(" "), v]; }, tranh);
   return { bp: Object.fromEntries(M.map(([, , op], i) => [ten + i, { o, ...(up ? { up } : {}), ...(M.length > 1 ? { op } : {}) }])), hinh: M.map(([, v], i) => [ten + i, v]) };
+};
+/** Mọi dáng nằm chung một lớp mang sẵn thuộc tính vẽ, mỗi dáng chỉ còn đường d. kieu: "net", "mang" (tô) hoặc "dac" (tô kèm viền dày 2); mau: 1, 2 hoặc mã màu trong mặt nạ. */
+export const lopDang = (P, duong, kieu, mau = 1) => {
+  const m = mau === 2 ? "var(--hi-c2,currentColor)" : mau === 1 ? "currentColor" : mau, f = kieu === "net" ? "none" : m, v = kieu === "mang" ? "none" : m;
+  return `<g data-lop="" style="fill:${f};stroke:${v}" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">${P.hinh.map(([p, x], i) => `<path ${mau === 2 ? 'data-color="color-2" ' : ""}data-part="${p}" d="${duong(x)}" ${i ? AN : ""}/>`).join("")}</g>`;
 };
 export const veDang = (P, ve) => P.hinh.map(([part, v], i) => ve(v, part, i ? AN : "")).join("");
 // ===== import: miệng giếng =====
@@ -23,16 +27,16 @@ const gieng = ([mo_, no, vong], kin = false, tren = 0) => {
   const y = Y1 + tren, goc = [X + R, y], moi = [Math.max(X + 4 - mo_, X + R + 0.02), y], a = P(c1, 180 + pv), b = P(c2, 180 - pv), c = P(c2, 90 + pd);
   return `M${kin ? w(goc) : w(moi) + "L" + w(goc)}${bo(a)}${cung(a, b, pv)}${bo(c)}${cung(c, soi(c), pd)}${bo(soi(b))}${cung(soi(b), soi(a), pv)}${bo(soi(goc))}${kin ? "Z" : "L" + w(soi(moi))}`;
 };
-/** moc: mo, no, vong, nhay (cả giếng nhấc, dương là xuống); ten: mốc mũi tên. */
+/** moc: mo, vong, no (vách phình bằng mấy phần đáy võng, một số: hai phần đổi cùng nhịp nên ít dáng), nhay (cả giếng nhấc, dương là xuống); ten: mốc mũi tên. */
 export const thaGau = (dur, moc, ten) => {
-  const f = ["mo", "no", "vong"].map((k) => doc("tx", moc[k], dur)), P = dangDoi(dur, "h", (t) => f.map((g) => g(t)), [0.4, 0.25, 0.2], { up: "hop", tranh: moc.nhay.split(",").map(parseFloat) });
-  const to = (c) => veDang(P, (v, p, a) => dac(p, gieng(v, true), c, a)), denN = (p, d, a) => netDen(p, d, 2, a);
-  const vien = veDang(P, (v, p, a) => net(p, gieng(v), 1, a));
+  const fm = doc("tx", moc.mo, dur), fv = doc("tx", moc.vong, dur), P = dangDoi(dur, "h", (t) => { const v = Math.round(fv(t) / 0.2) * 0.2; return [fm(t), v * moc.no, v]; }, [0.42, 0.01, 0.2], { up: "hop", tranh: moc.nhay.split(",").map(parseFloat) });
+  const to = (c) => lopDang(P, (v) => gieng(v, true), "dac", c), denN = (p, d, a) => netDen(p, d, 2, a);
+  const vien = lopDang(P, gieng, "net");
   return {
     spec: spec(dur, { ...P.bp, hop: { o: "12 21.6667", ty: moc.nhay }, ...nhe(tenKeo(dur, T, ten)) }, { tron: true }),
     ve: {
       outline: vien + veTen(T, 2),
-      "outline-duo": mo(0.3, veDang(P, (v, p, a) => mang(p, gieng(v, true, 0.3333), 2, a))) + vien + veTen(T, 1),
+      "outline-duo": mo(0.3, lopDang(P, (v) => gieng(v, true, 0.3333), "mang", 2)) + vien + veTen(T, 1),
       fill: khoet(veTen(T, 1, denN), to(1), "f") + khoet(den("hop", "M-40 8.0333H64V64H-40Z"), veTen(T, 2), "g"),
       "fill-duo": mo(0.4, to(2)) + veTen(T, 1),
     },
@@ -41,9 +45,9 @@ export const thaGau = (dur, moc, ten) => {
 export default {
   y: "Đầu mũi tên như chiếc gầu: dây giữ ở trên cuộn nó lên tận miệng giếng, miệng hộp nới ra cho nó lọt, rồi dây thả tuột, gầu lao xuống dộng đáy, đáy võng và vách phình dội một tiếng lớn, gầu nẩy lên dộng thêm một tiếng nhỏ rồi treo yên",
   ...thaGau(940, {
-    mo: "30L 0, 130S 1.25, 275L 1.25, 375S 0", no: "190S -.6, 322L -.6, 395O 1.2, 425L 1.2, 530S -.6, 618L -.4, 660O .8, 790S -.2, 880G 0",
-    vong: "322L 0, 395O 1.2, 425L 1.2, 530S -.6, 618L -.15, 660O .75, 790S 0", nhay: "190S -.35, 322L -.35, 395O 0",
+    mo: "8L 0, 66S 1.26, 322L 1.26, 400S 0", no: 1,
+    vong: "312L 0, 388O 1.2, 425L 1.2, 530S -.6, 612L -.2, 655O .8, 790S 0", nhay: "190S -.35, 322L -.35, 395O 0",
   }, {
-    mui: "190S -7.2, 220L -7.2, 322F 1.75, 395O 2.9, 425L 2.9, 530S -1.5, 618F 1.6, 660O 2.4, 800S -.25, 895G 0", cup: "20L 0, 90S 24, 135L 24, 190G 11, 225L 11, 265G 24, 290L 24, 345G -6, 430L -6, 530G 2, 660O -4, 800G 0",
+    duoi: "190S -1.15, 222L -1.15, 322F 0", mui: "190S -10.6, 220L -10.6, 322F 1.6, 395O 2.85, 425L 2.85, 530S -1.5, 618F 1.5, 660O 2.35, 800S -.25, 895G 0", cup: "10L 0, 75S 25, 135L 25, 190G 0, 222L 0, 262G 25, 298L 25, 350G -6, 430L -6, 530G 2, 660O -4, 800G 0",
   }),
 };

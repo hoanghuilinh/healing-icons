@@ -11,7 +11,7 @@ const L1 = NGOAI + 3.2293 + 2.0407 + (M[0] - 8.7813) * Math.SQRT2, L2 = (X1 - M[
 /** truon: đầu nhánh trườn tới (dương) hay lùi; duoi: đuôi nhánh; mui: mũi dòng chính tới hay lùi; than: cả dòng chính. */
 export const nhap = (D, { truon, duoi, mui, than = {} }) => {
   const g = (m, f, lech) => { const h = hamMoc(m, D); return ghiGon((t) => f(h(t)), 0, D, D, lech); }, o = "12 12";
-  const hien = { op: `0L 0, 1L 1, ${D - 5}L 1, ${D - 4}L 0` }, nghi = { op: `0L 1, 1L 0, ${D - 6}L 0, ${D - 5}L 1` };
+  const hien = { op: `0L 0, 1L 1, ${D - 5}L 1, ${D - 4}L 0` }, nghi = { op: `0L 1, 1L 0, ${D - 5}L 0, ${D - 4}L 1` };
   return spec(D, {
     th: { o: "1 13.6667", ...than }, ny: { o, ...nghi }, vy: { o, up: "th", ...nghi },
     nt: { o, ...hien, d: g(duoi, (v) => -(NGOAI + v) / L1 / 1.01, 0.0008) }, nd: { o, ...hien, d: g(truon, (v) => (1 - (NGHI + v) / L2) / 1.01, 0.0008) },

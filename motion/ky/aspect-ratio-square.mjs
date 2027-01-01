@@ -6,8 +6,8 @@ export const keoGoc = (dur, { p, q, a, b }) => K.spec(dur, { canh: { trai: p, tr
 export default {
   y: "Hai góc ngắm bấm vào hai nhịp, góc trên một nấc, góc dưới một nấc, mỗi nấc khung thu vào một cỡ mà vẫn vuông, rồi cả hai cùng bật ra kéo khung to hơn cỡ cũ và về chỗ",
   spec: keoGoc(900, {
-    p: "20L 0, 155S 1.65, 385L 1.65, 560S -1.9, 600L -1.9, 750S .35, 870G 0", q: "185L 0, 320S 1.65, 385L 1.65, 560S -1.9, 600L -1.9, 750S .35, 870G 0",
-    a: "140S 1, 378L 1, 553S -2.5, 592L -2.5, 740S .5, 870G 0", b: "165L 0, 305S 1, 378L 1, 553S -2.5, 592L -2.5, 740S .5, 870G 0",
+    p: "20L 0, 155S 1.65, 385L 1.65, 560S -1.9, 600L -1.9, 775S .25, 880G 0", q: "185L 0, 320S 1.65, 385L 1.65, 560S -1.9, 600L -1.9, 775S .25, 880G 0",
+    a: "140S 1, 378L 1, 553S -2.5, 592L -2.5, 775S .3, 880G 0", b: "165L 0, 305S 1, 378L 1, 553S -2.5, 592L -2.5, 775S .3, 880G 0",
   }),
   ve: K.ve,
 };

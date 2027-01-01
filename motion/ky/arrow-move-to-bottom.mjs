@@ -21,10 +21,10 @@ const VACH = {
 export const cuaLat = (goc) => ({ ca: { o: "3.6667 10.3333", r: goc }, cb: { o: "20.3333 10.3333", r: goc.replace(/(-?[\d.]+)(?=\s*(,|$))/g, (x) => `${-x}`) } });
 const DUR = 900;
 export default {
-  y: "Hai vạch ngắn mở vểnh lên cho mũi tên lùi ngược lên tầng trên , mũi tên lao thẳng xuống xuyên qua cửa, hai vạch sập theo sau lưng nó, quá đà xuống dưới rồi đung đưa nằm ngang",
+  y: "Hai vạch ngắn mở vểnh lên cho mũi tên lùi ngược lên tầng trên, mũi tên lao thẳng xuống xuyên qua cửa, hai vạch sập theo sau lưng nó, quá đà xuống dưới rồi đung đưa nằm ngang",
   spec: spec(DUR, {
     ...tenManh(DUR, HINH, {
-      mui: "240S -9.7, 285L -9.7, 430F 1, 468O 2.4, 530L 2.4, 690S -.5, 830S 0", duoi: "240S -2, 305L -2, 440F .5, 500O 2, 540L 2, 700S -.6, 840S 0", cup: "420L 0, 470O -6, 620S 0",
+      mui: "240S -9.7, 262L -9.7, 430F 1, 468O 2.4, 530L 2.4, 690S -.5, 830S 0", duoi: "240S -2, 282L -2, 440F .5, 500O 2, 540L 2, 700S -.6, 840S 0", cup: "420L 0, 470O -6, 620S 0",
     }),
     tr: { o: "12 3.6667", ty: "60L 0, 210S -1.05, 330L -1.05, 460S .5, 560L .5, 700S 0" },
     ...cuaLat("10L 0, 125S -76, 372L -76, 528S 38, 640S -16, 735S 6, 870S 0"),

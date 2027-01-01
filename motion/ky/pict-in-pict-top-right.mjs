@@ -15,5 +15,5 @@ export default {
     },
     khung: cheo("233.33L 0, 300F .95, 383.33O 1.5, 433.33L 1.5, 566.67O -.6, 733.33G 0"),
   }), { tron: true }),
-  ve: vePip(G, { hep: false }),
+  ve: vePip(G, { hep: false, lien: true }),
 };

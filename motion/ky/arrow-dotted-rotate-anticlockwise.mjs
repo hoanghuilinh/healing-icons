@@ -8,13 +8,13 @@ const R = 9.6667, RAD = Math.PI / 180, O = "12 12", so = (n) => +n.toFixed(4);
 export const CHAM = Array.from({ length: 8 }, (_, i) => 180 - 22.5 * i);
 /**
  * mui: góc mũi đi tới (dương) hay lùi (âm); bot: đuôi cung ngắn lại, độ; canh: hai cánh ngắn đi; song: { t, cach, nhay, len, xuong, qua }: chấm đầu nhảy lúc t, mỗi chấm sau trễ `cach`,
- * nhảy `nhay` đơn vị theo bán kính (dương là ra ngoài) trong `len` ms, về trong `xuong` ms, lố ngược `qua`; h: 1 cho bản xuôi kim đồng hồ (soi gương).
+ * nhảy `nhay` đơn vị theo bán kính (dương là ra ngoài) trong `len` ms, về trong `xuong` ms, lố ngược `qua`; h: 1 cho bản xuôi kim đồng hồ (soi gương); nen: kênh riêng của nền tròn (Outline Duo).
  */
-export const chamSong = (dur, { mui, bot, canh: c = "1L 0", song: { t, cach, nhay, len, xuong, qua }, het, root }, h = -1) => {
+export const chamSong = (dur, { mui, bot, canh: c = "1L 0", song: { t, cach, nhay, len, xuong, qua }, het, root, nen }, h = -1) => {
   const M = doc("tx", mui, dur), B = doc("tx", bot, dur), T = [...Array.from({ length: Math.floor((dur * 60) / 1000) }, (_, i) => so((i * 1000) / 60)), dur], moc = (f) => T.map((x) => `${x}L ${so(f(x))}`).join(", "), op = doi(het);
   const cham = CHAM.map((g, i) => { const a = (h > 0 ? 180 - g : g) * RAD, t0 = t + i * cach, f = (k) => `${t0}L 0, ${t0 + len}O ${so(nhay * k)}, ${t0 + len + xuong}S ${so(-qua * k)}, ${t0 + len + xuong + 110}S 0`; return ["c" + i, { o: `${so(12 + R * Math.cos(a))} ${so(12 + R * Math.sin(a))}`, tx: f(Math.cos(a)), ty: f(Math.sin(a)) }]; });
   return spec(dur, {
-    ...(root ? { root: { o: O, ...root } } : {}), yen: { o: O, op: op.yen }, cung: { o: O, r: moc((x) => h * M(x)), d: moc((x) => -B(x) / CUNG / 1.01), op: op.dong }, canh: { o: O, r: moc((x) => h * M(x)), d: c, op: op.dong }, ...Object.fromEntries(cham),
+    ...(root ? { root: { o: O, ...root } } : {}), ...(nen ? { nen: { o: O, ...nen } } : {}), yen: { o: O, op: op.yen }, cung: { o: O, r: moc((x) => h * M(x)), d: moc((x) => -B(x) / CUNG / 1.01), op: op.dong }, canh: { o: O, r: moc((x) => h * M(x)), d: c, op: op.dong }, ...Object.fromEntries(cham),
   }, { tron: true });
 };
 const cham = (c) => CHAM.map((g, i) => mang("c" + i, `M${so(11 + R * Math.cos(g * RAD))} ${so(12 + R * Math.sin(g * RAD))}a1 1 0 1 0 2 0a1 1 0 1 0-2 0Z`, c)).join("");

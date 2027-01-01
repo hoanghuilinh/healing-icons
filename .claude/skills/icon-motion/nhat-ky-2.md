@@ -168,3 +168,8 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Mũi tên lao vào vật: khe đang giảm mà tăng lại trước lúc chạm là vật né sớm; dời mốc vật tới đúng lúc chạm (`arrow-diagonal-in`, `arrow-door-in-2`).
 - Nét thẳng ghép từ nhiều khúc lộ gợn như chuỗi hạt và nặng gấp mười: thẳng thì dùng thanh liền, chỉ cong mới dùng chuỗi khúc (`arrow-down-to-line`).
 - Vạch bắn vật đi: khe không được mở ra trước khi vạch bật; vật rời trước là tự chạy, vạch đuổi theo (`arrow-bold-right-from-line`).
+- Vật bị cửa đập: cánh tới sát rồi vật mới rời, khe phải giảm trước khi bung (`arrow-door-in`).
+- Hàm `doc()` của bản tự do coi mốc L là nhảy thẳng; muốn đi dần dùng S, F, O, G.
+- Đổi độ dài nét thẳng bằng kênh `d` (nét chạy) trên một nét liền, nhẹ và sạch hơn ghép khúc; `up` chỉ lồng được một cấp (`arrow-down-to-line`).
+- Sóng chạy qua chuỗi chấm trên vòng: chỉ 2 đến 3 chấm rời vòng cùng lúc, nhiều hơn là vòng méo (`arrow-dotted-rotate-anticlockwise`).
+- Mũi tên chéo nghiêng quá khoảng 15 độ thì ở cỡ nhỏ đọc thành hướng khác (`arrow-down-left`).

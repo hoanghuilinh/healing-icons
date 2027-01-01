@@ -1,7 +1,7 @@
 import { spec } from "./_dung.mjs";
 import { tenManh, veManh, CHEO } from "./arrow-down-to-line.mjs";
 /** Mũi tên chéo: mũi là góc vuông, thân là lớp màu 2. h, v: 1 là sang phải, xuống dưới; -1 là sang trái, lên trên. Góc ở `mui`, cánh dài 8,0133, thân chéo 14 x 14 như arrow-down-left, -right (icon khác cỡ thì đưa thêm). */
-export const hinhCheo = (h, v, mui = [12 + 7 * h, 12 + 7 * v], { dai = 14 * Math.SQRT2, canh = 8.0133, toi = dai + 3 } = {}) => ({ mui, huong: [h * CHEO, v * CHEO], dai, toi, canh });
+export const hinhCheo = (h, v, mui = [12 + 7 * h, 12 + 7 * v], { dai = 14 * Math.SQRT2, canh = 8.0133, toi = dai + 3, khuc = 6 } = {}) => ({ mui, huong: [h * CHEO, v * CHEO], dai, toi, canh, khuc });
 export const HINH = hinhCheo(-1, 1);
 const DUR = 900;
 export default {

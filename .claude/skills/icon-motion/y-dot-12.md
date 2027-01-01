@@ -49,5 +49,5 @@ Gần hết đợt là mũi tên với một vật. Nguy cơ lớn nhất: 100 i
 |---|---|---|
 | 1 | xong hai bản, đã soát độc lập và sửa. Hàm ở `circle-open-arrow-down-left.mjs`: `hinhVong(góc, h)`, `vongTen`, `veVongTen` | Fill Duo của left, down-left nhẹ vì đĩa không có khe để khép |
 | 4 | xong hai bản, đã soát độc lập và sửa. Hàm cho dollar-value-up: `hinhGia`, `giaTien`, `veGia` ở `dollar-value-down.mjs` | sorting-2 ngạnh rụt lúc qua góc; transaction, currency trong khung đồng tiền dời ít |
-| 2 | viết xong hai bản, CHỜ SOÁT ĐỘC LẬP. Hàm cho nhóm 3, 12: `dongHo`, `veDongHo` ở `clock-rotate-clockwise.mjs`, `nac` ở `clock-rotate-anticlockwise.mjs` | clockwise Outline Duo lộ mép nhạt giữa lượt; up-left 29/41 KB, anticlockwise 36/43 KB |
+| 2 | xong hai bản, đã soát độc lập và sửa. Hàm cho nhóm 3, 12: `dongHo`, `veDongHo` ở `clock-rotate-clockwise.mjs`, `nac` ở `clock-rotate-anticlockwise.mjs` | anticlockwise nấc đầu hai kim vẫn thành V hẹp; up-left 29/41 KB, anticlockwise 36/43 KB |
 | 6 | đang viết, bản nháp có thể chưa kiểm | |

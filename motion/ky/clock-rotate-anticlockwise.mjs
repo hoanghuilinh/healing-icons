@@ -4,18 +4,18 @@ import { quay, deu } from "./circle-dashed-clock.mjs";
 export const C = { a: { goc: 202.27, dai: 155.9, h: -1 }, b: { goc: 22.27, dai: 155.9, h: -1 } };
 /** Nấc bánh cóc: giật rồi khựng. dau: mốc lấy đà; moc: [[lúc bắt đầu, giá trị tới, giật trong bao lâu], ...]; cuoi: các mốc lắng. */
 export const nac = (dau, moc, cuoi) => quay([[0, 0], dau, ...moc.flatMap(([t, v, lau], i) => [[t, i ? moc[i - 1][1] : dau[1], muot], [t + lau, v, (u) => deu(u, 0.2)]]), ...cuoi]);
-const DUR = 1040, T = [135, 305, 510], LAU = [105, 148, 148], kimT = T.map((t) => t + 12);
-const ve_ = (v) => [[T[2] + 365, v, muot], [DUR, v, muot]];
+const DUR = 1040, T = [130, 320, 553], LAU = [105, 148, 148], kimT = T.map((t) => t + 12);
+const ve_ = (v) => [[T[2] + 367, v, muot], [DUR, v, muot]];
 const A = nac([125, 9, muot], T.map((t, i) => [t, [-60, -120, -186][i], LAU[i]]), ve_(-180));
-const duoi = `125S 9, ${T.map((t) => `${t}L 9, ${t + 50}O 19, ${t + 105}S 9`).join(", ")}, 890G 0`;
-const cung = { quay: A, duoi, cup: "120S 6, 640L 6, 890G 0", gai: "120S .14, 640L .14, 890G 0" };
+const duoi = `125S 9, ${T.map((t) => `${t}L 9, ${t + 50}O 19, ${t + 105}S 9`).join(", ")}, 930G 0`;
+const cung = { quay: A, duoi, cup: "120S 6, 690L 6, 930G 0", gai: "120S .14, 690L .14, 930G 0" };
 export default {
   y: "Thời gian tua lùi từng nấc: hai cung tên nhích tới lấy đà rồi giật ngược ba nấc như bánh cóc, mỗi nấc kéo kim phút giật lùi một đoạn dài, kim giờ lùi từng nấc nhỏ, nấc cuối quá đà rồi khớp lại",
   spec: spec(DUR, dongHo(DUR, C, {
     a: cung, b: cung,
     phut: nac([125, 10, muot], kimT.map((t, i) => [t, [-78, -222, -368][i], LAU[i]]), ve_(-360)),
     gio: nac([125, 20, muot], kimT.map((t, i) => [t, [2, -6, -14][i], LAU[i]]), ve_(0)),
-    nphut: "125S .23, 640L .23, 890G 0", ngio: "125S .17, 640L .17, 890G 0", s: "125S .946, 640L .946, 890G 1",
+    nphut: "125S .23, 690L .23, 930G 0", ngio: "125S .38, 690L .38, 930G 0", s: "125S .946, 690L .946, 930G 1",
   }), { tron: true }),
   ve: veDongHo(C, { gio: [7.6667, 15], nghi: {
     net: "M21.663 11.728C21.519 6.515 17.248 2.333 12 2.333a9.67 9.67 0 0 0-8.926 5.95M2.507 4.407l.544 3.926 3.925-.542M2.337 12.27c.143 5.214 4.415 9.397 9.663 9.397a9.67 9.67 0 0 0 8.91-5.91M21.493 19.593l-.544-3.926-3.925.542", kim: "M12 6.333V12l-4.333 3",

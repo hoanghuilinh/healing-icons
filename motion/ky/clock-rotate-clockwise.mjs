@@ -11,7 +11,7 @@ import { quay, deu } from "./circle-dashed-clock.mjs";
 // Mỗi dãy mốc là chuỗi như ở `spec` hoặc một hàm theo t (ví dụ `quay([...])` ở circle-dashed-clock.mjs). Thiếu thì đứng yên.
 //   Từng cung: quay (độ, dương theo kim đồng hồ), duoi (đuôi rút về phía mũi, độ; âm là mọc dài thêm, tối đa THEM), cup (hai ngạnh cụp vào cung, độ), gai (phần ngạnh ngắn lại, 0 đến 1).
 //   Kim: phut, gio (độ quanh tâm), nphut, ngio (phần kim ngắn lại). Cả đồng hồ: x, y (dời), s (co giãn).
-// Kim quét ngang ngạnh trong của mũi thì cho cup 6, gai .14, nphut .23, ngio .17 mới đủ khe 0,7. Ngạnh ngoài vươn tới bán kính 13,15: cup 6 và gai .14 thì còn 12,48, thêm s .946 là lọt khung. Cụp quá 10 độ thì đầu mũi thành cục đặc.
+// Kim quét ngang ngạnh trong của mũi thì cho cup 6, gai .14, nphut .23, ngio .38 để đủ khe 0,7 và kim giờ vẫn ngắn hơn kim phút rõ rệt. Ngạnh ngoài vươn tới bán kính 13,15: cup 6 và gai .14 thì còn 12,48, thêm s .946 là lọt khung. Cụp quá 10 độ thì đầu mũi thành cục đặc.
 //   Nấc dừng của kim phút phải cách kim giờ trên 40 độ, không thì hai kim chập thành một.
 const R = 9.6667, RAD = Math.PI / 180, O = "12 12", THEM = 20, so = (n) => +n.toFixed(4);
 const diem = (r, a) => [12 + r * Math.cos(a * RAD), 12 + r * Math.sin(a * RAD)], chu = (p) => p.map(so).join(" ");
@@ -60,13 +60,13 @@ export const C = { a: { goc: 157.73, dai: 336.1, h: 1 } };
 export const sau = (mui, duoi) => ({ quay: quay(mui), duoi: (t) => quay(duoi)(t) - quay(mui)(t) });
 const DUR = 940;
 export default {
-  y: "Mũi tên vòng vặn lùi lấy đà, đuôi cung phóng lên trước, quét qua số 12 thì cuốn kim phút chạy theo, kim vọt lên quẹt kim giờ giật một cái rồi về 12 giờ trước, mũi tên đuổi theo sau kéo cung dài ra đủ vòng",
+  y: "Mũi tên vòng vặn lùi lấy đà, đuôi cung phóng lên trước, quét qua số 12 thì cuốn kim phút chạy theo, kim quẹt kim giờ giật một cái, mũi tên đuổi theo sau kéo cung dài ra đủ vòng rồi kim về đúng 12 giờ",
   spec: spec(DUR, dongHo(DUR, C, {
-    a: { ...sau([[0, 0], [140, -16, em], [170, -16, em], [610, 367, (u) => deu(u, 0.3)], [760, 360, muot], [DUR, 360, muot]], [[0, 0], [135, -12, em], [150, -12, em], [590, 368, (u) => deu(u, 0.2)], [740, 360, muot], [DUR, 360, muot]]),
+    a: { ...sau([[0, 0], [140, -16, em], [165, -16, em], [610, 367, (u) => deu(u, 0.3)], [760, 360, muot], [DUR, 360, muot]], [[0, 0], [135, -12, em], [158, -12, em], [600, 368, (u) => deu(u, 0.27)], [740, 360, muot], [DUR, 360, muot]]),
       cup: "130S 6, 590L 6, 760G 0", gai: "130S .14, 590L .14, 760G 0" },
-    phut: quay([[0, 0], [140, -12, em], [225, -12, em], [605, 368, (u) => deu(u, 0.14)], [750, 360, muot], [DUR, 360, muot]]),
-    gio: "140S -8, 315L -8, 390O 14, 590S -3, 740G 0",
-    nphut: "140S .23, 560L .23, 730G 0", ngio: "140S .17, 560L .17, 730G 0", s: "140S .946, 600L .946, 760G 1",
+    phut: quay([[0, 0], [140, -12, em], [265, -12, em], [640, 368, (u) => deu(u, 0.14)], [785, 360, muot], [DUR, 360, muot]]),
+    gio: "140S -8, 355L -8, 430O 14, 620S -3, 770G 0",
+    nphut: "140S .23, 590L .23, 770G 0", ngio: "140S .38, 590L .38, 770G 0", s: "140S .946, 600L .946, 760G 1",
   }), { tron: true }),
   ve: veDongHo(C, { nghi: {
     net: "M2.3371 11.7301C2.48 6.5161 6.7516 2.3333 12 2.3333c5.3387 0 9.6667 4.328 9.6667 9.6667S17.3387 21.6667 12 21.6667c-4.028 0-7.4797-2.4636-8.9323-5.9651M2.5067 19.5933l.544-3.9266 3.9253.5426", kim: "M12 6.3333V12l4.3333 3",

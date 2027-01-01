@@ -10,7 +10,7 @@ const DUR = 900;
 export default {
   y: "Mũi tên là dùi chiêng cắm đuôi ở miệng vòng: ngả sang phải lấy đà rồi quật sang trái gõ vào thành vòng, chiêng dạt đi móp nhẹ, miệng toác ra, dùi dội về, chiêng đung đưa rồi yên",
   spec: spec(DUR, vongTen(DUR, H, {
-    ...quatDuoi(DUR, "170S 7, 205L 7, 335F -14, 365L -14, 540S 5, 705S -1.5, 840G 0"),
+    ...quatDuoi(DUR, "170S 7, 205L 7, 335F -17, 362L -17, 540S 5, 705S -1.5, 840G 0"),
     cup: "205L 0, 320F 5, 365O 0",
     ngang: "170S .4, 215L .4, 330G .2, 410O -1.05, 440L -1.05, 600S .5, 760S -.1, 860G 0",
     be: "330L 1, 385O .97, 480S 1.03, 620S .99, 760G 1", doc: "330L 1, 385O 1.025, 480S .975, 620S 1.01, 760G 1",

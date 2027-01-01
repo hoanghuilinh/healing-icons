@@ -273,3 +273,8 @@
 | `ascending-sorting-2` | tên trườn qua góc, húc dòng đầu, các dòng đổ xuống một nấc |
 | `aspect-ratio-horizontal` | khung bóp thành khung đứng rồi kéo giãn thành màn rạp |
 | `aspect-ratio-horizontal-2` | khung đổ nghiêng, hai góc phóng ra đập khung ngay lại |
+| `caret-right-to-line` | gảy dây đàn, mũi móc dây kéo căng rồi tuột, dây rung tắt dần |
+| `caret-up` | khuân tủ lên bậc, chống góc này nhấc góc kia |
+| `caret-up-from-line` | nắp ấm sôi nảy dọc lập cập rồi bị hơi hất bay |
+| `caret-up-right-down-left` | chong chóng quay nửa vòng, cánh văng ra |
+| `caret-up-to-line` | cử tạ, đẩy hụt bị đè bẹp rồi tống đòn lên |

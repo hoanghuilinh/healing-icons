@@ -33,6 +33,6 @@ Siết bản tự do còn tối đa 4 đơn vị (Linh chốt 31/12/2026): đã 
 
 | Nhóm | Icon | Trạng thái | Ghi chú |
 |---|---|---|---|
-| 11/1 | arrows-left-right-trail, arrows-opposite-direction-x, arrows-opposite-direction-y, arrows-reduce-diagonal, arrows-reduce-diagonal-2 | đang làm | |
+| 11/1 | arrows-left-right-trail, arrows-opposite-direction-x, arrows-opposite-direction-y, arrows-reduce-diagonal, arrows-reduce-diagonal-2 | chờ soát độc lập | |
 | 11/6 | branch-out, caret-all-directions, caret-down, caret-down-from-line, caret-down-to-line | đang làm | |
 | 11/11 | check-box-arrow, chevron-all-directions, chevron-down, chevron-expand-x, chevron-expand-y | đang làm | |

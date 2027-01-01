@@ -9,11 +9,11 @@ export const soi = (D, { r, tx, ty, vong, dat, mui = "0L 0", xoe = "0L 0", quang
   ...vach(D, "v", VACH, 0, hamMoc(vong, D), { cung: { ty: dat } }),
 }, { tron: true });
 export default {
-  y: "Như nắp ấm nước sôi: tam giác nặng đè vạch xuống, vạch sùng sục phồng lên làm nắp lập cập nghiêng qua nghiêng lại, rồi hơi phụt một cái hất nắp bay ngửa lên, vạch xẹp, nắp rơi đậy phập lại",
+  y: "Như nắp ấm nước sôi: tam giác nặng đè vạch xuống, vạch sùng sục phồng lên đội nắp nảy lưng tưng hai cái, rồi hơi phụt mạnh hất nắp bay ngửa hẳn sang một bên, vạch xẹp, nắp rơi đậy phập lại",
   spec: soi(940, {
-    ty: "125S 1.6, 215S -.1, 280S 1.1, 350S -.7, 410S .9, 545S -2.5, 585L -2.5, 745S .9, 880G 0",
-    r: "125L 0, 215S -7.5, 280S 2, 350S 8.5, 410S 2, 560S -12, 585L -12, 745S 2, 880G 0",
-    vong: "150L 0, 215S -1.1, 280S .2, 350S -1.6, 410S .3, 510S -2.2, 620S .9, 715S 0, 775S .9, 890G 0", dat: "40L 0, 150S .9, 410L .9, 510S 0, 715L 0, 775S .8, 890G 0",
+    ty: "125S 1.6, 200S -.5, 260S 1.2, 325S -1, 390S 1.1, 535S -2.5, 585L -2.5, 745S .9, 880G 0",
+    r: "125L 0, 200S 4, 260S -.5, 325S -4, 390S .5, 555S 12, 585L 12, 745S -2, 880G 0",
+    vong: "140L 0, 200S -1.3, 260S .2, 325S -1.8, 390S .3, 500S -2.2, 620S .9, 715S 0, 775S .9, 890G 0", dat: "40L 0, 140S .9, 390L .9, 500S 0, 715L 0, 775S .8, 890G 0",
   }),
   ve: veCoVach({
     net: "M10.8733 4.4427 4.632 14.2853c-.5627.888.0747 2.048 1.1267 2.048H18.2427c1.0507 0 1.6893-1.16 1.1267-2.048L13.1267 4.4427c-.524-.8253-1.728-.8253-2.252 0Z",

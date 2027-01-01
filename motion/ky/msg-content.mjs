@@ -13,10 +13,10 @@ const DUR = 900;
 export default {
   y: "Hai dòng chữ trượt ngược chiều nhau như hai bàn tay xoa viên bi: dòng trên kéo sang trái, dòng dưới đẩy sang phải làm bong bóng lăn ngược theo, rồi trượt về khớp lại thẳng lề",
   spec: spec(DUR, xoa({
-    r: "150S 6, 170L 6, 400S -14, 470L -14, 650G 4, 810G 0",
-    di: "150S .3, 170L .3, 400S -.1, 470L -.1, 650G .2, 810G 0", dy: "150S 0, 170L 0, 400S -.95, 470L -.95, 650G 0",
-    a: "140S 1.5, 160L 1.5, 390S -2.1, 460L -2.1, 640G .7, 800G 0",
-    b: "140S -1.5, 160L -1.5, 390S 4.35, 460L 4.35, 640G -.9, 800G 0",
+    r: "150S 6, 170L 6, 400S -16, 470L -16, 650G 4, 810G 0",
+    di: "150S .3, 170L .3, 400S -.1, 470L -.1, 650G .2, 810G 0", dy: "150S 0, 170L 0, 400S -1.05, 470L -1.05, 650G 0",
+    a: "140S 1.5, 160L 1.5, 390S -1.6, 460L -1.6, 640G .7, 800G 0",
+    b: "140S -1.5, 160L -1.5, 390S 4, 460L 4, 640G -.9, 800G 0",
   })),
   ve: {
     outline: net("than", NET) + phu(2),

@@ -35,7 +35,7 @@ const DUR = 940, vien = (hai) => vanh((c, p, d, a) => net(p, d, c === 2 ? hai : 
 export default {
   y: "Các đoạn vòng lùi lại lấy đà rồi chạy vút quanh bong bóng như băng chuyền tin đang gửi, chui vào đầu này của đuôi rồi mọc ra ở đầu kia, phanh lại thì cả bong bóng chúi theo đà rồi đứng yên",
   spec: spec(DUR, chuyen(DUR, {
-    goc: `110S -11, 120L -11, ${chay(120, -11, 590, 277)}, 725G 268.8, 850G 270`,
+    goc: `110S -11, 120L -11, ${chay(120, -11, 590, 187)}, 725G 178.8, 850G 180`,
     bong: { r: "130S 1.5, 330S -3.5, 520L -3.5, 655O 5, 790G -1.2, 900G 0", tx: "130S -.1, 330S .15, 520L .15, 655O -.6, 790G 0" },
   }), { tron: true }),
   ve: {

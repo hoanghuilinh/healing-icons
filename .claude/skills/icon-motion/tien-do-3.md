@@ -43,5 +43,5 @@ Phạm vi (phiên A chuyển lời Linh, 01/01/2027): làm trọn đủ 20 nhóm
 | 11/8 | caret-maximize, caret-maximize-diagonal, caret-maximize-diagonal-2, caret-minimize, caret-minimize-diagonal | xong | soát độc lập 2 lần; hai icon diagonal ở 16 px Outline Duo khe mờ xám lúc áp; chưa xem chạy thật, Lottie, Safari, Firefox |
 | 11/11 | check-box-arrow, chevron-all-directions, chevron-down, chevron-expand-x, chevron-expand-y | xong | soát độc lập 2 lần; chưa xem chạy thật, Lottie, Safari, Firefox |
 | 11/12 | chevron-left, chevron-left-to-line, chevron-maximize-diagonal, chevron-maximize-diagonal-2, chevron-minimize-diagonal | xong | soát độc lập 2 lần; chevron-left tự do chỉnh nhịp sau lần soát cuối, đã đo và xem lại; chưa xem chạy thật, Lottie, Safari, Firefox |
-| 11/13 | chevron-minimize-diagonal-2, chevron-reduce-x, chevron-reduce-y, chevron-right, chevron-right-to-line | đang làm | |
+| 11/13 | chevron-minimize-diagonal-2, chevron-reduce-x, chevron-reduce-y, chevron-right, chevron-right-to-line | làm xong bản đầu, đang soát | |
 | 11/9 | caret-minimize-diagonal-2, caret-reduce-x, caret-reduce-y, caret-right, caret-right-from-line | đang làm | |

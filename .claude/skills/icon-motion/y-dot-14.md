@@ -47,4 +47,4 @@ Ba nguy cơ lớn nhất: hơn hai mươi icon "ký hiệu trong ô vuông" cùn
 | Nhóm | Trạng thái | Yếu |
 |---|---|---|
 | 1 | đang viết, bản nháp có thể chưa kiểm | |
-| 2 | đang viết, bản nháp có thể chưa kiểm | |
+| 2 | viết xong hai bản, CHỜ SOÁT ĐỘC LẬP. Đổi ý: caret-left lá bài lật bay vào vách, chevron-down sách rơi gáy. Hàm: `nhipHop`, `veHop`, `duongHop`, `hopCaret` ở `square-caret-down.mjs` (hộp vách mềm); `hopChevron` ở `square-chevron-down.mjs`; `lat` ở `square-caret-left.mjs` | chevron-down 29 KB |

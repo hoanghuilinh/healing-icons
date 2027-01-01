@@ -1,9 +1,11 @@
 // Kiểm tra chuyển động trên bản build (out/): ba nơi chạy cùng dữ liệu phải ra cùng hình.
 //   1. Web (playKeyframes, Web Animations API) so với Animated SVG (CSS ở tab Animated): toạ độ 5 điểm của khung 24 x 24
-//      và độ mờ của từng phần tử con, mỗi 37 ms. Lệch tối đa cho phép 0,05 đơn vị viewBox.
+//      và độ mờ của từng phần tử nhận chuyển động (cả phần nằm trong lớp gộp, mặt nạ), mỗi 37 ms. Lệch tối đa cho phép 0,05 đơn vị viewBox.
 //   2. Lottie cố định (/lottie/, chạy bằng lottie-web) so với Animated SVG cố định (/svg-animated/): tỉ lệ điểm ảnh lệch
 //      ở 8 thời điểm. Trung vị phải dưới 0,5%, từng file dưới 25% (lottie-web giữ độ dày nét khi phóng không đều: envelope).
-// Chạy song song 5 trang (3 trang phần 1, 2 trang phần 2), khoảng 1 phút.
+//   3. Chuyển động mới (motion/ky, motion/ky-td, chưa nối vào web): web, SVG động, Lottie theo điểm ảnh (scripts/motion-vat/so-xuat.ts),
+//      có lớp gộp, mặt nạ, chi tiết data-an, hình thay nhau từng khung. SVG động lệch dưới 1%, Lottie dưới 10%.
+// Chạy song song 5 trang (3 trang phần 1, 2 trang phần 2) rồi một trang phần 3, khoảng 1 phút rưỡi.
 // Chạy: npm run build rồi npm run motion:verify. Cần Playwright (có sẵn ở phiên cloud; máy riêng: npm i -g playwright
 // rồi npx playwright install chromium).
 import { createServer } from "node:http";
@@ -11,6 +13,7 @@ import { createReadStream, existsSync, readFileSync, statSync } from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
 import sharp from "sharp";
+import { artOf, MAX_SVG, openPage, soXuat } from "./motion-vat/so-xuat.ts";
 
 const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
@@ -22,6 +25,11 @@ const STYLES = ["outline", "outline-duo", "fill", "fill-duo"];
 // folder: nghiêng xiên (k); coffee, bottle, scooter-delivery, wine-glass: bộ phận đi theo (up), tách mảng; restaurant-menu: k + sx.
 const WEB_ICONS = ["folder", "coffee", "bottle", "scooter-delivery", "wine-glass", "restaurant-menu", "bell", "star", "refresh", "map-pin", "trash", "circle-check", "paper-plane", "gear", "chart", "code", "layout-header", "arrow-back-to-up-left", "chat-bot", "fingerprint", "bottle", "sliders", "wifi", "battery", "xmark", "airplay", "text-align-justify", "arrow-down-to-line", "check-double", "loader-2", "loader-6", "fill-loader", "ai-loading", "loading-status", "code-commit", "volume-up"];
 const LOTTIE_ICONS = [...WEB_ICONS, "apple", "arrow-rotate", "candy", "download", "envelope", "eye", "heart", "lock", "user"];
+// trash: nháy đơn; bell, lock, folder, download: viết tay; page-2: nhiều mặt nạ; earth-alert, globe-lock: lớp gộp có transform; eye: lớp gộp trong mặt nạ;
+// pen-nib: lớp gộp ba tầng; follow-obj-*: hình thay nhau từng khung; arrow-bold-down: nhóm data-an.
+const KY_ICONS = ["trash", "bell", "lock", "folder", "download", "page-2", "earth-alert", "globe-lock", "eye", "pen-nib", "follow-obj-down", "follow-obj-right", "arrow-bold-down"];
+const TD_ICONS = ["rocket", "earth-alert", "follow-obj-down", "trash"];
+const MAX_LOTTIE_KY = 0.1;
 const MAX_WEB = 0.05;
 const MAX_LOTTIE_MEDIAN = 0.005;
 const MAX_LOTTIE_ONE = 0.25;
@@ -85,13 +93,16 @@ async function webCheck(names: string[]) {
           const t = getComputedStyle(el).transform;
           return new DOMMatrix(t === "none" ? undefined : t);
         };
+        // Như movers ở src/lib/motion-runtime.ts.
+        const movers = (p: Element): Element[] => Array.from(p.children).flatMap((c) => (c.matches("g[data-lop],mask") ? movers(c) : [c]));
         let w = 0;
         for (let t = 0; t <= dur; t += 37) {
           for (const a of [...rt, ...ex]) {
             a.pause();
             a.currentTime = t;
           }
-          const a = Array.from(prev.children), b = Array.from(exp.children).filter((e) => e.tagName !== "style");
+          const a = movers(prev), b = movers(exp).filter((e) => e.tagName !== "style");
+          if (a.length !== b.length) return 99;
           a.forEach((el, i) => {
             const m1 = mat(el), m2 = mat(b[i]);
             for (const [x, y] of [[0, 0], [24, 0], [0, 24], [24, 24], [12, 12]]) {
@@ -181,6 +192,27 @@ console.log(`1. Web so với Animated SVG: ${WEB_ICONS.length} icon x 4 style, l
   if (median > MAX_LOTTIE_MEDIAN) failed = true;
   const top = [...res].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([c, w]) => `${c} ${(w * 100).toFixed(1)}%`).join(", ");
   console.log(`2. Lottie so với Animated SVG: ${res.length} file, trung vị ${(median * 100).toFixed(2)}% (cho phép ${MAX_LOTTIE_MEDIAN * 100}%), lệch nhiều nhất: ${top}`);
+}
+
+// 3. Chuyển động mới
+{
+  const { page, close } = await openPage(browser);
+  let svg = 0, lot = 0;
+  for (const [names, free] of [[KY_ICONS, false], [TD_ICONS, true]] as const) for (const name of names) {
+    const art = await artOf(name, free);
+    for (const style of STYLES) {
+      const r = await soXuat(page, art, style, { free });
+      const s = Math.max(r.dom.worst, r.built.worst), l = r.lottie?.worst ?? 0;
+      svg = Math.max(svg, s);
+      lot = Math.max(lot, l);
+      if (s > MAX_SVG || l > MAX_LOTTIE_KY) {
+        failed = true;
+        console.log(`  LỆCH chuyển động mới${free ? " (tự do)" : ""}: ${name} ${style}, SVG ${(s * 100).toFixed(1)}%, Lottie ${(l * 100).toFixed(1)}%`);
+      }
+    }
+  }
+  await close();
+  console.log(`3. Chuyển động mới: ${KY_ICONS.length} icon trong khung, ${TD_ICONS.length} icon tự do x 4 style, SVG động lệch tối đa ${(svg * 100).toFixed(2)}% (cho phép ${MAX_SVG * 100}%), Lottie ${(lot * 100).toFixed(1)}% (cho phép ${MAX_LOTTIE_KY * 100}%)`);
 }
 
 await browser.close();

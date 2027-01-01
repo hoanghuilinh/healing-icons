@@ -99,17 +99,23 @@ await Promise.all(names.split(",").map(async (n) => {
   });
   // Rê chuột lại ở 9 thời điểm (cột nhóm 9), xem 8 khung trong 140 ms nối dáng: không khung nào ra ngoài
   const LAI = Array.from({ length: 39 }, (_, i) => (i + 1) / 40), SAU = [20, 45, 70, 90, 110, 140, 180], OL = 56, LE = 4; // 48 điểm ảnh, 2 mỗi đơn vị
-  await p.setViewportSize({ width: LAI.length * SAU.length * OL, height: 4 * OL });
-  await p.evaluate(async ({ K, STYLES, LAI, SAU, OL, LE }: { K: { spec: KeyframeSpec; ve: Record<string, string> }; STYLES: string[]; LAI: number[]; SAU: number[]; OL: number; LE: number }) => {
+  await p.setViewportSize({ width: LAI.length * SAU.length * OL, height: OL });
+  // Mỗi style một lượt: dựng cả 1.092 hình một trang thì icon nhiều mặt nạ (page-2) làm sập trình duyệt.
+  const dong: Buffer[] = [];
+  for (let j = 0; j < STYLES.length; j++) {
+  await p.evaluate(async ({ K, s, j, LAI, SAU, OL, LE }: { K: { spec: KeyframeSpec; ve: Record<string, string> }; s: string; j: number; LAI: number[]; SAU: number[]; OL: number; LE: number }) => {
     const { playKeyframes } = await import("/motion-runtime.js" as string) as typeof import("../../src/lib/motion-runtime.ts");
-    document.body.innerHTML = "<style>div{position:absolute;padding:" + LE + "px}svg{display:block;overflow:visible;color:#000}</style>" + STYLES.map((s, j) => LAI.flatMap((_, a) => SAU.map((_, c) => `<div style="left:${(a * SAU.length + c) * OL}px;top:${j * OL}px"><svg data-a="${a}" data-c="${c}" width="${OL - 2 * LE}" height="${OL - 2 * LE}" viewBox="0 0 24 24">${K.ve[s].replaceAll("ID", `l${j}_${a}_${c}`)}</svg></div>`)).join("")).join("");
+    document.body.innerHTML = "<style>div{position:absolute;padding:" + LE + "px}svg{display:block;overflow:visible;color:#000}</style>" + LAI.flatMap((_, a) => SAU.map((_, c) => `<div style="left:${(a * SAU.length + c) * OL}px;top:0px"><svg data-a="${a}" data-c="${c}" width="${OL - 2 * LE}" height="${OL - 2 * LE}" viewBox="0 0 24 24">${K.ve[s].replaceAll("ID", `l${j}_${a}_${c}`)}</svg></div>`)).join("");
     document.querySelectorAll("svg").forEach((v) => {
       const an = () => v.getAnimations({ subtree: true });
       playKeyframes(v, K.spec); an().forEach((x) => (x.currentTime = LAI[+v.dataset.a!] * K.spec.dur));
       playKeyframes(v, K.spec); an().forEach((x) => { x.pause(); x.currentTime = (K.spec.tron ? LAI[+v.dataset.a!] * K.spec.dur : 0) + SAU[+v.dataset.c!]; });
     });
-  }, { K: { spec: K.spec, ve: K.ve }, STYLES, LAI, SAU, OL, LE });
-  const lai = await p.screenshot({ path: `${out}/${n}-lai.png` });
+  }, { K: { spec: K.spec, ve: K.ve }, s: STYLES[j], j, LAI, SAU, OL, LE });
+  dong.push(await p.screenshot());
+  }
+  const lai = await sharp({ create: { width: LAI.length * SAU.length * OL, height: 4 * OL, channels: 3, background: "#fff" } }).composite(dong.map((input, j) => ({ input, left: 0, top: j * OL }))).png().toBuffer();
+  await sharp(lai).toFile(`${out}/${n}-lai.png`);
   const L = await sharp(lai).greyscale().raw().toBuffer({ resolveWithObject: true });
   for (let j = 0; j < 4; j++) for (let a = 0; a < LAI.length; a++) {
     let q = 0;

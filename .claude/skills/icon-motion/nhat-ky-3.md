@@ -77,6 +77,56 @@
 - (8/16) Cúi đầu: tóc phủ tối đa khoảng 72% mặt, chừa cằm, nếu không thành đĩa xám hoặc khối đen.
 - (8/16) Đầu nghiêng cùng lúc với chi tiết bật thì hai góc trừ nhau; cho đầu nghiêng ít (khoảng 6 độ) để chi tiết là nhân vật chính.
 
+- **Mũi tên đổi dài** (11/1): mốc của ngạnh (`xoe`) phải trùng mốc của đỉnh (`mui`), lệch là thân lòi khỏi khớp lúc lao. Hàm `ten` nay tự cho thân và ngạnh chung lưới mốc.
+- **Hai mũi tên gặp nhau** (11/1): khe dưới khoảng 2 đơn vị thì ở 16 px hai đầu mũi thành một bông hoa thị. Cho phanh trước khi chạm, khe khoảng 1,95 vẫn đọc ra "thu vào".
+- **Khởi hành** (11/1): mốc đầu dùng `O` từ 0 ms là vật đi hơn 1 đơn vị ngay khung đầu, mắt thấy giật. Dùng `S`, hoặc đứng yên 10 đến 15 ms rồi mới đi.
+- **Khe chạy quanh khung** (11/11): nét nối sau khe phải dừng trước đỉnh mũi tên 0,6 đến 1, chạm đỉnh là lòi cục tròn. Outline Duo: nền nhạt lộ qua khe, co nền còn khoảng 0,915 thì gần hết, co nữa hở kẽ ở góc bo.
+- **Vật đập vào nhiều dấu** (11/11): dấu đầu tiên phải chờ viên bi tới mới bật. Các dấu sau bật sớm khoảng 15 ms vẫn tự nhiên vì bi đang đà.
+- **Dấu góc uốn** (11/11): từ khoảng 15 độ dùng 5 đốt, 3 đốt lộ gãy khúc.
+- **Phép đo đạt chưa chắc hình đạt** (11/6): đổi cách vẽ có thể làm con số nhỏ đi mà tốc độ thật vẫn vậy. Báo lỗi thì sửa chuyển động; thấy phép đo không hợp thì báo rõ.
+- **Vạch bị võng hay dây bật** (11/6): vẽ một hình liền trong mask (hai nửa, mép cong), đừng xếp chuỗi mảnh, sẽ thành chuỗi hạt ở 24 px. Đo thẳng độ dịch của đỉnh vạch: quá khoảng 2 đơn vị ngay khung đầu là thấy nhảy; bật ngược dùng `S` trong 110 ms (còn 0,75) thay `O` trong 85 ms (2,09).
+- **Tam giác bo góc nghiêng** (11/6): tối đa 13 độ, hơn nữa góc lộ khía và mất hướng.
+- **Icon nhiều mặt nạ** (`page-2`): bước rê lại của `motion:ky` dựng 1.092 bản một trang nên trình duyệt sập. Chạy bước đó chia phần nhỏ, không bỏ qua.
+- **Hai mũi tên ngắn đối nhau** (11/2): ngạnh xoè quá 8 độ khi thân ngắn thì đọc thành ")(". Đuôi phải luôn thò ra sau ngạnh; giữ đỉnh gần đứng yên, để đuôi dồn vào.
+- **Vòng mũi tên và tâm** (11/2): co giãn bằng `s` làm nét dày mỏng thấy rõ. Tâm 0,82 đến 1,15, cung 0,92 đến 1,08 thì ở 24 px không thấy.
+- **Ba cung rượt nhau** (11/2): khoảng trống giữa hai cung nhắm dưới 100 độ, quá 150 là mất cân và nền duo trông như lệch.
+- **Vật đạp lên vật** (11/7): khe lúc chạm phải giữ gần như không đổi tới khi bật (0,9 đến 1,3); nở ra giữa chừng thì nhìn như vật dưới tự né. Ở 16 px khe 0,86 kéo dài nhoè thành một khối.
+- **Dấu góc nghiêng hay uốn** (11/12): nghiêng quá 8 độ thì `chevron-left` đọc thành góc chéo; cánh cong úp vào vạch thì thành hai dấu góc lồng nhau, mất vạch. Cánh ngắn nhất 4,6, ngắn hơn là mẩu vụn ở 16 px.
+- **Hai góc bung ra** (11/12): cạnh dài thêm tối đa khoảng 6, quá nữa khép thành ô vuông, hết là dấu góc.
+- **Trôi về nhà** (11/12): đoạn về không được nhanh hơn nhịp chính, nếu không mắt thấy icon "bật lùi". Đo thẳng tốc độ đỉnh, kéo dài đoạn về.
+- **Bung từ thế đứng yên** (11/3): `O` sau một quãng giữ nhảy 2 đến 2,7 đơn vị ngay khung đầu; dùng `S` (còn 1,3 đến 1,4) mà vẫn đọc là bung.
+- **Vật nhỏ qua lại giữa hai tên** (11/3, arrows-transaction): vật và hai tên cùng dạt một phía thì cả icon như lắc nhẹ. Cho vật đi chéo, xa hơn, hai tên đi ít hơn.
+- **Nét ngang dùng `d` mà xoay** (11/3): bị răng cưa; bẻ dọc đoạn giấu ở cuối nét, giữ tổng dài (`arrows-through-line-y.mjs`).
+- **Bung từng cái một** (11/8, caret-maximize): cái bung trước phải chờ ở ngoài tới khi cái cuối ra, rồi cùng về; không thì giữa lượt trông xộc xệch, không đọc ra "phóng to".
+- **Ép thì phòi đúng lúc chạm** (11/8, caret-minimize): hai bên chưa khép mà trên dưới đã phòi thì mất nhân quả.
+- **Lấy đà không được nhanh hơn động tác chính** (11/13): icon "thu vào" mà dạt ra nhanh hơn trượt vào thì đọc ngược nghĩa. So tốc độ hai đoạn.
+- **Cú sập bằng `F`** (11/13, chevron-reduce-y): `F` dốc đứng ở cuối, nhảy 3 đơn vị mỗi khung dù kéo dài; dùng `S`.
+- **Góc nét họ caret lúc bẹp** (11/9): phóng từ khoảng 200 px thấy chỗ nối hơi đậm. Đã đo: đường tâm khớp tới 0,006 đơn vị, chỗ đậm là hai mép khử răng cưa chồng nhau. Đã thử rút đoạn lấn (0,25 xuống 0,04) và siết sai số: gần như không khác, tốn thêm 20 đến 30% dữ liệu, nên giữ nguyên.
+- **Hàm vòng kín** (11/14, `circle-arrow-down.mjs`): `nhipVong`, `veVong`, `lun`, `tenTron(h)`, `nhipTen`; đã dựng thử hướng 0, 90, 180, 270, nét vòng 1,94 đến 2,05. Vòng hơi xám ở màn 1x cỡ 16, 20 px là do trình duyệt làm mềm lớp động, không phải lỗi hàm.
+- **Nảy trả không nhanh hơn cú rơi** (11/14, circle-arrow-down tự do): icon chỉ xuống mà nảy lên nhanh hơn thì nghĩa bị yếu.
+- **Danh sách dài ngắn** (11/4, ascending-sorting): các dòng co, dài lệch nhịp vẫn phải giữ đúng thứ tự dài ngắn ở mọi khung, nếu không thì mất nghĩa "tăng dần".
+- **Khung đổi tỉ lệ** (11/4, `aspect-ratio-horizontal.mjs` `tyLe`): nét 2, góc bo giữ nguyên; đã thử cả khung vuông và khung đứng.
+- **Vạch cong ở đỉnh** (11/10): độ cong trên khoảng 3,5 thì đỉnh vạch khuyết chữ V, nét còn 1,5; giữ tối đa khoảng 3,4.
+- **Cú hụt yếu hơn cú chính** (11/10, caret-up-to-line): làm hụt trước rồi mới được thì cú hụt phải chậm hơn cú chính.
+- **Cùng nghiêng qua lại** (11/10, caret-up và caret-up-from-line): hai icon cùng họ mà cùng nghiêng cùng lúc thì ở 16 px như một; một bên phải đổi sang động tác dọc.
+- **Vòng lắc lấn át dấu bên trong** (11/15, circle-arrows-opposite-direction): vòng nghiêng quá khoảng 3 độ (tự do 7) thì ở 16 px chỉ thấy vòng lắc, mất động tác của mũi tên bên trong.
+- **Miệng vòng hở của các icon vòng** (11/15): circle-login, -logout miệng trái `he` 33,05; circle-coin-in, -out miệng 45 độ `he` 39,87.
+- **Vòng dạt thì dấu bên trong phải tính theo vòng** (11/16, circle-caret-left tự do): dấu tính theo khung mà vòng đã dạt 4,8 thì dấu nằm sai phía trong vòng, trái nghĩa.
+- **Leo bằng cách đạp hai bên** (11/16, circle-caret-up): cú ngang phải chậm hơn cú vọt, nếu không ở 16 px chỉ thấy lắc.
+- **Hai dấu góc trong vòng** (11/16, `gocTron`): expand `h` 225 và 45, expand-2 `h` 315 và 135, `L: 4`, `tien` tối đa 2.
+- **Dấu góc trong vòng nghiêng** (11/17, circle-chevron-left): nghiêng từ 10 độ trông như kim đồng hồ; giữ tối đa 6, tự do 8.
+- **Nhiều nhịp thì nhịp cuối mạnh nhất** (11/17, circle-chevron-up, -right tự do): nhịp cuối bằng nhịp trước, hoặc cú lùi nhanh bằng cú húc, thì không thấy cao trào.
+- **Nét đứt xoay** (11/20, circle-half-dashed-arrow-right): mỗi nấc bằng đúng bước lặp thì trùng hình cũ, vòng trông đứng yên; chỗ dừng phải lệch khỏi bước lặp.
+- **Nối nhiều khúc nét** (11/20, `DEU`): gối 0,5 còn vệt nhạt ở khớp; gối 3 thì hết.
+- **Hình gốc nằm sát mép khung** (11/20, circle-login): bung nhanh ngay mili giây đầu dễ lấn mép; cho nhích vào trong từ mốc 1 ms.
+- **Phồng chữ ghép từ đốt** (11/18, circle-dollar-in): phồng từ 1,25 lộ răng cưa ở cung và nhọn ở đầu nét; thêm đốt riêng cho icon đó và chấm tròn ở đầu nét.
+- **Dấu phồng cạnh chỗ khuyết ở Fill** (11/18): đo dải đặc còn lại ở mọi mốc, từ 0,3 đơn vị; Outline không lộ lỗi này.
+- **Nền Outline Duo khi cung rút ngắn** (11/18, circle-conversion): nền lòi góc vuông ở đầu cung; đừng rút cung, chỉ trượt.
+- **Ký hiệu quay mặt** (11/19, circle-dollar-out): bề ngang dưới khoảng 0,45 thì dấu $ gãy thành hai mẩu; dừng ở 0,45.
+- **`motion:ky` không bắt được bộ phận mất hẳn** (11/19): lồng `<g data-part>` trong nhau thì bên trong không hiện mà vẫn in "đạt"; `giat`, `nhoe` mới báo. Luôn chạy cả hai và nhìn Fill Duo.
+- **Đường cong nối nhau** (11/19, circle-half-arrow-down, -right tự do): `O` nối ngay sau `F` làm giật một khung ở chỗ nối; chậm đoạn sau lại.
+- **Vòng ghép từ đốt khi co giãn** (11/19, circle-dollar-up): 9 đốt thành đa giác ở 96 px, 16 đốt gần hết gợn; đừng bớt đốt để nhẹ dữ liệu.
+
 ## Ý đã dùng
 | Icon | Động tác |
 |---|---|
@@ -180,3 +230,103 @@
 | `user-short-hair-4` | cúi gập đầu chào, tóc phủ xuống, ngẩng phắt |
 | `user-short-hair-5` | chỏm tóc bị vít cong rồi bật rung như thước |
 | `user-short-hair-badge` | đưa ngực quẹt thẻ, thẻ lướt thành vệt rồi trượt về |
+| `arrows-left-right-trail` | tên vọt bỏ rơi chấm, chấm kéo vệt đuổi sát đuôi thúc tên bật thêm |
+| `arrows-opposite-direction-x` | lách qua nhau, ngạnh móc ngạnh, ghì căng rồi tuột móc văng ra |
+| `arrows-opposite-direction-y` | một sợi dây vắt ròng rọc, bên dài ra bên ngắn lại, giằng đi giật lại |
+| `arrows-reduce-diagonal` | dang ra hai góc rồi lao vào, phanh gấp trước khi chạm, khối sau bị ép dẹt |
+| `arrows-reduce-diagonal-2` | xoáy trọn vòng vào tâm như nước xuống cống rồi nhả ra |
+| `check-box-arrow` | dấu tích quất khung thả xung chạy quanh dây, hích mũi tên vọt ra |
+| `chevron-all-directions` | viên bi giữa đập lần lượt bốn dấu, dấu xoè ra nẩy đi |
+| `chevron-down` | chim đậu: khép cánh rơi, quạt cánh hãm lại |
+| `chevron-expand-x` | hai ngọn dính giữa, đỉnh kéo căng như kẹo kéo rồi tuột |
+| `chevron-expand-y` | hai lá nhíp ép cong bẹt rồi bung ra |
+| `branch-out` | nhánh non nép vào thân rồi bật tách ra, thân oằn xuống dưới gốc nhánh |
+| `caret-all-directions` | phím điều hướng bấm một vòng, tâm bị dồn bẹp chạy theo |
+| `caret-down` | cắm mũi xuống đất, chao trên mũi như con quay sắp đổ |
+| `caret-down-from-line` | quả lắc treo dưới vạch, kéo vạch võng rồi rứt ra rơi, vạch bật lên |
+| `caret-down-to-line` | bổ xuống như mũi đục, vạch võng rồi hất ngược lên |
+| `arrows-reduce-x` | đàn xếp: kéo dang ra rồi hai đuôi bóp dồn vào |
+| `arrows-reduce-y` | tên trên rơi như búa, tên dưới lún rồi hất trả |
+| `arrows-rotate-center` | tâm co rồi đập, xung đẩy hai cung văng nửa vòng |
+| `arrows-spin` | ba cung húc đuôi nhau nối tiếp, chạy trọn vòng |
+| `arrows-through-line-x` | thân bị giằng qua lại, hai nửa vạch ngả theo |
+| `caret-expand-x` | tựa lưng gồng đẩy, bập bênh hai bên rồi bật văng nhau ra |
+| `caret-expand-y` | cái trên đạp lưng cái dưới nhảy lên, cái dưới lún rồi trồi đón |
+| `caret-left` | ngả sau chới với trên góc đáy, đổ ập chúi sang trái |
+| `caret-left-from-line` | ngả lưng đập góc vào vạch, vạch võng hất bay |
+| `caret-left-to-line` | giật hai nấc, nấc sau đập vạch, vạch đẩy trả |
+| `chevron-left` | đuôi cá: cánh trên quất trước, cánh dưới theo, vọt sang trái |
+| `chevron-left-to-line` | đỉnh khựng trước vạch, hai cánh theo đà úp tới, vạch đẩy trả |
+| `chevron-maximize-diagonal` | khép thành cửa sổ nhỏ rồi cạnh dài ra thành khung lớn |
+| `chevron-maximize-diagonal-2` | nắp chai lò xo: ấn, vặn quanh tâm, bật ra |
+| `chevron-minimize-diagonal` | thước dây kéo căng rồi cạnh rút về đỉnh |
+| `caret-maximize` | bốn chốt nén rồi bung lần lượt, chờ nhau ở ngoài, cùng về |
+| `caret-maximize-diagonal` | áp thành bánh vuông, bẻ toác một đầu khe, gãy văng |
+| `caret-maximize-diagonal-2` | đá lửa: quẹt dọc khe rồi toé ra |
+| `caret-minimize` | ép khuôn hai nhịp: ngang rồi dọc, phòi bên kia |
+| `caret-minimize-diagonal` | hai con dê húc, ghì sừng, hất con dưới |
+| `arrows-through-line-y` | thụp như cái kích rồi rướn dài, hai nửa vạch bật sang bên |
+| `arrows-to-center` | bốn mũi bóp bóng nhỏ lại, bóng phồng hất ra |
+| `arrows-to-line-x` | trái húc, phải húc trả, vạch võng qua lại |
+| `arrows-to-line-y` | kẹp vạch như bàn cán, vạch dài ra, nhả thì co phắt |
+| `arrows-transaction` | ngạnh gạt xu chéo qua lại; tự do hai vợt quật xu |
+| `chevron-minimize-diagonal-2` | ổ khoá: dạt chéo, trượt ngang khớp rồi trượt dọc khớp |
+| `chevron-reduce-x` | hai mỏ chim mổ qua mổ lại |
+| `chevron-reduce-y` | hàm há lệch rồi cắn, nghiến ngược chiều |
+| `chevron-right` | kẹp tóc bị bóp hai nấc, bung, vọt phải |
+| `chevron-right-to-line` | húc cọc, cọc ngả quanh chân rồi bật hất trả |
+| `caret-minimize-diagonal-2` | bướm vỗ cánh quanh tâm rồi bay chéo lên |
+| `caret-reduce-x` | kẹp quả hạch: quay quanh chốt dưới, gồng, vỡ thì sập |
+| `caret-reduce-y` | đồng hồ cát nghiêng trên góc đáy, đổ về, khối trên đè bẹp khối dưới |
+| `caret-right` | nút phát bị ấn nhỏ đều rồi bật chạy tới |
+| `caret-right-from-line` | vạch là ngón tay búng lưng tam giác, nhẹ rồi mạnh |
+| `chevron-square-all-directions` | tâm là bánh cam xoay, góc gạt bốn dấu văng ra |
+| `chevron-up` | mèo khom rạp, chân trượt ra, cong lưng nhổm lên |
+| `chevron-up-right-down-left` | khép thành hình thoi, nụ phồng tròn, nở như hoa |
+| `circle-arrow-down` | tên rơi, vòng lún bẹp như nệm rồi hất nhẹ |
+| `circle-arrow-in` | miệng há, tên luồn vào, ngậm kín, nuốt, hé lại |
+| `arrows-up-right-down-left` | căng tấm vải, bốn mũi kéo lần lượt, mũi đối diện bị lôi vào |
+| `ascending-sorting` | tên thụp rồi vọt, ba dòng dài ra từ dưới lên, tên đội dòng trên |
+| `ascending-sorting-2` | tên trườn qua góc, húc dòng đầu, các dòng đổ xuống một nấc |
+| `aspect-ratio-horizontal` | khung bóp thành khung đứng rồi kéo giãn thành màn rạp |
+| `aspect-ratio-horizontal-2` | khung đổ nghiêng, hai góc phóng ra đập khung ngay lại |
+| `caret-right-to-line` | gảy dây đàn, mũi móc dây kéo căng rồi tuột, dây rung tắt dần |
+| `caret-up` | khuân tủ lên bậc, chống góc này nhấc góc kia |
+| `caret-up-from-line` | nắp ấm sôi nảy dọc lập cập rồi bị hơi hất bay |
+| `caret-up-right-down-left` | chong chóng quay nửa vòng, cánh văng ra |
+| `caret-up-to-line` | cử tạ, đẩy hụt bị đè bẹp rồi tống đòn lên |
+| `circle-arrow-left` | tên dồn vào thành phải như lò xo rồi bật sang đập thành trái |
+| `circle-arrow-out` | vòng mím miệng, phồng lên rồi bóp phụt tên ra |
+| `circle-arrow-right` | vòng lăn như bánh xe, tên trễ lại rồi trượt tới, ngả nghiêng giữ thăng bằng |
+| `circle-arrow-up` | khinh khí cầu trĩu xuống rồi bốc lên, đáy rời đất sau |
+| `circle-arrows-opposite-direction` | máy hai xi lanh, hai pít tông đóng so le, vòng nghiêng nhẹ theo |
+| `aspect-ratio-square` | hai góc ngắm bấm khung nhỏ từng nấc rồi cùng bung to, luôn vuông |
+| `aspect-ratio-square-2` | hai góc quay như núm két rồi cài vào, khung giật |
+| `aspect-ratio-vertical` | rèm cuốn đáy lên rồi rơi dài, mép trên giật theo |
+| `aspect-ratio-vertical-2` | khung ngồi thụp, vươn lên, nhấc chân, rơi đứng lại |
+| `branch-merge` | hai dòng xe nhập làn, nhánh trườn nhập vào dòng rồi mũi vọt |
+| `circle-caret-down` | que nhún pogo, cắm mũi bẹp rồi bật, nẩy cái nhỏ |
+| `circle-caret-left` | bi trong chảo, lên vách phải, qua đáy, vút lên vách trái |
+| `circle-caret-right` | nút phát, đĩa lún rồi phồng, tam giác nhoài tới |
+| `circle-caret-up` | leo vách hẹp đạp trái phải rồi vọt chạm nóc |
+| `circle-chevron-down` | cánh choãi nong vòng bè ngang rồi gập chúi xuống |
+| `circle-chevron-expand` | hai góc co vào giữa rồi bật chạm thành, gồng kéo vòng thành bầu dục chéo |
+| `circle-chevron-expand-2` | góc trên hích ghì trước, góc dưới đạp thành bên kia sau |
+| `circle-chevron-left` | lật trang, dấu vòng qua đỉnh, cánh rê sau, úp sang trái |
+| `circle-chevron-right` | hích vai hai cú, nhẹ rồi mạnh, vòng bẹp và dạt |
+| `circle-chevron-up` | chim vỗ cánh hai đến ba nhịp nhấc cả lồng |
+| `circle-half-arrow-up` | bật ô, mũi tên kéo vòm cụp rồi đâm lên, vòm bung |
+| `circle-half-dashed-arrow-right` | lên dây cót, nét đứt giật lùi từng nấc rồi nhả, tên bắn đẩy nửa vòng |
+| `circle-login` | vào phòng khoá cửa, tên vào hẳn, vòng xoay miệng đi rồi mở lại |
+| `circle-logout` | sập cửa, đuôi quất ra, miệng vòng khép sau lưng |
+| `circle-open-arrow-down` | thả dây dọi, tên rơi, đầu hở của vòng chạy lùi |
+| `circle-coin-in` | tên thọc vào, xu lăn lên góc cụng thành, vòng giật, xu lăn ngược về |
+| `circle-coin-out` | tên ép xu bẹp như đệm lò xo, xu bung bắn tên đi |
+| `circle-conversion` | hai nửa vòng trượt ngược chiều, mũi tên phóng qua nhau |
+| `circle-dollar-down` | tên rơi từng nấc, đồng tiền bẹp dần xuống đáy |
+| `circle-dollar-in` | tên bơm từng nhịp, dấu đô la phồng dần rồi xì về |
+| `circle-dollar-out` | dấu đô la vặn nghiêng ép tên lùi, bật nở ra bắn tên đi, vòng giật lùi |
+| `circle-dollar-up` | tên leo từng bậc, cả đồng tiền nở quanh đáy |
+| `circle-half-arrow-down` | tên rơi vào bát, bát lăn tròng trành |
+| `circle-half-arrow-left` | giương cung chậm, ghì, buông phựt |
+| `circle-half-arrow-right` | găng chìa ra đón, tên chạm thì lùi và khép ngón |

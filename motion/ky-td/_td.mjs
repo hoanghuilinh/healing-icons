@@ -1,6 +1,6 @@
 // Bản tự do: cùng hình với motion/ky, chuyển động không bị giới hạn trong khung 24 x 24 (Linh duyệt 31/12/2026).
 // Dùng nơi hình được phép tràn (web, gói npm). SVG dạng ảnh, Lottie và nút cắt viền dùng bản trong khung ở motion/ky.
-// Luật thêm: vật tràn khung tối đa 6 đơn vị mỗi phía (Linh chốt 31/12/2026) và lúc nào cũng còn nhìn thấy, không bay mất rồi bay lại.
+// Luật thêm: vật tràn khung tối đa 4 đơn vị mỗi phía (Linh chốt 31/12/2026) và lúc nào cũng còn nhìn thấy, không bay mất rồi bay lại.
 import { track } from "../ky/_dung.mjs";
 export { spec, track } from "../ky/_dung.mjs";
 const so = (n) => +n.toFixed(3), DO = 180 / Math.PI;

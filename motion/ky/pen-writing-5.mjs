@@ -33,9 +33,9 @@ const DUR = 960;
 export default {
   y: "Bút nhấc lên rồi tì ngòi lên dòng kẻ làm nó võng như dây đàn, miết một mạch sang phải kéo chỗ võng chạy theo, tới đầu kia thì buông: dây bật ngược lên rung bần bật, dây dưới rung theo, bút bật về chỗ",
   spec: spec(DUR, mietDay(DUR, {
-    x: "110S .5, 200F -.5, 290S 0, 515S 6.4, 590L 6.4, 775G -.3, 890G 0", y: "110S -.75, 200F 2.05, 515L 4.25, 585S -.5, 640S -.2, 775G .12, 890G 0", r: "110S 5, 200S -4, 290S -12, 515S -46, 585S -38, 775G 3, 890G 0",
-    thut: "480L 0, 565S -2.55, 635L -2.55, 760G 0",
-    ti: [200, 300, 515], sau: 2.2, duoi: [0.9, 1.15], nay: 1.6, nay2: 0.9, gon: { ty: "552L 0, 610O -.9, 740G .15, 850G 0" },
+    x: "110S .5, 200F -.5, 290S 0, 515S 6.4, 590L 6.4, 775G -.3, 890G 0", y: "110S -.75, 200F 2.05, 515L 4.05, 585S .45, 640S .3, 775G .12, 890G 0", r: "110S 5, 200S -4, 290S -12, 515S -46, 585S -33, 775G 3, 890G 0",
+    thut: "480L 0, 570S -1.8, 635L -1.8, 760G 0",
+    ti: [200, 300, 515], sau: 2, duoi: [0.9, 1.15], nay: 1.2, nay2: 0.9, gon: { ty: "552L 0, 610O -.9, 740G .15, 850G 0" },
   }), { tron: true }),
   ve: {
     outline: muc(2) + net("duoi", DUOI) + net("but", NGOI),

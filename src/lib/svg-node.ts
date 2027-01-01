@@ -1,4 +1,4 @@
-// Đọc và ghi SVG đã build (do SVGO sinh: không comment, thuộc tính ngoặc kép), đo hộp bao không cần trình duyệt.
+// Đọc và ghi SVG đã build (do SVGO sinh hoặc viết tay ở motion/ky: không comment, thuộc tính nháy kép hoặc nháy đơn), đo hộp bao không cần trình duyệt.
 // Dùng khi build Animated SVG cố định (scripts/icons-build.ts); kết quả hộp bao khớp getBBox (đường cong lấy mẫu).
 type Box = { x: number; y: number; width: number; height: number };
 
@@ -7,7 +7,7 @@ export type XNode = { tag: string; attrs: [string, string][]; children: XNode[] 
 export function parseSvgBody(body: string): XNode[] {
   const root: XNode = { tag: "#root", attrs: [], children: [] };
   const stack = [root];
-  const re = /<(\/?)([a-zA-Z][\w:-]*)((?:\s+[\w:-]+="[^"]*")*)\s*(\/?)>/g;
+  const re = /<(\/?)([a-zA-Z][\w:-]*)((?:\s+[\w:-]+(?:="[^"]*"|='[^']*')?)*)\s*(\/?)>/g;
   let m: RegExpExecArray | null;
   while ((m = re.exec(body))) {
     const [, close, tag, rawAttrs, self] = m;
@@ -15,7 +15,7 @@ export function parseSvgBody(body: string): XNode[] {
       stack.pop();
       continue;
     }
-    const attrs = [...rawAttrs.matchAll(/([\w:-]+)="([^"]*)"/g)].map((a) => [a[1], a[2]] as [string, string]);
+    const attrs = [...rawAttrs.matchAll(/([\w:-]+)(?:="([^"]*)"|='([^']*)')?/g)].map((a) => [a[1], a[2] ?? a[3]?.replaceAll('"', "&quot;") ?? ""] as [string, string]);
     const node: XNode = { tag, attrs, children: [] };
     stack[stack.length - 1].children.push(node);
     if (!self) stack.push(node);
@@ -38,6 +38,12 @@ export function serialize(nodes: XNode[]): string {
     })
     .join("");
 }
+
+/** Lớp gộp (g data-lop): chỉ gộp độ mờ, mặt nạ, chỗ đặt; chuyển động nằm ở các phần bên trong. */
+export const isLayer = (n: XNode) => n.tag === "g" && attr(n, "data-lop") !== null;
+/** Như movers của motion-runtime.ts: phần tử nhận chuyển động, kèm thứ tự con trực tiếp (-1 nếu nằm bên trong) và nét kế thừa từ lớp gộp. */
+export const moversOf = (nodes: XNode[], stroke: string | null = null, top = true): { n: XNode; i: number; stroke: string | null }[] =>
+  nodes.flatMap((n, i) => (isLayer(n) || n.tag === "mask" ? moversOf(n.children, strokeOf(n) ?? stroke, false) : [{ n, i: top ? i : -1, stroke }]));
 
 const SHAPES = new Set(["path", "line", "polyline", "polygon", "rect", "circle", "ellipse"]);
 const strokeOf = (n: XNode) => {

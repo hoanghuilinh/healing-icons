@@ -1,11 +1,13 @@
 // Xuất Lottie JSON (bodymovin 5) từ SVG đã build và spec chuyển động, không cần DOM.
-// Mỗi phần tử con của <svg>: một null layer mang chuyển động cả khối (root) và một shape layer mang chuyển động
+// Lớp gộp (g data-lop) có độ mờ, mặt nạ hoặc chỗ đặt thành một precomp mang đúng ba thứ đó; mặt nạ thành precomp luma matte đứng ngay trên lớp nó khoét.
+// Mỗi phần tử nhận chuyển động: một null layer mang chuyển động cả khối (root) và một shape layer mang chuyển động
 // bộ phận và độ mờ (Lottie không truyền opacity qua parent), cùng nằm dưới null layer phóng 300% (khung 24 thành 72 px). Transform của Lottie (vị trí, gốc, xoay,
 // co giãn) trùng đúng cách website ghép transform, nên chuyển động giống hệt. Vẽ nét (d) thành Trim Paths.
 // Khung hình lấy từ lõi (samplePlan, 60 fps), ghép thành đoạn easing bezier của Lottie (xem animated()).
 import { FRAME } from "./icon-types.ts";
 import { loopSpec, pauseOf, planFor, samplePlan, type KeyframeSpec, type Sample } from "./motion-core.ts";
-import { attr, bboxOf, parseSvgBody, strokedShapes, type XNode } from "./svg-node.ts";
+import { withRest } from "./motion-css.ts";
+import { attr, bboxOf, isLayer, parseSvgBody, strokedShapes, type XNode } from "./svg-node.ts";
 
 const FR = 60;
 const SCALE = 3; // 24 đơn vị viewBox thành 72 px
@@ -285,10 +287,10 @@ function gradOf(v: string | null | undefined, color: string) {
   return { t: 1, s: st([at("x1"), at("y1")]), e: st([at("x2"), at("y2")]), g: { p: stops.length, k: st(k) } };
 }
 
-/** Một phần tử SVG thành nhóm Lottie. trim: thêm Trim Paths (vẽ nét) vào nhóm có nét. */
-function group(n: XNode, color: string, inh: Paint, trim: ((stroked: boolean) => object | null) | null): object | null {
+/** Màu, nét, độ mờ của phần tử (kế thừa từ cha, trừ độ mờ). */
+function paintOf(n: XNode, color: string, inh: Paint): Paint {
   const num = (v: string | null | undefined, d: number) => (v == null ? d : parseFloat(v));
-  const pt: Paint = {
+  return {
     fill: prop(n, "fill") !== null && prop(n, "fill") !== undefined ? paint(prop(n, "fill"), color) : inh.fill,
     stroke: prop(n, "stroke") !== null && prop(n, "stroke") !== undefined ? paint(prop(n, "stroke"), color) : inh.stroke,
     fo: num(prop(n, "fill-opacity"), inh.fo),
@@ -299,6 +301,11 @@ function group(n: XNode, color: string, inh: Paint, trim: ((stroked: boolean) =>
     lj: LJ[prop(n, "stroke-linejoin") ?? ""] ?? inh.lj,
     rule: prop(n, "fill-rule") === "evenodd" ? 2 : prop(n, "fill-rule") === "nonzero" ? 1 : inh.rule,
   };
+}
+
+/** Một phần tử SVG thành nhóm Lottie. trim: thêm Trim Paths (vẽ nét) vào nhóm có nét. */
+function group(n: XNode, color: string, inh: Paint, trim: ((stroked: boolean) => object | null) | null): object | null {
+  const pt = paintOf(n, color, inh);
   const it: object[] = [];
   if (n.tag === "g") {
     for (const c of [...n.children].reverse()) {
@@ -365,13 +372,16 @@ function fitSeg(ts: number[], vs: number[][], i: number, j: number, tol: number)
   }
   return { m0, m1 };
 }
+// Chuyển động mới (kind "ky") đổi hình trong khoảng 1 ms: đường cong kéo qua quãng đó vẫn trúng mọi mẫu nhưng vọt lung tung ở giữa, nên ngắt ở đó.
+let cutFast = false; // gán lại ở đầu mỗi lần lottieOf
 function animated(times: number[], vals: number[][], tol: number) {
+  const fast = (n: number) => cutFast && times[n] - times[n - 1] < 0.12 && vals[n].some((v, d) => Math.abs(v - vals[n - 1][d]) > tol);
   if (vals.every((v) => v.every((x, j) => Math.abs(x - vals[0][j]) < 1e-6))) return st(vals[0].length === 1 ? vals[0][0] : vals[0]);
   const k: Kf[] = [];
   let i = 0;
   while (i < times.length - 1) {
     let j = i + 1, seg: Seg = fitSeg(times, vals, i, j, tol)!;
-    for (let n = j + 1; n < times.length; n++) {
+    for (let n = j + 1; n < times.length && !fast(n) && !fast(j); n++) {
       const f = fitSeg(times, vals, i, n, tol);
       if (!f) break;
       j = n;
@@ -416,6 +426,7 @@ function ks(o: Num2 | null, samples: Sample[], key: "root" | "up" | "part", lag:
  */
 export function lottieOf(body: string, spec: KeyframeSpec, opts: { name: string; color: string; loop?: boolean }) {
   if (opts.loop) spec = loopSpec(spec);
+  cutFast = spec.kind === "ky";
   const kids = parseSvgBody(body);
   grads = new Map(kids.flatMap((n) => (n.tag === "defs" ? n.children : [])).filter((n) => n.tag === "linearGradient").map((n) => [attr(n, "id") ?? "", n]));
   const color = opts.color;
@@ -424,61 +435,92 @@ export function lottieOf(body: string, spec: KeyframeSpec, opts: { name: string;
   const total = opts.loop && spec.spin ? spec.dur : spec.dur + (anyLag ? 50 : 0) + (opts.loop ? pauseOf(spec) : 0);
   const op = Math.ceil(toFrame(total));
   const base = { ddd: 0, sr: 1, st: 0, ip: 0, op, ao: 0 };
-  const layers: object[] = [];
-  const nulls: object[] = [];
-  const roots = new Map<string, number>();
-  let next = 2;
   const inh: Paint = { fill: color, stroke: null, fo: 1, so: 1, op: 1, w: 1, lc: 1, lj: 1, rule: 1 };
-  kids.forEach((n, k) => {
-    const plan = planFor(spec, {
-      part: attr(n, "data-part"),
-      color2: attr(n, "data-color") === "color-2" || n.children.some((c) => attr(c, "data-color") === "color-2"),
-      bbox: () => bboxOf(n),
-      stroked: strokedShapes(n).length > 0,
-    });
-    // Mẫu 60 fps đầy đủ: animated() tự ghép thành ít đoạn easing.
-    const samples = plan ? samplePlan(plan, spec.dur) : [];
-    const lag = plan?.lag ?? 0;
-    // Trim Paths cho bộ phận vẽ nét (d của chính nó) hoặc preset draw (mọi nét bên trong).
-    const trimOf = (stroked: boolean) => {
-      // Nét tô (fill) không bị dashoffset ảnh hưởng trên web, nên Lottie cũng không cắt.
-      if (!plan || !stroked || !(plan.dSelf || plan.dShapes)) return null;
-      // dashoffset d > 0: còn đoạn [0, 1 - d]; d < 0 (vẽ từ đầu kia): còn đoạn [-d, 1].
-      const at = samples.map((s) => toFrame(s.t + lag));
-      const ds = samples.map((s) => s.d ?? 0);
-      const clamp = (v: number) => Math.min(100, Math.max(0, v * 100));
-      return { ty: "tm", s: animated(at, ds.map((d) => [clamp(-d)]), TOL.trim), o: st(0), m: 1, e: animated(at, ds.map((d) => [clamp(1 - d)]), TOL.trim) };
+  const all = (ns: XNode[]): XNode[] => ns.flatMap((n) => [n, ...all(n.children)]);
+  const masks = new Map(all(kids).filter((n) => n.tag === "mask").map((n) => [attr(n, "id"), n]));
+  // Precomp bị cắt ở khung của nó: lớp gộp có dịch chỗ thì chừa lề một khung mỗi phía, hình ngoài khung dịch vào vẫn còn.
+  const PAD = all(kids).some((n) => isLayer(n) && attr(n, "transform")) ? FRAME * SCALE : 0, W = FRAME * SCALE + 2 * PAD;
+  const assets: object[] = [];
+  const scaleAt = (p: number) => ({ ...base, ty: 3, ind: 1, nm: "scale", ks: { a: st([0, 0, 0]), p: st([p, p, 0]), s: st([SCALE * 100, SCALE * 100, 100]), r: st(0), o: st(100) } });
+  const comp = (nodes: XNode[], from: Paint) => {
+    const id = `c${assets.length + 1}`, asset = { id, layers: [] as object[] };
+    assets.push(asset);
+    asset.layers = layersOf(nodes, from, PAD);
+    return id;
+  };
+  /** Các layer của một khung hình (cả icon hoặc một precomp), pad: lề của khung đó. */
+  const layersOf = (nodes: XNode[], from: Paint, pad: number): object[] => {
+    const layers: object[] = [];
+    const nulls: object[] = [];
+    const roots = new Map<string, number>();
+    let next = 2;
+    const place = (n: XNode, k: number, inh: Paint) => {
+      if (n.tag === "mask") return; // vẽ ở matte của lớp dùng nó
+      if (isLayer(n)) {
+        const pt = paintOf(n, color, inh), inner = { ...pt, op: 1 };
+        const mask = masks.get(/#([^"')]+)/.exec(attr(n, "mask") ?? "")?.[1] ?? "");
+        if (!mask && pt.op === 1 && !attr(n, "transform")) return n.children.forEach((c) => place(c, k, inner));
+        const tr = trOf(n), [x, y] = tr.p.k as Num2;
+        const at = { a: st([PAD, PAD, 0]), p: st([r3(pad + x * SCALE), r3(pad + y * SCALE), 0]), s: st([...(tr.s.k as Num2), 100]), r: tr.r };
+        const layer = (nodes: XNode[], from: Paint, nm: string, o: number, more: object) => layers.push({ ...base, ty: 0, ind: next++, refId: comp(nodes, from), w: W, h: W, nm, ks: { ...at, o: st(o) }, ...more, bm: 0 });
+        layer(n.children, inner, "group", r3(pt.op * 100), mask ? { tt: 3 } : {});
+        if (mask) layer(mask.children, { ...inh, fill: "#000000", stroke: null }, "mask", 100, { td: 1 });
+        return;
+      }
+      const plan = planFor(spec, {
+        part: attr(n, "data-part"),
+        color2: attr(n, "data-color") === "color-2" || n.children.some((c) => attr(c, "data-color") === "color-2"),
+        bbox: () => bboxOf(n),
+        stroked: strokedShapes(n, inh.stroke).length > 0,
+      });
+      // Mẫu 60 fps đầy đủ: animated() tự ghép thành ít đoạn easing.
+      const samples = plan ? withRest(samplePlan(plan, spec.dur), spec, attr(n, "data-an") !== null) : [];
+      const lag = plan?.lag ?? 0;
+      // Trim Paths cho bộ phận vẽ nét (d của chính nó) hoặc preset draw (mọi nét bên trong).
+      const trimOf = (stroked: boolean) => {
+        // Nét tô (fill) không bị dashoffset ảnh hưởng trên web, nên Lottie cũng không cắt.
+        if (!plan || !stroked || !(plan.dSelf || plan.dShapes)) return null;
+        // dashoffset d > 0: còn đoạn [0, 1 - d]; d < 0 (vẽ từ đầu kia): còn đoạn [-d, 1].
+        const at = samples.map((s) => toFrame(s.t + lag));
+        const ds = samples.map((s) => s.d ?? 0);
+        const clamp = (v: number) => Math.min(100, Math.max(0, v * 100));
+        return { ty: "tm", s: animated(at, ds.map((d) => [clamp(-d)]), TOL.trim), o: st(0), m: 1, e: animated(at, ds.map((d) => [clamp(1 - d)]), TOL.trim) };
+      };
+      // Chi tiết chỉ hiện lúc động (data-an, hình tĩnh để opacity 0): độ mờ do layer quyết định.
+      const shown = plan?.op && attr(n, "data-an") !== null ? { ...n, attrs: n.attrs.filter(([a]) => a !== "opacity") } : n;
+      const g = group(shown, color, inh, plan ? trimOf : null);
+      if (!g) return;
+      // Chuyển động gốc: phần tử có cùng chuyển động gốc (cùng tâm, cùng độ trễ) dùng chung một null layer; đứng yên thì gắn thẳng vào layer phóng.
+      const rootKs = plan ? ks(plan.rootO, samples, "root", lag, false) : null;
+      const rootKey = rootKs ? JSON.stringify(rootKs) : "";
+      let parent = 1;
+      if (rootKs && rootKey.includes('"a":1')) {
+        parent = roots.get(rootKey) ?? 0;
+        if (!parent) {
+          parent = next++;
+          roots.set(rootKey, parent);
+          nulls.push({ ...base, ty: 3, ind: parent, parent: 1, nm: `motion ${roots.size}`, ks: rootKs });
+        }
+      }
+      // Bộ phận mang (up): thêm một null layer dưới null gốc.
+      const upKs = plan?.upO ? ks(plan.upO, samples, "up", lag, false) : null;
+      const upKey = upKs ? `${parent}|${JSON.stringify(upKs)}` : "";
+      if (upKs && upKey.includes('"a":1')) {
+        let ind = roots.get(upKey) ?? 0;
+        if (!ind) {
+          ind = next++;
+          nulls.push({ ...base, ty: 3, ind, parent, nm: `carrier ${roots.size + 1}`, ks: upKs });
+          roots.set(upKey, ind);
+        }
+        parent = ind;
+      }
+      layers.push({ ...base, ty: 4, ind: next++, parent, nm: attr(n, "data-part") ?? `layer ${k + 1}`, ks: plan ? ks(plan.partO, samples, "part", lag, plan.op) : ks(null, [], "part", 0, false), shapes: [g], bm: 0 });
     };
-    const g = group(n, color, inh, plan ? trimOf : null);
-    if (!g) return;
-    // Chuyển động gốc: phần tử có cùng chuyển động gốc (cùng tâm, cùng độ trễ) dùng chung một null layer; đứng yên thì gắn thẳng vào layer phóng.
-    const rootKs = plan ? ks(plan.rootO, samples, "root", lag, false) : null;
-    const rootKey = rootKs ? JSON.stringify(rootKs) : "";
-    let parent = 1;
-    if (rootKs && rootKey.includes('"a":1')) {
-      parent = roots.get(rootKey) ?? 0;
-      if (!parent) {
-        parent = next++;
-        roots.set(rootKey, parent);
-        nulls.push({ ...base, ty: 3, ind: parent, parent: 1, nm: `motion ${roots.size}`, ks: rootKs });
-      }
-    }
-    // Bộ phận mang (up): thêm một null layer dưới null gốc.
-    const upKs = plan?.upO ? ks(plan.upO, samples, "up", lag, false) : null;
-    const upKey = upKs ? `${parent}|${JSON.stringify(upKs)}` : "";
-    if (upKs && upKey.includes('"a":1')) {
-      let ind = roots.get(upKey) ?? 0;
-      if (!ind) {
-        ind = next++;
-        nulls.push({ ...base, ty: 3, ind, parent, nm: `carrier ${roots.size + 1}`, ks: upKs });
-        roots.set(upKey, ind);
-      }
-      parent = ind;
-    }
-    layers.push({ ...base, ty: 4, ind: next++, parent, nm: attr(n, "data-part") ?? `layer ${k + 1}`, ks: plan ? ks(plan.partO, samples, "part", lag, plan.op) : ks(null, [], "part", 0, false), shapes: [g], bm: 0 });
-  });
-  layers.reverse(); // Lottie: layer đầu nằm trên cùng; SVG: phần tử sau nằm trên
-  layers.push(...nulls);
+    nodes.forEach((n, k) => place(n, k, from));
+    layers.reverse(); // Lottie: layer đầu nằm trên cùng; SVG: phần tử sau nằm trên
+    return [scaleAt(pad), ...layers, ...nulls];
+  };
+  const layers = layersOf(kids, inh, 0);
   return {
     v: "5.7.4",
     fr: FR,
@@ -488,7 +530,7 @@ export function lottieOf(body: string, spec: KeyframeSpec, opts: { name: string;
     h: FRAME * SCALE,
     nm: opts.name,
     ddd: 0,
-    assets: [],
-    layers: [{ ...base, ty: 3, ind: 1, nm: "scale", ks: { a: st([0, 0, 0]), p: st([0, 0, 0]), s: st([SCALE * 100, SCALE * 100, 100]), r: st(0), o: st(100) } }, ...layers],
+    assets,
+    layers,
   };
 }

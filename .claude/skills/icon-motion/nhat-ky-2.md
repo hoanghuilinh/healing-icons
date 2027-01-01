@@ -214,3 +214,5 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Bộ phận này hất bộ phận kia thì hai cái phải khởi động cùng mốc: lệch một khung hình là dính thành cục đúng khung đó, đo khe mỗi 8 ms mới thấy (`percentage-arrow-up`).
 - Bảng đổi cỡ thì vẽ một nét kín theo nấc (`bangNac`), không ghép cạnh với góc: hết chỗ nối, hết gợn.
 - Kim đồng hồ đo: trục kim phải gần đứng yên và bảng chỉ giật nhẹ, không thì đọc ra hộp nẩy (`rect-arrow-up-left`).
+- Hai icon cùng quay trọn vòng một chiều thì phải khác đường tăng tốc (một cái nhanh dần, một cái vọt ngay rồi chậm dần), không thì nửa sau trùng nhau dù nửa đầu khác (`refresh-3`, `refresh-anticlockwise`).
+- Đổi nhịp quay là đổi góc ở từng thời điểm: kênh phóng to đi kèm có thể đẩy mũi ra ngoài khung, phải chạy lại `khung.cjs`.

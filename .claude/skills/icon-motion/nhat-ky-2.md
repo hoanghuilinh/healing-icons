@@ -198,3 +198,4 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Icon thu nhỏ: cú dội ra phải nhỏ hơn cú lao vào và giữ chạm từ 120 ms, không thì đọc ngược thành mở rộng (`arrow-triangle-line-minimize-diagonal`).
 - Cú đụng phải giữ sát 35 đến 50 ms (2 đến 3 khung ở 60 Hz), ngắn hơn là mắt không thấy đụng (`arrows-converge`).
 - Vật trước khoét vật sau: lúc lùi kiểm xem vật sau có bị cắt thành mẩu rời không (`arrows-bold-opposite-direction`).
+- Nét thẳng đứng hoặc ngang khi xoay nhẹ bị Chromium vẽ răng cưa và cắt phẳng đầu vì khung bao ôm sát: thêm đoạn phụ không vẽ tới (`NOI` ở `arrow-turn-down-2`), chụp phóng to ở mốc nghiêng nhất để kiểm.

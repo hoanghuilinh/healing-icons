@@ -2,16 +2,16 @@ import { spec } from "./_td.mjs";
 import goc, { HINH } from "../ky/arrow-bold-down-to-line.mjs";
 import { nuaVong, theo } from "../ky/arrow-bold-left.mjs";
 import { tenDam, vachCong } from "../ky/arrow-bold-right-from-line.mjs";
-const DUR = 980;
+const DUR = 1000;
 export default {
-  y: "Mũi tên như búa đóng cọc: ghé đầu sát xuống vạch, thân vươn cao vọt khỏi khung, rồi dộng cả thân xuống, mũi bẹp bè, vạch võng trũng và hai đầu vểnh lên, xong vạch bật hất mũi tên nảy bổng lắc lư rồi về chỗ",
+  y: "Mũi tên như búa đóng cọc: ghé đầu sát xuống vạch, rút thân lên nện một nhát làm vạch lún một nấc, rồi nhấc bổng cả người ngả ra khỏi khung giáng nhát thứ hai, vạch lún hẳn xuống dưới, hai đầu vểnh lên, rồi cả hai nâng về chỗ",
   spec: spec(DUR, {
     ...nuaVong({
       ...theo(tenDam(DUR, HINH, {
-        mui: "170S 1.15, 295L 1.2, 380F 6.3, 455L 6.5, 585S -1.9, 630L -1.9, 800S .4, 920S 0", duoi: "70S .6, 260S -4.6, 295L -4.7, 385F 6.5, 455L 6.7, 600S -2.4, 640L -2.4, 800S .4, 920S 0",
-        bep: "295L 0, 385F 2, 455L 2.1, 575S -.3, 720S 0", xoe: "295L 0, 385F 1.5, 455L 1.6, 575S -.5, 740S 0", cup: "160S .5, 295L .5, 385F -1, 455L -1.1, 565S 1.1, 740S 0",
-      }), "ca", { o: "12 6", r: "465L 0, 610S 9, 735S -5, 850S 0" }),
-      ...vachCong(DUR, HINH, { di: "325L 0, 380F .1, 455L .1, 580S -1, 720S .2, 840S 0", vong: "325L 0, 380F 2.35, 455L 2.4, 580S -1.4, 680S .7, 790S -.3, 890S 0" }),
+        mui: "175S 1.25, 200L 1.25, 270F 3.55, 290L 3.55, 400S -1, 420L -1, 510F 6.5, 585L 6.5, 830S -.5, 950S 0", duoi: "175S -2.2, 200L -2.2, 270F 3.4, 295L 3.4, 400S -4.5, 420L -4.5, 515F 7.6, 585L 7.6, 830S -.5, 950S 0",
+        bep: "200L 0, 270F .8, 290L .8, 380S 0, 420L 0, 510F 2, 585L 2, 760S 0", xoe: "175S -.6, 200L -.6, 270F .5, 400S -.6, 420L -.6, 510F 1.3, 585L 1.3, 780S 0", cup: "175S .6, 200L .6, 270F -.5, 400S .7, 420L .7, 510F -.9, 585L -.9, 780S 0",
+      }), "ca", { o: "12 19", r: "270L 0, 400S 9, 420L 9, 510F 0, 660S -3, 800S 0" }),
+      ...vachCong(DUR, HINH, { di: "235L 0, 270F .6, 477L .6, 510F 1.9, 585L 1.9, 820S -.5, 940S 0", vong: "235L 0, 270F .22, 330S 0, 477L 0, 510F .7, 585L .7, 720S -.4, 850S 0" }),
     }),
   }, { tron: true }),
   ve: goc.ve,

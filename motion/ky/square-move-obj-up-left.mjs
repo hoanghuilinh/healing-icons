@@ -39,8 +39,8 @@ export const nhoO = (dur, { ra, du, ten, moc: [m0, m1], h }) => {
 export default {
   y: "Nhổ củ cải: mũi tên thò đuôi móc vào góc ô, ghì cho căn phòng nhón theo, rồi giật phựt, ô bật khỏi góc phòng, treo lủng lẳng ở đuôi mũi tên đu qua đu lại, tuột móc rơi bịch về góc cũ làm phòng nảy chúi xuống",
   ...nhoO(940, {
-    ra: "212L 0, 335O 4, 400S 3.8, 478L 3.8, 606F 0", du: "212L 0, 285S -8, 405S 25, 510S 7, 606S 0", moc: [140, 478],
-    ten: { mui: "140S -.7, 180L -.7, 285O 1.8, 480L 1.8, 680S -.35, 830S 0", duoi: `140S ${MOC}, 478L ${(MOC + 3.8 * Math.SQRT2).toFixed(3)}, 540O 2.5, 720S -.3, 850S 0`, cup: "180L 0, 285O 4, 480L 4, 680S 0" },
+    ra: "212L 0, 352O 4, 400S 3.8, 478L 3.8, 606F 0", du: "212L 0, 285S -6, 405S 18, 510S 7, 606S 0", moc: [140, 478],
+    ten: { mui: "140S -.7, 180L -.7, 285O 1.55, 480L 1.55, 680S -.35, 830S 0", duoi: `140S ${MOC}, 478L ${(MOC + 3.8 * Math.SQRT2).toFixed(3)}, 540O 2.5, 720S -.3, 850S 0`, cup: "180L 0, 285O 4, 480L 4, 680S 0" },
     h: { tx: "150L 0, 228S -1.2, 380S .2, 604L .2, 662O 1.7, 800S -.3, 900S 0", ty: "150L 0, 228S -1.2, 380S .2, 604L .2, 662O 1.7, 800S -.3, 900S 0", r: "150L 0, 228S 3, 380S 0, 604L 0, 662O 4, 800S -1.2, 900S 0" },
   }),
 };

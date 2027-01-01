@@ -5,13 +5,17 @@ import { dangNe } from "./merge.mjs";
 import { giuNac } from "./open-external.mjs";
 // ===== Dùng chung cho subscription, subscription-2: cung tròn có ngạnh ở đầu và dấu đô la, vẽ lại bằng toạ độ nên nét luôn dày 2 =====
 const s = (n) => `${+n.toFixed(2) + 0}`.replace(/^(-?)0\./, "$1."), RAD = Math.PI / 180, R = Math.hypot(8.9467, 3.6667), DAU = -22.285;
-/** q = [u, v]: u 0 là hình nghỉ, 1 là vòng thu 8% và ngạnh ngả vào để quay không ra ngoài khung; v: đuôi rút về phía đầu bao nhiêu độ. doi: 1 là vẽ ảnh qua tâm khung. dai: cung dài bao nhiêu độ lúc nghỉ. */
+const DU = 6, sau = (u) => 4.0643 * (1 - 0.18 * u), banKinh = (u) => R * (1 - 0.08 * u);
+/** q = [u, v]: v 0 là hình nghỉ; v 1 là hình động: u 0 tới 1 là vòng thu 8% và ngạnh ngả vào để quay không ra ngoài khung. Cung động vẽ dư đuôi DU độ, dài ngắn do nét đứt (`duoiRut`), chẻ khúc 30 độ vì Chromium vẽ hụt nét đứt trên cung dài. doi: 1 là vẽ ảnh qua tâm khung. dai: cung dài bao nhiêu độ lúc nghỉ. */
 export const cungMui = (dai, nghi, doi = 0) => ([u, v]) => {
-  if (!u && !v) return nghi;
-  const r = R * (1 - 0.08 * u), P = (g, k = r) => [12 + k * Math.cos(g * RAD), 12 + k * Math.sin(g * RAD)], g0 = DAU, [x, y] = P(g0), e = (-79.8 - 7.5 * u) * RAD, l = 4.0643 * (1 - 0.18 * u), n = Math.ceil((dai - v) / 125), b = (dai - v) / n;
-  const w = (p) => p.map((c) => s(doi ? 24 - c : c)).join(" ");
-  return `M${w([x + l * Math.cos(e), y + l * Math.sin(e)])}L${w([x, y])}${Array.from({ length: n }, (_, i) => `A${s(r)} ${s(r)} 0 0 0 ${w(P(g0 - (i + 1) * b))}`).join("")}`;
+  if (!v) return nghi;
+  const r = banKinh(u), e = (-79.8 - 7.5 * u) * RAD, l = sau(u), n = Math.ceil((dai + DU) / 30), b = (dai + DU) / n, f = (x) => s(doi ? 24 - x : x), g = (x) => s(doi ? -x : x);
+  let [x, y] = [+(12 + r * Math.cos(DAU * RAD)).toFixed(2), +(12 + r * Math.sin(DAU * RAD)).toFixed(2)], d = `M${f(x + l * Math.cos(e))} ${f(y + l * Math.sin(e))}L${f(x)} ${f(y)}a`;
+  for (let i = 1; i <= n; i++) { const X = +(12 + r * Math.cos((DAU - i * b) * RAD) - x).toFixed(2), Y = +(12 + r * Math.sin((DAU - i * b) * RAD) - y).toFixed(2); d += `${i > 1 ? " " : ""}${s(r)} ${s(r)} 0 0 0 ${g(X)} ${g(Y)}`; x += X; y += Y; }
+  return d;
 };
+/** Gắn track nét đứt cho mọi dáng của một cung: đuôi rút `rut` độ chạy liền, không theo nấc. */
+export const duoiRut = (F, dai, rut) => { const m = /^0L/.test(rut) ? rut : `0L 0, ${rut}`; for (const [n, [u, v]] of F.hinh) if (v) { const r = banKinh(u) * RAD, k = r / (sau(u) + r * (dai + DU)) / 1.01; F.bp[n].d = m.replace(/([LSOGF]) (-?[\d.]+)/g, (_, c, x) => `${c} ${+((+x + DU) * k).toFixed(4)}`); } return F; };
 /** Dấu đô la rộng a, cao b lần. */
 export const dola = ([a, b]) => {
   if (a === 1 && b === 1) return "M14.333 8.333h-3.166a1.835 1.835 0 0 0-1.834 1.827c0 1.013.82 1.84 1.834 1.84h1.666c1.012 0 1.834.827 1.834 1.827a1.84 1.84 0 0 1-1.834 1.84H9.667M12 7v1.333M12 17v-1.333";
@@ -28,7 +32,7 @@ export const quayVot = (t0, a, t1, b, vao = 0.2, ra = 0.42) => { const n = Math.
 export const nghiMang = (k, ten, d) => k.replace(new RegExp(`data-part="${ten}" d="[^"]*"`), `data-part="${ten}" style="fill:currentColor;stroke:none" d="${d}"`);
 /** r: vòng quay; thu: vòng thu (0 tới 1); rut: đuôi rút (độ); d: { lat, to } của đô la; h: cả khối; day: dời đô la. */
 export const chuKy = (dur, { r, thu, rut, d, h, nay }) => {
-  const [U, V] = [thu, rut].map((m) => (m ? doc("tx", m, dur) : () => 0)), F = dangNe(dur, "v", giuNac(dur, (t) => [U(t), V(t)], [0.25, 11]), [0.01, 0.1], { up: "vong", tranh: [r] }), E = dangDola(dur, d, { up: "do", tranh: [nay] });
+  const U = thu ? doc("tx", thu, dur) : () => 0, het = Math.max(...[thu, rut].filter(Boolean).map((m) => parseFloat(m.split(",").at(-1)))), phu = h ? Object.values(h) : [], giu = giuNac(dur, (t) => [U(t)], [0.2]), F = duoiRut(dangNe(dur, "v", (t) => [giu(t)[0], +(t > 0 && t <= het + 8)], [0.01, 1], { up: "vong", tranh: [r, rut, ...phu] }), 336.12, rut), E = dangDola(dur, d, { up: "do", tranh: [nay, ...phu] });
   const vong = (c) => lopDang(F, cungMui(336.12, "m21.667 4.333-.72 4A9.67 9.67 0 0 0 2.333 12c0 5.333 4.328 9.667 9.667 9.667 5.249 0 9.52-4.189 9.663-9.398"), "net", c);
   return {
     spec: spec(dur, { ...(h ? { root: { o: "12 12", ...h } } : {}), vong: { o: "12 12", r }, do: { o: "12 12", ty: nay }, nen: { o: "12 12", s: thu ? thu.replace(/(L|S|O|G) (-?[\d.]+)/g, (_, c, v) => `${c} ${+(1 - 0.08 * v).toFixed(3)}`) : "1L 1" }, ...F.bp, ...E.bp }, { tron: true }),

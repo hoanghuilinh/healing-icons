@@ -15,9 +15,10 @@ const TEN = (x, y, l) => ({ chop: [x, y], canh: [[x, y + 4], [x + 4, y]], duoi: 
 export const gianhCho = (dur, { e, b, oMe, ten, nac = 0.13 }) => {
   const fe = doc("tx", e, dur), fb = doc("tx", b, dur), F = dangNe(dur, "k", (t) => [fe(t)], [nac]), O = dangNe(dur, "o", (t) => [fb(t)], [0.08], { o: "21.6667 20.3333", up: "om", tranh: Object.values(oMe) }), T = TEN(6.3333, 7.6667, 3.6667), T2 = TEN(6.3333, 9, 3.6667), T3 = TEN(5.6667, 7, 4);
   const ho = (dy) => lopDang(F, (q) => khungHo(q, dy), "net"), vien = lopDang(O, o, "net"), dacO = lopDang(O, o, "dac"), nen = mo(0.3, lopDang(O, o, "mang", 2));
+  // Thân tên của Fill Duo lúc nghỉ dài hơn (4 so với 3,67) nên nét động dài theo đúng tỉ lệ đó, chạy chung một mốc `d`.
   return {
     spec: spec(dur, { ...F.bp, ...O.bp, om: { o: "21.6667 20.3333", ...oMe }, ...nhe(tenKeo(dur, T, ten)) }, { tron: true }),
-    ve: { outline: ho(0) + vien + veTen(T, 2), "outline-duo": nen + ho(1.3333) + vien + veTen(T2, 1), fill: ho(0) + dacO + veTen(T, 2), "fill-duo": mo(0.4, lopDang(F, tamKin, "dac", 2)) + veTen(T3, 1) + dacO },
+    ve: { outline: ho(0) + vien + veTen(T, 2), "outline-duo": nen + ho(1.3333) + vien + veTen(T2, 1), fill: ho(0) + dacO + veTen(T, 2), "fill-duo": mo(0.4, lopDang(F, tamKin, "dac", 2)) + veTen(T3, 1).replace(/(data-part="can"[^>]*L)[\d. ]+/, (m, d) => `${d}20.4667 21.8`) + dacO },
   };
 };
 export default {

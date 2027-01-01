@@ -5,6 +5,7 @@ import { doc } from "../ky-td/_td.mjs";
 import { dayNoi, veDay } from "./connected-dots.mjs";
 import { nhe } from "./download-2.mjs";
 // Ray chữ L là một nét liền từ đầu cột tới mũi tên, dư VUON đơn vị phía mũi và bớt bằng `d`. Hai dòng là hàng xếp trên kệ: dòng dưới rơi xuống ray bị chở vào mũi tên, dòng trên tụt xuống thế chỗ, cột nhả một dòng mới ở hàng trên.
+// Dòng mới lúc chưa ló ra vẫn dài 0,15: dài 0 thì dayNoi không biết hướng, dòng ló ra bị chéo.
 // Cuối lượt dòng nào cũng đứng đúng chỗ một dòng lúc nghỉ nên đổi về hình gốc không thấy gì.
 const Y1 = 5.6667, Y2 = 10.3333, YR = 18.3333, TRAI = 9, PHAI = 17.6667, COT = 3.6667, MUI = 20.3333, VUON = 9, DAI = 12.6667 + 4.1888 + 14, L = DAI + VUON + 4.5, O = "12 12";
 /** mui: mũi tên vọt ra; lun: ray lún. Ba dòng (d1 hàng trên, d2 hàng dưới, d3 dòng mới), mỗi dòng { ya, yb: hai đầu rơi xuống bao nhiêu; a, b: hai đầu dời ngang }; cho: [lúc dòng dưới chạm ray, lúc chui hết vào mũi]; moi: lúc dòng mới ló ra. */
@@ -28,7 +29,7 @@ export default {
     cho: [290, 400], moi: 405, mui: "70L 0, 190S -.7, 292L -.7, 400O 2.4, 500L 2.4, 720G -.35, 870G 0", lun: "288L 0, 340O .75, 470S -.25, 610S 0",
     d2: { ya: "150S -.6, 172L -.6, 240F 2.2, 283L 8, 960L 8", yb: "150S -.6, 178L -.6, 247F 2.2, 291L 8, 960L 8", a: "150S -1.9, 960L -1.9", b: "150S -4.9, 960L -4.9" },
     d1: { ya: "155S -.6, 300L -.6, 415F 4.9, 500S 4.3, 590S 4.6667, 960L 4.6667", yb: "155S -.6, 314L -.6, 428F 5, 513S 4.2, 606S 4.6667, 960L 4.6667", a: "150S -1, 300L -1, 560G 0", b: "150S -2.4, 300L -2.4, 560G 0" },
-    d3: { a: `0L ${COT - TRAI}, 460L ${COT - TRAI}, 600O .9, 740G -.2, 860G 0`, b: `0L ${COT - PHAI}, 405L ${COT - PHAI}, 555O 1.7, 595L 1.7, 740G -.3, 860G 0` },
+    d3: { a: `0L ${COT - TRAI}, 460L ${COT - TRAI}, 600O .9, 740G -.2, 860G 0`, b: `0L ${COT - PHAI + 0.15}, 405L ${COT - PHAI + 0.15}, 555O 1.7, 595L 1.7, 740G -.3, 860G 0` },
   }), { tron: true }),
   ve: { outline: ray(1) + dong(2), "outline-duo": ray(1) + dong(1), fill: ray(1) + dong(2), "fill-duo": mo(0.4, ray(2)) + dong(1) },
 };

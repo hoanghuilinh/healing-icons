@@ -11,9 +11,9 @@ export const noi = (ve, { chop: [x, y], duoi: [p, q] }) => {
 };
 const DUR = 1000;
 export default {
-  y: "Mũi tên làm xiếc: thụp xuống rồi húc vào tấm ván, đội nó lên chóp mũi, ván chúi hẳn sang phải, mũi tên uốn chân chạy theo đỡ, ván bập bênh sang trái nhẹ hơn, rồi cân lại nằm ngang, mũi tên hạ xuống",
+  y: "Mũi tên làm xiếc: thụp xuống rồi húc vào tấm ván, đội nó lên chóp mũi, ván chúi hẳn sang phải, mũi tên chạy theo đỡ, ván bập bênh sang trái nhẹ hơn, rồi cân lại nằm ngang, mũi tên hạ xuống",
   spec: doi2(DUR, {
-    mui: "165S -2.4, 195L -2.4, 285F 1.7, 350O 2.35, 640L 2.35, 740G 1.6, 890G 0", duoi: "165S -.9, 200L -.9, 300F 1.4, 370O 2.9, 640L 2.6, 750G 1.3, 900G 0", lech: "285L 0, 405O 1.8, 580S -1.3, 740S .3, 860S 0", nghieng: "285L 0, 405O 13, 580S -8, 740S 2, 860S 0", cup: "195L 0, 280F 10, 400G 0",
+    mui: "165S -2.4, 195L -2.4, 285F 1.7, 350O 2.35, 640L 2.35, 740G 1.6, 890G 0", duoi: "165S -.9, 200L -.9, 300F 1.4, 370O 2.9, 640L 2.6, 750G 1.3, 900G 0", lech: "285L 0, 405O 1.8, 580S -1.3, 740S .3, 860S 0", nghieng: "285L 0, 405O 6, 580S -4, 740S 1, 860S 0", cup: "195L 0, 280F 10, 400G 0",
   }, { doc: "283L 0, 350O .75, 640L .75, 740G 0", ngang: "285L 0, 405O 1.8, 580S -1.3, 740S .3, 860S 0", r: "285L 0, 405O 13, 580S -9, 740S 2, 860S 0" }),
   ve: noi(veTheo(H), H.ten),
 };

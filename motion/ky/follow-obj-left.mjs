@@ -15,7 +15,7 @@ const DUR = 960;
 export default {
   y: "Mũi tên co người lùi lại rồi húc vào ngực quân cờ cao, quân cờ ngả ngửa ra sau, chân trượt lên phía trước, chơi vơi tưởng đổ rồi gượng bật dậy, quá đà chúi tới cụng lại mũi tên một cái, rồi đứng thẳng",
   spec: huc(DUR, {
-    mui: "165S -2.6, 200L -2.6, 290F 1.7, 380O 1.95, 475L 1.9, 585G .95, 690O -1.9, 850G 0", duoi: "165S -.8, 205L -.8, 305F 1.5, 390O 2, 475L 2, 590G 1.1, 710O -1, 860G 0", cup: "200L 0, 285F 12, 400G 0",
+    mui: "165S -2.6, 200L -2.6, 290F 1.55, 380O 1.65, 475L 1.6, 585G 1.45, 690O -1.9, 850G 0", duoi: "165S -.8, 205L -.8, 305F 1.4, 390O 1.7, 475L 1.7, 590G 1.5, 710O -1, 860G 0", cup: "200L 0, 285F 12, 400G 0",
   }, { r: "288L 0, 410O -19, 480S -17.5, 590F 4.5, 625O 5.5, 760S -1, 860S 0", chan: "288L 0, 410O 2.25, 480S 2.1, 590F -.2, 760S 0" }),
   ve: noi(veTheo(H), H.ten),
 };

@@ -22,7 +22,7 @@ export const phun = (dur, moc, nac = [0.16, 0.2, 0.3, 0.16, 0.3]) => {
 export default {
   y: "Vòi phun nước: nước tụt xuống lấy hơi rồi phụt vọt lên, vòm dâng cao, nước ở chân bị hút cạn lên theo, tràn qua đỉnh ngả sang phải rồi đổ ập xuống, mũi khép cánh lao theo, chạm đất toé hai cánh, vòm sụp thấp một nhịp rồi nước đầy lại",
   ...phun(900, {
-    cao: "115S -1.1, 130L -1.1, 265G 1.75, 300L 1.75, 440G -1.05, 640S .3, 800S 0", duoi: "115S -1, 130L -1, 290G 3.3, 380L 3.3, 640S -.3, 800S 0",
-    xo: "130L 0, 215S -.75, 325S .6, 450S 0", mui: "115S -.9, 215L -.9, 375F 1.5, 410O 1.75, 480L 1.75, 680S -.25, 820S 0", cup: "215L 0, 350S 13, 405O -10, 470L -10, 640S 3, 780S 0",
+    cao: "115S -.6, 130L -.6, 265G 1.75, 300L 1.75, 440G -1.05, 640S .3, 800S 0", duoi: "115S -.6, 130L -.6, 290G 3.3, 380L 3.3, 640S -.3, 800S 0",
+    xo: "130L 0, 215S -.45, 325S .35, 450S 0", mui: "115S -.5, 215L -.5, 375F 1.5, 410O 1.75, 480L 1.75, 680S -.25, 820S 0", cup: "215L 0, 350S 13, 405O -10, 470L -10, 640S 3, 780S 0",
   }),
 };

@@ -15,10 +15,10 @@ export const gapO = (dur, { trai, phai, nhun }, ten) => {
 const chan = (c) => [["t", -1], ["p", 1]].map(([k, h]) => net(`${k}f`, `M12 10.5627c0 .7066 ${h * 0.2813} 1.3853 ${h * 0.7813} 1.8853`, c) + net(k, `M12 11.6667l${h * 7.3333} 7.3333`, c)).join("");
 const ve = (c, dau) => veTen(T, c, (p, d, them) => (p.startsWith("canh") === dau ? net(p, d, c, them) : "")), hai = chan(2) + ve(2, false) + ve(1, true);
 export default {
-  y: "Gập ô: hai chân xoạc rộng, thân trùng xuống, rồi hai chân khép phập vào sát chân giữa, ba dòng nhập thành một thân dài, mũi vọt lên, xong chân trái bật mở ra trước, chân phải mở theo sau, nhún một cái rồi đứng yên",
+  y: "Gập ô: hai chân xoạc rộng, thân hơi chùng xuống, rồi hai chân khép phập vào gần chân giữa, ba dòng dồn thành một thân dài, mũi vọt lên, xong chân trái bật mở ra trước, chân phải mở theo sau, nhún một cái rồi đứng yên",
   spec: gapO(900, {
-    trai: "150S -7, 175L -7, 330F 21, 365O 24, 440L 24, 615S -4, 765S .8, 860S 0", phai: "150S -7, 175L -7, 330F 21, 365O 24, 475L 24, 655S -4, 795S .8, 870S 0",
-    nhun: "150S -1.1, 175L -1.1, 330S -.7, 480L -.7, 700S .15, 850S 0",
-  }, { mui: "150S -.9, 185L -.9, 375G 1.8, 500L 1.8, 740S -.2, 870S 0", duoi: "150S 0, 330S -.1, 500L -.1, 700S 0", cup: "150S -5, 200L -5, 320S 9, 460S 0" }),
+    trai: "150S -7, 175L -7, 330F 18, 365O 20.5, 440L 20.5, 615S -4, 765S .8, 860S 0", phai: "150S -7, 175L -7, 330F 18, 365O 20.5, 475L 20.5, 655S -4, 795S .8, 870S 0",
+    nhun: "150S -.3, 175L -.3, 330S -.7, 480L -.7, 700S .15, 850S 0",
+  }, { mui: "150S -.15, 185L -.15, 375G 1.8, 500L 1.8, 740S -.2, 870S 0", duoi: "150S 0, 330S -.1, 500L -.1, 700S 0", cup: "150S -5, 200L -5, 320S 9, 460S 0" }),
   ve: { outline: hai, "outline-duo": chan(1) + ve(1, false) + ve(1, true), fill: hai, "fill-duo": mo(0.4, chan(2), ve(2, false)) + ve(1, true) },
 };

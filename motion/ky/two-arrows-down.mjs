@@ -19,7 +19,7 @@ export const giaGao = (dur, d, n) => capTen(dur, CAC, { d: { ...d, duoi: d.mui }
 export default {
   y: "Giã gạo chày đôi: hai mũi khép cánh thành hai cái chày, chày ngắn nhấc lên rồi giã thẳng xuống sâu, chày dài nhấc lên đúng lúc đó rồi giã tiếp nhát nặng nhất, chày ngắn bồi thêm một nhát nhẹ, xong cả hai xoè cánh về chỗ",
   spec: giaGao(900,
-    { mui: `130L 0, 235S -1.1, 265L -1.1, ${roi(265, -1.1, 365, 2.4)}, 440L 2.4, 660S -.25, 800S 0`, cup: "40L 0, 170S 18, 430L 18, 620S -4, 780S 0" },
+    { mui: `130L 0, 235S -.8, 265L -.8, ${roi(265, -0.8, 365, 2.4)}, 440L 2.4, 660S -.25, 800S 0`, cup: "40L 0, 170S 18, 430L 18, 620S -4, 780S 0" },
     { mui: `105S -1.4, 120L -1.4, ${roi(120, -1.4, 240, 5)}, 275L 5, 385S -.6, 400L -.6, ${roi(400, -0.6, 485, 2.4)}, 530L 2.4, 720S -.2, 830S 0`, cup: "40L 0, 150S 18, 500L 18, 680S -4, 810S 0" }),
   ve: veCap(CAC),
 };

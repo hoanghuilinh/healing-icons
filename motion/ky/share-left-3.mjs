@@ -3,6 +3,7 @@ import { doc } from "../ky-td/_td.mjs";
 import { gon } from "./arrow-trend-down.mjs";
 import { netNac } from "./redo-2.mjs";
 import { gomNac } from "./reuse.mjs";
+import { mocDoi } from "./arrow-bold-right-from-line.mjs";
 // ===== Dùng chung (share-right-3, share-left-2, share-right-2): mũi tên rỗng đuôi cong, đầu cứng, thân uốn như sống lưng. Mỗi khung hình hiện một nấc vẽ sẵn nên nét luôn dày 2 =====
 const so = (n) => +n.toFixed(1), RAD = Math.PI / 180, BUOC = 32;
 /** Viết đường bằng bước tương đối, một số lẻ, cho nhẹ (làm tròn theo toạ độ thật nên không dồn sai số). D: [chữ, điểm, điểm...]. */
@@ -30,6 +31,12 @@ const uon = (H, [g1, g2, co], nut) => {
   const dh = (Q, i) => { const a = Math.max(0, i - 1), b = Math.min(BUOC, i + 1), f = BUOC / (b - a); return i === 0 ? [0, 1].map((k) => (-3 * Q[0][k] + 4 * Q[1][k] - Q[2][k]) * (BUOC / 2)) : i === BUOC ? [0, 0] : [0, 1].map((k) => (Q[b][k] - Q[a][k]) * f); };
   return [tren, duoi].map((Q) => nut.map((t) => { const i = Math.round(t * BUOC); return [Q[i], dh(Q, i)]; }));
 };
+/** Dời mốc đổi nấc của gomNac sớm 2,6 ms, về chỗ không khung nào của màn 75 đến 240 Hz rơi vào: nấc cách nhau xa mà cùng hiện thì thấy hai bóng. */
+export const somHon = (parts, dur) => {
+  const M = []; for (let i = 1; i <= dur * 0.06; i++) { const a = mocDoi(i + 0.155, dur), b = mocDoi(i, dur) - 0.15; for (const [d, e] of [[-0.4, -0.45], [0, 0], [0.2, 0.1], [0.6, 0.55]]) M.push([a + d, b + e]); }
+  const doi = (s) => s.replace(/(^|, )([\d.]+)L/g, (x, p, t) => { const m = +t ? M.find(([a]) => Math.abs(a - t) < 0.01) : 0; return m ? `${p}${+m[1].toFixed(3)}L` : x; });
+  return Object.fromEntries(Object.entries(parts).map(([k, v]) => [k, v.op ? { ...v, op: doi(v.op) } : v]));
+};
 const NUT = [0, 0.5, 1];
 /** Đường viền của một dáng. h = -1: soi gương, mũi chỉ sang phải. */
 export const thanUon = (k, H, h = 1) => {
@@ -43,7 +50,7 @@ export const nacUon = (dur, H, { lung, duoi, co }, up, sai = 0.35, yen = 0.12) =
   const f = [lung, duoi, co].map((m) => (m ? doc("tx", m, dur) : () => 0)), at = (t) => [f[0](t), f[1](t), 1 + f[2](t)], diem = (k) => uon(H, k, NUT).flat().map((x) => x[0]), nho = new Map();
   const D = (k) => { const s = k.join(); if (!nho.has(s)) nho.set(s, diem(k)); return nho.get(s); };
   const Z = gomNac(dur, at, [0, 0, 1], (p, q) => { const a = D(p), b = D(q); return Math.max(...a.map((v, i) => Math.hypot(v[0] - b[i][0], v[1] - b[i][1]))); }, "u", sai, yen);
-  return { nac: Z.nac, parts: Object.fromEntries(Object.entries(Z.parts).map(([k, v]) => [k, { ...v, ...(up ? { up } : {}) }])) };
+  return { nac: Z.nac, parts: Object.fromEntries(Object.entries(somHon(Z.parts, dur)).map(([k, v]) => [k, { ...v, ...(up ? { up } : {}) }])) };
 };
 /** Bốn kiểu vẽ của mũi: G là đường gốc { vien, nen, to, duo }, c là màu ở Outline và Fill. */
 export const veUon = (nac, H, G, h = 1, c = 1) => {

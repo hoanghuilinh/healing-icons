@@ -3,7 +3,7 @@ import { doc } from "../ky-td/_td.mjs";
 import { gon } from "./arrow-trend-down.mjs";
 import { netNac } from "./redo-2.mjs";
 import { gomNac } from "./reuse.mjs";
-import { duongGon, nacUon, veUon } from "./share-left-3.mjs";
+import { duongGon, nacUon, somHon, veUon } from "./share-left-3.mjs";
 // ===== Dùng chung với share-right-2 (soi gương, h = -1): hộp hở góc, ba thành phồng lõm được. Mỗi khung hình hiện một nấc vẽ sẵn nên nét luôn dày 2 =====
 const R = 2.6667, K0 = 1.4728;
 /** [p, d, t, n]: thành đối diện miệng, đáy, thành bên miệng phồng ra (âm là lõm), nóc. kin: viền kín của khối Fill Duo. */
@@ -24,7 +24,7 @@ export const muiHop = (dur, { mui, than, hop: K = {}, vach = {} }, { h = 1, goc 
   const U = nacUon(dur, HINH, than, "mui", sai, yen), F = ["doi", "day", "ben", "noc"].map((k) => (vach[k] ? doc("tx", vach[k], dur) : () => 0));
   const V = gomNac(dur, (t) => F.map((f) => f(t)), [0, 0, 0, 0], (p, q) => Math.max(...p.map((x, i) => Math.abs(x - q[i]))), "h", saiHop, 0.12), X = ([x, y]) => `${+(h > 0 ? x : 24 - x).toFixed(4)} ${y}`;
   return { nac: U.nac, vach: V.nac, spec: spec(dur, {
-    mui: gon({ o: X(goc), ...mui }), hop: gon({ o: X(gocHop), ...K }), ...U.parts, ...Object.fromEntries(Object.entries(V.parts).map(([k, v]) => [k, { ...v, up: "hop" }])),
+    mui: gon({ o: X(goc), ...mui }), hop: gon({ o: X(gocHop), ...K }), ...U.parts, ...Object.fromEntries(Object.entries(somHon(V.parts, dur)).map(([k, v]) => [k, { ...v, up: "hop" }])),
   }, { tron: true }) };
 };
 /** G: đường gốc của mũi như veUon, thêm hop (viền), hopTo (Fill), khoi (Fill Duo). */

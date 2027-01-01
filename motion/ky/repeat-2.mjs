@@ -77,7 +77,7 @@ export default {
   y: "Xích xe đạp: hai khúc xích lùi lại chùng xuống rồi chạy quanh khung, tới mỗi góc thì khựng một mắt, dội nhẹ, ăn răng rồi giật đi tiếp, khung lắc theo từng cú giật, đủ một vòng thì trượt quá chút rồi khớp chỗ",
   spec: spec(DUR, xich(DUR, {
     s: k60(`7S -2, 13S 12.7, 15S 11.7, 17L 11.7, 24S 25.6, 26S 24.6, 28L 24.6, 35S 41, 37S 40, 39L 40, 48S ${so(VONG + 1)}, 50L ${so(VONG + 1)}, 60S ${so(VONG)}`),
-    root: { o: "12 12", s: k60("7S .81, 49L .81, 61S 1"), r: k60("7S -2, 12S 0, 14O 2.2, 18S 0, 23L 0, 25O 3.5, 28S 0, 34L 0, 36O 2.2, 40S 0, 47L 0, 49O 3, 60S 0") },
+    root: { o: "12 12", sx: k60("7S .81, 49L .81, 61S 1"), sy: k60("7S .9, 49L .9, 61S 1"), r: k60("7S -2, 12S 0, 14O 2.2, 18S 0, 23L 0, 25O 3.5, 28S 0, 34L 0, 36O 2.2, 40S 0, 47L 0, 49O 3, 60S 0") },
   }), { tron: true }),
   ve: veXich,
 };

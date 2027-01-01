@@ -43,7 +43,7 @@ export const veHaiRoi = ([na, nb]) => {
 };
 // ===== repeat-3 =====
 const DUR = 950, tre = (s, n) => s.replace(/([\d.]+)(?=[OGFPSL] )/g, (x) => +x + n), N = 8;
-const Q = { tx: "8S -2, 10L -2, 16S 2.5, 25L 2.5, 37S -.6, 43S 0", uon: "0L 90, 8S 112, 10L 112, 14F 90, 18L 0, 21O -24, 24S -8, 36S 105, 44S 90", dai: "0L 4, 11L 4, 13S 3, 28L 3, 34S 4" };
+const Q = { tx: "8S -2, 10L -2, 16S 2.5, 25L 2.5, 37S -.6, 43S 0", uon: "0L 90, 8S 112, 10L 112, 14F 90, 18L 0, 21O -24, 24S -8, 36S 98, 44S 90", dai: "0L 4, 11L 4, 13S 3, 28L 3, 34S 4" };
 const moc = (n) => Object.fromEntries(Object.entries(Q).map(([k, s]) => [k, k60(n && !s.startsWith("0L") ? `${n}L 0, ${tre(s, n)}` : n ? `0L ${s.match(/^0L ([\d.]+)/)[1]}, ${tre(s, n)}` : s)]));
 const B = haiRoi(DUR, moc(0), moc(N));
 export default {

@@ -203,3 +203,5 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Đầu mũi chạy men góc bo: lùi quá góc là cánh nằm bẹt, hình đọc thành chữ Ω. Lấy đà bằng ép khung, mũi quay không quá 30 độ (`arrows-converge`).
 - Mũi tên chui qua khe khoét: nép cánh vào thân trước khi tới chỗ giao, không thì cánh bị cắt thành vụn (`arrows-cross`).
 - Vạch phồng: bụng phải rộng gần hết vạch, vai thoải; bụng hẹp mà cao đọc thành hạt cườm xâu trên dây (`arrows-from-line-y`).
+- Ý "tự vẽ": thân vươn trước, cánh mọc sau. Thân và cánh co giãn cùng lúc đọc thành phóng to thu nhỏ (`arrows-expand-diagonal-6`).
+- Hai nhóm làm song song trong cùng họ: sau khi cả hai xong phải đặt bản tự do cạnh nhau ở 24 px, dễ trùng cốt truyện (`arrows-expand-diagonal` và `-5`).

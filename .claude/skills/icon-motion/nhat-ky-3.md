@@ -101,6 +101,7 @@
 - **Ép thì phòi đúng lúc chạm** (11/8, caret-minimize): hai bên chưa khép mà trên dưới đã phòi thì mất nhân quả.
 - **Lấy đà không được nhanh hơn động tác chính** (11/13): icon "thu vào" mà dạt ra nhanh hơn trượt vào thì đọc ngược nghĩa. So tốc độ hai đoạn.
 - **Cú sập bằng `F`** (11/13, chevron-reduce-y): `F` dốc đứng ở cuối, nhảy 3 đơn vị mỗi khung dù kéo dài; dùng `S`.
+- **Góc nét họ caret lúc bẹp** (11/9): phóng từ khoảng 200 px thấy chỗ nối hơi đậm. Đã đo: đường tâm khớp tới 0,006 đơn vị, chỗ đậm là hai mép khử răng cưa chồng nhau. Đã thử rút đoạn lấn (0,25 xuống 0,04) và siết sai số: gần như không khác, tốn thêm 20 đến 30% dữ liệu, nên giữ nguyên.
 
 ## Ý đã dùng
 | Icon | Động tác |

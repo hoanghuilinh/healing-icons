@@ -17,7 +17,7 @@ export const dieu = (dur, ten, { treo, tre, chung }) => {
   }) }) }, { tron: true });
 };
 export default {
-  y: "Thả diều: mũi tên chùng xuống rồi vọt lên góc, ô vuông bị giật nhấc bổng theo như cái đuôi diều, đu văng xuống dưới, quật ngược lên trên, lúc lắc nhỏ dần, rồi cả diều lẫn đuôi hạ về chỗ",
+  y: "Thả diều: mũi tên chùng xuống rồi vọt lên góc, ô vuông bị giật nhấc bổng theo như cái đuôi diều, đu xuống dưới rồi đưa ngược lên trên, lúc lắc nhỏ dần, rồi cả diều lẫn đuôi hạ về chỗ",
   spec: dieu(1000, {
     mui: "150S -1.3, 180L -1.3, 300O 3.1, 560L 3, 780G -.3, 920G 0", duoi: "150S -1, 180L -1, 310O 3.3, 560L 3.2, 790G -.3, 930G 0", nghieng: "180L 0, 300O -5, 430S 4, 580S -3, 760S 0", cup: "180L 0, 290O 9, 450S 0",
   }, { chung: "150S .6, 180L .6, 265S -1.3, 350S .3, 470S 0", treo: "180L 0, 260S 5, 400S -24, 560S 15, 720S -6, 880S 0", tre: "180L 0, 270S 8, 430S -12, 590S 8, 750S -3, 900S 0" }),

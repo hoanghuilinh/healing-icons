@@ -20,11 +20,11 @@ const day = (no) => ([s]) => {
   const P = (b, t, n) => `${so(CX + b * ((GAP + n) * S + t * C))} ${so(CY + h * (tam + (GAP + n) * C - t * S))}`, A = (r, w, den) => `A${so(r)} ${so(r)} 0 0 ${h > 0 ? w : 1 - w} ${den}`;
   return `M${P(-1, 0, -D)}${A(GAP - D, 0, P(1, 0, -D))}L${P(1, e - B, -D)}${A(B, 1, P(1, e, B - D))}L${P(1, e, D - B)}${A(B, 1, P(1, e - B, D))}L${P(1, 0, D)}${A(GAP + D, 1, P(-1, 0, D))}L${P(-1, e - B, D)}${A(B, 1, P(-1, e, D - B))}L${P(-1, e, B - D)}${A(B, 1, P(-1, e - B, -D))}Z`;
 };
-const CHAM = 1.6; // đuôi tên hạ chừng này thì chạm mặt tấm (khe còn 0,4)
-/** keo: mốc đuôi tên bị kéo xuống (dương là xuống), tới lúc tha; vong: mốc võng của tấm từ lúc tha; nhac: hai đầu tấm nhấc lên bao nhiêu phần của độ võng; buong: lúc đuôi tên rời tấm; duoi: mốc đuôi tên từ lúc đó (dương là lên). */
-export const na = (dur, { keo, tha, vong, nhac, buong, mui, duoi, cup }) => {
+const CHAM = 1.4; // đuôi tên hạ chừng này thì chạm mặt tấm (khe còn 0,6)
+/** keo: mốc đuôi tên bị kéo xuống (dương là xuống), tới lúc tha; vong: mốc võng của tấm từ lúc tha; nhac: hai đầu tấm nhấc lên bao nhiêu phần của độ võng; buong: lúc đuôi tên rời tấm; duoi: mốc đuôi tên từ lúc đó (dương là lên); buoc: nấc độ võng. */
+export const na = (dur, { keo, tha, vong, nhac, buong, mui, duoi, cup, buoc = 0.3 }) => {
   const K = doc("tx", keo, dur), V = doc("tx", vong, dur), U = doc("tx", duoi, dur), S = (t) => (t <= tha ? Math.max(0, K(t) - CHAM) / (1 - nhac) : V(t)), giua = (t) => S(t) * (1 - nhac);
-  const o = H.vat.tam.join(" "), vat = nhe({ vat: khung(dur, o, undefined, (t) => ({ ty: -nhac * S(t) })) }).vat, P = dangNe(dur, "v", (t) => [S(t)], [0.45], { up: "vat", o, tranh: [vat.ty] });
+  const o = H.vat.tam.join(" "), vat = nhe({ vat: khung(dur, o, undefined, (t) => ({ ty: -nhac * S(t) })) }).vat, P = dangNe(dur, "v", (t) => [S(t)], [buoc], { up: "vat", o, tranh: [vat.ty] });
   const to = (m, no) => lopDang(P, day(no), "mang", m), nv = lopDang(P, day(0), "net");
   return {
     spec: spec(dur, { vat, ...P.bp, ...nhe(tenKeo(dur, H.ten, { mui, cup, duoi: ghi((t) => (t <= tha ? -K(t) : t <= buong ? -giua(t) - CHAM : U(t)), dur) })) }, { tron: true }),
@@ -34,7 +34,7 @@ export const na = (dur, { keo, tha, vong, nhac, buong, mui, duoi, cup }) => {
 export default {
   y: "Tấm là dây ná cao su: mũi tên tì đuôi vào giữa dây rồi bị kéo lùi xuống, dây võng nhọn thành chữ V, ghì căng thêm một chút, buông tay thì dây bật thẳng hất mũi tên vọt lên, dây vồng quá đà rồi rung tắt dần",
   ...na(940, {
-    keo: "205S 3.05, 275S 3.25", tha: 275, vong: "275L 3.3, 350F -.5, 402O -2.5, 510S 1.5, 615S -.8, 710S .3, 790S 0", nhac: 0.5, buong: 350,
-    mui: "205S -2.5, 275S -2.8, 350F .5, 405O 1.7, 510L 1.7, 700G -.35, 850G 0", duoi: "350L -1.35, 455O 3.9, 510L 3.9, 710G -.35, 860G 0", cup: "205S 6, 275S 9, 395O -7, 500L -7, 680G 0",
+    keo: "170S 2.9, 235S 3.1", tha: 235, vong: "235L 3.4, 310F -.5, 362O -2.5, 470S 1.5, 575S -.8, 670S .3, 750S 0", nhac: 0.5, buong: 310,
+    mui: "170S -2.2, 235S -2.5, 310F .5, 365O 1.7, 480L 1.7, 680G -.35, 840G 0", duoi: "310L -1.15, 425O 3.9, 480L 3.9, 690G -.35, 850G 0", cup: "170S 6, 235S 9, 355O -7, 470L -7, 680G 0",
   }),
 };

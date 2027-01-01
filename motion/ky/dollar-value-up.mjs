@@ -3,11 +3,11 @@ import { hinhGia, giaTien, veGia } from "./dollar-value-down.mjs";
 export const H = hinhGia({ goc: [[2.6667, 21.6667], [6.6665, 17.6665], [16.332, 20.3333], [21.6667, 15]], canh: [[21.6667, 19.6667], [17, 15]], ho: [[5.2053, 14.5587], [19.94, 11.316]] });
 const DUR = 940;
 export default {
-  y: "Đồng tiền đè đường giá trĩu xuống gần phẳng, rồi một con sóng dâng từ đuôi chạy dọc đường về phía mũi, hất đồng tiền nẩy vọt lên, sóng tới cuối thì mũi tên quất vọt cao, đồng tiền hạ xuống làm đường nhún một cái rồi yên",
+  y: "Đồng tiền đè đường giá trĩu xuống, rồi một con sóng dâng từ đuôi chạy dọc đường về phía mũi, hất đồng tiền nẩy vọt lên, sóng tới cuối thì mũi tên quất vọt cao, đồng tiền hạ xuống làm đường nhún một cái rồi yên",
   spec: spec(DUR, giaTien(DUR, H, {
     y0: "190S -.8, 290S -3, 430S -.4, 580S .2, 760G 0",
-    y1: "190S 3.1, 225L 3.1, 365S 0, 480S .4, 610S .9, 790G 0",
-    y2: "190S 2, 265L 2, 430S -.1, 540S .1, 640S 1, 820G 0",
+    y1: "190S 1.8, 225L 1.8, 365S 0, 480S .4, 610S .9, 790G 0",
+    y2: "190S 1.2, 265L 1.2, 430S -.1, 540S .1, 640S 1, 820G 0",
     y3: "200S 1.6, 310L 1.6, 480O -2.6, 545L -2.5, 730S .3, 880G 0", x3: "280L 0, 370S .9, 480S .3, 545L .3, 730S 0",
     nga: "310L 0, 395S 6, 505S -2.5, 720S 2, 880G 0",
     lan: "250L 0, 360S -1, 545L -1, 770S 0", nay: "340L 0, 455O .3, 590F .1, 780G 0", xoay: "190S 5, 260L 5, 430S -13, 600S 5, 800G 0",

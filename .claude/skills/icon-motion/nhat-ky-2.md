@@ -219,3 +219,5 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Hai mũi quay lưng vào nhau: cánh chỉ được khép khi mũi đã tách ra, không thì đè nhau thành hình thoi kín một khung (`resize-x`).
 - Gom nấc theo tốc độ: lúc gần đứng yên phải cho lệch ít hơn lúc nhanh, không thì cuối lượt giật về chỗ (`gomNac`, tham số `yen`).
 - Vật chạy liên tục cạnh khung đổi dáng theo nấc 60 Hz: đo khe ở 60, 75, 90, 120, 144 Hz, tính cả dáng trước và dáng sau mốc đổi; khe thoáng qua từ 0,25 (bài học phiên A).
+- Cánh mũi khép thêm lúc chạy qua chỗ chật phải khép dần (nửa quãng khoảng 20 đơn vị đường đi): khép gấp thì cộng với góc cua thành quay quá 21 độ mỗi khung, motion:ky báo nhảy hình.
+- Thu nhỏ cả hình để vừa khung thì thu không đều (.81 ngang, .9 dọc): nét ngang giữ được độ dày, ở 24 px bớt mảnh hẳn so với thu đều .81.

@@ -37,7 +37,7 @@ Phạm vi (phiên A chuyển lời Linh, 01/01/2027): làm trọn đủ 20 nhóm
 |---|---|---|---|
 | 11/1 | arrows-left-right-trail, arrows-opposite-direction-x, arrows-opposite-direction-y, arrows-reduce-diagonal, arrows-reduce-diagonal-2 | xong | soát độc lập 2 lần; chưa xem chạy thật, Lottie, Safari, Firefox |
 | 11/2 | arrows-reduce-x, arrows-reduce-y, arrows-rotate-center, arrows-spin, arrows-through-line-x | xong | soát độc lập 2 lần; rotate-center nét đổi dày nhẹ (không thấy ở 24 px); chưa xem chạy thật, Lottie, Safari, Firefox |
-| 11/3 | arrows-through-line-y, arrows-to-center, arrows-to-line-x, arrows-to-line-y, arrows-transaction | làm xong bản đầu, đã soát, đang sửa | |
+| 11/3 | arrows-through-line-y, arrows-to-center, arrows-to-line-x, arrows-to-line-y, arrows-transaction | đã sửa, đang soát lần hai | |
 | 11/6 | branch-out, caret-all-directions, caret-down, caret-down-from-line, caret-down-to-line | xong | soát độc lập 2 lần; chưa xem chạy thật, Lottie, Safari, Firefox |
 | 11/7 | caret-expand-x, caret-expand-y, caret-left, caret-left-from-line, caret-left-to-line | xong | soát độc lập 2 lần; caret-expand-y ở 16 px Outline Duo lúc đạp gần thành một khối; chưa xem chạy thật, Lottie, Safari, Firefox |
 | 11/8 | caret-maximize, caret-maximize-diagonal, caret-maximize-diagonal-2, caret-minimize, caret-minimize-diagonal | xong | soát độc lập 2 lần; hai icon diagonal ở 16 px Outline Duo khe mờ xám lúc áp; chưa xem chạy thật, Lottie, Safari, Firefox |

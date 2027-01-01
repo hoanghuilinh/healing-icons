@@ -212,3 +212,5 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Nền mờ Outline Duo trong vòng: nhỏ hơn vòng là hở vành trắng như quả bóng rời, to hơn thì ló ở khe; cho nở sớm theo lúc hai cung giãn (`refresh-2`).
 - Hình ghép cạnh và cung góc: đầu nét phẳng (butt), mối nối để ở cung góc xa; đầu tròn chồng nhau làm viền gợn như bánh quy ở 24 px (`pict-in-pict-*`).
 - Bộ phận này hất bộ phận kia thì hai cái phải khởi động cùng mốc: lệch một khung hình là dính thành cục đúng khung đó, đo khe mỗi 8 ms mới thấy (`percentage-arrow-up`).
+- Bảng đổi cỡ thì vẽ một nét kín theo nấc (`bangNac`), không ghép cạnh với góc: hết chỗ nối, hết gợn.
+- Kim đồng hồ đo: trục kim phải gần đứng yên và bảng chỉ giật nhẹ, không thì đọc ra hộp nẩy (`rect-arrow-up-left`).

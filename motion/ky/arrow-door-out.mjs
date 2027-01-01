@@ -25,7 +25,7 @@ export const gon = (sp) => {
 };
 /** Cả cửa: canh: mốc x của mép cánh; rut: hai đầu khung hở rút lại (đơn vị); dich: dời cả cửa. */
 export const cuaO = (dur, h, { canh, rut, dich }) => { const k = khungCua(dur, dich, rut, DK); return { ...canhCua(dur, canhO(h), canh, dich), k1: k, k2: k, nen: khungCua(dur, dich) }; };
-/** Bốn style: cửa và mũi tên T. */
+/** Bốn style: cửa và mũi tên T. Fill Duo: dải đen ở bản lề lúc động thấp hơn góc khung một chút (khớp đầu nét cánh), góc đầy lúc nghỉ nằm trong `canh`. */
 export const veCuaO = (h, T) => {
   const C = canhO(h), Y = soi(h, "M19.3907 3.5307L14.9627 6.276C14.5707 6.5187 14.332 6.948 14.332 7.4093V16.592C14.332 17.0533 14.5707 17.4813 14.9627 17.7253L19.392 20.472");
   const kh = net("k1", chia(soi(h, "M19.6667 12V4.3333C19.6667 3.5973 19.0693 3 18.3333 3H9.6667C8.9307 3 8.3333 3.5973 8.3333 4.3333V7.6667"))) + net("k2", chia(soi(h, "M19.6667 12V19.6667C19.6667 20.4027 19.0693 21 18.3333 21H9.6667C8.9307 21 8.3333 20.4027 8.3333 19.6667V16.3333")));
@@ -35,8 +35,8 @@ export const veCuaO = (h, T) => {
     "outline-duo": mo(0.3, ruot(2)) + vien + kh + veTen(T, 1),
     fill: ruot(1) + vien + kh + veTen(T, 2),
     "fill-duo": mang("nen", soi(h, "M18.3333 22H9.6667C8.3803 22 7.3333 20.9531 7.3333 19.6667V4.3333C7.3333 3.0469 8.3803 2 9.6667 2H18.3333C19.6197 2 20.6667 3.0469 20.6667 4.3333V19.6667C20.6667 20.9531 19.6197 22 18.3333 22Z"), 2, 'opacity="0.4"')
-      + mang("nen", soi(h, "M19.4664 2.3067C20.1785 2.7064 20.6665 3.4603 20.6665 4.3333V19.6667C20.6665 20.5404 20.1781 21.2943 19.4653 21.694L18.6667 21.1987V2.8025Z")) + ruot(1)
-      + vien.replace(net("canh", Y), mang("canh", soi(h, "M13.332 7.4095V16.5917C13.332 17.4036 13.7435 18.1445 14.4348 18.5748L19.4653 21.694V2.3067L14.4348 5.4259C13.7447 5.8543 13.332 6.5956 13.332 7.4095Z"))) + veTen(T, 1),
+      + mang("nen", soi(h, "M19.3 2.64L19.9 2.6041C20.3882 3.0464 20.6667 3.6746 20.6667 4.3333V19.6667C20.6667 20.3254 20.3882 20.9536 19.9 21.3959L19.3 21.36Z")) + ruot(1)
+      + vien.replace(net("canh", Y), mang("canh", soi(h, "M13.332 7.4095V16.5917C13.332 17.4036 13.7435 18.1445 14.4348 18.5748L19.4653 21.694C20.1781 21.2943 20.6665 20.5404 20.6665 19.6667V4.3333C20.6665 3.4603 20.1785 2.7064 19.4664 2.3067L14.4348 5.4259C13.7447 5.8543 13.332 6.5956 13.332 7.4095Z"))) + veTen(T, 1),
   };
 };
 // ===== arrow-door-out =====
@@ -46,7 +46,7 @@ export default {
   y: "Cánh cửa khép dồn lại ép mũi tên co ngắn như nút chai nén trong cổ cửa, rồi cửa bật tung ra, mũi tên phụt vọt khỏi khung, cả cửa giật lùi vì sức bật, rồi đuôi dài lại và cửa chao về chỗ",
   spec: gon(spec(DUR, {
     ...tenKeo(DUR, TEN, { mui: "180S -2.6, 228L -2.6, 330F -.5, 370O -.13, 470L -.13, 660G -.5, 800G 0", duoi: "180S -.6, 236L -.6, 365F 2.4, 415O 3.3, 470L 3.3, 670G -.3, 810G 0", cup: "100S 12, 250L 12, 350S 0" }),
-    ...cuaO(DUR, 1, { canh: "180S 12.9, 205L 12.9, 320O 16.8, 440L 16.8, 630G 13.3, 780G 14.332", rut: "80S 1.5, 310L 1.5, 400S 0", dich: { tx: "180S -.5, 225L -.5, 335O 2.2, 450L 2.2, 650G -.2, 800G 0" } }),
+    ...cuaO(DUR, 1, { canh: "180S 12.9, 205L 12.9, 320O 16.8, 440L 16.8, 630G 13.3, 780G 14.332", rut: "80S 1.5, 310L 1.5, 400S 0", dich: { tx: "180S -.5, 225L -.5, 335O 1.6, 450L 1.6, 650G -.2, 800G 0" } }),
   }, { tron: true })),
   ve: veCuaO(1, TEN),
 };

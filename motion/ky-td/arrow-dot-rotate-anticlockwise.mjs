@@ -1,10 +1,11 @@
 import goc, { chamQuay } from "../ky/arrow-dot-rotate-anticlockwise.mjs";
+// bk âm: chấm đi qua tâm sang góc đối diện, đúng khoảng hở khi mũi mới quay nửa vòng.
 export default {
-  y: "Chấm lùi bật hẳn ra ngoài góc lấy đà, lao vào húc đuôi cung bắn mũi tên quay vụt trọn vòng, cả vòng bị hích lăn sang phải, chấm nhảy vào giữa phồng lên xem mũi chạy quanh, rồi vọt ra khỏi khoảng hở và rơi về chỗ",
-  spec: chamQuay(1050, -1, {
-    mui: "90L 0, 200S -7, 272L -7, 310L 13, 640L 337, 680L 361, 725L 371, 860G 360", bot: "90L 0, 200S 9, 272L 9, 420S 0", s: "200S .96, 420S 1.05, 640L 1.05, 850G 1", canh: "1L 0", het: 950,
-    goc: "190S 160, 205L 160, 272F 129.5, 310L 129.5, 690L 137.86", bk: "190S 11.4, 205L 11.4, 272F 9.5, 278L 9.5, 385O 0, 645L 0, 765O 11.1, 890F 9.2, 940O 9.4398", bop: "190S .92, 272F 1.06, 310S .9, 430S 1.2, 570L 1.1, 720S .96, 890L 1, 915O 1.07, 970G 1",
-    root: { tx: "190S -.5, 272L -.5, 420O 2, 600L 2, 820G -.3, 960G 0", ty: "190S .3, 272L .3, 420O -1, 600L -1, 820G .2, 960G 0" },
+  y: "Chấm lùi lấy đà rồi húc đuôi cung bắn mũi tên quay đi, mới nửa vòng mũi đã khựng lại, chấm tưởng xong thò ra khoảng hở ở góc đối diện, mũi bất ngờ chạy tiếp suýt húc, chấm giật mình thụt vào giữa, chờ vòng về đủ mới nhảy ra đúng chỗ",
+  spec: chamQuay(1100, -1, {
+    mui: "80L 0, 170S -2, 238L -2, 276L 13, 416L 150, 456L 174, 490L 182, 525L 180, 560L 180, 595L 195, 735L 333, 775L 357, 820L 368, 960G 360", bot: "80L 0, 170S 2, 238L 2, 380S 0", s: "170S .96, 380S 1.05, 735L 1.05, 920G 1", canh: "1L 0", het: 1000,
+    goc: "165S 149, 175L 149, 238F 129.5, 276L 129.5, 396L 137.86", bk: "165S 10.5, 175L 10.5, 238F 9.5, 244L 9.5, 341O 0, 396L 0, 495S -10.4, 535L -10.4, 610O 0, 740L 0, 855O 10.6, 950F 9.2, 995O 9.4398", bop: "165S 1, 238F 1.06, 276S .9, 386S 1.05, 495S 1.12, 535L 1.12, 595O .8, 715S 1, 815S .96, 950L 1, 972O 1.06, 1030G 1",
+    root: { tx: "165S -.5, 238L -.5, 380O 1.5, 535L 1.5, 715S .5, 895G -.3, 1010G 0", ty: "165S .3, 238L .3, 380O -1, 535L -1, 715S -.4, 895G .2, 1010G 0" },
   }),
   ve: goc.ve,
 };

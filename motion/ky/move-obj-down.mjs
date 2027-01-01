@@ -12,8 +12,8 @@ export const omDi = (dur, H, ten, vat) => ({ spec: spec(dur, { ...nhe(tenKeo(dur
 // ===== move-obj-down: tấm ván là búa đóng cọc =====
 export const H = hinhDi([0, 1]);
 export default {
-  y: "Đóng cọc: tấm ván được nhấc lên cao, mũi tên ngoi lên như cái cọc, rồi tấm ván nặng rơi sầm xuống đầu cọc, dộng mũi tên ngập xuống sâu, hai đầu ván oằn theo đà, rồi ván nẩy bật lên chao nghiêng, cọc nhổm về",
+  y: "Đóng cọc: tấm ván được nhấc lên cao, mũi tên ngoi lên như cái cọc, rồi tấm ván nặng rơi sầm xuống đầu cọc, dộng mũi tên ngập xuống sâu, hai đầu ván rung khẽ, rồi ván nẩy bật lên chao nghiêng, cọc nhổm về",
   ...omDi(900, H, {
     mui: "180S -1.7, 262L -1.7, 345O 1.6, 440L 1.6, 660G -.3, 810G 0", duoi: "180S -1.2, 262L -1.2, 345O 4.3, 440L 4.3, 680G -.3, 830G 0", cup: "262L 0, 345O -7, 440L -7, 620G 0",
-  }, { doc: "180S -1.7, 205L -1.7, 262F .4, 345O 5.9, 425L 5.9, 630G -.55, 800G 0", r: "425L 0, 540S -6, 680S 2.5, 800S 0", cong: "262L 0, 335O -1.6, 365L -1.6, 470S 0" }),
+  }, { doc: "180S -1.7, 205L -1.7, 262F .4, 345O 5.9, 425L 5.9, 630G -.55, 800G 0", r: "425L 0, 540S -6, 680S 2.5, 800S 0", cong: "262L 0, 325O -.8, 350L -.8, 440S 0" }),
 };

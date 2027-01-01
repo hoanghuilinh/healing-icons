@@ -19,15 +19,15 @@ export const boGoc = (P, dai, r = 99, kin = false) => {
 };
 // ===== merge-2: ngoặc là cái ná, cạnh đứng là dây thun =====
 const T = { chop: [21.6667, 12], canh: [[18, 8.3333], [18, 15.6667]], duoi: [11, 12] };
-/** day: giữa dây thun dời ngang (âm là bị kéo lùi), rut: gốc hai nhánh chạy vào. Dây căng thì hai gọng ná cúp vào nhau. */
-const na = ([day, rut]) => { const h = 6.3333 + (day < 0 ? 0.2 : 0.12) * day, x = 3.6667 + rut; return boGoc([[x, 12 - h], [11, 12 - h], [11 + day, 12], [11, 12 + h], [x, 12 + h]], [2.6667, day < 0 ? 1.1 : 3.2, 2.6667], 2.6667 + Math.max(0, day) * 2); };
+/** day: giữa dây thun dời ngang (âm là bị kéo lùi), rut: gốc hai nhánh chạy vào. Dây căng thì hai gọng ná chỉ cúp vào rất nhẹ, kẻo chữ V dính thành khối ở 24 px. */
+const na = ([day, rut]) => { const h = 6.3333 + (day < 0 ? 0.07 : 0.12) * day, x = 3.6667 + rut; return boGoc([[x, 12 - h], [11, 12 - h], [11 + day, 12], [11, 12 + h], [x, 12 + h]], [2.6667, day < 0 ? 1.1 : 3.2, 2.6667], 2.6667 + Math.max(0, day) * 2); };
 export const banNa = (dur, { day, rut }, ten) => {
   const a = doc("tx", day, dur), b = doc("tx", rut, dur), P = dangNe(dur, "n", (t) => [a(t), b(t)], [0.15, 0.35]), than = (c) => lopDang(P, na, "net", c);
   const ve = (c, d) => veTen(T, c).replace(/<path.*?\/>/g, (x) => (/data-part="canh/.test(x) === d ? x : "")), hai = than(2) + ve(2, false) + ve(1, true);
   return { spec: spec(dur, { ...P.bp, ...nhe(tenKeo(dur, T, ten)) }, { tron: true }), ve: noi({ outline: hai, "outline-duo": than(1) + ve(1, false) + ve(1, true), fill: hai, "fill-duo": mo(0.4, than(2), ve(2, false)) + ve(1, true) }, T) };
 };
 export default {
-  y: "Ngoặc là cái ná: đuôi mũi tên tì vào dây kéo lùi, dây căng thành chữ V, hai gọng cúp lại, rồi thả phụt, hai nhánh bị cuốn vào theo, mũi tên rời hẳn khỏi dây bay ra, dây rung qua rung lại, mũi tên trôi về đậu vào dây",
+  y: "Ngoặc là cái ná: đuôi mũi tên tì vào dây kéo lùi, dây căng thành chữ V, rồi thả phụt, hai nhánh bị cuốn vào theo, mũi tên rời hẳn khỏi dây bay ra, dây rung qua rung lại, mũi tên trôi về đậu vào dây",
   ...banNa(900, { day: "180S -4.6, 215L -4.6, 275F 1.2, 305O 2.4, 385S -1.5, 465S .9, 545S -.3, 620S 0", rut: "180S -1, 215L -1, 300F 2.6, 350O 3.4, 500L 3.4, 690G -.3, 810G 0" }, {
     mui: "180S -3.5, 215L -3.5, 290F .7, 330O 1.1, 520L 1.1, 720G -.35, 850G 0", duoi: "180S -4.6, 215L -4.6, 275F 1.2, 345O 4.7, 520L 4.7, 760G 0",
   }),

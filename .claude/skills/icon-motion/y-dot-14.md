@@ -46,7 +46,8 @@ Ba nguy cơ lớn nhất: hơn hai mươi icon "ký hiệu trong ô vuông" cùn
 ## Tiến độ
 | Nhóm | Trạng thái | Yếu |
 |---|---|---|
-| 1 | bốn icon xong hai bản, đã soát độc lập và sửa; square-arrow-up-left-2 đang đổi ý lần hai (bỏ ống nước, thử ná cao su). Hàm: `hop4`, `veHop`, `veTenKhung`, `leo` ở `square-arrow-up.mjs`; `kieng`, `nhay`, `bat` ở up-left, up-right, up-right-2 | up trong khung chỉ lên 2,2; up-left tự do vẫn hơi hình thoi ở 24 px |
+| 1 | bốn icon xong hai bản, đã soát độc lập và sửa; square-arrow-up-left-2 đổi ý (rắn hổ mang mổ), chờ soát lần hai cùng nhóm 4. Hàm: `hop4`, `veHop`, `veTenKhung`, `leo` ở `square-arrow-up.mjs`; `kieng`, `nhay`, `bat` ở up-left, up-right, up-right-2 | up trong khung chỉ lên 2,2; up-left tự do vẫn hơi hình thoi ở 24 px |
 | 2 | xong hai bản, đã soát độc lập và sửa. Đổi ý: caret-left lá bài lật nửa vòng bay vào vách, chevron-down sách rơi gáy. Hàm: `nhipHop`, `veHop`, `duongHop`, `hopCaret`, `roi` ở `square-caret-down.mjs` (hộp vách mềm); `hopChevron`, `gocTron` ở `square-chevron-down.mjs`; `lat` ở `square-caret-left.mjs` | caret-right hai nấc giật khó đọc ở 16 px; caret-up đỉnh hơi giống vòm cửa |
 | 3 | viết xong hai bản, CHỜ SOÁT ĐỘC LẬP. chevron-right đổi ý: băng chuyền. Hàm: `rung` ở `square-chevron-left.mjs`, `bangChuyen` ở `square-chevron-right.mjs`, `oHat`, `pitTong` ở `square-dotted-arrow-bottom-left.mjs`, `biA` ở `square-dotted-arrow-bottom-right.mjs` | |
 | 4 | đang viết, bản nháp có thể chưa kiểm | |
+| 5 | đang viết, bản nháp có thể chưa kiểm | |

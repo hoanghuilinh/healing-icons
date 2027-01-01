@@ -47,5 +47,5 @@ Gần hết đợt là mũi tên với một vật. Nguy cơ lớn nhất: 100 i
 ## Tiến độ
 | Nhóm | Trạng thái | Ghi chú, chỗ yếu |
 |---|---|---|
-| 1 | viết xong hai bản, đã xem ảnh, CHỜ SOÁT ĐỘC LẬP. Hàm ở `circle-open-arrow-down-left.mjs`: `hinhVong(góc, h)`, `vongTen`, `veVongTen` | Fill Duo của left, down-left nhẹ vì đĩa không có khe để khép |
+| 1 | xong hai bản, đã soát độc lập và sửa. Hàm ở `circle-open-arrow-down-left.mjs`: `hinhVong(góc, h)`, `vongTen`, `veVongTen` | Fill Duo của left, down-left nhẹ vì đĩa không có khe để khép |
 | 4, 6 | đang viết, bản nháp có thể chưa kiểm | |

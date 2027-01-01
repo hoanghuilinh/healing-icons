@@ -111,6 +111,9 @@
 - **Cùng nghiêng qua lại** (11/10, caret-up và caret-up-from-line): hai icon cùng họ mà cùng nghiêng cùng lúc thì ở 16 px như một; một bên phải đổi sang động tác dọc.
 - **Vòng lắc lấn át dấu bên trong** (11/15, circle-arrows-opposite-direction): vòng nghiêng quá khoảng 3 độ (tự do 7) thì ở 16 px chỉ thấy vòng lắc, mất động tác của mũi tên bên trong.
 - **Miệng vòng hở của các icon vòng** (11/15): circle-login, -logout miệng trái `he` 33,05; circle-coin-in, -out miệng 45 độ `he` 39,87.
+- **Vòng dạt thì dấu bên trong phải tính theo vòng** (11/16, circle-caret-left tự do): dấu tính theo khung mà vòng đã dạt 4,8 thì dấu nằm sai phía trong vòng, trái nghĩa.
+- **Leo bằng cách đạp hai bên** (11/16, circle-caret-up): cú ngang phải chậm hơn cú vọt, nếu không ở 16 px chỉ thấy lắc.
+- **Hai dấu góc trong vòng** (11/16, `gocTron`): expand `h` 225 và 45, expand-2 `h` 315 và 135, `L: 4`, `tien` tối đa 2.
 
 ## Ý đã dùng
 | Icon | Động tác |

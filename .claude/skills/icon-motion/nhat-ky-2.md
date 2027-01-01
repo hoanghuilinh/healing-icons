@@ -182,5 +182,6 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Vật bị ném đi: khe phải tăng ngay từ lúc rời tay, khe tụt xuống là tay đuổi kịp vật (`arrow-from-corner-up-left`).
 - Tên xuyên vạch quá khoảng 200 ms thì đọc thành icon khác (`arrow-left-from-line` với `arrow-through-line-*`).
 - Lớp `<g>` bọc nhiều bộ phận phải có `data-lop=""`, thiếu thì bộ máy bỏ qua mà lệnh kiểm vẫn báo đạt: phải nhìn ảnh (`arrow-move-to-bottom`).
-- Hình thay nhau theo nấc: đổi ở i - 0,4 khung, không làm tròn ms, trong 0,2 ms, thì không khung nào hiện hai nấc ở 60 đến 240 khung/giây (`arrow-persp-door-out`).
+- Hình thay nhau theo nấc: đổi 11,3 ms sau khung 60 Hz, trong 0,6 ms (bộ máy bỏ mốc cách nhau từ 0,5 ms trở xuống, ngắn hơn là bị kéo thành mờ cả khung); đo phải qua `samplePlan`, không đo trên số khai báo (`vachCong` ở `arrow-bold-right-from-line`).
 - Phanh sát vạch thì vạch phải đứng yên, vạch oằn là đọc thành bị húc (`arrow-left-to-line`).
+- `tenManh`: chỉ đưa `x`, `y` mà không có `mui` hoặc `duoi` thì thân bị vẽ dài hết cỡ `toi`; thêm mốc `duoi`.

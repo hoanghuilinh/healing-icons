@@ -217,3 +217,8 @@
 | `arrows-rotate-center` | tâm co rồi đập, xung đẩy hai cung văng nửa vòng |
 | `arrows-spin` | ba cung húc đuôi nhau nối tiếp, chạy trọn vòng |
 | `arrows-through-line-x` | thân bị giằng qua lại, hai nửa vạch ngả theo |
+| `caret-expand-x` | tựa lưng gồng đẩy, bập bênh hai bên rồi bật văng nhau ra |
+| `caret-expand-y` | cái trên đạp lưng cái dưới nhảy lên, cái dưới lún rồi trồi đón |
+| `caret-left` | ngả sau chới với trên góc đáy, đổ ập chúi sang trái |
+| `caret-left-from-line` | ngả lưng đập góc vào vạch, vạch võng hất bay |
+| `caret-left-to-line` | giật hai nấc, nấc sau đập vạch, vạch đẩy trả |

@@ -97,6 +97,8 @@
 - **Bung từ thế đứng yên** (11/3): `O` sau một quãng giữ nhảy 2 đến 2,7 đơn vị ngay khung đầu; dùng `S` (còn 1,3 đến 1,4) mà vẫn đọc là bung.
 - **Vật nhỏ qua lại giữa hai tên** (11/3, arrows-transaction): vật và hai tên cùng dạt một phía thì cả icon như lắc nhẹ. Cho vật đi chéo, xa hơn, hai tên đi ít hơn.
 - **Nét ngang dùng `d` mà xoay** (11/3): bị răng cưa; bẻ dọc đoạn giấu ở cuối nét, giữ tổng dài (`arrows-through-line-y.mjs`).
+- **Bung từng cái một** (11/8, caret-maximize): cái bung trước phải chờ ở ngoài tới khi cái cuối ra, rồi cùng về; không thì giữa lượt trông xộc xệch, không đọc ra "phóng to".
+- **Ép thì phòi đúng lúc chạm** (11/8, caret-minimize): hai bên chưa khép mà trên dưới đã phòi thì mất nhân quả.
 
 ## Ý đã dùng
 | Icon | Động tác |

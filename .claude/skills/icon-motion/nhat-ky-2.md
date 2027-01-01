@@ -196,3 +196,5 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Vật đối xứng quay quanh trục chỉ thấy phập phồng: thêm lắc nghiêng lệch pha một phần tư vòng thì hai lần khép khác nhau, đọc ra quay (`arrow-triangle-line-left`).
 - Mũi tên rẽ: đừng cho mũi đi qua khúc cong, cánh dài gấp ba bán kính cua nên dính đuôi thành cục; rút đuôi chỉ tới khi còn cái móc (`arrow-turn-down`).
 - Icon thu nhỏ: cú dội ra phải nhỏ hơn cú lao vào và giữ chạm từ 120 ms, không thì đọc ngược thành mở rộng (`arrow-triangle-line-minimize-diagonal`).
+- Cú đụng phải giữ sát 35 đến 50 ms (2 đến 3 khung ở 60 Hz), ngắn hơn là mắt không thấy đụng (`arrows-converge`).
+- Vật trước khoét vật sau: lúc lùi kiểm xem vật sau có bị cắt thành mẩu rời không (`arrows-bold-opposite-direction`).

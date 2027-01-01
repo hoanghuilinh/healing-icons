@@ -83,6 +83,8 @@ Trạng thái: giao (agent đang làm) > viết > soát > sửa > xong. Quy trì
 | 10/4 | arrow-door-out, arrow-door-out-2, arrow-door-out-3, arrow-dot-rotate-anticlockwise, arrow-dot-rotate-clockwise | XONG (soát hai lần; nhịp cuối của arrow-dot-rotate-anticlockwise tự do do điều phối sửa và tự kiểm). Yếu: arrow-door-out-3 ở 16 px cánh hơi nhoè lúc tên lùi sâu | `cuaO`, `veCuaO`, `canhO`, `gon` (bỏ mốc thừa) ở arrow-door-out.mjs; `chamQuay`, `veCham` ở arrow-dot-rotate-anticlockwise.mjs |
 | 10/6 | arrow-from-corner-bottom-left, arrow-from-corner-bottom-right, arrow-from-corner-up-left, arrow-from-corner-up-right, arrow-left-from-line | XONG (soát hai lần). Lệch luật: bốn icon góc khe tối đa 6,1 (khung), 6,3 (tự do) vì hình nghỉ đã hở 4,63 | `hinhGoc`, `tenRoiGoc`, `veRoiGoc`, `NEN` ở arrow-from-corner-bottom-left.mjs (góc hai cạnh khép mở không hở, dùng được cho arrow-to-corner-*); `TAY` ở arrow-from-corner-up-left.mjs |
 | 10/7 | arrow-left-to-line, arrow-move-to-bottom, arrow-move-to-top, arrow-persp-door-in, arrow-persp-door-out | đã soát; đang sửa (đổi nấc cửa, door-out tự do tên chạm cửa, move-to-bottom rối lúc luồn lên) | `cuaMem`, `veCuaMem`, `nacCua` (cửa mềm nét liền) ở arrow-persp-door-in.mjs; `veTang`, `sangMau2`, `cuaLat` ở arrow-move-to-bottom.mjs; `haiBen` ở arrow-move-to-top.mjs |
+| 10/8 | arrow-right-from-line, arrow-right-to-line, arrow-rotate-anticlockwise, arrow-rotate-clockwise, arrow-symbol-down | đang viết, đã lưu bản dở |  |
+| 10/9 | arrow-symbol-down-left, arrow-symbol-down-right, arrow-symbol-left, arrow-symbol-right, arrow-symbol-up | đang viết, đã lưu bản dở |  |
 
 Đợt 3 đã xong đủ 100 icon. Ý đợt 5 ở `y-dot-5.md`, đợt 7 ở `y-dot-7.md`.
 

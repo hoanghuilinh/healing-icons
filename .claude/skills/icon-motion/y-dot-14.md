@@ -51,4 +51,4 @@ Ba nguy cơ lớn nhất: hơn hai mươi icon "ký hiệu trong ô vuông" cùn
 | 3 | xong hai bản, đã soát độc lập và sửa. chevron-right đổi ý: băng chuyền. Hàm: `rung` ở `square-chevron-left.mjs`, `bangChuyen` ở `square-chevron-right.mjs`, `oHat`, `pitTong`, `mem` ở `square-dotted-arrow-bottom-left.mjs`, `biA` ở `square-dotted-arrow-bottom-right.mjs` | chevron-right khoảng 3 khung thấy mẩu dấu ở hai vách; chevron-left lúc ghì hơi giống mũi lệch ở 24 px |
 | 4 | đang viết, bản nháp có thể chưa kiểm | |
 | 5 | đang viết, bản nháp có thể chưa kiểm | |
-| 6 | đang viết, bản nháp có thể chưa kiểm | |
+| 6 | viết xong hai bản, CHỜ SOÁT ĐỘC LẬP. Hàm: `theTab` ở `tab-close.mjs`, `DANG` ở `tab-open.mjs`, `thutLe`, `veLe` ở `text-outdent-left.mjs`, `muaRoi` ở `three-arrows-down.mjs` | |

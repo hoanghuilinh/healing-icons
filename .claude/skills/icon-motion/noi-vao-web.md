@@ -4,8 +4,10 @@ Linh duyệt thử trước khi làm tiếp hàng trăm icon. Thử 20 icon x 4 
 
 ## Đã sửa (01/01/2027, mục 1, 2, 3, 4, 6 ở cuối file)
 - Chuyển động cũ không đổi: 14.012 SVG động và 14.012 Lottie giống từng byte. `motion-core.ts`, `motion-runtime.ts` không sửa nên gói npm không đổi.
-- Kết quả 31 icon mẫu (có 9 icon lớp gộp có `transform`, `follow-obj-down`, `follow-obj-right`) và 40 icon ngẫu nhiên x 4 style x 13 thời điểm: SVG động lệch tối đa 0,55%, Lottie trung vị 1,2%; chỉ `conversion` quá 10% (15,3%, răng cưa ở hai nét ngang, nhìn không khác). Bản tự do, 20 icon: SVG tối đa 0,96%.
+- Kết quả 31 icon mẫu (có 9 icon lớp gộp có `transform`, `follow-obj-down`, `follow-obj-right`) và 40 icon ngẫu nhiên x 4 style x 13 thời điểm: SVG động lệch tối đa 0,55%, Lottie trung vị 1,2%; ca quá 10% duy nhất là `conversion`, lỗi thật, đã sửa (gạch đầu dòng dưới). Bản tự do, 20 icon: SVG tối đa 0,96%.
 - `follow-obj-down`, `follow-obj-right`: ở 60, 120, 144 Hz không khung nào trống hay có hai hình chồng, cả SVG động và Lottie.
+- Sửa thêm sau khi so 200 icon đợt 10, 11 (`motion-lottie.ts`): (a) lớp bị khoét có thêm một khung trong suốt phủ kín, vì lottie-web tính vùng mặt nạ theo hộp bao không kể bề dày nét, nét ngang mất hẳn và nét sát mép bị xén (`arrow-through-circle-right`); (b) đường cong phải khớp cả ở giữa hai mẫu 60 khung/giây, trước đó vọt tới 1,5 đơn vị (`arrow-dot-rotate-anticlockwise`, `conversion`). 200 icon trong khung: Lottie trung vị khoảng 1%, tối đa 9,8%.
+- `so-xuat.ts` báo LỆCH vài phần trăm mà dáng vẫn đúng: nét ngang hoặc dọc nằm sát ranh nấc răng cưa, cả mép đổi một nấc (64/255) dù lệch dưới 0,01 đơn vị (`ascending-sorting`, `arrows-expand-diagonal-3`, `arrow-triangle-line-expand-diagonal-3`, `arrow-up-to-line`, `aspect-ratio-vertical`).
 - So lại: `node --experimental-strip-types scripts/motion-vat/so-xuat.ts <tên,tên> [--tu-do] [--ngau 40] [--anh <thư mục>]`, không cần build.
 - Khi nối: chọn bản bằng `artFor({ ky, td }, "inline" | "img" | "lottie")`, bản tự do nhúng thẳng thì gọi `animatedSvg` với `free: true`.
 - Còn lưu ý: hai bản chép y hệt của cùng một file trên một trang vẫn chung id mặt nạ (kiểu hover thì mặt nạ của bản thứ hai chạy theo bản đầu).

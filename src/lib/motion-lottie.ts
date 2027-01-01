@@ -335,7 +335,7 @@ type Kf = { t: number; s: number[]; o?: object; i?: object };
 // (tay nắm x cố định 1/3 và 2/3, nên bezier của Lottie trùng đúng đường đó), độ dốc hai đầu tìm bằng bình phương tối thiểu.
 // Đoạn được nhận khi mọi mẫu bên trong lệch dưới tol; tham lam kéo dài đoạn tới hết mức. Lò xo cần vài đoạn, ease thường một đoạn.
 type Seg = { m0: number[]; m1: number[] };
-function fitSeg(ts: number[], vs: number[][], i: number, j: number, tol: number): Seg | null {
+function fitSeg(ts: number[], vs: number[][], i: number, j: number, tolAt: (k: number) => number): Seg | null {
   const T = ts[j] - ts[i];
   const m0: number[] = [], m1: number[] = [];
   for (let d = 0; d < vs[i].length; d++) {
@@ -365,24 +365,35 @@ function fitSeg(ts: number[], vs: number[][], i: number, j: number, tol: number)
     for (let k = i + 1; k < j; k++) {
       const u = (ts[k] - ts[i]) / T, u2 = u * u, u3 = u2 * u;
       const v = a * (2 * u3 - 3 * u2 + 1) + b * (3 * u2 - 2 * u3) + M0 * (u3 - 2 * u2 + u) + M1 * (u3 - u2);
-      if (Math.abs(v - vs[k][d]) > tol) return null;
+      if (Math.abs(v - vs[k][d]) > tolAt(k)) return null;
     }
     m0.push(Math.abs(D) < 1e-9 ? 0 : M0 / D);
     m1.push(Math.abs(D) < 1e-9 ? 0 : M1 / D);
   }
   return { m0, m1 };
 }
-// Chuyển động mới (kind "ky") đổi hình trong khoảng 1 ms: đường cong kéo qua quãng đó vẫn trúng mọi mẫu nhưng vọt lung tung ở giữa, nên ngắt ở đó.
-let cutFast = false; // gán lại ở đầu mỗi lần lottieOf
+// Chuyển động mới (kind "ky"): đường cong có thể trúng mọi mẫu 60 khung/giây mà vọt ra ở giữa hai mẫu (màn 120 Hz thấy giật).
+// Nên chèn MID điểm thẳng hàng vào giữa hai mẫu, đúng cách web nối chúng, với sai số nới LOOSE lần; quãng đổi hình khoảng 1 ms (fast) thì luôn là
+// đoạn riêng, không đường cong nào kéo qua. Chuyển động cũ giữ nguyên.
+const MID = 3, LOOSE = 3;
+let dense = false; // gán lại ở đầu mỗi lần lottieOf
 function animated(times: number[], vals: number[][], tol: number) {
-  const fast = (n: number) => cutFast && times[n] - times[n - 1] < 0.12 && vals[n].some((v, d) => Math.abs(v - vals[n - 1][d]) > tol);
   if (vals.every((v) => v.every((x, j) => Math.abs(x - vals[0][j]) < 1e-6))) return st(vals[0].length === 1 ? vals[0][0] : vals[0]);
+  const mid = (k: number) => dense && k % (MID + 1) > 0;
+  if (dense) {
+    const ts = times, vs = vals, at = (k: number) => [Math.floor(k / (MID + 1)), (k % (MID + 1)) / (MID + 1)];
+    const idx = Array.from({ length: (ts.length - 1) * (MID + 1) + 1 }, (_, k) => at(k));
+    times = idx.map(([n, u]) => (u ? ts[n] + (ts[n + 1] - ts[n]) * u : ts[n]));
+    vals = idx.map(([n, u]) => (u ? vs[n].map((v, d) => v + (vs[n + 1][d] - v) * u) : vs[n]));
+  }
+  const tolAt = (k: number) => (mid(k) ? tol * LOOSE : tol);
+  const fast = (n: number) => dense && (times[n] - times[n - 1]) * (MID + 1) < 0.12 && vals[n].some((v, d) => Math.abs(v - vals[n - 1][d]) * (MID + 1) > tol);
   const k: Kf[] = [];
   let i = 0;
   while (i < times.length - 1) {
-    let j = i + 1, seg: Seg = fitSeg(times, vals, i, j, tol)!;
-    for (let n = j + 1; n < times.length && !fast(n) && !fast(j); n++) {
-      const f = fitSeg(times, vals, i, n, tol);
+    let j = i + 1, seg: Seg = fitSeg(times, vals, i, j, tolAt)!;
+    for (let n = j + 1; n < times.length && fast(n) === fast(j); n++) {
+      const f = fitSeg(times, vals, i, n, tolAt);
       if (!f) break;
       j = n;
       seg = f;
@@ -426,7 +437,7 @@ function ks(o: Num2 | null, samples: Sample[], key: "root" | "up" | "part", lag:
  */
 export function lottieOf(body: string, spec: KeyframeSpec, opts: { name: string; color: string; loop?: boolean }) {
   if (opts.loop) spec = loopSpec(spec);
-  cutFast = spec.kind === "ky";
+  dense = spec.kind === "ky";
   const kids = parseSvgBody(body);
   grads = new Map(kids.flatMap((n) => (n.tag === "defs" ? n.children : [])).filter((n) => n.tag === "linearGradient").map((n) => [attr(n, "id") ?? "", n]));
   const color = opts.color;
@@ -442,12 +453,15 @@ export function lottieOf(body: string, spec: KeyframeSpec, opts: { name: string;
   const PAD = all(kids).some((n) => isLayer(n) && attr(n, "transform")) ? FRAME * SCALE : 0, W = FRAME * SCALE + 2 * PAD;
   const assets: object[] = [];
   const scaleAt = (p: number) => ({ ...base, ty: 3, ind: 1, nm: "scale", ks: { a: st([0, 0, 0]), p: st([p, p, 0]), s: st([SCALE * 100, SCALE * 100, 100]), r: st(0), o: st(100) } });
-  const comp = (nodes: XNode[], from: Paint) => {
+  const comp = (nodes: XNode[], from: Paint, masked: boolean) => {
     const id = `c${assets.length + 1}`, asset = { id, layers: [] as object[] };
     assets.push(asset);
-    asset.layers = layersOf(nodes, from, PAD);
+    asset.layers = [...layersOf(nodes, from, PAD), ...(masked ? [frame] : [])];
     return id;
   };
+  // Khung trong suốt phủ kín precomp bị khoét: lottie-web tính vùng mặt nạ theo hộp bao của nội dung mà không tính bề dày nét,
+  // thiếu nó thì nét ngang, nét dọc (hộp dẹt) mất hẳn và nét sát mép hộp bị xén.
+  const frame = { ...base, ty: 4, nm: "frame", ks: { a: st([0, 0, 0]), p: st([0, 0, 0]), s: st([100, 100, 100]), r: st(0), o: st(100) }, shapes: [{ ty: "gr", nm: "frame", it: [shape(rectBez(0, 0, W, W, 0, 0)), { ty: "fl", c: st([0, 0, 0, 1]), o: st(0), r: 1 }, { ty: "tr", p: st([0, 0]), a: st([0, 0]), s: st([100, 100]), r: st(0), o: st(100), sk: st(0), sa: st(0) }] }], bm: 0 };
   /** Các layer của một khung hình (cả icon hoặc một precomp), pad: lề của khung đó. */
   const layersOf = (nodes: XNode[], from: Paint, pad: number): object[] => {
     const layers: object[] = [];
@@ -462,7 +476,7 @@ export function lottieOf(body: string, spec: KeyframeSpec, opts: { name: string;
         if (!mask && pt.op === 1 && !attr(n, "transform")) return n.children.forEach((c) => place(c, k, inner));
         const tr = trOf(n), [x, y] = tr.p.k as Num2;
         const at = { a: st([PAD, PAD, 0]), p: st([r3(pad + x * SCALE), r3(pad + y * SCALE), 0]), s: st([...(tr.s.k as Num2), 100]), r: tr.r };
-        const layer = (nodes: XNode[], from: Paint, nm: string, o: number, more: object) => layers.push({ ...base, ty: 0, ind: next++, refId: comp(nodes, from), w: W, h: W, nm, ks: { ...at, o: st(o) }, ...more, bm: 0 });
+        const layer = (nodes: XNode[], from: Paint, nm: string, o: number, more: object) => layers.push({ ...base, ty: 0, ind: next++, refId: comp(nodes, from, "tt" in more), w: W, h: W, nm, ks: { ...at, o: st(o) }, ...more, bm: 0 });
         layer(n.children, inner, "group", r3(pt.op * 100), mask ? { tt: 3 } : {});
         if (mask) layer(mask.children, { ...inh, fill: "#000000", stroke: null }, "mask", 100, { td: 1 });
         return;

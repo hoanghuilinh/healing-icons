@@ -12,7 +12,7 @@ export default {
   y: "Vạch trũng xuống níu lấy đuôi mũi tên, sức nặng kéo cả hai dài ra căng như giọt nước sắp rơi, rồi đứt phựt: vạch bật ngược lên rung rung, mũi tên rơi xuống, nhún rồi về chỗ",
   spec: spec(DUR, {
     ...tenManh(DUR, HINH, {
-      mui: "140S -1.7, 370G 1, 455F 2.4, 540L 2.4, 720S -.4, 850S 0", duoi: "140S -3, 370G -1.6, 385S -1.4, 460O 2, 540S 2.5, 700S -.5, 850S 0",
+      mui: "140S -1.7, 370G 1, 455F 2.4, 540L 2.4, 720S -.4, 850S 0", duoi: "140S -3, 370G -1.6, 385S -1.4, 460O .85, 540S 2.1, 700S -.5, 850S 0",
       cup: "140S 0, 370G 11, 390L 11, 465O -8, 560S -5, 720S 2, 850S 0",
     }),
     ...vachVong(DUR, HINH.vach, { num: "45L 0, 140S 1, 370G 2.4, 380L 2.4, 455S -1, 530S .8, 605S -.5, 675S .2, 745S 0" }),

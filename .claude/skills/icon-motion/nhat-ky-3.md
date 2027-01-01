@@ -122,6 +122,9 @@
 - **Phồng chữ ghép từ đốt** (11/18, circle-dollar-in): phồng từ 1,25 lộ răng cưa ở cung và nhọn ở đầu nét; thêm đốt riêng cho icon đó và chấm tròn ở đầu nét.
 - **Dấu phồng cạnh chỗ khuyết ở Fill** (11/18): đo dải đặc còn lại ở mọi mốc, từ 0,3 đơn vị; Outline không lộ lỗi này.
 - **Nền Outline Duo khi cung rút ngắn** (11/18, circle-conversion): nền lòi góc vuông ở đầu cung; đừng rút cung, chỉ trượt.
+- **Ký hiệu quay mặt** (11/19, circle-dollar-out): bề ngang dưới khoảng 0,45 thì dấu $ gãy thành hai mẩu; dừng ở 0,45.
+- **`motion:ky` không bắt được bộ phận mất hẳn** (11/19): lồng `<g data-part>` trong nhau thì bên trong không hiện mà vẫn in "đạt"; `giat`, `nhoe` mới báo. Luôn chạy cả hai và nhìn Fill Duo.
+- **Đường cong nối nhau** (11/19, circle-half-arrow-down, -right tự do): `O` nối ngay sau `F` làm giật một khung ở chỗ nối; chậm đoạn sau lại.
 
 ## Ý đã dùng
 | Icon | Động tác |

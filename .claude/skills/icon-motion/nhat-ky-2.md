@@ -190,3 +190,5 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Vòng có đĩa nhạt (Outline Duo): cung co dưới khoảng 200 độ là đĩa lộ ra như vật rời (`arrow-rotate-anticlockwise`).
 - Lớp che phải phủ hết hình to nhất của từng style: đĩa Fill Duo to hơn vòng nét nên che theo vòng là lòi vụn (`arrow-through-circle-right`).
 - Vạch bị mũi tên kéo mà gập thành chữ V song song đầu mũi là đọc ra hai mũi tên chồng nhau: cho võng tròn, biên độ thấp (`arrow-through-line-up`).
+- Đường xu hướng không được duỗi thẳng hẳn và mũi lên không được nằm thấp hơn khớp trước quá lâu: mất nghĩa trend (`arrow-trend-up`).
+- Chùm bốn mũi tên xoay qua tư thế chữ thập khi đang thu là đọc thành icon di chuyển: bung ngay trong lúc xoay (`arrow-triangle-line-expand`).

@@ -23,7 +23,7 @@ export const doiXu = (dur, moc) => {
     const a = quay(t) * RAD, k = cova(t), [dx, dy] = doi1(t), { ry, y } = dang(t), h = Math.abs(y);
     const N = DUONG.flatMap(([p, q]) => { const x = (p + dx - 12) * k, z = (q + dy - 12) * k, X = x * Math.cos(a) - z * Math.sin(a), Y = x * Math.sin(a) + z * Math.cos(a); return [[X, Y], [-X, -Y]]; });
     const V = Array.from({ length: 13 }, (_, i) => { const g = (i * 15) * RAD; return [6 * Math.cos(g), -h - (ry + 1) * Math.sin(g)]; });
-    let b = 0; while (b < moc.cao && !N.some(([X, Y]) => V.some(([u, v]) => Math.hypot(u - X, v - b - 0.1 - Y) < 1.7))) b += 0.1; return b;
+    let b = 0; while (b < moc.cao && !N.some(([X, Y]) => V.some(([u, v]) => Math.hypot(u - X, v - b - 0.1 - Y) < 1.85))) b += 0.1; return b;
   };
   const tho = Array.from({ length: Math.ceil(dur / 10) + 1 }, (_, i) => (tung(i * 10) > 0 ? tran(i * 10) : moc.cao)), cua = (m, g) => m.map((_, i) => g(m.slice(Math.max(0, i - 2), i + 3)));
   const em = cua(cua(tho, (x) => Math.min(...x)), (x) => x.reduce((p, q) => p + q) / x.length), cao = (t) => { const i = Math.min(em.length - 2, Math.floor(t / 10)); return em[i] + (em[i + 1] - em[i]) * (t / 10 - i); };
@@ -61,7 +61,7 @@ export default {
   spec: spec(DUR, doiXu(DUR, {
     quay: "180S 16, 205L 16, 560S -188, 740G -178.8, 860G -180", thu: "180S .9, 590L .9, 840G .1, 919L .1, 920L 0", cova: "0L 1, 180S .945, 590L .945, 840G 1",
     lat: "180S -9, 235L -9, 570S 372, 730G 357.5, 850G 360", cao: 2.5,
-    bay: "180S .9, 230L .9, 330O 0, 480L 0, 575F .8, 710G -.2, 830G 0", tung: "235L 0, 375O 1, 400L 1, 555F 0",
+    bay: "180S .65, 230L .65, 330O 0, 480L 0, 575F .4, 710G -.15, 830G 0", tung: "235L 0, 375O 1, 400L 1, 555F 0",
   }), { tron: true }),
   ve: {
     outline: ten + nghi(2) + xuNet(2),

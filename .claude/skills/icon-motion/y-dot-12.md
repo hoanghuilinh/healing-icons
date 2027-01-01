@@ -48,4 +48,5 @@ Gần hết đợt là mũi tên với một vật. Nguy cơ lớn nhất: 100 i
 | Nhóm | Trạng thái | Ghi chú, chỗ yếu |
 |---|---|---|
 | 1 | xong hai bản, đã soát độc lập và sửa. Hàm ở `circle-open-arrow-down-left.mjs`: `hinhVong(góc, h)`, `vongTen`, `veVongTen` | Fill Duo của left, down-left nhẹ vì đĩa không có khe để khép |
-| 4, 6 | đang viết, bản nháp có thể chưa kiểm | |
+| 4 | viết xong hai bản, CHỜ SOÁT ĐỘC LẬP. Hàm cho dollar-value-up: `hinhGia`, `giaTien`, `veGia` ở `dollar-value-down.mjs` | sorting-2 ngạnh rụt lúc qua góc; transaction, currency trong khung đồng tiền dời ít |
+| 2, 6 | đang viết, bản nháp có thể chưa kiểm | |

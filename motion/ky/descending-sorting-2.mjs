@@ -35,7 +35,7 @@ const DUR = 980;
 export default {
   y: "Mũi tên rụt cánh rút ngược theo ray, chui qua góc lên cột, rồi lao xuống theo cột: bung cánh, vai huých dồn từng dòng sang phải như đẩy từng ngăn kéo, rụt cánh cua qua góc, đâm thẳng vào dòng cuối, rồi các dòng lần lượt trượt về",
   spec: spec(DUR, rayDong(DUR, {
-    mui: "250S -16.6, 285L -16.6, 520S 1.2, 560L 1.2, 720G -.4, 870G 0", cup: "170S -13, 290L -13, 420L -10, 520O 6, 600G 0", duoi: "0L 0, 980L 0",
+    mui: "250S -16.6, 285L -16.6, 520S 1.2, 560L 1.2, 720G -.4, 870G 0", cup: "170S -13, 300L -13, 540S 4, 640G 0", duoi: "0L 0, 980L 0",
     tx: "60L 0, 220S .9, 440L .9, 570G 0",
     t1: "60L 0, 200S .3, 285L .3, 385O 4.6, 430L 4.6, 640G -.3, 760G 0", p1: "285L 0, 400O .6, 430L .6, 640G 0", t2: "360L 0, 440O 4.6, 500L 4.6, 715G -.3, 840G 0", p2: "360L 0, 450O .6, 500L .6, 715G 0",
     t3: "470L 0, 530O 2, 575L 2, 760G -.2, 890G 0", p3: "475L 0, 535O .8, 575L .8, 760G 0",

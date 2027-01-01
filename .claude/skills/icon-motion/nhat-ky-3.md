@@ -258,3 +258,8 @@
 | `caret-reduce-y` | đồng hồ cát nghiêng trên góc đáy, đổ về, khối trên đè bẹp khối dưới |
 | `caret-right` | nút phát bị ấn nhỏ đều rồi bật chạy tới |
 | `caret-right-from-line` | vạch là ngón tay búng lưng tam giác, nhẹ rồi mạnh |
+| `chevron-square-all-directions` | tâm là bánh cam xoay, góc gạt bốn dấu văng ra |
+| `chevron-up` | mèo khom rạp, chân trượt ra, cong lưng nhổm lên |
+| `chevron-up-right-down-left` | khép thành hình thoi, nụ phồng tròn, nở như hoa |
+| `circle-arrow-down` | tên rơi, vòng lún bẹp như nệm rồi hất nhẹ |
+| `circle-arrow-in` | miệng há, tên luồn vào, ngậm kín, nuốt, hé lại |

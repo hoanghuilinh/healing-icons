@@ -1,11 +1,12 @@
 import { spec } from "./_td.mjs";
-import goc, { nemGach } from "../ky/task.mjs";
-const DUR = 980;
+import goc, { doDoc } from "../ky/task.mjs";
+const DUR = 1060;
 export default {
-  y: "Mây lún xuống hút dấu nhắc vào bụng, gạch dưới luồn sang nằm đợi bên dưới, rồi mây nhả cho dấu nhắc rơi phập xuống như cái nêm, gạch dưới bị bật văng hẳn ra ngoài, mây nhẹ bớt nảy vọt lên cao rồi bồng bềnh hạ về",
-  spec: spec(DUR, nemGach(DUR, {
-    nhac: ["1L 0", "200S -2.6, 250L -2.6, 385F .5, 470O 0"], luon: [25, 210, 5], cham: 350, bat: [485, 5.4, 710, -0.5, 890],
-    may: { o: "12 19", sy: "200S .9, 250L .9, 320F 1, 510O 1.05, 720G .97, 890G 1", sx: "200S 1.05, 250L 1.05, 320F 1, 510O .98, 720G 1.015, 890G 1", ty: "200S .5, 250L .5, 355F -.2, 530O -3.9, 740G .25, 900G 0" },
+  y: "Mây chổng ngược đuôi đổ dốc, dấu nhắc trượt chéo xuống ủi gạch dưới văng hẳn ra ngoài, gạch dội về húc dấu nhắc nảy ngược lên dốc, mây ngửa ra đỡ rồi đung đưa nhỏ dần",
+  spec: spec(DUR, doDoc(DUR, {
+    may: { o: "19 19", r: "180S -5, 210L -5, 420G 20, 465L 20, 690S -5.5, 870S 1.5, 1030G 0", tx: "180S .2, 420G -.3, 465L -.3, 690S .2, 870G 0", ty: "180S 0, 420G -.6, 465L -.6, 690S 0" },
+    nhac: { tx: "180S .35, 210L .35, 420G 4.6, 560L 4.6, 740O .7, 900G 0", ty: "180S -2.6, 210L -2.6, 405G 0, 560L 0, 680O -2.4, 820F .25, 920G 0", r: "180S -8, 210L -8, 420G 14, 560L 14, 700O -6, 880G 0" },
+    gach: "340L 0, 470O 7, 490L 7, 560F 4.3, 680O 3.2, 890S 0",
   }), { tron: true }),
   ve: goc.ve,
 };

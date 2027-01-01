@@ -1,7 +1,7 @@
 import { doc } from "../ky-td/_td.mjs";
 import { spec } from "./_dung.mjs";
 import { nhipGoc, veGoc } from "./chevron-down.mjs";
-export const TREN = { d: [5, 5], h: 225, L: 6, n: 5 }, DUOI = { ...TREN, d: [19, 19], h: 45 };
+export const TREN = { d: [5, 5], h: 225, L: 6, n: 3 }, DUOI = { ...TREN, d: [19, 19], h: 45 };
 const RAD = Math.PI / 180;
 /** Cặp góc quay quanh tâm khung như nắp chai. r: góc quay (thuận chiều kim đồng hồ), tien: ra xa tâm theo hướng chỉ đang xoay, m: mở cánh, c: ngọn rê (dương là rê ngược chiều quay thuận). Đều là dãy mốc. */
 export const vanNap = (ten, hinh, { r, tien, m, c }, dur) => {
@@ -11,11 +11,11 @@ export const vanNap = (ten, hinh, { r, tien, m, c }, dur) => {
     ma: (t) => M(t) + R(t), mb: (t) => M(t) - R(t), ca: (t) => -C(t), cb: C,
   }, dur);
 };
-const DUR = 840, N = {
-  r: "220S 24, 275L 24, 395O -7, 560S 2, 740G 0",
-  tien: "220S -3, 275L -3, 390O 3.6, 450L 3.6, 640G -.4, 790G 0",
-  m: "220S 5, 275L 5, 375S -13, 530S 6, 730G 0",
-  c: "110S 15, 220S -3, 275L -3, 335S -22, 440S 9, 560S -4, 710G 0",
+const DUR = 850, N = {
+  r: "215S 24, 240L 24, 440S -6, 600S 2, 760G 0",
+  tien: "215S -3, 240L -3, 440S 3.6, 475L 3.6, 660G -.4, 810G 0",
+  m: "215S 4, 240L 4, 400S 0",
+  c: "110S 13, 215S -3, 240L -3, 335S -13, 450S 7, 590S -3, 730G 0",
 };
 export default {
   y: "Như nắp chai vặn lò xo: hai góc ấn vào giữa, cùng xoay quanh tâm cho căng, khựng một nhịp rồi nắp bật xoay ngược lại và bung, hai góc văng ra hai đầu, ngọn cánh rê theo",

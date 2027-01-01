@@ -7,7 +7,7 @@ export const rutThuoc = (ten, hinh, tre, { keo, dai, rut, giat, t }, dur) => {
   const [t1, t2, t3, t4] = t.map((v) => v + tre), canh = (s) => `${t1}S ${dai}, ${t2 + s}L ${dai}, ${t3 + s}S ${-rut}, ${t3 + 50 + s}L ${-rut}, ${t4 - 120 + s * 0.6}S .6, ${t4 + 40}G 0`, vay = (s) => `${t3 - 30 + s}L 0, ${t3 + 45 + s}S 11, ${t3 + 170 + s}S -5, ${t4 - 30 + s}G 0`;
   return nhipGoc(ten, hinh, { tien: `${t1}S ${-keo}, ${t2 + 25}L ${-keo}, ${t3 + 25}S ${giat}, ${t3 + 75}L ${giat}, ${t4 - 100}S -.35, ${t4 + 30}G 0`, la: canh(0), lb: canh(65), ma: vay(0), mb: vay(65) }, dur);
 };
-const DUR = 840, N = { keo: 2, dai: 1.75, rut: 2.4, giat: 0.2, t: [180, 200, 335, 740] };
+const DUR = 840, N = { keo: 2, dai: 1.75, rut: 1.4, giat: 0.2, t: [180, 200, 335, 740] };
 export default {
   y: "Như thước dây: hai góc bị kéo căng ra hai đầu cho cạnh dài hết cỡ, thả tay thì từng cạnh rút tọt vào đỉnh, ngọn vẩy một cái, góc giật khít vào giữa, rồi cạnh ló ra lại",
   spec: spec(DUR, { ...rutThuoc("t", TREN, 0, N, DUR), ...rutThuoc("d", DUOI, 30, N, DUR) }, { tron: true }),

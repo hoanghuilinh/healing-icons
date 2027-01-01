@@ -11,16 +11,16 @@ const nuaTren = (d, c) => khoet(den("tren", "M65.13 -40L-40 65.13H65.13Z"), mang
 // Outline Duo: hình gốc không tô nhạt nửa mũi. Dải khoét rộng đi cùng vạch: vạch rút thì nửa mũi sáng dần, lưỡi chém tới đâu thì tắt tới đó.
 const TAT = dai("khe", -4, 14);
 const vien = net("tren", NGON) + net("duoi", MUI) + NOI.map(([p, d]) => net(p, d, 1, AN)).join("");
-/** Bộ phận của bolt-slash, bản trong khung và bản tự do dùng chung. ngam: tham số của chemNgam; giat: track chung cho cả hai nửa tia sét; som: nét nối rút sớm thêm mấy ms trước lưỡi chém. */
-export const chemSet = (dur, ngam, giat, som = 0) => {
+/** Bộ phận của bolt-slash, bản trong khung và bản tự do dùng chung. ngam: tham số của chemNgam; giat: track chung cho cả hai nửa tia sét; som: nét nối rút sớm thêm mấy ms trước lưỡi chém; cho: vai phải chờ thêm mấy ms cho vạch ra hẳn rồi mới nối. */
+export const chemSet = (dur, ngam, giat, som = 0, cho = 0) => {
   const { V, bp: { tren, duoi, hat, vach, khe } } = chemNgam(dur, ngam);
-  const noi = (tu, toi) => { const u = V.len(tu), v = V.xuong(toi) - 6 - som; return { o: "12 12", up: "duoi", d: `0L 1, ${u}L 1, ${u + 80}O 0, ${v}L 0, ${v + 26}L 1`, op: `0L 0, ${u}L 0, ${u + 1}L 1, ${v + 26}L 1, ${v + 27}L 0` }; };
-  return { tren: { ...tren, ...giat }, duoi: { ...duoi, ...giat }, hat, vach, khe, n1: noi(12.6, 13.2), n2: noi(7.6, 8.4) };
+  const noi = (tu, toi, tre = 0) => { const u = V.len(tu) + tre, v = V.xuong(toi) - 6 - som; return { o: "12 12", up: "duoi", d: `0L 1, ${u}L 1, ${u + 80 - tre}O 0, ${v}L 0, ${v + 26}L 1`, op: `0L 0, ${u}L 0, ${u + 1}L 1, ${v + 26}L 1, ${v + 27}L 0` }; };
+  return { tren: { ...tren, ...giat }, duoi: { ...duoi, ...giat }, hat, vach, khe, n1: noi(12.6, 13.2, cho), n2: noi(7.6, 8.4) };
 };
 const DUR = 900;
 export default {
   y: "Vạch rút về góc thì điện nối lại, tia sét liền thân co rúm lên trên rồi giáng xuống hai nhát, nhát sau vừa đánh thì vạch chém phập ngang thân, nửa mũi đứt lìa văng ra rồi khớp về",
-  spec: spec(DUR, chemSet(DUR, { a: 375, b: 465, khoa: [375, 455], co: 0.97, ra: 0.85, xoay: 9 }, { sy: "60L 1, 160O .8, 190L .8, 262F 1.03, 325O .86, 342L .86, 405F 1.03, 450O 1", sx: "60L 1, 160O 1.1, 190L 1.1, 262F .93, 325O 1.07, 342L 1.07, 405F .96, 450O 1", r2: "60L 0, 160O -9, 190L -9, 262F 7, 325O 6, 342L 6, 405F -3, 450O 0", ty2: "60L 0, 160O -1.7, 190L -1.7, 262F 0, 325O -1.6, 342L -1.6, 405F 0" }, 8), { tron: true }),
+  spec: spec(DUR, chemSet(DUR, { a: 375, b: 465, khoa: [375, 455], co: 0.97, ra: 0.85, xoay: 9 }, { sy: "60L 1, 160O .8, 190L .8, 262F 1.03, 325O .86, 342L .86, 405F 1.03, 450O 1", sx: "60L 1, 160O 1.1, 190L 1.1, 262F .93, 325O 1.07, 342L 1.07, 405F .96, 450O 1", r2: "60L 0, 160O -9, 190L -9, 262F 7, 325O 6, 342L 6, 405F -3, 450O 0", ty2: "60L 0, 160O -1.7, 190L -1.7, 262F 0, 325O -1.6, 342L -1.6, 405F 0" }, 8, 14), { tron: true }),
   ve: {
     outline: vien + net("vach", VACH, 2),
     "outline-duo": mo(0.3, nuaTren(LONG, 2), nuaDuoi(LONG, 2, TAT)) + vien + net("vach", VACH),

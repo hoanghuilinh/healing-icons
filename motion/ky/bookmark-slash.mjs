@@ -11,22 +11,22 @@ const N1K = 5.6563 / 11.6563;
 // Bản Fill gốc vẽ đỉnh chữ V thấp hơn 0,33.
 const KHOIF = KHOI.replace("L12 18.2017", "L12 18.536");
 const DAI2 = dodai(NOI[1][1]), N2 = [[0, 3], [2.6667 / DAI2, 3.8], [6.8 / DAI2, 6.6], [11.08 / DAI2, 9.4], [1, 9.6]];
-/** Dải vải bị chém, bản trong khung và bản tự do dùng chung. dua: dãy mốc cả dải đưa theo vạch lúc rút (skew, dương là sang phải); vang: { r, x, y } nửa dưới văng quanh mép trên; giu, ve: giữ bao lâu, khép về bao lâu. */
-export const chemDai = (dur, { a, b, dua, vang: { r, x, y }, giat, dai = 125, giu = 30, ve = 180, xa = {} }) => {
+/** Dải vải bị chém, bản trong khung và bản tự do dùng chung. dua: dãy mốc cả dải đưa theo vạch lúc rút (skew, dương là sang phải); vang: { r, x, y } nửa dưới văng quanh mép trên; giu, ve: giữ bao lâu, khép về bao lâu; cho: hai đoạn nối n1, n2 mọc trễ thêm mấy ms, chờ vạch ra hẳn. */
+export const chemDai = (dur, { a, b, dua, vang: { r, x, y }, giat, dai = 125, giu = 30, ve = 180, xa = {}, cho = [0, 0] }) => {
   const { V, bp } = chemNgam(dur, { a, b, khoa: [a, b - 10], co: 1, ra: 0, xoay: 0, giat }), C = b - 3;
   const van = (k, qua) => `${C}L 0, ${C + dai}O ${k}, ${C + dai + giu}L ${k}, ${C + dai + giu + ve}G ${qua}, ${C + dai + giu + ve + 105}G 0`;
   const G = van(-giat, 0.04);
   // moc: [đoạn đã vẽ (0 đến 1), hoành độ mũi vạch lúc đi ngang chỗ đó].
   const LEN = (x) => V.len(x * 0.75), XUONG = (x) => V.xuong(x * 0.75); // chemXich tính hoành độ theo khung 18
-  const noi = (up, moc, k = 1) => {
-    const D = [...moc.map(([v, x]) => [LEN(x), k < 1 ? (1 - v * k) / 1.01 : 1 - v]), ...[...moc].reverse().map(([v, x]) => [XUONG(x) - 3, k < 1 ? (1 - v * k) / 1.01 : 1 - v])], cuoi = D.at(-1)[0];
+  const noi = (up, moc, tre, k = 1) => {
+    const D = [...moc.map(([v, x]) => [LEN(x) + tre, k < 1 ? (1 - v * k) / 1.01 : 1 - v]), ...[...moc].reverse().map(([v, x]) => [XUONG(x) - 3, k < 1 ? (1 - v * k) / 1.01 : 1 - v])], cuoi = D.at(-1)[0];
     return { o: TREO, up, d: "0L 1, " + D.map(([t, d]) => `${t}L ${d.toFixed(4)}`).join(", "), op: `0L 0, ${D[0][0]}L 0, ${D[0][0] + 1}L 1, ${cuoi}L 1, ${cuoi + 1}L 0` };
   };
   return {
     tren: { o: TREO, k: dua, tx: G, ty: G }, duoi: { o: TREO, k: dua, r: van(r, -r * 0.14), tx: van(x, 0), ty: van(y, 0) },
-    hat: { o: "12 12", tx: G, ty: G }, vach: { ...bp.vach, ...xa }, khe: { ...bp.khe, ...xa }, n1: noi("duoi", [[0, 16.2], [0.5, 17.6], [1, 19]], N1K), n2: noi("tren", N2),
+    hat: { o: "12 12", tx: G, ty: G }, vach: { ...bp.vach, ...xa }, khe: { ...bp.khe, ...xa }, n1: noi("duoi", [[0, 16.2], [0.5, 17.6], [1, 19]], cho[0], N1K), n2: noi("tren", N2, cho[1]),
     // Mẩu lớp mờ dưới chữ V bên trái: hình gốc Outline Duo không tô.
-    gai: { o: TREO, up: "duoi", op: `0L 1, ${LEN(4.2)}L 1, ${LEN(9.4)}L 0, ${XUONG(9.4)}L 0, ${XUONG(9.4) + 8}L 1` },
+    gai: { o: TREO, up: "duoi", op: `0L 1, ${LEN(4.2) + cho[1]}L 1, ${LEN(9.4) + cho[1]}L 0, ${XUONG(9.4)}L 0, ${XUONG(9.4) + 8}L 1` },
   };
 };
 const GAI = den("gai", "M12 17L11.3 16.3L2 25.6H12Z");

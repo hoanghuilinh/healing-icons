@@ -8,12 +8,13 @@ import { nhe } from "./download-2.mjs";
 // Dời, xoay vẫn là mốc liên tục ở bộ phận mẹ (`up`). f(t) trả mảng số của dáng, buoc là nấc làm tròn từng số: dáng trùng nhau dùng chung một hình, nấc 0,1 mắt không thấy.
 // DÙNG  const P = phim(DUR, "h", f, [0.1, 0.1], "me"); spec(DUR, { ...P.bp, me: {...} }); ve: vePhim(P, (so, them, part) => net(part, duong(so), 1, them))
 // Lúc đổi dáng có 2 ms cả hai dáng cùng hiện (track ở _dung.mjs): mốc đổi chọn sao cho màn 60, 120, 144 Hz không có khung nào rơi vào đó, kẻo thấy hai dáng chồng nhau.
-const HZ = [60, 120, 144], ho = (b) => HZ.every((z) => { const g = 1000 / z; return Math.ceil((b - 0.6) / g) * g > b + 2.6; });
-const mocDoi = (giua) => { for (let i = 0; i < 9; i++) for (const b of [Math.round(giua) - 1 - i, Math.round(giua) - 1 + i]) if (ho(b)) return b; throw Error(`không có mốc đổi dáng quanh ${giua} ms`); };
-export const phim = (dur, ten, f, buoc, up) => {
+const HZ = [60, 120, 144], ho = (b, hz) => hz.every((z) => { const g = 1000 / z; return Math.ceil((b - 0.6) / g) * g > b + 2.6; });
+// hz: các màn cần né; không tìm được mốc thì chỉ né 60, 120, 144 Hz.
+const mocDoi = (giua, hz) => { for (const m of [hz, HZ]) for (let i = 0; i < 9; i++) for (const b of [Math.round(giua) - 1 - i, Math.round(giua) - 1 + i]) if (ho(b, m)) return b; throw Error(`không có mốc đổi dáng quanh ${giua} ms`); };
+export const phim = (dur, ten, f, buoc, up, hz = HZ) => {
   const n = Math.round(dur * 0.06), h = dur / n / 2, D = new Map(), chot = (t) => f(t).map((v, i) => +(Math.round(v / buoc[i]) * buoc[i]).toFixed(3) + 0);
   const nghi = JSON.stringify(chot(0)); D.set(nghi, []);
-  for (let k = 0; k <= n; k++) { const q = k === n ? nghi : JSON.stringify(chot((dur * k) / n)), a = k ? mocDoi((dur * k) / n - h) : 0, b = k < n ? mocDoi((dur * k) / n + h) : dur; if (!D.has(q)) D.set(q, []); const m = D.get(q); if (m.length && m.at(-1)[1] === a) m.at(-1)[1] = b; else m.push([a, b]); }
+  for (let k = 0; k <= n; k++) { const q = k === n ? nghi : JSON.stringify(chot((dur * k) / n)), a = k ? mocDoi((dur * k) / n - h, hz) : 0, b = k < n ? mocDoi((dur * k) / n + h, hz) : dur; if (!D.has(q)) D.set(q, []); const m = D.get(q); if (m.length && m.at(-1)[1] === a) m.at(-1)[1] = b; else m.push([a, b]); }
   const bp = {}, hinh = [...D].map(([q, m], i) => {
     const moc = []; for (const [a, b] of m) { moc.push(...(a ? [[a, 0], [a + 1, 1]] : [[0, 1]])); if (b < dur) moc.push([b, 1], [b + 1, 0]); }
     if (moc[0][0]) moc.unshift([0, 0]);

@@ -18,9 +18,11 @@ const canh = (b) => `19.9427 7.9427C20.1933 8.1927 ${bung(b, 20.3333, 20.2507, 8
 const TRANGN = "M7.6667 2.3333H13.7813C14.1347 2.3333 14.4733 2.4736 14.724 2.7236L19.9427 7.9427C20.1933 8.1927 20.3333 8.5319 20.3333 8.8857L20.25 19.0371C20.2297 20.4955 19.0419 21.6667 17.5836 21.6667H7.6667C6.1939 21.6667 5 20.4727 5 19V5C5 3.5273 6.1939 2.3333 7.6667 2.3333Z";
 const KHOI = "M20.6493 7.236L15.4293 2.016C14.9923 1.5788 14.3995 1.3333 13.7813 1.3333H7.6667C5.6416 1.3333 4 2.9749 4 5V19C4 21.0251 5.6416 22.6667 7.6667 22.6667H17.6667C19.6917 22.6667 21.3333 21.0251 21.3333 19V8.8873C21.3333 8.2679 21.0873 7.6737 20.6493 7.236Z";
 const LO = "M14 3.4387c.012-.0053.0053-.0013.0173-.0067l5.2293 5.228-.0027.0067h-3.9093c-.7333 0-1.3333-.6-1.3333-1.3333z", TAM = "M14.3333 2.4693V7a1.3333 1.3333 0 0 0 1.3333 1.3333H20.2133z", GD = "M21.1588 8.0013H16C15.2667 8.0013 14.6667 7.4013 14.6667 6.668V1.508C14.9493 1.6241 15.2091 1.7957 15.4293 2.016L20.6493 7.236C20.8703 7.4569 21.0424 7.7176 21.1588 8.0013Z";
+// Cạnh phải đổi dáng theo từng khung nên đi trước mũi tên SOM ms cho mũi không lẫn vào cạnh; mốc đổi dáng né khung của mọi màn để không thấy hai cạnh chồng nhau.
+const SOM = 12, MAN = [60, 75, 90, 120, 144];
 /** ten: mui (đầu dời sang phải), duoi (đuôi bò tới dọc vệt), cup; giay: mốc của trang; phong: cạnh phải phồng ra; goc: góc gập. */
 export const ran = (dur, { mui, duoi, cup, giay, phong, goc }) => {
-  const m = doc("tx", mui, dur), q = doc("tx", duoi, dur), c = doc("tx", cup, dur), ph = doc("tx", phong, dur), op = yenDong(dur), F = phim(dur, "c", (t) => [ph(t)], [0.12], "than"), DOI = [1, 2, dur - 3, dur - 2], LM = CUNG + KEO;
+  const m = doc("tx", mui, dur), q = doc("tx", duoi, dur), c = doc("tx", cup, dur), ph = doc("tx", phong, dur), op = yenDong(dur), F = phim(dur, "c", (t) => [ph(t ? t + SOM : 0)], [0.12], "than", MAN), DOI = [1, 2, dur - 3, dur - 2], LM = CUNG + KEO;
   const dau = (k, x) => ({ ["tren" + k]: khung(dur, `${x} ${Y}`, undefined, (t) => ({ tx: m(t), r: -c(t) })), ["duoi" + k]: khung(dur, `${x} ${Y}`, undefined, (t) => ({ tx: m(t), r: c(t) })), ["can" + k]: { ...khung(dur, `${x} ${Y}`, undefined, (t) => ({ tx: m(t), d: (1 - (x - XD + m(t) - Math.max(0, q(t) - CUNG)) / DAI) / 1.01 }), DOI), op: op.dong } });
   // Đuôi đã tuột hết khỏi móc thì khúc móc tắt (nét ngắn bằng không vẫn để lại một chấm).
   const con = (t) => CUNG - q(t) > 0.05, doi = Array.from({ length: dur - 6 }, (_, i) => i + 3).filter((t) => con(t) !== con(t - 1)).map((t) => `${t - 1}L ${+con(t - 1)}, ${t}L ${+con(t)}`);

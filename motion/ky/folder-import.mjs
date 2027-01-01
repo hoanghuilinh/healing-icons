@@ -10,7 +10,7 @@ const DUOI = "V17C22 19.0228 20.356 20.6667 18.3333 20.6667H5.6667C3.644 20.6667
 const NAPT = "M2.7 7.9C2.3134 7.9 2 7.5866 2 7.2" + DINH + "L21 9.4L20 7.9Z", THANT = "M2.7 7.9H20L22 9.6667" + DUOI + "8.6C2 8.2134 2.3134 7.9 2.7 7.9Z", KIN = "M22 9.6667" + DUOI + "9" + DINH + "Z";
 // Thân mũi tên co giãn theo chiều ngang nên nét vẫn dày 2; đuôi tròn là khúc riêng đứng yên.
 const DAU = "M8.6667 10L11.6667 13L8.6667 16", C0 = 10.3;
-/** nap: góc nắp há (độ), từ mốc khep (ms) trở đi phải kín; mui: quãng đầu mũi tên đi tới; root: cả bìa. */
+/** nap: góc nắp há (độ), từ mốc khep (ms) trở đi phải kín; mui: quãng đầu mũi tên đi tới (lùi quá 3,6 thì cánh dưới dính vách trái); root: cả bìa. */
 export const ngoam = (dur, khep, { nap, mui, root }) => {
   const k = (+khep + 4).toFixed(1), dong = `0L 0, 3L 0, 4L 1, ${k}L 1, ${+k + 1}L 0`, can = (x) => ({ o: `${x} 13`, sx: doi(mui, (v) => 1 + v / (C0 - x)) });
   return spec(dur, {
@@ -22,7 +22,7 @@ const DUR = 900;
 export default {
   y: "Thư mục nhún thấp rồi há toang nắp, mũi tên thụt lùi ra sát mép, phóng vút vào tận vách trong làm cả bìa giật tới, nắp sập phập xuống sau lưng nó, bìa bẹp một cái rồi mũi tên bật lùi về giữa lòng bìa",
   spec: ngoam(DUR, 383.3, {
-    nap: "185O 19, 250L 19, 383.3F 0", mui: "165S -4.1, 217L -4.1, 316F 1.8, 347L 6.9, 455L 6.9, 650G -.7, 800G 0",
+    nap: "185O 19, 250L 19, 383.3F 0", mui: "165S -3.2, 217L -3.2, 316F 1.8, 347L 6.9, 455L 6.9, 650G -.7, 800G 0",
     root: { o: "12 20.6667", tx: "347L 0, 430O 1, 600G -.25, 760G 0", ty: "150O 1.85, 250L 1.85, 383F 0", sy: "150O .92, 250L .92, 383F 1, 450O .88, 620G 1.03, 780G 1", sx: "150O 1.02, 250L 1.02, 383F 1, 450O 1.04, 620G .99, 780G 1" },
   }),
   ve: {

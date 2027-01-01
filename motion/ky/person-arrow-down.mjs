@@ -5,7 +5,7 @@ export default {
   y: "Thang máy đi xuống: mũi tên rướn lên rồi lao xuống trước, người hẫng chân, hai tay bay lên, tụt theo rồi khuỵu gối thấp hẳn, sau đó đứng thẳng dậy",
   spec: spec(DUR, {
     ...lui(DUR),
-    ...tenDoc(DUR, 1, "130O -2.6, 180L -2.6, 340F 4.2, 420O 4.8, 520L 4.7, 760G -.4, 900G 0", "130O -2, 190L -2, 380F 4.4, 430O 4.8, 520L 4.7, 760G -.4, 900G 0"),
+    ...tenDoc(DUR, 1, "12L 0, 130O -2.6, 180L -2.6, 340F 4.2, 420O 4.8, 520L 4.7, 760G -.4, 900G 0", "12L 0, 130O -2, 190L -2, 380F 4.4, 430O 4.8, 520L 4.7, 760G -.4, 900G 0"),
     ...nguoi(DUR, 7.6667, false, {
       gx: "60L 0, 230S -.4, 620L -.4, 860S 0",
       s: "0L 1, 210S .87, 620L .87, 900S 1",

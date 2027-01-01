@@ -5,7 +5,7 @@ export default {
   y: "Mũi tên rướn lên rồi rơi phịch xuống, luồng gió hất tà váy bên phải bay sang bên rồi thổi qua tà bên trái, người ngả ra sau, váy phập phồng rồi rủ xuống",
   spec: spec(DUR, {
     ...lui(DUR),
-    ...tenDoc(DUR, 1, "130O -2.4, 180L -2.4, 330F 4.4, 390O 4.1, 470O 4.6, 700L 4.5, 910G 0", "130O -1.8, 190L -1.8, 370F 4.4, 470O 4.6, 700L 4.5, 910G 0", "60L 0, 230S .7, 720L .7, 900S 0"),
+    ...tenDoc(DUR, 1, "12L 0, 130O -2.4, 180L -2.4, 330F 4.4, 390O 4.1, 470O 4.6, 700L 4.5, 910G 0", "12L 0, 130O -1.8, 190L -1.8, 370F 4.4, 470O 4.6, 700L 4.5, 910G 0", "60L 0, 230S .7, 720L .7, 900S 0"),
     ...nguoi(DUR, 8, true, {
       p0: "130O -2, 295L -2, 430S 4, 570S 0, 690S 2, 820G -2, 940G 0",
       t0: "410L 0, 530S 3, 670S 1, 850G -2, 950G 0",

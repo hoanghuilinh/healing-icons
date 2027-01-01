@@ -5,7 +5,7 @@ export default {
   y: "Mũi tên lún xuống rồi bay vút lên, người nhún rồi nhảy bổng theo, chân co váy khép, rơi xuống chạm đất thì váy xoè bung rồi rủ lại",
   spec: spec(DUR, {
     ...lui(DUR),
-    ...tenDoc(DUR, -1, "140O 2.4, 180L 2.4, 320O -4.4, 480L -4.3, 640F .5, 800G 0", "140O 1.6, 190L 1.6, 390O -4.2, 480L -4.3, 640F .5, 800G 0"),
+    ...tenDoc(DUR, -1, "12L 0, 140O 2.4, 180L 2.4, 320O -4.4, 480L -4.3, 640F .5, 800G 0", "12L 0, 140O 1.6, 190L 1.6, 390O -4.2, 480L -4.3, 640F .5, 800G 0"),
     ...nguoi(DUR, 8, true, {
       gx: "460L 0, 640S .15, 760L .15, 930S 0",
       s: "0L 1, 360S .85, 700L .85, 940S 1",

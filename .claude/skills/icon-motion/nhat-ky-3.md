@@ -104,6 +104,8 @@
 - **Góc nét họ caret lúc bẹp** (11/9): phóng từ khoảng 200 px thấy chỗ nối hơi đậm. Đã đo: đường tâm khớp tới 0,006 đơn vị, chỗ đậm là hai mép khử răng cưa chồng nhau. Đã thử rút đoạn lấn (0,25 xuống 0,04) và siết sai số: gần như không khác, tốn thêm 20 đến 30% dữ liệu, nên giữ nguyên.
 - **Hàm vòng kín** (11/14, `circle-arrow-down.mjs`): `nhipVong`, `veVong`, `lun`, `tenTron(h)`, `nhipTen`; đã dựng thử hướng 0, 90, 180, 270, nét vòng 1,94 đến 2,05. Vòng hơi xám ở màn 1x cỡ 16, 20 px là do trình duyệt làm mềm lớp động, không phải lỗi hàm.
 - **Nảy trả không nhanh hơn cú rơi** (11/14, circle-arrow-down tự do): icon chỉ xuống mà nảy lên nhanh hơn thì nghĩa bị yếu.
+- **Danh sách dài ngắn** (11/4, ascending-sorting): các dòng co, dài lệch nhịp vẫn phải giữ đúng thứ tự dài ngắn ở mọi khung, nếu không thì mất nghĩa "tăng dần".
+- **Khung đổi tỉ lệ** (11/4, `aspect-ratio-horizontal.mjs` `tyLe`): nét 2, góc bo giữ nguyên; đã thử cả khung vuông và khung đứng.
 
 ## Ý đã dùng
 | Icon | Động tác |

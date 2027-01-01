@@ -22,6 +22,6 @@ export const rongRoc = (dur, { ten, duoi, quay: [lui, giu, tha, toi, qua, yen] }
 export default {
   y: "Đồng tiền là ròng rọc kẹp giữa hai sợi dây: hai mũi tên rụt vào làm đồng tiền vặn ngược, rồi cùng giật phắt ra hai phía, đồng tiền quay tít trọn một vòng theo dây, hai đuôi dây bị cuốn tụt vào, rồi đồng tiền khựng lại nhả đuôi dây ra",
   ...rongRoc(940, {
-    ten: "170S -2.8, 190L -2.8, 330G .6, 420O 1.1, 560L 1.1, 740G -.25, 860G 0", duoi: "170S -.9, 190L -.9, 400G 3.6, 540L 3.6, 760G -.25, 880G 0", quay: [30, 165, 185, 585, 8, 780],
+    ten: "170S -2.2, 190L -2.2, 400G 1.1, 560L 1.1, 740G -.25, 860G 0", duoi: "170S -.9, 190L -.9, 400G 3.6, 540L 3.6, 760G -.25, 880G 0", quay: [30, 165, 185, 585, 8, 780],
   }),
 };

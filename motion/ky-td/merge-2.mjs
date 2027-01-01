@@ -1,7 +1,7 @@
 import { banNa } from "../ky/merge-2.mjs";
 export default {
-  y: "Ngoặc là cái ná: đuôi mũi tên tì vào dây kéo lùi thật sâu, dây căng thành chữ V nhọn tới tận miệng ná, rồi thả phụt, hai nhánh bị cuốn vào theo, mũi tên bắn vọt ra ngoài khung bỏ lại cái ná rung bần bật, rồi trôi về đậu vào dây",
-  ...banNa(1020, { day: "205S -6.6, 245L -6.6, 312F 1.5, 345O 3, 435S -2, 525S 1.2, 615S -.5, 700S 0", rut: "205S -2, 245L -2, 340F 3, 395O 4, 570L 4, 780G -.4, 920G 0" }, {
-    mui: "205S -5.4, 245L -5.4, 325F 2.2, 395O 4.5, 560L 4.5, 800G -.6, 950G 0", duoi: "205S -6.6, 245L -6.6, 312F 1.5, 400O 8.4, 560L 8.4, 850G 0",
+  y: "Ngoặc là cái ná: đuôi mũi tên tì vào dây kéo lùi thật sâu, dây trũng thành chữ V, rồi thả phụt, hai nhánh bị cuốn vào theo và chụm lại sau lưng mũi tên, mũi tên vọt ra ngoài khung kéo thân dài theo, ngoặc rung qua rung lại, rồi mũi tên lùi về nối liền vào ngoặc",
+  ...banNa(1020, { rut: "205S -2, 245L -2, 400G 3.8, 490L 3.8, 720G -.4, 880G 0", roi: 325, rung: "360O 2.6, 445S -1, 530S .8, 620S 0" }, {
+    mui: "205S -4, 245L -4, 385G 4.5, 500L 4.5, 750G -.6, 910G 0", duoi: "205S -5.3, 245L -5.3, 395G 4.8, 490L 4.8, 710G 0",
   }),
 };

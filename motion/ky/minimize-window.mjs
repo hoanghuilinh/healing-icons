@@ -4,7 +4,7 @@ import { tenKeo, veTen } from "./arrow-diagonal-in.mjs";
 import { nhe } from "./download-2.mjs";
 import { lopDang } from "./import.mjs";
 import { dangNe } from "./merge.mjs";
-import { boGoc } from "./merge-2.mjs";
+import { boGoc, gopTen } from "./merge-2.mjs";
 // Khung lớn xẹp thật: góc trên trái chạy vào `xep` mỗi trục (âm là căng ra). Ô nhỏ phồng thật về phía phải và dưới, chỗ khung lớn không chiếm. Nét luôn dày 2.
 const khungHo = ([x], dy) => { const a = 2.3333 + x, b = 3.6667 + dy + x; return boGoc([[7.6667 + 0.15 * x, 15.6667 + dy], [a, 15.6667 + dy], [a, b], [19, b], [19, 10.3333 + 0.3 * x]], [2.6667, 2.6667, 2.6667]); };
 const tamKin = ([x]) => { const a = 2.3333 + x, b = 3.6667 + x; return boGoc([[a, 16.3333], [a, b], [19, b], [19, 16.3333]], [2.6667, 2.6667, 2.6667, 2.6667], 99, true); };
@@ -13,11 +13,11 @@ const T = (x, y, l) => ({ chop: [x, y], canh: [[x - 4, y], [x, y - 4]], duoi: [x
 export const bomO = (dur, { xep, phong, no, day, ten, tenD }) => {
   const fx = doc("tx", xep, dur), fp = doc("tx", phong, dur), F = dangNe(dur, "k", (t) => [fx(t)], [0.16]), O = dangNe(dur, "o", (t) => [fp(t)], [0.08], { o: "16.6667 17.3333", up: "om", tranh: Object.values(day) });
   const o = ([p]) => { const x = 21.6667 + no[0] * p, y = 20.3333 + no[1] * p, r = 2 + 0.9 * Math.max(0, p); return boGoc([[11.6667, 14.3333], [x, 14.3333], [x, y], [11.6667, y]], [r, r, r, r], 99, true); };
-  const A = T(9.6667, 11, 4), D = T(9.6667, 12.3333, 4), rieng = Object.fromEntries(Object.entries(nhe(tenKeo(dur, D, tenD))).map(([k, v]) => [k + "d", v]));
+  const A = T(9.6667, 11, 4), D = T(9.6667, 12.3333, 4), [bA, { a1, a2 }] = gopTen(nhe(tenKeo(dur, A, ten)), { a1: veTen(A, 1), a2: veTen(A, 2) }), [bD, { d1 }] = gopTen(nhe(tenKeo(dur, D, tenD)), { d1: veTen(D, 1) }), rieng = Object.fromEntries(Object.entries(bD).map(([k, v]) => [k + "d", v]));
   const ho = (dy) => lopDang(F, (q) => khungHo(q, dy), "net"), vien = lopDang(O, o, "net"), dacO = lopDang(O, o, "dac");
   return {
-    spec: spec(dur, { ...F.bp, ...O.bp, om: { o: "16.6667 17.3333", ...day }, ...nhe(tenKeo(dur, A, ten)), ...rieng }, { tron: true }),
-    ve: { outline: ho(0) + vien + veTen(A, 2), "outline-duo": mo(0.3, lopDang(O, o, "mang", 2)) + ho(1.3333) + vien + veTen(D, 1).replace(/data-part="(\w+)"/g, 'data-part="$1d"'), fill: ho(0) + dacO + veTen(A, 2), "fill-duo": mo(0.4, lopDang(F, tamKin, "dac", 2)) + veTen(A, 1) + dacO },
+    spec: spec(dur, { ...F.bp, ...O.bp, om: { o: "16.6667 17.3333", ...day }, ...bA, ...rieng }, { tron: true }),
+    ve: { outline: ho(0) + vien + a2, "outline-duo": mo(0.3, lopDang(O, o, "mang", 2)) + ho(1.3333) + vien + d1.replace(/data-part="(\w+)"/g, 'data-part="$1d"'), fill: ho(0) + dacO + a2, "fill-duo": mo(0.4, lopDang(F, tamKin, "dac", 2)) + a1 + dacO },
   };
 };
 export default {

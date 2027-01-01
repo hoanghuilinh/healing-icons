@@ -14,7 +14,7 @@ const DUR = 880;
 export default {
   y: "Mũi tên lách sang bên rồi chọc vào mé trên ô vuông như chọc con xúc xắc, xúc xắc bật dựng đứng trên một góc, chênh vênh một nhịp rồi đổ nốt cho trọn một phần tư vòng, đập phẳng xuống sàn, mũi tên bị xóc nẩy lên",
   spec: choc(DUR, {
-    mui: "150S -2, 185L -2, 280F 1.35, 330O 1.9, 420L 1.9, 548G -.3, 625O -1.3, 760G 0", duoi: "150S -.9, 190L -.9, 295F 1.4, 345O 2, 420L 2, 550G -.3, 630O -1.2, 765G 0", lech: "150S -1.6, 280L -2, 350O -2.6, 420L -2.6, 560G 0", nghieng: "150S 8, 270L 8, 350O -6, 420L -6, 570G 0",
+    mui: "150S -1.75, 185L -1.75, 280F 1.35, 330O 1.9, 420L 1.9, 548G -.3, 625O -1.3, 760G 0", duoi: "150S -.6, 190L -.6, 295F 1.4, 345O 2, 420L 2, 550G -.3, 630O -1.2, 765G 0", lech: "150S -1.5, 280L -1.8, 350O -2.6, 420L -2.6, 560G 0", nghieng: "150S 6, 270L 6, 350O -6, 420L -6, 570G 0",
   }, { r: "276L 0, 385O 47, 455S 43, 550F 90, 620O 83, 690F 90" }),
   ve: veTheo(H),
 };

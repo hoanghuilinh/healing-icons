@@ -8,12 +8,12 @@ export const VE = {
 };
 const DUR = 950;
 export default {
-  y: "Đường xu hướng chùng xuống gần phẳng, rồi dựng lên từng bậc từ trái sang phải: khớp trái nhô lên trước, khớp giữa được kéo lên theo, cuối cùng mũi vọt lên quá đỉnh, khớp giữa võng lại và cả đường đứng yên",
+  y: "Đường xu hướng chùng xuống gần phẳng, rồi dựng lên từng bậc từ trái sang phải: khớp trái và mũi nhô lên một bậc rồi khựng, khớp giữa được kéo lên theo, mũi vọt tiếp lên quá đỉnh, khớp giữa võng lại và cả đường đứng yên",
   spec: spec(DUR, gapKhuc(DUR, HINH, {
     y0: "150S .7, 260S 0",
-    y1: "150S 3.2, 160L 3.2, 260O -2, 350L -2, 540S .5, 720S 0",
-    y2: "150S .9, 220L .9, 330O -2.6, 440L -2.6, 610S .9, 790S 0",
-    x3: "150S -.9, 320L -.9, 430F -.6, 530L -.6, 800S 0", y3: "150S 4.6, 205L 4.6, 300S 1.9, 335L 1.9, 430F -4.4, 510L -4.4, 700S .8, 880S 0",
+    y1: "150S 3.2, 165L 3.2, 265S -.8, 360L -.8, 540S .4, 720S 0",
+    y2: "150S .9, 245L .9, 345O -2.4, 440L -2.4, 610S .9, 790S 0",
+    x3: "150S -.9, 320L -.9, 430F -.6, 530L -.6, 800S 0", y3: "150S 4, 160L 4, 265S .4, 335L .4, 430F -4.4, 510L -4.4, 700S .8, 880S 0",
     cup: "335L 0, 425F 8, 490O 0",
   }), { tron: true }),
   ve: veGapKhuc(HINH, VE),

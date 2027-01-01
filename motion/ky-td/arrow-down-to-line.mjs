@@ -1,6 +1,7 @@
 import { spec } from "./_td.mjs";
-import goc, { HINH, tenManh, vachVong } from "../ky/arrow-down-to-line.mjs";
-const DUR = 1000;
+import { HINH as GOC, TEN, tenManh, vachVong, veManh } from "../ky/arrow-down-to-line.mjs";
+// Vạch võng sâu hơn nên chia nhiều khúc hơn.
+const HINH = { ...GOC, vach: { ...GOC.vach, khuc: 8 } }, DUR = 1000;
 export default {
   y: "Mũi tên ngả hẳn người ra sau, đuôi vươn cong khỏi khung như phi tiêu trên tay, phóng chéo xuống cắm phập vào vạch, vạch trũng xuống dưới khung, đuôi quật mạnh qua lại, rồi vạch bật căng hất mũi tên nhổm lên và cả hai đứng yên",
   spec: spec(DUR, {
@@ -10,5 +11,5 @@ export default {
     }),
     ...vachVong(DUR, HINH.vach, { vong: "270L 0, 345S 3.9, 520L 3.9, 625S -1.5, 705S .9, 785S -.5, 870S 0", di: "520L 0, 625S -.4, 760S 0", lac: "270L 0, 345S -4, 425S 3, 505S -2, 620S 0" }),
   }, { tron: true }),
-  ve: goc.ve,
+  ve: veManh(HINH, TEN),
 };

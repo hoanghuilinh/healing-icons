@@ -46,5 +46,5 @@ Phạm vi (phiên A chuyển lời Linh, 01/01/2027): làm trọn đủ 20 nhóm
 | 11/13 | chevron-minimize-diagonal-2, chevron-reduce-x, chevron-reduce-y, chevron-right, chevron-right-to-line | xong | soát độc lập 2 lần; chevron-right-to-line Outline Duo 16 px giống chữ K 0,24 đến 0,38 giây; chevron-right 16 px gần ngoặc nhọn khoảng 0,1 giây; chưa xem chạy thật, Lottie, Safari, Firefox |
 | 11/9 | caret-minimize-diagonal-2, caret-reduce-x, caret-reduce-y, caret-right, caret-right-from-line | xong | soát độc lập 2 lần; góc nét phóng từ khoảng 200 px hơi đậm (xem nhật ký); chưa xem chạy thật, Lottie, Safari, Firefox |
 | 11/4 | arrows-up-right-down-left, ascending-sorting, ascending-sorting-2, aspect-ratio-horizontal, aspect-ratio-horizontal-2 | đang làm | |
-| 11/14 | chevron-square-all-directions, chevron-up, chevron-up-right-down-left, circle-arrow-down, circle-arrow-in | đang làm | |
+| 11/14 | chevron-square-all-directions, chevron-up, chevron-up-right-down-left, circle-arrow-down, circle-arrow-in | làm xong bản đầu, đang soát | |
 | 11/10 | caret-right-to-line, caret-up, caret-up-from-line, caret-up-right-down-left, caret-up-to-line | đang làm | |

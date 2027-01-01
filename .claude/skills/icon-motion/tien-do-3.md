@@ -34,7 +34,7 @@ Siết bản tự do còn tối đa 4 đơn vị (Linh chốt 31/12/2026): đã 
 | Nhóm | Icon | Trạng thái | Ghi chú |
 |---|---|---|---|
 | 11/1 | arrows-left-right-trail, arrows-opposite-direction-x, arrows-opposite-direction-y, arrows-reduce-diagonal, arrows-reduce-diagonal-2 | xong | soát độc lập 2 lần; chưa xem chạy thật, Lottie, Safari, Firefox |
-| 11/2 | arrows-reduce-x, arrows-reduce-y, arrows-rotate-center, arrows-spin, arrows-through-line-x | làm xong bản đầu, đang sửa theo người soát (reduce-x, rotate-center, spin) | |
+| 11/2 | arrows-reduce-x, arrows-reduce-y, arrows-rotate-center, arrows-spin, arrows-through-line-x | làm xong bản đầu, đã sửa, chờ soát lần hai | |
 | 11/6 | branch-out, caret-all-directions, caret-down, caret-down-from-line, caret-down-to-line | xong | soát độc lập 2 lần; chưa xem chạy thật, Lottie, Safari, Firefox |
 | 11/7 | caret-expand-x, caret-expand-y, caret-left, caret-left-from-line, caret-left-to-line | làm xong bản đầu, đang soát | |
 | 11/11 | check-box-arrow, chevron-all-directions, chevron-down, chevron-expand-x, chevron-expand-y | xong | soát độc lập 2 lần; chưa xem chạy thật, Lottie, Safari, Firefox |

@@ -14,10 +14,10 @@ export const phap = (dur, { tam, quay, to, cup }) => {
 export default {
   y: "Tâm co lại hút hai cung vặn ngược vào, rồi đập phập một cái, xung đẩy hai mũi tên vòng văng đi nửa vòng, ngạnh cụp vì gió, quá đà một chút rồi khớp vào chỗ của nhau",
   spec: phap(900, {
-    tam: "155S .74, 190L .74, 280O 1.15, 340L 1.18, 480G .94, 640G 1",
+    tam: "155S .82, 190L .82, 280O 1.13, 340L 1.15, 490G .96, 640G 1",
     quay: "155S 14, 225L 14, 570S -188, 730G -179, 860G -180",
-    to: "155S .915, 225L .915, 330G .93, 590L .93, 740G .985, 860G 1",
-    cup: "225L 0, 330G 11, 430L 11, 600G -5, 740G 0",
+    to: "155S .92, 590L .92, 740G .985, 860G 1",
+    cup: "225L 0, 330G 14, 430L 14, 600G -5, 740G 0",
   }),
   ve: {
     outline: nghi(1) + dong(1) + net("tam", TAM, 2),

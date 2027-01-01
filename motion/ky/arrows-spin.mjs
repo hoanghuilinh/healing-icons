@@ -10,14 +10,14 @@ const H = {
   c: { cung: cung(74), mui: "M2.9293 17.6227 3.9053 13.9787 7.548 14.956", goc: "M3.912 14.0187C4.096 14.7547 4.3853 15.4773 4.7827 16.1667 6.7353 19.5491 10.7004 21.0449 14.2924 20.0133" },
 };
 /**
- * Ba cung đuổi nhau. chay: góc của người khởi xướng (a); dam: quãng a còn được đi trước khi chạm đuôi b (độ), cũng là độ trễ góc của b sau a, của c sau b; rut: phần đuôi rút lại (0 đến 1); to: độ to của cả vòng khi văng ra (bản tự do).
+ * Ba cung đuổi nhau. chay: góc của người khởi xướng (a); dam: quãng a còn được đi trước khi chạm đuôi b (độ), cũng là độ trễ góc của b sau a, của c sau b; rut: phần đuôi rút lại (0 đến 1); to: độ to của cả vòng khi văng ra; hich: góc cộng thêm riêng cho [a, b, c] (bản tự do).
  * `dam` lớn tối đa 8,7 + rut x 92 thì mũi còn cách đuôi trước mặt ít nhất 0,8.
  */
-export const duoi = (dur, { chay, dam, rut, to }) => {
-  const A = track("r", chay, dur), D = track("r", dam, dur), K = track("r", rut, dur), mem = (x) => (x + Math.sqrt(x * x + 30)) / 2 - Math.sqrt(30) / 2;
+export const duoi = (dur, { chay, dam, rut, to, hich = [] }) => {
+  const A = track("r", chay, dur), D = track("r", dam, dur), K = track("r", rut, dur), X = [0, 1, 2].map((i) => track("r", hich[i] ?? "1L 0", dur)), mem = (x) => (x + Math.sqrt(x * x + 30)) / 2 - Math.sqrt(30) / 2;
   // Lúc chưa bị húc thì đứng yên (mem), đang chạy thì trả dần về góc thật để về đích đúng chỗ.
   const mo1 = (t) => { const u = Math.min(1, Math.max(0, (t / dur - 0.3) / 0.35)); return 1 - u * u * (3 - 2 * u); };
-  const goc = (i) => (t) => { let g = tai(A, t); for (let j = 0; j < i; j++) { const k = tai(D, t); g = g - k + (mem(g - k) - g + k) * mo1(t); } return g; };
+  const goc = (i) => (t) => { let g = tai(A, t); for (let j = 0; j < i; j++) { const k = tai(D, t); g = g - k + (mem(g - k) - g + k) * mo1(t); } return g + tai(X[i], t); };
   const o = "12 12", s = to ? { s: to } : {}, bp = (k, i) => { const r = khung(dur, o, undefined, (t) => ({ r: goc(i)(t) })).r; return { [k]: { o, r, ...s, d: khung(dur, o, undefined, (t) => ({ d: -tai(K, t) / 1.01 })).d, ...CHAY(dur) }, [k + "m"]: { o, r, ...s, ...CHAY(dur) } }; };
   return spec(dur, { ...NGHI(dur), ...(to ? { nen: { o, ...s } } : {}), ...bp("a", 0), ...bp("b", 1), ...bp("c", 2) }, { tron: true });
 };
@@ -38,9 +38,9 @@ const BA = ["a", "b", "c"], caF = (k, c) => mang("yen", FILL[k], c) + dongC(k, c
 export default {
   y: "Ba cung rút đuôi nín thở, cung trên phóng đi trước, húc vào đuôi cung phải thì cung phải mới chạy, cung phải lại húc cung dưới, cả ba dồn nhau quay trọn vòng rồi giãn ra mỗi người một chỗ",
   spec: duoi(1000, {
-    chay: "120S -10, 145L -10, 660S 366, 810G 359.3, 900G 360",
-    dam: "120S 0, 150L 0, 280S 45, 500L 45, 800S 0",
-    rut: "150S .46, 500L .46, 790S 0",
+    chay: "120S -12, 145L -12, 660S 365, 800G 359.4, 900G 360",
+    dam: "120S 0, 150L 0, 260S 23, 480L 23, 760S 0",
+    rut: "150S .2, 480L .2, 750S 0",
   }),
   ve: {
     outline: ca("a", 2) + ca("b", 1) + ca("c", 1),

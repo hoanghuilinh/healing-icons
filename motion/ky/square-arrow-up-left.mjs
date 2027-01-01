@@ -14,9 +14,9 @@ export const kieng = (dur, { vut, nhac, tut, nhon }, k, n, ten) => {
 };
 export default {
   y: "Mũi tên lùi rồi húc vào góc trên trái, góc hộp vểnh nhọn lên như mỏ chim, đáy trái bị nhấc khỏi đất, cả hộp nặng đứng kiễng trên góc dưới phải, chới với một nhịp, rồi ngồi phịch xuống bè ra",
-  ...kieng(900, { vut: 2.1, nhac: 2.8, tut: 0.9, nhon: 1.5 },
+  ...kieng(900, { vut: 2.1, nhac: 1.5, tut: 0.5, nhon: 0.8 },
     "130S -.14, 222L -.14, 350O 1, 415S .84, 480S .98, 510L .98, 605F 0", "600L 0, 655O 1.25, 780S -.25, 870S 0", {
-      mui: "130S -2.1, 160L -2.1, 232F 2.1, 350O 2.9, 415S 2.5, 480S 2.8, 515L 2.8, 610F .6, 675O -1.8, 800S .3, 880S 0", duoi: "130S -1.1, 165L -1.1, 250F 1.4, 370O 2.7, 515L 2.6, 615F .4, 675O -1.2, 800S .2, 880S 0",
+      mui: "130S -1.15, 160L -1.15, 232F 2.1, 350O 2.9, 415S 2.5, 480S 2.8, 515L 2.8, 610F .6, 675O -1.8, 800S .3, 880S 0", duoi: "130S -.8, 165L -.8, 250F 1.4, 370O 2.7, 515L 2.6, 615F .4, 675O -1.2, 800S .2, 880S 0",
       cup: "130S -5, 165L -5, 240S 7, 350S 2, 515L 2, 605S 3, 675S -5, 800S 0",
     }),
 };

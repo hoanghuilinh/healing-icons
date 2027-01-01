@@ -7,11 +7,11 @@ const D = [["d1", "M7.6667 7H16.3333"], ["d2", "M7.6667 11H12.3333"]], chu = (f)
 /** Một dòng ký: rút êm tới co trong [0, rut], chờ tới chay rồi chạy vụt ra trong lau, quá đà to lần rồi về. */
 export const dongKy = (y, { co, rut, chay, lau, to }) => ({ o: `7.6667 ${y}`, up: "to", d: `${rut}S ${co}, ${chay}L ${co}, ${chay + lau}O 0`, sx: `${chay}L 1, ${chay + lau}O ${to}, ${chay + lau + 25}L ${to}, ${chay + lau + 150}G 1` });
 export default {
-  y: "Hai dòng ký thụt vào lề rồi lần lượt chạy vụt ra, con dấu nhấc khỏi góc giấy to hẳn lên, khựng một nhịp rồi đóng phập xuống bẹp dí, đúng lúc đó tờ giấy khựng xoay một cái rồi thẳng lại",
+  y: "Con dấu nhún xuống rồi nhấc bổng lên cao trên trang giấy, dòng ngắn nép lại nhường chỗ, khựng một nhịp rồi dập thẳng xuống góc bẹp dí, tờ giấy đang đứng yên bị cú dập giật nghiêng hẳn đi rồi bật trả về",
   spec: spec(900, {
-    to: { o: "12 12", r: "180L 0, 370S -2, 455L -2, 530O 5, 565L 5, 710G -1, 840G 0", ty: "455L 0, 530O .5, 565L .5, 710G 0" },
-    d1: dongKy(7, { co: 0.6, rut: 130, chay: 140, lau: 130, to: 1.08 }), d2: dongKy(11, { co: 0.42, rut: 150, chay: 235, lau: 120, to: 1.02 }),
-    dau: { o: "15.3333 16.6667", up: "to", ty: "110S .5, 150L .5, 310O -1.9, 415L -1.9, 460F 0", tx: "150L 0, 310O .75, 415L .75, 460F 0", s: "110S .88, 150L .88, 310O 1.24, 415L 1.24, 460F 1, 500O .78, 545L .78, 680G 1.04, 800G 1" },
+    to: { o: "7 5", r: "525L 0, 605O 8, 635L 8, 765G -1.6, 870G 0", tx: "525L 0, 605O 1.1, 635L 1.1, 765G -.1, 870G 0", ty: "525L 0, 605O -.35, 635L -.35, 765G 0" },
+    d1: { o: "7.6667 7", up: "to" }, d2: { o: "7.6667 11", up: "to", d: "100L 0, 205S .4, 540L .4, 680O 0" },
+    dau: { o: "15.3333 16.6667", up: "to", ty: "110S .6, 140L .6, 320O -4.7, 420L -4.7, 495F 0", tx: "140L 0, 320O .3, 420L .3, 495F 0", s: "110S .88, 140L .88, 320O 1.15, 420L 1.15, 495F 1", sx: "490L 1, 525O 1.22, 575L 1.22, 720G .97, 820G 1", sy: "490L 1, 525O .76, 575L .76, 720G 1.05, 820G 1" },
   }, { tron: true }),
   ve: {
     outline: chu((p, d) => net(p, d, 2)) + net("to", TO) + mang("dau", DAU, 2),

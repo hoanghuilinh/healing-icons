@@ -1,10 +1,13 @@
 import { spec } from "./_td.mjs";
-import goc, { quang } from "../ky/lasso-sparkle.mjs";
-const DUR = 1060;
+import goc, { xoay } from "../ky/lasso-sparkle.mjs";
+const DUR = 1100;
 export default {
-  y: "Vòng thòng lọng ngả hẳn sang trái lấy đà rồi lượn một vòng rộng quanh nút buộc: vươn cao, quăng mạnh sang phải, hạ dẹt xuống, vòng về, đuôi dây quất mạnh theo trễ hơn, các đốm trong vòng loé bùng lần lượt",
-  spec: spec(DUR, quang(DUR, {
-    r: "150O -11, 190L -11, 430S 25, 630S -10, 810S 3, 940G 0", sy: "150S .92, 310S 1.14, 490S .88, 680S 1.06, 830G 1", sx: "150S 1, 310S .88, 500S 1.06, 680S .97, 830G 1", tx: "150O 1.4, 190L 1.4, 430S -2.6, 630S 1.4, 810G 0", ty: "150O 0, 310S -1.6, 500S .6, 680G 0",
-  }, { r: "70L 0, 240S -11, 490S 24, 700S -14, 870S 3, 1000G 0" }, { lon: [170, 1.25, 1.1], nho: [385, 1.25, 1.1, 0.6], cham: [470, 1.15, 1.05] }), { tron: true }),
+  y: "Các đốm vụt tắt, sợi dây thụp xuống lấy đà rồi tung bổng lên, vòng thòng lọng vừa bay vừa xoay tít trọn một vòng và ngả hẳn sang phải, siết phập giữa không trung, các đốm loé bùng toả ra, rồi dây rơi xuống nhún một cái",
+  spec: spec(DUR, xoay(DUR, {
+    goc: "60L 0, 180S -28, 205L -28, 550S 360", siet: "60L 1, 180S .88, 215L .88, 370S 1.04, 530L 1.04, 600F .82, 625L .82, 745G 1.04, 960G 1",
+    nga: "180S -12, 215L -12, 470S 13, 660L 13, 850G -3, 990G 0", duoi: "180S -6, 215L -6, 480S 19, 590S 17, 660L 17, 860G -1, 990G 0",
+    tx: "180S -.6, 215L -.6, 470S .8, 660L .8, 850G 0", ty: "180S 1.6, 215L 1.6, 430O -2.4, 660L -2.4, 810F .9, 960G 0",
+    loe: { lon: [600, 1.25], nho: [640, 1.1], cham: [650, 1.2] }, xa: 1.1,
+  }), { tron: true }),
   ve: goc.ve,
 };

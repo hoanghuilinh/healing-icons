@@ -205,3 +205,4 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Vạch phồng: bụng phải rộng gần hết vạch, vai thoải; bụng hẹp mà cao đọc thành hạt cườm xâu trên dây (`arrows-from-line-y`).
 - Ý "tự vẽ": thân vươn trước, cánh mọc sau. Thân và cánh co giãn cùng lúc đọc thành phóng to thu nhỏ (`arrows-expand-diagonal-6`).
 - Hai nhóm làm song song trong cùng họ: sau khi cả hai xong phải đặt bản tự do cạnh nhau ở 24 px, dễ trùng cốt truyện (`arrows-expand-diagonal` và `-5`).
+- Vòng xoay quanh trục đứng: bề rộng nhỏ nhất khoảng 0,3 và còn thấy lỗ, dẹt hẳn thì thành que; nền mờ và mọi nấc hình lấy bề rộng từ cùng một hàm, nấc chỉ đổi dấu lúc đang ẩn (`lasso-sparkle`).

@@ -7,8 +7,8 @@ const DUR = 920;
 export default {
   y: "Lướt danh thiếp: thẻ giữa nhích sang trái lấy đà rồi trượt vọt sang phải, vạch bên phải dạt ra mép và thấp xuống nhường chỗ, vạch trái trườn theo và cao lên, rồi cả dãy lướt ngược về, người trong thẻ xô theo quán tính",
   spec: spec(DUR, {
-    // Thẻ thu nhẹ khi lướt để có chỗ đi; vạch xa giữa thì thấp, vạch gần giữa thì cao, như dãy thẻ xoay vòng. Khe thẻ tới vạch luôn từ 0,7.
-    the: { o: "12 12", tx: "140O -1.1, 180L -1.1, 350O 2.36, 440L 2.36, 620S -.7, 780G .1333, 900G 0", s: "140O .95, 180L .95, 330O .915, 440L .915, 640G 1" },
+    // Thẻ thu nhẹ khi lướt để có chỗ đi; vạch xa giữa thì thấp, vạch gần giữa thì cao, như dãy thẻ xoay vòng. Khe thẻ tới vạch luôn từ 0,8.
+    the: { o: "12 12", tx: "140O -1.1, 180L -1.1, 350O 2.28, 440L 2.28, 620S -.7, 780G .1333, 900G 0", s: "140O .95, 180L .95, 330O .915, 440L .915, 640G 1" },
     dau: { o: "12 9.6927", up: "the", tx: "180L 0, 280O -1.6, 420G 1.6, 470L 1.6, 610S -1.2, 760G .3, 890G 0" },
     vai: { o: "12 14.334", up: "the", tx: "180L 0, 275O -.95, 405G .95, 460L .95, 600S -.8, 750G .2, 880G 0" },
     phai: { o: "22.3333 12", tx: "140O -.6, 180L -.6, 310O .48, 440L .48, 620S -.3, 780G 0", sy: "140O 1.08, 180L 1.08, 340O .76, 440L .76, 630S 1.05, 790G 1" },

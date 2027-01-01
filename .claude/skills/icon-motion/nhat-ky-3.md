@@ -84,6 +84,9 @@
 - **Vật đập vào nhiều dấu** (11/11): dấu đầu tiên phải chờ viên bi tới mới bật. Các dấu sau bật sớm khoảng 15 ms vẫn tự nhiên vì bi đang đà.
 - **Dấu góc uốn** (11/11): từ khoảng 15 độ dùng 5 đốt, 3 đốt lộ gãy khúc.
 - **Phép đo đạt chưa chắc hình đạt** (11/6): đổi cách vẽ có thể làm con số nhỏ đi mà tốc độ thật vẫn vậy. Báo lỗi thì sửa chuyển động; thấy phép đo không hợp thì báo rõ.
+- **Vạch bị võng hay dây bật** (11/6): vẽ một hình liền trong mask (hai nửa, mép cong), đừng xếp chuỗi mảnh, sẽ thành chuỗi hạt ở 24 px. Đo thẳng độ dịch của đỉnh vạch: quá khoảng 2 đơn vị ngay khung đầu là thấy nhảy; bật ngược dùng `S` trong 110 ms (còn 0,75) thay `O` trong 85 ms (2,09).
+- **Tam giác bo góc nghiêng** (11/6): tối đa 13 độ, hơn nữa góc lộ khía và mất hướng.
+- **Icon nhiều mặt nạ** (`page-2`): bước rê lại của `motion:ky` dựng 1.092 bản một trang nên trình duyệt sập. Chạy bước đó chia phần nhỏ, không bỏ qua.
 
 ## Ý đã dùng
 | Icon | Động tác |
@@ -198,3 +201,8 @@
 | `chevron-down` | chim đậu: khép cánh rơi, quạt cánh hãm lại |
 | `chevron-expand-x` | hai ngọn dính giữa, đỉnh kéo căng như kẹo kéo rồi tuột |
 | `chevron-expand-y` | hai lá nhíp ép cong bẹt rồi bung ra |
+| `branch-out` | nhánh non nép vào thân rồi bật tách ra, thân oằn xuống dưới gốc nhánh |
+| `caret-all-directions` | phím điều hướng bấm một vòng, tâm bị dồn bẹp chạy theo |
+| `caret-down` | cắm mũi xuống đất, chao trên mũi như con quay sắp đổ |
+| `caret-down-from-line` | quả lắc treo dưới vạch, kéo vạch võng rồi rứt ra rơi, vạch bật lên |
+| `caret-down-to-line` | bổ xuống như mũi đục, vạch võng rồi hất ngược lên |

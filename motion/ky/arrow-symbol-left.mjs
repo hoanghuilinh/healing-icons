@@ -1,16 +1,16 @@
 import { spec } from "./_dung.mjs";
 import { tenManh } from "./arrow-down-to-line.mjs";
 import { hinhCong, veCong } from "./arrow-symbol-down.mjs";
-export const HINH = hinhCong([3.6667, 12], [-1, 0], { khuc: 6 });
+export const HINH = hinhCong([3.6667, 12], [-1, 0], { khuc: 8 });
 /** Hai cánh đi riêng (họ arrow-symbol-*): trai, phai là mốc độ khép của cánh bên trái, bên phải người đi theo mũi; dương là khép vào thân, âm là xoè. Dùng thay cho cup, lech. */
 export const canhRieng = (o, trai, phai) => ({ ...o, ct: { ...o.ct, r: trai.replace(/(-?[\d.]+)(?=\s*(,|$))/g, (x) => -x) }, cp: { ...o.cp, r: phai } });
 const DUR = 1000;
 export default {
-  y: "Mũi tên bơi sải: hai cánh thay nhau vươn tới rồi quạt về sau, thân trườn lượn sóng theo từng sải, mỗi sải đẩy cả mình tới thêm một đoạn, rồi lướt chậm về chỗ",
+  y: "Mũi tên bơi sải: hai cánh vươn rộng ra trước, cánh này quạt phắt về sau rồi tới cánh kia, khép mình lướt tới một đoạn, chậm rãi vươn ra lần nữa và quạt tiếp, thân uốn sóng theo từng cánh, rồi trôi về chỗ",
   spec: spec(DUR, {
     ...canhRieng(tenManh(DUR, HINH, {
-      mui: "150S -1.4, 350G .9, 400S .9, 583.333G 2.5, 683.333S 2.4, 900S -.2, 966.667S 0", duoi: "150S -.7, 383.333G .2, 600G 2.7, 700S 2.4, 900S -.2, 966.667S 0", uon: "150S 22, 366.667S -34, 583.333S 34, 750S -18, 883.333S 0", vay: "150S -44, 383.333S 64, 600S -64, 766.667S 32, 900S 0",
-    }), "150S 16, 333.333S -22, 550G 20, 750S -6, 900S 0", "150S -20, 350G 20, 566.667S -20, 766.667S 8, 916.667S 0"),
+      mui: "150S -1.4, 166.667L -1.4, 333.333G .9, 450S .8, 633.333G 2.5, 700S 2.4, 900S -.2, 966.667S 0", duoi: "150S -.7, 366.667G .2, 466.667S .5, 650G 2.7, 716.667S 2.4, 900S -.2, 966.667S 0", uon: "133.333S 6, 250S 22, 333.333S -24, 450S 0, 566.667S 24, 650S -24, 783.333S 10, 900S 0", vay: "133.333S -10, 266.667S -42, 350S 46, 466.667S 0, 583.333S -46, 666.667S 46, 800S -18, 916.667S 0",
+    }), "133.333S -16, 150L -16, 233.333S 24, 283.333L 22, 433.333S -18, 466.667L -18, 550S 24, 600L 22, 766.667S -8, 900S 0", "133.333S -16, 216.667L -16, 300S 24, 350L 22, 500S -18, 533.333L -18, 616.667S 24, 666.667L 22, 833.333S -8, 950S 0"),
   }, { tron: true }),
   ve: veCong(HINH, {
     than: ["M20.3333 13H4c-.552 0-1-.448-1-1s.448-1 1-1H20.3333c.552 0 1 .448 1 1s-.448 1-1 1Z", "M20.3333 13H4C3.448 13 3 12.552 3 12 3 11.448 3.448 11 4 11H20.3333C20.8853 11 21.3333 11.448 21.3333 12 21.3333 12.552 20.8853 13 20.3333 13Z"],

@@ -6,7 +6,9 @@ const NGOI = "M14.6777 13.3636L9.728 18.3133C8.4653 19.576 3.6667 20.3333 3.6667
 const NGOIF = "M4.8067 14.2093C3.656 15.3613 2.9387 18.7507 2.6827 20.1547C2.624 20.4773 2.728 20.8093 2.96 21.0413C3.1493 21.2307 3.404 21.3347 3.6667 21.3347C3.7253 21.3347 3.7853 21.3293 3.8453 21.3187C5.2493 21.064 8.6387 20.3467 9.7907 19.1947L15.4 13.5854L15.7 11.87L12.13 8.3L10.416 8.6Z", DUOIF = "M9.61 9.4061L15.2187 3.7974C16.5507 2.468 18.872 2.468 20.2027 3.7987C21.576 5.1734 21.576 7.408 20.2027 8.7827L14.5954 14.39L12.6 14.2L9.8 11.4Z";
 const NGOID = "M4.8009 14.2013C3.6502 15.3533 2.9329 18.7427 2.6769 20.1467C2.6182 20.4693 2.7222 20.8013 2.9542 21.0333C3.1435 21.2227 3.3982 21.3267 3.6609 21.3267C3.7195 21.3267 3.7795 21.3213 3.8395 21.3107C5.2435 21.056 8.6329 20.3387 9.7849 19.1867L15.4 13.5716L15.7 11.87L12.13 8.3L10.4 8.6022Z", DUOID = "M9.6 9.4022L15.2129 3.7893C16.5436 2.46 18.8663 2.46 20.1969 3.7907C21.5703 5.1653 21.5703 7.4 20.1969 8.7747L14.59 14.3816L12.6 14.2L9.8 11.4Z";
 export const MUI = [3.6667, 20.3333];
-const DO = 180 / Math.PI, CAN = Math.SQRT1_2, CUOI = mauDuong(DUOI, 0.5);
+export const DO = 180 / Math.PI, CAN = Math.SQRT1_2, CUOI = mauDuong(DUOI, 0.5);
+/** Viền bút lúc t (tâm nét, chưa tính phần đuôi thụt vào). */
+export const vienBut = (x, y, r, t) => { const g = r(t) / DO, a = Math.cos(g), b = Math.sin(g); return [...mauDuong(NGOI, 0.5), ...CUOI].map(([u, v]) => [x(t) + (u - MUI[0]) * a - (v - MUI[1]) * b, y(t) + (u - MUI[0]) * b + (v - MUI[1]) * a]); };
 /** Bút đi theo ngòi. x, y: ngòi đang ở đâu (toạ độ khung); r: nghiêng thêm (âm là dựng lên rồi ngả sang trái); bien: [mép trái trên, mép phải dưới] mà tâm nét không được vượt, khúc đuôi tự thụt vào cho vừa. */
 export const butDi = (dur, { x, y, r }, bien = [1.2, 22.8]) => {
   const n = Math.round(dur * 0.06), lui = (p, c) => [p[0] - c * CAN, p[1] + c * CAN];
@@ -39,7 +41,7 @@ export const motNhat = (dur, { x, y, r, hut: [h0, h1], bat, het, nha: [n0, n1], 
   const X = doc(dur, x, MUI[0]), V = doc(dur, y, MUI[1]), R = doc(dur, r), op = yenDong(dur), trai = X(bat) + lui;
   const em = (t, a, b) => { const u = Math.min(1, Math.max(0, (t - a) / (b - a))); return u * u * (3 - 2 * u); };
   const goc = (t) => X(t) + lui, dau = (t) => (t < bat ? 13.3333 + (goc(t) - 13.3333) * em(t, h0, h0 + (h1 - h0) * 0.62) : trai + (13.3333 - trai) * em(t, n0, n1));
-  const cuoi = (t) => (t < bat ? Math.max(goc(t), 20.3333 + (goc(t) - 20.3333) * em(t, h0 + (h1 - h0) * 0.2, h1)) : t < het ? Math.max(trai, X(t) - lui) : X(het) - lui + (20.3333 - X(het) + lui) * em(t, n0, n1));
+  const giot = bat - h1 > 10 ? 0 : 0.35, cuoi = (t) => (t < bat ? Math.max(goc(t) + giot, 20.3333 + (goc(t) - 20.3333) * em(t, h0 + (h1 - h0) * 0.2, h1)) : t < het ? Math.max(trai + giot, X(t) - lui) : X(het) - lui + (20.3333 - X(het) + lui) * em(t, n0, n1));
   return { ...butDi(dur, { x: X, y: V, r: R }, bien), yen: { o: "12 12", op: op.yen }, muc: doanMuc(dur, Y, dau, cuoi, bat - h1 > 10 ? `0L 0, 1L 1, ${h1 - 9}L 1, ${h1 - 8}L 0, ${bat + 8}L 0, ${bat + 9}L 1, ${dur - 3}L 1, ${dur - 2}L 0` : op.dong) };
 };
 const DUR = 900;

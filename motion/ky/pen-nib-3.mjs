@@ -20,14 +20,14 @@ const khucDai = (tu, den) => { const N = Math.ceil(Math.abs(den - tu) / BUOC), h
 const LEN = khucDai(MOC, 1), XUONG = khucDai(MOC, 36);
 const thuoc = (d) => { const P = mauDuong(d), D = [0]; for (let i = 1; i < P.length; i++) D.push(D[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1])); const T = D.at(-1) + daiDu(P.at(-1)), dau = Math.sign(P.at(-1)[1] - P[0][1]); return (y) => { const i = Math.max(1, P.findIndex((p) => (p[1] - y) * dau >= 0)), k = Math.min(1, Math.max(0, (y - P[i - 1][1]) / (P[i][1] - P[i - 1][1]))); return (1 - (D[i - 1] + (D[i] - D[i - 1]) * k) / T) / 1.01; }; };
 const dl = thuoc(LEN), dx = thuoc(XUONG);
-/** Dải mực chạy lên như băng ghi. chay: dãy mốc phần đã chạy (1 là đủ một bước); bam: ngòi bám vào cuối nét (0 đến 1); keo: cuối nét bị ngòi kéo xuống thêm; nhac: ngòi nhấc thêm [tx, ty]; r: ngả, quanh mũi ngòi; lac: đuôi ngòi vẫy theo sóng; cach: mũi ngòi so với cuối nét; hep: ngòi sát vào nét hơn khi lượn sang phải (giữ thanh ngang trong khung). */
-export const bangGhi = (dur, { chay, bam, keo, nhac: [nx, ny], r, lac, cach = [1.4, 0.35], hep = 0 }) => {
-  const S = doc(dur, chay), B = doc(dur, bam), K = doc(dur, keo), X = doc(dur, nx), V = doc(dur, ny), R = doc(dur, r), op = yenDong(dur), mui = (t) => dai(DUOI + K(t) + S(t) * DAI);
+/** Dải mực chạy lên như băng ghi. chay: dãy mốc phần đã chạy (1 là đủ một bước, tối đa 2); bam: ngòi bám vào cuối nét (0 đến 1); keo: cuối nét bị ngòi kéo xuống thêm; nhac: ngòi nhấc thêm [tx, ty]; r: ngả, quanh mũi ngòi; lac: đuôi ngòi vẫy theo sóng; cach: mũi ngòi so với cuối nét; hep: ngòi sát vào nét hơn khi lượn sang phải (giữ thanh ngang trong khung); som: đuôi ngả trước mũi bao nhiêu ms, để má ngòi tránh kịp bụng sóng. */
+export const bangGhi = (dur, { chay, bam, keo, nhac: [nx, ny], r, lac, cach = [1.4, 0.35], hep = 0, som = 0 }) => {
+  const S0 = doc(dur, chay), moc = Array.from({ length: dur }, (_, t) => t).find((t) => S0(t) > 1), qua = moc ? [moc - 1, moc] : [], S = (t) => (S0(t) > 1 ? S0(t) - 1 : S0(t)), B = doc(dur, bam), K = doc(dur, keo), X = doc(dur, nx), V = doc(dur, ny), R = doc(dur, r), op = yenDong(dur), mui = (t) => dai(DUOI + K(t) + S(t) * DAI);
   return {
-    ngoi: khung(dur, "6.49 19.57", undefined, (t) => ({ tx: X(t) + B(t) * (mui(t) + cach[0] - hep * (mui(t) - 1.04) - 6.49), ty: V(t) + B(t) * (DUOI + K(t) + cach[1] - 19.57), r: R(t) - B(t) * lac * (mui(t) - 2.35) })),
+    ngoi: khung(dur, "6.49 19.57", undefined, (t) => ({ tx: X(t) + B(t) * (mui(t) + cach[0] - hep * (mui(t) - 1.04) - 6.49), ty: V(t) + B(t) * (DUOI + K(t) + cach[1] - 19.57), r: R(t) - B(t) * lac * (mui(t + som) - 2.35) })),
     yen: { o: "12 12", op: op.yen },
-    len: { ...khung(dur, "12 12", undefined, (t) => ({ ty: -S(t) * DAI, d: dl(TREN + S(t) * DAI) })), op: op.dong },
-    xuong: { ...khung(dur, "12 12", undefined, (t) => ({ ty: -S(t) * DAI, d: dx(DUOI + K(t) + S(t) * DAI) })), op: op.dong },
+    len: { ...khung(dur, "12 12", undefined, (t) => ({ ty: -S(t) * DAI, d: dl(TREN + S(t) * DAI) }), qua), op: op.dong },
+    xuong: { ...khung(dur, "12 12", undefined, (t) => ({ ty: -S(t) * DAI, d: dx(DUOI + K(t) + S(t) * DAI) }), qua), op: op.dong },
   };
 };
 const cong = (c) => net("yen", CONG, c) + net("len", LEN + DU, c, AN) + net("xuong", XUONG + DU, c, AN);
@@ -35,7 +35,7 @@ const DUR = 960;
 export default {
   y: "Ngòi ghé sang chạm cuối nét cong, lượn trái phải như kim máy ghi, nét mực chạy ngược lên thành sóng theo đúng tay ngòi, rồi ngòi nhấc về chỗ",
   spec: spec(DUR, bangGhi(DUR, {
-    chay: "160L 0, 560S 1", bam: "15L 0, 155S 1, 575L 1, 790G .04, 948L .04, 958L 0", keo: "1L 0", nhac: ["1L 0", "90S -1.2, 165S 0, 570L 0, 660S -1.2, 760S 0"], r: "55L 0, 185S 23, 560L 23, 715G -2, 870G 0", lac: 5, hep: 0.36,
+    chay: "160L 0, 560S 1", bam: "15L 0, 155S 1, 575L 1, 790G .04, 948L .04, 958L 0", keo: "1L 0", nhac: ["1L 0", "90S -1.2, 165S 0, 570L 0, 660S -1.2, 760S 0"], r: "55L 0, 185S 16, 560L 16, 715G -2, 870G 0", lac: 11, cach: [1.95, 0.35], hep: 0.27, som: 26,
   }), { tron: true }),
   ve: {
     outline: cong(2) + net("ngoi", KHE, 2) + net("ngoi", NGOI) + net("ngoi", THANH) + mang("ngoi", LO, 2) + net("ngoi", LO, 2),

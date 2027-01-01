@@ -77,6 +77,8 @@ const mucCua = ([a, b]) => [...MUC.filter((m) => m < 0.1 - a).map((m) => -m).rev
 const tenMuc = (m) => (m ? `v${m < 0 ? "a" : "d"}${Math.round(Math.abs(m) * 100)}` : "yenv");
 /** Độ cong của cung dài "dai" có độ võng s. */
 const congCua = (s, dai) => { const y = Math.abs(s); if (y < 1e-4) return 0; let a = 0, b = Math.PI / dai; for (let i = 0; i < 40; i++) { const k = (a + b) / 2; if ((1 - Math.cos((k * dai) / 2)) / k < y) a = k; else b = k; } return Math.sign(s) * a; };
+/** Mốc đổi hình ngay trước khung 60 Hz thứ i: 11,3 ms sau khung trước (không khung nào của màn 75 đến 240 Hz rơi vào), dịch thêm nếu sát lưới lấy mẫu của bộ máy (mốc cách nhau dưới 0,5 ms bị bỏ). Bật: t L 0, t+0.6 L 1. Tắt: t-1 L 1, t-0.4 L 0. */
+export const mocDoi = (i, dur) => { const b = dur / KHUNG(dur); let t = (i - 0.32) / 0.06; while ([-1, 0, 0.6].some((d) => Math.abs((t + d) / b - Math.round((t + d) / b)) * b < 0.6)) t += 0.1; return +t.toFixed(1); };
 /**
  * Bộ phận của vạch: di: hai đầu vạch đi tới; vong: giữa vạch võng thêm so với hai đầu (dương là về phía mũi chỉ); lac: cả vạch chao (độ) quanh giữa.
  * "vach" mang mọi cung (dời, chao liên tục); mỗi cung chỉ bật tắt, cung đang hiện là nấc gần độ võng thật nhất. Cung đặt theo chỗ đứng trung bình (2/3 độ võng) nên đổi nấc lệch không quá 0,07.
@@ -85,10 +87,10 @@ export const vachCong = (dur, { huong, vach: { f: F, vong: VG } }, moc) => {
   const [di, vg, lac] = ["di", "vong", "lac"].map((k) => (moc[k] ? doc("tx", moc[k], dur) : () => 0)), M = HUONG[huong], o0 = M([F, 0]), CAC = mucCua(VG);
   const cho = (t) => { const a = lac(t) / DO, g = (vg(t) * 2) / 3; return tru(M([F + di(t) + g * Math.cos(a), g * Math.sin(a)]), o0); };
   const o = o0.map(so).join(" "), gan = (g) => CAC.reduce((p, q) => (Math.abs(q - g) < Math.abs(p - g) ? q : p)), doan = [];
-  // Đổi cung ở 0,6 khung, trong 0,2 ms: màn 60 đến 240 khung hình mỗi giây đều chỉ thấy đúng một cung. Mốc tắt trừ 1 ms vì track() tự cho phần sắp ẩn ở lại thêm 1 ms.
+  // Đổi cung giữa hai khung hình, trong 0,6 ms, để khung nào cũng chỉ thấy đúng một cung. Mốc tắt trừ 1 ms vì track() tự cho phần sắp ẩn ở lại thêm 1 ms.
   const n = KHUNG(dur);
-  for (let i = 0; i <= n; i++) { const m = i > n - 2 ? 0 : gan(vg((dur * i) / n)); if (doan.at(-1)?.m !== m) doan.push({ m, t: i && +((dur * (i - 0.4)) / n).toFixed(1) }); }
-  const op = (m) => doan.map((d, i) => (d.m !== m ? "" : `${i ? `${d.t}L 0, ${so(d.t + 0.2)}L 1` : "0L 1"}${doan[i + 1] ? `, ${so(doan[i + 1].t - 1)}L 1, ${so(doan[i + 1].t - 0.8)}L 0` : ""}`)).filter(Boolean).join(", ");
+  for (let i = 0; i <= n; i++) { const m = i > n - 2 ? 0 : gan(vg((dur * i) / n)); if (doan.at(-1)?.m !== m) doan.push({ m, t: i && mocDoi(i, dur) }); }
+  const op = (m) => doan.map((d, i) => (d.m !== m ? "" : `${i ? `${d.t}L 0, ${so(d.t + 0.6)}L 1` : "0L 1"}${doan[i + 1] ? `, ${so(doan[i + 1].t - 1)}L 1, ${so(doan[i + 1].t - 0.4)}L 0` : ""}`)).filter(Boolean).join(", ");
   return {
     vach: { o, tx: gon((t) => cho(t)[0], dur, SAI.tx), ty: gon((t) => cho(t)[1], dur, SAI.ty), ...(moc.lac ? { r: gon(lac, dur, SAI.r) } : {}) },
     ...Object.fromEntries([...new Set(doan.map((d) => d.m))].map((m) => [tenMuc(m), { o, up: "vach", op: (m === doan[0].m ? "" : "0L 0, ") + op(m) }])),

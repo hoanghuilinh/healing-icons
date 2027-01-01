@@ -1,7 +1,7 @@
 import { tamTron, nhipTam, veTamTron } from "./circle-caret-down.mjs";
 import { doc } from "../ky-td/_td.mjs";
-/** Tam giác lăn trên vành chảo: goc là hướng từ tâm (độ, 0 phải, 90 đáy, 180 trái), xa là cách tâm bao nhiêu. Trả { x, y } cho nhipTam. Đổi góc chỉ khi xa khác 0. */
-export const lanChao = (dur, { goc, xa }) => { const [G, A] = [goc, xa].map((m) => doc("x", m, dur)); return { x: (t) => A(t) * Math.cos((G(t) * Math.PI) / 180), y: (t) => A(t) * Math.sin((G(t) * Math.PI) / 180) }; };
+/** Tam giác lăn trên vành chảo: goc là hướng từ tâm (độ, 0 phải, 90 đáy, 180 trái), xa là cách tâm bao nhiêu. Trả { x, y } cho nhipTam. Đổi góc chỉ khi xa khác 0. Vòng dạt ngang (h: 0) thì đưa cùng dãy `dat` vào đây, nếu không tam giác ở lại theo khung và lệch khỏi chảo. */
+export const lanChao = (dur, { goc, xa, dat = "1L 0" }) => { const [G, A, D] = [goc, xa, dat].map((m) => doc("x", m, dur)); return { x: (t) => A(t) * Math.cos((G(t) * Math.PI) / 180) + D(t), y: (t) => A(t) * Math.sin((G(t) * Math.PI) / 180) }; };
 export const T = tamTron(90);
 export default {
   y: "Như viên bi trong chảo: tam giác trượt ngược lên vách phải, tuột vòng qua đáy rồi lao vút lên vách trái, mũi ngóc theo dốc, chững lại một nhịp rồi trôi về giữa, vòng nghiêng theo sức nặng của nó",

@@ -5,6 +5,7 @@ import { CHAY } from "./arrows-opposite-direction-x.mjs";
 import { doc } from "../ky-td/_td.mjs";
 // Gốc của DẤU GÓC TRONG VÒNG (circle-chevron-*): ghép nhipGoc, veGoc (chevron-down.mjs) với nhipVong, veVong (circle-arrow-down.mjs).
 //   const G = [gocTron(90, { n, them })]     dấu góc nhỏ trong vòng, h: 0 phải, 90 xuống, 180 trái, 270 lên. Nhiều dấu (circle-chevron-expand) thì đưa nhiều hình, `d` là đỉnh riêng từng dấu
+//     Hai dấu: `h` 225 và 45 (circle-chevron-expand), 315 và 135 (circle-chevron-expand-2), `L: 4`, `d` là toạ độ góc vuông trong SVG, `tien` tối đa 2. Hàm không đo khe giữa hai dấu
 //   spec: nhipGocTron(G, dur, [NHỊP của từng dấu], { h, dat, doc, ngang }, { cach })
 //     NHỊP như nhipGoc: tien, x, y, m, c, l và từng cánh ma mb, ca cb, la lb; đi theo KHUNG, không theo vòng. Vòng như nhipVong
 //   ve: veGocTron(G, { to, toDuo })          hai path gốc Fill và Fill Duo (toDuo là path của riêng dấu góc)

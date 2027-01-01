@@ -31,6 +31,8 @@ Siết bản tự do còn tối đa 4 đơn vị (Linh chốt 31/12/2026): đã 
 
 ## Đợt 11
 
+Phạm vi (phiên A chuyển lời Linh, 01/01/2027): làm trọn đủ 20 nhóm đợt 11 rồi dừng, không sang đợt 14, không viết ý trước. Xong thì ghi tiến độ, bài học, icon yếu, push, nhắn A một tin.
+
 | Nhóm | Icon | Trạng thái | Ghi chú |
 |---|---|---|---|
 | 11/1 | arrows-left-right-trail, arrows-opposite-direction-x, arrows-opposite-direction-y, arrows-reduce-diagonal, arrows-reduce-diagonal-2 | xong | soát độc lập 2 lần; chưa xem chạy thật, Lottie, Safari, Firefox |

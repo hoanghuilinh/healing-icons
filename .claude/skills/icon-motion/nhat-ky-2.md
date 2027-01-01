@@ -179,3 +179,5 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Hai nét song song sát nhau dưới 0,5 đơn vị thì ở 16 và 24 px thành một vạch dày: để hẳn khe hoặc che hẳn (`arrow-door-out-2`, `arrow-door-out-3`).
 - Nét cong vẽ sẵn theo nhiều độ võng, mỗi khung hiện một nét: hết gợn mép; đổi nét đúng giữa hai khung của lưới 60 (`arrow-bold-right-from-line`).
 - Vật né thì cái đuổi phải chạy trước 15 đến 20 ms, né trước là ngược nhân quả (`arrow-dot-rotate-anticlockwise` tự do).
+- Vật bị ném đi: khe phải tăng ngay từ lúc rời tay, khe tụt xuống là tay đuổi kịp vật (`arrow-from-corner-up-left`).
+- Tên xuyên vạch quá khoảng 200 ms thì đọc thành icon khác (`arrow-left-from-line` với `arrow-through-line-*`).

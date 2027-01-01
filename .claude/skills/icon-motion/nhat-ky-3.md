@@ -280,3 +280,8 @@
 | `caret-up-from-line` | nắp ấm sôi nảy dọc lập cập rồi bị hơi hất bay |
 | `caret-up-right-down-left` | chong chóng quay nửa vòng, cánh văng ra |
 | `caret-up-to-line` | cử tạ, đẩy hụt bị đè bẹp rồi tống đòn lên |
+| `circle-arrow-left` | tên dồn vào thành phải như lò xo rồi bật sang đập thành trái |
+| `circle-arrow-out` | vòng mím miệng, phồng lên rồi bóp phụt tên ra |
+| `circle-arrow-right` | vòng lăn như bánh xe, tên trễ lại rồi trượt tới, ngả nghiêng giữ thăng bằng |
+| `circle-arrow-up` | khinh khí cầu trĩu xuống rồi bốc lên, đáy rời đất sau |
+| `circle-arrows-opposite-direction` | máy hai xi lanh, hai pít tông đóng so le, vòng nghiêng nhẹ theo |

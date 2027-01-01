@@ -193,3 +193,4 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Đường xu hướng không được duỗi thẳng hẳn và mũi lên không được nằm thấp hơn khớp trước quá lâu: mất nghĩa trend (`arrow-trend-up`).
 - Chùm bốn mũi tên xoay qua tư thế chữ thập khi đang thu là đọc thành icon di chuyển: bung ngay trong lúc xoay (`arrow-triangle-line-expand`).
 - `tamGiac` có `bep` ở hướng chéo: góc nhảy giữa 180 và -180 độ, dùng `haiMui` (đã nối góc sẵn) ở arrow-triangle-line-expand-diagonal.mjs. Bật `bep` ở ve mà spec thiếu `bep` thì đầu mũi biến mất, motion:ky vẫn in đạt: phải nhìn ảnh.
+- Vật đối xứng quay quanh trục chỉ thấy phập phồng: thêm lắc nghiêng lệch pha một phần tư vòng thì hai lần khép khác nhau, đọc ra quay (`arrow-triangle-line-left`).

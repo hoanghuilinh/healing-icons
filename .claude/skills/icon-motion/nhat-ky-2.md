@@ -171,3 +171,5 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Vật bị cửa đập: cánh tới sát rồi vật mới rời, khe phải giảm trước khi bung (`arrow-door-in`).
 - Hàm `doc()` của bản tự do coi mốc L là nhảy thẳng; muốn đi dần dùng S, F, O, G.
 - Đổi độ dài nét thẳng bằng kênh `d` (nét chạy) trên một nét liền, nhẹ và sạch hơn ghép khúc; `up` chỉ lồng được một cấp (`arrow-down-to-line`).
+- Sóng chạy qua chuỗi chấm trên vòng: chỉ 2 đến 3 chấm rời vòng cùng lúc, nhiều hơn là vòng méo (`arrow-dotted-rotate-anticlockwise`).
+- Mũi tên chéo nghiêng quá khoảng 15 độ thì ở cỡ nhỏ đọc thành hướng khác (`arrow-down-left`).

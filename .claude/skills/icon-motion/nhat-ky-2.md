@@ -185,3 +185,5 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Hình thay nhau theo nấc: đổi 11,3 ms sau khung 60 Hz, trong 0,6 ms (bộ máy bỏ mốc cách nhau từ 0,5 ms trở xuống, ngắn hơn là bị kéo thành mờ cả khung); đo phải qua `samplePlan`, không đo trên số khai báo (`vachCong` ở `arrow-bold-right-from-line`).
 - Phanh sát vạch thì vạch phải đứng yên, vạch oằn là đọc thành bị húc (`arrow-left-to-line`).
 - `tenManh`: chỉ đưa `x`, `y` mà không có `mui` hoặc `duoi` thì thân bị vẽ dài hết cỡ `toi`; thêm mốc `duoi`.
+- Cánh đập phải chạy trước thân 30 đến 50 ms, cùng mốc mà thân dùng cong O, cánh dùng cong S thì mình bay trước cánh (`arrow-symbol-down-left`).
+- Hai cánh luân phiên phải lệch pha 60 đến 80 ms, không thì thành đầu mũi lắc cả khối (`arrow-symbol-left`).

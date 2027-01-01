@@ -10,8 +10,8 @@ const DUR = 1000;
 export default {
   y: "Hai mũi tên kéo co qua sợi dây vô hình: mũi trên giật mạnh lôi tuột mũi dưới lên, mũi dưới ghì lại rồi giật trả lôi mũi trên xuống, cuối cùng hai bên cân nhau về chỗ",
   spec: spec(DUR, haiMui(DUR, HAI, [
-    { mui: "120S -1.4, 225F 3.1, 385S 2.7, 430L 2.7, 555F -2.2, 660S -2.4, 830S .4, 960S 0", duoi: "120S -1.5, 232F 2.2, 385S 2, 528F -2.7, 660S -2.5, 840S .3, 965S 0", lac: "440L 0, 540S 7, 660S -5, 830S 0" },
-    { mui: "120S 1.3, 262F -2.2, 385S -2.4, 410L -2.4, 510F 3.1, 660S 2.9, 820S -.5, 960S 0", duoi: "120S 1.3, 244F -2.5, 395S -2.2, 516F 2.3, 660S 2.2, 830S -.4, 965S 0", lac: "150L 0, 250S 7, 385S -5, 520S 0" },
+    { mui: "120S -1.5, 225F 3.5, 385S 3.3, 430L 3.3, 555F -3.5, 660S -3.8, 830S .4, 960S 0", duoi: "120S -1.6, 232F 3.1, 385S 3, 526F -3.8, 660S -3.7, 840S .3, 965S 0", lac: "440L 0, 540S 7, 660S -5, 830S 0" },
+    { mui: "120S 1.4, 262F -3.5, 385S -3.8, 410L -3.8, 510F 3.5, 660S 3.4, 820S -.5, 960S 0", duoi: "120S 1.4, 241F -3.5, 395S -3.5, 518F 3.1, 660S 3.1, 830S -.4, 965S 0", lac: "150L 0, 250S 7, 385S -5, 520S 0" },
   ]), { tron: true }),
   ve: veTamGiac(HAI),
 };

@@ -2,7 +2,7 @@ import { spec } from "./_dung.mjs";
 import { tenManh, veManh } from "./arrow-down-to-line.mjs";
 import { hinhCheo } from "./arrow-down-left.mjs";
 export const HINH = hinhCheo(1, 1);
-const DUR = 920;
+const DUR = 900;
 export default {
   y: "Mũi tên nhấc lên rồi nẩy xuống như quả bóng qua hai bậc cầu thang: chạm bậc trên, thân dồn ngắn, bật vồng qua mép, rơi xuống bậc dưới dồn mạnh hơn, rồi thu về chỗ",
   spec: spec(DUR, {

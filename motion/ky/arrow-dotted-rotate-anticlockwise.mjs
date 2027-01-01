@@ -24,8 +24,8 @@ const DUR = 940;
 export default {
   y: "Mũi tên vòng rụt lại phía sau rồi quất tới, hất chấm sát mũi nhảy tót vào trong, sóng truyền lần lượt qua tám chấm chạy vòng tới đuôi cung, đuôi bị hích đẩy mũi nhích tới rồi yên",
   spec: chamSong(DUR, {
-    mui: "170S -25, 190L -25, 285F 9, 330L 9, 450S 0, 545L 0, 610O 4.5, 830S 0", bot: "170S 19, 200L 19, 330S 0, 540L 0, 610O 7, 760S 0", canh: "170S .12, 280S 0",
-    song: { t: 242, cach: 39, nhay: -2.7, len: 80, xuong: 130, qua: 0.55 }, het: 880,
+    mui: "170S -25, 190L -25, 285F 6.3, 310L 6.3, 430S 0, 530L 0, 595O 4.5, 800S 0", bot: "170S 19, 200L 19, 330S 0, 525L 0, 595O 7, 745S 0", canh: "170S .12, 280S 0",
+    song: { t: 242, cach: 36, nhay: -1.8, len: 50, xuong: 85, qua: 0.3 }, het: 880,
   }),
   ve: { outline: cham(2) + ten(RO), "outline-duo": mang("nen", DIA, 2, 'opacity=".3"') + cham(1) + ten(RO), fill: cham(2) + ten(mang("yen", TO)), "fill-duo": mo(0.4, cham(2)) + ten(mang("yen", TO)) },
 };

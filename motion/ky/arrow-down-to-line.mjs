@@ -4,6 +4,7 @@ import { doc } from "../ky-td/_td.mjs";
 // Lúc thẳng: thân là một nét liền (tl) gắn vào mũi, dài ngắn bằng kênh d (giấu bớt từ đuôi); vạch là một nét liền (vl). Lúc cong mới đổi sang chuỗi khúc (t0.., v0..), đổi đúng khung hình lúc hai hình trùng nhau.
 // Khúc không mang đầu tròn dày bằng nét (chỗ chồng sẽ thành hạt), chỉ có chấm nhỏ hơn nét che khe ở khớp. Bộ phận "ten" mang cả mũi tên nghiêng và dời (up một cấp), nên khúc chỉ phải tả phần cong.
 // Mốc của khúc được khớp lại bằng các đường cong có tên (hàm khop), không ghi từng khung.
+// DUR nên là bội của 50 ms: lệch lưới 60 khung mỗi giây thì các khúc lệch nhau ở khớp (răng cưa); mốc của uon, duoi đổi nhanh cũng nên nằm trên lưới.
 //   dùng: spec(DUR, { ...tenManh(DUR, HINH, mốc), ...vachVong(DUR, HINH.vach, mốc) }, { tron: true }), ve: veManh(HINH, {...})
 // HINH: mui [x, y] đỉnh mũi; huong [x, y] hướng chỉ, dài 1 ([0,1] xuống, [-1,0] trái, [-CHEO, CHEO] xuống trái...); dai: thân lúc nghỉ; toi: thân dài nhất khi động; canh: dài mỗi cánh;
 //   khuc: số khúc thân, chỉ ghi khi thân có uốn; vach: { tam: [x, y] giữa vạch, huong: chiều võng dương, dai, khuc: số khúc, chẵn, mặc định 8 }.
@@ -15,7 +16,7 @@ const nhan = (moc, k) => (moc && Math.abs(k) > 1e-6 ? moc.replace(/(-?[\d.]+)(?=
 const gon = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined));
 /** Khoảng [a, b] trọn khung hình bao lấy mọi lúc f vượt nguong (cong ít hơn thế thì mắt không thấy, cứ để nét liền). */
 const khoang = (f, dur, nguong) => { let a = -1, b = -1; const n = Math.floor(dur / KHUNG - 0.3); for (let i = 0; i <= n * 4; i++) if (Math.abs(f((i * KHUNG) / 4)) > nguong) { if (a < 0) a = Math.max(0, Math.ceil(i / 4) - 1); b = Math.floor(i / 4) + 1; } return a < 0 ? null : [a, Math.min(b, n)]; };
-const mau = new Map(["L", "S", "O", "F", "G"].map((c) => [c, doc("tx", `0L 0, 1000${c} 1`, 1000)]));
+const mau = new Map([["L", (t) => t / 1000], ...["S", "O", "F", "G"].map((c) => [c, doc("tx", `0L 0, 1000${c} 1`, 1000)])]);
 /** Thời điểm được đặt mốc: lưới khung hình và chính các mốc đã viết tay. */
 const nut = (...moc) => moc.flatMap((m) => (m ?? "").split(",").map(parseFloat).filter((x) => x > 0));
 /** Tìm ít mốc nhất để f trong khoảng [a, b] khung hình lệch không quá sai. */

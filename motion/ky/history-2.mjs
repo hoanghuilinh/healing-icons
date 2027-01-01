@@ -11,8 +11,8 @@ export const anNha = (dur, Q, { s = () => 1, x = () => 0, y = () => 0, van = 0 }
   const luc = (g) => { let t = 0; while (Q(t) > g && t < dur) t += 0.5; return t; };
   return nhe(Object.fromEntries(CHAM.map(([g, cx, cy], i) => {
     // Mũi (nửa nét 1) chạm mép chấm (bán kính 1) khi còn cách 11,8 độ; đuôi cách chấm 11,8 độ thì chấm đã lọt hẳn ra ngoài.
-    const t0 = luc(-(202.27 - g - 12)), t1 = luc(-(202.27 - g - 1)), t2 = luc(-(450 - g - 1)), t3 = Math.max(t2 + 45, luc(-(450 - g + 12)));
-    const co = quay([[0, 1], [t0, 1, muot], [t1, 0.02, muot], [t2, 0.02, muot], [t3, 1.25, em], [t3 + 90, 1, muot], [dur, 1, muot]]), ra = quay([[0, 0], [Math.max(1, t0 - 60), 0, muot], [t0, van, em], [t1, 0, muot], [t2, 0, muot], [t3, van, em], [t3 + 110, 0, muot], [dur, 0, muot]]);
+    const t0 = luc(-(202.27 - g - 12)), t1 = Math.max(t0 + 34, luc(-(202.27 - g - 1))), t2 = luc(-269) + 45 * i, t3 = t2 + 42; // đuôi nhả từng chấm cách nhau 45 ms
+    const co = quay([[0, 1], [t0, 1, muot], [t1, 0.02, muot], [t2, 0.02, muot], [t3, 1.25, (u) => u], [t3 + 90, 1, muot], [dur, 1, muot]]), ra = quay([[0, 0], [Math.max(1, t0 - 60), 0, muot], [t0, van, em], [t1, 0, muot], [t2, 0, muot], [t3, van, em], [t3 + 110, 0, muot], [dur, 0, muot]]);
     return ["h" + i, khung(dur, `${cx} ${cy}`, undefined, (t) => { const k = s(t), r = 9.6667 * k + ra(t), c = Math.cos(g * RAD), d = Math.sin(g * RAD); return { tx: 12 + r * c - cx + x(t), ty: 12 + r * d - cy + y(t), s: k * co(t) }; }, [t0, t1, t2, t3].filter((t) => t > 0 && t < dur))];
   })));
 };
@@ -20,14 +20,16 @@ export const veCham = (c) => CHAM.map(([, x, y], i) => mang("h" + i, `M${x - 1} 
 const DUR = 1000, S = quay([[0, 1], [110, 0.946, muot], [690, 0.946, muot], [850, 1, muot], [DUR, 1, muot]]);
 /** Bốn miếng đớp: chạy tới theo bốn nhịp, nhịp nào cũng gần khựng rồi mới vồ. */
 export const dop = (u) => u - (0.85 * Math.sin(8 * Math.PI * u)) / (8 * Math.PI);
+/** Phóng vù: bật nhanh, chạy đều, hãm dài. */
+export const vut = (u, a = 0.08, b = 0.4) => { const v = 1 / (1 - (a + b) / 2); return u < a ? (v * u * u) / (2 * a) : u > 1 - b ? 1 - (v * (1 - u) ** 2) / (2 * b) : v * (u - a / 2); };
 /** Hai ngạnh cụp thêm mỗi lần đớp. */
 export const nhai = (dur, a, b, c, d) => (t) => (t < a ? 6 * muot(t / a) : t < b ? 6 + 3 * Math.sin((4 * Math.PI * (t - a)) / (b - a)) ** 2 : t < c ? 6 : t < d ? 6 * (1 - muot((t - c) / (d - c))) : 0);
-const VONG = quay([[0, 0], [115, 10, em], [400, -88, dop], [715, -366, (u) => deu(u, 0.2)], [870, -360, muot], [DUR, -360, muot]]);
+const VONG = quay([[0, 0], [115, 10, em], [385, -88, dop], [680, -366, vut], [850, -360, muot], [DUR, -360, muot]]);
 export default {
   y: "Mũi tên là cái miệng háu ăn: lùi lấy đà rồi chạy ngược, đớp từng nhịp nuốt lần lượt bốn chấm thời gian trước mặt, no rồi phóng vù vòng qua đỉnh về chỗ thì đuôi nhả lại từng chấm phía sau, kim phút bị kéo quay lùi theo",
   spec: spec(DUR, { ...dongHo(DUR, C, {
-    a: { quay: VONG, cup: nhai(DUR, 115, 400, 700, 860), gai: "110S .14, 700L .14, 860G 0" },
-    phut: quay([[0, 0], [125, 16, em], [145, 16, em], [400, -62, dop], [730, -367, (u) => deu(u, 0.2)], [875, -360, muot], [DUR, -360, muot]]), gio: "120S -6, 540L -6, 610O 18, 740S -3, 870G 0", nphut: "110S .1, 690L .1, 850G 0", ngio: "110S .38, 690L .38, 850G 0", s: S,
+    a: { quay: VONG, duoi: "115S 5, 180L 5, 300S 0", cup: nhai(DUR, 115, 385, 700, 860), gai: "110S .14, 700L .14, 860G 0" },
+    phut: quay([[0, 0], [125, 16, em], [145, 16, em], [385, -62, dop], [725, -367, (u) => deu(u, 0.2)], [875, -360, muot], [DUR, -360, muot]]), gio: "120S -6, 540L -6, 610O 18, 740S -3, 870G 0", nphut: "110S .1, 690L .1, 850G 0", ngio: "110S .38, 690L .38, 850G 0", s: S,
   }), ...anNha(DUR, VONG, { s: S }) }, { tron: true }),
   ve: veDongHo(C, { vongDam: true, them: veCham, nghi: {
     net: "M12 21.667c5.339 0 9.667-4.328 9.667-9.667S17.339 2.333 12 2.333c-4 0-7.433 2.43-8.902 5.894M2.5067 4.4067L3.0507 8.3333 6.976 7.7907", kim: "M12 6.333V12l4.333 3",

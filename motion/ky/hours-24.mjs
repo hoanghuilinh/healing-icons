@@ -15,7 +15,7 @@ export const bong = (u) => u + 0.06 * Math.sin(2 * Math.PI * u);
 const DUR = 1000, Q = quay([[0, 0], [115, 4, muot], [188, 2, muot], [415, -119, bong], [640, 7, bong], [800, -2, muot], [920, 0, muot], [DUR, 0, muot]]);
 export default {
   y: "Hai số chơi bóng chuyền qua vòm trời: số 4 nhún rồi nhảy đội ngược mũi tên, mũi tên bay vòng qua đỉnh sang trái, số 2 nhảy lên đội trả, mũi tên bay về bên phải và số 4 hụp đầu đón",
-  spec: spec(DUR, vomSo(DUR, { quay: Q, rut: quay([[0, 0], [300, 0, muot], [400, 8, muot], [440, 8, muot], [560, 0, muot], [DUR, 0, muot]]) },
+  spec: spec(DUR, vomSo(DUR, { quay: Q, rut: quay([[0, 0], [300, 0, muot], [400, 4, muot], [440, 4, muot], [560, 0, muot], [DUR, 0, muot]]) },
     { ty: "322L 0, 415O -4, 432L -4, 560F 0", tx: "322L 0, 415O .7, 432L .7, 560S 0", sy: "225L 1, 310S .84, 322L .84, 395O 1, 560L 1, 605O .86, 720G 1.02, 820G 1", sx: "225L 1, 310S 1.06, 322L 1.06, 395O 1, 560L 1, 605O 1.06, 720G 1" },
     { ty: "108L 0, 188S -1.8, 255O -3, 350F 0", sy: "95S .84, 108L .84, 175O 1, 350L 1, 395O .88, 490G 1, 610L 1, 660O .87, 790G 1.02, 880G 1", sx: "95S 1.05, 108L 1.05, 175O 1, 350L 1, 395O 1.05, 490G 1, 610L 1, 660O 1.05, 790G 1" },
     "100S 6, 640L 6, 820G 0", "100S .14, 640L .14, 820G 0", "100S .95, 640L .95, 830G .99"), { tron: true }),

@@ -1,8 +1,8 @@
-import goc, { C, da } from "../ky/history.mjs";
+import goc, { C, da, toi, ham } from "../ky/history.mjs";
 import { dongHo, muot, em } from "../ky/clock-rotate-clockwise.mjs";
-import { quay, deu } from "../ky/circle-dashed-clock.mjs";
+import { quay } from "../ky/circle-dashed-clock.mjs";
 import { spec } from "./_td.mjs";
-const DUR = 1080, K = da(DUR, [[0, 0], [150, 48, em], [172, 48, em], [712, -368, (u) => deu(u, 0.15)], [880, -360, muot], [DUR, -360, muot]], -236, [770, -368, 920]), bay = (u) => 1 - (1 - u) ** 2;
+const DUR = 1080, K = da(DUR, [[0, 0], [150, 48, em], [172, 48, em], [522, -236, toi], [800, -366, ham], [920, -360, muot], [DUR, -360, muot]], -235.9, [735, -367, 900]), bay = (u) => 1 - (1 - u) ** 2;
 export default {
   y: "Kim phút là cái chân đá: vung ngược thật cao lấy đà rồi quay lùi vù, cú đá thứ nhất hất cả đồng hồ văng chéo xuống trái, cú thứ hai đá từ dưới đáy hất đồng hồ văng trả lên phải, vòng thời gian quay lùi trong lúc bay, rồi đồng hồ rơi về chỗ khi kim dừng đúng 12 giờ",
   spec: spec(DUR, dongHo(DUR, C, {

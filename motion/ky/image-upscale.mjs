@@ -19,9 +19,9 @@ export const noAnh = (dur, { no, ten, nui, nang, tre = 28, xoay, anh }) => {
     ...nhe({
       tl: { ...K(`${X} 9.6667`, (t) => ({ ty: -e(t), d: dai(CUNG + CANH - 4, DU)(t) })), ...D }, br: { ...K(`14.3333 ${Y}`, (t) => ({ tx: e(t), d: dai(CUNG + CANH - 4, DU)(t) })), ...D },
       tra: { ...K("14.3333 9.6667", (t) => ({ tx: e(t), ty: -e(t), d: dai(CUNG / 2 + CANH - 4, DU)(t) })), ...D }, trb: { ...K("14.3333 9.6667", (t) => ({ tx: e(t), ty: -e(t), d: dai(CUNG / 2 + CANH - 4, DU)(t) })), ...D },
-      nen: phong(CANH, X, Y), khoi: { ...phong(CANH + 2, 2.6667, 21.3333), ...D }, khoid: phong(CANH + 2, 2.6667, 21.3333),
+      nen: phong(CANH, X, Y), khoi: { ...phong(CANH + 2, 2.6667, 21.3333), ...D }, khoid: phong(CANH + 2, 2.6667, 21.3333), nuig: { ...phong(CANH + 2, 2.6667, 21.3333), ...D },
       ...Object.fromEntries([["nui", X, Y, CANH], ["nuit", 4.6667, 19.3333, CANH - 2], ["nuid", 2.6667, 21.3333, CANH + 2]].map(([n, x, y, l]) => [n, K(`${x} ${y}`, (t) => ({ sx: k(l)(t), sy: k(l)(t) * (1 + h(t)) }))])),
-      ...Object.fromEntries([["nang", 10.6667, 13.3333], ["nangt", 12, 12], ["nangd", 11, 13]].map(([n, x, y]) => [n, K(`${x} ${y}`, (t) => ({ tx: ((x - X) * e(t)) / CANH, ty: (-(Y - y) * e(t)) / CANH - g(t), s: k(CANH)(t) }))])),
+      ...Object.fromEntries([["nang", 10.6667, 13.3333], ["nangt", 12, 12, 0.55], ["nangd", 11, 13]].map(([n, x, y, h = 1]) => [n, K(`${x} ${y}`, (t) => ({ tx: ((x - X) * e(t)) / CANH, ty: (-(Y - y) * e(t)) / CANH - h * g(t), s: k(CANH)(t) }))])),
       ten: K("20.3333 3.6667", (t) => ({ tx: A(t), ty: -A(t) }), null),
       v0: K("3.6667 3.6667", (t) => ({ ty: -G(t), r: -q(t) / 2 }), null), v3: K("20.3333 20.3333", (t) => ({ tx: G(t), r: q(t) / 2 }), null),
       v1: K("11 3.6667", (t) => ({ tx: 0.44 * A(t), ty: -A(t), r: q(t) }), null), v2: K("20.3333 13", (t) => ({ tx: A(t), ty: -0.44 * A(t), r: -q(t) }), null),
@@ -44,13 +44,13 @@ const DUR = 940;
 export default {
   y: "Tấm ảnh co mình về góc rồi phồng phắt lên về phía trên phải, đội vào đuôi mũi tên làm mũi tên bật ra góc kéo khung nét đứt nới rộng theo, núi nhô cao, mặt trời nẩy lên trong ảnh lớn, rồi tất cả xẹp về chỗ",
   spec: spec(DUR, noAnh(DUR, {
-    no: "145S -1.4, 160L -1.4, 325O 2.95, 430L 2.8, 640G -.35, 800G 0", ten: "145S -.3, 195L -.3, 335O 2.45, 435L 2.45, 660G -.25, 820G 0",
+    no: "145S -1.4, 160L -1.4, 325O 2.8, 430L 2.65, 640G -.35, 800G 0", ten: "145S -.3, 195L -.3, 335O 2.53, 435L 2.53, 660G -.25, 820G 0",
     nui: "150S -.12, 200L -.12, 375O .2, 440S .12, 640G -.06, 820G 0", nang: "150S -.5, 210L -.5, 385O 1.1, 620S -.2, 800G 0",
   }), { tron: true }),
   ve: {
     outline: trong() + vien(1) + manh(2) + ten(2),
     "outline-duo": mang("nen", ANH, 2, 'opacity=".3"') + trong() + vien(1) + manh(1) + ten(1),
     fill: mang("yen", "M12.3333 8.6667H5.6666c-1.6543 0-3 1.3457-3 3v6.6667c0 1.6543 1.3457 3 3 3h6.6667c1.6543 0 3-1.3457 3-3v-6.6667c0-1.6543-1.3457-3-3-3M5.6666 19.3334c-.5515 0-1-.4485-1-1v-4.9665c.1103-.014.2192-.0335.3333-.0335 3.5201 0 6.3783 2.6159 6.8692 6zm6.3333-6c-.7364 0-1.3333-.5971-1.3333-1.3333s.5969-1.3333 1.3333-1.3333 1.3333.5971 1.3333 1.3333-.5969 1.3333-1.3333 1.3333") + khoet(LO, mang("khoi", KHOI, 1, AN)) + manh(2) + ten(2),
-    "fill-duo": mo(0.4, mang("khoid", KHOI, 2), manh(2)) + mang("nuid", "M4 14c-.456 0-.9004.0472-1.3333.1269v4.2064c0 1.6543 1.3457 3 3 3h5.6667c0-4.0501-3.2833-7.3333-7.3333-7.3333Z") + mang("nangd", tron(11, 13, 1.6667)) + ten(1),
+    "fill-duo": mo(0.4, mang("khoid", KHOI, 2), manh(2)) + mang("nuid", "M4 14c-.456 0-.9004.0472-1.3333.1269v4.2064c0 1.6543 1.3457 3 3 3h5.6667c0-4.0501-3.2833-7.3333-7.3333-7.3333Z") + mang("nuig", "M2.6667 17V18.3333A3 3 0 0 0 5.6667 21.3333H7Z", 1, AN) + mang("nangd", tron(11, 13, 1.6667)) + ten(1),
   },
 };

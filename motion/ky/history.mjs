@@ -1,18 +1,20 @@
 import { spec } from "./_dung.mjs";
 import { dongHo, veDongHo, muot, em } from "./clock-rotate-clockwise.mjs";
-import { quay, deu } from "./circle-dashed-clock.mjs";
+import { quay } from "./circle-dashed-clock.mjs";
 export const C = { a: { goc: 202.27, dai: 335.9, h: -1 } };
 /** Kim phút cách ngạnh trong của mũi CHAM độ là vừa chạm (khe 0,15 khi cup 6, gai .14, kim dài đủ). */
 export const CHAM = 38;
-const vang = (u) => 1 - (1 - u) ** 1.3;
+const vang = (m) => (u) => 1 - (1 - u) ** m;
+/** Kim: tăng tốc rồi chạy đều tới cú đá cuối; chạm xong thì hãm ngay. */
+export const toi = (u, m = 0.2) => (u < m ? (u * u) / (2 * m) : u - m / 2) / (1 - m / 2), ham = (u) => 1 - (1 - u) ** 1.9;
 /** Kim đá mũi tên: kim chạy liền một mạch (mốc kim), vòng đứng chờ rồi bị đá hai lần, lần nào cũng vọt lên trước rồi chậm dần cho kim đuổi kịp. g2: góc kim ở cú đá thứ hai; het: [lúc vòng tới, quá đích, lúc yên]. Trả vòng, và lúc hai cú đá. */
 export const da = (dur, kim, g2, [t3, qua, t4]) => {
   const P = quay(kim), luc = (g) => { let t = kim.reduce((a, m) => (m[1] >= 0 ? m[0] : a), 0); while (P(t) > g && t < dur) t += 0.5; return t; }, t1 = luc(-CHAM), t2 = luc(g2);
-  return { t1, t2, phut: P, vong: quay([[0, 0], [t1, 0, muot], [t2, g2 + CHAM, vang], [t3, qua, vang], [t4, -360, muot], [dur, -360, muot]]) };
+  return { t1, t2, phut: P, vong: quay([[0, 0], [t1, 0, muot], [t2, g2 + CHAM, vang(1.3)], [t3, qua, vang(1.5)], [t4, -360, muot], [dur, -360, muot]]) };
 };
-const DUR = 1000, K = da(DUR, [[0, 0], [130, 32, em], [150, 32, em], [655, -367, (u) => deu(u, 0.16)], [810, -360, muot], [DUR, -360, muot]], -232, [710, -366, 860]);
+const DUR = 1000, K = da(DUR, [[0, 0], [130, 32, em], [150, 32, em], [470, -232, toi], [735, -365, ham], [850, -360, muot], [DUR, -360, muot]], -231.9, [685, -366, 840]);
 export default {
-  y: "Kim phút là cái chân đá: giơ lên lấy đà rồi quay ngược vù, đá vào mũi tên làm vòng thời gian vọt chạy lùi, lướt qua làm kim giờ giật nẩy, kim đuổi kịp mũi tên đá thêm một cú, vòng lăn nốt về chỗ và kim dừng đúng 12 giờ",
+  y: "Kim phút là cái chân đá: giơ lên lấy đà rồi quay ngược vù, đá vào mũi tên làm vòng thời gian vọt chạy lùi, lướt qua làm kim giờ giật nẩy, kim đuổi kịp mũi tên đá thêm một cú, vòng lại vọt đi về chỗ còn kim hãm lại, thong thả dừng đúng 12 giờ",
   spec: spec(DUR, dongHo(DUR, C, {
     a: { quay: K.vong, cup: "130S 6, 690L 6, 860G 0", gai: "130S .14, 690L .14, 860G 0" },
     phut: K.phut, gio: `130S -5, ${K.t2 - 25}L -5, ${K.t2 + 45}O 20, 700S -3, 840G 0`, ngio: "130S .38, 680L .38, 840G 0", s: "130S .946, 690L .946, 860G 1",

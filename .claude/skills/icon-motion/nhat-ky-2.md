@@ -174,3 +174,5 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Sóng chạy qua chuỗi chấm trên vòng: chỉ 2 đến 3 chấm rời vòng cùng lúc, nhiều hơn là vòng méo (`arrow-dotted-rotate-anticlockwise`).
 - Mũi tên chéo nghiêng quá khoảng 15 độ thì ở cỡ nhỏ đọc thành hướng khác (`arrow-down-left`).
 - `doc()` đã sửa 01/01/2027: mốc `L` đi đều tới giá trị cuối (trước đó nhảy thẳng).
+- Hình ghép nhiều khúc: `DUR` là bội của 50 ms để mốc trùng lưới 60 khung, lệch lưới thì khớp bị răng cưa (`arrow-down-right`).
+- Vật rơi khỏi vạch: muốn khe dưới 4 mà vẫn rơi sâu thì để thân giãn dài lúc rơi, đuôi theo sau (`arrow-down-from-line`).

@@ -13,7 +13,7 @@ export default {
   spec: spec(DUR, tenRoiGoc(DUR, HINH, {
     tam: TAY,
     ten: { mui: "210S -3, 245L -3, 320F -.6, 420O 3, 500L 3, 720S -.5, 860S 0", duoi: "210S -3, 245L -3, 325F -1, 440O 2, 510L 2, 730S -.5, 860S 0", nghieng: "210S 8, 245L 8, 335F .4, 430O -1, 510L -1, 700S .5, 860S 0" },
-    goc: { xoay: "210S 8, 245L 8, 345F -5, 430O -9, 620S 3, 760S -1, 870S 0", docKhep: "210S -2, 260L -2, 345S -6, 440O 7, 590S -4, 740S 1, 870S 0", ngangKhep: "210S 3, 260L 3, 440S -2, 640S 0", di: "210S .6, 245L .6, 420O 1.6, 640S -.3, 800S 0" },
+    goc: { xoay: "210S 8, 245L 8, 345F -5, 430O -9, 620S 3, 760S -1, 870S 0", docKhep: "210S -2, 260L -2, 345S -6, 440O -2, 590S -3, 740S 1, 870S 0", ngangKhep: "210S 3, 260L 3, 440S -2, 640S 0", di: "210S .6, 245L .6, 420O .5, 640S -.3, 800S 0" },
   }), { tron: true }),
   ve: veRoiGoc(HINH, VE),
 };

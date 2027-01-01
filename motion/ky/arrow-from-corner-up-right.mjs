@@ -10,7 +10,7 @@ export default {
   y: "Mũi tên vừa chùng xuống đã vọt phắt lên góc trên phải, khoảng trống sau đuôi hút hai cạnh góc khép sập lại đuổi theo, mũi tên lùi về thì hai cạnh né ra mở rộng rồi khép về góc vuông",
   spec: spec(DUR, tenRoiGoc(DUR, HINH, {
     ten: { mui: "100S -1.3, 115L -1.3, 230O 3.5, 420L 3.5, 640S -.7, 810S 0", duoi: "100S -.6, 125L -.6, 320O 1.8, 420L 1.8, 640S -.9, 810S 0", cup: "100S -3, 115L -3, 230O 9, 420S 0" },
-    goc: { khep: "130L 0, 370F 17, 440L 17, 630S -7, 750S 2, 840S 0", di: "130L 0, 370F 2, 440L 2, 630S -1.2, 750S .3, 840S 0" },
+    goc: { khep: "130L 0, 330F 14, 410L 14, 630S -7, 750S 2, 840S 0", di: "130L 0, 330F 2, 410L 2, 630S -1.2, 750S .3, 840S 0" },
   }), { tron: true }),
   ve: veRoiGoc(HINH, VE),
 };

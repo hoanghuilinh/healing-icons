@@ -4,12 +4,12 @@ import { tenManh, vachVong } from "../ky/arrow-down-to-line.mjs";
 const DUR = 1000;
 // Mũi tên lắc quanh chỗ xuyên qua vạch (cách mũi 16,67).
 export default {
-  y: "Mũi tên là cái chốt cài xuyên qua vạch: ấn lút sâu qua vạch, lay lên lay xuống cho lỏng làm vạch nghiêng theo, rồi giật phắt ra văng tới ngoài khung, vạch bật lại chao đảo rung ngang mấy nhịp mới yên",
+  y: "Mũi tên là cái chốt cài xuyên qua vạch: ấn lút sâu qua vạch, lay một lượt lên xuống cho lỏng làm vạch nghiêng theo, rồi giật phắt ra văng tới ngoài khung, vạch bật lại chao đảo rung ngang mấy nhịp mới yên",
   spec: spec(DUR, {
     ...tenManh(DUR, HINH, {
-      mui: "130S -1.4, 160L -1.4, 430G .5, 530O 5.6, 630L 5.6, 830S -1, 970S 0", duoi: "130S -7.6, 160L -7.6, 445G -5.8, 510O -.1, 590S 1.8, 665S .9, 750S 1, 860S -.8, 970S 0", nghieng: "160L 0, 240S 8, 330S -8, 420S 0", cup: "160L 0, 430G 10, 530O -9, 640L -6, 830S 2, 970S 0",
+      mui: "130S -1.2, 145L -1.2, 350G .5, 450O 5.6, 560L 5.6, 830S -1, 970S 0", duoi: "130S -6.2, 145L -6.2, 360G -4.8, 425O -.1, 505S 1.8, 580S .9, 680S 1, 860S -.8, 970S 0", nghieng: "120L 0, 205S 9, 290S -7, 350S 0", cup: "145L 0, 350G 10, 450O -9, 560L -6, 830S 2, 970S 0",
     }, 50 / 3),
-    ...vachVong(DUR, HINH.vach, { di: "130S -.8, 160L -.8, 430G 1.8, 445L 1.8, 505O -2, 585S 2, 665S -1.3, 745S 1, 825S -.5, 900S .2, 970S 0", lac: "165L 0, 250S 6, 340S -6, 430S 0, 445L 0, 530S 4, 620S -3.4, 710S 2, 800S -1, 900S 0" }),
+    ...vachVong(DUR, HINH.vach, { di: "130S -.8, 145L -.8, 350G 1.8, 365L 1.8, 425O -2, 505S 2, 585S -.9, 665S .8, 745S -.5, 825S .2, 900S 0", lac: "125L 0, 215S 7, 300S -5, 355S 0, 365L 0, 450S 4, 540S -3.4, 630S 2, 720S -1, 820S 0" }),
   }, { tron: true }),
   ve: goc.ve,
 };

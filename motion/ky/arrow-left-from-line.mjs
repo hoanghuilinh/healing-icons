@@ -12,9 +12,9 @@ export default {
   y: "Mũi tên là cái chốt cài xuyên qua vạch: ấn đuôi lút qua vạch, ghì kéo làm vạch nhích theo, rồi rút phắt ra sang trái, vạch thẳng cứng bật lại rung ngang bần bật nhỏ dần",
   spec: spec(DUR, {
     ...tenManh(DUR, HINH, {
-      mui: "150S -1, 180L -1, 330G .6, 430O 2.5, 530L 2.5, 720S -.5, 860S 0", duoi: "150S -6.4, 180L -6.4, 345G -5.3, 400O .3, 465S 1.4, 530S .9, 720S -.6, 860S 0", cup: "180L 0, 330G 9, 430O -6, 540L -4, 720S 1, 860S 0",
+      mui: "150S -.8, 165L -.8, 270G .6, 380O 2.5, 490L 2.5, 720S -.5, 860S 0", duoi: "150S -5.9, 165L -5.9, 280G -4.6, 340O .3, 405S 1.2, 490S .9, 720S -.6, 860S 0", cup: "165L 0, 270G 9, 380O -6, 490L -4, 720S 1, 860S 0",
     }),
-    ...vachVong(DUR, HINH.vach, { di: "150S -.5, 180L -.5, 330G 1, 345L 1, 395O -1.5, 460S 1.2, 525S -.9, 590S .6, 655S -.35, 720S .15, 790S 0" }),
+    ...vachVong(DUR, HINH.vach, { di: "150S -.5, 165L -.5, 270G 1, 285L 1, 335O -1.5, 400S 1.2, 465S -.9, 530S .6, 595S -.35, 660S .15, 730S 0" }),
   }, { tron: true }),
   ve: veManh(HINH, TEN),
 };

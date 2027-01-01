@@ -10,7 +10,7 @@ const DUR = 950;
 export default {
   y: "Mũi tên vươn đuôi ra sau móc vào góc khung, gồng mình lôi cả góc đi theo một đoạn, hai cạnh trì lại toạc rộng ra, rồi rứt phựt: đuôi co vụt về, mũi tên vọt đi, góc khung bật ngược lại cụp vào rung nhẹ",
   spec: spec(DUR, tenRoiGoc(DUR, HINH, {
-    ten: { mui: "150S -.8, 190L -.8, 440G 2, 530O 3.4, 620L 3.4, 790S -.4, 920S 0", duoi: "150S -5.4, 190L -5.4, 440G -2.4, 540O 1.9, 630L 1.9, 790S -.4, 920S 0", cup: "190L 0, 440G 9, 540O 0" },
+    ten: { mui: "150S -.8, 190L -.8, 440G 2, 530O 3.4, 620L 3.4, 790S -.4, 920S 0", duoi: "150S -5.4, 190L -5.4, 440G -2.4, 540O 1.7, 630L 1.7, 790S -.4, 920S 0", cup: "190L 0, 440G 9, 540O 0" },
     goc: { di: "190L 0, 440G 3, 540O -1.9, 660S .9, 780S -.4, 900S 0", khep: "190L 0, 440G -11, 540O 9, 650S -4, 770S 2, 900S 0" },
   }), { tron: true }),
   ve: veRoiGoc(HINH, VE),

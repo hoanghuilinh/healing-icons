@@ -1,13 +1,13 @@
 import { spec } from "./_td.mjs";
 import { hinhGoc, tenRoiGoc, veRoiGoc } from "../ky/arrow-from-corner-bottom-left.mjs";
 import { TAY, VE } from "../ky/arrow-from-corner-up-left.mjs";
-const HINH = hinhGoc(-1, -1, { toi: 19, khuc: 4 }), DUR = 1000;
+const HINH = hinhGoc(-1, -1, { toi: 19, khuc: 4 }), DUR = 1050;
 export default {
-  y: "Góc khung như cánh tay ném lao: ngả hẳn người ra sau mang theo mũi tên, rồi bước tới vung mạnh, mũi tên rời tay bay vút ra ngoài khung, thân rung bần bật như cây lao, cạnh đứng quật theo hết đà rồi cả góc ngả về",
+  y: "Góc khung như cánh tay ném lao: ngả hẳn người ra sau mang theo mũi tên, rồi bước tới vung mạnh, mũi tên rời tay bay vút ra ngoài khung, thân rung như cây lao, góc khung xoè hai cạnh chờ sẵn, mũi tên rơi ngược về và bị hai cạnh chụp lấy, cả cụm giật lùi rồi mới yên",
   spec: spec(DUR, tenRoiGoc(DUR, HINH, {
     tam: TAY,
-    ten: { mui: "230S -3.4, 270L -3.4, 350F .4, 460O 7.4, 590L 7.4, 800S -1, 960S 0", duoi: "230S -3.4, 270L -3.4, 355F -.4, 490O 3.8, 600L 3.8, 800S -1, 960S 0", nghieng: "230S 13, 270L 13, 366.667F .6, 480O -2, 590L -2, 790S 1, 950S 0", uon: "366.667L 0, 433.333S 10, 500S -11, 566.667S 9, 633.333S -6, 700S 0", cup: "350F 8, 480O 0" },
-    goc: { xoay: "230S 13, 270L 13, 380F -9, 480O -14, 570L -11, 740S 4, 860S -1.5, 970S 0", docKhep: "230S -5, 280L -5, 380S -9, 490O 7, 690S -5, 820S 2, 960S 0", ngangKhep: "230S 5, 280L 5, 470S -4, 680S 0", di: "230S -.8, 270L -.8, 460O 3, 680S -.5, 860S 0" },
+    ten: { mui: "210S -3.4, 245L -3.4, 325F .4, 430O 7.2, 520L 7.2, 660F -.4, 740O -2.8, 890S .5, 1000S 0", duoi: "210S -3.4, 245L -3.4, 330F -.4, 460O 2.5, 520L 2.5, 665F -.4, 740O -2.3, 890S .5, 1000S 0", nghieng: "210S 13, 245L 13, 341.667F .6, 450O -2, 530L -2, 660S 0", uon: "350L 0, 416.667S 8, 483.333S -5, 550S 5, 616.667S 0", cup: "325F 8, 450O 0, 660L 0, 740O 9, 890S -2, 1000S 0" },
+    goc: { xoay: "210S 13, 245L 13, 355F -9, 450O -10, 640S 0", docKhep: "210S -5, 255L -5, 355S -9, 450O -5, 640S 0", khep: "450L 0, 640S -8, 655L -8, 740O 13, 890S -4, 1010S 0", ngangKhep: "210S 5, 255L 5, 440S -4, 640S 0", di: "210S -.8, 245L -.8, 430O 1.4, 640S .4, 655L .4, 750O -2.2, 900S .5, 1010S 0" },
   }), { tron: true }),
   ve: veRoiGoc(HINH, VE),
 };

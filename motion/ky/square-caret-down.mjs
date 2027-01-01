@@ -35,15 +35,16 @@ export const veHop = (F, ve, lo) => ({
 });
 /** Hộp có tam giác `t` (path gốc d). */
 export const hopCaret = (dur, d, hop, t, nac) => { const K = nhipHop(dur, hop, { t }, nac); return { spec: K.spec, ve: veHop(K.hinh, (c) => mang("t", d, c), den("t", d)) }; };
+/** Rơi nhanh dần đều từ giá trị a (lúc t0) tới b (lúc t1): không giật bước ở khung cuối như đường F. */
+export const roi = (t0, a, t1, b, n = 6) => Array.from({ length: n }, (_, i) => `${+(t0 + ((t1 - t0) * (i + 1)) / n).toFixed(1)}L ${+(a + (b - a) * ((i + 1) / n) ** 2).toFixed(3)}`).join(", ");
 export const D = "M12.828 14.876 15.524 10.8933C15.9733 10.2293 15.4973 9.3333 14.696 9.3333H9.304C8.5027 9.3333 8.0267 10.2293 8.476 10.8933L11.172 14.876C11.568 15.4613 12.432 15.4613 12.828 14.876Z";
 // ===== square-caret-down: giọt nước =====
 export default {
-  y: "Giọt nước: tam giác rịn lên gần trần, trĩu dài ra rồi đứt rơi, mũi đập đáy hộp bẹp bè sang hai bên, đáy võng xuống kéo cả hộp lún theo, rồi giọt nước thun lại sóng sánh trôi về giữa",
-  ...hopCaret(880, D, {
-    h: { ty: "350L 0, 430O 1.05, 470L 1.05, 640S -.45, 790G 0" },
-    duoi: "352L 0, 425O 1.3, 465L 1.3, 610S -.3, 740S 0", phai: "365L 0, 450S .5, 600S 0", trai: "365L 0, 450S .5, 600S 0",
+  y: "Giọt nước: tam giác rịn lên một chút rồi trĩu dài ra, đứt rơi nhanh dần, mũi đập đáy hộp bẹp bè, đáy võng xuống kéo cả hộp lún theo, rồi giọt nước thun lại sóng sánh trôi về giữa",
+  ...hopCaret(840, D, {
+    h: { ty: "322L 0, 405S 1.05, 435L 1.05, 600S -.45, 750G 0" }, duoi: "322L 0, 385O 1.3, 430L 1.3, 570S -.3, 700S 0",
   }, {
-    o: "12 15.315", ty: "150S -1.5, 250S -1, 360F 2.9, 405O 4.3, 465L 4.4, 660S -.5, 820G 0",
-    sy: "150S 1.05, 250S 1.2, 335L 1.17, 425O .78, 465L .78, 575S 1.14, 690S .94, 800G 1", sx: "150S .96, 250S .87, 335L .89, 425O 1.22, 465L 1.22, 575S .9, 690S 1.05, 800G 1",
+    o: "12 15.315", ty: `120S -.8, 205S -.4, ${roi(205, -0.4, 325, 3)}, 385O 4.35, 430L 4.35, 620S -.5, 780G 0`,
+    sy: "120S 1.05, 205S 1.2, 305L 1.15, 390O .78, 430L .78, 540S 1.14, 655S .94, 765G 1", sx: "120S .96, 205S .87, 305L .9, 390O 1.22, 430L 1.22, 540S .9, 655S 1.05, 765G 1",
   }),
 };

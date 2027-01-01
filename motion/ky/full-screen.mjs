@@ -49,11 +49,11 @@ export const huych = (dur, { trai, phai, doc: d, nga = {}, r }) => {
   return manKhung(dur, H, [g(T, true, nga.trai), g(P, true, nga.phai), g(P, false, nga.phai), g(T, false, nga.trai)], { trai: trai[1], phai: phai[1], tren: d[1], duoi: d[1], r });
 };
 export default {
-  y: "Màn hình chật chội trong khung: co vai lại, huých cạnh trái làm hai góc bên trái dạt ra, huých cạnh phải làm hai góc bên phải dạt ra, rồi vươn cao hết cỡ đội cả bốn góc tách lên xuống, khung ôm lại",
+  y: "Màn hình chật chội trong khung: co vai lại, huých cạnh trái làm hai góc bên trái dạt ra, huých cạnh phải làm hai góc bên phải dạt ra, rồi vươn vai đội cả bốn góc tách lên xuống, màn rộng hết cỡ, khung ôm lại",
   spec: huych(920, {
-    trai: ["140S -1.3, 228L -1.3, 285O .95, 560L .95, 720G -.3, 850G 0", "140S -1.6, 165L -1.6, 228F .4, 285O 2.6, 400S 2.15, 560L 2.15, 720G -.3, 850G 0"],
-    phai: ["140S -1.3, 348L -1.3, 405O .95, 560L .95, 720G -.3, 850G 0", "140S -1.6, 285L -1.6, 348F .4, 405O 2.6, 480S 2.15, 560L 2.15, 720G -.3, 850G 0"],
-    doc: ["140S -.8, 462L -.8, 535O 2.3, 575L 2.3, 720G -.4, 860G 0", "140S -1, 400L -1, 462F .9, 530O 3.95, 580S 3.2, 720G -.3, 860G 0"],
+    trai: ["140S -1.3, 228L -1.3, 285O .95, 560L .95, 720G -.3, 850G 0", "140S -1.6, 165L -1.6, 228F .4, 285O 2.15, 560L 2.15, 720G -.3, 850G 0"],
+    phai: ["140S -1.3, 348L -1.3, 405O .95, 560L .95, 720G -.3, 850G 0", "140S -1.6, 285L -1.6, 348F .4, 405O 2.15, 560L 2.15, 720G -.3, 850G 0"],
+    doc: ["140S -.8, 462L -.8, 530O 1.9, 575L 1.9, 720G -.4, 860G 0", "140S -1, 400L -1, 462F .9, 530O 2.7, 580S 2.3, 720G -.3, 860G 0"],
   }),
   ve: veManKhung(H),
 };

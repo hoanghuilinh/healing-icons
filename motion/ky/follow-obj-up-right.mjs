@@ -10,11 +10,11 @@ export const danh = (dur, { goc, x, y, gian, cup }, vat) => {
   const mui = (t) => (X(t) - Y(t)) * V + (L + N(t)) * Math.cos(G(t) * K) - L, lech = (t) => (X(t) + Y(t)) * V + (L + N(t)) * Math.sin(G(t) * K);
   return spec(dur, { ...nhe(tenKeo(dur, H.ten, { mui: ghi(mui, dur), duoi: ghi((t) => mui(t) - N(t), dur), lech: ghi(lech, dur), nghieng: goc, cup })), ...vatTheo(dur, H, vat) }, { tron: true });
 };
-const DUR = 960;
+const DUR = 920;
 export default {
   y: "Ô vuông hẫng rơi xuống như quả bóng, mũi tên chúi xuống luồn dưới đón, quật đầu lên trúng đáy ô, ô bay vọt lên lộn nửa vòng trên không rồi đậu lại đúng chỗ, mũi tên vung quá tay rồi hạ về",
   spec: danh(DUR, {
-    goc: "235S 26, 290L 26, 405O -15, 470L -15, 650G 4, 810G 0", x: "235S 1.9, 290L 1.9, 405O 1.4, 650G 0", y: "235S .3, 290L .3, 405O -1, 650G 0", gian: "235S 0, 290L 0, 395O 1, 630G 0", cup: "235S 6, 290L 6, 400O 0",
-  }, { ty: "252F 3.6, 290O 3.9, 430O -1.5, 510L -1.5, 680S .35, 810G 0", r: "252L 0, 290S 6, 470L 142, 650O 185, 770G 180" }),
+    goc: "185S 26, 236L 26, 362O -15, 415L -15, 595G 4, 760G 0", x: "185S 1.9, 236L 1.9, 350O 1.4, 595G 0", y: "185S .3, 236L .3, 350O -1, 595G 0", gian: "185S 0, 236L 0, 340O 1, 575G 0", cup: "185S 6, 236L 6, 362O 0",
+  }, { ty: "200F 3.3, 236O 3.6, 376O -1.5, 455L -1.5, 625S .35, 755G 0", r: "200L 0, 236S 6, 416L 142, 596O 185, 716G 180" }),
   ve: veTheo(H),
 };

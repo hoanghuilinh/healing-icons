@@ -7,10 +7,10 @@ export const tiVi = (dur, { ngang, cao, gx, gy, xoay }) => {
   return manKhung(dur, H, [{ x: nx, y: ny, r: xoay }, { x: gx, y: ny, r: nr }, { x: gx, y: gy, r: xoay }, { x: nx, y: gy, r: nr }], { trai: ngang, phai: ngang, tren: cao, duoi: cao });
 };
 export default {
-  y: "Ti vi đời cũ: hình dẹt phụt thành một vạch ngang rồi vạch co ngắn lại, bật nguồn thì vạch loé dài ra hai bên, rồi hình bung mở lên xuống, cao quá cỡ hất bốn góc khung giãn ra, hình rung một cái rồi yên",
+  y: "Ti vi đời cũ: hình dẹt phụt thành một vạch ngang rồi vạch co ngắn lại, bật nguồn thì vạch loé dài ra hai bên, rồi hình bung mở lên xuống thành màn rộng quá cỡ hất bốn góc khung giãn ra, hình rung một cái rồi yên",
   spec: tiVi(940, {
-    ngang: "130L 0, 215O -2.9, 260L -2.9, 345O 2.4, 530L 2.4, 680G -.4, 820G 0", cao: "140F -3, 350L -3, 480S 5.2, 530S 4.8, 680G -.5, 820G 0",
-    gx: "160S -.8, 285L -.8, 355O 1.7, 530L 1.7, 690G -.3, 830G 0", gy: "160S -.3, 418L -.3, 490O 2.3, 530L 2.3, 690G -.4, 830G 0",
+    ngang: "110L 0, 185O -2.9, 230L -2.9, 320O 3.6, 520L 3.6, 675G -.4, 815G 0", cao: "125F -3, 325L -3, 450S 4, 520S 3.7, 675G -.5, 815G 0",
+    gx: "140S -.8, 255L -.8, 325O 2.35, 520L 2.35, 685G -.3, 825G 0", gy: "140S -.3, 411L -.3, 475O 1.6, 520L 1.6, 685G -.4, 825G 0",
   }),
   ve: veManKhung(H),
 };

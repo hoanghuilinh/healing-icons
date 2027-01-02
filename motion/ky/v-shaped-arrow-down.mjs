@@ -1,4 +1,4 @@
-import { spec, net } from "./_dung.mjs";
+import { spec } from "./_dung.mjs";
 import { doc } from "../ky-td/_td.mjs";
 import { lopDang } from "./import.mjs";
 import { dangNe } from "./merge.mjs";
@@ -22,7 +22,7 @@ export const vong = (dur, { y, x, h, b }, nac = [0.14, 0.14, 0.14, 0.14]) => {
 export default {
   y: "Chiếc võng mắc hai đầu: dây rút lên căng một chút, rồi có người ngồi phịch xuống giữa, chỗ gập bị kéo nhọn sâu xuống, hai cọc oằn chụm vào, võng nhún thêm một nhịp, người đứng dậy thì dây bật lên quá tay, chùng cong rồi về nếp cũ",
   ...vong(920, {
-    y: "150S -1.5, 180L -1.5, 325F 5.1, 375S 4.3, 440S 6.2, 495L 6.2, 640S -1.2, 800S .25, 890S 0",
+    y: "150S -1.5, 180L -1.5, 325S 5.4, 380S 4.6, 440S 6.2, 495L 6.2, 640S -1.2, 800S .25, 890S 0",
     x: "150S -.5, 200L -.5, 330S 1.5, 440S 2.1, 495L 2.1, 625S -.6, 780S .15, 880S 0",
     h: "180L 0, 330S .7, 440S 1.1, 495L 1.1, 620S -.5, 780S 0",
     b: "140S .55, 190L .55, 270S 0, 520L 0, 620S .8, 760S -.2, 860S 0",

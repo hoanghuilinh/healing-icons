@@ -13,10 +13,12 @@ const dac = ([e]) => `M17.67 2.67A3.67 3.67 0 0 1 21.33 6.33V${s(17.6667 + e)}A3
 const O = "M15.6667 11H17.6667C19.14 11 20.3333 9.8 20.3333 8.3333V6.3333C20.3333 4.8667 19.14 3.6667 17.6667 3.6667H15.6667C14.1933 3.6667 13 4.8667 13 6.3333V8.3333C13 9.8 14.1933 11 15.6667 11Z";
 const OD = "M17.6667 2.6667H15.6667C13.6416 2.6667 12 4.3083 12 6.3333V8.3333C12 10.3584 13.6416 12 15.6667 12H17.6667C19.6917 12 21.3333 10.3584 21.3333 8.3333V6.3333C21.3333 4.3083 19.6917 2.6667 17.6667 2.6667Z";
 /** e, h: như trên; o: { ra: ô rời góc mỗi trục, r: độ nghiêng }; ten: mốc mũi tên (mui, duoi dọc đường chéo); goc: cả khối. */
-export const datCho = (dur, { e, h, o, ten, goc, nac = [0.15, 0.15], khe = 0.55 }) => {
+export const datCho = (dur, { e, h, o, ten, goc, nac = [0.15, 0.15], khe = 0.65 }) => {
   const [E, K] = [e, h].map((m) => doc("tx", m, dur)), am = o.ra.replace(/([LSOGF]) (-?[\d.]+)/g, (_, c, v) => `${c} ${+(-v).toFixed(3)}`);
   const F = dangNe(dur, "k", giuNac(dur, (t) => [E(t), K(t)], nac), [0.05, 0.05], { tranh: goc ? Object.values(goc) : [] });
-  const N = tenNe(dur, T, ten, [{ P: F, ve: khung }], khe), o_ = { o: "16.6667 7.3333", tx: am, ty: o.ra, r: o.r };
+  // Mũi bị vách chặn thì đuôi cũng chờ, thân không bao giờ ngắn dưới 4,6.
+  const ne = (d) => tenNe(dur, T, { ...ten, duoi: d }, [{ P: F, ve: khung }], khe), M = ne(ten.duoi).mui, D = doc("tx", ten.duoi, dur), n = Math.round(dur * 0.12);
+  const N = ne(Array.from({ length: n + 1 }, (_, i) => (dur * i) / n).map((t) => `${+t.toFixed(1)}L ${+Math.min(D(t), M(t) + 0.55).toFixed(3)}`).join(", ")), o_ = { o: "16.6667 7.3333", tx: am, ty: o.ra, r: o.r };
   return {
     spec: spec(dur, { ...(goc ? { root: { o: "12 12", ...goc } } : {}), ...F.bp, o: o_, ...nhe(N.bp) }, { tron: true }),
     ve: {
@@ -28,8 +30,8 @@ export const datCho = (dur, { e, h, o, ten, goc, nac = [0.15, 0.15], khe = 0.55 
 export default {
   y: "Dắt con chó lì: mũi tên lùi lại sát ô, ô rúc sâu vào góc không chịu đi, mũi tên phóng chéo xuống đẩy toang góc phòng, ô bị giật phăng khỏi hốc, ngả người trì lại rồi lết theo, khe khung giãn rộng sau lưng nó, mũi tên vừa nới tay là ô chạy tót về góc",
   ...datCho(920, {
-    e: "238L 0, 335O 1.55, 480L 1.55, 660S -.2, 800S 0", h: "250L 0, 370O 2, 490L 2, 680S -.2, 810S 0",
-    o: { ra: "165S -.55, 245L -.55, 385S 2.9, 490L 2.9, 655S -.45, 790S 0", r: "165S 4, 245L 4, 335S 17, 455S -4, 520S -4, 655S 6, 790S 0" },
-    ten: { mui: "165S -.9, 200L -.9, 325O 3.7, 480L 3.7, 680S -.4, 820S 0", duoi: "165S -.8, 205L -.8, 350O 3.7, 480L 3.7, 680S -.4, 820S 0" },
+    e: "238L 0, 335O 1.7, 480L 1.7, 660S -.2, 800S 0", h: "250L 0, 370O 2, 490L 2, 680S -.2, 810S 0",
+    o: { ra: "165S -.4, 245L -.4, 385S 2.9, 490L 2.9, 655S -.45, 790S 0", r: "165S 3, 245L 3, 335S 17, 455S -4, 520S -4, 655S 6, 790S 0" },
+    ten: { mui: "165S -.9, 200L -.9, 335S 3.45, 385O 3.7, 480L 3.7, 680S -.4, 820S 0", duoi: "165S -.8, 205L -.8, 355S 3.4, 410O 3.7, 480L 3.7, 680S -.4, 820S 0" },
   }),
 };

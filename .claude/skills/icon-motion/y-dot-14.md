@@ -57,6 +57,6 @@ Ba nguy cơ lớn nhất: hơn hai mươi icon "ký hiệu trong ô vuông" cùn
 | 9 | xong hai bản, đã soát độc lập và sửa. Hàm: `capTen`, `veCap`, `giaGao` ở `two-arrows-down.mjs`; `phun` ở `u-turn-to-down.mjs` | cú vỗ của two-arrows-left trong khung nhẹ ở 24 px; mũi dài trong khung chỉ đi khoảng 2,5; rơ moóc không có cáp nhìn thấy |
 | 10 | xong hai bản, đã soát độc lập và sửa. Hàm: `noiDay`, `soiDay`, `chuU`, `XE` ở `u-turn-to-left.mjs`; `ROI`, `quat` ở right; `MOC`, `moiCau` ở up; `canhCay` ở `undo.mjs`; `cuonBang` ở `undo-2.mjs` | u-turn-to-right 26,4 và 31,4 KB, cắt nữa thì giật; undo-2 tự do nhảy 3,95 |
 | 11 | xong hai bản, đã soát độc lập và sửa. Hàm: `hopHo`, `duongHo`, `veHo` (hộp hở nóc), `tenDung`, `veDung` (mũi đứng) ở `upload-2.mjs`; `loNuong` ở `upload-3.mjs`; `hatChao` ở `upload-4.mjs`; `tach` ở `ungroup.mjs`; `quayLai` ở `undo-3.mjs` | upload-3 trong khung chóp chỉ bật 0,5 quá nghỉ, cùng hình ảnh với `export`; ungroup gần kịch bản `open-external`; upload-4 tự do chảo lắng hai bước 0,6 |
-| 12 | đang viết, bản nháp có thể chưa kiểm | |
+| 12 | viết xong hai bản, CHỜ SOÁT ĐỘC LẬP. Hàm: `veNet`, `vong`, `L`, `NUA` ở `v-shaped-arrow-down.mjs`; `gapTay` ở left; `la`, `loXoLa` ở right; `datCho` ở `window-expand-bottom-left.mjs` | |
 | 13 | đang viết, bản nháp có thể chưa kiểm | |
 | 14 | đang viết, bản nháp có thể chưa kiểm | |

@@ -16,14 +16,14 @@ const vong = (i, kin) => ([g]) => {
 /** Rơi nhanh dần đều từ [t0, v0] tới [t1, v1], chạm đích với tốc độ vừa (đường F chạm đích quá gắt khi rơi xa). */
 export const roi = (t0, v0, t1, v1) => [0.2, 0.4, 0.6, 0.8, 1].map((u) => `${+(t0 + (t1 - t0) * u).toFixed(1)}L ${+(v0 + (v1 - v0) * (0.25 * u + 0.75 * u * u)).toFixed(3)}`).join(", ");
 /** Mốc viết cho bản Outline (đi xuống là dương), bản Fill tự lật dấu. nhan: quãng nhân; di, den: vòng nhân rời, vòng nhân tới bị đẩy; mieng: [vòng rời, vòng tới] độ há; cỡ: nhân to nhỏ [Outline, Fill]; dong: [hàng rời, hàng tới]. */
-export const nhayVong = (dur, { nhan, nhan2, di, den, mieng, co, dong }) => {
+export const nhayVong = (dur, { nhan, nhan2, di, den, mieng, co, dong, nac = 5 }) => {
   const bp = {}, D = {}, lat = (m) => m.replace(/([OGFPSL]) (-?)([\d.]+)/g, (_, c, d, v) => `${c} ${d || +v === 0 ? "" : "-"}${v}`);
   for (const [k, f, A] of [["o", (m) => m, 0], ["f", lat, 1]]) {
     const o = [`${X} ${Y[A]}`, `${X} ${Y[1 - A]}`];
     bp[`${k}n`] = { o: o[0], ty: k === "f" ? lat(nhan2) : nhan, s: co[A] };
     [di, den].forEach((m, j) => {
       bp[`${k}v${j}`] = { o: o[j], ty: f(m) };
-      D[k + j] = dangNe(dur, `${k}${j}x`, nacMin(dur, [doc("r", mieng[j], dur)], [5], [2.5]), [0.5], { o: o[j], up: `${k}v${j}`, tranh: [m] });
+      D[k + j] = dangNe(dur, `${k}${j}x`, nacMin(dur, [doc("r", mieng[j], dur)], [nac], [nac / 2]), [0.5], { o: o[j], up: `${k}v${j}`, tranh: [m] });
       Object.assign(bp, D[k + j].bp);
       bp[`${k}d${j}`] = { o: `17.6667 ${Y[j ? 1 - A : A]}`, ty: f(dong[j]) };
     });

@@ -24,9 +24,9 @@ export const banhDay = (dur, { y, r }) => {
   };
 };
 export default {
-  y: "Bánh xe trên dây: nan quay cạch từng nấc, mỗi nấc bánh trĩu thêm một bậc kéo võng hai đoạn dây hai bên, tới nấc thứ ba thì dây căng hết cỡ bật bánh nẩy lên, nan quay nốt ba nấc theo đà rồi bánh treo yên",
+  y: "Bánh xe trên dây: nan quay cạch từng nấc theo chiều nan sáng kéo đuôi mờ, mỗi nấc bánh trĩu thêm một bậc kéo võng hai đoạn dây hai bên, tới nấc thứ ba thì dây căng hết cỡ bật bánh nẩy lên, nan quay nốt ba nấc theo đà rồi bánh treo yên",
   ...banhDay(980, {
     y: "40L 0, 100O .9, 165L .9, 225O 1.8, 290L 1.8, 350O 2.8, 420L 2.8, 545G -2.7, 585L -2.7, 740S .8, 870S 0",
-    r: "40L 0, 105L 60, 165L 60, 230L 120, 290L 120, 355L 180, 440L 180, 505L 240, 565L 240, 630L 300, 695L 300, 765L 360",
+    r: "40L 0, 105L -60, 165L -60, 230L -120, 290L -120, 355L -180, 440L -180, 505L -240, 565L -240, 630L -300, 695L -300, 765L -360",
   }),
 };

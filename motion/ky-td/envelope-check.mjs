@@ -6,7 +6,7 @@ const DUR = 960, HAI = thieuThu(10.892, 10.3933), TAM = [18.6667, 18.6667];
 // Từ mốc đóng dấu (440 ms) phong bì và con dấu đi chung một đường, gốc xoay của phong bì là tâm dấu nên hai phần không lệch nhau.
 const VE = "500O -4.1, 540L -4, 720G .5, 850G 0";
 const than = { o: "18.6667 18.6667", tx: `110S .9, 300S -3.5, 440S -3.9, ${VE}`, r: "110S 1, 215S 5, 330S -2.5, 440S -1, 530O 7, 680F 0, 760G -1, 870G 0", ty: "440L 0, 500O .8, 660G 0" };
-const dau = { o: "18.6667 18.6667", tx: `180L 0, 315S 1.9, ${roi(330, 440, 1.9, -3.9)}, ${VE}`, ty: "180L 0, 315S -1.5, 330L -1.5, 440G 0, 500O .8, 660G 0", r: "180L 0, 315S 14, 440G 0", s: "180L 1, 315S 1.05, 440F .94, 560O 1" };
+const dau = { o: "18.6667 18.6667", tx: `180L 0, 315S 1.9, ${roi(330, 440, 1.9, -3.9)}, ${VE}`, ty: "180L 0, 315S .6, 330L .6, 440G 0, 500O .8, 660G 0", r: "180L 0, 315S 8, 440G 0", s: "180L 1, 315S 1.05, 440F .94, 560O 1" };
 const M = dua(DUR, dau);
 export default {
   y: "Phong bì nhún rồi trượt vút sang trái đòi đi trước, nắp thư hé lên vì gió, con dấu lùi lại lấy đà bay đuổi theo, đóng phập vào góc làm phong bì nảy bổng mé trái, rồi kéo phong bì về chỗ",

@@ -10,10 +10,10 @@ const HO = '<path data-part="dau" fill="#000" d="M18.6667 11.3333a7.3333 7.3333 
 const RANH = `<path data-part="tich" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="${TICH}"/>`;
 const dau = (c) => khoet(RANH, mang("dau", DIA, c), "t");
 export default {
-  y: "Dấu nhấc lên, nét tích vẽ ra một phát, dấu đóng xuống như đóng tem làm phong bì gật chúi, nắp thư hé lên rồi khép",
+  y: "Dấu co lại vặn nhẹ rồi nhấc lên, đóng xuống như đóng tem làm phong bì gật chúi, nắp thư hé lên rồi khép",
   spec: spec(880, {
     // Dấu nằm sát mép 24: lúc động giữ lùi vào 0,12 để nét làm tròn của trình duyệt không lem ra ngoài khung.
-    dau: { o: "18.6667 18.6667", r: "150O -12, 480G 4, 640G 0", s: "150O .86, 340O .95, 480F .95, 620G 1", tx: "150G 0, 340O 0, 480F -.16, 878.3L -.16, 879.1L 0", ty: "150G 0, 340O -.6, 480F -.16, 878.3L -.16, 879.1L 0" },
+    dau: { o: "18.6667 18.6667", r: "150O -12, 480G 4, 640G 0", s: "150O .86, 340O .98, 480F .92, 620G 1", tx: "150G 0, 340O -.5, 480F -.16, 878.3L -.16, 879.1L 0", ty: "150G 0, 340O -1.5, 480F -.16, 878.3L -.16, 879.1L 0" },
     tich: { o: "18.6667 18.6667", up: "dau", d: "130G .1, 150L .1, 440O 0" },
     than: { o: "2.3333 20.6667", r: "475L 0, 570O 4, 760G -.7, 860G 0" },
     // Nắp ở bản nét trượt theo hai cạnh bên để nét không mỏng; ở bản đặc thì gập quanh nếp gấp.

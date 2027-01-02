@@ -8,14 +8,14 @@ import { giuNac } from "./open-external.mjs";
 // ===== Dùng chung cho u-turn-to-left, -right, -up, undo, undo-2: nét là sợi dây, mỗi dáng một đường cong liền tính lại từ toạ độ nên nét luôn dày 2, không gãy; đầu mũi bám đầu dây và xoay theo hướng dây =====
 const s = (n) => `${+n.toFixed(2) + 0}`.replace(/^(-?)0\./, "$1."), m = (n) => `${+n.toFixed(1) + 0}`.replace(/^(-?)0\./, "$1."), DO = 180 / Math.PI;
 const huong = (C, x) => { const [a, b] = [C(x - 0.01), C(x + 0.01)]; return [(b[0] - a[0]) / 0.02, (b[1] - a[1]) / 0.02]; };
-/** Đường cong trơn qua C(k) với k chạy qua mọi nút K, tiếp tuyến lấy đúng từ C, tay cầm dài theo góc đổi hướng nên cung tròn vẫn tròn. Khúc sau nối đối xứng thì viết tắt bằng `s`. */
+/** Đường cong trơn qua C(k) với k chạy qua mọi nút K, tiếp tuyến lấy đúng từ C, tay cầm đi theo điểm đã làm tròn nên hai bên nút thẳng hàng, tay cầm dài theo góc đổi hướng nên cung tròn vẫn tròn. Khúc sau nối đối xứng thì viết tắt bằng `s`. */
 export const noiDay = (C, K) => {
   let [x, y] = C(K[0]).map((v) => +v.toFixed(1)), d = `M${m(x)} ${m(y)}`, cu = null;
   for (let i = 1; i < K.length; i++) {
     const [p, q, g, e] = [C(K[i - 1]), C(K[i]), huong(C, K[i - 1]), huong(C, K[i])], f = Math.abs(Math.atan2(g[0] * e[1] - g[1] * e[0], g[0] * e[0] + g[1] * e[1])), h = ((K[i] - K[i - 1]) / 3) * (f > 0.01 ? (4 * Math.tan(f / 4)) / f : 1);
-    const a = [p[0] + g[0] * h - x, p[1] + g[1] * h - y], X = +q[0].toFixed(1), Y = +q[1].toFixed(1), noi = cu && Math.hypot(a[0] - cu[0], a[1] - cu[1]) < 0.22, b = [q[0] - e[0] * h - x, q[1] - e[1] * h - y];
+    const a = [g[0] * h, g[1] * h], X = +q[0].toFixed(1), Y = +q[1].toFixed(1), noi = cu && Math.hypot(a[0] - cu[0], a[1] - cu[1]) < 0.22, b = [X - e[0] * h - x, Y - e[1] * h - y];
     if (f < 0.002 && Math.abs(g[0] * (q[1] - p[1]) - g[1] * (q[0] - p[0])) < 0.01) { const [u, v] = [m(X - x), m(Y - y)]; d += v === "0" ? `h${u}` : u === "0" ? `v${v}` : `l${u} ${v}`; cu = null; x = X; y = Y; continue; }
-    d += (noi ? "s" : "c") + [...(noi ? [] : a.map(h * Math.hypot(...g) > 1.3 ? m : s)), ...b.map(h * Math.hypot(...e) > 1.3 ? m : s), m(X - x), m(Y - y)].join(" "); cu = [X - x - b[0], Y - y - b[1]].map((v) => +v.toFixed(2)); x = X; y = Y;
+    d += (noi ? "s" : "c") + [...(noi ? [] : a.map(h * Math.hypot(...g) > 2.6 ? m : s)), ...b.map(h * Math.hypot(...e) > 2.6 ? m : s), m(X - x), m(Y - y)].join(" "); cu = [X - x - b[0], Y - y - b[1]].map((v) => +v.toFixed(2)); x = X; y = Y;
   }
   return d.replace(/ -/g, "-").replace(/ (-?\d*)(\.\d+) \./g, " $1$2.");
 };
@@ -46,7 +46,7 @@ export const XE = {
 export default {
   y: "Ô tô quay đầu: xe lùi lại một chút thò đuôi dài ra, rồi rồ ga ôm trọn khúc cua, lưng cua văng ra ngoài vì ly tâm, đuôi xe chạy vòng theo đường cua lên tới nơi, xe phanh gấp, đầu dúi xuống còn hai cánh ghì lại, rồi ngóc lên và lăn lùi về chỗ",
   ...soiDay(900, XE, {
-    mui: "130S -.85, 165L -.85, 330G 1.5, 390O 1.75, 470L 1.75, 690S -.25, 820S 0", duoi: "130S -1.5, 165L -1.5, 400G 8.2, 450L 8.2, 720S -.5, 840S 0",
-    be: "165L 0, 300S 1.6, 440S -.6, 620S 0", dui: "270L 0, 410S 2.2, 470L 2.2, 620S -.7, 780S 0", cup: "165L 0, 300S 10, 435S -9, 480L -9, 660S 2, 800S 0",
+    mui: "130S -.85, 165L -.85, 330G 1.5, 390O 1.75, 470L 1.75, 690S -.25, 820S 0", duoi: "130S -1.5, 165L -1.5, 400G 8.2, 450L 8.2, 800S -.3, 880S 0",
+    be: "165L 0, 300S 1.6, 440S -.6, 620S 0", dui: "270L 0, 410S 1.2, 470L 1.2, 620S -.4, 780S 0", cup: "165L 0, 300S 10, 435S -9, 480L -9, 660S 2, 800S 0",
   }, [0.2, 0.6, 0.4, 0.35, 0.3]),
 };

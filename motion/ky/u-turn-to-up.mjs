@@ -11,7 +11,7 @@ export const moiCau = (dur, moc, nac) => soiDay(dur, MOC, moc, nac);
 export default {
   y: "Móc câu cắn cá: móc bị cá rỉa kéo chìm xuống, lòng móc banh ra, rồi cần giật phắt lên, cả đáy móc bốc lên cao, lòng móc khép chặt lại, mũi chọc lên trời, xong móc rơi về, nhún dây một cái rồi đứng yên",
   ...moiCau(900, {
-    mui: "200S -.88, 230L -.88, 375O 1.75, 430L 1.75, 620S -.35, 790S 0", nang: "95S -.35, 120S .1, 200S .1, 230L .1, 385O 4.4, 410L 4.4, 590S -.5, 740S 0",
+    mui: "200S -.88, 230L -.88, 375O 1.75, 430L 1.75, 620S -.35, 790S 0", nang: "95S -.35, 120S .1, 200S .1, 230L .1, 385O 3.6, 410L 3.6, 590S -.5, 740S 0",
     mo: "95S .6, 120S .2, 200S 1.6, 235L 1.6, 380S -1.6, 420L -1.6, 600S .6, 760S 0", dua: "235L 0, 330S -7, 480S 11, 660S -3, 800S 0", cup: "230L 0, 320S 11, 410O -8, 450L -8, 650S 0",
   }, [0.3, 0.5, 0.5, 0.3, 2]),
 };

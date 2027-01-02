@@ -1,5 +1,7 @@
 import { spec, net, mang, mo } from "./_dung.mjs";
 import { doc } from "../ky-td/_td.mjs";
+import { nhe } from "./download-2.mjs";
+import { khung } from "./file.mjs";
 import { lopDang } from "./import.mjs";
 import { dangNe } from "./merge.mjs";
 import { giuNac } from "./open-external.mjs";
@@ -18,16 +20,18 @@ const MUIF = "M9.192 6.7767 4.5768 2.526c-.276-.2532-.6699-.332-1.0189-.2044-.35
 /** r: mốc quay (âm là ngược kim đồng hồ); xoan, dai, bop: như trên; lac: đầu mũi gật (độ). */
 export const cuonBang = (dur, { r, xoan, dai, bop, lac }, nac = [0.5, 8, 0.25]) => {
   const f = [xoan, dai, bop].map((m) => doc("tx", m, dur)), F = dangNe(dur, "n", giuNac(dur, (t) => f.map((g) => g(t)), nac), nac.map(() => 0.001), { up: "vong", tranh: [r] });
+  // Đĩa nền là con của vòng: đuôi cuốn vào thì đĩa nhỏ lại và dời theo lòng xoắn, không lòi ra chỗ vòng hở.
+  const nen = khung(dur, "12 12", "vong", (t) => { const x = Math.max(0, f[0](t)); return { tx: 0.4 * x, ty: -0.26 * x, s: (9 - f[2](t) - 0.42 * x) / 9 }; });
   const so = (a, k) => bop.replace(/([LSOGF]) (-?[\d.]+)/g, (_, c, v) => `${c} ${+(a + k * v).toFixed(4)}`);
   const day = (c) => lopDang(F, bang, "net", c), ten = net("mui", "M8.5147 7.5121L3.2352 8.3229L3.8988 3.2615Z").replace('fill="none"', 'fill="currentColor"');
   return {
-    spec: spec(dur, { vong: { o: "12 12", r }, nen: { o: "12 12", s: so(1, -1 / 9) }, mui: { o: "5.64 5.64", up: "vong", tx: so(0, Math.SQRT1_2), ty: so(0, Math.SQRT1_2), r: lac }, ...F.bp }, { tron: true }),
+    spec: spec(dur, { vong: { o: "12 12", r }, ...nhe({ nen }), mui: { o: "5.64 5.64", up: "vong", tx: so(0, Math.SQRT1_2), ty: so(0, Math.SQRT1_2), r: lac }, ...F.bp }, { tron: true }),
     ve: { outline: day(2) + ten, "outline-duo": mang("nen", "m12 21c4.9705 0 9-4.0295 9-9s-4.0295-9-9-9-9 4.0295-9 9 4.0295 9 9 9Z", 2, 'opacity=".3"') + day(1) + ten, fill: nghiMang(day(2), "n0", MANG).replace("fill:currentColor", "fill:var(--hi-c2,currentColor)") + mang("mui", MUIF), "fill-duo": mo(0.4, nghiMang(day(2), "n0", MANG).replace("fill:currentColor", "fill:var(--hi-c2,currentColor)")) + mang("mui", MUIF) },
   };
 };
 export default {
   y: "Tua ngược cuộn băng: đầu băng bị kéo tới trước một khúc cho vòng nới ra, rồi băng bị hút quay vù ngược trọn một vòng, đuôi cuốn xoắn vào trong ruột, khựng lại đúng chỗ rồi đuôi bung trở ra thành vòng",
   ...cuonBang(960, {
-    r: `145S 26, 170L 26, ${quayVot(170, 26, 620, -366, 0.18, 0.34)}, 760S -358, 880S -360`, bop: "145S 1.1, 670L 1.1, 830S 0", xoan: "190L 0, 390S 5.4, 560L 5.4, 760S -.5, 870S 0", dai: "145S -18, 190L -18, 390S 38, 560L 38, 760S -6, 870S 0", lac: "180L 0, 330S 8, 520L 8, 640O -8, 800S 0",
+    r: `145S 26, 170L 26, ${quayVot(170, 26, 620, -366, 0.18, 0.34)}, 760S -358, 880S -360`, bop: "145S 1.1, 670L 1.1, 830S 0", xoan: "190L 0, 390S 5, 560L 5, 760S -.5, 870S 0", dai: "145S -18, 190L -18, 390S 32, 560L 32, 760S -6, 870S 0", lac: "180L 0, 330S 8, 520L 8, 640O -8, 800S 0",
   }),
 };

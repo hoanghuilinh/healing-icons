@@ -10,19 +10,20 @@ import { giuNac } from "./open-external.mjs";
 // ===== Dùng chung cho upload-2, upload-3: hộp hở miệng ở trên, mỗi dáng một đường liền (cung tròn nối liền hướng nên không gãy, nét luôn dày 2), cả hộp nhấc hạ bằng transform `hop` =====
 // H: { x1, x2, y1, y2: đường giữa nét; mep: môi dài tới đâu tính từ x1; nghi: đường lúc nghỉ; nen: mép trên của nền Outline Duo }.
 // Dáng q = [lun, ha, khep, phinh, vong]: miệng hạ xuống; môi mở ngược lên (độ); môi dài thêm; vách phồng; đáy võng.
-const R = 2.6667, RAD = Math.PI / 180, s = (n) => `${+n.toFixed(2) + 0}`.replace(/^(-?)0\./, "$1."), SO = ["lun", "ha", "khep", "phinh", "vong"];
-/** kin: khép miệng cho mảng tô, số là miệng hạ thấp hơn môi bao nhiêu (false: để hở). */
+const R = 2.6667, RAD = Math.PI / 180, s = (n) => `${+n.toFixed(2) + 0}`.replace(/^(-?)0\./, "$1."), CUA = 2.8, SO = ["lun", "ha", "khep", "phinh", "vong"];
+/** kin: khép miệng cho mảng tô, số là miệng hạ thấp hơn môi bao nhiêu (false: để hở). Môi mở (ha) thì miệng hạ thêm theo, hai cánh cửa nhô lên thành chữ U. */
 export const duongHo = (H, kin = false) => (q) => {
   const [lun, ha, khep, phinh, vong] = q; if (kin === false && q.every((v) => !v)) return H.nghi;
   const g = (b, l) => (2 * Math.atan((2 * b) / l)) / RAD, c1 = [H.x1 + R, H.y1 + R + lun], c2 = [H.x1 + R, H.y2 - R], pv = g(phinh, c2[1] - c1[1]), pd = g(vong, H.x2 - H.x1 - 2 * R), P = (c, a) => [c[0] + R * Math.cos(a * RAD), c[1] + R * Math.sin(a * RAD)], soi = ([x, y]) => [24 - x, y], w = ([x, y]) => `${s(x)} ${s(y)}`;
   const cung = (p, d, b) => { const r = s(Math.hypot(d[0] - p[0], d[1] - p[1]) / 2 / Math.sin(Math.abs(b) * RAD)); return Math.abs(b) < 0.2 ? `L${w(d)}` : `A${r} ${r} 0 0 ${b > 0 ? 0 : 1} ${w(d)}`; }, bo = (d) => `A2.67 2.67 0 0 0 ${w(d)}`;
   const goc = P(c1, 270 - ha), l = H.mep - R + khep, moi = [goc[0] + l * Math.cos(ha * RAD), goc[1] - l * Math.sin(ha * RAD)], a = P(c1, 180 + pv), b = P(c2, 180 - pv), c = P(c2, 90 + pd);
   const d = `M${w(moi)}L${w(goc)}${bo(a)}${cung(a, b, pv)}${bo(c)}${cung(c, soi(c), pd)}${bo(soi(b))}${cung(soi(b), soi(a), pv)}${bo(soi(goc))}L${w(soi(moi))}`;
-  return kin === false ? d : `${d}L${w([24 - moi[0] - kin, moi[1] + kin])}H${s(moi[0] + kin)}Z`;
+  const u = CUA * Math.max(0, Math.sin(ha * RAD));
+  return kin === false ? d : `${d}L${w([24 - moi[0] - kin, moi[1] + kin + u])}H${s(moi[0] + kin)}Z`;
 };
 const H_DAY = 20.5;
-/** moc: { lun, ha, khep, phinh, vong }, nhay (cả hộp, dương là xuống) và r (cả hộp nghiêng quanh giữa đáy). */
-export const hopHo = (dur, { nhay = "0L 0", r, ...moc }, nac = [0.25, 5, 0.4, 0.25, 0.25]) => { const f = SO.map((k) => (moc[k] ? doc("tx", moc[k], dur) : () => 0)), F = dangNe(dur, "h", giuNac(dur, (t) => f.map((g) => g(t)), nac), nac.map(() => 0.001), { up: "hop", tranh: [nhay, ...(r ? [r] : [])] }); return { F, bp: { hop: { o: `12 ${H_DAY}`, ty: nhay, ...(r ? { r } : {}) }, ...(moc.ha ? {} : { mieng: { o: "12 12", up: "hop", ty: doi(moc.lun, (v) => (v ? v + 0.15 : 0)) } }), ...F.bp } }; };
+/** moc: { lun, ha, khep, phinh, vong } (phinh là số thì phồng theo tỉ lệ của lun, các lượt dùng lại chung dáng nên nấc nhỏ mà nhẹ), nhay (cả hộp, dương là xuống) và r (cả hộp nghiêng quanh giữa đáy). */
+export const hopHo = (dur, { nhay = "0L 0", r, ...moc }, nac = [0.25, 5, 0.4, 0.25, 0.25]) => { const theo = typeof moc.phinh === "number", f = SO.map((k) => (moc[k] && !(theo && k === "phinh") ? doc("tx", moc[k], dur) : () => 0)), q = theo ? (t) => { const l = Math.round(f[0](t) / nac[0]) * nac[0]; return [l, 0, 0, l * moc.phinh, 0]; } : giuNac(dur, (t) => f.map((g) => g(t)), nac), F = dangNe(dur, "h", q, SO.map(() => 0.001), { up: "hop", tranh: [nhay, ...(r ? [r] : [])] }); return { F, bp: { hop: { o: `12 ${H_DAY}`, ty: nhay, ...(r ? { r } : {}) }, ...(moc.ha ? {} : { mieng: { o: "12 12", up: "hop", ty: doi(moc.lun, (v) => (v ? v + 0.15 : 0)) } }), ...F.bp } }; };
 /** Thân mũi tên thẳng đứng: nối thêm khúc ngang ở phần không vẽ để Chromium không cắt sát khung bao (như download-4). */
 export const tenDung = (dur, T, ten) => { const K = nhe(tenKeo(dur, T, ten)), L = Math.abs(T.duoi[1] - T.chop[1]) + 14; K.can.d = K.can.d.split(", ").map((m) => { const [t, v] = m.split(" "); return `${t} ${((1 - (L * (1 - 1.01 * v)) / (L + 8)) / 1.01).toFixed(4)}`; }).join(", "); return K; };
 export const veDung = (T, c, ve) => veTen(T, c, ve).replace(/(data-part="can"[^>]* d="[^"]+)"/g, '$1h2h-4h2"');

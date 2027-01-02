@@ -15,7 +15,7 @@ export const thuVanh = ({ d, diem, dai }, ty, [cx, cy]) => {
   });
   return { d: ra, diem: diem.map(([u, v, q]) => [12 + (u - 12) * ty, 12 + (v - 12) * ty, q * ty]), dai: dai * ty };
 };
-const NHANH = [vanhRang(-22.5, 5, 1), vanhRang(-22.5, 5, -1)].map((v) => thuVanh(v, TY, NHO));
+const NHANH = [vanhRang(-22.5, 3, 1), vanhRang(-22.5, 4, -1)].map((v) => thuVanh(v, TY, NHO));
 const DAU = [[21.1905, 12.7053], [11.2946, 2.8067]], KHUNG = 25 / 3;
 /** Bánh quay quá nửa răng thì viền lùi lại đúng một răng (hình không đổi vì răng nào cũng như nhau) để hai đầu nét luôn bắt đầu ở phía không bao giờ bị che.
  *  Hai bộ nhánh thay phiên: bộ này hiện thì bộ kia ẩn mà lùi, nên không có lúc nào thấy nhảy góc. Trả [[t0, t1, số độ cộng thêm], ...]. */
@@ -27,10 +27,10 @@ export const chiaRang = (goc, dur, b = 45) => {
 /** Bỏ mốc thẳng hàng (lệch dưới sai). */
 const gonDay = (m, sai) => { const ra = [m[0]]; let a = 0; for (let j = 2; j < m.length; j++) if (m.slice(a + 1, j).some(([t, v]) => Math.abs(m[a][1] + ((m[j][1] - m[a][1]) * (t - m[a][0])) / (m[j][0] - m[a][0]) - v) > sai)) ra.push(m[(a = j - 1)]); return [...ra, m.at(-1)]; };
 const LE = 3, chuoi = (m, n) => m.map(([t, v]) => `${s(t, 3)}L ${s(v, n)}`).join(", "), luoi = (a, b) => { const T = [a]; for (let i = Math.floor(a / KHUNG) + 1; i * KHUNG < b - 1; i++) if (i * KHUNG > a + 1) T.push(i * KHUNG); return [...T, b]; };
-/** Mốc kênh d của một nhánh: nét tự dừng khi vào gần tâm vật che dưới ho. xa(t, x, y): khoảng cách tới tâm đó, moi: đầu nét của hình gốc lúc nghỉ. */
-const catNet = ({ diem, dai }, dur, goc, doan, xa, moi) => {
+/** Mốc kênh d của một nhánh: nét tự dừng khi vào gần tâm vật che dưới ho. xa(t, x, y): khoảng cách tới tâm đó, moi: đầu nét của hình gốc lúc nghỉ, lui: cuối lượt đầu nét ngắn hơn hình gốc bao nhiêu (để lúc đổi hình không giật). */
+const catNet = ({ diem, dai }, dur, goc, doan, xa, moi, lui) => {
   const dau = (t, k) => { const g = ((goc(t) + k) * Math.PI) / 180, c = Math.cos(g), n = Math.sin(g); let q = 0; for (const [x, y, z] of diem) { const u = x - 12, v = y - 12; if (xa(t, u * c - v * n, u * n + v * c) < HO) break; q = z; } return q; };
-  const s0 = diem.reduce((a, p) => { const h = Math.hypot(p[0] - moi[0], p[1] - moi[1]); return h < a[0] ? [h, p[2]] : a; }, [1e9, 0])[1], bu = s0 - dau(0, 0), ra = [], cuoi = doan.at(-1), bu1 = cuoi[1] === dur ? s0 - 0.25 - dau(dur - 2, cuoi[2]) : 0;
+  const s0 = diem.reduce((a, p) => { const h = Math.hypot(p[0] - moi[0], p[1] - moi[1]); return h < a[0] ? [h, p[2]] : a; }, [1e9, 0])[1], bu = s0 - dau(0, 0), ra = [], cuoi = doan.at(-1), bu1 = cuoi[1] === dur ? s0 - lui - dau(dur - 2, cuoi[2]) : 0;
   for (const [t0, t1, k] of doan) {
     const m = luoi(Math.max(0, t0 - LE), Math.min(dur, t1 + LE)).map((t) => [t, (1 - (dau(t, k) + bu * Math.max(0, 1 - t / 100) + bu1 * Math.max(0, 1 - Math.max(0, dur - 2 - t) / 100)) / dai) / 1.01]);
     ra.push(...gonDay(m, 0.1 / dai));
@@ -61,14 +61,14 @@ export const VE = {
   fill: lonDac + nho(2), "fill-duo": khoet(den("ne", NE) + den("vong", tron(LX, LY, 9.4)) + den("loNho", tron(17, 7, 2)), mang("nho", rang, 2, 'opacity=".4"'), "n") + lonDac,
 };
 /** rl, rn: góc bánh lớn, bánh nhỏ tính theo răng; lon, nho: { tx, ty } của mỗi bánh; truc: mốc s của trục bánh lớn. Mốc đếm bằng khung 60 Hz. */
-export const haiBanh = (dur, { rl, rn, lon = {}, nho = {}, truc }) => {
+export const haiBanh = (dur, { rl, rn, lon = {}, nho = {}, truc, lui = 0.27 }) => {
   const k = (o) => Object.fromEntries(Object.entries(o).map(([a, v]) => [a, k60(v)])), L = k(lon), N = k(nho), RL = theoRang(8, k60(rl), dur), RN = theoRang(8, k60(rn), dur), f = (o, c) => (o[c] ? doc(c, o[c], dur) : () => 0);
   const goc = doc("r", RN, dur), [lx, ly, nx, ny] = [f(L, "tx"), f(L, "ty"), f(N, "tx"), f(N, "ty")], op = (a, b) => `0L ${a}, 1L ${a}, 2L ${b}, ${dur - 2}L ${b}, ${dur - 1}L ${a}`;
   const doan = chiaRang(goc, dur), xa = (t, x, y) => Math.hypot(NHO[0] + nx(t) + x - LX - lx(t), NHO[1] + ny(t) + y - LY - ly(t));
   const BO = [0, 1].map((j) => doan.filter((_, i) => i % 2 === j)).filter((v) => v.length), nhanh = BO.flatMap((v, j) => {
     const r = v.flatMap(([a, b, k]) => gonDay(luoi(Math.max(0, a - LE), Math.min(dur, b + LE)).map((t) => [t, goc(t) + k]), 0.4)); if (r[0][0] > 0) r.unshift([0, r[0][1]]);
     const o = v.flatMap(([a, b]) => [...(a ? [[a, 0], [a + 0.6, 1]] : [[0, 0], [1, 0], [2, 1]]), ...(b < dur ? [[b, 1], [b + 0.6, 0]] : [[dur - 2, 1], [dur - 1, 0]])]); if (o[0][0] > 0) o.unshift([0, 0]);
-    return [[`w${j}`, { o: NHO.join(" "), r: chuoi(r, 2), ...N, op: chuoi(o, 0) }], ...DAU.map((d, i) => [`v${i + 2 * j}`, { o: NHO.join(" "), up: `w${j}`, d: catNet(NHANH[i], dur, goc, v, xa, d.map((w, q) => w - NHO[q] + 12)) }])];
+    return [[`w${j}`, { o: NHO.join(" "), r: chuoi(r, 2), ...N, op: chuoi(o, 0) }], ...DAU.map((d, i) => [`v${i + 2 * j}`, { o: NHO.join(" "), up: `w${j}`, d: catNet(NHANH[i], dur, goc, v, xa, d.map((w, q) => w - NHO[q] + 12), lui) }])];
   });
   return spec(dur, {
     lon: { o: LON.join(" "), deu: 45, r: RL, ...L }, truc: { o: LON.join(" "), ...L, ...(truc ? { s: k60(truc) } : {}) }, ne: { o: LON.join(" "), ...L }, vong: { o: LON.join(" "), ...L, s: `66.667S 1.09, ${dur - 83.333}L 1.09, ${dur - 16.667}S 1` },

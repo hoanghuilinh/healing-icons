@@ -13,6 +13,6 @@ export const VE = {
 export const numKet = (dur, { khoa, rang, than }) => spec(dur, { root: { o: "12 12", ...Object.fromEntries(Object.entries(than).map(([k, v]) => [k, k60(v)])) }, khoa: { o: "12 12", r: k60(khoa) }, rang: { o: "12 12", deu: 45, r: theoRang(8, k60(rang), dur) } }, { tron: true });
 export default {
   y: "Núm két: lỗ khoá vặn một cái bánh chỉ nhúc nhích rồi dội lại, vặn mạnh hơn bánh vẫn kẹt, cú thứ ba cả bánh chịu quay phập hai răng, rồi lỗ khoá trả về đứng",
-  spec: numKet(950, { khoa: "5S -14, 11S 36, 15S 12, 21S 52, 25S 26, 37S 97, 41S 90, 43L 90, 52S -4, 56S 0", rang: "8L 0, 11S .14, 15S 0, 18L 0, 21S .26, 25S .02, 37S 2.14, 41S 1.94, 46S 2", than: { tx: "8L 0, 11S .6, 14S -.3, 18L -.3, 21S .9, 25S -.2, 33S 0" } }),
+  spec: numKet(950, { khoa: "5S -14, 11S 36, 15S 12, 21S 52, 25S 26, 37S 97, 41S 90, 42L 90, 51S -4, 56S 0", rang: "8L 0, 11S .14, 15S 0, 18L 0, 21S .26, 25S .02, 27L .02, 38S 2.14, 42S 1.94, 47S 2", than: { tx: "8L 0, 11S .6, 14S -.3, 18L -.3, 21S .9, 25S -.2, 33S 0" } }),
   ve: VE,
 };

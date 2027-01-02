@@ -286,3 +286,5 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Ô màu ghé vào khung nét đứt: ô co lại, khung nở góc ra, hở khoảng 0,95; trùm khít thì trông như lỗi lớp.
 - Mảng tô bị xiên: dốc quá thì đầu mỏng thành mũi nhọn, hạ dốc tới khi đầu còn tròn.
 - Hai hàng cùng bị rút ngắn một lúc trông như icon thiếu nét: cho hàng sau rút muộn, luôn còn một hàng đủ dài.
+- Chữ gõ trong ô nhỏ: vạch đứng cao thấp thành cột biểu đồ; l xen i có chấm thì đọc ra chữ ở 24 px.
+- Nét nằm dưới mảng khác mà lắc riêng: rút đầu nét vào 0,3 để đầu tròn không lòi ra.

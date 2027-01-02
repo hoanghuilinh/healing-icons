@@ -11,7 +11,7 @@ const RAD = Math.PI / 180, R = 8.3333, dia = (r) => `M${+(12 - r).toFixed(4)} 12
 const V = vongHe({ tam: [12, 12], r: R, h: -40.54, he: [29.35], huong: 0 });
 // Khoảng cách từ điểm ở góc g trên vòng tới tim nét dấu cộng đang dạt x, y so với vòng.
 const cach = (g, x, y) => { const a = 12 + R * Math.cos(g * RAD) - 19.6667 - x, b = 12 + R * Math.sin(g * RAD) - 19.6667 - y, k = (u, v) => Math.hypot(Math.max(0, Math.abs(u) - 3.3333), v); return Math.min(k(a, b), k(b, a)); };
-const XA = 3.985, DAU = -11.2, MEP = 2.67, LUNG = 87.3;
+const THU = 0.12, XA = 3.985, DAU = -11.2, MEP = 2.67, LUNG = 87.3;
 /** Vòng bị dấu cộng khoét: hai đầu nét quanh dấu cộng (mẩu cung giữa tích và cộng, đầu dưới của cung dài) tự tính theo chỗ đứng của dấu cộng, luôn hở 2.
  * tich: góc dấu tích quanh khuỷu; cong: kênh dấu cộng; vx, vy: vòng (kèm tích) dạt; doc, ngang: vòng bẹp; theo: miệng trên khép theo đuôi tích bao nhiêu phần. Mốc theo số khung 60 Hz. */
 export const dapTay = (dur, { tich, cong, vx, vy = "1L 0", doc: dd = "1L 0", ngang = "1L 0", theo = 0.7 }) => {
@@ -30,7 +30,7 @@ export const dapTay = (dur, { tich, cong, vx, vy = "1L 0", doc: dd = "1L 0", nga
   // Mẩu cung co thành hạt rồi tắt khi cộng tới sát, hiện lại khi cộng đã rơi qua.
   const T4 = Array.from({ length: dur * 2 }, (_, i) => i / 2).filter((t) => an(t) <= 0.35), tat = T4.length ? { op: `0L 1, ${T4[0]}L 1, ${T4[0] + 1}L 0, ${T4.at(-1) - 1}L 0, ${T4.at(-1)}L 1` } : {};
   return spec(dur, {
-    ...di, v1: { ...di.v1, op }, v2: { ...di.v2, op }, tich: { o: "12.0253 14.3333", ...vong, r: v.tich }, cong: { o: "19.6667 24", ...c }, no: { o: "19.6667 19.6667", tx: c.tx, ty: c.ty, s: gonMoc((t) => 1 + 0.816 * Math.min(1, Math.max(0, (XA + 2.2 - cach(DAU, ...lech(t))) / 4.5)), dur, 0.013, nut, 99, 3) }, mau: { o: "20.1743 10.3804", ...vong, ...tat, ...(s ? { s } : {}), ...(d ? { d } : {}) },
+    ...di, v1: { ...di.v1, op }, v2: { ...di.v2, op }, tich: { o: "12.0253 14.3333", ...vong, r: v.tich }, cong: { o: "19.6667 24", ...c }, ho: { o: "19.6667 19.6667", tx: c.tx, ty: c.ty, s: gonMoc((t) => 1 - THU * Math.min(1, Math.max(0, -(Y(t) - B(t)) / 3.5)), dur, 0.01, nut, 99, 3) }, no: { o: "19.6667 19.6667", tx: c.tx, ty: c.ty, s: gonMoc((t) => 1 + 0.816 * Math.min(1, Math.max(0, (XA + 2.2 - cach(DAU, ...lech(t))) / 4.5)), dur, 0.013, nut, 99, 3) }, mau: { o: "20.1743 10.3804", ...vong, ...tat, ...(s ? { s } : {}), ...(d ? { d } : {}) },
     vm: { o: "12 12", op: `0L 0, 1L 0, 2L 1, ${dur - 3}L 1, ${dur - 2}L 0` }, yen: { o: "12 12", op: `0L 1, 2L 1, 3L 0, ${dur - 5}L 0, ${dur - 4}L 1` },
   }, { tron: true });
 };
@@ -39,13 +39,15 @@ const che = (id, trong, hinh) => `<mask id="ID${id}" maskUnits="userSpaceOnUse" 
 // Miếng khoét quanh cộng: lúc nghỉ đúng bằng hình gốc (hình thoi nấp bên trong), cộng lên cao thì hình thoi nở ra lấp nách cộng cho khỏi sót mảnh vụn cạnh dấu tích.
 const HO = netDen("cong", CONG, 6) + '<path data-part="no" fill="#000" stroke="#000" stroke-width="3.4656" stroke-linejoin="round" d="M19.6667 16.5760L22.7574 19.6667L19.6667 22.7574L16.5760 19.6667Z"/>', TAM = mang("vm", "M-8-8h40v40h-40z", 1, AN), trang = (s) => s.replaceAll("#000", "#fff");
 const vien = net("yen", CUNG) + V.net(1) + net("mau", MAUN);
+// Miếng khoét quanh cộng ở Fill, Fill Duo: lúc nghỉ bằng hình gốc (hở 2), cộng lên vỗ thì co lại còn hở hơn 1, để đĩa còn nguyên quanh dấu tích.
+const HOH = HO.replaceAll('data-part="cong"', 'data-part="ho"').replaceAll('data-part="no"', 'data-part="ho"');
 export const VE = {
   outline: vien + net("tich", TICH) + net("cong", CONG, 2),
   "outline-duo": khoet(HO, mang("vg", D8, 2, 'opacity=".3"'), "n") + vien + net("tich", TICH) + net("cong", CONG),
   // Bản tô: đĩa khoét tích và khoét quanh cộng; đuôi tích đen ở ngoài đĩa và ở trong vùng khoét của cộng.
-  fill: mang("yen", GOC[0]) + mang("yen", GOC[1]) + che("a", `<path data-part="vn" fill="#fff" d="${D9}"/>` + netDen("tich", TICH) + HO, TAM)
-    + che("b", trang(netDen("tich", TICH)) + `<path data-part="vn" fill="#000" d="${D9}"/>`, TAM) + che("c", trang(HO), net("tich", TICH)) + net("cong", CONG, 2),
-  "fill-duo": khoet(HO, mang("vn", D9, 2, 'opacity=".4"'), "d") + net("tich", TICH) + net("cong", CONG),
+  fill: mang("yen", GOC[0]) + mang("yen", GOC[1]) + che("a", `<path data-part="vn" fill="#fff" d="${D9}"/>` + netDen("tich", TICH) + HOH, TAM)
+    + che("b", trang(netDen("tich", TICH)) + `<path data-part="vn" fill="#000" d="${D9}"/>`, TAM) + net("cong", CONG, 2),
+  "fill-duo": khoet(HOH, mang("vn", D9, 2, 'opacity=".4"'), "d") + net("tich", TICH) + net("cong", CONG),
 };
 const them = (s) => (s.parts.vn = s.parts.vg, s);
 export const dap = (...k) => them(dapTay(...k));

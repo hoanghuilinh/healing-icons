@@ -18,11 +18,11 @@ export const VE = {
   "fill-duo": mo(0.4, ...NET.map((d, i) => (i % 2 ? "" : net(`c${i}`, d, 2)))) + NET.map((d, i) => (i % 2 ? net(`c${i}`, d) : "")).join(""),
 };
 export default {
-  y: "Cửa chớp: tám vạch quanh vòng hé ngược một chút rồi lần lượt xoay đứng dậy theo chiều kim đồng hồ thành tám tia mặt trời, toả sáng một nhịp, rồi cả tám sập xuống cùng lúc đánh phập, vòng khép lại nhún một cái",
-  spec: chop(1000, {
-    goc: (i) => `${3 + i}S -9, ${13 + i * 1.5}S 94, ${18 + i * 1.5}S 90, 32L 90, 42S -7, 49S 3, 56S 0`,
-    xa: (i) => `${13 + i * 1.5}S -.6, 28S 0, 32S 0, 42S -.9, 48S .25, 56S 0`,
-    root: { r: "4L 0, 32S 4, 42S -5, 50S 2, 58S 0" }, nen: "3L 1, 24S .58, 29S .62, 32L .62, 42S .9, 48S 1.01, 56S 1",
+  y: "Khẩu độ máy ảnh: tám lá thép hé ngược một chút rồi cùng xoay nghiêng, khép xoáy vào giữa, đứng khít một nhịp, rồi bật toạch ra thành vòng, nhún một cái",
+  spec: chop(900, {
+    goc: (i) => `8S -10, 10L -10, 20S 52, 22S 46, 27L 46, 35S -9, 43S 3, 51S 0`,
+    xa: (i) => `8S .2, 10L .2, 20S -3, 22S -2.6, 27L -2.6, 35S .3, 43S -.1, 51S 0`,
+    root: { r: "8S -6, 10L -6, 21S 30, 27L 30, 36S -5, 45S 2, 52S 0" }, nen: "8S 1.02, 10L 1.02, 20S .46, 22S .5, 27L .5, 35S .98, 43S 1, 51S 1",
   }),
   ve: VE,
 };

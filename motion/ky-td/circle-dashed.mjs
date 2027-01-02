@@ -1,10 +1,10 @@
 import { chop, VE } from "../ky/circle-dashed.mjs";
 export default {
-  y: "Cửa chớp: tám vạch lần lượt xoay đứng dậy thành tám tia mặt trời, cả mặt trời thu mình lại rồi bùng ra, tám tia bắn vọt ra xa, lơ lửng một nhịp, rồi bị hút về sập phập thành vòng",
+  y: "Khẩu độ bung: tám lá thép hé ngược rồi khép xoáy vào giữa, đứng khít một nhịp, bật mở mạnh quá nên cả tám lá văng rời ra ngoài vòng, xoáy theo chiều ngược lại, lơ lửng rồi được hút về ráp thành vòng, nhún một cái",
   spec: chop(1000, {
-    goc: (i) => `${3 + i * 0.7}S -10, ${11 + i}S 94, ${15 + i}S 90, 34L 90, 44S -8, 51S 3, 57S 0`,
-    xa: (i) => `${12 + i}S -.8, 22S -1.4, 24L -1.4, 31O 3.3, 34S 3, 44S -1, 50S .3, 57S 0`,
-    root: { r: "4L 0, 23S -10, 32O 10, 34L 10, 44S -5, 51S 2, 59S 0" }, nen: "3L 1, 19S .52, 24S .46, 31O .8, 34S .74, 44S .88, 50S 1.01, 57S 1",
+    goc: () => "8S -12, 10L -12, 20S 56, 22S 50, 26L 50, 33S -22, 35L -22, 43S 7, 51S -2, 58S 0",
+    xa: () => "8S .3, 10L .3, 20S -3.2, 22S -2.8, 26L -2.8, 33O 2.3, 35L 2.3, 43S -.6, 52S .15, 58S 0",
+    root: { r: "8S -8, 10L -8, 21S 18, 26L 18, 34S -6, 36L -6, 44S 4, 53S -1, 59S 0" }, nen: "8S 1.02, 10L 1.02, 20S .44, 22S .48, 26L .48, 33O .84, 35L .84, 43S .94, 52S 1.01, 58S 1",
   }),
   ve: VE,
 };

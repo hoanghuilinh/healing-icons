@@ -25,7 +25,7 @@ export default {
   y: "Bóng trên bạt: bóng nhún rồi nẩy lên góc trên trái, rơi dộng vào lòng bạt, bạt võng xuống căng hết cỡ, tâng trả bóng lên, bóng nẩy thêm một cái nhỏ rồi nằm yên",
   spec: tang(1000, {
     bong: {
-      dat: "6S .9, 8L .9, 16O -1.65, 19L -1.65, 27F 2.8, 31O 3.7, 33L 3.7, 41O -1.5, 43L -1.5, 50F .7, 59S 0",
+      dat: "6S .9, 8L .9, 16O -1.65, 19L -1.65, 27F 2.6, 31O 3.35, 33L 3.35, 41O -1.5, 43L -1.5, 50F .7, 59S 0",
       doc: "6S -.05, 8L -.05, 14O .03, 19S 0, 25L .03, 31O -.12, 33L -.12, 39O .03, 48S 0, 51O -.03, 59S 0", ngang: "6S .03, 8L .03, 14O -.02, 19S 0, 25L -.02, 31O .07, 33L .07, 39O -.02, 48S 0, 51O .02, 59S 0",
     },
     bat: {

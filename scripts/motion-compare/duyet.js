@@ -6,10 +6,11 @@ const nho = { doc: (k) => { try { return localStorage.getItem(k); } catch { retu
 const muc = await (await fetch("muc.json")).json(), noi = new Map(), khuc = new Map(), kq = new Map(), the = new Map(), dang = new WeakSet();
 muc.forEach((m) => m.icons.forEach((n, i) => noi.set(n, { m, f: m.file[Math.floor(i / m.moi)] })));
 const taiKhuc = (f) => { if (!khuc.has(f)) khuc.set(f, fetch(f).then((r) => r.json()).then((a) => new Map(a.map((x) => [x.n, x]))).catch((e) => { khuc.delete(f); throw e; })); return khuc.get(f); };
-// Thanh tiến độ: icon đã có trên trang so với cả bộ, và số icon đã được bấm Đạt hoặc Cần sửa.
-const so = (n) => n.toLocaleString("vi-VN"), tong = +$("#tien-do").dataset.tong, lam = noi.size, thanh = $("#tien-do [role=progressbar]");
-$("#td-lam").textContent = `Đã có ${so(lam)} / ${so(tong)} icon (${Math.floor((lam / tong) * 100)}%)`;
-thanh.setAttribute("aria-valuemax", tong); thanh.setAttribute("aria-valuenow", lam); thanh.firstElementChild.style.width = (lam / tong) * 100 + "%";
+// Thanh tiến độ: đậm là icon đủ hai bản, nhạt là icon mới có bản trong khung, so với cả bộ; kèm số icon đã được bấm Đạt hoặc Cần sửa.
+const so = (n) => n.toLocaleString("vi-VN"), tong = +$("#tien-do").dataset.tong, lam = muc.reduce((t, m) => t + m.du, 0), mot = noi.size - lam, thanh = $("#tien-do [role=progressbar]");
+$("#td-lam").textContent = `Đủ hai bản: ${so(lam)} / ${so(tong)} icon (${Math.floor((lam / tong) * 100)}%)`;
+if (mot) $("#td-mot").textContent = `· ${so(mot)} icon mới có bản trong khung`;
+thanh.setAttribute("aria-valuemax", tong); thanh.setAttribute("aria-valuenow", lam); thanh.firstElementChild.style.width = (lam / tong) * 100 + "%"; thanh.lastElementChild.style.width = (mot / tong) * 100 + "%";
 let db = null, luot = 0, soMatNa = 0;
 
 $("#dot").append(...muc.map((m) => new Option(`${m.ten}: ${m.noi || `${m.icons.length} icon`}`, m.id)));

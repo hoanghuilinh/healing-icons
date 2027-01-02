@@ -34,11 +34,12 @@ body{font-family:var(--font-sans)}
 body.xem-that .that{display:flex}body.xem-that .san>:is(.khung,svg){display:none}
 .san>svg.nho{position:absolute;right:16px;bottom:16px;width:24px;height:24px}
 @media(max-width:639px){.san svg.to,.san .khung{width:72px;height:72px}.san .khung.ngoai{width:96px;height:96px}.san>svg.nho{right:8px;bottom:8px}}
+#tien-do .progress{display:flex}#tien-do .progress .mot{background:color-mix(in oklab,var(--primary) 30%,transparent)}
 .ky svg{overflow:hidden}.td svg{overflow:visible}
 </style></head>
 <body class="bg-background text-foreground antialiased"><main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col gap-6">
 <header class="flex flex-col gap-2 max-w-2xl"><h1 class="text-3xl font-semibold tracking-tight">Duyệt chuyển động</h1><p class="text-muted-foreground">Rê chuột hoặc chạm vào ô để chạy. Đường nét đứt trong là khung 24 px; bản tự do có thêm đường ngoài 32 px, không được vượt. Bấm Đạt hoặc Cần sửa, mọi lựa chọn tự lưu.</p></header>
-<section class="flex flex-col gap-2 max-w-2xl" id="tien-do" data-tong="<!--tong-->" aria-label="Tiến độ chung"><div class="flex flex-wrap justify-between gap-x-4 gap-y-1 text-sm"><p class="font-medium" id="td-lam"></p><p class="text-muted-foreground" id="td-duyet"></p></div><div class="progress" role="progressbar" aria-label="Icon đã có trên trang" aria-valuemin="0"><span></span></div></section>
+<section class="flex flex-col gap-2 max-w-2xl" id="tien-do" data-tong="<!--tong-->" aria-label="Tiến độ chung"><div class="flex flex-wrap justify-between gap-x-4 gap-y-1 text-sm"><p><span class="font-medium" id="td-lam"></span> <span class="text-muted-foreground" id="td-mot"></span></p><p class="text-muted-foreground" id="td-duyet"></p></div><div class="progress" role="progressbar" aria-label="Icon đủ hai bản" aria-valuemin="0"><span></span><span class="mot"></span></div></section>
 <div class="thanh bg-background flex flex-col gap-3 py-3 -mx-2 px-2">
 <div class="flex flex-wrap items-center gap-3">
 <select class="select max-w-full" id="dot" aria-label="Đợt"></select>

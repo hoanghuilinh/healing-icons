@@ -27,7 +27,7 @@ for (const d of dot) {
   }));
   const file = [];
   for (let i = 0; i < icons.length; i += MOI) { const f = `du-lieu/${d.id}-${i / MOI + 1}.json`; file.push(f); fs.writeFileSync(`${O}/${f}`, "[\n" + icons.slice(i, i + MOI).map((x) => JSON.stringify(x)).join(",\n") + "\n]\n"); }
-  muc.push({ ...d, noi: noiDung[d.id] ?? "", moi: MOI, file });
+  muc.push({ ...d, du: icons.filter((x) => "td" in x).length, noi: noiDung[d.id] ?? "", moi: MOI, file });
 }
 fs.writeFileSync(O + "/muc.json", "[\n" + muc.map((m) => JSON.stringify(m)).join(",\n") + "\n]\n");
 for (const f of ["motion-core", "motion-runtime"]) fs.writeFileSync(`${O}/js/${f}.js`, stripTypeScriptTypes(fs.readFileSync(`${R}/src/lib/${f}.ts`, "utf8")).replace(/from "\.\/(motion-[a-z]+)(\.ts)?"/g, 'from "./$1.js"').replace(/import SPRINGS from .*;/, "const SPRINGS = {};"));

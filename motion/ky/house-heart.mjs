@@ -10,7 +10,7 @@ const HO = den("dau", TIMT, 'stroke="#000" stroke-width="3.7333" stroke-linejoin
 export default {
   y: "Tim bóp lại rồi đập thình một nhịp thật mạnh, hích một bên nhà nhấc khỏi mặt đất, nhà đáp xuống lún nhẹ rồi đứng yên",
   spec: spec(880, {
-    nha: { o: "3.6667 22.6667", r: "205L 0, 375O -5.5, 530F 0", sy: "528L 1, 600O .94, 730G 1.012, 840G 1" },
+    nha: { o: "3.6667 22.6667", r: "205L 0, 380S -5.8, 530F 0", sy: "528L 1, 600O .94, 730G 1.012, 840G 1" },
     dau: { o: "18.6667 19.1333", sx: "150O .88, 180L .88, 320O 1.13, 480G .94, 660G 1", sy: "150O .8, 180L .8, 320O 1.13, 480G .92, 660G 1", r: "150O -9, 180L -9, 320O 4, 480G -1, 600G 0", tx: "4L -.06, 150O -.1333, 180L -.1333, 320O -.9067, 480G -.3333, 660G -.16, 874L -.16, 879L 0", ty: "150O .1333, 180L .1333, 320O -.8267, 480G -.1333, 660G -.16, 874L -.16, 879L 0" },
   }, { tron: true }),
   ve: {

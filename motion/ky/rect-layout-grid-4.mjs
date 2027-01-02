@@ -13,7 +13,7 @@ export const keoRem = (dur, { dau, chan, bung, khung }) => hopVach(dur, H, { moc
 export default {
   y: "Kéo rèm trên ray: đầu rèm nhích sang phải lấy đà rồi bị kéo phăng dọc ray sang trái, thân rèm căng gió cong lại, chân rèm lết theo sau rồi văng tới quét vào vách trái làm hộp giật, rèm đu về, đầu đi trước chân đi sau, lố một chút rồi buông thẳng",
   ...keoRem(920, {
-    dau: "130S 1.3, 170L 1.3, 385G -8.6, 500L -8.6, 705S .5, 820S 0", chan: "170S 1, 205L 1, 430S -10.1, 485L -10.1, 755S .7, 870S 0", bung: "175L 0, 275S 1.5, 400S 0, 450S -1, 540S 0, 630S -1, 760S 0",
+    dau: "130S 1.3, 170L 1.3, 385G -8.6, 500L -8.6, 705S .5, 820S 0", chan: "170S 1, 205L 1, 430S -10.1, 485L -10.1, 755S .7, 870S 0", bung: "175L 0, 275S 1.5, 400S 0, 450S -.5, 540S 0, 630S -1, 760S 0",
     khung: { tx: "400L 0, 455O -.85, 490L -.85, 640S .35, 780S 0" },
   }),
 };

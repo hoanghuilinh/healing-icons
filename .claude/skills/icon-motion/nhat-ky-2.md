@@ -265,3 +265,7 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - so-xuat báo lệch trên 1% ở đúng một mốc: đo lại mốc đó cộng 0,1 ms, tụt hẳn là báo động giả.
 - Ống phình một đầu: thân phải nở theo một chút; thân thót lại thì thành bóng đèn hay cái thìa ngay.
 - Ô đổi cỡ theo nấc 30 đến 40 KB chuyển sang mặt nạ trượt còn 11 đến 13 KB, mượt hơn; mép phải chạy cùng mép trên dưới thì góc phải phải đi theo mép phải.
+- Vạch quanh vòng dựng thẳng thành tia là ra icon mặt trời: nghiêng khoảng 50 độ và khép vào giữa thì ra khẩu độ.
+- Vòng nét đứt ở bản tự do: đẩy vạch ra là khe quá 4 ngay, cho cả vòng giật đi thì ra ngoài được 3 mà khe vẫn nhỏ.
+- Dấu cộng chạy qua đĩa ở Fill: miếng khoét quanh cộng phải co lại khi lên cao, không thì nuốt mất dấu tích.
+- Cùng một thanh và hai ô thì lật dọc hay xoay ngang vẫn đọc là một động tác: phải đổi việc (bập bênh, đấm, nâng tạ), không chỉ đổi hướng.

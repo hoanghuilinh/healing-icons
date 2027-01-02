@@ -13,7 +13,7 @@ export default {
   y: "Quả bóng rơi: tam giác được nhấc bổng lên tận nóc, rơi thẳng xuống đất, chóp bẹp dúm và hông bè ra, rồi nẩy lên thẳng đứng hai lần, mỗi lần thấp hơn, và đậu yên",
   spec: bongRoi(950, {
     ty: "3S .9, 14O -11.3, 16L -11.3, 24F 0, 27L .3, 34O -5, 41F 0, 43L .2, 47O -1.5, 51F 0",
-    bep: { sau: "3S .9, 9S -1.1, 15S 0, 21S -.9, 23L -.9, 27S .95, 31S -.8, 34S 0, 40L -.5, 43S .7, 46S -.2, 50S 0", mui: "23L 0, 27S .4, 30S 0, 40L 0, 43S .25, 46S 0", xoe: "3S .4, 9S -.3, 15S 0, 21S -.3, 23L -.3, 27S 1.1, 30S -.3, 34S 0, 40L -.1, 43S .7, 46S 0" }, quang: [0.06, 51],
+    bep: { sau: "3S .9, 9S -1.1, 15S 0, 21S -.9, 23L -.9, 27S .65, 31S -.8, 34S 0, 40L -.5, 43S .7, 46S -.2, 50S 0", mui: "23L 0, 27S .2, 30S 0, 40L 0, 43S .25, 46S 0", xoe: "3S .4, 9S -.3, 15S 0, 21S -.3, 23L -.3, 27S .9, 30S -.3, 34S 0, 40L -.1, 43S .7, 46S 0" }, quang: [0.06, 51],
   }),
   ve: VE,
 };

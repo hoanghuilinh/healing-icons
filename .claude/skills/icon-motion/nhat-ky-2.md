@@ -241,7 +241,58 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Mũi chạy qua góc bo nhỏ: mở góc rộng ra lúc mũi qua rồi thắt lại (kênh cua của omCua), ngạnh bớt lệch thân mà vẫn quay dưới 21 độ mỗi khung.
 - Khe hẹp thoáng qua thì được, nhưng khe 0,4 đến 0,5 giữ hơn 100 ms là lỗi: đo cả thời gian giữ, không chỉ số nhỏ nhất.
 - Lấy đà bằng cả vật tự trôi thì mất nghĩa nặng: thùng đứng yên, chỉ mũi lùi, thùng chỉ nhúc nhích khi bị húc.
+- Lớp sau bị lớp trước cắt: vẽ lớp sau đủ rồi khoét bằng chính lớp trước đang động, khe đúng ở mọi tần số mà chỉ 4 KB.
+- Hai lớp cùng nhảy phải lệch nhau từ 1,3 trở lên, không thì nhìn như cả chồng lắc.
+- Nhịp đầu dùng O làm khựng khung đầu (giat.cjs trên 0,27): đổi sang S.
+- Họ đồng hồ đo: muốn khác nhau thì đổi cái gì động (cả mặt số, vạch, vòm, chấm), không chỉ đổi góc kim quét.
+- Cú gục hay gật nhỏ dưới 15 độ của kim ngắn không thấy ở 24 px: cần khoảng 25 độ và một nhịp gượng lên giữa hai lần.
+- Lottie báo lệch ở nét ngang mảnh: đo lại ở cỡ gấp đôi hoặc nâng ngưỡng 48 lên 72; hết lệch thì là răng cưa do làm tròn ba chữ số, không phải sai vị trí.
+- Hộp trả về hơi quá chỗ nghỉ đúng nửa điểm ảnh dễ làm phép đo Lottie nhảy: đổi .2 thành .17 là hết.
+- Chồng giấy bị nện rồi bung: lớp sau phải rời trước, lớp trước dựng dậy sau; ngược lại thì hai viền dính thành cục, nặng nhất ở Fill.
+- nghi.ts không bắt được sai màu lớp (màu 1, màu 2), chỉ motion:ky bắt được: chạy cả hai.
+- Hai tờ cùng cỡ trượt trùng mép nhau trông như hộp có nắp: nghiêng tờ trước khoảng 4 độ ở đúng lúc đó.
+- Răng thụt vào vành: dừng đúng mép, lùi quá (âm) là đâm vào lòng vành, lỗ tròn hoá đa giác.
+- catVanh cắt ở điểm chạm đầu tiên nên đầu nét nhảy cả một răng khi sườn răng vào vùng che, nền khoét bằng mặt nạ thì không nhảy theo: gears phải cho nền và nét cùng một cách cắt.
+- Kim hay vật kéo dài qua khe: mỗi style có đoạn gốc khác nhau (Fill Duo ngắn hơn), đừng dùng chung một đoạn, kẻo đầu kim nhảy lúc hiện.
+- Nét có cung bo nhỏ trong d động bị Chromium vẽ hụt khoảng 0,8: chia cung thành đoạn thẳng ngắn.
+- Rãnh chữ V bằng hai nét xoay ngược nhau: toác rộng thì sót mẩu nhọn ở giữa miệng, thêm một nét xoá đứng yên ở giữa.
+- Rãnh xẻ trên đĩa phải dạt theo đĩa, không theo vật chui qua, kẻo rãnh cụt ở mép.
+- Việc gõ hai lần: cú đầu phải giữ ít nhất 3 khung hình và thấy được ở cả bản tô, không thì người xem chỉ nhận ra cú sau.
+- Hình chỉ là mấy chấm rời: bản tự do cho cả cụm bay lên vừa bay vừa xoáy, đừng bung bán kính, kẻo ở 24 px thành mẩu rời.
+- Hai vật tung nhau qua tấm đàn hồi: cho vật dưới về muộn hơn hay sớm hơn 2 khung là đủ kéo khe xa về dưới 4, không phải giảm biên độ.
+- Vật kéo giật khung: khung chỉ được bật sau khi vật gần chạm đích, không thì mất nhân quả.
+- Lưới bốn ô văng ra: ô đứng ngoài cũng phải dạt ít (khoảng 1,2), văng đều cả bốn là thành mẩu rời ở 24 px.
+- so-xuat báo lệch trên 1% ở đúng một mốc: đo lại mốc đó cộng 0,1 ms, tụt hẳn là báo động giả.
+- Ống phình một đầu: thân phải nở theo một chút; thân thót lại thì thành bóng đèn hay cái thìa ngay.
+- Ô đổi cỡ theo nấc 30 đến 40 KB chuyển sang mặt nạ trượt còn 11 đến 13 KB, mượt hơn; mép phải chạy cùng mép trên dưới thì góc phải phải đi theo mép phải.
+- Vạch quanh vòng dựng thẳng thành tia là ra icon mặt trời: nghiêng khoảng 50 độ và khép vào giữa thì ra khẩu độ.
+- Vòng nét đứt ở bản tự do: đẩy vạch ra là khe quá 4 ngay, cho cả vòng giật đi thì ra ngoài được 3 mà khe vẫn nhỏ.
+- Dấu cộng chạy qua đĩa ở Fill: miếng khoét quanh cộng phải co lại khi lên cao, không thì nuốt mất dấu tích.
+- Cùng một thanh và hai ô thì lật dọc hay xoay ngang vẫn đọc là một động tác: phải đổi việc (bập bênh, đấm, nâng tạ), không chỉ đổi hướng.
+- Hai dây rung cạnh nhau ở Fill phải võng cùng chiều, dây sau trễ 2 đến 3 khung: ngược chiều thì ô giữa thành quả bóng.
+- Nội dung cuộn qua cửa sổ: vuốt nhanh khoảng 13 khung đường G, đoạn bị cắt dưới 100 ms mới đọc ra cuộn, lâu hơn là giống lỗi vẽ.
+- Mặt nạ vách nới 4 ra ngoài hai đầu: nới 1 thì 16 và 20 px có sợi mờ cả lúc nghỉ.
+- Dấu tích đổ quá khoảng 20 độ thành chữ L, ngửa quá 6 độ thành kim đồng hồ.
+- Chấm văng bị khe 4 chặn thì cho cả icon bật hay chồm theo, ra ngoài thêm mà khe không đổi.
+- Núm trượt phải chừa phần thanh còn lại dài hơn bề dày nét, không thì còn một chấm tròn thừa.
+- Chuỗi treo đung đưa: hạt dưới phải trễ cùng chiều góc quay, trễ ngược chiều thì tự triệt tiêu, nhìn như đứng yên.
+- Hạt tung khỏi vòng: cho so le vào trong và ra ngoài, lệch nhỏ thì chỉ thấy vòng méo.
+- Vạch rời và cung chung một vòng phải nhận cùng kênh co giãn, không thì có cục u ở chỗ nuốt.
+- Dấu cộng xoay theo khấc thì mỗi khấc phải đủ 90 độ: dừng ở 30 hay 60 độ đọc là dấu X.
+- Giật vật đi để vật kia hẫng: vật bị giật phải đi xong trước 2 đến 3 khung, cùng lúc thì chỉ thấy bập bênh.
+- Hai giọt khác màu nhập lại: cho đậm dần vài khung trước khi chạm, đừng đổi màu đúng lúc chạm.
+- Vật kéo vật bị kéo phải lệch nhau khoảng 2 khung: khởi động cùng lúc thì mất nhân quả.
+- Khe giữa hai hình không kề nhau không tính là khe xa: đo từ mỗi hình tới hình gần nhất.
+- Ô màu ghé vào khung nét đứt: ô co lại, khung nở góc ra, hở khoảng 0,95; trùm khít thì trông như lỗi lớp.
+- Mảng tô bị xiên: dốc quá thì đầu mỏng thành mũi nhọn, hạ dốc tới khi đầu còn tròn.
+- Hai hàng cùng bị rút ngắn một lúc trông như icon thiếu nét: cho hàng sau rút muộn, luôn còn một hàng đủ dài.
+- Chữ gõ trong ô nhỏ: vạch đứng cao thấp thành cột biểu đồ; l xen i có chấm thì đọc ra chữ ở 24 px.
+- Nét nằm dưới mảng khác mà lắc riêng: rút đầu nét vào 0,3 để đầu tròn không lòi ra.
 
 ## Bài học 02/01/2027: hình biến mất mà lệnh vẫn sạch
 - Bản tự do dùng `ve: goc.ve` nhưng `dangNe` tính ra số dáng khác bản khung thì có dáng trong spec mà không có hình: nét mất 50 đến 90 ms. Chạy `scripts/motion-vat/thieu.mjs <tên>` cho mọi icon có dãy dáng; bản tự do khác số dáng thì tự dựng `ve`.
 - `samplePlan` bỏ mốc cách nhau từ 0,5 ms trở xuống: bậc nhảy để 0,6 ms.
+- Lưới nhiều sợi: mỗi lúc chỉ một phía (dọc hoặc ngang) được lệch, và đầu sợi luôn thò qua sợi ngoài cùng; cả hai cùng lệch là thành mớ nét.
+- Dây cong toả ra bốn phía quá nhiều thì thành vòng tròn có râu: giữ độ cong vừa, đỉnh chỉ 2 khung.
+- Ô vuông nghiêng 71 độ trông như nghiêng 19 độ về phía kia: muốn thấy đong đưa thì giữ góc dưới khoảng 35 độ về một bên.
+- Chuỗi truyền khép vòng: vật cuối chạm vật đầu thì vật đầu cũng phải phản ứng.

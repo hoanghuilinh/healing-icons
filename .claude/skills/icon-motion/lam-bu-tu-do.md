@@ -148,3 +148,4 @@ Cùng một vật, cùng câu chuyện với bản trong khung, nhưng vật đ�
 | 2 | xong, đã soát và sửa. Bản trong khung: `magnifier` sửa hình nghỉ Fill (lệch hình gốc 29 điểm ảnh), bốn icon kia giữ | envelope nắp gần mất nét 1 đến 2 khung lúc dẹt; calendar chấm ngày mờ ở 16 px |
 | 3 | viết xong bản tự do, CHỜ SOÁT. Bản trong khung: giữ cả năm | |
 | 4 | đang viết, bản nháp có thể chưa kiểm | |
+| 5 | đang viết, bản nháp có thể chưa kiểm | |

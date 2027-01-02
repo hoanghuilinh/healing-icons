@@ -28,6 +28,6 @@ const hai = (c) => mang("a", vach(3.6667), c) + mang("b", vach(20.3333), c), cha
 export const veDan = { outline: cham(1) + hai(2), "outline-duo": cham(1) + hai(1), fill: cham(1) + hai(2), "fill-duo": mo(0.4, cham(2)) + hai(1) };
 export default {
   y: "Đàn xếp: hai vách hé ra rồi bóp mạnh vào làm ba chấm dồn sát và dẹt, rồi kéo banh ra xoè ngọn như quạt, ba chấm phồng lên toả thành vòng cung, khép nhẹ một cái rồi yên",
-  spec: danXep(950, { w: "6S -.9, 17S 3.7, 18L 3.7, 30S -.1, 33L -.1, 43S 1, 52S 0", xoe: "18L 0, 30S 7.5, 33L 7.5, 43S -1.5, 52S 0" }),
+  spec: danXep(950, { w: "6S -.9, 17S 3.4, 18L 3.4, 30S -.1, 33L -.1, 43S 1, 52S 0", xoe: "18L 0, 30S 7.5, 33L 7.5, 43S -1.5, 52S 0" }),
   ve: veDan,
 };

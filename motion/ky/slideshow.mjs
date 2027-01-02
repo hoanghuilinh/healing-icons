@@ -14,18 +14,18 @@ export const lat = (dur, { hep, m, c }) => {
 };
 // Hai nửa chồng nhau một sợi ở tim; mảng tô có thêm miếng lót nằm khuất bên trong để không hở sợi mà mép trên dưới không đậm lên.
 const CAT = ["M12.15 -12H36V36H12.15Z", "M11.85 -12H-12V36H11.85Z"], man = (ve, id) => ["l", "p"].map((n, i) => khoet(den("m", CAT[i]), ve(n, i), id + n)).join("");
-const dac = (c, hinh, id, lot = "M11.2 3H12.8V17.6667H11.2Z") => man((n, i) => mang(n, hinh[i], c), id) + mang("m", lot, c);
+const dac = (c, hinh, id, lot = "M10.9 3H13.1V17.6667H10.9ZM9 6H15V14.6667H9Z") => man((n, i) => mang(n, hinh[i], c), id) + mang("m", lot, c);
 export const veMan = {
   outline: cham(2) + man((n, i) => net(n, NUA.net[i]), "a"),
-  "outline-duo": mo(0.3, dac(2, NUA.net.map((d) => d + "Z"), "b", "M11.2 4.2H12.8V16.4667H11.2Z")) + cham(1) + man((n, i) => net(n, NUA.net[i]), "a"),
+  "outline-duo": mo(0.3, dac(2, NUA.net.map((d) => d + "Z"), "b", "M10.9 4.2H13.1V16.4667H10.9ZM9 6H15V14.6667H9Z")) + cham(1) + man((n, i) => net(n, NUA.net[i]), "a"),
   fill: cham(2) + dac(1, NUA.to, "a"),
   "fill-duo": cham(1) + mo(0.4, dac(2, NUA.to, "b")),
 };
 export default {
   y: "Đèn chiếu phim: màn căng rộng một chút rồi lật tách một tấm, hẹp lại rồi bật rộng ra, chấm bên phải phình lên thay chấm giữa, lật tấm nữa thì tới chấm trái, lật tấm cuối thì chấm giữa phình lại",
   spec: lat(950, {
-    hep: "5S -.9, 12S 5.5, 13L 5.5, 20S -.9, 26S 4.8, 27L 4.8, 34S -.7, 40S 3.6, 41L 3.6, 48S -.3, 55S 0",
-    c: [{ s: "9L 1, 15S .8, 24L .8, 30S 1.65, 38L 1.65, 44S .9, 52S 1" }, { s: "5S 1.15, 9L 1.15, 15S .68, 38L .68, 45S 1.22, 53S 1" }, { s: "9L 1, 16S 1.65, 24L 1.65, 30S .8, 42L .8, 51S 1" }],
+    hep: "4S -.9, 10S 5, 11L 5, 17S -.9, 20L -.9, 25S 4.5, 31S -.6, 35S 3.2, 41S -.3, 50S 0",
+    c: [{ s: "22L 1, 28S 1.65, 32L 1.65, 38S .9, 46S 1" }, { s: "4S 1.15, 7L 1.15, 13S .68, 32L .68, 38S 1.22, 47S 1" }, { s: "7L 1, 13S 1.65, 22L 1.65, 28S .8, 36L .8, 45S 1" }],
   }),
   ve: veMan,
 };

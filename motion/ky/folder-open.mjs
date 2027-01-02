@@ -8,15 +8,14 @@ const NAPT = "M22.776 10.5053A2.9867 2.9867 0 0 0 20.396 9.3333H3.604a2.9867 2.9
 const NAPD2 = "M20.3973 9.3333a3 3 0 0 1 2.8987 3.772l-1.468 5.5053A3.6667 3.6667 0 0 1 18.2853 21.3333H5.716a3.6667 3.6667 0 0 1-3.5427-2.7227L.7053 13.1053A3 3 0 0 1 3.6013 9.3333z";
 // m: miệng nắp đi xuống bao nhiêu; l: lưng đi lên bao nhiêu. Mọi mảnh tính từ hai số này, cùng mốc nên khớp nhau từng khung.
 const MOC = [["140G", -0.9333, -0.9333], ["360F", 2.8667, -0.9333], ["460O", 2.6667, -1.7333], ["540G", 2.6, -1.6], ["720G", -0.4, -0.4], ["860G", 0, 0]];
-const chay = (f) => MOC.map(([t, m, l]) => `${t} ${+f(m, l).toFixed(4)}`).join(", ");
-// Chân lưng nối dài xuống theo miệng nắp (chỉ hiện lúc động): vẽ thêm nét chứ không kéo giãn.
-const chan = (y) => ({ o: "12 5.3333", up: "lung", d: `0L ${(1 - (10.3333 - y) / 12).toFixed(4)}, ` + chay((m, l) => 1 - (10.3333 + m - l - y) / 12), op: "0L 0, 1L 1, 859L 1, 860L 0" });
 const CHAN = net("ct", "M3 6.3333v12", 1, AN), CHANP = net("cp", "M21 8.3333v12", 1, AN);
 const nghieng = (m) => (Math.atan((0.12 * m) / (5.5053 - m)) * 180) / Math.PI;
-export default {
-  y: "Nắp khép lên lấy đà rồi đổ ập xuống mở toang miệng thư mục, lưng bật lên, rồi nắp gập về dáng hé",
-  spec: spec(900, {
-    root: { o: "12 21.3333", sy: "150G 1, 350L 1, 440O .94, 640G 1" },
+/** Mọi mảnh của bìa (lưng, miệng, sườn, nền) chạy theo một bảng mốc [thời điểm, m, l]; bản tự do dùng lại. */
+export const biaMo = (MOC, dur) => {
+  const chay = (f) => MOC.map(([t, m, l]) => `${t} ${+f(m, l).toFixed(4)}`).join(", ");
+  // Chân lưng nối dài xuống theo miệng nắp (chỉ hiện lúc động): vẽ thêm nét chứ không kéo giãn.
+  const chan = (y) => ({ o: "12 5.3333", up: "lung", d: `0L ${(1 - (10.3333 - y) / 12).toFixed(4)}, ` + chay((m, l) => 1 - (10.3333 + m - l - y) / 12), op: `0L 0, 1L 1, ${dur - 41}L 1, ${dur - 40}L 0` });
+  return {
     lung: { o: "12 5.3333", ty: chay((m, l) => l) },
     ct: chan(6.3333), cp: chan(8.3333),
     // Miệng hẹp vào một chút khi hạ (0,12 mỗi đơn vị), hai sườn nghiêng theo để đầu sườn luôn nối thẳng vào góc miệng.
@@ -25,6 +24,13 @@ export default {
     sp: { o: "20.8613 18.3533", sy: chay((m) => 1 - m / 5.5053), k: chay(nghieng) },
     nen: { o: "12 20.3333", sy: chay((m) => 1 - m / 10) },
     nap: { o: "12 21.3333", sy: chay((m) => 1 - m / 12) },
+  };
+};
+export default {
+  y: "Nắp khép lên lấy đà rồi đổ ập xuống mở toang miệng thư mục, lưng bật lên, rồi nắp gập về dáng hé",
+  spec: spec(900, {
+    root: { o: "12 21.3333", sy: "150G 1, 350L 1, 440O .94, 640G 1" },
+    ...biaMo(MOC, 900),
   }, { tron: true }),
   ve: {
     outline: net("lung", LUNG + "v2M3 6.3333v4", 2) + net("ct", "M3 6.3333v12", 2, AN) + net("cp", "M21 8.3333v12", 2, AN) + net("st", SUONT) + net("sp", SUONP) + net("day", DAY) + net("mieng", MIENG),

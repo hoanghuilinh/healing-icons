@@ -12,7 +12,7 @@ export default {
   y: "Dấu cộng vặn ngược lấy đà, xoay bật một phần tư vòng hích nắp thư mục hé ra, rồi đáp xuống và nắp khép lại",
   spec: spec(860, {
     // Dấu nằm sát mép 24: lúc động giữ lùi vào 0,1 (0,13 px ở cỡ 24) để nét làm tròn của trình duyệt không lem ra ngoài khung.
-    cong: { o: "19.6667 19.6667", deu: 90, r: "140O -32, 440G 97, 600G 90", s: "140O .86, 330O 1.06, 500F 1", tx: "140G 0, 330O -1.3333, 500F -.1333, 857L -.1333, 859L 0", ty: "140G 0, 330O -.9333, 500F -.1333, 857L -.1333, 859L 0" },
+    cong: { o: "19.6667 19.6667", deu: 90, r: "140O -32, 440G 97, 600G 90", s: "140O .86, 330O 1.03, 500F 1", tx: "140G 0, 330O -1, 500F -.1333, 857L -.1333, 859L 0", ty: "140G 0, 330O -.65, 500F -.1333, 857L -.1333, 859L 0" },
     than: { o: "12 21.3333", ty: "495L 0, 580O .6667, 780G 0" },
     lung: { o: "12 12", up: "than", sy: "190G 1, 370O 1.15, 430G 1.14, 550F .97, 740G 1" },
     truoc: { o: "12 21.3333", up: "than", sy: "190G 1, 370O .88, 430G .89, 550F 1.03, 740G 1" },

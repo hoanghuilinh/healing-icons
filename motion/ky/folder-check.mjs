@@ -11,11 +11,11 @@ const RANH = `<path data-part="tich" fill="none" stroke="#000" stroke-width="2" 
 const CHE = `<path data-part="truoc" fill="#000" d="${TRUOCD}"/>`;
 const dau = (c) => khoet(RANH, mang("dau", DIA, c), "t");
 export default {
-  y: "Dấu nhấc lên, nét tích rút ngắn, rồi dấu đóng mạnh xuống và nét tích vẽ trọn đúng lúc chạm, thư mục chúi góc gật một cái rồi yên",
+  y: "Dấu nhấc lên, nét tích hơi thụt lại, rồi dấu đóng mạnh xuống và nét tích vươn đủ đúng lúc chạm, thư mục chúi góc gật một cái rồi yên",
   spec: spec(880, {
     // Dấu nằm sát mép 24: lúc động giữ lùi vào 0,1 (0,13 px ở cỡ 24) để nét làm tròn của trình duyệt không lem ra ngoài khung.
     dau: { o: "17.3333 18.6667", r: "150O -20, 480G 5, 640G 0", s: "150O .86, 340O 1.02, 480F 1", tx: "150G 0, 340O -1.4667, 480F -.1333, 877L -.1333, 879L 0", ty: "150G 0, 340O -1.6, 480F -.1333, 877L -.1333, 879L 0" },
-    tich: { o: "17.3333 18.6667", up: "dau", d: "150O .46, 200L .46, 480G 0" },
+    tich: { o: "17.3333 18.6667", up: "dau", d: "150O .06, 200L .06, 480G 0" },
     than: { o: "3 21.3333", r: "475L 0, 570O 5, 760G -.8, 860G 0" },
     lung: { o: "12 12", up: "than", sy: "475L 1, 590O 1.1, 780G 1" },
     truoc: { o: "12 21.3333", up: "than" },

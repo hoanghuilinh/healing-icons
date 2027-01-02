@@ -22,7 +22,7 @@ const [X1, X2, XP, Y1, Y2] = [2.3333, 8.3333, 21.6667, 3.6667, 20.3333], R = 2.6
 const bop = ([t, p], no = 0) => `M5.3333 ${s(Y1 - no)}${canh(X2 + no, Y1 - no, Y2 + no, R + no, p)}${canh(X1 - no, Y1 - no, Y2 + no, R + no, t, -1)}Z`;
 const bau = (e, no = 0) => `M5.6667 ${s(Y1 - no)}${canh(XP + no, Y1 - no, Y2 + no, R + no, e)}L5.6667 ${s(Y2 + no)}`;
 /** khoang: mốc của khoang trái, -1 là thắt eo hết cỡ, 1 là phồng hết cỡ [vách trái, vách phải lồi ra bao nhiêu] theo `phong`; trang: mốc vách phải của trang chính lồi ra (âm là lõm); ca: cả icon. */
-export const bopHoi = (dur, { khoang, trang, ca, phong = [1.2, 3.2] }) => {
+export const bopHoi = (dur, { khoang, trang, ca, phong = [1.2, 2.6] }) => {
   const T = { o: "12 12", up: "ca", tranh: Object.values(ca) }, dang = (ten, moc, nac) => { const f = doc("tx", moc, dur); return dangNe(dur, ten, (t) => [f(t)], [nac], T); };
   const Q = dang("q", khoang, 0.143), B = dang("b", trang, 0.5), lop = (P, f) => (kieu, c, no) => lopDang(P, ([x]) => { LE = x ? 1 : 2; return f(x, no); }, kieu, c);
   const q = lop(Q, (x, no) => bop(x < 0 ? [x * 1.2, x * 1.6] : phong.map((v) => v * x), no)), b = lop(B, bau);

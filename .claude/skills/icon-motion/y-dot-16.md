@@ -51,7 +51,8 @@ Vật ra hẳn khỏi khung khi ý cần: hộp nhảy, tấm đổ, mũi lao ra
 |---|---|---|
 | 1 | xong hai bản, đã soát độc lập và sửa. Hàm họ layout: `veHopVach`, `HOP`, `HOPT` ở `layout-bottom.mjs` (hộp có vạch rời), `nhietKe` ở `layout-left.mjs`, `PHIA`, `keoKhoang`, `veHaiKhoang`, `vienKhoang` ở `layout-footer.mjs` (hộp hai khoang; `PHIA.trai/phai` chưa icon nào thử), `napSoi` ở `layout-header.mjs`, `lan` ở `input-search.mjs` | input-search Fill còn mảnh nhỏ cạnh cán một khung; layout-left ở 16 px cột thấp nhất chỉ còn mẩu ngắn |
 | 2 | xong hai bản, đã soát độc lập và sửa. Hàm: `mocTuong`, `HOP`, `VO`, `KHOI` ở `layout-move-to-bottom.mjs` (mũi đập vạch tường trong hộp; toạ độ khác thì truyền H riêng `{ ten: {chop, canh, duoi}, tuong, nua }`; `dang`: thang, van, u), `hich` ở `layout-main-content.mjs` | move-to-top trong khung lấy đà 40% quãng; main-content Fill ở 16 px khoang trái lúc bị ép chỉ còn vệt xám mảnh |
-| 3 | viết xong hai bản, CHỜ SOÁT ĐỘC LẬP. Hàm: `giuGay` (layout-right), `bopHoi` (layout-sidebar), `manh` (layout-top), `batTat` (light-switch), `tangBang` (list-checkbox) | |
+| 3 | xong hai bản, đã soát độc lập và sửa. Hàm: `giuGay` (layout-right), `bopHoi` (layout-sidebar), `manh` (layout-top), `batTat` (light-switch), `tangBang` (list-checkbox) | tự do tràn ít: layout-top 1,0, light-switch 1,6, list-checkbox 2,2; light-switch tự do 26 KB |
 | 4 | xong hai bản, đã soát độc lập và sửa. Hàm: `dapTay` (list-checkbox-2), `conDoi` (list-multiple-choice), `nhayVong`, `roi` (list-radio), `hungO` (list-todo), `banhDay` (loading-status) | list-multiple-choice 16 px ô và dấu nhân gần dính; tự do tràn ít: loading-status 1,2, list-checkbox-2 1,4; list-radio tự do 25,2 KB |
 | 5 | đang viết, bản nháp có thể chưa kiểm | |
 | 6 | đang viết, bản nháp có thể chưa kiểm | |
+| 7 | đang viết, bản nháp có thể chưa kiểm | |

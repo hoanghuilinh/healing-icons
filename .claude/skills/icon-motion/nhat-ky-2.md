@@ -244,3 +244,5 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Lớp sau bị lớp trước cắt: vẽ lớp sau đủ rồi khoét bằng chính lớp trước đang động, khe đúng ở mọi tần số mà chỉ 4 KB.
 - Hai lớp cùng nhảy phải lệch nhau từ 1,3 trở lên, không thì nhìn như cả chồng lắc.
 - Nhịp đầu dùng O làm khựng khung đầu (giat.cjs trên 0,27): đổi sang S.
+- Họ đồng hồ đo: muốn khác nhau thì đổi cái gì động (cả mặt số, vạch, vòm, chấm), không chỉ đổi góc kim quét.
+- Cú gục hay gật nhỏ dưới 15 độ của kim ngắn không thấy ở 24 px: cần khoảng 25 độ và một nhịp gượng lên giữa hai lần.

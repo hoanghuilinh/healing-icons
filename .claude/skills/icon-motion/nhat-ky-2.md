@@ -283,3 +283,6 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Hai giọt khác màu nhập lại: cho đậm dần vài khung trước khi chạm, đừng đổi màu đúng lúc chạm.
 - Vật kéo vật bị kéo phải lệch nhau khoảng 2 khung: khởi động cùng lúc thì mất nhân quả.
 - Khe giữa hai hình không kề nhau không tính là khe xa: đo từ mỗi hình tới hình gần nhất.
+- Ô màu ghé vào khung nét đứt: ô co lại, khung nở góc ra, hở khoảng 0,95; trùm khít thì trông như lỗi lớp.
+- Mảng tô bị xiên: dốc quá thì đầu mỏng thành mũi nhọn, hạ dốc tới khi đầu còn tròn.
+- Hai hàng cùng bị rút ngắn một lúc trông như icon thiếu nét: cho hàng sau rút muộn, luôn còn một hàng đủ dài.

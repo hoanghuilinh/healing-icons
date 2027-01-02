@@ -275,3 +275,6 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Dấu tích đổ quá khoảng 20 độ thành chữ L, ngửa quá 6 độ thành kim đồng hồ.
 - Chấm văng bị khe 4 chặn thì cho cả icon bật hay chồm theo, ra ngoài thêm mà khe không đổi.
 - Núm trượt phải chừa phần thanh còn lại dài hơn bề dày nét, không thì còn một chấm tròn thừa.
+- Chuỗi treo đung đưa: hạt dưới phải trễ cùng chiều góc quay, trễ ngược chiều thì tự triệt tiêu, nhìn như đứng yên.
+- Hạt tung khỏi vòng: cho so le vào trong và ra ngoài, lệch nhỏ thì chỉ thấy vòng méo.
+- Vạch rời và cung chung một vòng phải nhận cùng kênh co giãn, không thì có cục u ở chỗ nuốt.

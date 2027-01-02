@@ -169,7 +169,7 @@ Cùng một vật, cùng câu chuyện với bản trong khung, nhưng vật đ�
 | 1 | xong, đã soát và sửa. Bản trong khung: giữ cả năm | download trong khung Outline: chóp dính đáy khay 20 ms, cánh dính miệng khay 80 ms (icon chuẩn, CHỜ LINH QUYẾT, đã hỏi 02/01; sửa tối thiểu: `arrow` sy 180O 0.78, ty 330F 1.4, 430O 2.4); folder tự do Fill Duo góc mặt trước nhọn |
 | 2 | xong, đã soát và sửa. Bản trong khung: `magnifier` sửa hình nghỉ Fill (lệch hình gốc 29 điểm ảnh), bốn icon kia giữ | envelope nắp gần mất nét 1 đến 2 khung lúc dẹt; calendar chấm ngày mờ ở 16 px |
 | 3 | xong, đã soát và sửa. Bản trong khung: giữ cả năm | eye 29 KB, Fill còn vệt xám rất mờ lúc khép; key gần bản trong khung nhất |
-| 4 | viết xong bản tự do, CHỜ SOÁT. Bản trong khung: giữ cả năm | |
+| 4 | xong, đã soát và sửa. Bản trong khung: giữ cả năm | umbrella 28 KB; pencil rút nét nhanh, còn một đoạn ngắn dưới bút lúc nhấc; flag Fill motion:ky báo lệch 24 điểm ảnh là răng cưa |
 | 5 | xong, đã soát và sửa. Bản trong khung: giữ cả năm | scissors nhát hai cách giấy 3,5 đến 4 (khớp nhịp, không chạm), giấy mờ ở 16 px Fill Duo; alarm-clock khó thấy chuông gõ ở 16 px |
 | 6 | xong, đã soát và sửa (link làm lại để hai mắt luôn móc nhau). Bản trong khung: giữ cả ba | link ở 16 px khó thấy nhịp căng rồi chùng |
 | 7 | viết xong bản tự do, CHỜ SOÁT. Bản trong khung: giữ cả năm | |

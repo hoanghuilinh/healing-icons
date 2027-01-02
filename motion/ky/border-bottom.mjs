@@ -21,10 +21,10 @@ export const nhan = (m, k, tre = 0) => (tre ? `${tre}L 0, ` : "") + m.replace(/(
 const S = luoi((c, r) => r === 4), GIUA = [2, 1, 0, 1, 2];
 // Hai đầu sàn lún e, giữa lún m. Nền nhạt: mép trên tụt theo hàng chấm trên cùng (giữa g, kề giữa k, hai bên b), mép dưới theo sàn.
 const san = ([m, e]) => (m || e ? `M3.67 ${s(20.3333 + e)}Q12 ${s(20.3333 + 2 * m - e)} 20.33 ${s(20.3333 + e)}` : "M3.6667 20.3333H20.3333");
-const nen = ([m, e, g, k, b]) => { const c = Math.max(Math.min(b, k, g) - 0.6, Math.min(Math.max(b, k, g) + 0.6, (8 * k - b - 4 * g) / 3)), y = (v) => s(3.3333 + v); return `M3.33 ${y(b)}C6.5 ${y(c)} 9 ${y(g)} 12 ${y(g)}S17.5 ${y(c)} 20.67 ${y(b)}V${s(20.6667 + e)}Q12 ${s(20.6667 + 2 * m - e)} 3.33 ${s(20.6667 + e)}Z`; };
-/** roi(cột cách giữa 0..2, hàng 0..3): dãy mốc ty của một chấm; m, e: mốc sàn lún ở giữa, ở hai đầu; tho: nấc đổi dáng thô gấp mấy lần. */
+const nen = ([m, e, g, k, b]) => { const c = Math.max(Math.min(b, k, g) - 4, Math.min(Math.max(b, k, g) + 4, (8 * k - b - 4 * g) / 3)), y = (v) => s(3.3333 + v); return `M3.33 ${y(b)}C6.5 ${y(c)} 9 ${y(g)} 12 ${y(g)}S17.5 ${y(c)} 20.67 ${y(b)}V${s(20.6667 + e)}Q12 ${s(20.6667 + 2 * m - e)} 3.33 ${s(20.6667 + e)}Z`; };
+/** roi(cột cách giữa 0..2, hàng 0..3): dãy mốc ty của một chấm; m, e: mốc sàn lún ở giữa, ở hai đầu; tho: nấc đổi dáng sàn thô gấp mấy lần. */
 export const sanNhun = (dur, roi, m, e, tho = 1) => {
-  const [M, E, G, K, B] = [m, e, roi(0, 0), roi(1, 0), roi(2, 0)].map((k) => doc("tx", k, dur)), P = dangNe(dur, "v", giuNac(dur, (t) => [M(t), E(t)], [0.3 * tho, 0.3 * tho]), [0.01, 0.01]), N = dangNe(dur, "n", giuNac(dur, (t) => [M(t), E(t), G(t), K(t), B(t)], [0.7, 0.7, 0.9, 0.9, 0.9].map((n) => n * tho)), [0.01, 0.01, 0.01, 0.01, 0.01]);
+  const [M, E, G, K, B] = [m, e, roi(0, 0), roi(1, 0), roi(2, 0)].map((k) => doc("tx", k, dur)), P = dangNe(dur, "v", giuNac(dur, (t) => [M(t), E(t)], [0.3 * tho, 0.3 * tho]), [0.01, 0.01]), N = dangNe(dur, "n", giuNac(dur, (t) => [M(t), E(t), G(t), K(t), B(t)], [0.5, 0.5, 0.5, 0.5, 0.5]), [0.01, 0.01, 0.01, 0.01, 0.01]);
   return {
     spec: spec(dur, { ...P.bp, ...N.bp, ...Object.fromEntries(S.map((o) => [o.n, { o: `${o.x} ${o.y}`, ty: roi(GIUA[o.c], o.r) }])) }, { tron: true }),
     ve: veVien({ vach: (c) => lopDang(P, san, "net", c), nen: lopDang(N, nen, "mang", 2), nhom: S.map((o) => [o.n, [o]]) }),

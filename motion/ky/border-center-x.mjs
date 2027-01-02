@@ -13,5 +13,5 @@ export const che = (dur, { riu, toac, ra, chan = 21, h }) => ({
 });
 export default {
   y: "Chẻ củi: vạch giữa là lưỡi rìu giơ lên rồi bổ phập xuống, hai nửa lưới chấm như khúc củi toác ra hai bên từ trên xuống thành hình chữ V, khựng một nhịp, rồi khép lại kẹp lấy lưỡi rìu",
-  ...che(860, { riu: "125S -.8, 155L -.8, 250F 2.3, 400L 2.3, 590S -.35, 720S 0", toac: "205L 0, 320O 8, 415L 8, 590G -1.3, 700S .4, 790S 0" }),
+  ...che(860, { riu: "125S -.8, 155L -.8, 250F 2.3, 400L 2.3, 590S -.35, 720S 0", toac: "238L 0, 345O 10, 420L 10, 595G -1.3, 700S .4, 790S 0", chan: 17.5 }),
 };

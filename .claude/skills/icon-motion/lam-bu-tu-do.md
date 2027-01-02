@@ -174,3 +174,4 @@ Cùng một vật, cùng câu chuyện với bản trong khung, nhưng vật đ�
 | 6 | xong, đã soát và sửa (link làm lại để hai mắt luôn móc nhau). Bản trong khung: giữ cả ba | link ở 16 px khó thấy nhịp căng rồi chùng |
 | 7 | viết xong bản tự do, CHỜ SOÁT. Bản trong khung: giữ cả năm | |
 | 8 | đang viết, bản nháp có thể chưa kiểm | |
+| 9 | đang viết, bản nháp có thể chưa kiểm | |

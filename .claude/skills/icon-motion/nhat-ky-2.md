@@ -199,6 +199,7 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Cú đụng phải giữ sát 35 đến 50 ms (2 đến 3 khung ở 60 Hz), ngắn hơn là mắt không thấy đụng (`arrows-converge`).
 - Vật trước khoét vật sau: lúc lùi kiểm xem vật sau có bị cắt thành mẩu rời không (`arrows-bold-opposite-direction`).
 - Nét thẳng đứng hoặc ngang khi xoay nhẹ bị Chromium vẽ răng cưa và cắt phẳng đầu vì khung bao ôm sát: thêm đoạn phụ không vẽ tới (`NOI` ở `arrow-turn-down-2`), chụp phóng to ở mốc nghiêng nhất để kiểm.
+- Nới khung bao cho vạch nghiêng bằng điểm phụ diện tích 0 trong mảng (`M0 5h0ZM24 13h0Z`, xem `NOI` ở `separate-y`), không dùng `stroke-dasharray` tĩnh để giấu đoạn phụ: Lottie không đọc nên hiện cả đoạn giấu (`separate-y` từng lệch 48,6%). Xong mỗi đợt chạy `so-xuat.ts` cho cả 100 icon.
 - Các bộ phận nối nhau mà mốc riêng lệch lưới 16,667 ms thì khớp hở một khung ở đoạn nhanh: dùng chung mốc và đặt trên lưới 60 Hz (`arrow-turn-right`).
 - Đầu mũi chạy men góc bo: lùi quá góc là cánh nằm bẹt, hình đọc thành chữ Ω. Lấy đà bằng ép khung, mũi quay không quá 30 độ (`arrows-converge`).
 - Mũi tên chui qua khe khoét: nép cánh vào thân trước khi tới chỗ giao, không thì cánh bị cắt thành vụn (`arrows-cross`).

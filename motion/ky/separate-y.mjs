@@ -18,12 +18,12 @@ export const moNap = (dur, { nap, day, tren, duoi }) => {
   }, { tron: true }) };
 };
 const MT = "M15.3333 5.6667 12 2.3333 8.6667 5.6667", MD = "M15.3333 18.3333 12 21.6667 8.6667 18.3333";
-// Đoạn gập ở cuối vạch nằm khuất, chỉ nới khung bao để vạch nghiêng không răng cưa.
-const NA = "M20.3333 9.6667H3.6667", DA = "M20.3333 14.3333H3.6667", NOI = 'stroke-dasharray="16.66 99"', NN = NA + "v4h3v-8h-3", DD = DA + "v4h3v-8h-3";
+// Vạch là mảng, kèm điểm phụ diện tích 0 nới khung bao để vạch nghiêng không răng cưa (không dùng nét đứt tĩnh: Lottie không đọc stroke-dasharray).
 const FN = "M20.3333 8.6667H3.6667c-.552 0-1 .448-1 1s.448 1 1 1H20.3333c.552 0 1-.448 1-1s-.448-1-1-1Z", FD = "M20.3333 13.3333H3.6667c-.552 0-1 .448-1 1s.448 1 1 1H20.3333c.552 0 1-.448 1-1s-.448-1-1-1Z";
 const FT = "m9.3733 6.3733 2.6267-2.6267 2.6267 2.6267c.1947.1947.4507.2933.7067.2933s.512-.0973.7067-.2933c.3907-.3907.3907-1.024 0-1.4147l-3.3333-3.3333c-.3907-.3907-1.024-.3907-1.4147 0l-3.3333 3.3333c-.3907.3907-.3907 1.024 0 1.4147s1.024.3907 1.4147 0Z", FM = "m14.6267 17.6267-2.6267 2.6267-2.6267-2.6267c-.3907-.3907-1.024-.3907-1.4147 0s-.3907 1.024 0 1.4147l3.3333 3.3333c.1947.1947.4507.2933.7067.2933s.512-.0973.7067-.2933l3.3333-3.3333c.3907-.3907.3907-1.024 0-1.4147s-1.024-.3907-1.4147 0Z";
+const NOI = (y) => `M0 ${y - 4}h0ZM24 ${y + 4}h0Z`;
 export const veNap = (nac) => {
-  const vach = net("na", NN, 1, NOI) + net("da", DD, 1, NOI), mui = (c) => net("mt", MT, c) + net("md", MD, c);
+  const vach = mang("na", FN + NOI(9.6667)) + mang("da", FD + NOI(14.3333)), mui = (c) => net("mt", MT, c) + net("md", MD, c);
   return {
     outline: vach + mui(2), "outline-duo": mo(0.3, mang("ly", "M4 9.6667H20V14.3333H4V9.6667Z", 2), ...nac.map((k, i) => mang("l" + i, long(k), 2, AN))) + vach + mui(1),
     fill: mang("na", FN) + mang("da", FD) + mang("mt", FT, 2) + mang("md", FM, 2), "fill-duo": mo(0.4, mang("na", FN, 2), mang("da", FD, 2)) + mang("mt", FT) + mang("md", FM),

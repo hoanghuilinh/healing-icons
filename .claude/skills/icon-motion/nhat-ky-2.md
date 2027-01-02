@@ -260,3 +260,6 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Việc gõ hai lần: cú đầu phải giữ ít nhất 3 khung hình và thấy được ở cả bản tô, không thì người xem chỉ nhận ra cú sau.
 - Hình chỉ là mấy chấm rời: bản tự do cho cả cụm bay lên vừa bay vừa xoáy, đừng bung bán kính, kẻo ở 24 px thành mẩu rời.
 - Hai vật tung nhau qua tấm đàn hồi: cho vật dưới về muộn hơn hay sớm hơn 2 khung là đủ kéo khe xa về dưới 4, không phải giảm biên độ.
+- Vật kéo giật khung: khung chỉ được bật sau khi vật gần chạm đích, không thì mất nhân quả.
+- Lưới bốn ô văng ra: ô đứng ngoài cũng phải dạt ít (khoảng 1,2), văng đều cả bốn là thành mẩu rời ở 24 px.
+- so-xuat báo lệch trên 1% ở đúng một mốc: đo lại mốc đó cộng 0,1 ms, tụt hẳn là báo động giả.

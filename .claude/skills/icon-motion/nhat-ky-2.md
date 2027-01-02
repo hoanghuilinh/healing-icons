@@ -281,3 +281,5 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Dấu cộng xoay theo khấc thì mỗi khấc phải đủ 90 độ: dừng ở 30 hay 60 độ đọc là dấu X.
 - Giật vật đi để vật kia hẫng: vật bị giật phải đi xong trước 2 đến 3 khung, cùng lúc thì chỉ thấy bập bênh.
 - Hai giọt khác màu nhập lại: cho đậm dần vài khung trước khi chạm, đừng đổi màu đúng lúc chạm.
+- Vật kéo vật bị kéo phải lệch nhau khoảng 2 khung: khởi động cùng lúc thì mất nhân quả.
+- Khe giữa hai hình không kề nhau không tính là khe xa: đo từ mỗi hình tới hình gần nhất.

@@ -6,8 +6,8 @@ const GACH = "M12 9V13", GACHT = "M12 14C11.4479 14 11 13.5521 11 13V9C11 8.4479
 export default {
   y: "Biển cảnh báo chao nhẹ sang trái rồi ngả mạnh sang phải tựa một góc đáy, sập phẳng xuống và dấu than gõ mạnh, chao lại một cái nhỏ rồi yên",
   spec: spec(880, {
-    root: { o: "4.8 21.3333", r: "130O -5, 220F 0, 510L 0, 610O -3, 710F 0", sy: "505L 1, 550O .95, 700G 1" },
-    bien: { o: "19.2 21.3333", r: "220L 0, 360O 13, 400L 13, 510F 0" },
+    root: { o: "4.8 21.3333", r: "140S -4.5, 220F 0, 510L 0, 610O -3, 710F 0", sy: "505L 1, 550O .95, 700G 1" },
+    bien: { o: "19.2 21.3333", r: "220L 0, 330S 11.8, 410L 13, 510F 0" },
     gach: { o: "12 14", up: "bien", ty: "220L 0, 380O -.8, 430L -.8, 535F .16, 580L .16, 740G 0", sx: "500L 1, 545F 1.18, 720G 1" },
     cham: { o: "12 18", up: "bien", ty: "525L 0, 575O .2, 740G 0" },
   }),

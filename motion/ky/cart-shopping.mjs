@@ -7,9 +7,9 @@ export default {
   y: "Xe đẩy lùi lại, phóng tới rồi phanh gấp: cả xe chúi tới trước quanh bánh trước, bánh sau nhấc khỏi đất, rồi rơi xuống nhún một cái",
   spec: spec(880, {
     // Chúi quanh chỗ bánh trước chạm đất.
-    root: { o: "18.6667 22.6667", tx: "150O -.9333, 310F 1.4667, 430O .6667, 480G .6, 610F 0", r: "310G 0, 430O 7, 480G 6.6, 610F 0" },
+    root: { o: "18.6667 22.6667", tx: "150S -.9333, 310F 1.4667, 430O .6667, 480G .6, 610F 0", r: "310G 0, 430O 7, 480G 6.6, 610F 0" },
     // Giỏ ngả theo quán tính trên hai bánh, lún xuống khi chúi (chừa chỗ cho tay đẩy) và khi bánh sau chạm đất.
-    xe: { o: "12 18.6667", k: "150O -4, 290F 6, 430O 0", sy: "150O .95, 310G .93, 430O .9, 480G .91, 610F .96, 680O .9, 860G 1", sx: "610G 1, 680O 1.02, 860G 1" },
+    xe: { o: "12 18.6667", k: "150S -4, 290F 6, 430O 0", sy: "150S .95, 310G .93, 430O .9, 480G .91, 610F .96, 680O .9, 860G 1", sx: "610G 1, 680O 1.02, 860G 1" },
   }),
   ve: {
     outline: net("xe", TAY) + net("xe", GIO) + banh(2),

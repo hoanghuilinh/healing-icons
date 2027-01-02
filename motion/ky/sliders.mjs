@@ -6,8 +6,8 @@ const ray = (n, [x, y], c) => khoet(den(n, dia(x, y, 3)), net("r" + n, thanh(y),
 export default {
   y: "Hai núm nặng ghì ngược một chút rồi trượt qua mặt nhau về hai đầu thanh, phanh lại làm thanh giật theo, rồi trượt về đúng nấc cũ",
   spec: spec(940, {
-    t: { o: "14.6667 7", tx: "130O 1.2, 160G 1.2, 400G -7.4667, 470G -7.2, 720G .4667, 850G 0" },
-    d: { o: "9.3333 17", tx: "170O -1.2, 205G -1.2, 445G 7.4667, 515G 7.2, 760G -.4667, 880G 0" },
+    t: { o: "14.6667 7", tx: "150S 1.2, 160L 1.2, 400G -7.4667, 470G -7.2, 720G .4667, 850G 0" },
+    d: { o: "9.3333 17", tx: "190S -1.2, 200L -1.2, 445G 7.4667, 515G 7.2, 760G -.4667, 880G 0" },
     rt: { o: "12 7", tx: "375L 0, 450O -.8, 640G .1333, 740G 0" },
     rd: { o: "12 17", tx: "420L 0, 495O .8, 685G -.1333, 785G 0" },
   }),

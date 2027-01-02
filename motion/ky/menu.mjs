@@ -17,12 +17,12 @@ export const vachCong = (x0, x1, y, a, nhon = 0, moc = 12) => {
   return `M${so(x0)} ${so(y)}C${p(0.28)} ${b} ${p(0.72)} ${b} ${so(x1)} ${so(y)}`;
 };
 // ===== Ba dây đàn bị vuốt từ trên xuống =====
-const Y = [5, 12, 19], MOC = 15.5;
-/** day: ba dây, mỗi dây { a: mốc độ võng, tha: ms miếng gảy tuột khỏi dây }; root: cả đàn. */
-export const dayDan = (dur, day, root) => {
+const Y = [5, 12, 19];
+/** day: ba dây, mỗi dây { a: mốc độ võng, tha: ms miếng gảy tuột khỏi dây }; root: cả đàn; moc: chỗ miếng gảy móc vào, nhon: móc gập bao nhiêu. */
+export const dayDan = (dur, day, root, moc = 15.5, nhon = 1) => {
   const P = day.map(({ a, tha }, i) => { const f = doc("tx", a, dur); return dangNe(dur, "abc"[i], nacMin(dur, [f, (t) => (t <= tha + 12 && f(t) ? 1 : 0)], [0.35, 0.5], [0.18, 0.5]), [0.15, 1], root ? { up: "dan", tranh: Object.values(root).filter((m) => m.includes(",")) } : {}); });
   const bp = Object.assign({}, ...P.map((p) => p.bp));
-  return { spec: spec(dur, { ...bp, ...(root ? { dan: { o: "12 12", ...root } } : {}) }, { tron: true }), ve: veVach(P.map((p, i) => (c) => lopDang(p, ([a, n]) => vachCong(3, 21, Y[i], a, n, MOC), "net", c)), [1], [1]) };
+  return { spec: spec(dur, { ...bp, ...(root ? { dan: { o: "12 12", ...root } } : {}) }, { tron: true }), ve: veVach(P.map((p, i) => (c) => lopDang(p, ([a, n]) => vachCong(3, 21, Y[i], a, n * nhon, moc), "net", c)), [1], [1]) };
 };
 /** Một dây: bắt đầu bị móc ở t0, kéo lệch `k`, tuột ra thì rung `bat` nhỏ dần theo `tat`, nửa nhịp `nua` ms. */
 export const gay = (t0, k, bat, { keo = 90, giu = 14, nua = 58, tat = 0.58, lan = 5 } = {}) => {

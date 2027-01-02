@@ -31,7 +31,7 @@ export const xoayTruc = (dur, { hang, cot, len, trai, ca = {} }) => {
 export default {
   y: "Xoay trục: hàng tiêu đề thụt ngắn lại trong khi cột đầu thòi dài xuống, đầu trên của mũi cong chui tót lên chỗ trống, rồi đổi vai, cột thụt lên, hàng bắn dài ra phải, đầu trái của mũi chui vào chân cột, rồi hàng và cột trả nhau độ dài cũ",
   ...xoayTruc(940, {
-    hang: "100S .6, 130L .6, 275S -5.6, 365L -5.6, 510S 1.7, 590L 1.7, 740S -.6, 860S 0", cot: "100S -.6, 130L -.6, 275S 1.7, 365L 1.7, 510S -5.6, 590L -5.6, 740S .6, 860S 0",
-    len: "100S -.5, 160L -.5, 325S 5.6, 335L 5.6, 455S -1.3, 600L -1.3, 745S .3, 870S 0", trai: "100S -.5, 130L -.5, 260S -1.3, 395L -1.3, 560S 5.6, 570L 5.6, 690S -.5, 870S 0",
+    hang: "100S .6, 130L .6, 275S -5.6, 340L -5.6, 480S 1.7, 555L 1.7, 695S -.6, 820S 0", cot: "100S -.6, 130L -.6, 275S 1.7, 340L 1.7, 480S -5.6, 555L -5.6, 695S .6, 820S 0",
+    len: "100S -.5, 160L -.5, 305S 5.6, 311L 5.6, 430S -1.3, 575L -1.3, 705S .3, 830S 0", trai: "100S -.5, 130L -.5, 260S -1.3, 370L -1.3, 515S 5.6, 522L 5.6, 645S -.5, 830S 0",
   }),
 };

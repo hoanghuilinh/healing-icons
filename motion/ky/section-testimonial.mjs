@@ -18,7 +18,7 @@ export const giuThangBang = (dur, { lan, cao, nga, be, nhun = "0L 0", nghieng = 
 export default {
   y: "Xiếc thăng bằng: cái đầu tròn nhích sang trái rồi lăn tuột sang phải, tấm ván chúi theo sắp đổ, cái bệ vội trượt sang phải đỡ đúng dưới đầu, ván bật ngang hất đầu nẩy lên, rồi cả hai cùng trôi về giữa, ván lắc nhẹ một cái rồi yên",
   ...giuThangBang(950, {
-    lan: "120S -1.3, 145L -1.3, 345G 5.7, 460L 5.7, 700S -.5, 860S 0", cao: "145L 0, 330S -1.35, 425L -1.35, 510O .9, 640S -.5, 780S 0",
+    lan: "120S -1.3, 145L -1.3, 345G 5.7, 460L 5.7, 700S -.5, 860S 0", cao: "120S -1.35, 425L -1.35, 510O .9, 640S -.5, 780S 0",
     nga: "120S -3.5, 145L -3.5, 350G 13.5, 375L 13.5, 480S -4, 640S -2, 760S 1.2, 880S 0", be: "340L 0, 470G 4.3, 520L 4.3, 740S -.4, 870S 0",
   }),
 };

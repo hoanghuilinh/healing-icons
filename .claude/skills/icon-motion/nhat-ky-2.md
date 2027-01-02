@@ -248,3 +248,6 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Cú gục hay gật nhỏ dưới 15 độ của kim ngắn không thấy ở 24 px: cần khoảng 25 độ và một nhịp gượng lên giữa hai lần.
 - Lottie báo lệch ở nét ngang mảnh: đo lại ở cỡ gấp đôi hoặc nâng ngưỡng 48 lên 72; hết lệch thì là răng cưa do làm tròn ba chữ số, không phải sai vị trí.
 - Hộp trả về hơi quá chỗ nghỉ đúng nửa điểm ảnh dễ làm phép đo Lottie nhảy: đổi .2 thành .17 là hết.
+- Chồng giấy bị nện rồi bung: lớp sau phải rời trước, lớp trước dựng dậy sau; ngược lại thì hai viền dính thành cục, nặng nhất ở Fill.
+- nghi.ts không bắt được sai màu lớp (màu 1, màu 2), chỉ motion:ky bắt được: chạy cả hai.
+- Hai tờ cùng cỡ trượt trùng mép nhau trông như hộp có nắp: nghiêng tờ trước khoảng 4 độ ở đúng lúc đó.

@@ -15,8 +15,6 @@ const NEN = "M8.8333 12C8.8333 6.6613 10.2507 2.3333 12 2.3333C13.7493 2.3333 15
 const KHOI = "M13,1.384v-.384c0-.552-.448-1-1-1s-1,.448-1,1v.384C5.5867,1.8907,1.3333,6.456,1.3333,12c0,.4333,.28,.8187,.6933,.952,.412,.132,.864-.0147,1.1187-.3667,.0893-.1253,.9227-1.2227,2.376-1.252,.0213,0,.04,0,.06,0,1.516,0,2.4053,1.2027,2.4427,1.2533,.192,.264,.4707,.3893,.824,.4133,.3253-.004,.628-.1667,.8107-.436,.0347-.0507,.8587-1.2307,2.3413-1.2307s2.3053,1.18,2.3413,1.2307c.184,.2693,.4853,.432,.8107,.436,.3-.024,.632-.1493,.824-.4133,.0387-.052,.9667-1.2813,2.5027-1.2533,1.4533,.0293,2.2867,1.1267,2.376,1.252,.192,.2653,.496,.4147,.8107,.4147,.1027,0,.2053-.016,.3067-.048,.4133-.1333,.6933-.5187,.6933-.952,0-5.544-4.2533-10.1093-9.6667-10.616ZM5.4787,9.3333c-.708,.0147-1.324,.176-1.8467,.404,.7547-2.7867,2.8693-5.016,5.584-5.9387-.7227,1.6107-1.1533,3.8347-1.312,6.1453-.6413-.3533-1.4373-.6347-2.4253-.6107Zm13.0413,0c-.972-.0093-1.776,.268-2.4253,.6187-.1573-2.3133-.588-4.5413-1.312-6.1547,2.7133,.924,4.8293,3.152,5.584,5.9387-.5227-.228-1.1387-.3893-1.8467-.404Z", KHOI2 = "M13 1C13 0.4477 12.5523 0 12 0C11.4477 0 11 0.4477 11 1V1.3796C5.5779 1.8837 1.3333 6.4463 1.3333 12C1.3333 12.4333 1.6124 12.8173 2.0245 12.9511C2.4367 13.0849 2.8881 12.9381 3.1426 12.5874C3.2307 12.4661 4.0733 11.3628 5.5208 11.3331C7.0426 11.3015 7.9502 12.4857 8.0243 12.5877C8.2149 12.8502 8.5211 13.0039 8.8455 12.9999C9.1699 12.996 9.4722 12.8349 9.6564 12.5679C9.7197 12.4762 10.5515 11.3333 12 11.3333C13.4485 11.3333 14.2803 12.4762 14.3436 12.5679C14.5279 12.8349 14.8301 12.996 15.1545 12.9999C15.4789 13.0039 15.7851 12.8502 15.9757 12.5877C16.0499 12.4857 16.9577 11.3015 18.4795 11.3331C19.9269 11.3628 20.7693 12.4661 20.8573 12.5874C21.1119 12.9381 21.5633 13.0849 21.9755 12.9511C22.3876 12.8173 22.6667 12.4333 22.6667 12C22.6667 6.4463 18.422 1.8837 13 1.3796V1Z";
 const TAMG = "M12 2.3333C9.8667 2.3333 8.4 6.6613 8.8333 12C8.9253 11.8667 10.0187 10.3333 12 10.3333C13.9813 10.3333 15.0747 11.8667 15.1667 12C15.6 6.6613 14.1333 2.3333 12 2.3333Z";
 const cong = (e, x) => { const [x1, y1, x2, y2] = e.split(",").map(Number); let a = 0, b = 1; for (let i = 0; i < 30; i++) { const m = (a + b) / 2; if (3 * (1 - m) ** 2 * m * x1 + 3 * (1 - m) * m * m * x2 + m ** 3 < x) a = m; else b = m; } return 3 * (1 - a) ** 2 * a * y1 + 3 * (1 - a) * a * a * y2 + a ** 3; };
-const CUP = track("cup", "215G 1, 440G -.27, 630G .07, 790G 0", DUR);
-const cup = (t) => { if (t <= 0) return 0; const i = CUP.findIndex((m) => t <= m[0]), [a, u, e] = CUP[i - 1], [b, v] = CUP[i]; return u + (v - u) * (e ? cong(e, (t - a) / (b - a)) : 1); };
 // Toạ độ so với chóp ô (9 1.75), nửa trái; nửa phải là ảnh gương.
 const tinh = (f) => {
   const xoay = -19 * f, g = 45 / DO + xoay / DO, R = Math.hypot(9.6667, 9.6667), O = [-R * Math.sin(g), R * Math.cos(g)];
@@ -36,11 +34,20 @@ const tinh = (f) => {
     tam: { r: Math.atan2(m[1], m[0]) * DO, k: Math.atan2(m[0] * m[2] + m[1] * m[3], sx * sy) * DO, sx, sy },
   };
 };
-const LUC = Array.from({ length: 55 }, (_, i) => (DUR * i) / 54), HINH = LUC.map((t) => tinh(cup(t)));
-// Hình nghỉ và mảnh rời đổi chỗ đúng lúc lượt bắt đầu, và trong 0,6 ms cuối lượt: không khung nào có cả hai.
-const HIEN = `0L 1, ${DUR - 1.2}L 1, ${DUR - 0.6}L 0`;
-const bo = (ten, goc, guong = 1) => ({ o: goc, op: HIEN, ...Object.fromEntries(Object.keys(HINH[0][ten]).map((k) => [k, LUC.map((t, i) => `${so(t)}L ${so(HINH[i][ten][k] * (guong < 0 && /^(r|k|tx)$/.test(k) ? -1 : 1))}`).join(", ")])) });
-const ghi = (f) => LUC.map((t, i) => `${so(t)}L ${so(f(t, HINH[i]))}`).join(", ");
+/** Mọi bộ phận của tán ô theo mốc độ cụp (0 mở, 1 cụp, âm là bung quá); nac: số nấc ghi trên cả lượt, hoặc dãy thời điểm ghi. Bản tự do dùng chung. */
+export const tan = (dur, moc, nac) => {
+  const CUP = track("cup", moc, dur), cup = (t) => { if (t <= 0) return 0; const i = CUP.findIndex((m) => t <= m[0]), [a, u, e] = CUP[i - 1], [b, v] = CUP[i]; return u + (v - u) * (e ? cong(e, (t - a) / (b - a)) : 1); };
+  const LUC = Array.isArray(nac) ? nac : Array.from({ length: nac + 1 }, (_, i) => (dur * i) / nac), HINH = LUC.map((t) => tinh(cup(t)));
+  // Hình nghỉ và mảnh rời đổi chỗ đúng lúc lượt bắt đầu, và trong 0,6 ms cuối lượt: không khung nào có cả hai.
+  const HIEN = `0L 1, ${dur - 1.2}L 1, ${dur - 0.6}L 0`;
+  const bo = (ten, goc, guong = 1) => ({ o: goc, op: HIEN, ...Object.fromEntries(Object.keys(HINH[0][ten]).map((k) => [k, LUC.map((t, i) => `${so(t)}L ${so(HINH[i][ten][k] * (guong < 0 && /^(r|k|tx)$/.test(k) ? -1 : 1))}`).join(", ")])) });
+  return {
+    yen: { o: DINH, op: `0L 0, ${dur - 1.2}L 0, ${dur - 0.6}L 1` },
+    vanhT: bo("vanh", DINH), vanhP: bo("vanh", DINH, -1), gongT: bo("gong", DINH), gongP: bo("gong", DINH, -1),
+    muiT: bo("mui", "2.3333 12"), muiP: bo("mui", "21.6667 12", -1), giua: bo("giua", "12 12"),
+    tamT: bo("tam", DINH), tamP: bo("tam", DINH, -1), tamg: bo("tamg", DINH), chopd: { o: DINH, op: HIEN },
+  };
+};
 const DINH = "12 2.3333";
 const roi = (c = 1) => ["vanh", "gong", "mui"].map((p, i) => net(`${p}T`, [VANH, GONG, MUI][i][0], c, AN) + net(`${p}P`, [VANH, GONG, MUI][i][1], c, AN)).join("") + net("giua", GIUA, c, AN);
 const tam = (f, c) => f("tamT", TAM[0], c, AN) + f("tamP", TAM[1], c, AN), tamg = (p, c) => mang(p, TAMG, c, AN);
@@ -49,10 +56,7 @@ export default {
   y: "Ô khép lại lấy đà, rồi bật bung căng quá một chút, cán bị giật xuống và về chỗ",
   spec: spec(DUR, {
     root: { o: "12 22.6667", ty: "215G .6667, 430G 0" },
-    yen: { o: DINH, op: `0L 0, ${DUR - 1.2}L 0, ${DUR - 0.6}L 1` },
-    vanhT: bo("vanh", DINH), vanhP: bo("vanh", DINH, -1), gongT: bo("gong", DINH), gongP: bo("gong", DINH, -1),
-    muiT: bo("mui", "2.3333 12"), muiP: bo("mui", "21.6667 12", -1), giua: bo("giua", "12 12"),
-    tamT: bo("tam", DINH), tamP: bo("tam", DINH, -1), tamg: bo("tamg", DINH), chopd: { o: DINH, op: HIEN },
+    ...tan(DUR, "215G 1, 440G -.27, 630G .07, 790G 0", 54),
     can: { o: "12 17.3333", ty: "215G 0, 440G 1.2667, 640G -.3333, 820G 0" },
   }, { tron: true }),
   ve: {

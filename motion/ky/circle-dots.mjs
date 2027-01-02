@@ -36,9 +36,9 @@ export default {
   y: "Hộp bi: hộp nghiêng nhẹ sang phải lấy đà rồi chúi hẳn sang trái, ba viên bi lăn dồn về vách thấp, va sát nhau làm hộp dạt theo, hộp lăn trả lại thì bi chạy ngược lên, giãn ra đều chỗ cũ",
   spec: hopBi(900, {
     nghieng: "7S 7, 8L 7, 19S -27, 26L -27, 38S 11, 47S -3, 54S 0",
-    t: "7S .5, 9L .5, 17F -2.1, 20S -1.5, 23S -1.75, 27L -1.75, 39S .7, 48S -.2, 54S 0",
-    m: "7S .6, 9L .6, 20F -3.15, 23S -2.6, 25S -2.8, 27L -2.8, 38S .9, 47S -.2, 54S 0",
-    p: "7S .7, 9L .7, 23F -4.3, 26S -3.85, 27L -3.85, 37S 1.1, 46S -.2, 54S 0",
+    t: "7S .5, 9L .5, 17F -2, 20S -1.65, 23S -1.75, 27L -1.75, 39S .7, 48S -.2, 54S 0",
+    m: "7S .6, 9L .6, 20F -3, 23S -2.3, 26S -2.45, 27L -2.45, 38S .9, 47S -.2, 54S 0",
+    p: "7S .7, 9L .7, 23F -3.65, 26S -3.15, 27L -3.15, 37S 1.1, 46S -.2, 54S 0",
     root: { tx: "7S .5, 9L .5, 16S -.4, 23S -1.25, 27L -1.25, 38S .7, 47S -.15, 54S 0" },
   }),
   ve: VE,

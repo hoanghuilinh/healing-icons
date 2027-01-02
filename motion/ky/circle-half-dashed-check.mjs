@@ -20,7 +20,7 @@ export const taiXong = (dur, { di, hut = 8, nha = 7, vang, vong, tich, root }) =
     const nuot = Math.round(moc(kin, 0, dinh)), gan = Math.round(moc(Math.max(2, kin - 26), 0, dinh)), bat = Math.round(ve(kin)), x = vang && ((b) => `${b}L 0, ${b + 75}O ${vang[i]}, ${Math.min(dur - 10, b + 190)}S -.1, ${dur}S 0`)(Math.round(ve(kin - 32)));
     const nh = (k) => x.replace(/ (-?[\d.]+)(?=,|$)/g, (_, v) => ` ${so(v * k)}`);
     const ket = Math.min(dur - 20, bat + 130);
-    return [`c${i}`, { o: "12 12", r: `${Math.max(1, gan - 70)}L 0, ${gan}S ${hut}, ${nuot}L ${hut}, ${nuot + 2}L ${hut}, ${bat - 2}L ${hut}, ${ket}S ${-nha}, ${Math.min(dur, ket + 150)}S 0`, op: `0L 1, ${nuot}L 1, ${nuot + 1}L 0, ${bat}L 0, ${bat + 1}L 1`, ...(x ? { tx: nh(Math.cos(a * RAD)), ty: nh(Math.sin(a * RAD)) } : {}) }];
+    return [`c${i}`, { o: "12 12", r: `${Math.max(1, gan - 70)}L 0, ${gan}S ${hut}, ${nuot}L ${hut}, ${nuot + 2}L ${hut}, ${bat - 2}L ${hut}, ${ket}S ${-nha}, ${Math.min(dur, ket + 150)}S 0`, op: `0L 1, ${nuot}L 1, ${nuot + 1}L 0, ${bat}L 0, ${bat + 1}L 1`, ...(vong?.s ? { s: kenh(vong).s } : {}), ...(x ? { tx: nh(Math.cos(a * RAD)), ty: nh(Math.sin(a * RAD)) } : {}) }];
   }));
   return spec(dur, { ...(root ? { root: { o: "12 12", ...kenh(root) } } : {}),
     v: { o: "12 12", d: `0L ${so(H / 360 / 1.01)}, ${d}`.replace(/^0L [^,]+, (?=0)/, ""), op: `0L 0, 1L 0, 2L 1, ${dur - 3}L 1, ${dur - 2}L 0`, ...kenh(vong) },

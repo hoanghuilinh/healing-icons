@@ -7,25 +7,29 @@ const BUTT = "m22.3164 13.4648-.4472-.4472c-.8803-.8815-2.4173-.8821-3.3001-.000
 // Khoảng hở quanh bút ở Fill Duo, đi theo bút; lúc nghỉ nó trùm đúng góc khuyết của hình gốc.
 const HO = "M10.8412 21.3333c.0145-.2737.0645-.5475.1561-.8125l1.2279-3.5599c.1477-.4291.3952-.8236.7148-1.1432l4.2148-4.2148c.7936-.7929 1.9101-1.2468 3.0644-1.2468.8812 0 1.7376.2679 2.4472.7451L24.3 13.8L24.6 16.6L23.6 18.3L18.7 23.2L11.4 25.4L10.7 23.5Z";
 const KHUNG = "M21.6667 9.5567V6.3333C21.6667 4.8606 20.4728 3.6667 19 3.6667H5C3.5272 3.6667 2.3333 4.8606 2.3333 6.3333V17.6667C2.3333 19.1395 3.5272 20.3333 5 20.3333H8.4", DAY = "M6 20.3333H10.2208", LE = "M8.3333 3.6667V20.3333";
-const PHU = "M5 3.6667H7.9V20.3333H5C3.5283 20.3333 2.3333 19.1384 2.3333 17.6667V6.3333C2.3333 4.8616 3.5283 3.6667 5 3.6667Z";
+// Ruột hộp và phần bên phải lề: khoang trái là cả hộp bị che đi nửa phải, chỉ một mảng nên mép không chồng nhau.
+const RUOT = "M19 3.6667H5C3.5283 3.6667 2.3333 4.8616 2.3333 6.3333V17.6667C2.3333 19.1384 3.5283 20.3333 5 20.3333H19C20.4728 20.3333 21.6667 19.1395 21.6667 17.6667V6.3333C21.6667 4.8606 20.4728 3.6667 19 3.6667Z";
 const HOP = "M19 2.6667H5C2.9751 2.6667 1.3333 4.3083 1.3333 6.3333V17.6667C1.3333 19.6917 2.975 21.3333 5 21.3333H19C21.0251 21.3333 22.6667 19.6917 22.6667 17.6667V6.3333C22.6667 4.3083 21.0251 2.6667 19 2.6667Z";
-const TRAI = "M8.7 2.6667H5C2.9779 2.6667 1.3333 4.3112 1.3333 6.3333V17.6667C1.3333 19.6888 2.9779 21.3333 5 21.3333H8.7Z";
-const o = (a, b, c, d) => `M${a} ${c}H${b}V${d}H${a}Z`, n4 = (v) => +v.toFixed(4);
+// Góc dưới phải của nền Fill Duo luôn khuyết như lúc nghỉ (lùi vào 0,35 so với HO), để bút dời đi không để lại mẩu nền rời.
+const GOC = "M11.1912 21.6833c.0145-.2737.0645-.5475.1561-.8125l1.2279-3.5599c.1477-.4291.3952-.8236.7148-1.1432l4.2148-4.2148c.7936-.7929 1.9101-1.2468 3.0644-1.2468.8812 0 1.7376.2679 2.4472.7451H26V26H11.1912Z";
+// Phần nền dưới ngòi, đi theo bút; lúc nghỉ nằm dưới đáy hộp nên không chạm hình.
+const DUOI = "M10 21.75H18V30H10Z";
+const phai = (x) => den("le", `M${x} -6H50V30H${x}Z`);
 /** le: mốc lề dời ngang (dương là khoang trái rộng ra); but: mốc bút, r quanh ngòi; ca: cả hộp. */
 export const keoLe = (dur, { le, but, ca }) => {
-  const L = doc("tx", le, dur), up = "ca", gian = (w) => ghi((t) => (w + L(t)) / w, dur);
+  const L = doc("tx", le, dur), up = "ca";
   return {
     spec: spec(dur, {
       ca: { o: "12 12", ...ca }, le: { o: "8.3333 12", up, tx: le }, but: { o: "14 21.6667", up, ...but },
-      ...nhe({ day: { o: "10 20", up, tx: ghi((t) => Math.max(0, L(t) - 1.8875), dur) }, dai: { o: "5 12", up, sx: gian(n4(8.3333 - 5)) }, khoi: { o: "5 12", up, sx: gian(n4(9.3333 - 5)) } }),
+      ...nhe({ day: { o: "10 20", up, tx: ghi((t) => Math.max(0, L(t) - 1.8875), dur) } }),
     }, { tron: true }),
     ve: (() => {
-      const vien = net("ca", KHUNG) + net("day", DAY), ho = (h) => khoet(den("but", BUTT, 'stroke="#000" stroke-width="2" stroke-linejoin="round"'), h, "b");
+      const vien = net("ca", KHUNG) + net("day", DAY), ho = (h) => khoet(phai(9.3333) + den("but", BUTT, 'stroke="#000" stroke-width="2" stroke-linejoin="round"'), h, "b");
       return {
         outline: net("le", LE) + vien + net("but", BUT, 2),
-        "outline-duo": mo(0.3, mang("ca", PHU, 2) + mang("dai", o(5, 8.3333, 3.6667, 20.3333), 2)) + net("le", LE) + vien + mang("but", BUT, 2, 'opacity=".3"') + net("but", BUT),
-        fill: ho(mang("ca", PHU) + mang("khoi", o(5, 9.3333, 3.6667, 20.3333))) + vien + mang("but", BUTT, 2),
-        "fill-duo": khoet(den("but", HO), mo(0.4, mang("ca", HOP, 2))) + ho(mang("ca", TRAI) + mang("khoi", o(5, 9.3333, 2.6667, 21.3333))) + mang("but", BUTT),
+        "outline-duo": mo(0.3, khoet(phai(8.3333), mang("ca", RUOT, 2))) + net("le", LE) + vien + mang("but", BUT, 2, 'opacity=".3"') + net("but", BUT),
+        fill: ho(mang("ca", RUOT)) + vien + mang("but", BUTT, 2),
+        "fill-duo": khoet(den("but", HO) + den("but", DUOI) + den("ca", GOC), mo(0.4, mang("ca", HOP, 2))) + ho(mang("ca", HOP)) + mang("but", BUTT),
       };
     })(),
   };

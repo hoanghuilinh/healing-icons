@@ -1,7 +1,6 @@
-import { L, NUA } from "./v-shaped-arrow-down.mjs";
 import { gapTay } from "./v-shaped-arrow-left.mjs";
 // ===== Móc áo: chỗ gập là móc treo, hai nhánh là hai vai đu quanh nó =====
-export const H = { d: [12, 8.3333], h: 270, L, m: NUA, n: 3 };
+export const H = { d: [12, 8.3333], h: 270 };
 export default {
   y: "Chiếc móc áo bị nhấc khỏi sào: trĩu xuống một chút, rồi đỉnh móc bị giật phắt lên cao, hai vai rủ nhọn xuống theo đà, cả móc đu lệch một bên, đu trả bên kia, rồi hạ xuống treo lại ngay ngắn",
   ...gapTay(900, H, {

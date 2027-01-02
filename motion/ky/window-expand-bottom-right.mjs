@@ -12,13 +12,13 @@ const RAD = Math.PI / 180, s = (n) => `${+n.toFixed(4)}`, NUA = 3.6667, BO = 2.6
 /** Khoảng cách từ [x, y] tới hộp bo góc nửa cỡ a, b, tâm 0 (âm là ở trong). */
 const xaHop = (x, y, a, b, r = BO) => { const u = Math.abs(x) - a + r, v = Math.abs(y) - b + r; return Math.hypot(Math.max(u, 0), Math.max(v, 0)) + Math.min(Math.max(u, v), 0) - r; };
 const nguoc = ([x, y], [cx, cy, r], [ox, oy]) => { const u = x - ox - cx, v = y - oy - cy, c = Math.cos(r * RAD), k = Math.sin(r * RAD); return [u * c + v * k + ox, v * c - u * k + oy]; };
-/** huong [±1, ±1]: mũi chỉ về đâu. o: { tx, ty, r, w, h (rộng thêm, cao thêm), p (số: hai cạnh phía mũi vồng bằng mấy phần h); w là số thì cũng tính theo h }, neo: cạnh nào của ô đứng yên lúc đổi cỡ ([1, 1]: góc trên trái), goc: gốc xoay; khung: { tx, ty, r }; ten: { mui, duoi, cup }; h: cả khối. */
+/** huong [±1, ±1]: mũi chỉ về đâu. o: { tx, ty, r, w, h (rộng thêm, cao thêm), p (số: hai cạnh phía mũi vồng bằng mấy phần h); w là số thì cũng tính theo h, [lúc thấp, lúc cao] thì hai tỉ lệ }, neo: cạnh nào của ô đứng yên lúc đổi cỡ ([1, 1]: góc trên trái), goc: gốc xoay; khung: { tx, ty, r }; ten: { mui, duoi, cup }; h: cả khối. */
 export const phongO = (dur, [a, b], { o, neo = [0, 0], goc, khung = {}, ten, h, khe = 0.72, nac = [0.35, 0.35] }) => {
   const P = (x, y) => `${s(12 + a * (x - 12))} ${s(12 + b * (y - 12))}`, X = (x) => s(12 + a * (x - 12)), Y = (y) => s(12 + b * (y - 12)), w = a * b > 0 ? 1 : 0, tam = [12 - a * 4.6667, 12 - b * 4.6667];
   const T = { chop: [12 + a * 4.3333, 12 + b * 4.3333], canh: [[12 + a * 0.3333, 12 + b * 4.3333], [12 + a * 4.3333, 12 + b * 0.3333]], duoi: [12 + a * 0.6667, 12 + b * 0.6667] }, D2 = Math.SQRT1_2;
   const KHUNG = `M${P(14.3333, 3.6667)}H${X(17.6667)}A2.6667 2.6667 0 0 ${w} ${P(20.3333, 6.3333)}V${Y(17.6667)}A2.6667 2.6667 0 0 ${w} ${P(17.6667, 20.3333)}H${X(6.3333)}A2.6667 2.6667 0 0 ${w} ${P(3.6667, 17.6667)}V${Y(14.3333)}`;
   const TAM = "M6.3333 2.6667H17.6667A3.6667 3.6667 0 0 1 21.3333 6.3333V17.6667A3.6667 3.6667 0 0 1 17.6667 21.3333H6.3333A3.6667 3.6667 0 0 1 2.6667 17.6667V6.3333A3.6667 3.6667 0 0 1 6.3333 2.6667Z";
-  const f = (m) => (m ? doc("tx", m, dur) : () => 0), so = (v) => typeof v === "number", H = f(o.h), W = so(o.w) ? () => 0 : f(o.w), g0 = goc ?? tam, nacH = giuNac(dur, (t) => [W(t), H(t)], nac), Q = (t) => { const [u, v] = nacH(t); return [so(o.w) ? +(o.w * v).toFixed(2) + 0 : u, v, +(Math.max(0, v) * (o.p ?? 0)).toFixed(2)]; }, nho = new Map();
+  const f = (m) => (m ? doc("tx", m, dur) : () => 0), so = (v) => typeof v === "number", H = f(o.h), W = so(o.w) || Array.isArray(o.w) ? () => 0 : f(o.w), g0 = goc ?? tam, nacH = giuNac(dur, (t) => [W(t), H(t)], nac), Q = (t) => { const [u, v] = nacH(t); return [so(o.w) || Array.isArray(o.w) ? +((so(o.w) ? o.w : o.w[+(v > 0)]) * v).toFixed(2) + 0 : u, v, +(Math.max(0, v) * (o.p ?? 0)).toFixed(2)]; }, nho = new Map();
   const F = dangNe(dur, "o", (t) => { const q = Q(t); nho.set(Math.round(t / (1000 / 60)), q); return q; }, [0.01, 0.01, 0.01], { up: "o", tranh: [o.tx, o.ty, o.r, h?.tx, h?.r].filter(Boolean) });
   const dang = (no) => ([u, v, p]) => duongHop(no)([b < 0 ? p : 0, a > 0 ? p : 0, b > 0 ? p : 0, a < 0 ? p : 0, NUA - 8.3333 + u / 2, NUA - 8.3333 + v / 2]).replace(/^M(\S+) (-?[\d.]+)/, (_, x, y) => `M${+(+x + tam[0] - 12 + (neo[0] * u) / 2).toFixed(2)} ${+(+y + tam[1] - 12 + (neo[1] * v) / 2).toFixed(2)}`);
   const [ox, oy, or, kx, ky, kr] = [o.tx, o.ty, o.r, khung.tx, khung.ty, khung.r].map(f);
@@ -48,7 +48,7 @@ export const hich = (dur, { no, vong, lui, khung, ...c }) => phongO(dur, [1, 1],
 export default {
   y: "Đô vật hích bụng: ô hóp bụng thu mình vào góc, mũi tên lùi sát theo, rồi ô ưỡn phắt ra to gần gấp rưỡi, bụng hích mũi tên văng đi, mũi tên húc góc làm cả mảnh khung bật rời ra, ô đứng phồng một nhịp, rồi xì hơi cho mũi tên và khung trả về",
   ...gon(hich(900, {
-    no: "135S -1.1, 172L -1.1, 318S 3.6, 470L 3.6, 660S 0", vong: 0.09, lui: "180L 0, 330O -.9, 480L -.9, 680S .25, 810S 0",
+    no: "135S -1.1, 172L -1.1, 318S 3.6, 470L 3.6, 660S 0", vong: 0.05, lui: "180L 0, 330O -.9, 480L -.9, 680S .25, 810S 0",
     khung: "204L 0, 325S 2.35, 500L 2.35, 690S -.3, 810S 0", nac: [0.5, 0.5],
     ten: { mui: "135S -.9, 172L -.9, 330S 5, 480L 5, 690S -.3, 820S 0", duoi: "135S -.8, 178L -.8, 330O 1.4, 480L 1.4, 700S -.3, 820S 0", cup: "135S -5, 180L -5, 310O 5, 480L 5, 660S 0" },
   })),

@@ -28,3 +28,9 @@ export const haMieng = (dur, g) => {
   // Bộ máy chỉ nhận một cấp "up", nên cạnh nối đi theo bìa và lặp lại đường đi của lưng.
   return { lung: { o: "12 12", up: "than", ty }, canh: { o: "12 12", up: "than", ty, d: D.map(([t, x]) => `${t}L ${x}`).join(", "), op: `0L 0, ${so(co[0] - 17)}L 0, ${so(co[0] - 16)}L 1, ${so(co.at(-1) + 16)}L 1, ${so(co.at(-1) + 17)}L 0` } };
 };
+/** Cho hai đoạn viền của `moc` khép ở góc cùng một lúc và khép dứt khoát: còn dưới một phần tư thì nối luôn, không để khấc lơ lửng ở góc. */
+export const khep = (dur, p) => {
+  const [a, b] = ["noi0", "noi1"].map((k) => doc("d", p[k].d, dur)), n = Math.round(dur / 16.5);
+  const D = Array.from({ length: n + 1 }, (_, i) => { const t = (dur * i) / n, x = Math.max(a(t), b(t)); return [so(t), x < 0.25 ? 0 : so(x)]; }).filter((m, i, A) => !i || i === n || m[1] !== A[i - 1][1] || m[1] !== A[i + 1][1]);
+  return Object.fromEntries(Object.entries(p).map(([k, v]) => [k, { ...v, d: D.map(([t, x]) => `${t}L ${x}`).join(", ") }]));
+};

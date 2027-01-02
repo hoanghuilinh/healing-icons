@@ -1,9 +1,9 @@
 import { spec } from "./_td.mjs";
 import goc, { gap } from "../ky/file.mjs";
-const DUR = 1060;
+const DUR = 980;
 // Góc gập chỉ phất nửa chừng (dưới 0,55 thì ba nét dính thành cục, không lật hẳn ra ngoài), nên không cần cung bo phía ngoài; mốc đứng yên thì bỏ bớt cho nhẹ.
 const { gc: _, ...goc4 } = gap(DUR, "110L 1, 290O .55, 430S 1.1, 570S .55, 610L .55, 750F 1.1, 890G 1");
-const gon = (s) => { const m = s.split(", "), v = (i) => m[i].split(" ")[1]; return m.filter((_, i) => !i || i === m.length - 1 || v(i) !== v(i - 1) || v(i) !== v(i + 1)).join(", "); };
+const gon = (s) => { const m = s.split(", ").map((x) => x.replace(/ (.*)/, (_, g) => ` ${+(+g).toFixed(3)}`)), v = (i) => m[i].split(" ")[1]; return m.filter((_, i) => !i || i === m.length - 1 || v(i) !== v(i - 1) || v(i) !== v(i + 1)).join(", "); };
 export default {
   y: "Một luồng gió thổi tờ giấy bổng lên khỏi khung, góc gập phất phơ, tờ giấy chao hẳn sang trái rồi sang phải như giấy rơi, đáp xuống và góc gập ép lại nếp cũ",
   spec: spec(DUR, {

@@ -26,5 +26,5 @@ export const duQuay = (dur, { tron, R, ngoai, trong_, toa, giua }) => {
 };
 export default {
   y: "Đu quay: không có vạch nào giữ lại, mười sáu chấm viền vặn ngược một chút rồi rủ nhau uốn ô vuông thành vòng tròn, quay vù một phần tư vòng, bốn chấm trong quay ngược chiều quanh chấm giữa, rồi vòng tròn bung góc sập lại thành ô vuông ngay ngắn",
-  ...duQuay(940, { R: 9.9, tron: "120L 0, 300S 1, 440L 1, 640G -.1, 780S 0", ngoai: "125S -9, 150L -9, 560S 96, 700S 88.5, 820S 90", trong_: "140S 10, 170L 10, 580S -97, 720S -88.5, 840S -90", toa: "150L 0, 330S .7, 440L .7, 660S -.35, 800S 0", giua: "150L 1, 330S 1.3, 440L 1.3, 640S .9, 790S 1" }),
+  ...duQuay(940, { R: 9.9, tron: "120L 0, 300S 1, 440L 1, 640G -.1, 780S 0", ngoai: "125S -9, 150L -9, 560S 96, 700S 88.5, 820S 90", trong_: "140S 10, 170L 10, 580S -97, 720S -88.5, 840S -90", toa: "150L 0, 330S .7, 440L .7, 660S -.35, 800S 0", giua: "150L 1, 330S 1.15, 440L 1.15, 640S .95, 790S 1" }),
 };

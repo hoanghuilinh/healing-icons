@@ -296,3 +296,5 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Dây cong toả ra bốn phía quá nhiều thì thành vòng tròn có râu: giữ độ cong vừa, đỉnh chỉ 2 khung.
 - Ô vuông nghiêng 71 độ trông như nghiêng 19 độ về phía kia: muốn thấy đong đưa thì giữ góc dưới khoảng 35 độ về một bên.
 - Chuỗi truyền khép vòng: vật cuối chạm vật đầu thì vật đầu cũng phải phản ứng.
+- Lặp ba lần đều nhịp thì nhàm: một cái, khựng, rồi hai cái dồn nhanh và nông dần.
+- Ghép hai nửa màn: nới miếng lót ở tim, không thì 20 px có sợi mờ cả lúc nghỉ.

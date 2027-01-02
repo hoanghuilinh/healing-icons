@@ -40,8 +40,8 @@ export const cuaSap = (dur, { o, bep, cua, noc, then }) => {
 export default {
   y: "Cửa sập: ô nhổm lên áp sát đáy khung đứt, hai góc đáy khung khép lại đỡ, rồi sập mở xuống hai bên như cánh cửa, ô rơi sầm xuống chỗ dưới cùng, bẹp dí một nhịp, nét giữa đáy rớt theo, rồi ô phồng lại và hai cánh cửa bật khép",
   ...cuaSap(880, {
-    o: "150S -1.4, 200L -1.4, 310F 1, 420L 1, 560S -.5, 700S .15, 820S 0", bep: "306L 0, 365O 2.1, 425L 2.1, 560S -.5, 700S 0",
-    cua: "150S -9, 205L -9, 330S 46, 430L 44, 590S -7, 740S 0", noc: "150S .5, 215L .5, 330O -.85, 430L -.75, 600S .3, 760S 0",
+    o: "150S -.7, 200L -.7, 310F 1, 420L 1, 560S -.5, 700S .15, 820S 0", bep: "306L 0, 365O 2.1, 425L 2.1, 560S -.5, 700S 0",
+    cua: "150S -9, 205L -9, 330S 46, 430L 44, 590S -7, 740S 0", noc: "150S 1.1, 215L 1.1, 330O -.85, 430L -.75, 600S .3, 760S 0",
     then: "150S -.3, 222L -.3, 355S 2.6, 420L 2.4, 590S -.5, 750S 0",
   }),
 };

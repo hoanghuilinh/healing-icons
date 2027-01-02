@@ -55,5 +55,6 @@ Vật ra hẳn khỏi khung khi ý cần: hộp nhảy, tấm đổ, mũi lao ra
 | 4 | xong hai bản, đã soát độc lập và sửa. Hàm: `dapTay` (list-checkbox-2), `conDoi` (list-multiple-choice), `nhayVong`, `roi` (list-radio), `hungO` (list-todo), `banhDay` (loading-status) | list-multiple-choice 16 px ô và dấu nhân gần dính; tự do tràn ít: loading-status 1,2, list-checkbox-2 1,4; list-radio tự do 25,2 KB |
 | 5 | đang viết, bản nháp có thể chưa kiểm | |
 | 6 | xong hai bản, đã soát độc lập và sửa. Hàm: `banBi` (menu-bars), `vanKe` (menu-left), `leLuoi` (menu-left-2), `quatXep` (menu-right), `duiTrong` (menu-right-2); dùng `veVach`, `so` của `menu.mjs` | menu-bars: mẩu ngắn nhỏ ở 16 px; menu-left-2 tự do 22,8 KB |
-| 7 | viết xong hai bản, CHỜ SOÁT ĐỘC LẬP. Hàm: `choNgoi`, `cuaSap` (move-to-bottom), `tinhDien` (move-to-left), `doNguoi` (move-to-right), `baPitTong` (move-to-top), `vanOc` (nut) | |
+| 7 | xong hai bản, đã soát độc lập và sửa. Hàm: `choNgoi`, `cuaSap` (move-to-bottom), `tinhDien` (move-to-left), `doNguoi` (move-to-right), `baPitTong` (move-to-top), `vanOc` (nut) | move-to-left 27,5 / 26,3 KB; trong khung quãng ô sang trái và xuống dưới ngắn (1,0) vì sát mép, hướng đọc nhờ ô bẹp và khung đứt chạy theo |
 | 8 | đang viết, bản nháp có thể chưa kiểm | |
+| 9 | đang viết, bản nháp có thể chưa kiểm | |

@@ -9,11 +9,11 @@ export const tinhDien = (dur, { o, cong, bep, dai, gan, xa, dung: D }) => {
   } });
 };
 export default {
-  y: "Xẹt tĩnh điện: các nét khung đứt rung rung dựng lên hút ô xích lại gần, xẹt một cái, ô bị phóng vọt sang trái cong như cánh buồm, hai đầu quất theo sau, đập bẹp vào mép trái, khung đứt bị lôi đuổi theo, rồi ô bật phồng lại và các nét nằm yên",
+  y: "Xẹt tĩnh điện: các nét khung đứt nghiêng dựng lên hút ô xích lại gần, xẹt một cái, ô bị phóng vọt sang trái cong như cánh buồm, hai đầu quất theo sau, đập bẹp vào mép trái, khung đứt bị lôi vọt theo sát lưng, rồi ô bật phồng lại và các nét nằm yên",
   ...tinhDien(900, {
-    o: "150S 1.2, 205L 1.2, 320F -1, 430L -1, 570S .45, 720S -.1, 840S 0", cong: "208L 0, 290S 2.2, 322L 2.2, 385O 0",
-    bep: "318L 0, 375O -2.4, 440L -2.4, 590S 0", dai: "318L 0, 375O .9, 440L .9, 570S 0",
-    gan: "150S -.5, 205L -.5, 255O .6, 400S -2.3, 450L -2.2, 620S .4, 780S 0", xa: "150S -.4, 205L -.4, 255O .5, 430S -2.8, 480L -2.7, 640S .3, 800S 0",
-    dung: "70S 9, 120S -10, 170S 12, 200L 12, 280S -28, 355S 18, 430S -12, 560S 6, 700S 0",
+    o: "150S .7, 205L .7, 320F -1, 430L -1, 570S .45, 720S -.1, 840S 0", cong: "208L 0, 280S 1.3, 300L 1.3, 370S 0",
+    bep: "300L 0, 385S -2.4, 440L -2.4, 590S 0", dai: "300L 0, 385S .9, 440L .9, 570S 0",
+    gan: "150S -.5, 205L -.5, 255O .6, 410S -4.4, 455L -4.4, 630S .4, 780S 0", xa: "150S -.4, 205L -.4, 255O .5, 430S -4.8, 475L -4.8, 645S .3, 800S 0",
+    dung: "150S 11, 200L 11, 285S -28, 410S 9, 580S 0",
   }),
 };

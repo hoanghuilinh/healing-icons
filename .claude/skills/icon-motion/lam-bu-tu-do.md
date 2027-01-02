@@ -129,6 +129,19 @@ Nhóm theo họ để bản tự do không trùng nhau; ý từng icon viết v�
 105. volume-plus, volume-xmark, bolt-lightning-slash, camera-sparkle, circle-plus-minus
 106. clapperboard-play, cloud-play, dark-mode-sparkle, eye-sparkle, film-play
 
+## Ý bản tự do
+
+Cùng một vật, cùng câu chuyện với bản trong khung, nhưng vật được đi xa thật: bay lên, lao ra, đổ nghiêng. Không chỉ nhân biên độ lên.
+
+### 35 icon đầu
+1. `lock` nhảy bật lên khi càng mở, xoay nghiêng trên không, rơi xuống và sập càng lúc chạm đất. `folder` bị hất ngửa ra sau, bìa há rộng qua mép dưới, rồi úp về. `download` mũi rơi từ trên cao ngoài khung, khay lún hẳn xuống. `gear` lăn sang phải một quãng như bánh xe rồi lăn về khớp chỗ (quay khớp quãng lăn). `heart` đập hai nhịp, nhịp lớn phồng tràn khung, chúi nhẹ theo nhịp.
+2. `envelope` nắp lật dựng cao khỏi mép trên, phong bì nẩy lên khi nắp sập. `magnifier` quét vòng rộng ra ngoài khung rồi phóng vào. `user` bật nhảy, đầu lên trước vai, đáp thì nhún. `calendar` cả tờ nhảy khỏi đinh treo, đung đưa một nhịp rồi móc lại. `camera` giật ngửa ra sau khi loé đèn, máy nhấc hẳn lên.
+3. `cloud` bị gió thổi trôi ngang, kéo dài ra rồi co về. `key` lùi xa ra ngoài, lao cắm vào, vặn. `eye` mở to hết cỡ, mí vọt lên khỏi khung, rồi chớp. `clock` bật lên khi kim qua số 12, nghiêng như đồng hồ bị gõ. `compass` lăn nghiêng quanh vành như đồng xu, kim vẫn chỉ hướng cũ.
+4. `mug` nhấc cao, nghiêng uống một hớp sâu, đặt xuống. `umbrella` bung mạnh và bị gió nhấc bổng lên một quãng rồi hạ. `flag` cột ngả theo gió, vải bay vượt mép. `flame` bùng cao khỏi khung, liếm sang bên. `pencil` viết một nét dài vượt khung rồi nhấc cao về chỗ.
+5. `scissors` há rộng, lao chéo ra ngoài cắt dài. `hourglass` tung lên lật nửa vòng trên không rồi đáp. `alarm-clock` reo nhảy tưng khỏi mặt bàn hai lần. `thumbs-up` vung lên cao, ngón cái vọt qua mép. `hand-wave` vẫy rộng cả cánh tay, lòng bàn tay ra khỏi khung hai bên.
+6. `link` giật căng ra hai góc ngoài khung rồi bật về chạm nhau. `book-open` vỗ hai bìa như cánh, bay lên một nhịp, đáp xuống mở phẳng. `chart-bar` cột cao vọt qua nóc, trục bị giật theo rồi rơi về.
+
 ## Tiến độ
 | Nhóm | Trạng thái | Còn yếu |
 |---|---|---|
+| 1 | đang viết, bản nháp có thể chưa kiểm | |

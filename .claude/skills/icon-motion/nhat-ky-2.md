@@ -300,3 +300,5 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Ghép hai nửa màn: nới miếng lót ở tim, không thì 20 px có sợi mờ cả lúc nghỉ.
 - Mốc co giãn của núm phải rơi đúng khung 60 Hz: lệch nửa khung là đầu thanh chọc vào lòng núm, không lệnh nào báo.
 - Ba núm cùng dồn một mép quá 100 ms thì đọc ra danh sách gạch đầu dòng: cho núm đuổi xuất phát trễ hơn.
+- Nhiều vạch cùng lệch nhẹ thì đọc ra chữ nghiêng, không ra việc: mỗi lúc một vạch làm trò rõ.
+- Đầu tròn của vách nhô khỏi sống khi khung gập: rút vách mỗi đầu khoảng 0,47.

@@ -14,7 +14,7 @@ export const nhietKe = (dur, { hop, cot }) => {
 export default {
   y: "Vẩy nhiệt kế: hộp được nhấc bên trái lên, vẩy mạnh xuống hai nhát quanh mép phải, cột thuỷ ngân tụt xuống đáy từng nấc, rồi dâng vọt lên quá đầu và hạ về đúng vạch",
   spec: nhietKe(940, {
-    hop: { o: "21.6667 12", r: "130S 6, 205F -8.5, 290S 2.5, 360F -6.5, 400L -6.5, 590S 1, 740S 0" },
+    hop: { o: "21.6667 12", r: "130S 3.8, 205F -8.5, 290S 2.5, 360F -6.5, 400L -6.5, 590S 1, 740S 0" },
     cot: "0L 8.6667, 130S 9.3, 185L 9.3, 255F 5.2, 320L 5.2, 400F 3.4, 430L 3.4, 590O 9.9, 640L 9.9, 800S 8.6667",
   }),
   ve: veHopVach((v) => v("cyen", "M6.3333 16.3333V7.6667") + v("cot", `M6.3333 16.3333V${+(16.3333 - CAO).toFixed(4)}h2h-2h-2`, AN)),

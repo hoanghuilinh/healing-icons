@@ -7,11 +7,12 @@ import { dangNe } from "./merge.mjs";
 const so = (n) => +n.toFixed(2);
 /** Viên bo góc [x1, x2, y1, y2] theo đường giữa nét. no: nở ra (bản tô 1); cong: lưng vồng (ngang: dương là lên trên; dung: dương là sang trái); dung: viên đứng. Hai cạnh dài, bốn góc và ruột cùng cong một hàm nên khoang luôn dày đều. */
 export const vienKhoang = ([x1, x2, y1, y2], { no = 0, cong = 0, dung = false, bo = 2.6667 } = {}) => {
-  const [a, b, c, d] = (dung ? [y1, y2, x1, x2] : [x1, x2, y1, y2]).map((v, i) => v + (i % 2 ? no : -no)), r = Math.min(bo + no, (b - a) / 2, (d - c) / 2), k = r * 0.5523, m = (a + b) / 2, h = (b - a) / 2 - no;
+  const [a, b, c, d] = (dung ? [y1, y2, x1, x2] : [x1, x2, y1, y2]).map((v, i) => v + (i % 2 ? no : -no)), r = Math.min(bo + no, (b - a) / 2, (d - c) / 2), m = (a + b) / 2, h = (b - a) / 2 - no;
   const f = (x) => -cong * (1 - ((x - m) / h) ** 2), g = (x) => (2 * cong * (x - m)) / h ** 2, P = (x, y) => (dung ? `${so(y)} ${so(x)}` : `${so(x)} ${so(y)}`);
-  const A = a + r, B = b - r, canh = (p, q, y) => (cong ? `Q${P((p + q) / 2, y + f(p) + (g(p) * (q - p)) / 2)} ${P(q, y + f(q))}` : `L${P(q, y)}`);
-  const goc = (x, X, y, Y, xuoi) => { const u = Math.sign(X - x), v = Math.sign(Y - y), o = [[x + u * k, y + f(x) + g(x) * u * k], [X, Y - v * k + f(X)]]; return xuoi ? `C${P(...o[0])} ${P(...o[1])} ${P(X, Y + f(X))}` : `C${P(...o[1])} ${P(...o[0])} ${P(x, y + f(x))}`; };
-  return `M${P(A, c + f(A))}${canh(A, B, c)}${goc(B, b, c, c + r, true)}L${P(b, d - r + f(b))}${goc(B, b, d, d - r, false)}${canh(B, A, d)}${goc(A, a, d, d - r, true)}L${P(a, c + r + f(a))}${goc(A, a, c, c + r, false)}Z`;
+  const rt = r + Math.max(0, cong) * 0.7, rd = r + Math.max(0, -cong) * 0.7, A = a + rt, B = b - rt, A2 = a + rd, B2 = b - rd, canh = (p, q, y) => (cong ? `Q${P((p + q) / 2, y + f(p) + (g(p) * (q - p)) / 2)} ${P(q, y + f(q))}` : `L${P(q, y)}`);
+  // Bên lồi góc bo trải dài thêm theo độ vồng. Góc bo theo tiếp tuyến: hai tay cầm cùng hướng về giao điểm hai tiếp tuyến nên vai không gãy.
+  const goc = (x, X, y, Y, xuoi) => { const yA = y + f(x), yG = yA + g(x) * (X - x), yB = Y + f(X), w = 0.5523 * (X - x), o = [[x + w, yA + g(x) * w], [X, yB + (yG - yB) * 0.5523]]; return xuoi ? `C${P(...o[0])} ${P(...o[1])} ${P(X, yB)}` : `C${P(...o[1])} ${P(...o[0])} ${P(x, yA)}`; };
+  return `M${P(A, c + f(A))}${canh(A, B, c)}${goc(B, b, c, c + r, true)}L${P(b, d - r + f(b))}${goc(B2, b, d, d - r, false)}${canh(B2, A2, d)}${goc(A2, a, d, d - r, true)}L${P(a, c + r + f(a))}${goc(A, a, c, c + r, false)}Z`;
 };
 // Bốn vỏ: o là khoang [x1, x2, y1, y2]; vo(a, b) là vỏ hở (nét), nen(a, b) là nền vỏ của Fill Duo, hai đầu vách dài thêm a (trái hay trên) và b (phải hay dưới).
 const n4 = (v) => +v.toFixed(4);

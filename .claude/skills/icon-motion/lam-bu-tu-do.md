@@ -149,3 +149,4 @@ Cùng một vật, cùng câu chuyện với bản trong khung, nhưng vật đ�
 | 3 | xong, đã soát và sửa. Bản trong khung: giữ cả năm | eye 29 KB, Fill còn vệt xám rất mờ lúc khép; key gần bản trong khung nhất |
 | 4 | đang viết, bản nháp có thể chưa kiểm | |
 | 5 | đang viết, bản nháp có thể chưa kiểm | |
+| 6 | đang viết, bản nháp có thể chưa kiểm | |

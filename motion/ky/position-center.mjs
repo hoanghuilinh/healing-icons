@@ -38,30 +38,30 @@ const gonMoc = (f, dur, du = 0.07) => {
   chia(0, m.length - 1);
   return [...giu].sort((a, b) => a - b).map((i) => `${m[i][0].toFixed(1)}L ${m[i][1]}`).join(", ");
 };
-// Chấm gắn lò xo, chỉ chạy thẳng góc với hàng của nó khi mép tấm tới sát (khe 0,6), văng theo tốc độ bị đẩy (tối đa hat mỗi ms) rồi bật về.
-const hatBat = (dur, ten, hinh, { w, z, hat = 0.1 }) => {
+// Chấm gắn lò xo, chỉ chạy thẳng góc với hàng của nó khi mép tấm tới sát (khe 0,9, trừ hao lúc đổi dáng), văng theo tốc độ bị đẩy (tối đa hat mỗi ms) rồi bật về.
+const hatBat = (dur, ten, hinh, { w, z, hat = 0.1, sai }) => {
   const D = ten.map((n) => { const o = choCham(n), x = o[0] - 12, y = o[1] - 12, m = Math.max(Math.abs(x), Math.abs(y)); return { n, o, h: [x, y].map((u) => (Math.abs(u) > m - 0.01 ? Math.sign(u) : 0)), p: 0, v: 0, g: [0] }; }), N = Math.ceil(dur);
   for (let t = 1; t <= N; t++) {
     const H = hinh(t);
     for (const d of D) {
       d.v += -w * w * d.p - 2 * z * w * d.v; d.p += d.v;
-      const sau = 2.8 - Math.min(...H.map(([x, y]) => Math.hypot(d.o[0] + d.p * d.h[0] - x, d.o[1] + d.p * d.h[1] - y)));
+      const sau = 3.1 - Math.min(...H.map(([x, y]) => Math.hypot(d.o[0] + d.p * d.h[0] - x, d.o[1] + d.p * d.h[1] - y)));
       if (sau > 0) { d.p += sau; d.v = Math.max(d.v, Math.min(sau, hat)); d.dong = true; }
       d.g.push(d.p);
     }
   }
-  const g = (d, i) => gonMoc((t) => +(d.g[Math.min(N, Math.round(t))] * d.h[i] * Math.min(1, (dur - t) / (dur * 0.1))).toFixed(2), dur);
+  const g = (d, i) => gonMoc((t) => +(d.g[Math.min(N, Math.round(t))] * d.h[i] * Math.min(1, (dur - t) / (dur * 0.1))).toFixed(2), dur, sai);
   return Object.fromEntries(D.filter((d) => d.dong).map((d) => [d.n, { o: d.o.join(" "), ...(d.h[0] ? { tx: g(d, 0) } : {}), ...(d.h[1] ? { ty: g(d, 1) } : {}) }]));
 };
 const VIEN = ["c00", "c10", "c20", "c30", "c40", "c01", "c41", "c02", "c42", "c03", "c43", "c04", "c14", "c24", "c34", "c44"];
 const DOI = { c30: "c10", c34: "c14", c03: "c01", c43: "c41" }; // hai chấm đối xứng hai bên giữa hàng luôn đi như nhau
 /** co: mốc cỡ (0 nghỉ, 1 căng hết); nua: nửa cạnh lúc căng; phong: độ phồng cạnh; bo: góc bo lúc căng; xoay: mốc lắc, phải về 0 trước khi chạm chấm. */
-export const caNoc = (dur, { co, nua, phong, bo, xoay, loXo, nac = 0.1 }) => {
-  const f = doc("tx", co, dur), hinh = ([k], diem, bo0 = 1.0907) => { const h = 3 + (nua - 3) * k, d = Math.max(0, k), a = d * phong; return tamPhong([12 - h, 12 - h, 12 + h, 12 + h], Math.min(h * 0.8, bo0 + (bo - bo0) * d), [a, a, a, a], k ? 2 : 4, diem); };
+export const caNoc = (dur, { co, nua, phong, bo, xoay, loXo, nac = 0.13 }) => {
+  const f = doc("tx", co, dur), hinh = ([k], diem, bo0 = 1.0907) => { const h = 3 + (nua - 3) * k, d = Math.max(0, k), a = d * phong; return tamPhong([12 - h, 12 - h, 12 + h, 12 + h], Math.min(h * 0.8, bo0 + (bo - bo0) * d), [a, a, a, a], k ? 1 : 4, diem); };
   const P = dangNe(dur, "o", (t) => [f(t)], [nac], { up: "ca", tranh: [xoay] }), C = hatBat(dur, VIEN.filter((n) => !DOI[n]), (t) => hinh([f(t + 10)], true), loXo);
   return { spec: spec(dur, { ca: { o: "12 12", r: xoay }, ...P.bp, ...C }, { tron: true }), ve: { ...bonKieu(P, (v) => hinh(v), VIEN, C, DOI), "fill-duo": bonKieu(P, (v) => hinh(v, false, 1.3333), VIEN, C, DOI)["fill-duo"] } }; // hình gốc Fill Duo bo góc to hơn ba kiểu kia
 };
 export default {
   y: "Cá nóc giữa vòng vây: ô ở chính giữa hóp nhỏ mình lại, rồi phồng phắt lên tròn căng, hích bật cả bốn hàng chấm vây quanh ra ngoài đều nhau, trừng một nhịp, rồi xì hơi xẹp về đúng giữa, chấm khép lại thành hàng",
-  ...caNoc(900, { co: `140S -.28, 175L -.28, ${roi(175, -.28, 335, 1)}, 415L 1, 610S -.12, 760S 0`, nua: 6.1, phong: 20, bo: 2.8, xoay: "140S -9, 175L -9, 290S 0, 500L 0, 620S 4, 770S 0", loXo: { w: 0.026, z: 0.45 } }),
+  ...caNoc(900, { co: `140S -.28, 175L -.28, ${roi(175, -.28, 335, 1)}, 415L 1, 610S -.12, 760S 0`, nua: 5.8, phong: 20, bo: 2.8, xoay: "140S -9, 175L -9, 290S 0, 500L 0, 620S 4, 770S 0", loXo: { w: 0.026, z: 0.45 } }),
 };

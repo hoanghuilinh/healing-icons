@@ -58,6 +58,7 @@ Vật ra hẳn khỏi khung khi ý cần: hộp nhảy, tấm đổ, mũi lao ra
 | 7 | xong hai bản, đã soát độc lập và sửa. Hàm: `choNgoi`, `cuaSap` (move-to-bottom), `tinhDien` (move-to-left), `doNguoi` (move-to-right), `baPitTong` (move-to-top), `vanOc` (nut) | move-to-left 27,5 / 26,3 KB; trong khung quãng ô sang trái và xuống dưới ngắn (1,0) vì sát mép, hướng đọc nhờ ô bẹp và khung đứt chạy theo |
 | 8 | xong hai bản, đã soát độc lập và sửa. Hàm: `conQuay` (nut-2), `keoGoc` (object-selection), `gapGiay`, `VIEN`, `TAM` (octagon-check), `lacVong` (octagon-info), `mocCau` (octagon-question) | octagon-info, octagon-question trong khung nhẹ ở 16 px; octagon-check thành ô vuông giữa lượt, giống square-check vài khung; nut-2 khuất lỗ một khung mỗi lần thấy cạnh |
 | 9 | xong hai bản, đã soát độc lập và sửa. Hàm: `chenBanh` (octagon-warning), `xoayTruc` (pivot-table), `datO`, `roi`, `H` (position-bottom: ô và chấm lò xo) | octagon-warning ở 16 px chủ yếu thấy dấu than nhún; position-bottom-right Lottie lệch 10,1% do lệch mốc đổi dáng một khung |
-| 10 | viết xong hai bản, CHỜ SOÁT ĐỘC LẬP. Hàm: `tamPhong`, `veCham`, `choCham`, `bonKieu`, `caNoc` (position-center), `hutBui` (position-right); left, top, top-left dùng `datO` của position-bottom | |
+| 10 | xong hai bản, đã soát độc lập và sửa. Hàm: `tamPhong`, `veCham`, `choCham`, `bonKieu`, `caNoc` (position-center), `hutBui` (position-right); left, top, top-left dùng `datO` của position-bottom | position-left trong khung lúc gục hơi giống chữ i ở 16 px; position-center tự do tràn 1,8 |
 | 11 | đang viết, bản nháp có thể chưa kiểm | |
 | 12 | đang viết, bản nháp có thể chưa kiểm | |
+| 13 | đang viết, bản nháp có thể chưa kiểm | |

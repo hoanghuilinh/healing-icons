@@ -2,9 +2,10 @@ import { spec, net, mang, khoet, den } from "./_dung.mjs";
 import { khung, netDen } from "./file.mjs";
 import { mauDuong, cach } from "./chats.mjs";
 import { doc } from "../ky-td/_td.mjs";
-import { tenKeo, veTen } from "./arrow-diagonal-in.mjs";
+import { veTen } from "./arrow-diagonal-in.mjs";
 import { nhe } from "./download-2.mjs";
 import { phim, vePhim } from "./export.mjs";
+import { tenNe } from "./open-external.mjs";
 const T = { chop: [15, 9], canh: [[15, 14.3467], [9.6533, 9]], duoi: [2.3333, 21.6667] }, V2 = Math.SQRT2, s = (n) => +n.toFixed(3);
 // Viền khung là hai sợi, cùng đi từ góc dưới trái (lúc nghỉ hở cho thân tên) tới góc trên phải: sợi trên vòng qua góc trên trái, sợi dưới vòng qua góc dưới phải. Mỗi sợi rút lại được ở cả hai đầu.
 const R = 2.6667, CUNG = (Math.PI / 2) * R;
@@ -46,8 +47,12 @@ export const khoan = (dur, moc, ten, tu, toi) => {
   const X0 = (t) => no(19 - tai("tren", DAI.tren - Math.max(0, D[1](t)))[0], t), Y0 = (t) => { const v = Math.max(0, D[3](t)); return no(v + 2.6667 * Math.min(1, v / 3), t); }, CAC = Array.from({ length: n + 1 }, (_, i) => (dur * i) / n), XM = Math.max(...CAC.map(X0)), YM = Math.max(...CAC.map(Y0));
   const mo1 = (t) => Math.min(X0(t) / XM, Y0(t) / YM), X = (t) => -XM * mo1(t), Y = (t) => YM * mo1(t), lui = (v) => 1.4 * (1 - Math.min(1, Math.max(0, (v - 3.6667) / 1.2))), K = (h) => khung(dur, "12 12", "khung", h);
   const k = moc.day.split(",").map((m) => { const [t, v] = m.trim().split(" "); return [t, +v / V2]; }), dich = (h) => k.map(([t, v]) => `${t} ${(h * v).toFixed(3)}`).join(", ");
+  // Viền đổi dáng theo khung hình 60 Hz còn mũi tên chạy liên tục: đầu tên đợi góc bật hẳn mới lọt qua (khe với cả dáng trước lẫn dáng sau), để màn 75 đến 144 Hz không thấy nó đâm vào góc còn đóng.
+  // `track` để dáng sắp ẩn ở lại thêm 1 ms, nên tính khe cũng thêm chừng ấy.
+  const lau = Object.fromEntries(Object.entries(P.bp).map(([k, b]) => [k, b.op ? { op: b.op.replace(/L 1, ([\d.]+)L 0/g, (_, t) => `L 1, ${+t + 1}L 0`) } : {}]));
+  const K2 = tenNe(dur, T, ten, [{ P: { hinh: P.hinh, bp: lau }, ve: (q) => duong(q.some((v) => v) ? q : [0, 0, 0, 1e-6]), dich: (t) => [f.day(t) / V2, -f.day(t) / V2], moc: moc.day }], 0.15);
   return {
-    spec: spec(dur, { ...P.bp, khung: { o: "12 12", tx: dich(1), ty: dich(-1) }, ...nhe({ goc: K((t) => ({ tx: X(t), ty: Y(t) })), gx: K((t) => ({ tx: X(t), ty: -lui(-X(t)) })), gy: K((t) => ({ tx: lui(Y(t)), ty: Y(t) })), ...tenKeo(dur, T, ten) }) }, { tron: true }),
+    spec: spec(dur, { ...P.bp, khung: { o: "12 12", tx: dich(1), ty: dich(-1) }, ...nhe({ goc: K((t) => ({ tx: X(t), ty: Y(t) })), gx: K((t) => ({ tx: X(t), ty: -lui(-X(t)) })), gy: K((t) => ({ tx: lui(Y(t)), ty: Y(t) })), ...K2.bp }) }, { tron: true }),
     ve: ve(P),
   };
 };

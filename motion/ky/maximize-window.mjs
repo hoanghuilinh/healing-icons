@@ -1,9 +1,10 @@
 import { spec, mo } from "./_dung.mjs";
 import { doc } from "../ky-td/_td.mjs";
-import { tenKeo, veTen } from "./arrow-diagonal-in.mjs";
+import { veTen } from "./arrow-diagonal-in.mjs";
 import { nhe } from "./download-2.mjs";
 import { lopDang } from "./import.mjs";
 import { dangNe } from "./merge.mjs";
+import { tenNe } from "./open-external.mjs";
 // ===== Khung lớn và ô nhỏ giành chỗ nhau (maximize-window; minimize-window đi ngược lại thì nhập lại) =====
 // Khung lớn đổi cỡ THẬT: góc trên trái dời `e` ra ngoài mỗi trục (âm là thụt vào), hai đầu hở đuổi theo mép ô nhỏ. Ô nhỏ bám góc dưới phải, góc trên trái của nó thụt vào theo `b` (âm là phình ra). Mỗi cỡ một đường liền vẽ sẵn, đổi theo khung hình (`dangNe`), nét luôn dày 2.
 const s = (n) => +n.toFixed(2), K = 1.4733, B = 2.6667;
@@ -15,15 +16,17 @@ const TEN = (x, y, l) => ({ chop: [x, y], canh: [[x, y + 4], [x + 4, y]], duoi: 
 export const gianhCho = (dur, { e, b, oMe, ten, nac = 0.13 }) => {
   const fe = doc("tx", e, dur), fb = doc("tx", b, dur), F = dangNe(dur, "k", (t) => [fe(t)], [nac]), O = dangNe(dur, "o", (t) => [fb(t)], [0.08], { o: "21.6667 20.3333", up: "om", tranh: Object.values(oMe) }), T = TEN(6.3333, 7.6667, 3.6667), T2 = TEN(6.3333, 9, 3.6667), T3 = TEN(5.6667, 7, 4);
   const ho = (dy) => lopDang(F, (q) => khungHo(q, dy), "net"), vien = lopDang(O, o, "net"), dacO = lopDang(O, o, "dac"), nen = mo(0.3, lopDang(O, o, "mang", 2));
+  // Khung đổi cỡ theo khung hình 60 Hz, mũi tên chạy liên tục: `tenNe` giữ khe với cả cỡ trước lẫn cỡ sau lúc đổi, để màn 75 đến 144 Hz không thấy mũi đâm vào góc khung.
+  // Thân tên của Fill Duo lúc nghỉ dài hơn (4 so với 3,67) nên nét động dài theo đúng tỉ lệ đó, chạy chung một mốc `d`.
   return {
-    spec: spec(dur, { ...F.bp, ...O.bp, om: { o: "21.6667 20.3333", ...oMe }, ...nhe(tenKeo(dur, T, ten)) }, { tron: true }),
-    ve: { outline: ho(0) + vien + veTen(T, 2), "outline-duo": nen + ho(1.3333) + vien + veTen(T2, 1), fill: ho(0) + dacO + veTen(T, 2), "fill-duo": mo(0.4, lopDang(F, tamKin, "dac", 2)) + veTen(T3, 1) + dacO },
+    spec: spec(dur, { ...F.bp, ...O.bp, om: { o: "21.6667 20.3333", ...oMe }, ...nhe(tenNe(dur, T, ten, [{ P: F, ve: (q) => khungHo(q, 0) }]).bp) }, { tron: true }),
+    ve: { outline: ho(0) + vien + veTen(T, 2), "outline-duo": nen + ho(1.3333) + vien + veTen(T2, 1), fill: ho(0) + dacO + veTen(T, 2), "fill-duo": mo(0.4, lopDang(F, tamKin, "dac", 2)) + veTen(T3, 1).replace(/(data-part="can"[^>]*L)[\d. ]+/, (m, d) => `${d}20.4667 21.8`) + dacO },
   };
 };
 export default {
-  y: "Cửa sổ lớn co rúm lại, mũi tên bị dồn lùi ngắn ngủn về phía ô nhỏ, rồi mũi tên lao chéo lên húc vào góc cửa sổ lớn, kéo cửa sổ nở bung hết cỡ, hai mép vươn theo, ô nhỏ bị lấn xẹp về góc, rồi cả hai trả chỗ cho nhau",
+  y: "Cửa sổ lớn co rúm lại, mũi tên bị dồn lùi về phía ô nhỏ, rồi mũi tên lao chéo lên húc vào góc cửa sổ lớn, kéo cửa sổ nở bung hết cỡ, hai mép vươn theo, ô nhỏ bị lấn xẹp về góc, rồi cả hai trả chỗ cho nhau",
   ...gianhCho(900, {
     e: "185S -1.5, 292L -1.5, 395O 1.1, 490L 1.1, 680G -.24, 820G 0", b: "292L 0, 420O 1, 510L 1, 690G -.06, 820G 0", oMe: { tx: "292L 0, 420O .5, 510L .5, 690G 0", ty: "292L 0, 420O .9, 510L .9, 690G 0" },
-    ten: { mui: "185S -1.9, 210L -1.9, 292F .4, 415O 2.8, 490L 2.8, 690G -.4, 830G 0", duoi: "220L 0, 440O 1.5, 500L 1.5, 700G -.1, 840G 0" },
+    ten: { mui: "185S -1.5, 215L -1.5, 292F .4, 415O 2.8, 490L 2.8, 690G -.4, 830G 0", duoi: "283L 0, 440O 1.5, 500L 1.5, 700G -.1, 840G 0" },
   }),
 };

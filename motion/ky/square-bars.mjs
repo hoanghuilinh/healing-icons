@@ -38,8 +38,8 @@ export const VE = {
 };
 export default {
   y: "Tủ ngăn kéo: từng ngăn một được rút thò sang phải rồi đóng sập, ngăn trên, ngăn giữa, ngăn dưới, hông tủ bị kéo theo đúng ngăn đang mở, mỗi cú sập xô cả tủ giật sang trái, cú cuối mạnh nhất rồi tủ đứng lại đúng chỗ",
-  spec: nganKeo(950, ["3S -.6, 10S 3.2, 12L 3.2, 17F -.6, 22S 0", "9L 0, 11S -.6, 18S 3.2, 20L 3.2, 25F -.6, 30S 0", "17L 0, 19S -.6, 27S 3.2, 29L 3.2, 34F -.9, 40S .2, 46S 0"], {
-    o: "12 21.3333", tx: "3S -.3, 10S -.8, 16L -.8, 19S -1.4, 24L -.8, 27S -1.4, 33L -1, 37S -1.5, 46S .3, 53S 0", r: "16L 0, 19S -1.5, 23S 0, 24L 0, 27S -1.5, 31S 0, 33L 0, 37S -2.5, 46S .7, 53S 0",
+  spec: nganKeo(950, ["3S -.6, 10S 2.4, 12L 2.4, 17F -.5, 22S 0", "9L 0, 11S -.5, 17S 2.8, 18L 2.8, 23F -.6, 28S 0", "15L 0, 18S -.9, 26S 3.4, 30L 3.4, 35F -1, 41S .3, 47S 0"], {
+    o: "12 21.3333", tx: "3S -.3, 10S -.5, 16L -.5, 19S -1, 23L -.8, 26S -1.7, 34L -1.6, 38S -1.5, 47S .3, 54S 0", r: "16L 0, 19S -1.5, 23S 0, 24L 0, 25S -1.2, 30S 0, 34L 0, 38S -2.4, 47S .7, 54S 0",
   }),
   ve: VE,
 };

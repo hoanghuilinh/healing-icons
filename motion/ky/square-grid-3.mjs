@@ -18,7 +18,7 @@ export const banPhim = (dur, moc, root) => {
 };
 /** Một phím trên đường vẽ: khung t ngón tay tới, lún còn .45 rồi bật to lên 1.17 và sáng mãi tới khung het. */
 export const nhan = (t, het, cuoi) => `${t ? `${t}L 1, ` : ""}${t + 3}S .45, ${t + 7}S 1.24, ${t + 10}S 1.17, ${het}L 1.17, ${cuoi}`;
-const HET = 34, mo1 = (t) => `${HET}L 1.17, ${HET + 4 + t}F .6, ${HET + 9 + t}S 1.2, ${HET + 16 + t}S 1`, mo0 = (i) => `${2 + i}L 1, ${9 + i}S .45, ${HET + i}L .45, ${HET + 7 + i}S 1.22, ${HET + 15 + i}S 1`;
+const HET = 34, mo1 = (t) => `${HET}L 1.17, ${HET + 4 + t}F .6, ${HET + 9 + t}S 1.2, ${HET + 16 + t}S 1`, mo0 = (i) => `${2 + i}L 1, ${9 + i}S .55, ${HET + i}L .55, ${HET + 7 + i}S 1.22, ${HET + 15 + i}S 1`;
 export default {
   y: "Vẽ mẫu mở khoá: ngón tay vuốt theo hình chữ L từ góc trên trái xuống đáy rồi sang phải, lướt tới phím nào phím ấy lún tụt rồi bật to lên và sáng mãi, bốn phím ngoài đường vẽ thu nhỏ lại, vẽ xong máy giật đánh tách một cái, cả chín phím bung về",
   spec: banPhim(950, {

@@ -145,3 +145,4 @@ Cùng một vật, cùng câu chuyện với bản trong khung, nhưng vật đ�
 | Nhóm | Trạng thái | Còn yếu |
 |---|---|---|
 | 1 | viết xong bản tự do, CHỜ SOÁT. Bản trong khung: giữ cả năm | |
+| 2 | đang viết, bản nháp có thể chưa kiểm | |

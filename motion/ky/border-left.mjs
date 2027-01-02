@@ -20,5 +20,5 @@ export const mangLoa = (dur, mang, cot, tho = 1) => {
 };
 export default {
   y: "Màng loa: vạch bên trái là màng loa kẹp hai đầu, hóp lại rồi phập một cái phồng sang phải, tiếng đập lan qua từng cột chấm, cột nào tới lượt thì cong vồng ra thành hình vòng cung như sóng âm, rồi cả loạt bị hút về và màng rung nhẹ thêm một nhịp",
-  ...mangLoa(880, "115S -1.1, 140L -1.1, 255S 3.3, 290L 3.3, 450S -1, 600S .4, 740S 0", (c) => { const t = (c - 1) * 19, a = [0, 3.8, 3.4, 2.95, 2.5][c]; return `${184 + t}L 0, ${264 + t}S ${a}, ${325 + t}L ${a}, ${520 + t}G -.7, ${650 + t * 0.7}S .2, ${770 + t * 0.5}S 0`; }),
+  ...mangLoa(880, "115S -1.1, 140L -1.1, 255S 3.3, 290L 3.3, 450S -1, 600S .4, 740S 0", (c) => { const t = (c - 1) * 12, a = [0, 3.8, 3.4, 2.95, 2.5][c]; return `${184 + t}L 0, ${264 + t}S ${a}, ${325 + t}L ${a}, ${520 + t}G -.7, ${650 + t * 0.7}S .2, ${770 + t * 0.5}S 0`; }),
 };

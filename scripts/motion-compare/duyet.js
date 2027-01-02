@@ -6,9 +6,14 @@ const nho = { doc: (k) => { try { return localStorage.getItem(k); } catch { retu
 const muc = await (await fetch("muc.json")).json(), noi = new Map(), khuc = new Map(), kq = new Map(), the = new Map(), dang = new WeakSet();
 muc.forEach((m) => m.icons.forEach((n, i) => noi.set(n, { m, f: m.file[Math.floor(i / m.moi)] })));
 const taiKhuc = (f) => { if (!khuc.has(f)) khuc.set(f, fetch(f).then((r) => r.json()).then((a) => new Map(a.map((x) => [x.n, x]))).catch((e) => { khuc.delete(f); throw e; })); return khuc.get(f); };
+// Thanh tiến độ: đậm là icon đủ hai bản, nhạt là icon mới có bản trong khung, so với cả bộ; kèm số icon đã được bấm Đạt hoặc Cần sửa.
+const so = (n) => n.toLocaleString("vi-VN"), tong = +$("#tien-do").dataset.tong, lam = muc.reduce((t, m) => t + m.du, 0), mot = noi.size - lam, thanh = $("#tien-do [role=progressbar]");
+$("#td-lam").textContent = `Đủ hai bản: ${so(lam)} / ${so(tong)} icon (${Math.floor((lam / tong) * 100)}%)`;
+if (mot) $("#td-mot").textContent = `· ${so(mot)} icon mới có bản trong khung`;
+thanh.setAttribute("aria-valuemax", tong); thanh.setAttribute("aria-valuenow", lam); thanh.firstElementChild.style.width = (lam / tong) * 100 + "%"; thanh.lastElementChild.style.width = (mot / tong) * 100 + "%";
 let db = null, luot = 0, soMatNa = 0;
 
-$("#dot").append(...muc.map((m) => new Option(`${m.ten} (${m.icons.length} icon)`, m.id)));
+$("#dot").append(...muc.map((m) => new Option(`${m.ten}: ${m.noi || `${m.icons.length} icon`}`, m.id)));
 if (muc.some((m) => m.id === nho.doc("dot"))) $("#dot").value = nho.doc("dot");
 
 const veSvg = (s, x) => { s.innerHTML = x.ve[chon("st")].replaceAll("ID", "k" + soMatNa++); };
@@ -54,7 +59,8 @@ function capNhat(n) {
 }
 const hop = (n) => { const l = chon("loc"), v = kq.get(n)?.kq; return !l || (l === "chua" ? !v : v === l); };
 function danhSach() { const t = $("#tim").value.trim().toLowerCase().replace(/\s+/g, "-"); return t ? [...noi.keys()].filter((n) => n.includes(t)).slice(0, 60) : muc.find((m) => m.id === $("#dot").value).icons; }
-function dem() { const l = danhSach(), c = (k) => l.filter((n) => kq.get(n)?.kq === k).length, d = c("dat"), s = c("sua"); $("#dem").textContent = `${l.length} icon: ${d} đạt, ${s} cần sửa, ${l.length - d - s} chưa xem`; }
+function dem() { const l = danhSach(), c = (k) => l.filter((n) => kq.get(n)?.kq === k).length, d = c("dat"), s = c("sua"); $("#dem").textContent = `${l.length} icon: ${d} đạt, ${s} cần sửa, ${l.length - d - s} chưa xem`;
+  $("#td-duyet").textContent = `Bạn đã xem ${so([...kq.keys()].filter((n) => noi.has(n)).length)} icon`; }
 async function hien() {
   const nay = ++luot, l = danhSach().filter(hop); dem(); $("#trong").hidden = l.length > 0; $("#ds").replaceChildren();
   for (const f of new Set(l.map((n) => noi.get(n).f))) {

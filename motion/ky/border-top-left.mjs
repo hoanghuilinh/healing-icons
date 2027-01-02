@@ -8,9 +8,9 @@ import { giuNac } from "./open-external.mjs";
 const C = luoi((c, r) => c === 0 || r === 0), s = (n) => +n.toFixed(2), phan = (c) => 0.68 + 0.08 * c;
 /** keo: mốc góc dây chạy chéo vào trong (âm là kéo ra ngoài); ban(h): mốc chấm văng chéo, h là hạng cách góc 0 tới 5; tho: nấc đổi dáng nền thô gấp mấy lần. */
 export const na = (dur, keo, ban, tho = 1) => {
-  const K0 = doc("tx", keo, dur), K = (t) => { const k = K0(t), n = Math.abs(k) > 2.2 ? 0.65 : 0.4; return Math.abs(k) > 1 ? Math.round(k / n) * n : k; /* lúc chạy nhanh nấc thô, lượt đi lượt về dùng chung dáng */ }, [D1, D2] = [2.7, 5].map((h) => doc("tx", ban(h), dur)), D = (t) => Math.max(D1(t), D2(t)), P = dangNe(dur, "v", giuNac(dur, (t) => [K(t)], [0.25]), [0.01]), N = dangNe(dur, "n", giuNac(dur, (t) => [K(t), D(t)], [0.5 * tho, 0.5 * tho]), [0.01, 0.01]);
+  const K0 = doc("tx", keo, dur), K = (t) => { const k = K0(t), n = Math.abs(k) > 2.2 ? 0.65 : 0.4; return Math.abs(k) > 1 ? Math.round(k / n) * n : k; /* lúc chạy nhanh nấc thô, lượt đi lượt về dùng chung dáng */ }, [D1, D2] = [2, 5].map((h) => doc("tx", ban(h), dur)), P = dangNe(dur, "v", giuNac(dur, (t) => [K(t)], [0.25]), [0.01]), N = dangNe(dur, "n", giuNac(dur, (t) => [K(t), D2(t), D1(t)], [0.5 * tho, 0.5 * tho, 0.5 * tho]), [0.01, 0.01, 0.01]);
   const vach = ([k]) => `M20.3333 3.6667L${s(3.6667 + k)} ${s(3.6667 + k)}L3.6667 20.3333`;
-  const nen = ([k, d]) => (k || d ? `M20.67 3.33L${s(3.33 + k)} ${s(3.33 + k)}L3.33 20.67L${s(7.5 + 0.76 * d)} ${s(20.67 + d)}L${s(20.67 + d)} ${s(20.67 + d)}L${s(20.67 + d)} ${s(7.5 + 0.76 * d)}Z` : "M20.6667 3.3333H3.3333V20.6667H20.6667Z");
+  const nen = ([k, d, e]) => (k || d || e ? `M20.67 3.33L${s(3.33 + k)} ${s(3.33 + k)}L3.33 20.67L${s(7.5 + 0.76 * e)} ${s(20.67 + e)}L${s(20.67 + d)} ${s(20.67 + d)}L${s(20.67 + e)} ${s(7.5 + 0.76 * e)}Z` : "M20.6667 3.3333H3.3333V20.6667H20.6667Z");
   return {
     spec: spec(dur, { ...P.bp, ...N.bp, ...Object.fromEntries(C.map((o) => { const m = ban(o.c + o.r - 3); return [o.n, { o: `${o.x} ${o.y}`, tx: nhan(m, phan(o.c)), ty: nhan(m, phan(o.r)) }]; })) }, { tron: true }),
     ve: veVien({ vach: (c) => lopDang(P, vach, "net", c), nen: lopDang(N, nen, "mang", 2), nhom: C.map((o) => [o.n, [o]]) }),

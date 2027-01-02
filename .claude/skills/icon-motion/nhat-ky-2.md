@@ -288,3 +288,7 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Hai hàng cùng bị rút ngắn một lúc trông như icon thiếu nét: cho hàng sau rút muộn, luôn còn một hàng đủ dài.
 - Chữ gõ trong ô nhỏ: vạch đứng cao thấp thành cột biểu đồ; l xen i có chấm thì đọc ra chữ ở 24 px.
 - Nét nằm dưới mảng khác mà lắc riêng: rút đầu nét vào 0,3 để đầu tròn không lòi ra.
+
+## Bài học 02/01/2027: hình biến mất mà lệnh vẫn sạch
+- Bản tự do dùng `ve: goc.ve` nhưng `dangNe` tính ra số dáng khác bản khung thì có dáng trong spec mà không có hình: nét mất 50 đến 90 ms. Chạy `scripts/motion-vat/thieu.mjs <tên>` cho mọi icon có dãy dáng; bản tự do khác số dáng thì tự dựng `ve`.
+- `samplePlan` bỏ mốc cách nhau từ 0,5 ms trở xuống: bậc nhảy để 0,6 ms.

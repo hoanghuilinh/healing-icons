@@ -753,3 +753,4 @@ Cách làm việc của một phiên: `phien.md`. Trước mỗi đợt, ngườ
 10. sphere, sphere-2, stage, transform-3d, user-panorama-view
 11. virtual-space, vr-controller, vr-headset, vr-headset-2, vr-headset-3
 12. vr-headset-4, vr-headset-signal, progress-segments-1-of-4, progress-segments-2-of-4, progress-segments-3-of-4
+13. minus, pen

@@ -22,21 +22,21 @@ const dau = ([p]) => {
   toi("l", [11.0573, 3.0427]); toi("q", [12, 2.15], [12.9427, 3.0427]);
   return d + "Z";
 };
-/** bep: mốc bẹp; ty, r: cả con dấu nhấc và ngả quanh mũi dưới; nay: dấu tích nẩy riêng (cộng với phần lún theo thân); tich: các kênh khác của dấu tích. */
-export const dapDau = (dur, { bep, ty, r, nay, tich }) => {
+/** som: phần lún của dấu tích đi sớm hơn bấy nhiêu ms, để khớp lúc thân đổi dáng; bep: mốc bẹp; ty, r: cả con dấu nhấc và ngả quanh mũi dưới; nay: dấu tích nẩy riêng (cộng với phần lún theo thân); tich: các kênh khác của dấu tích. */
+export const dapDau = (dur, { bep, ty, r, nay, tich, som = 8 }) => {
   const B = doc("tx", bep, dur), N = doc("ty", nay, dur), P = dangNe(dur, "h", giuNac(dur, (t) => [B(t)], [0.1]), [0.01], { up: "dau", tranh: [ty, r] });
   const V = (c) => lopDang(P, dau, "net", c), T = (c) => net("tich", TICH, c);
   return {
-    spec: spec(dur, { ...P.bp, dau: { o: `12 ${DAY}`, ty, r }, tich: { o: "12 12", up: "dau", ty: ghi((t) => 1.9 * B(t) + N(t), dur), ...tich } }, { tron: true }),
+    spec: spec(dur, { ...P.bp, dau: { o: `12 ${DAY}`, ty, r }, tich: { o: "12 12", up: "dau", ty: ghi((t) => (t < 1 ? 0 : 1.9 * B(Math.min(dur, t + som)) + N(t)), dur), ...tich } }, { tron: true }),
     ve: { outline: V(1) + T(2), "outline-duo": mo(0.3, lopDang(P, dau, "mang", 2)) + V(1) + T(1), fill: khoet(netDen("tich", TICH), lopDang(P, dau, "dac")), "fill-duo": mo(0.4, lopDang(P, dau, "dac", 2)) + T(1) },
   };
 };
 export default {
-  y: "Đóng dấu: huy hiệu nhấc lên ngả ra rồi dập thẳng xuống, mũi răng dưới bẹp dí, thân lùn và bè ra như cao su, dấu tích bên trong bị ép dẹt rồi nẩy to lên trước, huy hiệu bật cao theo sau rồi đứng yên",
+  y: "Đóng dấu: huy hiệu nhấc lên ngả ra rồi dập thẳng xuống, mũi răng dưới bẹp dí, thân lùn và bè ra như cao su, dấu tích bên trong bị ép dẹt rồi bung lại, huy hiệu bật cao theo rồi đứng yên",
   ...dapDau(880, {
     ty: "130S -1.25, 165L -1.25, 270F 1.5, 400L 1.5, 540S -.3, 700S 0", r: "130S -7, 165L -7, 262G 0",
     bep: "165L 0, 215S -.15, 268L -.1, 335O 1, 385L 1, 530S -.35, 660S .14, 790S 0",
-    nay: "268L 0, 340O .5, 385L .5, 555S -1.1, 690S .2, 810S 0",
-    tich: { sy: "268L 1, 335O .82, 385L .82, 545S 1.15, 690S .97, 810S 1", sx: "268L 1, 335O 1.1, 385L 1.1, 545S 1.12, 690S .98, 810S 1" },
+    nay: "268L 0, 340O .5, 385L .5, 555S -.4, 690S .1, 810S 0",
+    tich: { sy: "258L 1, 325O .82, 385L .82, 545S 1.05, 690S .97, 810S 1", sx: "258L 1, 325O 1.1, 385L 1.1, 545S 1.04, 690S .98, 810S 1" },
   }),
 };

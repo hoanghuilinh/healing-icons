@@ -240,3 +240,6 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Mũi chạy qua góc bo nhỏ: mở góc rộng ra lúc mũi qua rồi thắt lại (kênh cua của omCua), ngạnh bớt lệch thân mà vẫn quay dưới 21 độ mỗi khung.
 - Khe hẹp thoáng qua thì được, nhưng khe 0,4 đến 0,5 giữ hơn 100 ms là lỗi: đo cả thời gian giữ, không chỉ số nhỏ nhất.
 - Lấy đà bằng cả vật tự trôi thì mất nghĩa nặng: thùng đứng yên, chỉ mũi lùi, thùng chỉ nhúc nhích khi bị húc.
+- Lớp sau bị lớp trước cắt: vẽ lớp sau đủ rồi khoét bằng chính lớp trước đang động, khe đúng ở mọi tần số mà chỉ 4 KB.
+- Hai lớp cùng nhảy phải lệch nhau từ 1,3 trở lên, không thì nhìn như cả chồng lắc.
+- Nhịp đầu dùng O làm khựng khung đầu (giat.cjs trên 0,27): đổi sang S.

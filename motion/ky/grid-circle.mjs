@@ -9,7 +9,7 @@ import { nhan } from "./grid-empty-obj-bottom-left.mjs";
 const R = 3.3333, CO = { a: [-1, -1], b: [1, -1], c: [-1, 1], d: [1, 1] }, TAM = 5.3333, KHE = 1.05, s = (n) => +n.toFixed(2), K = 0.5523;
 /** Bóng dẹt p đơn vị ở hai phía quay vào giữa (h, v: bóng nằm bên nào), phía ngoài phồng bù. */
 const bong = ([h, v]) => ([p]) => {
-  const a = R - p, u = 1.2 * p, g = R - 1.35 * p, r = R + 0.3 * p, c = 0.25 * p, M = ([x, y]) => `${s(12 + h * (TAM - x))} ${s(12 + v * (TAM - y))}`;
+  const a = R - p, u = 1.2 * p, g = R - p, r = R + 0.3 * p, c = 0.25 * p, M = ([x, y]) => `${s(12 + h * (TAM - x))} ${s(12 + v * (TAM - y))}`;
   const cong = (P, Q, dung) => (dung ? `C${M([P[0], P[1] + K * (Q[1] - P[1])])} ${M([Q[0] - K * (Q[0] - P[0]), Q[1]])} ${M(Q)}` : `C${M([P[0] + K * (Q[0] - P[0]), P[1]])} ${M([Q[0], Q[1] - K * (Q[1] - P[1])])} ${M(Q)}`);
   const A = [a, -u], B = [a, a - g], C = [a - g, a], D = [-u, a], E = [-r, -c], F = [-c, -r];
   return nenDuong(`M${M(A)}${p ? "L" + M(B) : ""}${cong(B, C, true)}${p ? "L" + M(D) : ""}${cong(D, E, false)}${cong(E, F, true)}${cong(F, A, false)}Z`);

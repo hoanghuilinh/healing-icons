@@ -29,9 +29,9 @@ export const matVot = (dur, { toe, u, w, root }) => {
   };
 };
 export default {
-  y: "Mặt vợt: bốn dây thóp nhẹ vào, bóng vô hình nện trúng ô giữa làm bốn dây cong toả hết cỡ ra bốn phía, ghì một nhịp, rồi dây bật thóp ngược lại, cả vợt xoay lắc trong lúc dây rung nhỏ dần rồi căng thẳng",
+  y: "Mặt vợt: bốn dây thóp nhẹ vào, bóng vô hình nện trúng ô giữa làm bốn dây cong toả ra bốn phía, ghì một nhịp, rồi dây bật thóp ngược lại, cả vợt xoay lắc trong lúc dây rung nhỏ dần rồi căng thẳng",
   ...matVot(900, {
-    toe: "6S -.8, 8L -.8, 11O 2.1, 15L 2.1, 19S -1.2, 21L -1.2, 25S 1.2, 29S -.9, 33S .6, 38S -.3, 44S 0",
-    root: { o: "12 12", r: "8L 0, 11O -3, 15L -3, 20S 8, 27S -5, 34S 2, 42S 0" },
+    toe: "6S -.8, 8L -.8, 11O 1.6, 13L 1.6, 18S -1.2, 20L -1.2, 25S 1.2, 29S -.9, 33S .6, 38S -.3, 44S 0",
+    root: { o: "12 12", r: "8L 0, 11O -3, 13L -3, 19S 9, 27S -5, 34S 2, 42S 0" },
   }),
 };

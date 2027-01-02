@@ -1,5 +1,5 @@
 import { spec, mang, mo } from "./_dung.mjs";
-import { doc, ghi } from "../ky-td/_td.mjs";
+import { doc } from "../ky-td/_td.mjs";
 import { lopDang } from "./import.mjs";
 import { dangNe } from "./merge.mjs";
 // ===== Dùng chung cho position-bottom, -bottom-left, -bottom-right: ô đặc và hàng chấm quanh khung =====
@@ -11,20 +11,22 @@ const tron = ([x, y]) => `M${s(x - 1, 4)} ${s(y, 4)}a1 1 0 1 1 2 0a1 1 0 1 1-2 0
 /** Ô theo đường giữa nét: l, t, r, b là mỗi cạnh lùi vào trong; k: bụng trên và dưới cùng cong xuống (âm là cong lên). */
 const oVe = ([x1, y1, x2, y2]) => ([l, t, r, b, k]) => {
   const n = l || t || r || b || k ? 1 : 4, X = x1 + l, Y = y1 + t, w = +(x2 - r - X).toFixed(n), h = +(y2 - b - Y).toFixed(n), o = Math.min(BO, w / 2, h / 2), p = (...a) => a.map((v, i) => (i && !/^-/.test(s(v, n)) ? " " : "") + s(v, n)).join(""), e = w - 2 * o, m = (k * 4) / 3;
-  const canh = (d) => (k ? `c${p(d * e * 0.3, m, d * e * 0.7, m, d * e, 0)}` : `h${p(d * e)}`), goc = (i, j) => `a${p(o, o)} 0 0 1 ${p(i * o, j * o)}`;
-  return `M${p(X + o, Y)}${canh(1)}${goc(1, 1)}v${p(h - 2 * o)}${goc(-1, 1)}${canh(-1)}${goc(-1, -1)}v${p(2 * o - h)}${goc(1, -1)}Z`;
+  const canh = (d) => (k ? `c${p(d * e * 0.36, m, d * e * 0.64, m, d * e, 0)}` : `h${p(d * e)}`), L = Math.hypot(e * 0.36, m), g = 0.5523 * o, gx = (g * e * 0.36) / L, gy = (g * m) / L;
+  // Góc bo: tấm thẳng thì là cung tròn; tấm cong thì đầu góc nằm trên hướng của cạnh cong (ngang: góc đi ra từ cạnh ngang) nên không gãy khúc.
+  const goc = (i, j, ngang) => (k ? `c${ngang ? p(i * gx, -gy, i * o, j * (o - g), i * o, j * o) : p(0, j * g, i * (o - gx), j * o - gy, i * o, j * o)}` : `a${p(o, o)} 0 0 1 ${p(i * o, j * o)}`);
+  return `M${p(X + o, Y)}${canh(1)}${goc(1, 1, true)}v${p(h - 2 * o)}${goc(-1, 1)}${canh(-1)}${goc(-1, -1, true)}v${p(2 * o - h)}${goc(1, -1)}Z`;
 };
 /** Rơi nhanh dần đều từ a (lúc t1) xuống b (lúc t2): dãy mốc thẳng, bước cuối chỉ gấp đôi trung bình (đường F dồn hết vào một khung). */
 export const roi = (t1, a, t2, b) => Array.from({ length: 7 }, (_, i) => `${(t1 + ((t2 - t1) * (i + 1)) / 7).toFixed(1)}L ${+(a + (b - a) * ((i + 1) / 7) ** 1.9).toFixed(3)}`).join(", ");
-/** Ghi một hàm thành dãy mốc, bỏ mốc nào nối thẳng cũng ra (lệch dưới 0,03). */
-const gon = (f, dur) => {
-  const m = ghi(f, dur).split(", ").map((x) => x.split("L ").map(Number)), giu = new Set([0, m.length - 1]);
-  const chia = (a, b) => { let tot = 0.03, c = -1; for (let i = a + 1; i < b; i++) { const e = Math.abs(m[i][1] - m[a][1] - ((m[b][1] - m[a][1]) * (m[i][0] - m[a][0])) / (m[b][0] - m[a][0])); if (e > tot) { tot = e; c = i; } } if (c > 0) { giu.add(c); chia(a, c); chia(c, b); } };
+/** Ghi một hàm thành dãy mốc, bỏ mốc nào nối thẳng cũng ra (lệch dưới sai). Lấy mẫu 5,5 ms để chấm không khởi hành sớm hơn lúc bị chạm. */
+const gon = (f, dur, sai) => {
+  const N = Math.round(dur / 5.5), m = Array.from({ length: N + 1 }, (_, i) => [(dur * i) / N, f((dur * i) / N)]), giu = new Set([0, m.length - 1]);
+  const chia = (a, b) => { let tot = sai, c = -1; for (let i = a + 1; i < b; i++) { const e = Math.abs(m[i][1] - m[a][1] - ((m[b][1] - m[a][1]) * (m[i][0] - m[a][0])) / (m[b][0] - m[a][0])); if (e > tot) { tot = e; c = i; } } if (c > 0) { giu.add(c); chia(a, c); chia(c, b); } };
   chia(0, m.length - 1);
   return [...giu].sort((a, b) => a - b).map((i) => `${m[i][0].toFixed(1)}L ${m[i][1]}`).join(", ");
 };
-/** Chạy thử các chấm: mỗi ms, chấm bị lò xo kéo về, rồi bị ô và chấm kế bên đẩy ra cho đủ khe. loXo: { w: nhịp, z: hãm, thang: chấm chỉ chạy dọc }. */
-const chayCham = (dur, hop, ten, G, mep, { w = 0.021, z = 0.42, het = 0.9, thang = false }) => {
+/** Chạy thử các chấm: mỗi ms, chấm bị lò xo kéo về, rồi bị ô và chấm kế bên đẩy ra cho đủ khe. loXo: { w: nhịp, z: hãm, thang: chấm chỉ chạy dọc, sai: dung sai khi gọn mốc }. */
+const chayCham = (dur, hop, ten, G, mep, { w = 0.021, z = 0.42, het = 0.9, thang = false, sai = 0.03 }) => {
   const D = Object.fromEntries(ten.map((n) => [n, { o: CHO[n], p: [0, 0], v: [0, 0], ghi: [[0, 0]], dong: false }])), N = Math.ceil(dur), [gx, gy] = G.goc;
   for (let t = 1; t <= N; t++) {
     const q = (G.r(t) * Math.PI) / 180, C = Math.cos(q), S = Math.sin(q), [l, tr, r, b] = mep(t), x1 = hop[0] + l, y1 = hop[1] + tr, x2 = hop[2] - r, y2 = hop[3] - b, cx = (x1 + x2) / 2, cy = (y1 + y2) / 2;
@@ -42,7 +44,7 @@ const chayCham = (dur, hop, ten, G, mep, { w = 0.021, z = 0.42, het = 0.9, thang
     for (const d of Object.values(D)) d.ghi.push([...d.p]);
   }
   const hm = (t) => Math.min(1, Math.max(0, (dur - t) / (dur * (1 - het)))); // những ms cuối tắt hẳn về chỗ nghỉ
-  const g = (d, i) => gon((t) => { const a = Math.min(N, Math.floor(t)), v = d.ghi[a][i] + (d.ghi[Math.min(N, a + 1)][i] - d.ghi[a][i]) * (t - a); return +(v * hm(t)).toFixed(2); }, dur);
+  const g = (d, i) => gon((t) => { const a = Math.min(N, Math.floor(t)), v = d.ghi[a][i] + (d.ghi[Math.min(N, a + 1)][i] - d.ghi[a][i]) * (t - a); return +(v * hm(t)).toFixed(2); }, dur, sai);
   return Object.fromEntries(Object.entries(D).filter(([, d]) => d.dong).map(([n, d]) => [n, { o: d.o.join(" "), ...(thang ? {} : { tx: g(d, 0) }), ty: g(d, 1) }]));
 };
 /** H: { hop: [x1, y1, x2, y2] đường giữa nét của ô, cham: tên các chấm }. o: mốc cả ô (o, tx, ty, r); dang: mốc l, t, r, b, k; loXo: độ nẩy của chấm. */

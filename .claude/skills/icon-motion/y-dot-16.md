@@ -58,4 +58,4 @@ Vật ra hẳn khỏi khung khi ý cần: hộp nhảy, tấm đổ, mũi lao ra
 | 7 | xong hai bản, đã soát độc lập và sửa. Hàm: `choNgoi`, `cuaSap` (move-to-bottom), `tinhDien` (move-to-left), `doNguoi` (move-to-right), `baPitTong` (move-to-top), `vanOc` (nut) | move-to-left 27,5 / 26,3 KB; trong khung quãng ô sang trái và xuống dưới ngắn (1,0) vì sát mép, hướng đọc nhờ ô bẹp và khung đứt chạy theo |
 | 8 | xong hai bản, đã soát độc lập và sửa. Hàm: `conQuay` (nut-2), `keoGoc` (object-selection), `gapGiay`, `VIEN`, `TAM` (octagon-check), `lacVong` (octagon-info), `mocCau` (octagon-question) | octagon-info, octagon-question trong khung nhẹ ở 16 px; octagon-check thành ô vuông giữa lượt, giống square-check vài khung; nut-2 khuất lỗ một khung mỗi lần thấy cạnh |
 | 9 | viết xong hai bản, CHỜ SOÁT ĐỘC LẬP. Hàm: `chenBanh` (octagon-warning), `xoayTruc` (pivot-table), `datO`, `roi`, `H` (position-bottom: ô và chấm lò xo) | |
-| 10 | đang viết, bản nháp có thể chưa kiểm | |
+| 10 | viết xong hai bản, CHỜ SOÁT ĐỘC LẬP. Hàm: `tamPhong`, `veCham`, `choCham`, `bonKieu`, `caNoc` (position-center), `hutBui` (position-right); left, top, top-left dùng `datO` của position-bottom | |

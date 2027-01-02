@@ -144,4 +144,4 @@ Cùng một vật, cùng câu chuyện với bản trong khung, nhưng vật đ�
 ## Tiến độ
 | Nhóm | Trạng thái | Còn yếu |
 |---|---|---|
-| 1 | đang viết, bản nháp có thể chưa kiểm | |
+| 1 | viết xong bản tự do, CHỜ SOÁT. Bản trong khung: giữ cả năm | |

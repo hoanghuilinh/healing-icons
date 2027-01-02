@@ -235,3 +235,4 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Đo cả khe XA: mũi về phải sớm hơn hoặc cùng lúc hộp phồng lại, không thì rời nhau 5 đến 6 đơn vị.
 - Nét mới tách đôi: chỉ vẽ khe khi đủ hở (trên 0,35), không thì hai đầu tròn chồng nhau thành gai trong một khung hình.
 - Ba icon cá trong một nhóm là quá nhiều: trùng cả nhịp quẫy. Cùng hình mũi cong thì mỗi icon một con vật hoặc việc khác hẳn (sâu đo co vươn, ngựa, cá).
+- Nấc dư thường nằm ở đoạn lắng: nới yen của gomNac (0,08 lên 0,12) bớt được 4 đến 5 KB, nới sai thì không bớt gì.

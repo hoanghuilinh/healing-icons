@@ -34,6 +34,6 @@ export const sayRuou = (dur, { o, lo: { w = 0.022, z = 0.4 } = {}, khe = 0.55 })
   };
 };
 export default {
-  y: "Say rượu trong hành lang: ô loạng choạng ngả người sang trái, vai đè vách trái ngả ra, vách bật trả hất ô nhào sang phải đè vách phải, rồi bị đẩy dựng dậy, lắc lư một cái và đứng thẳng đúng giữa hai vách",
+  y: "Say rượu trong hành lang: ô loạng choạng ngả người sang trái, vai đè vách trái ngả ra, ô bật khỏi vách nhào sang phải đè vách phải, rồi bị đẩy dựng dậy, lắc lư một cái và đứng thẳng đúng giữa hai vách",
   ...sayRuou(900, { o: { tx: "110S .5, 270S -1.5, 300L -1.5, 470S 1.5, 500L 1.5, 650S -.3, 790S 0", r: "110S 3, 270S -11, 300L -11, 470S 10.5, 500L 10.5, 650S -2.5, 790S 0" } }),
 };

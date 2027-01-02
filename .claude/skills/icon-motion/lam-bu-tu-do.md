@@ -146,5 +146,5 @@ Cùng một vật, cùng câu chuyện với bản trong khung, nhưng vật đ�
 |---|---|---|
 | 1 | xong, đã soát và sửa. Bản trong khung: giữ cả năm | download trong khung Outline: chóp dính đáy khay 20 ms, cánh dính miệng khay 80 ms (icon chuẩn, CHỜ LINH QUYẾT, đã hỏi 02/01; sửa tối thiểu: `arrow` sy 180O 0.78, ty 330F 1.4, 430O 2.4); folder tự do Fill Duo góc mặt trước nhọn |
 | 2 | xong, đã soát và sửa. Bản trong khung: `magnifier` sửa hình nghỉ Fill (lệch hình gốc 29 điểm ảnh), bốn icon kia giữ | envelope nắp gần mất nét 1 đến 2 khung lúc dẹt; calendar chấm ngày mờ ở 16 px |
-| 3 | đang viết, bản nháp có thể chưa kiểm | |
+| 3 | viết xong bản tự do, CHỜ SOÁT. Bản trong khung: giữ cả năm | |
 | 4 | đang viết, bản nháp có thể chưa kiểm | |

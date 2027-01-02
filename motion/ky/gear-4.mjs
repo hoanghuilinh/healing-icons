@@ -7,12 +7,13 @@ const so = (n) => +n.toFixed(3);
 const huong = Array.from({ length: 8 }, (_, i) => [so(Math.sin((i * Math.PI) / 4)), so(-Math.cos((i * Math.PI) / 4))]);
 // Cổ răng: đoạn nối dài thân răng khi răng bắn ra xa vành.
 const co = (i) => { const [u, v] = huong[i], p = (x, y) => `${so(12 - v * x + u * y)} ${so(12 + u * x + v * y)}`; return `M${p(-1.35, 8)}L${p(1.35, 8)}L${p(1.35, 10)}L${p(-1.35, 10)}Z`; };
-const rang = RANG.map((d, i) => net(`c${i}`, co(i), 1, AN) + net(`r${i}`, d, 1, AN)).join("") + net("vanh", VONG, 1, AN), goc = RANG.map((d) => net("nghi", d)).join("") + net("nghi", VONG);
+const rangVe = (coRang) => RANG.map((d, i) => (coRang ? net(`c${i}`, co(i), 1, AN) : "") + net(`r${i}`, d, 1, AN)).join("") + net("vanh", VONG, 1, AN), goc = RANG.map((d) => net("nghi", d)).join("") + net("nghi", VONG);
 /** nghi: hình gốc lúc đứng yên; vo: nền; vanh: vành lúc động; r0..r7: tám răng, xuôi kim đồng hồ từ đỉnh; c0..c7: cổ răng, chỉ hiện lúc răng bắn xa. */
-export const vePhim = {
+const veBo = (rang) => ({
   outline: goc + rang, "outline-duo": mang("vo", VONG, 2, 'opacity=".3"') + goc + rang,
   fill: mang("nghi", KHOI) + rang, "fill-duo": mang("vo", DIA, 2, 'opacity=".4"') + mang("nghi", KHOID) + rang,
-};
+});
+export const vePhim = veBo(rangVe(false)), vePhimCo = veBo(rangVe(true));
 const nhan = (moc, k) => moc.replace(/(-?[\d.]+)(?=\s*(,|$))/g, (v) => so(v * k));
 /** nhanRang(i): mốc ms răng i bị ấn; bat: lúc cả tám răng bật ra; ra: mốc quãng bắn ra (đơn vị, từ tâm) sau khi bật; co: mốc hiện cổ răng (bản tự do). */
 export const phimRang = (dur, { luc, bat, ra, vo, co: hien }, hinh = `0L 0, 1L 0, 2L 1, ${dur - 6}L 1, ${dur - 5}L 0`) => spec(dur, {
@@ -27,8 +28,8 @@ export const phimRang = (dur, { luc, bat, ra, vo, co: hien }, hinh = `0L 0, 1L 0
 export default {
   y: "Phím răng: một ngón tay vô hình chạy vòng quanh bánh, ấn tám răng thụt vào vành lần lượt như lướt phím đàn, vành lún theo phía bị ấn, đủ vòng thì cả tám răng cùng bật phắt ra quá cỡ rồi về",
   spec: phimRang(950, {
-    luc: (i) => 33.333 + i * 41.667, bat: 466.667, ra: "466.667L 0, 533.333S .85, 633.333S -.25, 733.333S .1, 816.667S 0",
-    vo: { tx: "133.333S -.8, 200S -.55, 300S .6, 383.333S .6, 450S 0", ty: "66.667S .7, 216.667S -.75, 333.333S .2, 400S .55, 450S 0", s: "383.333L 1, 450S .92, 466.667L .92, 533.333S 1.02, 633.333S .985, 733.333S 1" },
+    luc: (i) => 33.333 + i * 37.5, bat: 416.667, ra: "416.667L 0, 483.333S .85, 583.333S 0, 683.333S .15, 766.667S 0",
+    vo: { tx: "133.333S -.8, 183.333S -.55, 266.667S .6, 341.667S .6, 400S 0", ty: "66.667S .7, 200S -.75, 300S .2, 350S .55, 400S 0", s: "341.667L 1, 400S .92, 416.667L .92, 483.333S 1.02, 583.333S .97, 683.333S 1" },
   }),
   ve: vePhim,
 };

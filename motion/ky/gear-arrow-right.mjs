@@ -25,7 +25,7 @@ const quay = ([x, y], g) => { const c = Math.cos(g * RA), s = Math.sin(g * RA); 
 export const vanhRang = (g0, soRang, chieu) => {
   let d = "", q = 0; const diem = [];
   // Cung viết thành tám đoạn thẳng ngắn (lệch cung 0,006): Chromium đo hụt nét có d trên cung dài, đầu nét sai tới 0,8 đơn vị.
-  let cu = [0, 0]; const toi = (p) => { const x = so(p[0], 2), y = so(p[1], 2), g = (v) => `${so(v, 2)}`.replace("0.", "."), o = `l${g(x - cu[0])} ${g(y - cu[1])}`; cu = [x, y]; return o.replace(" -", "-"); };
+  let cu = [0, 0]; const toi = (p) => { const x = so(p[0], 2), y = so(p[1], 2), g = (v) => `${so(v, 2)}`.replace(/^(-?)0\./, "$1."), o = `l${g(x - cu[0])} ${g(y - cu[1])}`; cu = [x, y]; return o.replace(" -", "-"); };
   const them = (a, b) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.ceil(l / 0.08); for (let i = 1; i <= n; i++) diem.push([a[0] + ((b[0] - a[0]) * i) / n, a[1] + ((b[1] - a[1]) * i) / n, q + (l * i) / n]); q += l; };
   for (let k = 0; k < soRang; k++) {
     const g = g0 + chieu * (22.5 + 45 * k), P = (chieu > 0 ? [...MOT].reverse() : MOT).map((p) => quay(p, g));
@@ -85,8 +85,8 @@ export default {
   y: "Thanh răng: mũi tên lùi vào cài dưới đáy bánh, giật sang phải một nhát lôi bánh quay ngược kim đúng một răng, lùi vào cài lại, giật nhát nữa thêm một răng, mỗi nhát cả bánh bị kéo nhích theo rồi khựng",
   spec: thanhRang(950, {
     r: "150S .12, 183.333L .12, 333.333S -1.07, 416.667S -1, 483.333S -.9, 516.667L -.9, 666.667S -2.08, 766.667S -1.96, 866.667S -2",
-    banh: { tx: "150S -.9, 183.333L -.9, 316.667S .9, 483.333S -.7, 516.667L -.7, 650S .9, 766.667S -.3, 866.667S 0" },
-    mui: { tx: "150S -2.9, 183.333L -2.9, 316.667G .6, 350L .6, 483.333S -2.7, 516.667L -2.7, 650G .6, 700L .6, 816.667S -.3, 900S 0" },
+    banh: { tx: "150S -1.2, 183.333L -1.2, 316.667S 1.2, 483.333S -1.1, 516.667L -1.1, 650S 1.2, 766.667S -.3, 866.667S 0" },
+    mui: { tx: "150S -3.2, 183.333L -3.2, 316.667G .6, 350L .6, 483.333S -3.1, 516.667L -3.1, 650G .6, 700L .6, 816.667S -.3, 900S 0" },
   }),
   ve: veThanh,
 };

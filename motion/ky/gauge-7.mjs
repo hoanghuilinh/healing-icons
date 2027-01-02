@@ -9,7 +9,7 @@ export const veBi = {
   outline: net("vo", VANH) + vien(2),
   "outline-duo": net("vo", VANH) + mang("truc", TRUC, 2, 'opacity=".3"') + vien(1),
   fill: mang("vo", VANHT) + mang("truc", KHOA, 2) + net("kim", KIM, 2, AN),
-  "fill-duo": mang("vo", DIA, 2, 'opacity=".4"') + mang("truc", TRUCT) + mang("truc", KIMT) + net("kim", KIM, 1, AN),
+  "fill-duo": mang("vo", DIA, 2, 'opacity=".4"') + mang("truc", TRUCT) + mang("truc", KIMT) + net("kim", "M10.8 10.8 6.5105 6.5105", 1, AN),
 };
 /** keo: quãng trượt của cần trên MỖI trục x, y (dương là kéo lùi xuống góc phải); tho: kim thò thêm; vo: kênh của cả vành. */
 export const canBi = (dur, { keo, tho, vo, hien }) => spec(dur, {

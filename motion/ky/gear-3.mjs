@@ -21,7 +21,7 @@ export const lucLan = (dur, { r, tx, ty, truot = 0, tua = () => 1, truc }) => {
 };
 export default {
   y: "Bánh lục lăn: bánh ngả lùi lấy đà, gắng kiễng lên đứng trên một cánh, chững lại rồi ngã phịch sang cánh kế, lần hai nhanh hơn, mỗi cú phịch trục ở giữa xóc xuống trễ một nhịp",
-  spec: lucLan(1000, {
+  spec: lucLan(1083.333, {
     r: "133.333S -.13, 350S .47, 383.333L .5, 466.667F 1, 500L 1, 650S 1.47, 683.333L 1.52, 766.667F 2.02, 850S 1.97, 933.333S 2",
     tx: "133.333S -1, 366.667S .9, 466.667F 1.1, 566.667S 0, 683.333S .9, 766.667F 1.1, 900S 0",
     ty: "450L 0, 483.333O .5, 550S 0, 750L 0, 783.333O .5, 866.667S 0",

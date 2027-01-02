@@ -18,8 +18,8 @@ export default {
   y: "Ly hợp: ba nan hoa quay trước, vành răng ì lại chỉ nhích theo, rồi bắt dính thì vành bị lôi giật hai răng còn nan khựng vì nặng, cả bánh rùng mình một cái và hai bên khớp cạch",
   spec: lyHop(950, {
     nan: "133.333S -.14, 333.333S .74, 416.667L .8, 583.333S 1.06, 700S .98, 800S 1",
-    vanh: "133.333S -.15, 333.333S .2, 383.333L .25, 550S 2.25, 666.667S 1.9, 783.333S 2",
-    than: { tx: tatDan(383.333, 1, 50, 5, 0.75), s: "133.333S .96, 350L .96, 450O 1.03, 600S 1" },
+    vanh: "133.333S -.15, 333.333S .05, 383.333L .1, 583.333S 2.25, 683.333S 1.88, 783.333S 2",
+    than: { tx: tatDan(383.333, 1.3, 58.333, 5, 0.72), s: "150S .92, 366.667L .92, 450O 1.01, 600S 1" },
   }),
   ve: veLy,
 };

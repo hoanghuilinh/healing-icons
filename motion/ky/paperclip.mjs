@@ -9,10 +9,10 @@ const khoi = (c) => mang("tren", TRENT, c) + mang("trong", TRONGT, c) + mang("ng
 export default {
   y: "Kẹp ngả ra co lại lấy đà rồi xỏ mạnh xuống giấy, vòng trên dồn theo, lưỡi trong tới trễ hơn, dây nẩy lại như lò xo rồi yên",
   spec: spec(900, {
-    root: { o: "12 12", r: "160G -7, 330F 10, 420L 10, 600G -2, 780G 0", tx: "160G .8, 330F -1.4667, 420L -1.4667, 600G .2667, 780G 0" },
-    ngoai: { o: "12 12", ty: "160G -1.0667, 330F 1.2, 420L 1.2, 600G -.4667, 780G 0" },
+    root: { o: "12 12", r: "130S -2.5, 205S -3.4, 330F 10, 420L 10, 600G -2, 780G 0", tx: "130S .3, 205S .4, 330F -1.4667, 420L -1.4667, 600G .2667, 780G 0" },
+    ngoai: { o: "12 12", ty: "130S -.4, 205S -.55, 330F 1.2, 420L 1.2, 600G -.4667, 780G 0" },
     tren: { o: "12 12", ty: "160G 0, 345F 2.2667, 430L 2.2667, 600G -.1333, 760G 0" },
-    trong: { o: "12 12", ty: "160G -.8, 340F 1.4, 425O 1.7333, 600G -1.0667, 800G 0" },
+    trong: { o: "12 12", ty: "130S -.3, 205S -.4, 340F 1.4, 425O 1.7333, 600G -1.0667, 800G 0" },
   }, { tron: true }),
   ve: { outline: day, "outline-duo": day, fill: khoi(1), "fill-duo": mo(0.4, khoi(2)) },
 };

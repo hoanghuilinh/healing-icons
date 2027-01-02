@@ -9,7 +9,7 @@ const HO = `<path data-part="cong" fill="none" stroke="#000" stroke-width="6" st
 export default {
   y: "Dấu cộng vặn ngược lấy đà, xoay bật một phần tư vòng hích phong bì ngả ra, nắp thư hé lên, rồi dấu đáp và phong bì khép lại",
   spec: spec(860, {
-    cong: { o: "18.3333 18.3333", deu: 90, r: "140O -32, 440G 97, 600G 90", s: "140O .86, 330O 1.12, 500F 1" },
+    cong: { o: "18.3333 18.3333", deu: 90, r: "140S -18, 440G 97, 600G 90", s: "140O .86, 330O 1.12, 500F 1" },
     than: { o: "4.6667 20.6667", r: "190G 0, 370O -4, 430G -3.8, 560F .8, 760G 0" },
     // Nắp ở bản nét trượt theo hai cạnh bên để nét không mỏng; ở bản đặc thì gập quanh nếp gấp.
     nap: { o: "12 7.6667", up: "than", ty: "190G 0, 370O -1.7333, 430G -1.6667, 560F .2, 740G 0", sx: "190G 1, 370O .98, 430G .98, 560F 1" },

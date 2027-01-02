@@ -11,7 +11,7 @@ const lung = (c) => khoet(den("khay", "M-26.6667 13.3333h77.3333v40h-77.3333z"),
 export default {
   y: "Khay rướn lên đón, vật rơi vào làm miệng khay võng sâu, cả khay lún xuống, lưng thụt theo rồi bật lên và nằm yên",
   spec: spec(860, {
-    khay: { o: "12 21.3333", ty: "190G -1.2, 330F 2.1333, 400L 2.1333, 570G -.6, 760G 0", sx: "190G .98, 330F 1.05, 400L 1.05, 570G .99, 760G 1" },
+    khay: { o: "12 21.3333", ty: "130S -.5, 205S -.7, 330F 2.1333, 400L 2.1333, 570G -.6, 760G 0", sx: "190G .98, 330F 1.05, 400L 1.05, 570G .99, 760G 1" },
     mieng: { o: "12 14.6667", up: "khay", ty: "200L 0, 345F 1.2667, 410L 1.2667, 540G 0" },
     lung: { o: "12 13", up: "khay", ty: "190G -.2, 230L -.2, 380F 1.7333, 430L 1.7333, 610G -.4, 790G 0" },
   }, { tron: true }),

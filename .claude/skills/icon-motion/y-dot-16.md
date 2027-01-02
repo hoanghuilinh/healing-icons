@@ -67,5 +67,5 @@ Vật ra hẳn khỏi khung khi ý cần: hộp nhảy, tấm đổ, mũi lao ra
 | 16 | xong hai bản, đã soát độc lập và sửa. Hàm: `coc` (settings-wrench), `keLe` (sidebar-edit), `canhCua` (sidebar-left), `doRap`, `doNhanh` (sidebar-left-2), `H` (sidebar-left-2-hide, toạ độ cho `mocTuong`) | sidebar-left tự do tràn chỉ 1,2; sidebar-left-2-hide hai phát đầu nhẹ ở 16 px |
 | 17 | xong hai bản, đã soát độc lập và sửa. Hàm: `giatVach`, `HIEN` (sidebar-left-2-show), `haiToa` (sidebar-left-3), `cuaDoi` (-3-hide), `keDo` (-4), `uiTam` (-4-hide) | sidebar-left-4 trong khung nhẹ ở 16 px; -4-hide tự do Fill khe tấm với viền 0,38 thoáng qua; -3-hide trong khung khe mẩu vách 0,36 |
 | 18 | xong hai bản, đã soát độc lập và sửa. Hàm: `muiV`, `vachV` (vách x = 8,3333), `dayVach` (sidebar-left-hide), `hucLung` (-show), `xoVan` (-5-hide), `sofaGiuong` (-4-show), `cuaCuon` (sidebar-right) | sidebar-left-5-hide thoáng chữ K khoảng 20 ms lúc chạm |
-| 19 | đang viết, bản nháp có thể chưa kiểm | |
+| 19 | viết xong hai bản, CHỜ SOÁT ĐỘC LẬP. Hàm: `lonThe` (sidebar-right-2), `baoDiem` (-3), `cuaKet` (-3-hide), `cuonDanhSach` (-4), `daTam` (-4-hide) | |
 | 20 | đang viết, bản nháp có thể chưa kiểm | |

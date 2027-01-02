@@ -14,9 +14,9 @@ export const nutBam = (dur, { nhan, no, mat, nac = 0.2 }) => {
   };
 };
 export default {
-  y: "Nút bấm lò xo: nhân bị ấn lún xuống nhỏ lại, vành siết nhẹ theo, nhả tay thì nhân bật phồng to gần đầy lòng nút, thúc vành nở căng trễ một nhịp, rồi cả hai xẹp về",
+  y: "Nút bấm lò xo: nhân bị ấn lún xuống nhỏ lại, vành siết nhẹ theo, nhả tay thì nhân bật phồng to, thúc vành nở căng trễ một nhịp, rồi cả hai xẹp về",
   ...nutBam(900, {
-    nhan: { s: "150S .83, 215L .83, 360S 1.5, 430L 1.5, 590S .93, 740S 1", ty: "150S .8, 215L .8, 360S -.4, 430L -.4, 590S .2, 740S 0" },
-    no: "60L 0, 190S -.5, 245L -.5, 385S 1.05, 455L 1.05, 620S -.2, 760S 0", mat: "60L 0, 190S .7, 245L .7, 390S 0",
+    nhan: { s: "150S .83, 215L .83, 360S 1.42, 430L 1.42, 590S .93, 740S 1", ty: "150S .8, 215L .8, 360S -.4, 430L -.4, 590S .2, 740S 0" },
+    no: "60L 0, 190S -.35, 245L -.35, 385S 1.05, 455L 1.05, 620S -.2, 760S 0", mat: "60L 0, 190S .7, 245L .7, 390S 0",
   }),
 };

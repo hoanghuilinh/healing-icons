@@ -16,16 +16,16 @@ const canOan = (x, y) => {
 /** dau: mốc đầu (tx, ty); oan: mốc ván tự nẩy, lúc đầu đè lên thì ván luôn nhường đủ chỗ. */
 export const cuiChao = (dur, { dau, oan, nac = 0.25 }) => {
   let cu = 0; // ván bật lại mỗi khung tối đa 1,1 đơn vị (dangNe gọi lần lượt từng khung)
-  const f = doc("tx", oan, dur), x = doc("tx", dau.tx, dur), y = doc("ty", dau.ty, dur), P = dangNe(dur, "v", (t) => [(cu = Math.max(f(t), cu - 1.1, ...[0, 6, 12, 18].map((u) => canOan(12 + x(t + u), 10 + y(t + u)))))], [nac], { o: "5 21" });
+  const f = doc("tx", oan, dur), x = doc("tx", dau.tx, dur), y = doc("ty", dau.ty, dur), P = dangNe(dur, "v", (t) => [(cu = Math.max(f(t), cu - 1.1, ...[-10, -5, 0, 6, 12, 18].map((u) => canOan(12 + x(t + u), 10 + y(t + u)))))], [nac], { o: "5 21" });
   return {
     spec: spec(dur, { ...P.bp, dau: { o: "12 10", ...dau } }, { tron: true }),
     ve: { outline: lopDang(P, van, "net", 2) + net("dau", tron(7)), "outline-duo": lopDang(P, van, "net") + mang("dau", tron(7), 2, 'opacity=".3"') + net("dau", tron(7)), fill: lopDang(P, van, "net", 2) + mang("dau", tron(8)), "fill-duo": lopDang(P, van, "net") + mo(0.4, mang("dau", tron(8), 2)) },
   };
 };
 export default {
-  y: "Cúi chào trên bục: cái đầu tròn ngẩng lên một chút lấy đà, rồi cúi gập xuống bên phải tì vào đầu bục làm bục oằn theo, giữ một nhịp chào, bục bật thẳng đỡ cho đầu ngẩng phắt dậy quá đà rồi về ngay ngắn",
+  y: "Cúi chào trên bục: cái đầu tròn ngẩng lên một chút lấy đà, rồi cúi gập xuống bên phải tì vào đầu bục làm bục oằn theo, giữ yên một nhịp chào, rồi từ tốn ngẩng lên, bục thẳng lại theo và đầu về ngay ngắn",
   ...cuiChao(920, {
-    dau: { tx: "125S -1, 155L -1, 340S 3.5, 450L 3.5, 595S -.7, 635L -.7, 770S .2, 870S 0", ty: "125S -.7, 155L -.7, 200S -.7, 360S 2.1, 432L 2.1, 590S -1.6, 635L -1.6, 770S .3, 870S 0" },
-    oan: "440L 0, 540S -1.3, 640S .5, 750S 0",
+    dau: { tx: "125S -1, 155L -1, 340S 3.5, 455L 3.5, 660S -.5, 690L -.5, 800S .1, 880S 0", ty: "125S -.7, 155L -.7, 200S -.7, 350S 2.1, 452L 2.1, 660S -.8, 690L -.8, 800S .15, 880S 0" },
+    oan: "460L 0, 590S -.7, 700S .25, 790S 0",
   }),
 };

@@ -21,8 +21,8 @@ export const numKet = (dur, { quay, mat, chot, nac = 0.4 }) => {
 export default {
   y: "Vặn số két: tám nan vặn ngược lấy đà rồi quay phải đúng hai nấc, nan vừa lên đỉnh thọc dài vào giữa như chốt khoá làm mặt số giật xuống, rút ra, rồi cả cụm quay trả một nấc và nan kế bên thọc vào đỉnh lần nữa",
   ...numKet(1000, {
-    quay: "120S -12, 150L -12, 350S 94, 410S 90, 575L 90, 725S 42, 780S 45",
-    mat: { tx: "120S -.3, 150L -.3, 260S .9, 350S 0, 575L 0, 645S -.9, 735S 0", ty: "365L 0, 425S 1.1, 445L 1.1, 560S 0, 740L 0, 800S .9, 815L .9, 920S 0" },
-    chot: { 6: "340L 0, 415S 4, 510L 4, 590S 0", 7: "715L 0, 790S 4, 860L 4, 945S 0" },
+    quay: "120S -12, 150L -12, 350S 94, 410S 90, 605L 90, 755S 42, 810S 45",
+    mat: { tx: "120S -.3, 150L -.3, 260S .9, 350S 0, 605L 0, 675S -.9, 765S 0", ty: "365L 0, 425S 1.1, 445L 1.1, 560S 0, 770L 0, 830S .9, 845L .9, 940S 0" },
+    chot: { 6: "340L 0, 415S 4, 545L 4, 620S 0", 7: "745L 0, 820S 4, 885L 4, 965S 0" },
   }),
 };

@@ -241,3 +241,7 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Mũi chạy qua góc bo nhỏ: mở góc rộng ra lúc mũi qua rồi thắt lại (kênh cua của omCua), ngạnh bớt lệch thân mà vẫn quay dưới 21 độ mỗi khung.
 - Khe hẹp thoáng qua thì được, nhưng khe 0,4 đến 0,5 giữ hơn 100 ms là lỗi: đo cả thời gian giữ, không chỉ số nhỏ nhất.
 - Lấy đà bằng cả vật tự trôi thì mất nghĩa nặng: thùng đứng yên, chỉ mũi lùi, thùng chỉ nhúc nhích khi bị húc.
+
+## Bài học 02/01/2027: hình biến mất mà lệnh vẫn sạch
+- Bản tự do dùng `ve: goc.ve` nhưng `dangNe` tính ra số dáng khác bản khung thì có dáng trong spec mà không có hình: nét mất 50 đến 90 ms. Chạy `scripts/motion-vat/thieu.mjs <tên>` cho mọi icon có dãy dáng; bản tự do khác số dáng thì tự dựng `ve`.
+- `samplePlan` bỏ mốc cách nhau từ 0,5 ms trở xuống: bậc nhảy để 0,6 ms.

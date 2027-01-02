@@ -255,3 +255,6 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - catVanh cắt ở điểm chạm đầu tiên nên đầu nét nhảy cả một răng khi sườn răng vào vùng che, nền khoét bằng mặt nạ thì không nhảy theo: gears phải cho nền và nét cùng một cách cắt.
 - Kim hay vật kéo dài qua khe: mỗi style có đoạn gốc khác nhau (Fill Duo ngắn hơn), đừng dùng chung một đoạn, kẻo đầu kim nhảy lúc hiện.
 - Nét có cung bo nhỏ trong d động bị Chromium vẽ hụt khoảng 0,8: chia cung thành đoạn thẳng ngắn.
+- Rãnh chữ V bằng hai nét xoay ngược nhau: toác rộng thì sót mẩu nhọn ở giữa miệng, thêm một nét xoá đứng yên ở giữa.
+- Rãnh xẻ trên đĩa phải dạt theo đĩa, không theo vật chui qua, kẻo rãnh cụt ở mép.
+- Việc gõ hai lần: cú đầu phải giữ ít nhất 3 khung hình và thấy được ở cả bản tô, không thì người xem chỉ nhận ra cú sau.

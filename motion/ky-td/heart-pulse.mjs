@@ -7,14 +7,14 @@ const an = (p) => (/^dai/.test(p) ? AN : ""), mach = (c) => KHUC.map(([p, d]) =>
 const MASK = KHUC.map(([p, d]) => `<path data-part="${p}" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="${d}" ${an(p)}/>`).join("");
 const lay = (k, re) => [...goc.ve[k].matchAll(/<path[^>]*>/g)].map((m) => m[0]).filter((s) => re.test(s)).join("");
 const KHOI = /data-part="tim" fill="#000" d="([^"]+)"/.exec(goc.ve.fill)[1];
-const DUR = 940, R1 = "135S 5, 165L 5, 330O -10, 420S -8, 585S 7, 740S -2, 870S 0", R2 = "135S -5, 165L -5, 350O 10, 440S 8, 595S -7, 750S 2, 880S 0";
+const DUR = 940, R1 = "135S 5, 165L 5, 330O -10, 420S -8, 585S 3, 740S -1, 870S 0", R2 = "135S -5, 165L -5, 350O 10, 440S 8, 595S -3, 750S 1, 880S 0";
 // Khúc nối dài: cùng góc với dây, trượt dọc theo dây một quãng dai (trái âm, phải dương).
 const dai = (r, moc) => { const g = doc("r", r, DUR), e = doc("tx", moc, DUR), q = (t) => (g(t) * Math.PI) / 180; return { r, tx: ghi((t) => e(t) * Math.cos(q(t)), DUR), ty: ghi((t) => e(t) * Math.sin(q(t)), DUR), op: "0L 0, 110L 0, 111L 1, 780L 1, 781L 0" }; };
 export default {
   y: "Tim trĩu xuống trên đường nhịp, nhịp đập vọt qua từ trái sang phải kéo dài đường kẻ ra ngoài cả hai mép khung, đỉnh sóng dựng cao hất quả tim bắn vọt lên phồng to, rồi tim rơi xuống hụp quá đà, đường kẻ võng theo và thu về",
   spec: spec(DUR, {
-    song: { o: "12 12", ty: "135S 1.3, 165L 1.3, 345S -4.5, 425S -4.2, 570F 1.9, 720S -.6, 860S 0", r: "165L 0, 350O -7, 430S -5, 570S 0" },
-    tim: { o: "12 12", up: "song", sx: "135S 1.05, 165L 1.05, 290O 1.1, 420S 1.02, 560S .98, 615O 1.08, 740S .99, 860S 1", sy: "135S .92, 165L .92, 290O 1.12, 420S 1.02, 560S 1.02, 615O .88, 740S 1.03, 860S 1" },
+    song: { o: "12 12", ty: "135S 1, 165L 1, 345S -4.5, 425S -4.2, 570F 1.9, 720S -.6, 860S 0", r: "165L 0, 350O -7, 430S -5, 570S 0" },
+    tim: { o: "12 12", up: "song", sx: "135S 1.05, 165L 1.05, 290O 1.1, 420S 1.02, 560S .98, 615O 1.08, 740S .99, 860S 1", sy: "135S .94, 165L .94, 290O 1.12, 420S 1.02, 560S 1.02, 615O .88, 740S 1.03, 860S 1" },
     dinh: { o: "12 12", up: "song", sy: "135S .85, 165L .85, 280O 1.4, 430S 1.1, 570S 1, 650S .88, 800S 1" },
     day1: { o: "7.6667 12.3333", up: "song", r: R1 },
     dai1: { o: "7.6667 12.3333", up: "song", ...dai(R1, "110L 0, 270O -3.2, 540S -2.8, 740S 0") },

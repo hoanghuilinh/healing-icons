@@ -7,13 +7,13 @@ const LON = "m20.2107,17.9867l-1.684-.5613-.5613-1.684c-.1827-.544-1.0827-.544-1
 const HO = `<path data-part="lon" fill="#000" stroke="#000" stroke-width="3.6" stroke-linejoin="round" d="${LON}"/>`;
 const dom = (c) => mang("lon", LON, c) + mang("cham", CHAM, c) + mang("nho", NHO, c);
 // Mỗi đốm: thu lại xoay ngược, rồi loé to xoay một phần tư vòng. Ba đốm loé nối nhau ngược chiều kim đồng hồ, cùng chiều sao ngả.
-const loe = (t, to) => ({ deu: 90, s: `${t}L 1, ${t + 150}O .5, ${t + 300}O ${to}, ${t + 430}G .93, ${t + 540}G 1`, r: `${t}L 0, ${t + 150}O -20, ${t + 380}S 95, ${t + 500}G 90` });
+const loe = (t, to, nho = .72) => ({ deu: 90, s: `${t}L 1, ${t + 150}O ${nho}, ${t + 300}O ${to}, ${t + 430}G .93, ${t + 540}G 1`, r: `${t}L 0, ${t + 150}O -20, ${t + 380}S 95, ${t + 500}G 90` });
 export default {
   y: "Sao vặn lấy đà, đốm lớn loé bùng hất sao ngả sang bên, ánh lấp lánh chạy tiếp sang đốm nhỏ và chấm quanh sao rồi tất cả lắng về",
   spec: spec(880, {
     sao: { o: "12 12.5333", r: "160O 6, 200L 6, 400O -12, 560G 2.5, 740G 0", tx: "200L 0, 400O -.4667, 560G 0", ty: "200L 0, 400O -.4667, 560G 0" },
     lon: { o: "17.3333 18.6187", ...loe(10, 1.25), tx: "160L 0, 310O .9333, 440G .1333, 560G 0", ty: "160L 0, 310O .6, 440G .0667, 560G 0" },
-    cham: { o: "19 4.3333", ...loe(110, 1.3), tx: "260L 0, 400O .7333, 560G .0667, 660G 0", ty: "260L 0, 400O -1.1333, 560G -.1333, 660G 0" },
+    cham: { o: "19 4.3333", ...loe(110, 1.3, .8), tx: "260L 0, 400O .7333, 560G .0667, 660G 0", ty: "260L 0, 400O -1.1333, 560G -.1333, 660G 0" },
     nho: { o: "4.1667 3.7973", ...loe(200, 1.3), tx: "350L 0, 490O -.4, 640G 0", ty: "350L 0, 490O -.4, 640G 0" },
   }, { tron: true }),
   ve: {

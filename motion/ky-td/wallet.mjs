@@ -1,11 +1,11 @@
 import { spec } from "./_td.mjs";
 import goc from "../ky/wallet.mjs";
-const truoc = { r: "140S -.5, 320O 17, 430S 19.5, 560F 0" }, sau = { r: "140S .4, 320O -20.5, 430S -24, 560F 0" };
-const khuy = { up: "truoc", s: "140S .75, 300O 1.25, 430S 1.1, 560F 1, 620O .7, 800P 1" };
+const truoc = { r: "140S -.5, 290O 15, 375S 19.5, 490F 0" }, sau = { r: "140S .4, 290O -18, 375S -24, 490F 0" };
+const khuy = { up: "truoc", s: "140S .75, 280O 1.25, 375S 1.1, 490F 1, 550O .7, 730P 1" };
 export default {
   y: "Ví nén lại, khuy bật, hai tấm há toang như cái mỏ quanh nếp gấp bên trái, thân trước ngả và tấm sau hất ra ngoài khung, rồi đớp phập một cái, khuy bấm vào, cả ví giật lùi sang trái và trôi về",
-  spec: spec(960, {
-    root: { o: "12 21.3333", tx: "140S 0, 320O .8, 430S 1, 555F .6, 655O -2.3, 900S 0", sy: "140S .94, 300O 1, 556L 1, 625O .9, 780S 1.01, 900S 1", sx: "140S 1.02, 300O 1, 556L 1, 625O 1.03, 780S 1, 900S 1" },
+  spec: spec(890, {
+    root: { o: "12 21.3333", tx: "140S 0, 290O .8, 375S 1, 485F .6, 585O -2.3, 830S 0", sy: "140S .94, 300O 1, 486L 1, 555O .9, 710S 1.01, 830S 1", sx: "140S 1.02, 300O 1, 486L 1, 555O 1.03, 710S 1, 830S 1" },
     truoc: { o: "3 6.3333", ...truoc },
     sau: { o: "3 6.3333", ...sau },
     truocd: { o: "3.0107 6.996", ...truoc },

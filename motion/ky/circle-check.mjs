@@ -7,8 +7,8 @@ const RANH = `<path data-part="tich" fill="none" stroke="#000" stroke-width="1.9
 export default {
   y: "Nét tích co ngọn, ngả ra sau lấy đà rồi quất ra hết nét, vòng tròn thu lại và bật nở đúng lúc nét tới đích",
   spec: spec(800, {
-    vong: { o: "12 12", s: "150S .955, 285S .945, 410O 1.1, 610G .985, 750G 1" },
-    tich: { o: "10.6667 15.6667", d: "130S .09, 190S .11, 320S 0", r: "130S -9, 190S -11, 320S 3, 550G 0", s: "150S .9, 320S 1, 415O 1.17, 610G .98, 750G 1", tx: "165L 0, 320S -.2, 400O -.4667, 610G 0", ty: "165L 0, 320S .1333, 400O .3333, 610G 0" },
+    vong: { o: "12 12", s: "150S .955, 285S .945, 410O 1.1, 610G .965, 770G 1" },
+    tich: { o: "10.6667 15.6667", d: "130S .09, 190S .11, 320S 0", r: "130S -9, 190S -11, 320S 3, 550G 0", s: "150S .9, 320S 1, 415O 1.17, 610G .95, 770G 1", tx: "165L 0, 320S -.2, 400O -.4667, 610G 0", ty: "165L 0, 320S .1333, 400O .3333, 610G 0" },
   }, { tron: true }),
   ve: {
     outline: net("vong", VONG) + net("tich", TICH, 2),

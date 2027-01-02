@@ -206,3 +206,37 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Ý "tự vẽ": thân vươn trước, cánh mọc sau. Thân và cánh co giãn cùng lúc đọc thành phóng to thu nhỏ (`arrows-expand-diagonal-6`).
 - Hai nhóm làm song song trong cùng họ: sau khi cả hai xong phải đặt bản tự do cạnh nhau ở 24 px, dễ trùng cốt truyện (`arrows-expand-diagonal` và `-5`).
 - Vòng xoay quanh trục đứng: bề rộng nhỏ nhất khoảng 0,3 và còn thấy lỗ, dẹt hẳn thì thành que; nền mờ và mọi nấc hình lấy bề rộng từ cùng một hàm, nấc chỉ đổi dấu lúc đang ẩn (`lasso-sparkle`).
+- Vẽ lại một vòng: giữ cung trên khoảng 110 độ lúc ngắn nhất, ngắn hơn thì bút cộng cung thành chữ "e" (`pen-arrow-clockwise`).
+- Vật bị hất phải còn gần vật hất (khe không quá 4): văng xa thì thành hai vật không liên quan (`orientation-portrait`).
+- Nút phát gần như tam giác đều: nghiêng quá khoảng 10 độ là đọc thành chỉ hướng khác ở 16 px; muốn thấy bị cuốn thì cho trôi vòng nhỏ thay vì nghiêng (`play-rotate-clockwise`).
+- Nền mờ Outline Duo trong vòng: nhỏ hơn vòng là hở vành trắng như quả bóng rời, to hơn thì ló ở khe; cho nở sớm theo lúc hai cung giãn (`refresh-2`).
+- Hình ghép cạnh và cung góc: đầu nét phẳng (butt), mối nối để ở cung góc xa; đầu tròn chồng nhau làm viền gợn như bánh quy ở 24 px (`pict-in-pict-*`).
+- Bộ phận này hất bộ phận kia thì hai cái phải khởi động cùng mốc: lệch một khung hình là dính thành cục đúng khung đó, đo khe mỗi 8 ms mới thấy (`percentage-arrow-up`).
+- Bảng đổi cỡ thì vẽ một nét kín theo nấc (`bangNac`), không ghép cạnh với góc: hết chỗ nối, hết gợn.
+- Kim đồng hồ đo: trục kim phải gần đứng yên và bảng chỉ giật nhẹ, không thì đọc ra hộp nẩy (`rect-arrow-up-left`).
+- Hai icon cùng quay trọn vòng một chiều thì phải khác đường tăng tốc (một cái nhanh dần, một cái vọt ngay rồi chậm dần), không thì nửa sau trùng nhau dù nửa đầu khác (`refresh-3`, `refresh-anticlockwise`).
+- Đổi nhịp quay là đổi góc ở từng thời điểm: kênh phóng to đi kèm có thể đẩy mũi ra ngoài khung, phải chạy lại `khung.cjs`.
+- Hai mũi quay lưng vào nhau: cánh chỉ được khép khi mũi đã tách ra, không thì đè nhau thành hình thoi kín một khung (`resize-x`).
+- Gom nấc theo tốc độ: lúc gần đứng yên phải cho lệch ít hơn lúc nhanh, không thì cuối lượt giật về chỗ (`gomNac`, tham số `yen`).
+- Vật chạy liên tục cạnh khung đổi dáng theo nấc 60 Hz: đo khe ở 60, 75, 90, 120, 144 Hz, tính cả dáng trước và dáng sau mốc đổi; khe thoáng qua từ 0,25 (bài học phiên A).
+- Cánh mũi khép thêm lúc chạy qua chỗ chật phải khép dần (nửa quãng khoảng 20 đơn vị đường đi): khép gấp thì cộng với góc cua thành quay quá 21 độ mỗi khung, motion:ky báo nhảy hình.
+- Thu nhỏ cả hình để vừa khung thì thu không đều (.81 ngang, .9 dọc): nét ngang giữ được độ dày, ở 24 px bớt mảnh hẳn so với thu đều .81.
+- Style Fill: mũi lấy đà hay dừng ngay trên mép thân thì bị cắt hai màu, 24 px thấy vụn: rút ngắn cú lấy đà cho ngạnh nằm trọn một bên, chỉ vượt mép lúc đi nhanh.
+- Cạnh có khe hở mà vừa mở khe vừa lõm môi quá đoạn thẳng của cạnh thì đầu môi gập thành mấu: giảm độ mở trong lúc lõm, hoặc để môi về 0 khi khe đang mở hết.
+- Khe lúc GIỮ lâu (trên 100 ms) nên từ 0,9 đơn vị: 0,7 thì ở 16 px chỉ còn nửa điểm ảnh, hai vật nhoè thành một khối xám.
+- Vật nhỏ lăn trong một khung có hình khác (mặt trời với núi): đo khe cả trên đường đi, không chỉ ở điểm dừng; chỗ chạm hay nằm giữa đường.
+- Mũi co rúm: giữ cánh từ 0,8 cỡ gốc và không khép góc, 0,62 kèm khép 8 độ thì 16 px thành cục.
+- Hàng ngang dịch dọc lúc dừng thì cho dịch tròn điểm ảnh ở 24 px (1 đơn vị, không .7): nét giữ sắc, không hoá xám.
+- Vật lật mặt như đồng xu: vòng nét 2 đường kính nhỏ chỉ bóp tới khi còn thấy lỗ, và lật hai lần là đủ đọc.
+- Cán mũi đổi theo nấc mà đầu mũi chạy liên tục: cán vẽ ngắn 0,9 để giấu đầu trong mũi, nếu không ở 120, 144 Hz đầu cán lòi thành cục ở chóp.
+- Hai vạch tách ra rồi chụm lại một đầu thì đọc thành chữ cái (V, Λ): đã tách là phải rời nhau tới hết lượt.
+- Mũi trong hộp hở góc mà ngửa đúng 45 độ thì hai cánh khép với cạnh hộp thành ô vuông kín: dừng ở khoảng 14 độ.
+- Thân mũi đổi theo nấc thì ngạnh phải vẽ liền trong nấc thân; ngạnh chạy liên tục thì ở 75 đến 144 Hz cuối thân lòi khỏi chóp tới 2 đơn vị, dam.ts không bắt được vì hai bộ phận vốn chạm nhau.
+- Đo cả khe XA: mũi về phải sớm hơn hoặc cùng lúc hộp phồng lại, không thì rời nhau 5 đến 6 đơn vị.
+- Nét mới tách đôi: chỉ vẽ khe khi đủ hở (trên 0,35), không thì hai đầu tròn chồng nhau thành gai trong một khung hình.
+- Ba icon cá trong một nhóm là quá nhiều: trùng cả nhịp quẫy. Cùng hình mũi cong thì mỗi icon một con vật hoặc việc khác hẳn (sâu đo co vươn, ngựa, cá).
+- Nấc dư thường nằm ở đoạn lắng: nới yen của gomNac (0,08 lên 0,12) bớt được 4 đến 5 KB, nới sai thì không bớt gì.
+- Chồng dòng bị nện: cho dòng trên và dòng giữa nhường sớm một nhịp, khe trên 0,9 mới không dính khối ở 16 px.
+- Mũi chạy qua góc bo nhỏ: mở góc rộng ra lúc mũi qua rồi thắt lại (kênh cua của omCua), ngạnh bớt lệch thân mà vẫn quay dưới 21 độ mỗi khung.
+- Khe hẹp thoáng qua thì được, nhưng khe 0,4 đến 0,5 giữ hơn 100 ms là lỗi: đo cả thời gian giữ, không chỉ số nhỏ nhất.
+- Lấy đà bằng cả vật tự trôi thì mất nghĩa nặng: thùng đứng yên, chỉ mũi lùi, thùng chỉ nhúc nhích khi bị húc.

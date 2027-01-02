@@ -19,19 +19,19 @@ const vien = (v) => {
   for (let i = 0; i < 8; i++) { const q = P[(i + 1) % 8], a = (i * 45 - 90) * D, l = Math.hypot(q[0] - P[i][0], q[1] - P[i][1]) / 2, c = 9.6667 + v[i] - ((q[0] + P[i][0]) / 2 - 12) * Math.cos(a) - ((q[1] + P[i][1]) / 2 - 12) * Math.sin(a), r = n1((l * l + c * c) / 2 / c), X = +q[0].toFixed(1), Y = +q[1].toFixed(1); d += `a${r} ${r} 0 0 1 ${n1(X - x)} ${n1(Y - y)}`; x = X; y = Y; }
   return d + "Z";
 };
-/** no: múi nhô ra, mốc thứ hai và ba (lúc bật) viết cho múi trên cùng, múi kế trễ hơn `cach` ms, các mốc khác chung cho cả tám; quay: nắp xoay (độ), kết thúc ở bội của 45; tich: kênh của dấu tích. */
-export const vanNap = (dur, { no, cach, quay, tich, root }, nac = 0.6) => {
-  const M = Array.from({ length: 8 }, (_, i) => doc("tx", no.split(", ").map((m, j) => (j === 1 || j === 2 ? m.replace(/^[\d.]+/, (t) => +t + i * cach) : m)).join(", "), dur));
+/** no: múi nhô ra, mốc thứ hai và ba (lúc bật) viết cho múi trên cùng, bốn múi lẻ trễ hơn bốn múi chẵn `cach` ms nên lúc nào viền cũng tròn và tâm đứng yên; nho: cặp đầu nhô hơn bấy nhiêu lúc mở để thấy vòng xoay; quay: nắp xoay (độ), kết thúc ở bội của 45; tich: kênh của dấu tích. */
+export const vanNap = (dur, { no, nho, cach, quay, tich, root }, nac = 0.25) => {
+  const M = Array.from({ length: 8 }, (_, i) => doc("tx", no.split(", ").map((m, j) => { let [, t, c, a] = /^([\d.]+)(\w) (.+)$/.exec(m); if (j === 1 || j === 2) t = +t + (i % 2) * cach; if ((j === 2 || j === 3) && i % 4 === 0) a = +a + nho; return `${t}${c} ${a}`; }).join(", "), dur));
   const P = dangNe(dur, "n", giuNac(dur, (t) => M.map((f) => f(t)), M.map(() => nac)), M.map(() => 0.01), { up: "nap", tranh: [quay] }), T = (c) => net("tich", TICH, c), V = (k, c) => lopDang(P, vien, k, c);
   return {
-    spec: spec(dur, { ...(root ? { root } : {}), ...P.bp, nap: { o: "12 12", deu: 45, r: quay }, tich: { o: "10.6667 15.6667", ...tich } }, { tron: true }),
+    spec: spec(dur, { ...(root ? { root } : {}), ...P.bp, nap: { o: "12 12", deu: 45, r: quay }, tich: { o: "12 12", ...tich } }, { tron: true }),
     ve: { outline: V("net") + T(2), "outline-duo": mo(0.3, V("mang", 2)) + V("net").replace(NGHI, DUO) + T(1), fill: khoet(netDen("tich", TICH, 1.9867), nghiMang(V("dac"), "n0", DAC)), "fill-duo": mo(0.4, V("dac", 2)) + T(1) },
   };
 };
 export default {
-  y: "Vặn nắp chai: cả viền răng bị bóp siết vào và vặn ngược lấy đà, rồi nắp xoay tới một khấc, tám múi răng bật nở ra lần lượt theo vòng kim đồng hồ tạch tạch, múi cuối khớp thì nắp khoá, dấu tích quất ra hết nét",
+  y: "Vặn nắp chai: cả viền răng bị bóp siết vào và vặn ngược lấy đà, rồi nắp xoay tới một khấc, múi răng bật nở ra hai đợt xen kẽ tạch tạch, đợt sau khớp thì nắp khoá, dấu tích quất ra hết nét",
   ...vanNap(920, {
-    no: "150S -1.2, 185L -1.2, 250O .6, 480L .6, 640G -.15, 760G 0", cach: 28, quay: "150S -16, 180L -16, 440G 49, 560G 44, 680G 45",
-    tich: { d: "150S .25, 330L .25, 480O 0", r: "150S -5, 330L -5, 480O 2, 660G 0", s: "150S .92, 330L .92, 490O 1.06, 680G .98, 800G 1" },
+    no: "150S -1.1, 185L -1.1, 300O .3, 480L .3, 660G -.12, 780G 0", nho: 0.35, cach: 18, quay: "150S -16, 180L -16, 440G 49, 560G 44, 680G 45",
+    tich: { d: "150S .12, 330L .12, 480O 0", r: "150S -5, 330L -5, 480O 2, 660G 0", s: "150S .92, 330L .92, 490O 1.06, 680G .98, 800G 1" },
   }),
 };

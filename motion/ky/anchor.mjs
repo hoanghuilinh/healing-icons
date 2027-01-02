@@ -26,7 +26,7 @@ export const thaNeo = (dur, { day, dau, lac, goc, khep, ngang }, nac = 0.03) => 
 export default {
   y: "Thả neo: đáy móc được kéo co lên sát thanh ngang, rồi buông cho lao xuống, hai ngạnh bị nước ép khép lại, đáy cắm phập xuống bùn thì hai ngạnh oằn bật ra, vòng và thanh ngang dúi xuống theo đà, cả cán lắc nghiêng quanh chỗ cắm rồi dựng thẳng lại",
   ...thaNeo(960, {
-    day: "160S -2.8, 190L -2.8, 295F 1.1, 470L 1.1, 650G -.1, 800G 0", dau: "160S 1.8, 190L 1.8, 295F 0, 375O 1.9, 550G -.2, 720G 0", khep: "160S .05, 190L .05, 295F .2, 395O -.03, 550G .05, 720G 0",
+    day: "160S -2, 190L -2, 295F 1.1, 470L 1.1, 650G -.1, 800G 0", dau: "160S 1.2, 190L 1.2, 295F 0, 375O 1.9, 550G -.2, 720G 0", khep: "160S .05, 190L .05, 295F .2, 395O -.03, 550G .05, 720G 0",
     lac: "295L 0, 430O 13, 610S -6, 770S 2, 900S 0", goc: "295L 0, 430O 1, 610S -1, 770S 0",
   }),
 };

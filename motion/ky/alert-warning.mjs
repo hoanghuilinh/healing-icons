@@ -19,6 +19,6 @@ export default {
   y: "Búa và đinh: thân dấu than nhấc lên ngả ra như vung búa, dộng thẳng một phát xuống tới sát chấm, chấm bẹp dí xuống đất, rồi chấm bung tròn hất búa bật ngược lên, chấm nẩy theo một cái rồi cả hai đứng yên",
   ...dongDinh(820, {
     bua: "170S -1.15, 205L -1.15, 300F 3.2, 302L 9, 385L 9, 530O -1.1, 700G .2, 790S 0", nga: "170S 13, 205L 13, 290F 0, 420L 0, 530S -5, 700S 0",
-    bep: "292L 1, 325O .5, 375L .5, 455O 1.16, 590S .94, 700S 1", nay: "385L 0, 490O -1.7, 600F 0, 660O -.35, 720F 0",
+    bep: "301L 1, 335O .5, 378L .5, 455O 1.16, 590S .94, 700S 1", nay: "385L 0, 490O -1.7, 600F 0, 660O -.35, 720F 0",
   }),
 };

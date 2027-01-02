@@ -8,9 +8,9 @@ const cheo = (o, t, k = {}) => ({ o, tx: t, ty: t, ...k });
 export default {
   y: "Tiếng vang: tờ đặc lùi rồi dập chéo một cú, chữ L gần bị dồn bật theo, chữ L xa nẩy sau cùng, chạm góc thì tiếng dội ngược lại từng lớp hất tờ đặc lùi về, rồi lặng dần",
   spec: spec(900, {
-    truoc: cheo("8 8", "130S -1, 270S 2.5, 400L 2.5, 540S -1, 710G .2, 840G 0"),
-    gan: cheo("12 12", "170L 0, 300S 1.85, 375L 1.85, 525S -1.2, 670G .35, 800G 0"),
-    xa: cheo("16 16", "195L 0, 325S 1, 350L 1, 510S -1.1, 630G .5, 760G 0"),
+    truoc: cheo("8 8", "130S -1, 285S 3, 390L 3, 540S -1, 715G .2, 845G 0"),
+    gan: cheo("12 12", "160L 0, 300S 2.05, 380L 2.05, 535S -1.4, 675G .4, 805G 0"),
+    xa: cheo("16 16", "190L 0, 320S 1, 370L 1, 530S -1.4, 635G .6, 765G 0"),
   }, { tron: true }),
   ve: {
     outline: L(2) + T.net(1),

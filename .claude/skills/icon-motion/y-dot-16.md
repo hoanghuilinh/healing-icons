@@ -64,4 +64,4 @@ Vật ra hẳn khỏi khung khi ý cần: hộp nhảy, tấm đổ, mũi lao ra
 | 13 | xong hai bản, đã soát độc lập và sửa. Hàm: `hopVach`, `lopGon`, `gon`, `khoangDau`, `dungLeu` (rect-layout-grid-3), `keoRem` (-4), `vuonVai` (-5), `namMam` (scale-from-bottom-left), `thoiBong` (scale-from-bottom-left-2) | scale-from-bottom-left 27 / 34 KB, -2 và rect-layout-grid-4 tự do 28 KB; grid-4 Fill Duo 16 px rèm chỉ là ranh hai mảng nhạt |
 | 14 | viết xong hai bản, CHỜ SOÁT ĐỘC LẬP. Hàm: `gocNeo`, `veGocNeo`, `keoGoc`, `DAY` (scale-from-bottom-right), `cuaMeo`, `oVuongGoc`, `kheCanh` (-2), `moGap` (scale-from-top-left), `danhChuong`, `kheDau` (-2) | |
 | 15 | viết xong hai bản, CHỜ SOÁT ĐỘC LẬP. Hàm: `gang`, `damGang`, `nacNhanh` (scale-from-top-right-2), `tiengVong` (-3), `epHoi`, `thua` (section), `giuThangBang` (section-testimonial), `thaDay` (select-dropdown) | |
-| 16 | đang viết, bản nháp có thể chưa kiểm | |
+| 16 | viết xong hai bản, CHỜ SOÁT ĐỘC LẬP. Hàm: `coc` (settings-wrench), `keLe` (sidebar-edit), `canhCua` (sidebar-left), `doRap`, `doNhanh` (sidebar-left-2), `H` (sidebar-left-2-hide, toạ độ cho `mocTuong`) | |

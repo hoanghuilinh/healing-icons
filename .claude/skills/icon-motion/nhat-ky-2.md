@@ -269,3 +269,6 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Vòng nét đứt ở bản tự do: đẩy vạch ra là khe quá 4 ngay, cho cả vòng giật đi thì ra ngoài được 3 mà khe vẫn nhỏ.
 - Dấu cộng chạy qua đĩa ở Fill: miếng khoét quanh cộng phải co lại khi lên cao, không thì nuốt mất dấu tích.
 - Cùng một thanh và hai ô thì lật dọc hay xoay ngang vẫn đọc là một động tác: phải đổi việc (bập bênh, đấm, nâng tạ), không chỉ đổi hướng.
+- Hai dây rung cạnh nhau ở Fill phải võng cùng chiều, dây sau trễ 2 đến 3 khung: ngược chiều thì ô giữa thành quả bóng.
+- Nội dung cuộn qua cửa sổ: vuốt nhanh khoảng 13 khung đường G, đoạn bị cắt dưới 100 ms mới đọc ra cuộn, lâu hơn là giống lỗi vẽ.
+- Mặt nạ vách nới 4 ra ngoài hai đầu: nới 1 thì 16 và 20 px có sợi mờ cả lúc nghỉ.

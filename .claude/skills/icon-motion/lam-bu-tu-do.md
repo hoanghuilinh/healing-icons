@@ -172,6 +172,7 @@ Cùng một vật, cùng câu chuyện với bản trong khung, nhưng vật đ�
 | 4 | xong, đã soát và sửa. Bản trong khung: giữ cả năm | umbrella 28 KB; pencil rút nét nhanh, còn một đoạn ngắn dưới bút lúc nhấc; flag Fill motion:ky báo lệch 24 điểm ảnh là răng cưa |
 | 5 | xong, đã soát và sửa. Bản trong khung: giữ cả năm | scissors nhát hai cách giấy 3,5 đến 4 (khớp nhịp, không chạm), giấy mờ ở 16 px Fill Duo; alarm-clock khó thấy chuông gõ ở 16 px |
 | 6 | xong, đã soát và sửa (link làm lại để hai mắt luôn móc nhau). Bản trong khung: giữ cả ba | link ở 16 px khó thấy nhịp căng rồi chùng |
-| 7 | viết xong bản tự do, CHỜ SOÁT. Bản trong khung: giữ cả năm | |
+| 7 | xong, đã soát và sửa. Hàm viền vai: `ky-td/_vien.mjs`. Bản trong khung: giữ cả năm | users nhẹ ở 16 px; users Fill motion:ky báo lệch 24 điểm ảnh là răng cưa |
 | 8 | đang viết, bản nháp có thể chưa kiểm | |
 | 9 | đang viết, bản nháp có thể chưa kiểm | |
+| 10 | đang viết, bản nháp có thể chưa kiểm | |

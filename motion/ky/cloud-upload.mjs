@@ -6,9 +6,9 @@ export default {
   y: "Mũi tên nhún xuống lấy đà rồi phóng thẳng lên vòm mây, mây bị húc nảy lên rồi cùng lắng xuống",
   spec: spec(900, {
     // Húc vòm mây lúc 390: mũi còn cách nét vòm gần 3 đơn vị để không dính nhau ở 16 px, từ đó mây và mũi tên đi lên cùng nhau.
-    ten: { o: "12 19", ty: "180O 1.6, 220G 1.6, 390F -3.6, 510O -5.5333, 730G .4, 870G 0", sy: "180O .8, 220G .8, 380F 1.05, 480O 1" },
+    ten: { o: "12 19", ty: "175S 1.2, 205L 1.2, 390F -3.6, 510O -5.5333, 730G .4, 870G 0", sy: "175S .92, 205L .92, 380F 1.05, 480O 1" },
     // Bản tô: mũi tên là lỗ khoét nằm cao hơn trong mây, nên có đường đi riêng.
-    tent: { o: "12 16.6667", ty: "180O 1.7333, 220G 1.7333, 390F -2.9333, 510O -4.8667, 730G .4, 870G 0", sy: "180O .8, 220G .8, 380F 1.05, 480O 1" },
+    tent: { o: "12 16.6667", ty: "175S 1.1, 205L 1.1, 390F -2.9333, 510O -4.8667, 730G .4, 870G 0", sy: "175S .93, 205L .93, 380F 1.05, 480O 1" },
     may: { o: "12 20", ty: "390L 0, 510O -1.9333, 730G 0", sy: "390L 1, 510O 1.03, 740G .94, 870G 1", sx: "510L 1, 740G 1.03, 870G 1" },
   }),
   ve: {

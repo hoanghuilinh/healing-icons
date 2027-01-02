@@ -177,5 +177,5 @@ Cùng một vật, cùng câu chuyện với bản trong khung, nhưng vật đ�
 | 9 | xong, đã soát và sửa. Bản trong khung: sửa `calendar-xmark` (gần nửa lượt không còn là dấu chéo), bốn icon kia giữ. Hàm viền lịch: `ky-td/_lich.mjs` | calendar-xmark tự do tràn 3,8; calendar-plus khe 0,6 một khung lúc húc, khoen nhỏ khó thấy ở 16 px |
 | 10 | xong, đã soát và sửa. Bản trong khung: sửa `folder-plus` (khe dấu với nắp 0,4 lên 0,69), `folder-check` (nét tích co thành trái tim), ba icon kia giữ. Hàm bìa: `ky-td/_bia.mjs` | file ở 16 px khó thấy góc gập phất; folder-check nét tích hơi bẹt lúc ngả; folder-download, folder-lock trong khung treo khoảng 180 đến 210 ms (đã duyệt, giữ) |
 | 11 | viết xong bản tự do, CHỜ SOÁT. Bản trong khung: giữ cả năm (chưa chấm kỹ). Hàm viền giấy: `ky-td/_giay.mjs` | |
-| 12 | đang viết, bản nháp có thể chưa kiểm | |
+| 12 | viết xong bản tự do, CHỜ SOÁT. Bản trong khung: sửa `clipboard-check` (tích thành trái tim), `copy`, `archive` (đứng im), `cloud-upload` (lấy đà 58% còn 33%), giữ `clipboard` | |
 | 13 | đang viết, bản nháp có thể chưa kiểm | |

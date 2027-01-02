@@ -1,7 +1,7 @@
 import { spec, net, mang, mo } from "./_dung.mjs";
 // Khung bong bóng chia góc và cạnh: góc chỉ dời, cạnh chỉ dài ngắn dọc theo chính nó, nên nét luôn dày đều. Đuôi không có động tác.
 // Mỗi nhịp nói: [ms, đường cong, mép trên dời, mép phải dời]. Mím lại, há "a" (cao, hẹp), bành "e" (thấp, rộng), há nhỏ, yên.
-const NOI = [[130, "O", 1.3333, 0.4], [280, "O", -2.3333, -1.7333], [440, "G", 2.1333, 1.4667], [600, "G", -0.8, -0.5333], [760, "G", 0, 0]];
+const NOI = [[130, "O", 0.8, 0.25], [280, "O", -2.3333, -1.7333], [440, "G", 2.1333, 1.4667], [600, "G", -0.8, -0.5333], [760, "G", 0, 0]];
 const m = (f) => NOI.map(([t, e, y, x]) => `${t}${e} ${+f(y, x).toFixed(4)}`).join();
 const len = (y) => y, ngang = (y, x) => x;
 const GTT = "M3 6.3333a2.6667 2.6667 0 0 1 2.6667-2.6667", GTP = "M18.3333 3.6667a2.6667 2.6667 0 0 1 2.6667 2.6667", GDP = "M21 15a2.6667 2.6667 0 0 1-2.6667 2.6667", DUOI = "M3 21.6667L8 17.6667", BE = 'style="stroke-linecap:butt"';

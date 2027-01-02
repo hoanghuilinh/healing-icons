@@ -17,6 +17,6 @@ export default {
   y: "Bạt nhún: khối trên nhấc lên rồi rơi phịch xuống, tấm bạt giữa trũng sâu ôm lấy nó và ấn khối dưới lún theo, rồi bạt bật vồng lên tung khối trên bay cao, khối rơi lại nhún nhẹ rồi yên",
   ...batNhun(900, {
     tren: { ty: "8S -1.5, 9L -1.5, 14F 1.1, 20O 3.75, 22L 3.75, 31S -1.85, 37F .4, 42S .7, 49S 0" },
-    l: "13L 0, 20O 2.8, 22L 2.8, 29S -1.4, 32L -1.4, 38S .5, 41S .8, 48S 0", duoi: { ty: "12L 0, 19S 1.85, 23L 1.85, 32S -.5, 41S .25, 49S 0" },
+    l: "13L 0, 20O 2.8, 22L 2.8, 29S -1.4, 32L -1.4, 38S .5, 41S .8, 48S 0", duoi: { ty: "12L 0, 19S 1.85, 23L 1.85, 30S -.6, 41S .25, 49S 0" },
   }),
 };

@@ -1,9 +1,9 @@
 import { spec, mang, mo } from "./_dung.mjs";
 import { k60 } from "./repeat-2.mjs";
-/** Dây bola: q quay cả cặp chấm ngoài quanh chấm giữa, xa: hai chấm ra xa (dương) hay thu gần (âm) tâm; giua: kênh của chấm giữa. Mốc đếm bằng khung 60 Hz. */
-export const bola = (dur, quay, xa, giua) => {
+/** Dây bola: q quay cả cặp chấm ngoài quanh chấm giữa, xa: hai chấm ra xa (dương) hay thu gần (âm) tâm; giua: kênh của chấm giữa; tung: dãy mốc cả dây bay lên xuống. Mốc đếm bằng khung 60 Hz. */
+export const bola = (dur, quay, xa, giua, tung) => {
   const am = xa.replace(/([OGFPSL]) (-?[\d.]+)/g, (_, c, v) => `${c} ${-v + 0}`);
-  return spec(dur, { q: { o: "12 12", r: k60(quay), deu: 180 }, t: { o: "4.3333 12", up: "q", tx: k60(am) }, p: { o: "19.6667 12", up: "q", tx: k60(xa) }, g: { o: "12 12", ...Object.fromEntries(Object.entries(giua).map(([k, m]) => [k, k60(m)])) } }, { tron: true });
+  return spec(dur, { ...(tung ? { root: { o: "12 12", ty: k60(tung) } } : {}), q: { o: "12 12", r: k60(quay), deu: 180 }, t: { o: "4.3333 12", up: "q", tx: k60(am) }, p: { o: "19.6667 12", up: "q", tx: k60(xa) }, g: { o: "12 12", ...Object.fromEntries(Object.entries(giua).map(([k, m]) => [k, k60(m)])) } }, { tron: true });
 };
 const CHAM = [["g", 12], ["t", 4.3333], ["p", 19.6667]], tron = (x, r) => `M${+(x - r).toFixed(4)} 12a${r} ${r} 0 1 1 ${+(2 * r).toFixed(4)} 0a${r} ${r} 0 1 1 ${+(-2 * r).toFixed(4)} 0Z`;
 const ve = (c) => CHAM.map(([p, x], i) => mang(p, tron(x, 1.6667), i ? 1 : c)).join("");

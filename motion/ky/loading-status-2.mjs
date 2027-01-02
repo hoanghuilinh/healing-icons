@@ -16,18 +16,19 @@ const elip = (rx, ry) => { const a = `a${r2(rx)} ${r2(ry)} 0 1 0 `; return `M${s
 export const bomTay = (dur, L, bop, r) => {
   const P = dangNe(dur, "v", nacMin(dur, [doc("tx", bop, dur)], [0.09], [0.05]), [0.05]);
   const vong = ([v]) => { const [rx, ry] = dang(L, v); return elip(rx, ry); }, dia = ([v]) => { const [rx, ry] = dang(L, v); return elip(rx + 1, ry + 1); };
-  const can = ([v]) => { const [rx, , x] = dang(L, v); return `M${so(x)} 12H${so(12 - rx)}M${so(24 - x)} 12H${so(12 + rx)}`; };
+  // lui: ở hình đặc cần dừng ngay trong mép đĩa, kẻo đầu tròn đè lên khuyết của mũi.
+  const can = (lui) => ([v]) => { const [rx, , x] = dang(L, v), g = 12 - rx - lui; return `M${so(x)} 12H${so(g)}M${so(24 - x)} 12H${so(24 - g)}`; };
   const mui = (D, c) => D.map((d) => mang("mui", d, c)).join(""), lo = MUI_TO.map((d) => `<path data-part="mui" fill="#000" d="${d}"/>`).join("");
-  const vien = lopDang(P, (x) => vong(x) + can(x), "net");
+  const vien = lopDang(P, (x) => vong(x) + can(0)(x), "net");
   return {
     spec: spec(dur, { ...P.bp, mui: { o: "12 12", r } }, { tron: true }),
     ve: {
       outline: vien + mui(MUI, 2), "outline-duo": mo(0.3, lopDang(P, vong, "mang", 2)) + vien + mui(MUI, 1),
-      fill: khoet(lo, lopDang(P, dia, "mang")) + lopDang(P, can, "net"), "fill-duo": mo(0.4, lopDang(P, dia, "mang", 2) + lopDang(P, can, "net", 2)) + mui(MUI_TO, 1),
+      fill: khoet(lo, lopDang(P, dia, "mang")) + lopDang(P, can(0.8), "net"), "fill-duo": mo(0.4, lopDang(P, dia, "mang", 2) + lopDang(P, can(0.8), "net", 2)) + mui(MUI_TO, 1),
     },
   };
 };
 export default {
   y: "Bơm tay: hai cần hai bên nhích ra lấy đà rồi cùng ấn mạnh vào, bóp vòng hẹp lại và cao lên, hai mũi bên trong bị đẩy quay nửa vòng, vòng căng trả hất hai cần ra, rồi ấn nhịp thứ hai quay nốt nửa vòng, vòng tròn lại",
-  ...bomTay(960, { vao: 2.5, hep: 1.2, ra: 0.38, be: 0.5 }, "75S -.6, 205S 1, 255L 1, 370S -.7, 385L -.7, 510S 1, 560L 1, 690S -.5, 860S 0", "100L 0, 375S 180, 402L 180, 680S 366, 830S 360"),
+  ...bomTay(960, { vao: 2.5, hep: 1.05, ra: 0.38, be: 0.5 }, "75S -.6, 205S 1, 255L 1, 370S -.7, 385L -.7, 510S .84, 552L .84, 680S -.4, 850S 0", "100L 0, 375S 180, 402L 180, 675S 365, 820S 360"),
 };

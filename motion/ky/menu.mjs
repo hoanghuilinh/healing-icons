@@ -25,12 +25,12 @@ export const dayDan = (dur, day, root, moc = 15.5, nhon = 1) => {
   return { spec: spec(dur, { ...bp, ...(root ? { dan: { o: "12 12", ...root } } : {}) }, { tron: true }), ve: veVach(P.map((p, i) => (c) => lopDang(p, ([a, n]) => vachCong(3, 21, Y[i], a, n * nhon, moc), "net", c)), [1], [1]) };
 };
 /** Một dây: bắt đầu bị móc ở t0, kéo lệch `k`, tuột ra thì rung `bat` nhỏ dần theo `tat`, nửa nhịp `nua` ms. */
-export const gay = (t0, k, bat, { keo = 90, giu = 14, nua = 58, tat = 0.58, lan = 5 } = {}) => {
+export const gay = (t0, k, bat, { keo = 90, giu = 14, nua = 58, tat = 0.5, lan = 3 } = {}) => {
   const tha = t0 + keo + giu, m = [`${t0}L 0`, `${t0 + keo}S ${k}`, `${tha}L ${k}`];
   for (let i = 0; i < lan; i++) m.push(`${tha + nua * (i + 1)}S ${so((i % 2 ? 1 : -1) * bat * tat ** i).replace(/^(-?)\./, "$10.")}`);
   return { a: `${m.join(", ")}, ${tha + nua * (lan + 1)}S 0`, tha };
 };
 export default {
   y: "Ba dây đàn: một ngón tay vuốt từ trên xuống, móc từng dây trĩu nhọn xuống rồi tuột ra, dây trên bật ngược lên rung trước, dây giữa rồi dây dưới nối theo, tiếng rung tắt dần rồi cả ba căng thẳng lại",
-  ...dayDan(840, [gay(16, 2.7, 2.5), gay(112, 2.7, 2.5), gay(208, 2.7, 2.5)]),
+  ...dayDan(760, [gay(16, 2.7, 2.5), gay(112, 2.7, 2.5), gay(208, 2.7, 2.5)]),
 };

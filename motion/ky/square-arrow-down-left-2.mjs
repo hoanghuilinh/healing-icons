@@ -8,13 +8,13 @@ import { netNac } from "./redo-2.mjs";
 // Mọi toạ độ viết cho hướng xuống trái; xoay: số lần quay 90 độ ngược kim đồng hồ (1 là xuống phải, 2 là lên phải, 3 là lên trái).
 /** Mốc (mặc định 0). mui: đỉnh mũi vươn theo hướng chỉ (mỗi trục); dau: đầu sợi tự do rút lui dọc khung (âm là mọc dài thêm); vong: khúc uốn ở góc phồng ra ngoài (mỗi trục); gat: mũi tên gật quanh khúc uốn (độ, dương theo kim đồng hồ); vay: đầu sợi tự do vểnh ra ngoài khung. */
 const TEN = ["mui", "dau", "vong", "gat", "vay"], RAD = Math.PI / 180, K = Math.SQRT1_2, R = 2.6667, A0 = 3.6667, A1 = 20.3333;
-const lun = ([, dau, vong, , vay]) => (vong > 0.02 ? -vong * 0.9 : vay > 0.02 ? -0.35 * vay : Math.max(0, Math.min(2.6, dau * 0.28)));
+const lun = ([, dau, vong, , vay]) => (vong > 0.02 ? -vong * 0.9 : vay > 0.02 ? -0.35 * vay : Math.max(0, Math.min(4.2, dau * 0.36)));
 export const dayLien = (dur, moc, root, sai = 0.42, yen = 0.14) => {
   for (const k in moc) if (!TEN.includes(k)) throw Error(`không có mốc "${k}"`);
   const F = TEN.map((k) => (moc[k] ? doc("tx", moc[k], dur) : () => 0)), C = [1.4, 0.55, 1.1, 0.17, 0.8];
   const Z = gomNac(dur, (t) => F.map((f) => f(t)), TEN.map(() => 0), (p, q) => Math.max(...p.map((x, i) => C[i] * Math.abs(x - q[i]))), "n", sai, yen);
   // Hai mảng nhạt chỉ đổi theo một số (góc lún hay phồng) nên có bộ nấc riêng "k", ít hình hơn hẳn.
-  const Y = gomNac(dur, (t) => [lun(F.map((f) => f(t)))], [0], (p, q) => 1.3 * Math.abs(p[0] - q[0]), "k", 0.3, 0.12);
+  const Y = gomNac(dur, (t) => [lun(F.map((f) => f(t)))], [0], (p, q) => 0.9 * Math.abs(p[0] - q[0]), "k", 0.3, 0.12);
   return { nac: [Z.nac, Y.nac], spec: spec(dur, { ...(root ? { root } : {}), ...Z.parts, ...Y.parts }, { tron: true }) };
 };
 const s2 = (V) => V.map((x) => `${+x.toFixed(2)}`.replace(/^(-?)0\./, "$1.").replace(/^-0$/, "0")).reduce((p, x) => p + (p && x[0] !== "-" ? " " : "") + x, "");
@@ -65,12 +65,12 @@ export const veDay = ([nac, nacK], xoay, TO) => {
   const B = (le) => but(xoay, le);
   const day = (v) => { const b = B(1); soi(b, v); return b.xong(); }, nganh = (v) => { const b = B(); veNganh(b, soi(B(), v)); return b.xong(); };
   const lo = (v) => { const b = B(), [, G, u0, C, D] = thanFill(B(), v), T = than(G, 10.7277, v[0] + 0.7 * v[2], v[3]); b("M", th(G, u0, -4))("l", G)("q", C, D); veNganh(b, T); return b.xong(); };
-  const duo = (v) => { const b = B(), T = than([17.6667 + 0.4 * v[2], 6.3333 - 0.4 * v[2]], 11.7853, v[0] + 0.4 * v[2], v[3]); b("M", [17.6667 + 0.4 * v[2], 6.3333 - 0.4 * v[2]])("q", T.C, T.D); veNganh(b, T); return b.xong(); };
+  const duo = (v) => { const b = B(), e = 0.4 * v[2] - Math.max(0, Math.min(1.7, 0.145 * v[1])), G = [17.6667 + e, 6.3333 - e], T = than(G, 11.7853, v[0] + e, v[3]); b("M", G)("q", T.C, T.D); veNganh(b, T); return b.xong(); };
   const lop = (op, goc, f) => `<g data-lop="" data-color="color-2" style="fill:var(--hi-c2,currentColor)" opacity="${op}"><path data-part="ky" d="${goc}"/>${nacK.map(([v], i) => `<path data-part="k${i}" d="${f(v)}" ${AN}/>`).join("")}</g>`;
   return {
     outline: net("ny", TO.day) + net("ny", TO.nganh, 2) + netNac(nac, "n", day) + netNac(nac, "n", nganh, 2),
-    "outline-duo": lop(".3", TO.nen, (v) => manh(B(1), 4, 20, 2.6122, v)) + net("ny", TO.day) + net("ny", TO.nganh) + netNac(nac, "n", (v) => day(v) + nganh(v)),
-    fill: mang("ny", TO.fill) + khoet(netDen("x", "", 2).replace(/^<path /, '<g data-lop="" ').replace(/ ?data-part="x"/, "").replace(/ d="".*$/, ">") + nac.map((v, i) => `<path data-part="n${i}" d="${lo(v)}" ${AN}/>`).join("") + "</g>", `<g data-lop="" fill="currentColor">${nac.map((v, i) => `<path data-part="n${i}" d="${thanFill(B(1), v)[0]}" ${AN}/>`).join("")}</g>`),
+    "outline-duo": lop(".3", TO.nen, (v) => manh(B(1), 4, 20, 2.6122, Math.min(2.6, v))) + net("ny", TO.day) + net("ny", TO.nganh) + netNac(nac, "n", (v) => day(v) + nganh(v)),
+    fill: mang("ny", TO.fill) + khoet(netDen("x", "", 2).replace(/^<path /, '<g data-lop="" ').replace(/ ?data-part="x"/, "").replace(/ d="".*$/, ">") + nac.map((v, i) => `<path data-part="n${i}" d="${lo(v)}" ${AN}/>`).join("") + "</g>", `<g data-lop="" fill="currentColor">${nac.map((v, i) => `<path data-part="n${i}" d="${thanFill(B(), v)[0]}" ${AN}/>`).join("")}</g>`),
     "fill-duo": lop(".4", TO.khoi, (v) => manh(B(1), 2.6667, 21.3333, 3.6667, v)) + mang("ny", TO.ten) + netNac(nac, "n", duo),
   };
 };

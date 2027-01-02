@@ -59,6 +59,6 @@ Vật ra hẳn khỏi khung khi ý cần: hộp nhảy, tấm đổ, mũi lao ra
 | 8 | xong hai bản, đã soát độc lập và sửa. Hàm: `conQuay` (nut-2), `keoGoc` (object-selection), `gapGiay`, `VIEN`, `TAM` (octagon-check), `lacVong` (octagon-info), `mocCau` (octagon-question) | octagon-info, octagon-question trong khung nhẹ ở 16 px; octagon-check thành ô vuông giữa lượt, giống square-check vài khung; nut-2 khuất lỗ một khung mỗi lần thấy cạnh |
 | 9 | xong hai bản, đã soát độc lập và sửa. Hàm: `chenBanh` (octagon-warning), `xoayTruc` (pivot-table), `datO`, `roi`, `H` (position-bottom: ô và chấm lò xo) | octagon-warning ở 16 px chủ yếu thấy dấu than nhún; position-bottom-right Lottie lệch 10,1% do lệch mốc đổi dáng một khung |
 | 10 | xong hai bản, đã soát độc lập và sửa. Hàm: `tamPhong`, `veCham`, `choCham`, `bonKieu`, `caNoc` (position-center), `hutBui` (position-right); left, top, top-left dùng `datO` của position-bottom | position-left trong khung lúc gục hơi giống chữ i ở 16 px; position-center tự do tràn 1,8 |
-| 11 | đang viết, bản nháp có thể chưa kiểm | |
+| 11 | viết xong hai bản, CHỜ SOÁT ĐỘC LẬP. Hàm: `cuiChao` (profile-basic), `chamMoc` (progress-bar), `numKet`, `dia` (quick-access), `nutBam` (radio-checked); position-top-right dùng `datO` | |
 | 12 | đang viết, bản nháp có thể chưa kiểm | |
 | 13 | đang viết, bản nháp có thể chưa kiểm | |

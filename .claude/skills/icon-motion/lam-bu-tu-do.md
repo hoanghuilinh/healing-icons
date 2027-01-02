@@ -176,5 +176,5 @@ Cùng một vật, cùng câu chuyện với bản trong khung, nhưng vật đ�
 | 8 | xong, đã soát và sửa. Bản trong khung: sửa `calendar-check` (nét tích lúc chạm cụt, giống trái tim), bốn icon kia giữ | user-settings lúc bánh lên bên tai giống user-check, khác ở người né; user-pen vạch mực cuối tắt ngay |
 | 9 | viết xong bản tự do, CHỜ SOÁT. Bản trong khung: giữ cả năm. Hàm viền lịch: `ky-td/_lich.mjs` | |
 | 10 | xong, đã soát và sửa. Bản trong khung: sửa `folder-plus` (khe dấu với nắp 0,4 lên 0,69), `folder-check` (nét tích co thành trái tim), ba icon kia giữ. Hàm bìa: `ky-td/_bia.mjs` | file ở 16 px khó thấy góc gập phất; folder-check nét tích hơi bẹt lúc ngả; folder-download, folder-lock trong khung treo khoảng 180 đến 210 ms (đã duyệt, giữ) |
-| 11 | đang viết, bản nháp có thể chưa kiểm | |
+| 11 | viết xong bản tự do, CHỜ SOÁT. Bản trong khung: giữ cả năm (chưa chấm kỹ). Hàm viền giấy: `ky-td/_giay.mjs` | |
 | 12 | đang viết, bản nháp có thể chưa kiểm | |

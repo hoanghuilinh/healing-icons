@@ -33,7 +33,7 @@ export const tang = (dur, { cong, dai, xa, bay }, nac = [2.5, 0.25]) => {
 export default {
   y: "Tâng bóng: chữ i rụt cổ cho quả bóng lún xuống trán, rồi hất bóng vọt qua đầu ra phía sau, cổ uốn cong ngửa theo đỡ gọn quả bóng, ghì một nhịp, rồi bật thẳng dậy đưa bóng nẩy về đúng chỗ trên đầu",
   ...tang(940, {
-    cong: "150S -8, 190L -8, 250S -3, 425S 40, 480S 45, 510L 45, 690S -6, 830S 0", dai: "150S -1, 190L -1, 260S .2, 425L 0, 480S -.3, 510L -.3, 640S .2, 760S 0",
-    xa: "150S -2, 205L -2, 240S -1.6, 425L -2, 510L -2, 610L -2, 715O .4, 850S 0", bay: { tu: 235, den: 425, cao: 3.6 },
+    cong: "150S -8, 190L -8, 250S -3, 425S 40, 470S 45, 490L 45, 660S -6, 830S 0", dai: "150S -1, 190L -1, 260S .2, 425L 0, 470S -.3, 490L -.3, 620S .2, 760S 0",
+    xa: "150S -2, 205L -2, 240S -1.6, 425L -2, 490L -2, 585L -2, 695O .4, 850S 0", bay: { tu: 235, den: 425, cao: 3.6 },
   }),
 };

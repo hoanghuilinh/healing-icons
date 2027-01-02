@@ -28,7 +28,7 @@ export const domino = (dur, { cau, dau, tren, duoi, mui, cup }, nac = [0.25, 0.2
 export default {
   y: "Phản ứng dây chuyền: quả cầu lăn lùi lấy đà rồi húc vào đầu dây, khúc trên bị dồn tới, cột giữa đổ nghiêng như quân cờ rồi chân cột trượt theo, đẩy mũi tên vọt ra, rồi sức bật dội ngược về từng khúc, quả cầu lăn về chỗ",
   ...domino(900, {
-    cau: "150S -1.1, 180L -1.1, 265F .73, 268L 4, 480L 4, 700S -.3, 840S 0", dau: "262L 0, 315L 1.5, 400O 2.9, 480L 2.9, 680S -.3, 810S 0", tren: "262L 0, 315L 1.5, 410O 3, 490L 3, 690S -.5, 820S 0",
-    duoi: "180S -.4, 300L -.4, 450S 1.8, 510L 1.8, 710S -.5, 840S 0", mui: "180S -.7, 240L -.7, 420S 1.1, 520L 1.1, 720S -.35, 860S 0", cup: "290L 0, 380S 8, 470O -6, 540L -6, 700S 0",
+    cau: "150S -1.1, 180L -1.1, 265F .73, 268L 4.6, 480L 4.6, 700S -.3, 840S 0", dau: "262L 0, 315L 1.5, 400O 3.5, 480L 3.5, 680S -.3, 810S 0", tren: "262L 0, 315L 1.5, 410O 3.6, 490L 3.6, 690S -.5, 820S 0",
+    duoi: "180S -.2, 300L -.2, 450S 1.8, 510L 1.8, 710S -.5, 840S 0", mui: "180S -.3, 240L -.3, 420S 1.1, 520L 1.1, 720S -.35, 860S 0", cup: "290L 0, 380S 8, 470O -6, 540L -6, 700S 0",
   }),
 };

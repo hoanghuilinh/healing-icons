@@ -15,8 +15,8 @@ export const leLuoi = (dur, { tren, duoi, dai, cong }, nac = [0.3, 0.22]) => {
 export default {
   y: "Lè lưỡi trêu: hai môi mím lại, lưỡi thụt vào, rồi môi hé rộng, lưỡi thè dài ra tới mép, chóp lưỡi vẩy lên rồi vẩy xuống, thụt phắt về và hai môi chụm lại theo",
   ...leLuoi(880, {
-    tren: { ty: "110S 1, 290O -2.6, 490L -2.6, 620F 1, 740S -.2, 850S 0" },
-    duoi: { ty: "110S -1, 290O 2.6, 490L 2.6, 620F -1, 740S .2, 850S 0" },
+    tren: { ty: "110S .8, 290O -2.6, 490L -2.6, 620F 1, 740S -.2, 850S 0" },
+    duoi: { ty: "110S -.8, 290O 2.6, 490L 2.6, 620F -1, 740S .2, 850S 0" },
     dai: "115S -2.5, 300S 8.6, 460L 8.6, 595S -1.4, 730S .3, 850S 0",
     cong: "170L 0, 300S -2.6, 430S 2.6, 560S 0",
   }),

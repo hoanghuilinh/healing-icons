@@ -21,10 +21,10 @@ export const banBi = (dur, hang) => {
 };
 /** Một hàng trễ `t` ms. Thanh chạm bi thì hai bên chạy cùng mốc, khe giữ 0,7, rồi thanh dừng và bi bay tiếp. */
 const hang = (t) => { const k = (n) => n + t; return {
-  dau: `${t}L 0, ${k(100)}S .7, ${k(290)}S -7, ${k(365)}L -7, ${k(405)}S -5.5, ${k(505)}F .7, ${k(600)}S -.5, ${k(720)}S 0`,
-  bi: `${t}L 0, ${k(115)}S .8, ${k(315)}S -6.8, ${k(405)}L -6.8, ${k(505)}F -.6, ${k(570)}O .85, ${k(600)}L .85, ${k(740)}S 0`,
+  dau: `${t}L 0, ${k(80)}S .6, ${k(240)}S -5.5, ${k(305)}L -5.5, ${k(340)}S -4, ${k(400)}F -1.6, ${k(600)}S 0`,
+  bi: `${t}L 0, ${k(90)}S .7, ${k(255)}S -5.3, ${k(340)}L -5.3, ${k(400)}F -2.9, ${k(500)}O .85, ${k(530)}L .85, ${k(700)}S 0`,
 }; };
 export default {
   y: "Ba máy bắn bi: thanh dài rụt lại hút viên bi lăn theo vào trong, khựng lấy hơi, rồi đầu thanh phóng ra thúc viên bi vọt về mép, hàng giữa quay ngược chiều bắn sau một nhịp",
-  ...banBi(880, [hang(0), hang(100), hang(40)]),
+  ...banBi(880, [hang(0), hang(80), hang(35)]),
 };

@@ -2,12 +2,12 @@ import { spec, net, mang, mo, khoet, den } from "./_dung.mjs";
 const SAU = "M3 6.3333C3 4.86 4.1933 3.6667 5.6667 3.6667H17C17.736 3.6667 18.3333 4.264 18.3333 5V5.6667";
 const TRUOC = "M3 6.3333V17.6667C3 19.14 4.1933 20.3333 5.6667 20.3333H19.6667C20.4027 20.3333 21 19.736 21 19V10.3333C21 9.5973 20.4027 9 19.6667 9H5.6667C4.1933 9 3 7.8067 3 6.3333Z";
 const tron = (x, r) => `M${x} ${14.6667 - r}a${r} ${r} 0 1 0 0 ${2 * r}a${r} ${r} 0 1 0 0-${2 * r}`;
-const truoc = { r: "130O -.4, 330O 7, 390G 6.7, 520F 0" }, sau = { r: "130O .2, 330O -11.5, 390G -11, 520F 0, 620O .3, 780G 0" };
+const truoc = { r: "130S -.3, 280O 6.1, 410S 7, 520F 0" }, sau = { r: "130S .2, 280O -10, 410S -11.5, 520F 0, 620O .3, 780G 0" };
 const khuy = { up: "truoc", s: "130O .7, 300O 1.3, 400G 1.15, 520F 1, 590O .65, 790P 1" };
 export default {
   y: "Khuy bị ấn rồi bật ra, ví há miệng quanh nếp gấp bên trái: thân trước ngả xuống, tấm sau hất lên, rồi khép phập, khuy bấm vào làm ví lún",
   spec: spec(840, {
-    root: { o: "12 21.3333", ty: "130G 0, 300O .4, 390G .4, 520F 0", sy: "130O .93, 300O 1, 520L 1, 590O .89, 800G 1", sx: "130O 1.02, 300O 1, 520L 1, 590O 1.03, 800G 1" },
+    root: { o: "12 21.3333", ty: "130G 0, 300O .4, 390G .4, 520F 0", sy: "130S .955, 300O 1, 520L 1, 590O .89, 800G 1", sx: "130S 1.013, 300O 1, 520L 1, 590O 1.03, 800G 1" },
     // Hai tấm xoay ngược nhau quanh đúng nếp gấp chung nên chỗ nối luôn liền.
     truoc: { o: "3 6.3333", ...truoc },
     sau: { o: "3 6.3333", ...sau },

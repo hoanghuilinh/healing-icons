@@ -7,7 +7,7 @@ export default {
   y: "Thẻ giơ nhẹ lên bên phải rồi quẹt dứt khoát theo một cung xuống bên trái, dừng gấp, hai vạch số trượt trễ theo quán tính, rồi thẻ về chỗ",
   spec: spec(810, {
     // Thẻ rộng gần hết khung nên quẹt chéo: phần lớn quãng đường nằm ở chiều dọc, nơi còn trống 3 đơn vị mỗi bên.
-    root: { o: "12 12", tx: "130O .6667, 300F -.4533, 390G -.4, 610G .1067, 770G 0", ty: "130O -1.8667, 300F 2.5067, 390G 2.3333, 610G -.2667, 770G 0", r: "130O 4, 300F -11, 390G -9.5, 610G 1.5, 770G 0" },
+    root: { o: "12 12", tx: "130S .3, 300F -.4533, 390G -.4, 610G .1067, 770G 0", ty: "130S -.9, 300F 2.5067, 390G 2.3333, 610G -.2667, 770G 0", r: "130S 2, 300F -11, 390G -9.5, 610G 1.5, 770G 0" },
     // Hai vạch số ở lại phía sau khi thẻ lao đi, thẻ dừng thì văng tới. Mỗi vạch có chỗ trống khác nhau nên biên độ riêng, không chạm viền.
     so1: { o: "7.6667 15", tx: "150G 0, 300F 1.6, 420O -.2667, 650G .1333, 790G 0" },
     so2: { o: "17.6667 15", tx: "150G 0, 300F .2667, 420O -1.7333, 650G .1333, 790G 0" },

@@ -185,5 +185,5 @@ Cùng một vật, cùng câu chuyện với bản trong khung, nhưng vật đ�
 | 17 | xong, đã soát và sửa. Bản trong khung: sửa `envelope-check` (tích thành trái tim), `envelope-plus` (dấu cộng thành dấu nhân), `paperclip`, `inbox` (lấy đà 59%, 55% còn 30%, 32%), giữ `msg`. Hàm viền phong bì: `ky-td/_thu.mjs` | inbox tự do vai khay nhô nhẹ lúc lún; envelope-check nhịp đuổi, cú nhấc nhỏ ở 16 px; msg trong khung lấy đà lớn (đã duyệt, giữ) |
 | 18 | xong, đã soát và sửa. Bản trong khung: sửa `chat-bubble`, `phone`, `magnifier-plus` (lấy đà 53 đến 61% còn 30 đến 35%), `msgs` (đầu nét lấy đà), giữ `msg-writing` | msgs tự do cú bẹp khó thấy ở 16 px; phone tự do bước 3,8; msg-writing chấm thứ ba mờ ở 16 px (độ mờ gốc); magnifier-plus trong khung gần đứng im 120 ms lúc lấy đà |
 | 19 | đang viết, bản nháp có thể chưa kiểm | |
-| 20 | đang viết, bản nháp có thể chưa kiểm | |
+| 20 | viết xong bản tự do, CHỜ SOÁT. Bản trong khung: sửa cả năm (lấy đà quá tay, đứng im, tích co thành trái tim, dấu chéo thành chữ T) | |
 | 21 | đang viết, bản nháp có thể chưa kiểm | |

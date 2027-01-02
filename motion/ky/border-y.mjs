@@ -23,6 +23,6 @@ export const kepGap = (dur, { bop, tuot, nha, ve, tho = 1 }) => {
   return { G, X, Y, spec: spec(dur, bp, { tron: true }), ve: veVien({ vach: (c) => net("tren", `M${A} ${A}H${B}`, c) + net("duoi", `M${A} ${B}H${B}`, c), nen: lopDang(P, nen, "mang", 2), nhom: C.map((o) => [o.n, [o]]) }) };
 };
 const { spec: sp, ve } = kepGap(900, {
-  bop: "115S -4, 140L -4, 295S 18.6, 350L 18.6, 540G -3.6, 690S 1.2, 810S 0", tuot: [282, 440, 7.85], nha: "480L 1, 680G -.05, 800S 0", ve: "365L 1, 560G -.4, 700S .12, 810S 0",
+  bop: "115S -4, 140L -4, 295S 20.2, 350L 20.2, 540G -3.6, 690S 1.2, 810S 0", tuot: [294, 446, 7.85], nha: "480L 1, 680G -.05, 800S 0", ve: "365L 1, 560G -.4, 700S .12, 810S 0",
 });
 export default { y: "Kẹp gắp: hai vạch là hai càng kẹp có bản lề bên trái, hai đầu phải há ra rồi chụm sập lại bóp trúng chấm cuối, chấm trơn tuột về phía bản lề húc dồn cả hàng giữa sang trái, rồi càng bật mở, hàng chấm lăn giãn về chỗ", spec: sp, ve };

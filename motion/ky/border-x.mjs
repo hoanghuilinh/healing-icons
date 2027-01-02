@@ -25,6 +25,6 @@ export const cuaSap = (dur, { cua, bat, cot, giua }) => {
 const { spec: sp, ve } = cuaSap(880, {
   cua: "115S -1.15, 140L -1.15, 305S 3.33, 350L 3.33, 520G -1.2, 660S .4, 780S 0", bat: "352L 0, 353L 1.66, 540G -1, 680S .3, 790S 0",
   cot: ["322L 0, 405O 1.15, 440L 1.15, 590G -.5, 720S .15, 800S 0", "342L 0, 425O 1.25, 452L 1.25, 610G -.5, 735S .15, 815S 0"],
-  giua: { sx: "290L 1, 325S .75, 360L .75, 500G 1.12, 660S 1", sy: "290L 1, 325S 2, 360L 2, 500G .92, 660S 1" },
+  giua: { sx: "290L 1, 325S .75, 360L .75, 500G 1.12, 660S 1", sy: "283L 1, 336S 2.4, 360L 2.4, 500G .92, 660S 1" },
 });
 export default { y: "Cửa thang máy: hai cánh cửa hé ra rồi trượt sập vào, mỗi cánh lùa chấm của nó kẹp cứng chấm giữa, chấm giữa bị bóp phọt dài ra thúc cột chấm dồn lên xuống hai đầu, cửa vướng nên bật mở quá tay, chấm văng về rồi yên", spec: sp, ve };

@@ -1,13 +1,13 @@
 import { spec } from "./_td.mjs";
 import goc from "../ky/chat-bubble.mjs";
 // Khung chia góc và cạnh như bản trong khung nên nét luôn dày đều. Mỗi mốc: [ms, đường cong, mép trên dời, mép phải dời].
-const HET = [[130, "S", 1.3, 0.5], [290, "O", -4.8, -0.9], [395, "S", -4, -0.3], [570, "S", 0.9, 1.8], [720, "S", -0.3, -0.2], [850, "G", 0, 0]];
+const HET = [[130, "S", 1.3, 0.5], [290, "O", -4, 0.9], [395, "S", -3.4, 1], [570, "S", 0.9, 1.8], [720, "S", -0.3, -0.2], [850, "G", 0, 0]];
 const m = (f) => HET.map(([t, e, y, x]) => `${t}${e} ${+f(y, x).toFixed(4)}`).join();
 const len = (y) => y, ngang = (y, x) => x;
 export default {
-  y: "Bong bóng mím lại rồi há vọt lên cao hét một tiếng, sức hét đẩy cả bong bóng trượt giật ra ngoài mép phải, rồi ngậm miệng, đuôi bò về trước, thân rướn dài theo sau",
+  y: "Bong bóng mím lại rồi há bung to hét một tiếng, sức hét đẩy cả bong bóng trượt giật ra ngoài mép phải, rồi ngậm miệng, đuôi bò về trước, thân rướn dài theo sau",
   spec: spec(940, {
-    root: { o: "3 21.6667", tx: "170L 0, 385S 5.1, 425S 5, 625S -.2, 770G 0", r: "170L 0, 340S 3.5, 425S 2, 590S 0" },
+    root: { o: "3 21.6667", tx: "170L 0, 385S 3.3, 425S 3.2, 625S -.2, 770G 0", r: "170L 0, 340S 3.5, 425S 2, 590S 0" },
     gtt: { o: "3 17.6667", ty: m(len) },
     gtp: { o: "3 17.6667", ty: m(len), tx: m(ngang) },
     gdp: { o: "3 17.6667", tx: m(ngang) },

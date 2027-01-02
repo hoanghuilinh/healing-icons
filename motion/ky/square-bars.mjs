@@ -37,9 +37,9 @@ export const VE = {
   fill: khoet(LO, dac()), "fill-duo": mo(0.4, dac(2)) + VACH(1),
 };
 export default {
-  y: "Tủ ngăn kéo: ba ngăn lần lượt được rút thò sang phải từ trên xuống, hông tủ bị kéo ra theo từng ngăn, rồi đóng sập từ dưới lên, mỗi cú sập xô cả tủ giật thêm sang trái, rồi tủ đứng lại đúng chỗ",
-  spec: nganKeo(950, ["5S -.6, 12S 2.8, 35L 2.8, 39F -.9, 45S .2, 50S 0", "3L 0, 8S -.6, 15S 2.8, 29L 2.8, 33F -.9, 39S 0", "6L 0, 11S -.6, 18S 2.8, 23L 2.8, 27F -.9, 33S 0"], {
-    o: "12 21.3333", tx: "5S -.3, 15S -.6, 26L -.6, 29S -1.1, 32L -1, 35S -1.4, 38L -1.3, 41S -1.4, 50S .3, 56S 0", r: "26L 0, 29S -1.5, 32S 0, 35S -1.5, 38S 0, 41S -2.5, 49S .7, 56S 0",
+  y: "Tủ ngăn kéo: từng ngăn một được rút thò sang phải rồi đóng sập, ngăn trên, ngăn giữa, ngăn dưới, hông tủ bị kéo theo đúng ngăn đang mở, mỗi cú sập xô cả tủ giật sang trái, cú cuối mạnh nhất rồi tủ đứng lại đúng chỗ",
+  spec: nganKeo(950, ["3S -.6, 10S 3.2, 12L 3.2, 17F -.6, 22S 0", "9L 0, 11S -.6, 18S 3.2, 20L 3.2, 25F -.6, 30S 0", "17L 0, 19S -.6, 27S 3.2, 29L 3.2, 34F -.9, 40S .2, 46S 0"], {
+    o: "12 21.3333", tx: "3S -.3, 10S -.8, 16L -.8, 19S -1.4, 24L -.8, 27S -1.4, 33L -1, 37S -1.5, 46S .3, 53S 0", r: "16L 0, 19S -1.5, 23S 0, 24L 0, 27S -1.5, 31S 0, 33L 0, 37S -2.5, 46S .7, 53S 0",
   }),
   ve: VE,
 };

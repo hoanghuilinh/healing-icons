@@ -25,7 +25,7 @@ export const VE = {
 export default {
   y: "Chèo thuyền: ba dòng là ba mái chèo quay quanh ba chấm, cùng với lên phía trước rồi quạt mạnh xuống, thuyền vọt lên một quãng, mái với lên lần nữa thì thuyền trôi chững lại, quạt nhát thứ hai rồi dạt về bến",
   spec: baCheo(1000, {
-    o: "12 12", cheo: "7S -12, 9L -12, 17S 12, 19L 12, 27S -12, 29L -12, 37S 12, 40L 12, 52S 0", rut: "7S -.33, 40L -.33, 52S 0",
+    o: "12 12", tre: 0, cheo: [[12, 20], [16, 16], [20, 12]].map(([l, x]) => `7S ${-l}, 9L ${-l}, 17S ${x}, 19L ${x}, 27S ${-l}, 29L ${-l}, 37S ${x}, 40L ${x}, 52S 0`), rut: "7S -.33, 40L -.33, 52S 0",
     ty: "9S 1.2, 11L 1.2, 20S -1.3, 29S -.3, 31L -.3, 40S -2.1, 43L -2.1, 56S 0", r: "9L 0, 18S -3, 28S 0, 38S -3, 52S 0",
   }),
   ve: VE,

@@ -294,3 +294,5 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - `samplePlan` bỏ mốc cách nhau từ 0,5 ms trở xuống: bậc nhảy để 0,6 ms.
 - Lưới nhiều sợi: mỗi lúc chỉ một phía (dọc hoặc ngang) được lệch, và đầu sợi luôn thò qua sợi ngoài cùng; cả hai cùng lệch là thành mớ nét.
 - Dây cong toả ra bốn phía quá nhiều thì thành vòng tròn có râu: giữ độ cong vừa, đỉnh chỉ 2 khung.
+- Ô vuông nghiêng 71 độ trông như nghiêng 19 độ về phía kia: muốn thấy đong đưa thì giữ góc dưới khoảng 35 độ về một bên.
+- Chuỗi truyền khép vòng: vật cuối chạm vật đầu thì vật đầu cũng phải phản ứng.

@@ -9,7 +9,7 @@ const C_TO = "M10.6667 21.3333H5C2.9773 21.3333 1.3333 19.6893 1.3333 17.6667V6.
 const C_DAC = "M5 2.6667C2.978 2.6667 1.3333 4.3112 1.3333 6.3333V17.6667C1.3333 19.6888 2.978 21.3333 5 21.3333H11.6667V2.6667Z";
 const TO = "M19 2.6667H11C8.975 2.6667 7.3333 4.3083 7.3333 6.3333V17.6667C7.3333 19.6917 8.975 21.3333 11 21.3333H19C21.025 21.3333 22.6667 19.6917 22.6667 17.6667V6.3333C22.6667 4.3083 21.025 2.6667 19 2.6667Z";
 // ===== Dùng chung cho bản tự do: trang chính hích khoang trái. Khoang chỉ bị xô khi khe trong lòng nó còn HEP, tính riêng mép trên và mép dưới nên không bao giờ hai bên đè nhau. =====
-const CAO = 16.6667, HEP = 1.1, RAD = Math.PI / 180;
+const CAO = 16.6667, HEP = 1.55, RAD = Math.PI / 180;
 export const hich = (dur, trang, khoang) => {
   const mep = (m) => { const x = doc("tx", m.tx, dur), k = doc("tx", m.k, dur); return (t, h) => x(t) + h * Math.tan(k(t) * RAD); }, P = mep(trang), Q = mep(khoang), c = (t, h) => Math.min(Q(t, h), P(t, h) + 4 - HEP);
   return spec(dur, { trang: { o: "15 3.6667", ...trang }, keo: { o: "12 12", up: "khoang", op: `0L 0, 1L 1, ${dur - 3}L 1, ${dur - 2}L 0` }, ...nhe({ khoang: { o: "3.6667 3.6667", tx: ghi((t) => c(t, 0), dur), k: ghi((t) => Math.atan((c(t, CAO) - c(t, 0)) / CAO) / RAD, dur) } }) }, { tron: true });
@@ -17,7 +17,7 @@ export const hich = (dur, trang, khoang) => {
 export default {
   y: "Chen chỗ trên ghế: trang chính là người to ngồi bên phải, nhích ra rồi hích hông sang trái, khoang nhỏ bị ép dẹp sát vách, chịu một nhịp rồi gồng mình thẳng người đẩy trả, trang bật về chỗ",
   spec: hich(880, {
-    tx: "160S .6, 195L .6, 285F -1.7, 365O -3.85, 430L -3.85, 555G .6, 690S -.3, 830S 0", k: "160S 2, 195L 2, 285F -3.6, 385O 0, 430L 0, 490S 2.2, 620S -1.8, 760S .6, 850S 0",
+    tx: "160S .6, 195L .6, 285F -1.7, 365O -3.45, 430L -3.45, 555G .6, 690S -.3, 830S 0", k: "160S 2, 195L 2, 285F -3.6, 385O 0, 430L 0, 490S 2.2, 620S -1.8, 760S .6, 850S 0",
   }, {
     tx: "425L 0, 530S .4, 650S -.2, 790S 0", k: "425L 0, 485S 3, 610S -2, 750S 0",
   }),

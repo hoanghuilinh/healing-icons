@@ -1,13 +1,13 @@
 import { mocTuong, HOP, gon, u } from "../ky/layout-move-to-bottom.mjs";
 export default {
-  y: "Cụng trần: mũi tên nhảy thử chạm khẽ trần, thụp sâu rồi vọt phát nữa đội lồi trần thành cục u, cả hộp phóng bổng lên cao, rơi phịch xuống đất nẩy một cái, mũi tên choáng váng lảo đảo, hộp chao theo rồi mới tỉnh",
-  ...gon(mocTuong(1000, HOP.tren, {
+  y: "Cụng trần: mũi tên nhảy thử chạm khẽ trần, thụp xuống rồi vọt phát nữa đội trần lồi cục u, cả hộp phóng bổng lên cao, rơi phịch xuống đất, mũi tên choáng váng lảo đảo một nhịp, hộp chao theo rồi tỉnh",
+  ...gon(mocTuong(960, HOP.tren, {
     cham: 0.95,
     ten: {
-      mui: "90S -1.5, 110L -1.5, 190O 1, 205L 1, 300S -2.2, 325L -2.2, 400F 1.1, 440O 2.5, 515L 2.5, 625F -1.7, 660O -2, 780S -.5, 940S 0", duoi: "90S -.3, 115L -.3, 195O 1.2, 205L 1.2, 290F -.9, 330L -.9, 410F 2, 445O 2.9, 515L 2.9, 620F -.9, 685L -.9, 840S 0",
-      nghieng: "620L 0, 700O 18, 815S -14, 910S 6, 975S 0", cup: "110L 0, 185O 4, 300S -4, 330L -4, 395F 8, 440O -13, 520L -13, 600S 0, 660O -6, 820S 0",
+      mui: "80S -1.3, 95L -1.3, 165O .6, 180L .6, 255S -2, 275L -2, 350F .7, 395O 1.6, 480L 1.6, 625S -1.4, 660O -1.6, 800S -.2, 920S 0", duoi: "80S -.2, 100L -.2, 170O .8, 180L .8, 250S -.7, 278L -.7, 355F 1, 400O 2.1, 470L 2.1, 615S -.8, 690L -.8, 830S 0",
+      nghieng: "610L 0, 700O 15, 840S -5, 935S 0", cup: "275L 0, 350F 5, 480L 5, 620S 0",
     },
-    vach: { dang: u(HOP.tren), cong: "186L 0, 212O .4, 290S 0, 399L 0, 440O 1.4, 515L 1.4, 595S -1, 685S .55, 775S -.25, 860S 0" },
-    root: { ty: "300S 1.3, 330L 1.3, 400F 0, 500O -6.1, 525L -6.1, 635F 1.5, 680O 1.5, 790S -.7, 920S 0", r: "630L 0, 715O 3, 825S -2.2, 915S .8, 980S 0" },
+    vach: { dang: u(HOP.tren), cong: "168L 0, 190O .3, 250S 0, 360L 0, 400O .9, 490L .9, 580S -.5, 675S .25, 775S 0" },
+    root: { ty: "255S .9, 280L .9, 362S 0, 510O -6.1, 525L -6.1, 665F 1.3, 700O 1.3, 815S -.6, 930S 0", r: "660L 0, 740O 3, 860S -1.2, 950S 0" },
   })),
 };

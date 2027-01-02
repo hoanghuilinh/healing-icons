@@ -236,3 +236,4 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Nét mới tách đôi: chỉ vẽ khe khi đủ hở (trên 0,35), không thì hai đầu tròn chồng nhau thành gai trong một khung hình.
 - Ba icon cá trong một nhóm là quá nhiều: trùng cả nhịp quẫy. Cùng hình mũi cong thì mỗi icon một con vật hoặc việc khác hẳn (sâu đo co vươn, ngựa, cá).
 - Nấc dư thường nằm ở đoạn lắng: nới yen của gomNac (0,08 lên 0,12) bớt được 4 đến 5 KB, nới sai thì không bớt gì.
+- Chồng dòng bị nện: cho dòng trên và dòng giữa nhường sớm một nhịp, khe trên 0,9 mới không dính khối ở 16 px.

@@ -251,3 +251,7 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Chồng giấy bị nện rồi bung: lớp sau phải rời trước, lớp trước dựng dậy sau; ngược lại thì hai viền dính thành cục, nặng nhất ở Fill.
 - nghi.ts không bắt được sai màu lớp (màu 1, màu 2), chỉ motion:ky bắt được: chạy cả hai.
 - Hai tờ cùng cỡ trượt trùng mép nhau trông như hộp có nắp: nghiêng tờ trước khoảng 4 độ ở đúng lúc đó.
+- Răng thụt vào vành: dừng đúng mép, lùi quá (âm) là đâm vào lòng vành, lỗ tròn hoá đa giác.
+- catVanh cắt ở điểm chạm đầu tiên nên đầu nét nhảy cả một răng khi sườn răng vào vùng che, nền khoét bằng mặt nạ thì không nhảy theo: gears phải cho nền và nét cùng một cách cắt.
+- Kim hay vật kéo dài qua khe: mỗi style có đoạn gốc khác nhau (Fill Duo ngắn hơn), đừng dùng chung một đoạn, kẻo đầu kim nhảy lúc hiện.
+- Nét có cung bo nhỏ trong d động bị Chromium vẽ hụt khoảng 0,8: chia cung thành đoạn thẳng ngắn.

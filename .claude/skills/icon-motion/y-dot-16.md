@@ -61,6 +61,6 @@ Vật ra hẳn khỏi khung khi ý cần: hộp nhảy, tấm đổ, mũi lao ra
 | 10 | xong hai bản, đã soát độc lập và sửa. Hàm: `tamPhong`, `veCham`, `choCham`, `bonKieu`, `caNoc` (position-center), `hutBui` (position-right); left, top, top-left dùng `datO` của position-bottom | position-left trong khung lúc gục hơi giống chữ i ở 16 px; position-center tự do tràn 1,8 |
 | 11 | xong hai bản, đã soát độc lập và sửa. Hàm: `cuiChao` (profile-basic), `chamMoc` (progress-bar), `numKet`, `dia` (quick-access), `nutBam` (radio-checked); position-top-right dùng `datO` | profile-basic trong khung cúi nhẹ ở 16 px, tự do tràn 2,6; progress-bar Outline Lottie lệch 9,8% ở 350 ms |
 | 12 | xong hai bản, đã soát độc lập và sửa. Hàm: `bongBong` (radio-unchecked), `sayRuou`, `kheVach` (rect-center-x), `veBot` (rect-center-y), `luoi`, `doVach` (rect-layout-grid), `thoiBe` (rect-layout-grid-2) | rect-layout-grid-2 cột phải mảnh ở 16 px lúc bị ép, 26,2 / 27,5 KB; rect-center-y tự do hai vạch lệch thành bậc thang ngắn quanh đỉnh |
-| 13 | đang viết, bản nháp có thể chưa kiểm | |
+| 13 | viết xong hai bản, CHỜ SOÁT ĐỘC LẬP. Hàm: `hopVach`, `lopGon`, `gon`, `khoangDau`, `dungLeu` (rect-layout-grid-3), `keoRem` (-4), `vuonVai` (-5), `namMam` (scale-from-bottom-left), `thoiBong` (scale-from-bottom-left-2) | |
 | 14 | đang viết, bản nháp có thể chưa kiểm | |
 | 15 | đang viết, bản nháp có thể chưa kiểm | |

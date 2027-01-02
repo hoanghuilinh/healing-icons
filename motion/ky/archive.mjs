@@ -9,9 +9,9 @@ export default {
   y: "Hộp lún xuống lấy đà, nắp hộp nhấc bổng lên hơi nghiêng rồi đậy sập, khay và khe nhãn nhún theo",
   spec: spec(900, {
     // Nắp luôn tì trên mép khay: khay co bao nhiêu ở y 10,25 thì nắp hạ đúng bấy nhiêu.
-    root: { o: "12 21.3333", ty: "140O 2.2667, 526L 2.2667, 740G 0" },
-    khay: { o: "12 21.3333", sy: "140O .9, 280O 1, 526L 1, 600O .86, 740G 1.035, 860G 1" },
-    nap: { o: "12 13.6667", ty: "140O .7667, 340S -4.2667, 410S -4.1, 526F 0, 600O 1.0733, 740G -.2667, 860G 0", r: "140G 0, 340S -4, 410S -3.8, 526F 0" },
+    root: { o: "12 21.3333", ty: "140S 2.2667, 526L 2.2667, 740G 0" },
+    khay: { o: "12 21.3333", sy: "140S .9, 280O 1, 526L 1, 600O .86, 740G 1.035, 860G 1" },
+    nap: { o: "12 13.6667", ty: "140S .7667, 340S -4.2667, 410S -4.1, 526F 0, 600O 1.0733, 740G -.2667, 860G 0", r: "140G 0, 340S -4, 410S -3.8, 526F 0" },
   }, { tron: true }),
   ve: {
     outline: net("nap", NAP, 2) + net("khay", KHAY),

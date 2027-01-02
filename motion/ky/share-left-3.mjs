@@ -74,10 +74,10 @@ export const boi = (dur, { ca, than }, H = HINH, h = 1, sai, yen) => {
   return { nac: N.nac, spec: spec(dur, { ca: gon({ o: `${h > 0 ? 12 : 12} 11.3333`, ...ca }), ...N.parts }, { tron: true }) };
 };
 const DUR = 900, B = boi(DUR, {
-  ca: { tx: "183.333S -.3, 250L -.3, 400S -.9, 483.333L -.9, 700S .3, 850S 0", ty: "183.333S 1.6, 250L 1.6, 400S -.4, 700S 0", r: "183.333S 18, 250L 18, 366.667S -13, 433.333L -13, 600S 5, 800S 0" },
-  than: { lung: "183.333S 82, 250L 82, 350S -14, 433.333S 18, 600S -6, 783.333S 0", duoi: "183.333S 150, 250L 150, 383.333S -36, 433.333L -36, 600S 22, 800S 0", co: "66.667S -.18, 133.333L -.18, 200S 0, 233.333L 0, 300S -.2, 400S .03, 600S 0" },
-}, HINH, 1, 0.42, 0.14);
+  ca: { tx: "200S 4.8, 266.667L 4.8, 400S 0", ty: "200S .6, 266.667L .6, 416.667S .4, 483.333L .4, 666.667S 0", r: "200S 5, 266.667L 5, 416.667S -5, 483.333L -5, 650S 1, 800S 0" },
+  than: { lung: "200S 16, 266.667L 16, 416.667S 22, 483.333L 22, 666.667S -8, 800S 0", duoi: "200S -40, 266.667L -40, 433.333S 36, 483.333L 36, 666.667S -14, 800S 0", co: "200S -.4, 266.667L -.4, 450S -.14, 483.333L -.14, 666.667S 0" },
+}, HINH, 1, 0.5, 0.16);
 export default {
-  y: "Con cá giật mình: cả thân cuộn cong hình chữ C, đuôi vểnh tít lên lưng, khựng một nhịp rồi quất đuôi xuống bật duỗi thẳng lao sang trái, sóng uốn còn truyền ngược xuống chót đuôi rồi tắt",
+  y: "Con sâu đo: co rụt cả mình lại thành một cục ngắn, lưng gồ lên, nín một nhịp rồi vươn đầu phóng dài sang trái, thân duỗi thẳng đuỗn, đuôi buông cong về chỗ",
   spec: B.spec, ve: veUon(B.nac, HINH, GOC),
 };

@@ -53,7 +53,7 @@ const DUR = 950, B = muiHop(DUR, {
     day: "133.333S .3, 166.667L .3, 266.667S 1.5, 300L 1.5, 400S .8, 450L .8, 550O -.7, 583.333L -.7, 750S .3, 883.333S 0",
     ben: "133.333S .3, 166.667L .3, 266.667S 1, 300L 1, 400S .8, 450L .8, 550O -.15, 583.333L -.15, 750S .2, 883.333S 0", noc: "133.333S 1.55, 166.667L 1.55, 266.667S .2, 300L .2, 400S 1, 450L 1, 550O -.5, 583.333L -.5, 750S .2, 883.333S 0",
   },
-});
+}, { sai: .6, yen: .22, saiHop: .6 });
 export default {
   y: "Mũi tên to kẹt trong hộp chật: lọt lún vào trong, vặn vai lên rồi vặn vai xuống, vặn phía nào thành hộp phồng phía đó, rồi lách tuột được ra ngoài, hộp nhẹ bẫng xẹp lõm vào và phồng lại",
   spec: B.spec, ve: veMuiHop(B, GOC),

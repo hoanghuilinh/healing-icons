@@ -6,7 +6,7 @@ import { netDen } from "./file.mjs";
 const O = (d) => { const r = 2.6667 - d, [x, y, X, Y] = [2.3333 + d, 6.3333 + d, 21.6667 - d, 17.6667 - d], a = (p, q) => `A${r} ${r} 0 0 1 ${p} ${q}`; return `M${x + r} ${y}H${X - r}${a(X, y + r)}V${Y - r}${a(X - r, Y)}H${x + r}${a(x, Y - r)}V${y + r}${a(x + r, y)}Z`; };
 const THAN = "M14.3333 5V19", CONG = "M11.6667 2.3333C13.14 2.3333 14.3333 3.5267 14.3333 5C14.3333 3.5267 15.5267 2.3333 17 2.3333M11.6667 21.6667C13.14 21.6667 14.3333 20.4733 14.3333 19C14.3333 20.4733 15.5267 21.6667 17 21.6667", NGANG = "M12.3333 13H16.3333";
 const con = (c) => net("con", THAN + CONG + NGANG, c);
-const CHU = [[5.3, 9.4], [8.7, 11.4], [12.1, 9.4], [15.5, 11.4]], chu = (ve) => CHU.map(([x, y], i) => ve("c" + i, `M${x} ${y}V14.2`)).join("");
+const CHU = [[5.3, 9.4], [8.7, 11.4], [12.1, 9.4], [15.5, 11.4]], chu = (ve) => CHU.map(([x], i) => ve("c" + i, i % 2 ? `M${x} 12.4V14.2M${x} 9.4V9.41` : `M${x} 9.4V14.2`)).join("");
 const CAT = den("con", "M14.3333 3.3333H16.6V9.3333H14.3333ZM14.3333 14.6667H16.6V20.6667H14.3333Z") + den("ho", [6.3333, 17.6667].map((y) => `M14.6 ${y - 3}H18.3333V${+(y - 1).toFixed(4)}A1 1 0 0 0 18.3333 ${+(y + 1).toFixed(4)}V${y + 3}H14.6Z`).join(""));
 const CUA = (l) => den("khung", `M-12-12H${l}V36H-12Z`);
 const dong = (c, l, id) => khoet(CUA(l), chu((p, d) => net(p, d, c, AN)), id);

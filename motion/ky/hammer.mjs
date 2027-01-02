@@ -1,7 +1,7 @@
 import { spec, net, mang, mo } from "./_dung.mjs";
 import { k60 } from "./repeat-2.mjs";
 const DAU = "M3.6667 3.6667H15.3333L21.6667 8.6667V11H3.6667C2.9307 11 2.3333 10.4027 2.3333 9.6667V5C2.3333 4.264 2.9307 3.6667 3.6667 3.6667Z";
-const CAN = ["M14.6667 11L15.3333 21.6667", "M9.3333 11L8.6667 21.6667"];
+const CAN = ["M14.6854 11.3L15.3333 21.6667", "M9.3146 11.3L8.6667 21.6667"];
 /** Cả búa quay quanh đuôi cán (tay cầm), tx, ty là bàn tay dời; lac: đầu búa lắc trên cổ cán vài độ (trễ theo đà, sụm lúc chạm). Mốc đếm bằng khung 60 Hz. */
 export const vung = (dur, { r, tx, ty, lac }) => spec(dur, { root: { o: "12 21.6667", r: k60(r), tx: k60(tx), ty: k60(ty) }, can: { o: "12 21.6667" }, dau: { o: "12 11", r: k60(lac) } });
 /** Mốc lao nhanh dần từ a (khung t0) tới b (khung t1), chia đều từng khung nên không khung nào quay quá đà như đường F. */

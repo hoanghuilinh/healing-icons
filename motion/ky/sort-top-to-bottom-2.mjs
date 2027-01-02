@@ -5,7 +5,7 @@ import { netNac } from "./redo-2.mjs";
 import { gomNac } from "./reuse.mjs";
 import { k60 } from "./repeat-2.mjs";
 // ===== sort-top-to-bottom-2: dòng trên, vách phải, dòng đáy là một con đường; mũi là xe chạy tới quãng s (0 ở đầu trái), vách bị đẩy ngang ra ngoài theo quả chuông quanh quãng c (chỉ đẩy ngang nên góc bo không gãy khúc). Mỗi khung hình một nấc vẽ sẵn, ngạnh vẽ liền trong nấc. =====
-const R = 2.6667, Q = (Math.PI / 2) * R, MOC = [15.3333, 15.3333 + Q, 24 + Q, 24 + 2 * Q], HET = MOC[3] + 6, NGHI = [HET, 0, 24, 1], RONG = 11, NHIN = 4.2, so = (x) => `${+x.toFixed(2)}`, so1 = (x) => `${+x.toFixed(1)}`;
+const R = 2.6667, Q = (Math.PI / 2) * R, MOC = [15.3333, 15.3333 + Q, 24 + Q, 24 + 2 * Q], HET = MOC[3] + 6, NGHI = [HET, 0, 24, 1], RONG = 11, NHIN = 6, QUAY = MOC[2] - 0.5, so = (x) => `${+x.toFixed(2)}`, so1 = (x) => `${+x.toFixed(1)}`;
 const goc = (s) => {
   if (s <= MOC[0]) return [3 + s, 5, 1, 0];
   if (s <= MOC[1]) { const a = (s - MOC[0]) / R; return [18.3333 + R * Math.sin(a), 7.6667 - R * Math.cos(a), Math.cos(a), Math.sin(a)]; }
@@ -15,8 +15,8 @@ const goc = (s) => {
 };
 const diem = (s, [, b, c]) => { const [x, y] = goc(s), t = (s - c) / RONG, k = Math.abs(t) < 1 ? b * (1 - t * t) ** 2 : 0; return [x + k, y]; };
 const dao = (s, k) => { const p = diem(s - 0.02, k), q = diem(s + 0.02, k); return [(q[0] - p[0]) / 0.04, (q[1] - p[1]) / 0.04]; };
-/** Mũi quay theo dây cung phía sau, nên qua góc không bị giật. */
-const huong = (k) => { if (k[0] >= HET - 1.5) return Math.PI; let u = 0, v = 0; for (let i = 0; i < 10; i++) { const d = dao(k[0] - (NHIN * (i + 0.5)) / 10, k); u += d[0]; v += d[1]; } const h = Math.atan2(v, u); return h < -2 ? h + 2 * Math.PI : h; };
+/** Hướng mũi: trên vách theo độ nghiêng trung bình của 6 đơn vị phía sau, từ gần cuối vách tới chỗ nghỉ thì quay dần sang trái đều theo quãng đường, không quay dồn ở góc bo (dồn thì quá 21 độ mỗi khung). */
+const huong = (k) => { let u = 0, v = 0; const S = Math.min(k[0], QUAY); for (let i = 0; i < 10; i++) { const d = dao(S - (NHIN * (i + 0.5)) / 10, k); u += d[0]; v += d[1]; } const w = Math.min(1, Math.max(0, (k[0] - QUAY) / (HET - QUAY))); return Math.atan2(v, u) * (1 - w) + Math.PI * w; };
 // Viết bằng bước tương đối, hai số lẻ cho nét (một số lẻ thì nét cong gãy khúc), một số lẻ cho nền vì nằm khuất dưới nét. but: { q: điểm đang đứng, di(chữ, các điểm): đoạn vẽ }.
 const gonSo = (V, f) => V.map((x) => f(x).replace(/^(-?)0\./, "$1.")).reduce((p, x) => p + (p && x[0] !== "-" ? " " : "") + x, "");
 const but = (q, f) => ({ q, di(c, P) { const W = P.map((p) => p.map((x) => +f(x))), r = c + gonSo(W.flatMap(([x, y]) => [x - this.q[0], y - this.q[1]]), f); this.q = W.at(-1); return r; } });
@@ -49,8 +49,8 @@ export const veCua = (nac) => {
   };
 };
 const B = omCua(900, {
-  s: "10S -11.5, 13L -11.5, 21S 1, 27L 1, 40S -.3, 50S 0", phinh: "10S -1.4, 13L -1.4, 21S 1.9, 27L 1.9, 37S -.5, 48S 0", cho: "10S 0, 13L 0, 21S 2, 37L 2, 48S 0", canh: "2L 0, 9S -.12, 15L -.12, 20S 0",
-  giua: "1L 0, 8S -2.4, 15L -2.4, 24S 1.9, 28L 1.9, 39S -.5, 49S 0", gach: { tx: "20L 0, 24O -.5, 38S 0" },
+  s: "10S -11.5, 13L -11.5, 22S 1, 30L 1, 42S -.3, 51S 0", phinh: "9S -1.5, 14L -1.5, 23S 1.9, 30L 1.9, 41S -.5, 51S 0", cho: "10S 0, 13L 0, 21S 2, 41L 2, 51S 0", canh: "1L 0, 5S -.18, 17L -.18, 22S 0",
+  giua: "1L 0, 8S -2.4, 15L -2.4, 24S 1.9, 31L 1.9, 42S -.5, 51S 0", gach: { tx: "20L 0, 24O -.5, 42S 0" },
 });
 export default {
   y: "Xe ôm cua: mũi lùi ngược lên lưng vách, vách oằn vào ghì lại, rồi lao vút xuống quẹo gấp góc dưới, vách bị ly tâm hất phình ra ngoài hút dòng giữa giạt theo, mũi phanh kịp sát mẩu gạch rồi vách đàn hồi về thẳng",

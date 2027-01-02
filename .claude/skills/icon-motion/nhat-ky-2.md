@@ -292,3 +292,5 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 ## Bài học 02/01/2027: hình biến mất mà lệnh vẫn sạch
 - Bản tự do dùng `ve: goc.ve` nhưng `dangNe` tính ra số dáng khác bản khung thì có dáng trong spec mà không có hình: nét mất 50 đến 90 ms. Chạy `scripts/motion-vat/thieu.mjs <tên>` cho mọi icon có dãy dáng; bản tự do khác số dáng thì tự dựng `ve`.
 - `samplePlan` bỏ mốc cách nhau từ 0,5 ms trở xuống: bậc nhảy để 0,6 ms.
+- Lưới nhiều sợi: mỗi lúc chỉ một phía (dọc hoặc ngang) được lệch, và đầu sợi luôn thò qua sợi ngoài cùng; cả hai cùng lệch là thành mớ nét.
+- Dây cong toả ra bốn phía quá nhiều thì thành vòng tròn có râu: giữ độ cong vừa, đỉnh chỉ 2 khung.

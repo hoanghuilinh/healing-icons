@@ -38,9 +38,10 @@ body.xem-that .that{display:flex}body.xem-that .san>:is(.khung,svg){display:none
 </style></head>
 <body class="bg-background text-foreground antialiased"><main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col gap-6">
 <header class="flex flex-col gap-2 max-w-2xl"><h1 class="text-3xl font-semibold tracking-tight">Duyệt chuyển động</h1><p class="text-muted-foreground">Rê chuột hoặc chạm vào ô để chạy. Đường nét đứt trong là khung 24 px; bản tự do có thêm đường ngoài 32 px, không được vượt. Bấm Đạt hoặc Cần sửa, mọi lựa chọn tự lưu.</p></header>
+<section class="flex flex-col gap-2 max-w-2xl" id="tien-do" data-tong="<!--tong-->" aria-label="Tiến độ chung"><div class="flex flex-wrap justify-between gap-x-4 gap-y-1 text-sm"><p class="font-medium" id="td-lam"></p><p class="text-muted-foreground" id="td-duyet"></p></div><div class="progress" role="progressbar" aria-label="Icon đã có trên trang" aria-valuemin="0"><span></span></div></section>
 <div class="thanh bg-background flex flex-col gap-3 py-3 -mx-2 px-2">
 <div class="flex flex-wrap items-center gap-3">
-<select class="select" id="dot" aria-label="Đợt"></select>
+<select class="select max-w-full" id="dot" aria-label="Đợt"></select>
 <div class="relative"><span class="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none"><!--icon:filtering-sorting/magnifier--></span><input type="search" class="input pl-9" id="tim" placeholder="Tìm tên icon" aria-label="Tìm tên icon"></div>
 <fieldset id="loc-nhom"><legend class="sr-only">Lọc theo trạng thái</legend><div class="button-group"><label class="btn" data-variant="outline" data-size="sm"><input type="radio" name="loc" id="loc-0" value="" checked>Tất cả</label><label class="btn" data-variant="outline" data-size="sm"><input type="radio" name="loc" id="loc-1" value="chua">Chưa xem</label><label class="btn" data-variant="outline" data-size="sm"><input type="radio" name="loc" id="loc-2" value="sua">Cần sửa</label><label class="btn" data-variant="outline" data-size="sm"><input type="radio" name="loc" id="loc-3" value="dat">Đạt</label></div></fieldset>
 </div>

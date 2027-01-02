@@ -65,5 +65,6 @@ Vật ra hẳn khỏi khung khi ý cần: hộp nhảy, tấm đổ, mũi lao ra
 | 14 | viết xong hai bản, CHỜ SOÁT ĐỘC LẬP. Hàm: `gocNeo`, `veGocNeo`, `keoGoc`, `DAY` (scale-from-bottom-right), `cuaMeo`, `oVuongGoc`, `kheCanh` (-2), `moGap` (scale-from-top-left), `danhChuong`, `kheDau` (-2) | |
 | 15 | xong hai bản, đã soát độc lập và sửa. Hàm: `gang`, `damGang`, `nacNhanh` (scale-from-top-right-2), `tiengVong` (-3), `epHoi`, `thua` (section), `giuThangBang` (section-testimonial), `thaDay` (select-dropdown) | nặng (khung / tự do): scale-from-top-right-2 34 / 47 KB, -3 33 / 45, section 31 / 36 |
 | 16 | xong hai bản, đã soát độc lập và sửa. Hàm: `coc` (settings-wrench), `keLe` (sidebar-edit), `canhCua` (sidebar-left), `doRap`, `doNhanh` (sidebar-left-2), `H` (sidebar-left-2-hide, toạ độ cho `mocTuong`) | sidebar-left tự do tràn chỉ 1,2; sidebar-left-2-hide hai phát đầu nhẹ ở 16 px |
-| 17 | viết xong hai bản, CHỜ SOÁT ĐỘC LẬP. Hàm: `giatVach`, `HIEN` (sidebar-left-2-show), `haiToa` (sidebar-left-3), `cuaDoi` (-3-hide), `keDo` (-4), `uiTam` (-4-hide) | |
+| 17 | xong hai bản, đã soát độc lập và sửa. Hàm: `giatVach`, `HIEN` (sidebar-left-2-show), `haiToa` (sidebar-left-3), `cuaDoi` (-3-hide), `keDo` (-4), `uiTam` (-4-hide) | sidebar-left-4 trong khung nhẹ ở 16 px; -4-hide tự do Fill khe tấm với viền 0,38 thoáng qua; -3-hide trong khung khe mẩu vách 0,36 |
 | 18 | đang viết, bản nháp có thể chưa kiểm | |
+| 19 | đang viết, bản nháp có thể chưa kiểm | |

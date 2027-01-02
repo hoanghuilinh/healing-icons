@@ -11,9 +11,9 @@ export const haiToa = (dur, { truoc, sau, ca }) => ({
   },
 });
 export default {
-  y: "Hai toa tàu qua mối ray: toa nhỏ đi trước khuỵu xuống rồi xóc nẩy lên cao, rơi bịch xuống đúng lúc toa lớn theo sau tới mối ray cũng bị xóc nẩy lên, rơi xuống, toa nhỏ nhún thêm một cái nhẹ rồi cả đoàn đứng thẳng hàng",
+  y: "Hai toa tàu qua mối ray: toa nhỏ đi trước khuỵu xuống rồi xóc nẩy lên cao, toa nhỏ còn trên không thì toa lớn theo sau đã bị xóc nẩy lên, toa nhỏ rơi bịch xuống trước, toa lớn rơi sau, toa nhỏ nhún thêm một cái nhẹ rồi cả đoàn đứng thẳng hàng",
   ...haiToa(900, {
-    truoc: { ty: "120S .75, 145L .75, 285O -2.35, 320L -2.35, 430F .7, 520S -.5, 620S 0", r: "145L 0, 270O 3.5, 330S 2, 430F 0" },
-    sau: { ty: "215L 0, 300S .75, 325L .75, 470O -2.35, 505L -2.35, 615F .7, 720S -.3, 830S 0", r: "325L 0, 455O 2.5, 515S 1.5, 615F 0" },
+    truoc: { ty: "120S .75, 145L .75, 305S -2.35, 430F .7, 520S -.5, 620S 0", r: "145L 0, 300S 3.5, 430F 0" },
+    sau: { ty: "215L 0, 300S .75, 325L .75, 490S -2.35, 615F .7, 720S -.3, 830S 0", r: "325L 0, 485S 2.5, 615F 0" },
   }),
 };

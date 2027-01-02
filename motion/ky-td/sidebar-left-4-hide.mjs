@@ -1,10 +1,10 @@
 import { uiTam } from "../ky/sidebar-left-4-hide.mjs";
 import { gon } from "../ky/layout-move-to-bottom.mjs";
 export default {
-  y: "Ủi tấm: mũi tên lùi lấy đà rồi ủi một mạch vào tấm, dồn tấm vào sát mép trái và ép nó bẹp dí, tấm phồng cao lên như đệm hơi, đà ủi xô cả hộp nghiêng sang trái, chịu một nhịp, rồi tấm phình to trở ra hất mũi tên bật lại, hộp ngả về, tấm xẹp về vừa chỗ",
+  y: "Ủi tấm: mũi tên lùi nhẹ rồi ủi chậm đều một mạch, dồn tấm sát vào mép trái, tấm hẹp dần theo mũi tới khi bẹp dí, bị ép nên cao vống lên, cả hộp bị ủi nghiêng sang trái, chịu một nhịp, rồi tấm phình to trở ra hất mũi tên bật lại, hộp ngả về, tấm xẹp về vừa chỗ",
   ...gon(uiTam(1000, {
-    mui: "155S -1.4, 185L -1.4, 315F 1.3, 405O 2.55, 545L 2.55, 665G -1.5, 830S .2, 940S 0", duoi: "155S -1.1, 190L -1.1, 325F 1.2, 415O 2.1, 545L 2.1, 690G -1.3, 840S .2, 940S 0", cup: "185L 0, 305S 5, 405O -6, 545L -6, 665S 0",
-    tam: "545L 0, 665S .8, 840S -.12, 940S 0", rong: "600L 0, 690S 1, 860S 0",
-    ca: { tx: "300L 0, 470O -3.8, 550L -3.8, 745S .9, 900S 0", r: "300L 0, 470O -4, 550L -4, 745S 1.2, 900S 0" },
+    mui: "140S -.9, 175L -.9, 470G 2.5, 565L 2.5, 680G -1.4, 840S .2, 945S 0", duoi: "140S -.75, 180L -.75, 480G 2.1, 565L 2.1, 700G -1.2, 850S .2, 945S 0", cup: "175L 0, 320S 4, 470S -6, 565L -6, 680S 0",
+    tam: "565L 0, 680S .8, 850S -.12, 945S 0", rong: "615L 0, 700S 1, 865S 0",
+    ca: { tx: "340L 0, 520S -3.8, 570L -3.8, 755S .9, 910S 0", r: "340L 0, 520S -4, 570L -4, 755S 1.2, 910S 0" },
   })),
 };

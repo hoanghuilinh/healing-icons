@@ -63,4 +63,4 @@ Vật ra hẳn khỏi khung khi ý cần: hộp nhảy, tấm đổ, mũi lao ra
 | 12 | xong hai bản, đã soát độc lập và sửa. Hàm: `bongBong` (radio-unchecked), `sayRuou`, `kheVach` (rect-center-x), `veBot` (rect-center-y), `luoi`, `doVach` (rect-layout-grid), `thoiBe` (rect-layout-grid-2) | rect-layout-grid-2 cột phải mảnh ở 16 px lúc bị ép, 26,2 / 27,5 KB; rect-center-y tự do hai vạch lệch thành bậc thang ngắn quanh đỉnh |
 | 13 | viết xong hai bản, CHỜ SOÁT ĐỘC LẬP. Hàm: `hopVach`, `lopGon`, `gon`, `khoangDau`, `dungLeu` (rect-layout-grid-3), `keoRem` (-4), `vuonVai` (-5), `namMam` (scale-from-bottom-left), `thoiBong` (scale-from-bottom-left-2) | |
 | 14 | đang viết, bản nháp có thể chưa kiểm | |
-| 15 | đang viết, bản nháp có thể chưa kiểm | |
+| 15 | viết xong hai bản, CHỜ SOÁT ĐỘC LẬP. Hàm: `gang`, `damGang`, `nacNhanh` (scale-from-top-right-2), `tiengVong` (-3), `epHoi`, `thua` (section), `giuThangBang` (section-testimonial), `thaDay` (select-dropdown) | |

@@ -1,10 +1,10 @@
-import { keTu } from "../ky/sidebar-left-5-hide.mjs";
+import { xoVan } from "../ky/sidebar-left-5-hide.mjs";
 import { gon } from "../ky/layout-move-to-bottom.mjs";
 export default {
-  y: "Kê tủ sát tường: mũi V ngóc lên thúc vào đầu trên của vạch làm vạch ngả chéo tựa vào mép trái, cả hộp kênh nghiêng sang trái, lùi ra chúi xuống thúc tiếp vào chân, vạch đứng thẳng áp liền vào mép hộp, hộp đứng lại xê hẳn sang trái một bước, mũi V buông lùi ra, rồi vạch bật ra quá một chút đẩy mũi V và hộp về",
-  ...gon(keTu(1020, {
-    dau: "208L 0, 285O -3.05, 665L -3.05, 825G .5, 925S -.12, 1000S 0", chan: "478L 0, 588O -3.05, 665L -3.05, 825G .5, 925S -.12, 1000S 0",
-    mui: { tx: "115S .9, 138L .9, 210F -2.1, 285O -4.5, 310L -4.5, 405S -.5, 478F -2.5, 588O -5.1, 595L -5.1, 685S -2.7, 835G .6, 970S 0", ty: "138S -2.4, 300L -2.4, 425S 2.1, 590L 2.1, 695S 0", cup: "138L 0, 210F 6, 285O -8, 405S 0, 478F 6, 570O -8, 595L -8, 685S 0" },
-    ca: { o: "3.6667 21.3333", r: "210L 0, 340O -12, 450L -12, 610O 0", tx: "480L 0, 630O -5, 670L -5, 860G .5, 980S 0" },
+  y: "Xô tấm ván: mũi V nhích lên lấy đà rồi húc một phát vào nửa trên của vạch và dội ngay ra xa, vạch đổ nghiêng tựa đầu vào mép trái còn chân đứng yên, cú đổ đẩy cả hộp trượt sang trái, khoang trái hẹp lại, nghỉ một nhịp rồi vạch tự bật dậy quá đà một chút, hộp và mũi V trôi về chỗ",
+  ...gon(xoVan(1000, {
+    dau: "222L 0, 302F -2.1, 350S -1.6, 400S -2.1, 610L -2.1, 770G .8, 880S -.2, 970S 0", chan: "0L 0, 1000L 0",
+    mui: { tx: "135S 1.2, 155L 1.2, 238F -2.6, 260L -2.6, 375O 2.4, 600L 2.4, 800G -.4, 940S 0", ty: "135S -2, 265L -2, 375S 0", cup: "155L 0, 222F 6, 260O -9, 375S 0" },
+    ca: { tx: "285L 0, 425O -2.3, 600L -2.3, 790S .5, 930S 0" },
   })),
 };

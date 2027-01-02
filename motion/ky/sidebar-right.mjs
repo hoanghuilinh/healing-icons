@@ -18,9 +18,9 @@ export const cuaCuon = (dur, { cuon, ca: { o = "12 20.3333", ...ca } }) => {
   };
 };
 export default {
-  y: "Cửa cuốn nhà kho: hộp nhún xuống rồi thanh bên bên phải cuốn vọt từ sàn lên gần nóc, hộp được nhấc theo, treo một nhịp, rồi thả rơi mỗi lúc một nhanh, sập sầm xuống sàn làm hộp lún, nẩy hé lên một chút rồi đóng kín",
+  y: "Cửa cuốn nhà kho: hộp nhún xuống rồi thanh bên bên phải cuốn vọt từ sàn lên quá nửa, hộp được nhấc theo, treo một nhịp, rồi thả rơi mỗi lúc một nhanh, sập sầm xuống sàn làm hộp lún, nẩy hé lên một khe rồi đóng kín",
   ...gon(cuaCuon(900, {
-    cuon: `105L 0, 315G -10.8, 345S -10.3, 400L -10.3, ${doNhanh(400, 570, -10.3, 0)}, 645O -1.9, 720F 0`,
-    ca: { ty: "105S .8, 125L .8, 315G -1.2, 410L -1.2, 540S 0, 572L 0, 620O 1.4, 710S -.4, 820S 0" },
+    cuon: `105L 0, 315G -9, 345S -8.5, 400L -8.5, ${doNhanh(400, 560, -8.5, 0)}, 640O -3.4, 660L -3.4, 740F 0`,
+    ca: { ty: "105S .8, 125L .8, 315G -1.2, 410L -1.2, 535S 0, 562L 0, 620O 1.4, 720S -.3, 742L -.3, 775O .35, 850S 0" },
   })),
 };

@@ -4,29 +4,29 @@ import { tenKeo, veTen } from "./arrow-diagonal-in.mjs";
 import { nhe } from "./download-2.mjs";
 import { noi } from "./follow-obj-up.mjs";
 import { VO, KHOI, gon } from "./layout-move-to-bottom.mjs";
-// Tấm là hai má đứng nối bằng lõi: má chỉ dời, lõi là mảng co giãn ngang từ tâm má này tới tâm má kia. Đuôi mũi tên luôn cách má phải ít nhất 0,62.
+// Tấm là một khối chạy theo má phải và kéo dài khuất sang trái, má trái là miếng che cắt nó, lòng tấm (bản viền) là lỗ co giãn ngang. Chỉ một lớp mực nên góc không có gờ. Đuôi mũi tên luôn cách má phải ít nhất 0,62.
 const T = { chop: [18.3333, 12], canh: [[15.6667, 14.6667], [15.6667, 9.3333]], duoi: [13.3333, 12] }, KHE = 13.3333 - 10.3333 - 2.62, n4 = (v) => +v.toFixed(4);
-/** x1, x2: đường giữa hai má; n: nửa cao; dac: khối đặc, không thì chỉ viền; loi: tên bộ phận lõi (co giãn quanh x1). */
-const tam = (x1, x2, n, c, dac = false, loi = "loi") => {
-  const a = n4(12 - n), b = n4(12 + n), ma = (p, x) => net(p, `M${x} ${a}V${b}`, c), o = (y1, y2) => `M${x1} ${n4(y1)}H${x2}V${n4(y2)}H${x1}Z`;
-  return ma("trai", x1) + ma("phai", x2) + mang(loi, dac ? o(a - 1, b + 1) : o(a - 1, a + 1) + o(b - 1, b + 1), c);
+/** x1, x2: đường giữa hai má; n: nửa cao; dac: khối đặc, không thì chỉ viền. */
+const tam = (x1, x2, n, c, dac = false) => {
+  const [a, b, p, q, l, r] = [12 - n, 12 + n, 11 - n, 13 + n, x1 - 1, x2 + 1].map(n4);
+  return khoet(den("trai", `M-9 -9H${x1}V${p}A1 1 0 0 0 ${l} ${a}V${b}A1 1 0 0 0 ${x1} ${q}V33H-9Z`) + (dac ? "" : den("long", `M${n4(x1 + 1)} ${n4(a + 1)}H${n4(x2 - 1)}V${n4(b - 1)}H${n4(x1 + 1)}Z`)), mang("phai", `M0 ${p}H${x2}A1 1 0 0 1 ${r} ${a}V${b}A1 1 0 0 1 ${x2} ${q}H0Z`, c), "t");
 };
 // Bản gốc Fill Duo có đuôi lùi thêm 0,3333: lùi cả nét thân động, đầu nét vẫn nằm dưới chóp.
 const lechDuoi = (ve) => ({ ...ve, "fill-duo": ve["fill-duo"].replace(/(data-part="can"[^>]* d="M)18\.3333/, (_, a) => a + "18") });
 /** phai, trai: mốc hai má dời ngang; mui, duoi, cup: mũi tên; ca: cả hộp. */
 export const sofaGiuong = (dur, { phai, trai, mui, duoi, cup, ca: { o = "12 12", ...ca } }) => {
   const [P, Q, D] = [phai, trai, duoi].map((m) => doc("tx", m, dur)), rong = (t) => 4 + P(t) - Q(t);
-  const ve = (c, dac) => tam(6.3333, 10.3333, 4.3333, c, dac), loi = (x) => ({ o: `${x} 12`, tx: ghi(Q, dur), sx: ghi((t) => rong(t) / 4, dur) });
+  const ve = (c, dac) => tam(6.3333, 10.3333, 4.3333, c, dac);
   return {
     do: { P, Q, D: (t) => Math.max(D(t), P(t) - KHE) },
     spec: spec(dur, { root: { o, ...ca }, ...nhe({
-      phai: { o: "10.3333 12", tx: ghi(P, dur) }, trai: { o: "6.3333 12", tx: ghi(Q, dur) }, loi: loi(6.3333), loiD: loi(5.6667),
+      phai: { o: "10.3333 12", tx: ghi(P, dur) }, trai: { o: "6.3333 12", tx: ghi(Q, dur) }, loi: { o: "6.3333 12", tx: ghi(Q, dur), sx: ghi((t) => rong(t) / 4, dur) }, long: { o: "7.3333 12", tx: ghi(Q, dur), sx: ghi((t) => (rong(t) - 2) / 2, dur) },
       ...tenKeo(dur, T, { mui, duoi: ghi((t) => Math.max(D(t), P(t) - KHE), dur), ...(cup ? { cup } : {}) }),
     }) }, { tron: true }),
     ve: lechDuoi(noi({
       outline: net("hop", VO) + ve(2) + veTen(T, 2), "outline-duo": mo(0.3, khoet(den("loi", "M6.3333 7.6667H10.3333V16.3333H6.3333Z"), mang("hop", VO, 2))) + net("hop", VO) + ve(1) + veTen(T),
       fill: net("hop", VO) + ve(2, true) + veTen(T, 2),
-      "fill-duo": mo(0.4, mang("hop", KHOI, 2)) + tam(5.6667, 9.6667, 5, 1, true, "loiD") + veTen(T, 1, (p, d, x) => net(p, p === "cany" ? "M18.3333 12L13 12" : d, 1, x)),
+      "fill-duo": mo(0.4, mang("hop", KHOI, 2)) + tam(5.6667, 9.6667, 5, 1, true) + veTen(T, 1, (p, d, x) => net(p, p === "cany" ? "M18.3333 12L13 12" : d, 1, x)),
     }, T)),
   };
 };

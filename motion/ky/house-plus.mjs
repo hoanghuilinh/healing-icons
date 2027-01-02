@@ -7,7 +7,7 @@ const LO = `<path data-part="cong" fill="none" stroke="#000" stroke-width="2" st
 export default {
   y: "Dấu cộng vặn ngược lấy đà, xoay một phần tư vòng nảy lên đội mái, cả nhà nhấc khỏi mặt đất rồi đáp xuống lún nhẹ",
   spec: spec(860, {
-    cong: { o: "12 13.6667", deu: 90, r: "140O -32, 440G 97, 600G 90", s: "140O .84, 330O 1.18, 500F 1", ty: "140O .6667, 330O -2, 500F 0" },
+    cong: { o: "12 13.6667", deu: 90, r: "140O -18, 440G 97, 600G 90", s: "140O .84, 330O 1.18, 500F 1", ty: "140O .6667, 330O -2, 500F 0" },
     nha: { o: "12 22.6667", ty: "250L 0, 380O -1.0667, 420G -1, 520F 0", sy: "250L 1, 370O 1.01, 515F 1, 590O .93, 720G 1.012, 820G 1", sx: "515L 1, 590O 1.025, 720G 1" },
   }),
   ve: {

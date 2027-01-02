@@ -179,6 +179,6 @@ Cùng một vật, cùng câu chuyện với bản trong khung, nhưng vật đ�
 | 11 | xong, đã soát và sửa. Bản trong khung: sửa `file-check` (tích thành trái tim), `file-plus` (vặn quá tay), `file-download` (treo), giữ hai icon kia. Hàm viền giấy: `ky-td/_giay.mjs` | file-search viền hở hai bên thoáng lúc kính cắt qua, khe 0,46; file-pen nét mực còn hơi giống dây vài khung |
 | 12 | xong, đã soát và sửa. Bản trong khung: sửa `clipboard-check` (tích thành trái tim), `copy`, `archive` (đứng im), `cloud-upload` (lấy đà 58% còn 33%), giữ `clipboard` | archive tự do khá gần bản trong khung; clipboard kẹp rời bảng một nhịp ngắn; clipboard-check trong khung Fill còn viền xám một khung; cloud-upload bước 3,83 |
 | 13 | xong, đã soát và sửa. Bản trong khung: sửa `cloud-download` (lấy đà 44% còn 35%), `cloud-bolt` (mây đứng im 202 còn 106 ms), giữ ba icon kia | cloud-snow tự do Fill còn vết lõm nhỏ ở đáy mây 420 đến 600 ms; cloud-showers trong khung hạt thành chấm thoáng qua ở 16 px |
-| 14 | đang viết, bản nháp có thể chưa kiểm | |
+| 14 | viết xong bản tự do, CHỜ SOÁT. Bản trong khung: sửa `moon` (đứng im lấy đà 133 còn 50 ms), `house-plus` (dấu cộng vặn 32 còn 18 độ), giữ ba icon kia | |
 | 15 | viết xong bản tự do, CHỜ SOÁT. Bản trong khung: sửa `bell-plus` (dấu cộng vặn thành dấu nhân), `bell-slash` (nét nối đè vạch), `house-heart` (lem mép 4 ms), giữ hai icon kia. Hàm viền nhà: `ky-td/_nha.mjs` | |
 | 16 | đang viết, bản nháp có thể chưa kiểm | |

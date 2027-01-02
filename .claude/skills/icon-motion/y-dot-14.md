@@ -59,4 +59,4 @@ Ba nguy cơ lớn nhất: hơn hai mươi icon "ký hiệu trong ô vuông" cùn
 | 11 | xong hai bản, đã soát độc lập và sửa. Hàm: `hopHo`, `duongHo`, `veHo` (hộp hở nóc), `tenDung`, `veDung` (mũi đứng) ở `upload-2.mjs`; `loNuong` ở `upload-3.mjs`; `hatChao` ở `upload-4.mjs`; `tach` ở `ungroup.mjs`; `quayLai` ở `undo-3.mjs` | upload-3 trong khung chóp chỉ bật 0,5 quá nghỉ, cùng hình ảnh với `export`; ungroup gần kịch bản `open-external`; upload-4 tự do chảo lắng hai bước 0,6 |
 | 12 | viết xong hai bản, CHỜ SOÁT ĐỘC LẬP. Hàm: `veNet`, `vong`, `L`, `NUA` ở `v-shaped-arrow-down.mjs`; `gapTay` ở left; `la`, `loXoLa` ở right; `datCho` ở `window-expand-bottom-left.mjs` | |
 | 13 | đang viết, bản nháp có thể chưa kiểm | |
-| 14 | đang viết, bản nháp có thể chưa kiểm | |
+| 14 | viết xong hai bản, CHỜ SOÁT ĐỘC LẬP. Hàm: `chuiAo` ở `window-resize-y.mjs`, `banDa` ở `window-share.mjs`, `domino` ở `workflow.mjs`, `keoXich` ở `add-section.mjs`, `tang` ở `alert-info.mjs` | |

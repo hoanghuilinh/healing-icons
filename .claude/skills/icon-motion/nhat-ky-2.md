@@ -239,3 +239,4 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Chồng dòng bị nện: cho dòng trên và dòng giữa nhường sớm một nhịp, khe trên 0,9 mới không dính khối ở 16 px.
 - Mũi chạy qua góc bo nhỏ: mở góc rộng ra lúc mũi qua rồi thắt lại (kênh cua của omCua), ngạnh bớt lệch thân mà vẫn quay dưới 21 độ mỗi khung.
 - Khe hẹp thoáng qua thì được, nhưng khe 0,4 đến 0,5 giữ hơn 100 ms là lỗi: đo cả thời gian giữ, không chỉ số nhỏ nhất.
+- Lấy đà bằng cả vật tự trôi thì mất nghĩa nặng: thùng đứng yên, chỉ mũi lùi, thùng chỉ nhúc nhích khi bị húc.

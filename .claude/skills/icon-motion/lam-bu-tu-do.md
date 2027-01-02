@@ -181,5 +181,5 @@ Cùng một vật, cùng câu chuyện với bản trong khung, nhưng vật đ�
 | 13 | xong, đã soát và sửa. Bản trong khung: sửa `cloud-download` (lấy đà 44% còn 35%), `cloud-bolt` (mây đứng im 202 còn 106 ms), giữ ba icon kia | cloud-snow tự do Fill còn vết lõm nhỏ ở đáy mây 420 đến 600 ms; cloud-showers trong khung hạt thành chấm thoáng qua ở 16 px |
 | 14 | viết xong bản tự do, CHỜ SOÁT. Bản trong khung: sửa `moon` (đứng im lấy đà 133 còn 50 ms), `house-plus` (dấu cộng vặn 32 còn 18 độ), giữ ba icon kia | |
 | 15 | xong, đã soát và sửa. Bản trong khung: sửa `bell-plus` (dấu cộng vặn thành dấu nhân), `bell-slash` (nét nối đè vạch), `house-heart` (lem mép 4 ms), `house-lock`, `star-half` (đứng im lâu). Hàm viền nhà: `ky-td/_nha.mjs` | house-heart tự do nghiêng ở 16 px còn hơi giống ngũ giác, tràn 2,4; Lottie house-heart trong khung lệch 7,4% lúc 174 ms (nghi sai số khớp đường cong) |
-| 16 | đang viết, bản nháp có thể chưa kiểm | |
+| 16 | viết xong bản tự do, CHỜ SOÁT. Bản trong khung: sửa `heart-broken`, `envelope-open` (đứng im lâu, thư rơi giật), `heart-plus` (dấu cộng vặn 30 còn 18 độ), giữ hai icon kia | |
 | 17 | đang viết, bản nháp có thể chưa kiểm | |

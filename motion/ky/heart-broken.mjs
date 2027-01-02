@@ -13,8 +13,8 @@ export default {
   spec: spec(900, {
     root: { o: "12 20.4507", sx: "160O .93, 330O 1, 610L 1, 670O .955, 780G 1.01, 870G 1", sy: "160O 1.02, 330O 1, 610L 1, 670O 1.02, 780G 1" },
     yen: { o, op: `0L 1, ${A}L 1, ${A + 1}L 0, ${B}L 0, ${B + 1}L 1` },
-    trai: { o, op: HIEN, r: "196L 0, 420O -8, 480G -8, 612F 0", tx: "196L 0, 420O .1733, 480G .1733, 612F 0" },
-    phai: { o, op: HIEN, r: "196L 0, 420O 8, 480G 8, 612F 0", tx: "196L 0, 420O -.1733, 480G -.1733, 612F 0" },
+    trai: { o, op: HIEN, r: "196L 0, 335S -6.6, 445S -8, 612F 0", tx: "196L 0, 335S .15, 445S .1733, 612F 0" },
+    phai: { o, op: HIEN, r: "196L 0, 335S 6.6, 445S 8, 612F 0", tx: "196L 0, 335S -.15, 445S -.1733, 612F 0" },
     // Đoạn nứt dưới: vẽ dần ra trước khi tách và rút lại sau khi khép; lúc đang tách thì đi liền với nửa trái.
     nut2: { o, op: `0L 0, 90L 0, 91L 1, ${A}L 1, ${A + 1}L 0, ${B}L 0, ${B + 1}L 1, 765L 1, 766L 0`, d: "0L 1, 90L 1, 190G 0, 620L 0, 765G 1" },
   }, { tron: true }),

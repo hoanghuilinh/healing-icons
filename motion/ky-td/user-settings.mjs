@@ -16,7 +16,7 @@ const M = dua(DUR, rang);
 // Mỗi đầu hở giữ đúng khoảng cách tới trục bánh như lúc nghỉ.
 const vien = (ho) => moc(DUR, HAI, vai, nguoi, (t) => { const c = M(t, C); return [[c, c]]; }, { ho, v: 1.6 });
 export default {
-  y: "Bánh răng lùi lấy đà rồi lăn leo vòng quanh bờ vai lên tận bên tai, người bị đè oằn nghiêng hẳn sang trái né đầu ra, rồi bánh lăn tuột về khớp vào góc, người bật thẳng dậy",
+  y: "Bánh răng lùi lấy đà rồi lăn leo vòng quanh bờ vai lên tận bên tai, người nghiêng hẳn sang trái né đầu ra, rồi bánh lăn tuột về khớp vào góc, người bật thẳng dậy",
   spec: spec(DUR, {
     rang, nguoi, vai, dau: { o: "12 6", up: "nguoi", tx: "170L 0, 430S -1.6, 580L -1.6, 770S .6, 910S 0", ty: "220L 0, 440S 1, 565L 1, 750S -.3, 900S 0" },
     noi0: vien(8.2).noi0, noi1: vien(7.7).noi1,

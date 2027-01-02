@@ -173,6 +173,7 @@ Cùng một vật, cùng câu chuyện với bản trong khung, nhưng vật đ�
 | 5 | xong, đã soát và sửa. Bản trong khung: giữ cả năm | scissors nhát hai cách giấy 3,5 đến 4 (khớp nhịp, không chạm), giấy mờ ở 16 px Fill Duo; alarm-clock khó thấy chuông gõ ở 16 px |
 | 6 | xong, đã soát và sửa (link làm lại để hai mắt luôn móc nhau). Bản trong khung: giữ cả ba | link ở 16 px khó thấy nhịp căng rồi chùng |
 | 7 | xong, đã soát và sửa. Hàm viền vai: `ky-td/_vien.mjs`. Bản trong khung: giữ cả năm | users nhẹ ở 16 px; users Fill motion:ky báo lệch 24 điểm ảnh là răng cưa |
-| 8 | viết xong bản tự do, CHỜ SOÁT. Bản trong khung: sửa `calendar-check` (nét tích lúc chạm cụt, giống trái tim), bốn icon kia giữ | |
+| 8 | xong, đã soát và sửa. Bản trong khung: sửa `calendar-check` (nét tích lúc chạm cụt, giống trái tim), bốn icon kia giữ | user-settings lúc bánh lên bên tai giống user-check, khác ở người né; user-pen vạch mực cuối tắt ngay |
 | 9 | đang viết, bản nháp có thể chưa kiểm | |
 | 10 | đang viết, bản nháp có thể chưa kiểm | |
+| 11 | đang viết, bản nháp có thể chưa kiểm | |

@@ -23,8 +23,8 @@ export default {
   y: "Thử lối trái: cây ngả theo, hai chấm nối nhau húc mũi tên đứt hai lần, lần sau dồn hết sức đẩy nó ra tận góc, không thủng nên bị dội ngược về tông vào thân, hất cả nhánh phải vọt dài lên góc rồi về chỗ",
   ...thuLoi(DUR, {
     than: { x: "9S -1.2, 13S -.6, 20S -1.7, 24L -1.7, 30F -.9, 36O .6, 41L .6, 52S -.2, 58S 0", y: "9S .4, 13S .2, 20S .7, 24L .7, 30S 1.2, 36O 0", vp: "9S -1.8, 13S -1.4, 20S -3.3, 30L -3.4, 36O 2.9, 41L 2.9, 52S -.5, 58S 0", gp: "9S -5, 13S -4, 20S -8, 30L -8, 36O 1, 41L 1, 52S 0" },
-    c1: { ra: "2L 0, 7F 1.2, 10O 2.4, 14S .8, 17F 1.7, 21O 4.15, 24L 4.1, 30F -.2, 34O .5, 46S 0" },
+    c1: { ra: "2L 0, 7F 1.1, 10O 2.2, 14S .7, 17F 1.5, 21O 4, 24L 4, 30F -.2, 34O .2, 46S 0" },
     c2: { ra: "3L 0, 8F 1, 11O 2, 15S .6, 18F 1.6, 21O 3.8, 24L 3.8, 30F -.6, 34O .8, 46S 0" },
-    dau: { ra: "7L 0, 10O 1.6, 14S .4, 17L .7, 21O 3.5, 24L 3.5, 30F -.7, 36L -.8, 47S .2, 55S 0" },
+    dau: { ra: "6L 0, 10O 1.6, 14S .4, 17L .8, 21O 3.5, 24L 3.5, 30F -.5, 36L -.4, 47S .2, 55S 0" },
   }),
 };

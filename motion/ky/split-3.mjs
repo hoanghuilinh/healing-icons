@@ -45,9 +45,9 @@ const NGHI = {
 export const phanVan = (dur, moc, them) => { const B = nacHinh(dur, CHAC, moc, diemChac, them); return { nac: B.nac, spec: B.spec, ve: veNac(B.nac, ve3, NGHI) }; };
 const B = phanVan(1000, {
   x: "8S -1.5, 11L -1.5, 20S 1.5, 23L 1.5, 29S 0", y: "8S .3, 11L .3, 15S .8, 20S .3, 23L .3, 29S 3.4, 32L 3.4, 38O 0",
-  vt: "8S 1.7, 11L 1.7, 20S -3.4, 23L -3.4, 29S -1.5, 32L -1.5, 38O 3.5, 42L 3.5, 51S -.4, 58S 0", vp: "8S -3.4, 11L -3.4, 20S 1.7, 23L 1.7, 29S -1.5, 32L -1.5, 38O 3.5, 42L 3.5, 51S -.4, 58S 0",
+  vt: "8S 1.7, 11L 1.7, 20S -2.6, 23L -2.6, 29S -1.5, 32L -1.5, 38O 3.5, 42L 3.5, 51S -.4, 58S 0", vp: "8S -2.6, 11L -2.6, 20S 1.7, 23L 1.7, 29S -1.5, 32L -1.5, 38O 3.5, 42L 3.5, 51S -.4, 58S 0",
   gt: "8S 5, 11L 5, 20S -7, 23L -7, 29S -8, 32L -8, 38O 0", gp: "8S -7, 11L -7, 20S 5, 23L 5, 29S -8, 32L -8, 38O 0",
-}, { sai: 0.5, yen: 0.16, tho: 0.85 });
+}, { sai: 0.5, yen: 0.16, tho: 0.75 });
 export default {
   y: "Ngã ba phân vân: gốc ngả sang trái vươn mũi trái ra còn mũi phải rụt lại, đổi ý ngả phắt sang phải vươn mũi phải, thụp xuống nghĩ một nhịp, rồi bung cả hai mũi cùng lúc ra hai góc và về chỗ",
   spec: B.spec, ve: B.ve,

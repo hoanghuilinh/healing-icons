@@ -20,7 +20,7 @@ export const chem = (dur, { dau, duoi, day, meo }) => {
 export default {
   y: "Lưỡi chém: vạch rướn ngược lên một chút rồi bổ xuống, đầu trên đi trước, đầu dưới theo sau, hai đầu trượt sát trên vòng tới gần mép dưới phải thì khựng, vòng bị giật theo nhát chém méo nhẹ rồi tròn lại, vạch dội về chỗ cấm",
   ...chem(880, {
-    dau: "125S -11, 150L -11, 300F 36, 345L 36, 520S -8, 680S 3, 800S 0", duoi: "135S -9, 175L -9, 325F 31, 360L 31, 540S -7, 700S 2.5, 810S 0",
+    dau: "120S -11, 130L -11, 290S 36, 345L 36, 520S -8, 680S 3, 800S 0", duoi: "130S -9, 152L -9, 315S 31, 360L 31, 540S -7, 700S 2.5, 810S 0",
     day: "130S -.35, 285L -.2, 355O 1.1, 395L 1.1, 560S -.4, 720S 0", meo: "285L 0, 345O .055, 385L .055, 480S -.05, 590S .02, 700S 0",
   }),
 };

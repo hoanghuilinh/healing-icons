@@ -8,7 +8,7 @@ const HO = `<path data-part="cong" fill="none" stroke="#000" stroke-width="6" st
 export default {
   y: "Dấu cộng vặn ngược lấy đà, xoay bật một phần tư vòng hích chuông đu nhẹ sang bên, quả lắc văng trễ theo sau rồi tắt dần",
   spec: spec(920, {
-    cong: { o: "18.3333 5", deu: 90, r: "140O -30, 440G 97, 600G 90", s: "140O .84, 330O 1.16, 500G .98, 640G 1", tx: "140O .2667, 330O -.0667, 500G 0", ty: "140O -.1333, 330O .6, 500G 0" },
+    cong: { o: "18.3333 5", deu: 90, r: "140O -17, 440G 97, 600G 90", s: "140O .84, 330O 1.16, 500G .98, 640G 1", tx: "140O .2667, 330O -.0667, 500G 0", ty: "140O -.1333, 330O .6, 500G 0" },
     vo: { o: "12 2.1333", r: "210L 0, 385O 7, 560S -4.5, 720S 1.8, 860S 0" },
     lac: { o: "12 2.1333", r: "230L 0, 450O 15, 630S -9, 780S 3.5, 900S 0" },
   }, { tron: true }),

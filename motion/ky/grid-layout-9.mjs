@@ -60,9 +60,9 @@ export const dan = (dur, { v, L, a, b, root = {} }) => {
   };
 };
 export default {
-  y: "Gảy đàn: vách dọc ấn sang phải làm hai dây chùng oằn ra, rồi búng phắt về trái, dây trên quật xuống rồi rung, dây dưới quật lên rung trễ hơn một nhịp, nhỏ dần rồi lặng",
+  y: "Gảy đàn: vách dọc ấn sang phải làm hai dây chùng võng xuống, rồi búng phắt về trái, dây trên quật lên rồi rung, dây dưới quật theo rung trễ hơn một nhịp, nhỏ dần rồi lặng",
   ...dan(950, {
-    v: "9S 2.9, 12L 2.9, 17F -.9, 22S .4, 28S 0", a: "3L 0, 10S -1.5, 13L -1.5, 18O 2.1, 20L 2.1, 26S -1.7, 32S 1.2, 38S -.7, 44S .35, 50S 0",
-    b: "4L 0, 11S 1.6, 18L 1.6, 24S -2.1, 26L -2.1, 32S 1.6, 38S -1.1, 44S .6, 49S -.3, 54S 0", root: { tx: "9S .6, 12L .6, 18F -1.2, 20L -1.2, 29S .3, 38S 0" },
+    v: "9S 2.9, 12L 2.9, 17F -.9, 22S .4, 28S 0", a: "3L 0, 10S 1.3, 13L 1.3, 18O -1.9, 20L -1.9, 26S 1.5, 32S -1.1, 38S .7, 44S -.35, 50S 0",
+    b: "4L 0, 11S 1.5, 15L 1.5, 21O -1.9, 23L -1.9, 29S 1.5, 35S -1.1, 41S .6, 47S -.3, 53S 0", root: { tx: "9S .6, 12L .6, 18F -1.2, 20L -1.2, 29S .3, 38S 0" },
   }),
 };

@@ -4,12 +4,13 @@ import { k60 } from "./repeat-2.mjs";
 //   vachKhoet(part, [x0, y0, x1, y1], giua, { doc, bo }): hai mặt nạ [tấm trước, tấm sau] đi liền theo bộ phận `part` (chỉ cần tx hoặc ty, không có nấc nào).
 //   Tham số 2: mép ngoài của cả khoang gộp hai tấm; giua: toạ độ giữa khe; doc: true khi vách đứng (chạy ngang). Tấm vẽ bằng đường bao cả khoang: khoet(mặt nạ, mang("yen", KHOANG), "a").
 //   Mỗi lần khoet trong cùng một hình cần id khác nhau. Outline: vách là một nét mang cùng bộ phận `part`; nền Outline Duo giãn bằng sy / sx theo cùng mốc (xem cuaCuon).
+//   Mặt nạ nới ra ngoài hai đầu vách 4 đơn vị: nới 1 thì ở 16, 20 px còn sợi mờ dọc theo phần bị xén.
 const so = (n) => +n.toFixed(4);
 export const vachKhoet = (part, [x0, y0, x1, y1], giua, { doc = false, bo = 2.3333 } = {}) => {
   const [a, b] = doc ? [y0, y1] : [x0, x1], p = (u, v) => (doc ? `${so(v)} ${so(u)}` : `${so(u)} ${so(v)}`);
   return [-1, 1].map((s) => {
     const m = giua + s, tai = m + s * bo, xa = giua - s * 36, q = (s > 0) !== doc ? 1 : 0, cung = (u, v) => `A${bo} ${bo} 0 0 ${q} ${p(u, v)}`;
-    return den(part, `M${p(a - 1, tai)}L${p(a, tai)}${cung(a + bo, m)}L${p(b - bo, m)}${cung(b, tai)}L${p(b + 1, tai)}L${p(b + 1, xa)}L${p(a - 1, xa)}Z`);
+    return den(part, `M${p(a - 4, tai)}L${p(a, tai)}${cung(a + bo, m)}L${p(b - bo, m)}${cung(b, tai)}L${p(b + 4, tai)}L${p(b + 4, xa)}L${p(a - 4, xa)}Z`);
   });
 };
 const TAM = (x0, y0, x1, y1) => `M${so(x1 - 2.3333)} ${y0}H${so(x0 + 2.3333)}A2.3333 2.3333 0 0 0 ${x0} ${so(y0 + 2.3333)}V${so(y1 - 2.3333)}A2.3333 2.3333 0 0 0 ${so(x0 + 2.3333)} ${y1}H${so(x1 - 2.3333)}A2.3333 2.3333 0 0 0 ${x1} ${so(y1 - 2.3333)}V${so(y0 + 2.3333)}A2.3333 2.3333 0 0 0 ${so(x1 - 2.3333)} ${y0}Z`;

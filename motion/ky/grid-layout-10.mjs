@@ -44,7 +44,7 @@ export const haiNong = (dur, u, w, root) => {
 };
 export default {
   y: "Hai nòng súng: vạch trên rụt lại rồi thúc mạnh làm vách lồi ra ở đó, vạch dưới thúc bồi, vách uốn hình chữ S đổi bên, rồi vách bật thẳng quá đà đẩy lùi cả hai vạch",
-  ...haiNong(900, "6S -1.3, 8L -1.3, 12F 2.9, 16L 2.9, 21F -1.2, 26L -1.2, 32S -1.3, 39S .5, 47S 0", "6S 0, 11L 0, 14O -.8, 17S -1.3, 21F 2.9, 26L 2.9, 33S -1.3, 41S .5, 49S 0", {
+  ...haiNong(900, "6S -1, 8L -1, 12F 2, 16L 2, 21F -.6, 26L -.6, 32S -1, 39S .4, 47S 0", "6S 0, 11L 0, 14O -.4, 17S -.9, 21F 2, 26L 2, 33S -1, 41S .4, 49S 0", {
     tx: "8L 0, 13O 1, 17S .3, 19L .3, 23O 1.5, 26L 1.5, 34S -.9, 42S .2, 50S 0",
   }),
 };

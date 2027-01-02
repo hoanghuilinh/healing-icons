@@ -22,8 +22,8 @@ export const cuonTrang = (dur, { o: O, d, day, mep = "1L 0", cua = "1L 0", bang 
     o: { o: "7 16.3333", ty: k60(O) }, ...Object.fromEntries(d.map((m, i) => ["d" + i, { o: "17.3333 16.3333", ty: k60(m) }])),
   }, { tron: true }), ve: VE,
 });
-const cuon = "6S .8, 8L .8, 30S -12.9, 32L -12.9, 42S -11.6, 50S -12";
+const cuon = (k) => `6S .9, ${8 + k}L .9, ${21 + k}G -12.5, ${24 + 3 * k}L -12.5, ${35 + 4 * k}S -11.5, 50S -12`;
 export default {
   y: "Cuộn trang: nội dung nhích xuống lấy đà rồi vuốt trôi lên chui dưới băng đầu trang, ba dòng chạy theo so le sau ô, băng bị ép mỏng nhẹ, trang mới dừng quá đà một chút rồi nhún về",
-  ...cuonTrang(900, { o: cuon, d: [0.4, 0.8, 1.2].map((k) => tre(cuon, k)), day: "6S .5, 8L .5, 17S -1.4, 31L -1.4, 43S .3, 51S 0", cua: "8L 0, 17S -.8, 31L -.8, 43S 0" }),
+  ...cuonTrang(900, { o: cuon(0), d: [0.15, 0.3, 0.45].map(cuon), day: "6S .5, 8L .5, 17G -1.5, 25L -1.5, 37S .3, 47S 0", cua: "8L 0, 17G -.8, 25L -.8, 37S 0" }),
 };

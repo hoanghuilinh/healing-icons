@@ -6,6 +6,6 @@ export default {
   y: "Cử tạ: hai ô dưới khuỵu thấp dưới thanh trên, rướn vọt lên nâng bổng cả thanh, giữ trên cao thanh run nghiêng qua nghiêng lại, rồi thả rơi làm hai ô bẹp xuống đỡ và nẩy về",
   ...baKhoi(950, O7, {
     a: { y0: chan }, b: { y0: chan },
-    t: { r: "18L 0, 22S 3.5, 27S -3.5, 31S 2.5, 35S 0", ty: "9S 1.8, 12L 1.8, 18O -2.1, 33L -2.1, 39F 1.4, 48S -.3, 55S 0" },
+    t: { r: "18L 0, 22S 3.5, 27S -3.5, 31S 2.5, 35S 0", ty: "9S 1.8, 11.8L 1.8, 18O -2.1, 33L -2.1, 39F 1.4, 48S -.3, 55S 0" },
   }),
 };

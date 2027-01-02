@@ -3,7 +3,7 @@ import { doc } from "../ky-td/_td.mjs";
 import { nacTheo } from "./redo-2.mjs";
 import { k60 } from "./repeat-2.mjs";
 // ===== Giọt lỏng: các giọt tròn trên trục dọc x = 12 gần nhau thì kéo cổ dính liền, xa nhau thì cổ thắt dần rồi đứt. Lúc dính vẽ cả cụm bằng một nét kín cho mỗi khung hình. =====
-const R = 1.6667, NHA = { t: 4.3333, g: 12, p: 19.6667 }, s = (n) => `${+n.toFixed(2)}`.replace(/^(-?)0\./, "$1."), noi = (V) => V.map(s).reduce((p, x) => p + (p && x[0] !== "-" ? " " : "") + x, "");
+const R = 1.6667, NHA = { t: 4.3333, g: 12, p: 19.6667 }, s = (n) => `${+n.toFixed(1)}`.replace(/^(-?)0\./, "$1."), noi = (V) => V.map(s).reduce((p, x) => p + (p && x[0] !== "-" ? " " : "") + x, "");
 /** Hoà mềm hai khoảng cách: hai giọt cách nhau dưới k/2 thì dính. */
 const hoa = (a, b, k) => { const h = Math.max(0, 1 - Math.abs(a - b) / k); return Math.min(a, b) - (h * h * k) / 4; };
 const cach = (o, x, y) => (Math.hypot(x / o.a, (y - o.y) / o.b) - 1) * Math.min(o.a, o.b);
@@ -23,7 +23,7 @@ export const veGiot = (ds, k, that = 1) => {
     for (bung(dau); co[i]; i++) { N.push([...co[i], 99]); bung(ds[i + 1]); }
     const c = ds[i], M = duoi[i][1]; N.push([0, c.y + c.b + M, q(M) * c.a]);
     for (let j = 2; j < N.length - 2; j += 2) { const [o, v, e] = [N[j - 1], N[j], N[j + 1]], d = Math.min(v[1] - o[1], e[1] - v[1]); v[2] = Math.max(0.1, Math.min(0.5 * d, Math.max(0.3, d - 1.2))); o[2] = Math.min(o[2], 0.6 * (v[1] - o[1])); e[2] = Math.min(e[2], 0.6 * (e[1] - v[1])); }
-    const z = N.length - 1, V = [...N.map(([x, y, h], j) => [x, y, j === 0 ? h : j === z ? -h : 0, j && j < z ? h : 0]), ...N.slice(0, -1).reverse().map(([x, y, h], j) => [-x, y, j === z - 1 ? h : 0, j === z - 1 ? 0 : -h])].map((v) => v.map((x) => +x.toFixed(2)));
+    const z = N.length - 1, V = [...N.map(([x, y, h], j) => [x, y, j === 0 ? h : j === z ? -h : 0, j && j < z ? h : 0]), ...N.slice(0, -1).reverse().map(([x, y, h], j) => [-x, y, j === z - 1 ? h : 0, j === z - 1 ? 0 : -h])].map((v) => v.map((x) => +x.toFixed(1)));
     ra += `M${noi([12 + V[0][0], V[0][1]])}`;
     V.slice(1).forEach(([x, y, hx, hy], j) => { const [u, v, gx, gy] = V[j], d = [x - hx - u, y - hy - v, x - u, y - v]; ra += j ? `s${noi(d)}` : `c${noi([gx, gy, ...d])}`; });
     ra += "Z";
@@ -45,7 +45,7 @@ export const thuyNgan = (dur, { giot, nhot, that, pha, nhat }) => {
   const dam = `<g data-lop="">${mang("m", tron(12), 1, AN)}</g>`, ve = (c) => ds(c).join("") + dam + nac, [g, ...ngoai] = ds(2);
   delete Z.parts.vy;
   return {
-    spec: spec(dur, { ...Z.parts, t: { ...kenh("t"), op }, p: { ...kenh("p"), op }, g: { ...kenh("g"), op }, m: { ...kenh("g"), op: k60(`${nhat[0] - 1}L 0, ${nhat[0]}L 1, ${nhat[1]}S 0`) } }, { tron: true }),
+    spec: spec(dur, { ...Z.parts, t: { ...kenh("t"), op }, p: { ...kenh("p"), op }, g: { ...kenh("g"), op }, m: { ...kenh("g"), op: k60(`8L 0, ${pha[0][0] - 1}S 1, ${pha[0][0]}L 1, ${pha[0][0] + 0.1}L 0, ${nhat[0] - 1}L 0, ${nhat[0]}L 1, ${nhat[1]}S 0`) } }, { tron: true }),
     ve: { outline: ve(2), "outline-duo": ve(1), fill: ve(2), "fill-duo": mo(0.4, g) + ngoai.join("") + dam + nac },
   };
 };
@@ -55,10 +55,10 @@ export default {
   ...thuyNgan(950, {
     giot: {
       t: { ty: "6S -1, 7L -1, 15F 6, 26L 5.2, 38S -.8, 40L -.8, 49S 0", sy: "7L 1, 13F 1.35, 16S 1, 26L 1.15, 33S 1.1, 38S 1.1, 42S .94, 49S 1", sx: "7L 1, 13F .86, 16S 1, 26L 1.15, 33S 1, 38S .95, 42S 1.05, 49S 1" },
-      p: { ty: "6S .5, 9L .5, 18F -6, 26L -5.2, 38S .8, 40L .8, 49S 0", sy: "9L 1, 16F 1.35, 19S 1, 26L 1.15, 33S 1.1, 38S 1.1, 42S .94, 49S 1", sx: "9L 1, 16F .86, 19S 1, 26L 1.15, 33S 1, 38S .95, 42S 1.05, 49S 1" },
+      p: { ty: "6S .5, 9L .5, 17F -6, 26L -5.2, 38S .8, 40L .8, 49S 0", sy: "9L 1, 16F 1.35, 19S 1, 26L 1.15, 33S 1.1, 38S 1.1, 42S .94, 49S 1", sx: "9L 1, 16F .86, 19S 1, 26L 1.15, 33S 1, 38S .95, 42S 1.05, 49S 1" },
       g: { sx: "6S .88, 12S 1, 14L 1, 16O 1.3, 26L 1.35, 34S 1, 37S .95, 40S 1.15, 45S .95, 50S 1", sy: "6S 1.12, 12S 1, 14L 1, 16O 1.1, 26L 1.2, 34S 1.25, 37S 1.15, 40S .88, 45S 1.05, 50S 1" },
-      o: { sx: "16L 1.5, 20O 2.7, 21L 2.7, 27S 1.35", sy: "16L 1.7, 20O 1.12, 21L 1.12, 27S 2.3" },
+      o: { sx: "17L 1.7, 20O 2.35, 21L 2.35, 27S 1.35", sy: "17L 1.75, 20O 1.28, 21L 1.28, 27S 2.3" },
     },
-    nhot: "1L 3.6, 24L 3.6, 29S 7.6, 36L 7.2, 39S 3", that: "29L 1, 36S .2", pha: [[14, "tgp"], [16, "op"], [18, "o"], [27, "tgp"], [40, ""]], nhat: [40, 48],
+    nhot: "1L 3.6, 24L 3.6, 29S 7.6, 36L 7.2, 39S 3", that: "29L 1, 36S .2", pha: [[14, "tgp"], [17, "o"], [27, "tgp"], [40, ""]], nhat: [40, 48],
   }),
 };

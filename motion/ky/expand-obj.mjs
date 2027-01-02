@@ -25,7 +25,7 @@ export const nhao = (dur, bot, ep, { voi, deu } = {}) => {
 export default {
   y: "Nhào bột: hai ngoặc là hai bàn tay mở ra rồi ấn vào, ép ô giữa bẹp chéo phình sang hai bên, nhả hờ rồi ấn thêm cú nữa, sau đó kéo phăng ra hai góc làm ô bột dài ngoẵng theo tay, rồi bột co phựt lại",
   spec: nhao(950, {
-    doc: "9L 1, 14S .74, 16L .74, 20S .88, 24S .68, 27L .68, 36O 1.34, 38L 1.34, 44S .93, 50S 1", ngang: "9L 1, 14S 1.16, 16L 1.16, 20S 1.07, 24S 1.2, 27L 1.2, 36O .82, 38L .82, 44S 1.05, 50S 1",
-  }, "6S -.8, 7L -.8, 14S 2.15, 16L 2.15, 20S 1.2, 24S 2.4, 27L 2.4, 36O -1.7, 38L -1.7, 46S .3, 52S 0"),
+    doc: "9L 1, 14S .78, 16L .78, 20S .9, 24S .73, 27L .73, 36O 1.27, 38L 1.27, 44S .93, 50S 1", ngang: "9L 1, 14S 1.13, 16L 1.13, 20S 1.06, 24S 1.16, 27L 1.16, 36O .87, 38L .87, 44S 1.05, 50S 1",
+  }, "6S -.8, 7L -.8, 14S 2.15, 16L 2.15, 20S 1.2, 24S 2.2, 27L 2.2, 36O -1.7, 38L -1.7, 46S .3, 52S 0"),
   ve: VE,
 };

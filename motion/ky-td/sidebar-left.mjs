@@ -1,8 +1,5 @@
-import { canhCua } from "../ky/sidebar-left.mjs";
+import { conLac } from "../ky/sidebar-left.mjs";
 export default {
-  y: "Cánh cửa bản lề: khoang trái là cánh cửa gắn vào vách, hơi thụt vào rồi mở toang về phía người xem, mép ngoài chạy sát vào vách và vươn cao hơn hẳn hộp, dừng một nhịp, rồi sập mạnh khép lại làm cả hộp văng sang trái",
-  ...canhCua(1000, {
-    mo: "125S -16, 155L -16, 375G 64, 485L 64, 620F -14, 760S 8, 880S 0", xa: 17.5,
-    ca: { tx: "155L 0, 375S 1.3, 490L 1.3, 620F 0, 690O -4.6, 710L -4.6, 840S .7, 950S 0" },
-  }),
+  y: "Con lắc: vách của thanh bên treo ở nóc, chân vách lùi sang trái một chút rồi vung rộng sang phải kéo khoang trái xoè ra, hộp bị đẩy lắc ngược sang trái, rồi cả hai đu trả quá một chút và đứng yên",
+  ...conLac(1040, { chan: "160S -1.3, 440S 5.3, 470L 5.3, 700S -1.3, 870S .35, 980S 0", ca: { tx: "175L 0, 455S -4.2, 480L -4.2, 720S 1.4, 890S -.3, 1000S 0" } }),
 };

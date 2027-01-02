@@ -14,7 +14,7 @@ export const coc = (dur, { r, dia }) => ({
   },
 });
 export default {
-  y: "Cần siết cóc: cờ lê nghiến ngược lấy đà, giật một nhát gần một phần tư vòng, vành ì rồi bị lôi theo, xong cần lách cách nhả về từng khấc, ba khấc, mỗi khấc vành lùi một bước",
+  y: "Cần siết cóc: cờ lê nghiến ngược lấy đà, giật một nhát gần một phần tư vòng, vành ì rồi bị lôi theo, xong cần lách cách nhả về từng khấc, ba khấc",
   ...coc(960, {
     r: "140S -20, 175L -20, 375S 80, 425L 80, 485S 52, 545L 52, 605S 24, 665L 24, 735S -4, 850S 0",
     dia: { tx: "140S -.35, 235L -.35, 385O 1.15, 430L 1.15, 490S .7, 548L .7, 610S .3, 668L .3, 740S -.15, 850S 0" },

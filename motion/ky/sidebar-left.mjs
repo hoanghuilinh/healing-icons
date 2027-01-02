@@ -1,33 +1,26 @@
 import { spec, net, mang, mo } from "./_dung.mjs";
-import { doc } from "../ky-td/_td.mjs";
-import { lopDang } from "./import.mjs";
-import { dangNe } from "./merge.mjs";
-// ===== Dùng chung: khoang trái là cánh cửa có bản lề ở vách (x = 8,3333), mép ngoài quay về phía người xem nên vừa chạy vào vừa cao lên theo phối cảnh =====
-// canhCua(dur, { mo: mốc góc mở (độ, dương là về phía người xem), xa: khoảng cách mắt (nhỏ thì mép cao vọt hơn), ca: mốc cả hộp, nac: nấc góc }). Trả { spec, ve }. Dùng cho hình sidebar-left (hộp 19,33 x 16,67, vách ở 8,3333).
-const s = (n) => `${+n.toFixed(2) + 0}`, RAD = Math.PI / 180, BL = 8.3333;
-const chieu = (g, xa) => { const c = Math.cos(g * RAD), h = Math.sin(g * RAD); return (x, y) => { const u = BL - x, q = xa / (xa - u * h); return `${s(BL - u * c * q)} ${s(12 + (y - 12) * q)}`; }; };
-/** no 0: theo đường giữa nét; 1: nở ra mép ngoài, mép phải của khoang đứng yên. */
-const canh = (g, xa, no, kin) => {
-  const P = chieu(g, xa), a = 3.6667 - no, b = 20.3333 + no, l = 2.3333 - no, r = 2.6667 + no, k = r * 0.4477, p = [P(BL, a), P(5, a), P(l + k, a), P(l, a + k), P(l, a + r), P(l, b - r), P(l, b - k), P(l + k, b), P(5, b), P(BL, b)];
-  return `M${no ? `${s(BL + no)} ${s(a)}L` : ""}${p[0]}L${p[1]}C${p[2]} ${p[3]} ${p[4]}L${p[5]}C${p[6]} ${p[7]} ${p[8]}L${p[9]}${no ? `L${s(BL + no)} ${s(b)}` : ""}${kin ? "Z" : ""}`;
-};
-const CHINH = "M8.3333 3.6667H19C20.4728 3.6667 21.6667 4.8606 21.6667 6.3333V17.6667C21.6667 19.1395 20.4728 20.3333 19 20.3333H8.3333", VACH = "M8.3333 3.6667V20.3333";
-const NEN = "M8.6 2.6667H19C21.0251 2.6667 22.6667 4.3083 22.6667 6.3333V17.6667C22.6667 19.6917 21.0251 21.3333 19 21.3333H8.6Z";
-export const canhCua = (dur, { mo: moc, xa, ca, nac = 4.5 }) => {
-  const f = doc("tx", moc, dur), P = dangNe(dur, "k", (t) => [f(t)], [nac], { o: "8.3333 12", up: "ca", tranh: Object.values(ca) });
-  const lop = (kieu, c, no, kin) => lopDang(P, ([g]) => canh(g, xa, no, kin), kieu, c), khung = lop("net", 1, 0, false) + net("ca", CHINH);
+import { doc, ghi } from "../ky-td/_td.mjs";
+import { nhe } from "./download-2.mjs";
+// ===== Dùng chung: vách (x = 8,3333) treo ở nóc, chân vung trên sàn, khoang trái thành hình thang theo vách =====
+// Mọi phần xiên quanh nóc nên chân vách luôn nằm đúng sàn. Xiên đủ 5 thì khối hở ra phía sau, nên có hai lớp xiên ít hơn (`lot`, `lot2`) lấp vào; khi chân lùi trái hai lớp này xiên 0,7 để vừa không lố vách vừa không lòi qua góc bo.
+// conLac(dur, { chan: mốc chân vách dời ngang (dương là sang phải), ca: mốc cả hộp }). Trả { spec, ve }. Dùng cho hình sidebar-left (hộp 19,33 x 16,67).
+const CAO = 16.6667, DO = 180 / Math.PI;
+const KHUNG = "M19 3.6667H5C3.5272 3.6667 2.3333 4.8606 2.3333 6.3333V17.6667C2.3333 19.1395 3.5272 20.3333 5 20.3333H19C20.4728 20.3333 21.6667 19.1395 21.6667 17.6667V6.3333C21.6667 4.8606 20.4728 3.6667 19 3.6667Z";
+const VACH = "M8.3333 3.6667V20.3333", TRONG = "M5 3.6667H7.9V20.3333H5C3.5283 20.3333 2.3333 19.1384 2.3333 17.6667V6.3333C2.3333 4.8616 3.5283 3.6667 5 3.6667Z";
+const NEN = "M19 2.6667H5C2.9749 2.6667 1.3333 4.3083 1.3333 6.3333V17.6667C1.3333 19.6917 2.9749 21.3333 5 21.3333H19C21.0251 21.3333 22.6667 19.6917 22.6667 17.6667V6.3333C22.6667 4.3083 21.0251 2.6667 19 2.6667Z";
+const TRAI = "M7.9 2.6667H5C2.9779 2.6667 1.3333 4.3112 1.3333 6.3333V17.6667C1.3333 19.6888 2.9779 21.3333 5 21.3333H7.9Z";
+const o = (a, b, no = 0) => `M${a} ${3.6667 - no}H${b}V${20.3333 + no}H${a}Z`;
+export const conLac = (dur, { chan, ca }) => {
+  const C = doc("tx", chan, dur), xien = (m) => ghi((t) => Math.atan((C(t) * (C(t) < 0 ? Math.max(m, 0.7) : m)) / CAO) * DO, dur), up = "ca", khoi = (c, no, x) => mang("ca", no ? TRAI : TRONG, c) + mang("lot", o(5.5, 8.9, no), c) + mang("lot2", o(6, 8.9, no), c) + mang("vach", o(6.35, x, no), c);
   return {
-    spec: spec(dur, { ca: { o: "12 12", ...ca }, ...P.bp }, { tron: true }),
+    spec: spec(dur, { ca: { o: "12 12", ...ca }, ...nhe({ vach: { o: "8.3333 3.6667", up, k: xien(1) }, lot: { o: "8.3333 3.6667", up, k: xien(0.33) }, lot2: { o: "8.3333 3.6667", up, k: xien(0.72) } }) }, { tron: true }),
     ve: {
-      outline: net("ca", VACH, 2) + khung, "outline-duo": mo(0.3, lop("mang", 2, 0, true)) + net("ca", VACH) + khung,
-      fill: net("ca", CHINH + "Z") + lop("mang", 1, 1, true), "fill-duo": mo(0.4, mang("ca", NEN, 2)) + lop("mang", 1, 1, true),
+      outline: net("vach", VACH, 2) + net("ca", KHUNG), "outline-duo": mo(0.3, khoi(2, 0, 8.3333)) + net("vach", VACH) + net("ca", KHUNG),
+      fill: khoi(1, 0, 9.3333) + net("ca", KHUNG), "fill-duo": mo(0.4, mang("ca", NEN, 2)) + khoi(1, 1, 9.3333),
     },
   };
 };
 export default {
-  y: "Cánh cửa bản lề: khoang trái là cánh cửa gắn vào vách, hơi thụt vào rồi mở phắt về phía người xem, mép ngoài chạy sát vào vách và cao lên, dừng một nhịp, rồi sập mạnh khép lại làm cả hộp giật sang trái",
-  ...canhCua(900, {
-    mo: "115S -16, 140L -16, 330G 59, 430L 59, 560F -14, 680S 7, 790S 0", xa: 24.5,
-    ca: { tx: "140L 0, 330S .5, 440L .5, 558F 0, 605O -1, 625L -1, 740S .25, 850S 0" },
-  }),
+  y: "Con lắc: vách của thanh bên treo ở nóc, chân vách lùi sang trái một chút rồi vung rộng sang phải kéo khoang trái xoè ra, đu về quá một chút rồi đứng thẳng",
+  ...conLac(940, { chan: "150S -1.2, 410S 5, 440L 5, 650S -1, 800S .3, 900S 0", ca: { tx: "150L 0, 415S -.7, 440L -.7, 655S .4, 830S 0" } }),
 };

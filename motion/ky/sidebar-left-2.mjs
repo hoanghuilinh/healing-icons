@@ -14,9 +14,9 @@ export const doRap = (dur, { ngan, hop: { o = "12 12", ...hop } }) => ({
   },
 });
 export default {
-  y: "Bị xô ngã rồi bật dậy: ngăn cao đứng trong hộp ngả ra sau, rồi đổ rạp sang phải nằm dài trên sàn, nẩy lên một cái làm hộp giật, rồi bật phắt dậy về đúng chỗ, lảo đảo một chút rồi đứng yên",
+  y: "Bị xô ngã rồi bật dậy: ngăn cao đứng trong hộp ngả ra sau, rồi đổ rạp sang phải nằm dài trên sàn, nẩy lên một cái làm hộp giật, hộp nhún nẩy hất nó bật phắt dậy về đúng chỗ, lảo đảo một chút rồi đứng yên",
   ...doRap(940, {
     ngan: { r: `130S -7, 150L -7, ${doNhanh(150, 365, -7, 90)}, 430O 79, 495F 90, 540L 90, 725S -6, 800S 2, 890S 0`, tx: "155L 0, 365S -.55, 540L -.55, 725S 0", ty: "155L 0, 365F .9, 540L .9, 720S 0" },
-    hop: { ty: "362L 0, 400O 1, 480S -.3, 560S 0", tx: "362L 0, 405O .7, 560L .7, 725S -.5, 850S 0" },
+    hop: { ty: "362L 0, 400O 1, 480S 0, 515L 0, 565S -.6, 660F 0", tx: "362L 0, 405O .7, 560L .7, 725S -.5, 850S 0" },
   }),
 };

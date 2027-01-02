@@ -11,11 +11,11 @@ export default {
   y: "Viết hai nhát lên ô: dấu tích rút ngược về đầu nét, nhát ngắn ấn xuống dìm góc dưới trái làm ô chúi, nhát dài quất lên hất cả ô ngửa sang phải, rồi ô ngồi lại",
   spec: viet(900, {
     hop: {
-      r: "7S 2, 11L 2, 17O -11, 20L -11, 29O 13, 32L 13, 42S -3.5, 52S 0",
-      tx: "11L 0, 17O -1, 20L -1, 29O 1.2, 32L 1.2, 42S -.3, 52S 0",
-      ty: "11L 0, 17O 1.2, 20L 1.2, 29O -1.3, 32L -1.3, 42S .3, 52S 0",
+      r: "6S 2, 8L 2, 14O -11, 18L -11, 27O 13, 31L 13, 41S -3.5, 51S 0",
+      tx: "8L 0, 14O -1, 18L -1, 27O 1.2, 31L 1.2, 41S -.3, 51S 0",
+      ty: "8L 0, 14O 1.2, 18L 1.2, 27O -1.3, 31L -1.3, 41S .3, 51S 0",
     },
-    tich: { d: "8S .86, 11L .86, 15F .674, 20L .674, 26F 0", s: "20L 1, 28O 1.14, 32L 1.14, 42S .97, 52S 1" },
+    tich: { d: "7S .82, 8L .82, 12F .674, 18L .674, 24F 0", s: "18L 1, 26O 1.14, 31L 1.14, 41S .97, 51S 1" },
   }),
   ve: {
     outline: net("hop", O) + net("tich", TICH, 2), "outline-duo": mang("hop", O, 2, 'opacity=".3"') + net("hop", O) + net("tich", TICH),

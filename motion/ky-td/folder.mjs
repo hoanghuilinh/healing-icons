@@ -2,8 +2,10 @@ import { spec, doc, ghi } from "./_td.mjs";
 import { net, mang, mo, khoet, den } from "../ky/_dung.mjs";
 const DUR = 1000, RAD = Math.PI / 180;
 // Mặt trước ngả ra bằng cách dời mép trên xuống gần đáy (không co cả mảng) rồi nghiêng xiên quanh đáy, nên nét luôn dày 2. Cả bìa lật trên góc đáy bo tròn, góc đó lăn trên mặt bàn chứ không trượt.
-const ha = doc("ty", "150O -.5, 185L -.5, 400O 4, 480L 4, 635F -.3, 735O .7, 860G 0", DUR), xien = doc("k", "185L 0, 400O -15, 480L -15, 635F 0", DUR);
+const ha = doc("ty", "150O -.5, 185L -.5, 400O 4, 480L 4, 635F -.3, 735O .7, 860G 0", DUR), xien = doc("k", "185L 0, 400O -10, 480L -10, 635F 0", DUR);
 const nga = doc("r", "150O 3.5, 185L 3.5, 410O -20, 470L -20, 635F 0, 735O 4, 880G 0", DUR);
+// Cạnh phải của lưng dừng đúng chỗ nó gặp góc bo trên phải của mặt trước (bán kính 2,667), tính cả đầu tròn bị kéo theo tỉ lệ: không thò vào khoang, không hở khấc.
+const R = 2.6667, dai = (t) => { const lech = Math.tan(-xien(t) * RAD) * (10.8 - ha(t)), x = Math.max(0, R - Math.max(0, lech)); return (11.6667 + ha(t) - Math.sqrt(R * R - x * x) - 8.3333 + 1 - Math.min(0.35, Math.max(0, lech) * 1.5)) / 4.792; };
 const k = (them) => ({ o: "12 21.3333", k: ghi(xien, DUR), ...them });
 // Mặt trước chẻ ngang thành ba: nửa trên, hai cạnh đứng, nửa dưới; khi há thì nửa trên tụt xuống, chỉ hai cạnh đứng ngắn lại. "canh": cạnh phải của lưng, dài ngắn theo mép trên mặt trước để không thò vào trong; cạnh trái của lưng dài sẵn tới góc đáy, lúc nghỉ nằm khuất sau mặt trước.
 const LUNG = "M5.6667 20.3333A2.6667 2.6667 0 0 1 3 17.6667V6.3333a2.6667 2.6667 0 0 1 2.6667-2.6667h2.6013a2.6667 2.6667 0 0 1 2.08.9973l.804 1.0027h7.1813a2.6667 2.6667 0 0 1 2.6667 2.6667v.7", CANH = "M21 8.3333V12.1253";
@@ -20,7 +22,7 @@ export default {
     giua: { o: "12 17.6667", k: ghi(xien, DUR), tx: ghi((t) => -3.6667 * Math.tan(xien(t) * RAD), DUR), sy: ghi((t) => 1 - ha(t) / 6, DUR) },
     duoi: k(),
     lung: { o: "12 12" },
-    canh: { o: "21 8.3333", sy: ghi((t) => { const w = Math.min(1, Math.abs(xien(t)) / 1.5); return (3.792 * (1 - w) + Math.max(0.7, ha(t) + 0.6667) * w) / 3.792; }, DUR) },
+    canh: { o: "21 8.3333", sy: ghi(dai, DUR) },
   }, { tron: true }),
   ve: {
     outline: net("canh", CANH, 2) + net("lung", LUNG, 2) + truoc,

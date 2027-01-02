@@ -19,6 +19,10 @@ for (const [k, nhom] of Object.entries(xong)) {
 // Tổng cần làm: mọi icon outline, trừ loader đến loader-6 (Linh cố ý để trống).
 const tong = new Set((fs.readdirSync(R + "/icons/outline", { recursive: true }) as string[]).filter((f) => f.endsWith(".svg")).map((f) => path.basename(f, ".svg")).filter((n) => !/^loader(-\d)?$/.test(n))).size;
 dot.reverse().push({ id: "dau", ten: "35 icon đầu", icons: chuan });
+// Làm bù bản tự do cho icon cũ: nhóm chưa soát xong thì chưa đưa bản tự do lên trang.
+const bu = fs.readFileSync(R + "/.claude/skills/icon-motion/lam-bu-tu-do.md", "utf8"), buXong = new Set([...bu.matchAll(/^\| (\d+) \| xong/gm)].map((m) => m[1]));
+const chuaSoat = new Set([...bu.split("## Ý bản tự do")[0].matchAll(/^(\d+)\. (.+)$/gm)].filter((m) => !buXong.has(m[1])).flatMap((m) => m[2].split(", ")));
+const coTd = (n: string) => !chuaSoat.has(n) && fs.existsSync(`${R}/motion/ky-td/${n}.mjs`);
 // Đọc 1.400 icon mất vài phút, nên chia các đợt cho 3 tiến trình con (--phan <i>/<tổng>), xong mới ghép.
 const phan = process.argv[3] === "--phan" ? process.argv[4].split("/").map(Number) : null, SO = 3;
 if (!phan) {
@@ -28,12 +32,14 @@ if (!phan) {
 const muc = [];
 for (const [i, d] of dot.entries()) {
   const file = Array.from({ length: Math.ceil(d.icons.length / MOI) }, (_, k) => `du-lieu/${d.id}-${k + 1}.json`);
-  if (!phan) { muc.push({ ...d, du: d.icons.filter((n) => fs.existsSync(`${R}/motion/ky-td/${n}.mjs`)).length, noi: noiDung[d.id] ?? "", moi: MOI, file }); continue; }
+  if (!phan) { muc.push({ ...d, du: d.icons.filter((n) => coTd(n)).length, noi: noiDung[d.id] ?? "", moi: MOI, file }); continue; }
   if (i % phan[1] !== phan[0]) continue;
   const icons = [];
   for (const n of d.icons) {
-    const ky = (await import(`${R}/motion/ky/${n}.mjs`)).default, f = `${R}/motion/ky-td/${n}.mjs`, td = fs.existsSync(f) ? (await import(f)).default : null;
-    icons.push({ n, ve: ky.ve, ky: { y: ky.y, spec: ky.spec }, ...(td && { td: { y: td.y, spec: td.spec } }) });
+    const ky = (await import(`${R}/motion/ky/${n}.mjs`)).default, f = `${R}/motion/ky-td/${n}.mjs`, td = coTd(n) ? (await import(f)).default : null;
+    // Bản tự do có thể có bộ hình riêng: chỉ ghi style khác bản trong khung.
+    const veTd = td && Object.fromEntries(Object.entries(td.ve).filter(([k, v]) => v !== ky.ve[k]));
+    icons.push({ n, ve: ky.ve, ky: { y: ky.y, spec: ky.spec }, ...(td && { td: { y: td.y, spec: td.spec, ...(Object.keys(veTd!).length && { ve: veTd }) } }) });
   }
   file.forEach((f, k) => fs.writeFileSync(`${O}/${f}`, "[\n" + icons.slice(k * MOI, (k + 1) * MOI).map((x) => JSON.stringify(x)).join(",\n") + "\n]\n"));
 }

@@ -16,7 +16,7 @@ let db = null, luot = 0, soMatNa = 0;
 $("#dot").append(...muc.map((m) => new Option(`${m.ten}: ${m.noi || `${m.icons.length} icon`}`, m.id)));
 if (muc.some((m) => m.id === nho.doc("dot"))) $("#dot").value = nho.doc("dot");
 
-const veSvg = (s, x) => { s.innerHTML = x.ve[chon("st")].replaceAll("ID", "k" + soMatNa++); };
+const veSvg = (s, x) => { const st = chon("st"); s.innerHTML = (x[s.dataset.b]?.ve?.[st] ?? x.ve[st]).replaceAll("ID", "k" + soMatNa++); };
 const chay = (s) => { if (!s._x) return; playKeyframes(s, s._x[s.dataset.b].spec); s.getAnimations({ subtree: true }).forEach((a) => { a.playbackRate = +chon("td"); }); };
 const bao = (t) => { $("#loi").hidden = !t; $("#loi-chu").textContent = t; };
 

@@ -258,3 +258,5 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Rãnh chữ V bằng hai nét xoay ngược nhau: toác rộng thì sót mẩu nhọn ở giữa miệng, thêm một nét xoá đứng yên ở giữa.
 - Rãnh xẻ trên đĩa phải dạt theo đĩa, không theo vật chui qua, kẻo rãnh cụt ở mép.
 - Việc gõ hai lần: cú đầu phải giữ ít nhất 3 khung hình và thấy được ở cả bản tô, không thì người xem chỉ nhận ra cú sau.
+- Hình chỉ là mấy chấm rời: bản tự do cho cả cụm bay lên vừa bay vừa xoáy, đừng bung bán kính, kẻo ở 24 px thành mẩu rời.
+- Hai vật tung nhau qua tấm đàn hồi: cho vật dưới về muộn hơn hay sớm hơn 2 khung là đủ kéo khe xa về dưới 4, không phải giảm biên độ.

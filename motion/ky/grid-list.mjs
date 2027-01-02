@@ -18,7 +18,7 @@ const D1 = "1L 0, 9F .86, 12L .86, 14O .6, 17L .6, 19O .25, 22L .25, 24O 0", D2 
 export default {
   y: "Máy đánh chữ: bốn dòng rút tuột vào hai ô, ô trên giật bẹp từng cú, mỗi cú nhả hai dòng dài thêm một khúc, gõ ba cú thì đầy, xuống hàng ô dưới gõ tiếp ba cú",
   ...danhChu(1050, {
-    a: go(BUA), b: go("6L 0, 11S -.8, 26L -.8" + tre(15, BUA).replace(/^.*?26L -.8/, "")),
-    l: [D1, D2, D1, D2].map((m, i) => ({ d: i < 2 ? m : m.replace(/^(\d+)L 0, (\d+)F .86, 12L .86/, (_, p, q) => `${+p + 3}L 0, ${+q + 3}F .86, 27L .86`).replace(/(27L .86)(.*)$/, (_, p, q) => p + tre(15, q)), tx: i < 2 ? DAY : tre(15, DAY) })),
+    a: go(BUA), b: go("15L 0, 20S -.8, 26L -.8" + tre(15, BUA).replace(/^.*?26L -.8/, "")),
+    l: [D1, D2, D1, D2].map((m, i) => ({ d: i < 2 ? m : m.replace(/^(\d+)L 0, (\d+)F .86, 12L .86/, (_, p, q) => `${+p + 12}L 0, ${+q + 12}F .86, 27L .86`).replace(/(27L .86)(.*)$/, (_, p, q) => p + tre(15, q)), tx: i < 2 ? DAY : tre(15, DAY) })),
   }),
 };

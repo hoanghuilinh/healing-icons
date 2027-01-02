@@ -9,7 +9,7 @@ export default {
   y: "Bể chổng góc: cả bể bị hích nghiêng đứng chới với trên góc dưới phải, nước dồn hết một bên, suýt đổ rồi sập phịch về sàn, chồm sang góc trái, nước dềnh lên vỗ ngược từ vách này sang vách kia rồi lặng",
   ...beNuoc(DUR, {
     root: { o: "19 19.6667", r: G, tx: gonMoc(tx, DUR, 0.02, nut), ty: gonMoc(ty, DUR, 0.02, nut) },
-    p: "7S 4, 17S -10, 23S -11, 29S -11, 39S 11, 47S -8, 55S 4, 61S 0", q: "8S 3, 19S -11, 25S -11, 31S -10, 41S 10.5, 49S -7, 57S 3, 63S 0",
+    p: "7S 3.5, 17S -7.5, 23S -8, 29S -8, 39S 8, 47S -6, 55S 3, 61S 0", q: "8S 3, 19S -7.5, 25S -8, 31S -8, 41S 8, 49S -5.5, 57S 2.5, 63S 0",
     pty: "34L 0, 37O -.9, 42S .5, 48S 0", qty: "34L 0, 38O -.9, 43S .5, 49S 0",
   }),
 };

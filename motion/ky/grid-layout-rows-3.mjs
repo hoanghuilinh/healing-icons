@@ -25,7 +25,7 @@ export const beNuoc = (dur, { root, p, q, pty, qty }) => {
 export default {
   y: "Bể nước lắc: cả bể chao sang phải, hai mặt nước ở lại nằm ngang rồi dồn quá lên phía vách, bể trả về thì nước sánh ngược sang bên kia, lớp dưới trễ hơn lớp trên, nhỏ dần rồi lặng ngang",
   ...beNuoc(950, {
-    root: { o: "12 12", r: k60("5S -2.5, 15S 10, 18L 10, 27S -6, 36S 2, 45S 0") },
-    p: "6S 3, 16S -9.5, 20S -10.5, 29S 10.5, 37S -6, 44S 3, 51S 0", q: "8S 3, 18S -9.5, 22S -10, 31S 10, 39S -5.5, 46S 2.5, 53S 0",
+    root: { o: "12 12", r: k60("5S -2.5, 15S 9, 18L 9, 27S -6, 36S 2, 45S 0") },
+    p: "6S 3, 16S -7.5, 20S -8, 29S 8, 37S -5, 44S 2.5, 51S 0", q: "8S 3, 18S -7.5, 22S -8, 31S 8, 39S -4.5, 46S 2, 53S 0",
   }),
 };

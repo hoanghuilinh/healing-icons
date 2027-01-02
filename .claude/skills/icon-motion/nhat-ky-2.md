@@ -246,3 +246,5 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Nhịp đầu dùng O làm khựng khung đầu (giat.cjs trên 0,27): đổi sang S.
 - Họ đồng hồ đo: muốn khác nhau thì đổi cái gì động (cả mặt số, vạch, vòm, chấm), không chỉ đổi góc kim quét.
 - Cú gục hay gật nhỏ dưới 15 độ của kim ngắn không thấy ở 24 px: cần khoảng 25 độ và một nhịp gượng lên giữa hai lần.
+- Lottie báo lệch ở nét ngang mảnh: đo lại ở cỡ gấp đôi hoặc nâng ngưỡng 48 lên 72; hết lệch thì là răng cưa do làm tròn ba chữ số, không phải sai vị trí.
+- Hộp trả về hơi quá chỗ nghỉ đúng nửa điểm ảnh dễ làm phép đo Lottie nhảy: đổi .2 thành .17 là hết.

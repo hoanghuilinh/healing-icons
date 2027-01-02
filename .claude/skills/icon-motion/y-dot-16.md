@@ -53,3 +53,4 @@ Vật ra hẳn khỏi khung khi ý cần: hộp nhảy, tấm đổ, mũi lao ra
 | 2 | xong hai bản, đã soát độc lập và sửa. Hàm: `mocTuong`, `HOP`, `VO`, `KHOI` ở `layout-move-to-bottom.mjs` (mũi đập vạch tường trong hộp; toạ độ khác thì truyền H riêng `{ ten: {chop, canh, duoi}, tuong, nua }`; `dang`: thang, van, u), `hich` ở `layout-main-content.mjs` | move-to-top trong khung lấy đà 40% quãng; main-content Fill ở 16 px khoang trái lúc bị ép chỉ còn vệt xám mảnh |
 | 3 | đang viết, bản nháp có thể chưa kiểm | |
 | 4 | viết xong hai bản, CHỜ SOÁT ĐỘC LẬP. Hàm: `dapTay` (list-checkbox-2), `conDoi` (list-multiple-choice), `nhayVong`, `roi` (list-radio), `hungO` (list-todo), `banhDay` (loading-status) | |
+| 5 | đang viết, bản nháp có thể chưa kiểm | |

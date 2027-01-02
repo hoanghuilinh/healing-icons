@@ -23,8 +23,8 @@ const tam = (a, b, ha, hb, ra, rb = ra) => {
   const w = b - a, d = (hb - ha) / w, qa = Math.min(ra, w / 2), qb = Math.min(rb, w / 2), ta = ha + d * qa, tb = hb - d * qb;
   return `${gonD([[a, 12 - ha + ra], ...(ra ? [[a, 12 - ha, a + qa, 12 - ta]] : []), [b - qb, 12 - tb], ...(rb ? [[b, 12 - hb, b, 12 - hb + rb]] : []), [b, 12 + hb - rb], ...(rb ? [[b, 12 + hb, b - qb, 12 + tb]] : []), [a + qa, 12 + ta], ...(ra ? [[a, 12 + ha, a, 12 + ha - ra]] : [])])}Z`;
 };
-/** Tấm bên hở cạnh trong: cạnh ngoài ở o cao nửa h, hai râu vươn tới i, thấp dần `doc2` mỗi đơn vị; góc tròn nhờ nét dày 2 nối tròn, lùi vào chút cho khớp góc bo lúc nghỉ. */
-const rau = (o, i, h, doc2) => { const y = h - doc2 * Math.abs(i - o), x = Math.min(0.9, 0.7 * Math.abs(i - o)), g = Math.sign(i - o) * x, c = h - doc2 * x; return gonD([[i, 12 - y], [o + g, 12 - c], [o, 13 - h], [o, 11 + h], [o + g, 12 + c], [i, 12 + y]]); };
+/** Tấm bên hở cạnh trong: cạnh ngoài ở o cao nửa h, hai râu vươn tới i, thấp dần `doc2` mỗi đơn vị; góc bo cong cho khớp lúc nghỉ. */
+const rau = (o, i, h, doc2) => { const y = h - doc2 * Math.abs(i - o), x = Math.min(0.9, 0.7 * Math.abs(i - o)), g = Math.sign(i - o) * x, c = h - doc2 * x; return gonD([[i, 12 - y], [o + g, 12 - c], [o, 12 - h, o, 13 - h], [o, 11 + h], [o, 12 + h, o + g, 12 + c], [i, 12 + y]]); };
 /** k: hình lúc u = 1. vao, ra: cạnh tấm giữa phía khép và phía mở chạy tới đâu (đo từ mép phía mở); ngoaiMo, ngoaiKhep: cạnh ngoài hai tấm bên; cao, thap: nửa cao hai cạnh tấm giữa; caoBen: nửa cao cạnh ngoài tấm mở. */
 const hinh = (k, u, them) => {
   const s = Math.abs(u), g = (x) => (u < 0 ? 24 - x : x), P = { a: tr(7.6667, k.ra, s), b: tr(16.3333, k.vao, s), ha: tr(8.3333, k.thap, s), hb: tr(8.3333, k.cao, s) };
@@ -36,13 +36,12 @@ const hinh = (k, u, them) => {
   return lat(P.a - e, P.b + e, P.ha + c, P.hb + c, them === "nen" ? 0 : 1.3333 + c);
 };
 /** u: mốc xoay (1 là hé hết tấm trái, âm là quay ngược); k: hình lúc hé hết; root: mốc cả bàn. */
-export const banXoay = (dur, u, k, root, nac = 0.07) => {
-  const U = doc("tx", u, dur); let giu = 0;
-  const P = dangNe(dur, "v", (t) => { const v = U(t); if (Math.abs(v - giu) > (t > dur * 0.68 ? 0.04 : nac) || !v) giu = v; return [giu]; }, [0.005]);
+export const banXoay = (dur, u, k, root) => {
+  const U = doc("tx", u, dur), P = dangNe(dur, "v", (t) => { const v = U(t), b = v < 0.12 ? 0.04 : 0.08; return [v < 0.12 ? Math.round(v / b) * b : 1 - Math.round((1 - v) / b) * b]; }, [0.01]); // nấc theo lưới cố định để lượt đi và lượt về dùng chung dáng
   const lop = (kieu, loai, c) => { const m = c === 2 ? "var(--hi-c2,currentColor)" : "currentColor"; return `<g data-lop="" style="fill:${kieu === "net" ? "none" : m};stroke:${kieu === "net" ? m : "none"}" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">${P.hinh.map(([p, [v]], i) => `<path ${c === 2 ? 'data-color="color-2" ' : ""}data-part="${p}" d="${v ? [].concat(loai).map((l) => hinh(k, v, l)).join("") : [].concat(loai).map((l) => NGHI[l] ?? NGHI.giuaDuo).join("")}" ${i ? AN : ""}/>`).join("")}</g>`; };
   return { spec: spec(dur, { ...(root ? { root } : {}), ...P.bp }, { tron: true }), ve: { outline: lop("net", "ben", 2) + lop("net", "giua"), "outline-duo": mo(0.3, lop("mang", "nen", 2)) + lop("net", ["giuaDuo", "ben"]), fill: lop("net", "ben", 2) + lop("mang", "dac"), "fill-duo": mo(0.4, lop("mang", "mo", 2)) + lop("mang", "dac") } };
 };
 export default {
   y: "Vặn bàn trưng bày: bàn bị ghì ngược một chút, rồi xoay sang phải, tấm giữa quay nghiêng về bên phải cạnh gần cao lên cạnh xa thấp xuống, tấm trái hé mở rộng ra cho xem, tấm phải khép mỏng dính mép, khựng một nhịp, rồi lò xo trục kéo bàn quay về lố nhẹ qua bên kia và dừng",
-  ...banXoay(900, "150S -.27, 180L -.27, 375S 1, 450L 1, 660S -.16, 820S 0", { ra: 12.3, vao: 18.2, thap: 6.9, cao: 9.2, ngoaiMo: 2, caoBen: 7.9, ngoaiKhep: 22.2, caoKhep: 7.2 }),
+  ...banXoay(900, "150S -.27, 180L -.27, 375S 1, 450L 1, 660S -.16, 820S 0", { ra: 12.3, vao: 18.2, thap: 6.9, cao: 9.2, ngoaiMo: 2, caoBen: 7.1, ngoaiKhep: 22.2, caoKhep: 7.2 }),
 };

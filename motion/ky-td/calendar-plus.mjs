@@ -5,11 +5,11 @@ import { moc, dua } from "./_vien.mjs";
 import { thieuLich, hinhLich } from "./_lich.mjs";
 const DUR = 980, HAI = thieuLich(9, 15.31);
 const DAU = { o: "19.6667 17", deu: 90, r: "130O -20, 150L -20, 360S 97, 520G 88, 660G 90", tx: "130O 1.1, 150L 1.1, 340G -3.4, 400L -3.4, 600G .3, 720G 0", ty: "150L 0, 340G -1, 400L -1, 600G 0" };
-// Tờ lịch trượt ngang phẳng, không nghiêng; khoen vướng đinh nên chóp khoen ở lại, gốc khoen bị kéo đi: khoen ngả rạp rồi giật tờ lịch về.
+// Tờ lịch trượt ngang phẳng, không nghiêng; gốc khoen đi theo lịch, chóp khoen trễ lại nên khoen ngả rạp, lúc lịch về thì quật sang bên kia.
 const than = { o: "12 22", tx: "225L 0, 400O -5.3, 450L -5.3, 640G .9, 760G -.2, 860G 0" };
 const M = dua(DUR, DAU), d4 = [[16.3333, 17], [23, 17], [19.6667, 13.6667], [19.6667, 20.3333]];
 export default {
-  y: "Dấu cộng lùi ra rồi xoay bung to, húc tờ lịch trượt ngang hẳn ra ngoài mép trái, hai khoen vướng đinh ngả rạp ghì lại, rồi giật tờ lịch trở về, khoen quật theo sang bên kia",
+  y: "Dấu cộng lùi ra rồi xoay bung to, húc tờ lịch trượt ngang hẳn ra ngoài mép trái, hai khoen ngả rạp theo đà, rồi tờ lịch trượt về chỗ, khoen quật sang bên kia",
   spec: spec(DUR, {
     than,
     v1: { o: "7.6667 4.3333", up: "than", r: "225L 0, 370O 42, 455L 42, 640G -20, 770G 7, 890G 0" },

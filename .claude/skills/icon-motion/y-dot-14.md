@@ -62,4 +62,4 @@ Ba nguy cơ lớn nhất: hơn hai mươi icon "ký hiệu trong ô vuông" cùn
 | 14 | xong hai bản, đã soát độc lập và sửa. Hàm: `chuiAo` ở `window-resize-y.mjs`, `banDa` ở `window-share.mjs`, `domino` ở `workflow.mjs`, `keoXich` ở `add-section.mjs`, `tang` ở `alert-info.mjs` | add-section: khoảng 3 khung dấu cộng chéo thành dấu nhân, nét đứt dính tấm trái (cố ý), tự do tràn 2,6; alert-info 16 px chấm mờ lúc bay; workflow trong khung nhẹ |
 | 15 | đang viết, bản nháp có thể chưa kiểm | |
 | 16 | đang viết, bản nháp có thể chưa kiểm | |
-| 17 | đang viết, bản nháp có thể chưa kiểm | |
+| 17 | viết xong hai bản, CHỜ SOÁT ĐỘC LẬP. Hàm chung cho họ border ở `border-bottom.mjs`: `CO` (5 toạ độ lưới), `luoi((c, r) => c === 0)` (danh sách chấm, bỏ ô có vạch), `veVien({ vach, nen, nhom, an })` (4 style), `nhan(mốc, k, tre)`, `sanNhun`; `thuoc` ở bottom-left, `khau` ở bottom-right, `che` ở center-x, `quatDay`, `gon` ở center-y | |

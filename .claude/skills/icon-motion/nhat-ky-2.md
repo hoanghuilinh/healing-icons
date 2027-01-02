@@ -272,3 +272,6 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Hai dây rung cạnh nhau ở Fill phải võng cùng chiều, dây sau trễ 2 đến 3 khung: ngược chiều thì ô giữa thành quả bóng.
 - Nội dung cuộn qua cửa sổ: vuốt nhanh khoảng 13 khung đường G, đoạn bị cắt dưới 100 ms mới đọc ra cuộn, lâu hơn là giống lỗi vẽ.
 - Mặt nạ vách nới 4 ra ngoài hai đầu: nới 1 thì 16 và 20 px có sợi mờ cả lúc nghỉ.
+- Dấu tích đổ quá khoảng 20 độ thành chữ L, ngửa quá 6 độ thành kim đồng hồ.
+- Chấm văng bị khe 4 chặn thì cho cả icon bật hay chồm theo, ra ngoài thêm mà khe không đổi.
+- Núm trượt phải chừa phần thanh còn lại dài hơn bề dày nét, không thì còn một chấm tròn thừa.

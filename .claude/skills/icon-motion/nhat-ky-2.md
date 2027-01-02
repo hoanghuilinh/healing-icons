@@ -233,3 +233,4 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Mũi trong hộp hở góc mà ngửa đúng 45 độ thì hai cánh khép với cạnh hộp thành ô vuông kín: dừng ở khoảng 14 độ.
 - Thân mũi đổi theo nấc thì ngạnh phải vẽ liền trong nấc thân; ngạnh chạy liên tục thì ở 75 đến 144 Hz cuối thân lòi khỏi chóp tới 2 đơn vị, dam.ts không bắt được vì hai bộ phận vốn chạm nhau.
 - Đo cả khe XA: mũi về phải sớm hơn hoặc cùng lúc hộp phồng lại, không thì rời nhau 5 đến 6 đơn vị.
+- Nét mới tách đôi: chỉ vẽ khe khi đủ hở (trên 0,35), không thì hai đầu tròn chồng nhau thành gai trong một khung hình.

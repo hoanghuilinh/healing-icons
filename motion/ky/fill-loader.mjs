@@ -25,7 +25,7 @@ export const napDay = (dur, dau, v, { root, sai = 0.25, yen = 0.09 } = {}) => {
 const CAO = (a, b) => `${a}L 1, ${a + 4}O 1.35, ${b}L 1.35, ${b + 7}S 1`;
 export default {
   y: "Nạp đầy: ba vạch nhích dồn về đầu trái lấy đà, rồi lần lượt phóng hết ống sang phải, vạch nào tới nơi thì đầu phải của ống phình thêm một nấc, căng hết cỡ thì ống bóp lại đẩy từng vạch dội về chỗ cũ",
-  ...napDay(1000, { trai: "6S .5, 9L .5, 15S -.3, 30L -.3, 37S .9, 46S -.15, 54S 0", phai: "6S -.5, 13L -.5, 16O 1, 18S .8, 20O 1.9, 22S 1.7, 24O 2.9, 29L 2.9, 40S -.6, 47S .2, 54S 0" }, [
+  ...napDay(1000, { trai: "6S .5, 9L .5, 15S .1, 22S .5, 29L .5, 37S .8, 46S -.15, 54S 0", phai: "6S -.5, 13L -.5, 16O .9, 18S .8, 20O 1.3, 22S 1.2, 24O 1.7, 29L 1.7, 40S -.5, 47S .2, 54S 0" }, [
     { tx: "6S -.5, 11L -.5, 22F 8.3, 28L 8.3, 37S -.4, 46S .15, 53S 0", sy: CAO(21, 28) },
     { tx: "6S -.82, 9L -.82, 18.5F 8, 30L 8, 40S -.3, 48S .1, 54S 0", sy: CAO(17.5, 30) },
     { tx: "6S -1.14, 7L -1.14, 15F 7.7, 32L 7.7, 43S -.2, 51S 0", sy: CAO(14, 32) },

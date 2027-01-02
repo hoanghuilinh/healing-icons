@@ -22,7 +22,7 @@ const cat = (S, u, v) => S.flatMap((D) => {
 });
 const le = (x) => +x.toFixed(1), viet = (S) => { const s = (V) => V.map((x) => `${le(x)}`.replace(/^(-?)0\./, "$1.")).reduce((p, x) => p + (p && x[0] !== "-" ? " " : "") + x, ""); let q = S[0][0].map(le); return `M${s(q)}` + S.map(([, ...V]) => { const W = V.map((p) => p.map(le)), o = (V.length > 1 ? "c" : "l") + s(W.flatMap(([x, y]) => [x - q[0], y - q[1]])); q = W.at(-1); return o; }).join(""); };
 /** Nấc [y0, đuôi chạy tới đâu (x), khe mở mấy phần]. an: khe phía trái chỉ hở sát nét trên (Fill Duo: nửa trái chui dưới nét đậm). */
-const ve = ([y0, xt, g], y1, an) => { const S = duong(y0, y1), phan = g > 0.05 ? [[xt, 10 - NUA * (an ? 0.2 : g)], [Math.max(xt, 10 + NUA * g), X1]] : [[xt, X1]]; return phan.filter(([u, v]) => v - u > 0.05).map(([u, v]) => viet(cat(S, u, v))).join(""); };
+const ve = ([y0, xt, g], y1, an) => { const S = duong(y0, y1), phan = g > 0.35 ? [[xt, 10 - NUA * (an ? 0.2 : g)], [Math.max(xt, 10 + NUA * g), X1]] : [[xt, X1]]; return phan.filter(([u, v]) => v - u > 0.05).map(([u, v]) => viet(cat(S, u, v))).join(""); };
 /** Đầu mũi rời chỉ hiện trong lúc hình nghỉ (đã có sẵn đầu mũi) tắt: lấy đúng mốc tắt đầu tiên và mốc hiện cuối cùng của hình nghỉ. */
 const bu = (op) => { const M = op.split(", ").map((x) => x.split("L ").map(Number)), i = M.findIndex((m) => m[1] === 0), j = M.findLastIndex((m) => m[1] === 0), a = M[i - 1][0] + 0.4, b = M[j][0]; return `0L 0, ${so(a)}L 0, ${so(a + 0.6)}L 1, ${so(b - 0.4)}L 1, ${so(b + 0.2)}L 0`; };
 const lech = (p, q) => Math.max(Math.abs(p[0] - q[0]) * (Math.min(p[1], q[1]) > C1 ? 0 : 1), Math.abs(p[1] - q[1]), NUA * Math.abs(p[2] - q[2]));

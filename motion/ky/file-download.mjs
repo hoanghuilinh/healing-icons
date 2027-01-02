@@ -6,7 +6,7 @@ export default {
   y: "Mũi tên co mình nhấc lên rồi rơi thẳng xuống đáy trang, trang giấy lún nặng theo, góc giấy gập bật hé lên rồi khép lại",
   spec: spec(DUR, {
     // Dấu nằm sát mép 24: lúc động giữ lùi vào 0,1 để nét làm tròn của trình duyệt không lem ra ngoài khung.
-    ten: { o: "19.6667 24", tx: "100G -.1333, 897L -.1333, 899L 0", ty: "190O -2.6667, 230G -2.6667, 370F -.16, 897L -.16, 899L 0", sy: "190O .8, 230G .8, 360F 1.04, 440O .8, 660P 1" },
+    ten: { o: "19.6667 24", tx: "100G -.1333, 897L -.1333, 899L 0", ty: "190S -2.6667, 230G -2.6667, 370F -.16, 897L -.16, 899L 0", sy: "190S .8, 230G .8, 360F 1.04, 440O .8, 660P 1" },
     than: { o: "12 22.6667", ty: "365L 0, 460O .5333, 660G -.16, 800G 0", sy: "365L 1, 460O .95, 660G 1.01, 800G 1", r: "365L 0, 460O 2, 660G -.6, 800G 0" },
     ...gap(DUR, "370L 1, 490O .45, 660G 1.08, 800G 1"),
   }, { tron: true }),

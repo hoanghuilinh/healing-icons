@@ -3,12 +3,12 @@ import goc from "../ky/file-plus.mjs";
 import { moc, dua } from "./_vien.mjs";
 import { thieuGiay, phat, hinhGiay } from "./_giay.mjs";
 const DUR = 1000, HAI = thieuGiay(10.3947, 15.7427);
-const DAU = { o: "19.6667 17.6667", deu: 90, r: "130S -24, 155L -24, 440S 186, 590G 178, 730G 180", tx: "130S 1.1, 155L 1.1, 350G -.8, 430L -.8, 640G .2, 760G 0", ty: "130S 1, 155L 1, 320G .2, 430L .2, 640G 0" };
+const DAU = { o: "19.6667 17.6667", deu: 90, r: "130S -18, 155L -18, 345S 97, 500G 88, 730G 90", tx: "130S 1.1, 155L 1.1, 350G -.8, 430L -.8, 640G .2, 760G 0", ty: "130S 1, 155L 1, 320G .2, 430L .2, 640G 0" };
 // Tờ giấy treo ở góc trên phải, bị cánh dấu cộng quạt tung lên bên trái rồi rủ về.
-const than = { o: "18.6667 7", r: "236L 0, 455O 21, 510S 21.5, 720S -3.8, 870S 1.2, 970S 0" };
+const than = { o: "18.6667 7", r: "230L 0, 455O 21, 510S 21.5, 720S -3.8, 870S 1.2, 970S 0" };
 const M = dua(DUR, DAU), d4 = [[16.3333, 17.6667], [23, 17.6667], [19.6667, 14.3333], [19.6667, 21]];
 export default {
-  y: "Dấu cộng vặn ngược lấy đà rồi quay tít nửa vòng như cánh quạt, quạt cả tờ giấy vung lên sang trái quanh góc trên phải, góc gập phất trễ, rồi tờ giấy rủ về quá đà một chút và treo thẳng",
+  y: "Dấu cộng vặn ngược lấy đà rồi bật to xoay một phần tư vòng như cánh quạt, quạt cả tờ giấy vung lên sang trái quanh góc trên phải, góc gập phất trễ, rồi tờ giấy rủ về quá đà một chút và treo thẳng",
   spec: spec(DUR, {
     than, ...phat(DUR, "270L 1, 430O .55, 640S 1.1, 800G .92, 930G 1"),
     dau: { ...DAU, s: "130S .84, 155L .84, 345G 1.16, 430L 1.16, 620G .97, 740G 1" },

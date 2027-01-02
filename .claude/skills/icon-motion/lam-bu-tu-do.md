@@ -171,5 +171,5 @@ Cùng một vật, cùng câu chuyện với bản trong khung, nhưng vật đ�
 | 3 | xong, đã soát và sửa. Bản trong khung: giữ cả năm | eye 29 KB, Fill còn vệt xám rất mờ lúc khép; key gần bản trong khung nhất |
 | 4 | đang viết, bản nháp có thể chưa kiểm | |
 | 5 | xong, đã soát và sửa. Bản trong khung: giữ cả năm | scissors nhát hai cách giấy 3,5 đến 4 (khớp nhịp, không chạm), giấy mờ ở 16 px Fill Duo; alarm-clock khó thấy chuông gõ ở 16 px |
-| 6 | đang viết, bản nháp có thể chưa kiểm | |
+| 6 | viết xong bản tự do, CHỜ SOÁT. Bản trong khung: giữ cả ba | |
 | 7 | đang viết, bản nháp có thể chưa kiểm | |

@@ -263,3 +263,5 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Vật kéo giật khung: khung chỉ được bật sau khi vật gần chạm đích, không thì mất nhân quả.
 - Lưới bốn ô văng ra: ô đứng ngoài cũng phải dạt ít (khoảng 1,2), văng đều cả bốn là thành mẩu rời ở 24 px.
 - so-xuat báo lệch trên 1% ở đúng một mốc: đo lại mốc đó cộng 0,1 ms, tụt hẳn là báo động giả.
+- Ống phình một đầu: thân phải nở theo một chút; thân thót lại thì thành bóng đèn hay cái thìa ngay.
+- Ô đổi cỡ theo nấc 30 đến 40 KB chuyển sang mặt nạ trượt còn 11 đến 13 KB, mượt hơn; mép phải chạy cùng mép trên dưới thì góc phải phải đi theo mép phải.

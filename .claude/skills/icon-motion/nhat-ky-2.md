@@ -298,3 +298,5 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Chuỗi truyền khép vòng: vật cuối chạm vật đầu thì vật đầu cũng phải phản ứng.
 - Lặp ba lần đều nhịp thì nhàm: một cái, khựng, rồi hai cái dồn nhanh và nông dần.
 - Ghép hai nửa màn: nới miếng lót ở tim, không thì 20 px có sợi mờ cả lúc nghỉ.
+- Mốc co giãn của núm phải rơi đúng khung 60 Hz: lệch nửa khung là đầu thanh chọc vào lòng núm, không lệnh nào báo.
+- Ba núm cùng dồn một mép quá 100 ms thì đọc ra danh sách gạch đầu dòng: cho núm đuổi xuất phát trễ hơn.

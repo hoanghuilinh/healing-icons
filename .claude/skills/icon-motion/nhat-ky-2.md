@@ -278,3 +278,6 @@ Dựa trên bảng "Dấu đi kèm" trong `ho-vat.md`; động từ đã có ở
 - Chuỗi treo đung đưa: hạt dưới phải trễ cùng chiều góc quay, trễ ngược chiều thì tự triệt tiêu, nhìn như đứng yên.
 - Hạt tung khỏi vòng: cho so le vào trong và ra ngoài, lệch nhỏ thì chỉ thấy vòng méo.
 - Vạch rời và cung chung một vòng phải nhận cùng kênh co giãn, không thì có cục u ở chỗ nuốt.
+- Dấu cộng xoay theo khấc thì mỗi khấc phải đủ 90 độ: dừng ở 30 hay 60 độ đọc là dấu X.
+- Giật vật đi để vật kia hẫng: vật bị giật phải đi xong trước 2 đến 3 khung, cùng lúc thì chỉ thấy bập bênh.
+- Hai giọt khác màu nhập lại: cho đậm dần vài khung trước khi chạm, đừng đổi màu đúng lúc chạm.

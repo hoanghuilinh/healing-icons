@@ -22,8 +22,8 @@ export const VE = veVong({
 export default {
   y: "Tăng âm lượng: núm trên lùi một chút rồi gạt sang phải ba nấc, mỗi nấc vòng phồng lên một cỡ như loa dập, tới nấc cuối thì căng hết cỡ, núm dưới gạt phắt sang trái xả hết, vòng xẹp hụt xuống rồi cả hai núm trượt về",
   spec: gat(1000, {
-    tren: "5S -.9, 7L -.9, 11O .6, 14L .6, 18O 2.1, 21L 2.1, 25O 3.6, 33L 3.6, 42S -.4, 51S 0",
-    duoi: "26L 0, 30S .6, 31L .6, 38O -3.6, 43L -3.6, 54S .25, 59S 0",
+    tren: "5S -.9, 7L -.9, 11O .6, 14L .6, 18O 1.8, 21L 1.8, 25O 3, 33L 3, 42S -.4, 51S 0",
+    duoi: "26L 0, 30S .6, 31L .6, 38O -3, 43L -3, 54S .25, 59S 0",
     tach: "12L 0, 17O .8, 42L .8, 50S 0",
     vong: Object.fromEntries(["doc", "ngang"].map((k) => [k, "5S -.03, 7L -.03, 11O .05, 14S .02, 18O .085, 21S .055, 25O .125, 33L .115, 47S -.04, 54S .01, 59S 0"])),
   }),

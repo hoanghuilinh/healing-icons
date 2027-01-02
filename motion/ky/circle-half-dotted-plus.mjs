@@ -34,8 +34,8 @@ export const VE = {
 export default {
   y: "Bóp bình xịt: nửa vòng liền là má bơm căng phồng hít hơi, bảy chấm bị hút vào trong, rồi má bơm bị bóp xẹp lép, dấu cộng bị ép nhỏ nét ngang và dài nét dọc, bảy chấm phụt toé sang trái, buông tay thì bình phồng lại hút chấm về",
   spec: bop(900, {
-    bom: "9S .9, 11L .9, 20S -3.2, 27L -3.2, 38S .7, 52S 0", xit: "9S -1.9, 11L -1.9, 21O 1.15, 27L 1.15, 39S -.7, 52S 0",
-    ngang: "9S .3, 11L .3, 20S -1.5, 27L -1.5, 38S .3, 52S 0", cao: "11L 0, 20S .9, 27L .9, 38S -.2, 52S 0", dat: "9S .4, 11L .4, 20S -.8, 27L -.8, 38S .2, 52S 0",
+    bom: "7S .9, 8L .9, 17S -3.2, 26L -3.2, 38S .7, 52S 0", xit: "7S -2, 8L -2, 18O 1.15, 26L 1.15, 39S -.7, 52S 0",
+    ngang: "7S .5, 8L .5, 17S -1.7, 26L -1.7, 38S .3, 52S 0", cao: "7S -.5, 8L -.5, 17S .9, 26L .9, 38S -.2, 52S 0", dat: "7S .4, 8L .4, 16S -1.2, 26L -1.2, 38S .2, 52S 0",
   }),
   ve: VE,
 };

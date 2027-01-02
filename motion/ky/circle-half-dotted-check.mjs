@@ -10,8 +10,8 @@ export const CUNG = "M12 2.3333C17.3387 2.3333 21.6667 6.6613 21.6667 12 21.6667
 // Nền nhạt chia hai nửa chung một lớp: nửa phải đi cùng nửa vòng liền, nửa trái co vào khi chấm thụt để không lộ mép ra ngoài chấm.
 const nuaDia = (phia) => `M12 2.3333A9.6667 9.6667 0 0 ${phia > 0 ? 1 : 0} 12 21.6667H${12 - 0.5 * phia}V2.3333Z`, NEN = mo(0.3, mang("nt", nuaDia(-1), 2), mang("cung", nuaDia(1), 2));
 const TICH = "M7.6667 12.3333 10.6667 15.6667 16.3333 8.3333", cham = (c) => veCham(c).join("");
-/** cung: kênh của nửa vòng liền (gốc ở tâm), tich: kênh của dấu tích (gốc ở khuỷu), nen: cỡ ngang của nửa nền trái. */
-export const ngoi = (dur, { ra, to, cung, tich, nen }) => { const K = (o) => Object.fromEntries(Object.entries(o).map(([k, m]) => [k, k60(m)])); return spec(dur, { ...chamRa(ra, to), cung: { o: "12 12", ...K(cung) }, nt: { o: "12 12", ...K(cung), sx: k60(nen) }, tich: { o: "10.6667 15.6667", ...K(tich) } }, { tron: true }); };
+/** cung: kênh của nửa vòng liền (gốc ở tâm), tich: kênh của dấu tích (gốc ở khuỷu), nen: cỡ ngang của nửa nền trái, ca: kênh của cả icon. */
+export const ngoi = (dur, { ra, to, cung, tich, nen, ca }) => { const K = (o) => Object.fromEntries(Object.entries(o).map(([k, m]) => [k, k60(m)])); return spec(dur, { ...(ca ? { root: { o: "12 12", ...K(ca) } } : {}), ...chamRa(ra, to), cung: { o: "12 12", ...K(cung) }, nt: { o: "12 12", ...K(cung), sx: k60(nen) }, tich: { o: "10.6667 15.6667", ...K(tich) } }, { tron: true }); };
 export const VE = {
   outline: net("cung", CUNG) + cham(1) + net("tich", TICH, 2),
   "outline-duo": NEN + net("cung", CUNG) + cham(1) + net("tich", TICH),
@@ -25,7 +25,7 @@ export default {
     to: (i) => `${1 + 3 * i}L 1, ${5 + 3 * i}S .85, ${9 + 3 * i}S 1.25, ${10 + 3 * i}L 1.25, ${18 + 3 * i}S 1`,
     nen: "5S .93, 27L .93, 37S 1",
     cung: { tx: "18L 0, 26S -.6, 27L -.6, 31O 1.15, 33L 1.15, 42S -.25, 50S 0" },
-    tich: { r: "13S 30, 27L 30, 36S -12, 46S 5, 55S 0", tx: "13S -1.4, 27L -1.4, 36S 0, 46S 0", ty: "13S .5, 27L .5, 34O -1.7, 36L -1.7, 46F .5, 55S 0" },
+    tich: { r: "13S 19, 27L 19, 36S -6, 46S 4, 55S 0", tx: "13S -1.4, 27L -1.4, 36S -.8, 46S 0", ty: "13S 1.3, 27L 1.3, 34O -1.7, 36L -1.7, 46F .5, 55S 0" },
   }),
   ve: VE,
 };

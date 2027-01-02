@@ -9,7 +9,7 @@ export default {
     // Bản tô: trong mây mũi tên là lỗ khoét, ra khỏi đáy mây thì thành mảng đặc, nên phải rơi xa hơn mới ló hẳn đầu ra.
     tent: { o: "12 16.6667", ty: "185S -2, 210L -2, 390F 6.1333, 470O 7.0667, 720G -.3333, 870G 0", sy: "185S .88, 210L .88, 380F 1.05, 470O 1" },
     // Bật lên thì đáy mây nhấc nhiều hơn đỉnh, để chừa khe thoáng trên đầu mũi tên.
-    may: { o: "12 20", ty: "230L 0, 430O -3.0667, 700G .1333, 850G 0", sy: "185S .93, 210L .93, 430O .94, 700G .98, 850G 1", sx: "185S 1.02, 210L 1.02, 430O 1, 700G 1.01, 850G 1" },
+    may: { o: "12 20", ty: "300L 0, 450O -3.0667, 700G .1333, 850G 0", sy: "185S .93, 300L .93, 450O .94, 700G .98, 850G 1", sx: "185S 1.02, 300L 1.02, 450O 1, 700G 1.01, 850G 1" },
   }),
   ve: {
     outline: net("may", MAY) + net("ten", TEN, 2),

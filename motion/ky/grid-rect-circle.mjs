@@ -38,7 +38,7 @@ const lan = (x, y) => ({ tx: `9L 0, 20S ${x}, 27S ${x * 0.8}, 36S 0`, ty: `9L 0,
 const D = datNan(950, O, {
   a: { ...V, ...lan(-0.9, -0.9), r: "5S -12, 13S 30, 27S 0, 31L 0, 37S 9, 45S 0" }, c: { ...V, ...lan(0.9, 0.9), r: "5S -12, 13S 30, 27S 0, 31L 0, 37S 9, 45S 0" },
   b: { ...T, r: "11L 0, 17S 14, 23S -9, 29S 0" }, d: { ...T, r: "11L 0, 17S -14, 23S 9, 29S 0" },
-}, 0.4, 0.16);
+}, 0.5, 0.2);
 export default {
   y: "Đất nặn: hai ô vuông bị bàn tay vê cho lăn tròn, cùng lúc hai cục tròn bị nắn ra góc thành vuông ngồi phịch xuống chao nghiêng, giữ một nhịp, rồi cả bốn bật trả lại hình của mình",
   spec: spec(950, D.bp, { tron: true }), ve: veNan(D),

@@ -21,7 +21,7 @@ export default {
   y: "Kéo mành: dòng trên nhấc lên rồi rơi tuột xuống, xô dòng giữa dồn lên dòng cuối thành một chồng sát đáy, đuôi mũi tên như dây kéo cũng tuột dọc vòng cung theo, rồi mành giãn đều trở lại từ dưới lên",
   spec: manh(950, {
     rut: "10L 0, 23F 11.5, 28L 11.5, 45S 0", ten: { ty: "8S -1, 10L -1, 22F 1.4, 27L 1.4, 42S -.3, 52S 0" },
-    d1: { ty: "8S -1.6, 10L -1.6, 18F 3.5, 23O 9.3333, 27L 9.3333, 44S -.5, 54S 0" }, d2: { ty: "18L 0, 23O 6, 27.5L 6, 41S -.5, 51S 0" }, d3: { ty: "18.5L 0, 23.5O 2.6667, 28L 2.6667, 37S -.5, 48S 0" },
+    d1: { ty: "8S -1.6, 10L -1.6, 18F 3.5, 23O 9.3333, 27L 9.3333, 44S -.5, 54S 0" }, d2: { ty: "8S -.8, 10L -.8, 18F 0, 23O 6, 27.5L 6, 41S -.5, 51S 0" }, d3: { ty: "18.5L 0, 23.5O 2.6667, 28L 2.6667, 37S -.5, 48S 0" },
   }),
   ve: VE,
 };

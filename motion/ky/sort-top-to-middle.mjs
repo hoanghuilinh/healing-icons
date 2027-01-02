@@ -34,7 +34,7 @@ export const veMang = ({ nac, long: nacLong }) => {
 const B = mangTruot(950, {
   nghieng: "8L 0, 18S 14, 25L 14, 31S 5, 36S 9, 48S -1, 55S 0", mui: "10S 2.5, 12L 2.5, 19F -1.5, 22O -1.8, 29S 1.4, 36F -1.1, 38L -1.1, 47S .2, 54S 0",
   tuot: { ty: "10S -.3, 12L -.3, 21F 1, 23L 1, 30S 0, 37F .5, 46S 0" },
-  gach: { tx: "19.2L 0, 24O -1.85, 31S -.6, 36L -.6, 39O -1.3, 49S 0", ty: "15L 0, 21F 1, 23L 1, 30S 0, 37F .5, 46S 0" }, vo: "18L 0, 23O 2.4, 30S .2, 35L .2, 39O 1.3, 46S -.3, 54S 0",
+  gach: { tx: "18.7L 0, 23O -1.85, 31S -.6, 36L -.6, 39O -1.3, 49S 0", ty: "15L 0, 21F 1, 23L 1, 30S 0, 37F .5, 46S 0" }, vo: "18L 0, 23O 2.4, 30S .2, 35L .2, 39O 1.3, 46S -.3, 54S 0",
 });
 export default {
   y: "Cầu trượt: dòng trên nhấc đầu trái dựng thành máng dốc, mũi tên lùi vào khúc cong rồi bị đổ tuột ra, húc mẩu gạch dạt đi, dội lại húc thêm nhịp nhỏ nữa, dòng dưới võng xuống đỡ hai lần theo, rồi máng hạ nằm ngang",

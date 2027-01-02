@@ -5,10 +5,10 @@ import { VO, KHOI, gon } from "./layout-move-to-bottom.mjs";
 import { muiV } from "./sidebar-left-hide.mjs";
 // Vách là một đường dài: phần trên đã áp vào mép phải (x = 21,6667), phần dưới còn ở chỗ cũ (x = 15,6667), nối nhau bằng một khúc lượn. Kéo cả đường xuống là vách được miết dần vào mép từ trên xuống; khúc lượn ra khỏi đáy hộp thì dời ngang cả đường là vách thẳng trở về.
 // Hết lượt phần trên của đường đang đứng đúng chỗ phần dưới lúc nghỉ, hình trùng khít.
-const T = { chop: [11, 12], canh: [[7.6667, 8.6667], [7.6667, 15.3333]], huong: 1 }, Y0 = -6, CAO = 8.5, XA = 29, RAD = Math.PI / 180;
-const n4 = (v) => +v.toFixed(4), luon = (e) => `M${n4(21.6667 - e)} -46V${Y0}C${n4(21.6667 - e)} ${Y0 + 3.6} ${n4(15.6667 - e)} ${Y0 + CAO - 3.6} ${n4(15.6667 - e)} ${Y0 + CAO}V66`;
+const T = { chop: [11, 12], canh: [[7.6667, 8.6667], [7.6667, 15.3333]], huong: 1 }, Y0 = -8.5, CAO = 11, TAY = 5, XA = 31.5, RAD = Math.PI / 180;
+const n4 = (v) => +v.toFixed(4), luon = (e) => `M${n4(21.6667 - e)} -46V${Y0}C${n4(21.6667 - e)} ${Y0 + TAY} ${n4(15.6667 - e)} ${Y0 + CAO - TAY} ${n4(15.6667 - e)} ${Y0 + CAO}V66`;
 // Điểm trên khúc lượn và hai phần thẳng, tính lúc nghỉ.
-const DIEM = [...Array.from({ length: 41 }, (_, i) => { const u = i / 40, v = 1 - u; return [21.6667 * (v ** 3 + 3 * v * v * u) + 15.6667 * (3 * v * u * u + u ** 3), Y0 + 3 * v * v * u * 3.6 + 3 * v * u * u * (CAO - 3.6) + u ** 3 * CAO]; }), ...Array.from({ length: 30 }, (_, i) => [15.6667, Y0 + CAO + 0.5 * (i + 1)])];
+const DIEM = [...Array.from({ length: 41 }, (_, i) => { const u = i / 40, v = 1 - u; return [21.6667 * (v ** 3 + 3 * v * v * u) + 15.6667 * (3 * v * u * u + u ** 3), Y0 + 3 * v * v * u * TAY + 3 * v * u * u * (CAO - TAY) + u ** 3 * CAO]; }), ...Array.from({ length: 30 }, (_, i) => [15.6667, Y0 + CAO + 0.5 * (i + 1)])];
 /**
  * mui: { tx, ty, cup } mũi V; miet: [từ, tới] lúc mũi miết, khúc lượn đi xuống đúng bằng chỗ mũi ép tới (khe 0,75); chay: mốc khúc lượn đi nốt ra khỏi đáy (giá trị từ 0 tới 1, bắt đầu từ lúc thôi miết);
  * ve: mốc vách dời ngang, -6 là về chỗ; ca: cả hộp.
@@ -34,9 +34,9 @@ export const mietVach = (dur, { mui, miet: [t1, t2], chay, ve, ca: { o = "12 12"
 };
 export default {
   y: "Miết vách vào mép: mũi V ngóc lên lùi lấy đà, ép đầu trên của vách dính vào mép phải rồi miết một đường xuống, vách lượn theo và dán dần vào mép từ trên xuống tới đáy, thanh bên biến mất, giữ một nhịp rồi vách bong ra đẩy mũi V về chỗ",
-  ...gon(mietVach(950, {
-    mui: { tx: "130S -1.3, 145L -1.3, 400S 7.8, 570L 7.8, 740G -.5, 850S .1, 930S 0", ty: "130S -2, 250L -2, 430S 2, 590L 2, 760S -.2, 880S 0", cup: "145L 0, 250S 8, 400L 8, 470S -3, 570L -3, 730S 2, 860S 0" },
-    miet: [145, 430], chay: "430L 0, 510L 1", ve: "570L 0, 740G -6.45, 850S -5.88, 930S -6",
-    ca: { tx: "130S -.3, 220S 0, 400S .8, 580L .8, 750S -.3, 890S 0", ty: "250L 0, 470S .8, 580L .8, 750S -.2, 890S 0" },
+  ...gon(mietVach(1020, {
+    mui: { tx: "175S -1.3, 210L -1.3, 465S 7.8, 645L 7.8, 815G -.5, 925S .1, 1000S 0", ty: "175S -2, 315L -2, 495S 2, 590G 0", cup: "210L 0, 315S 8, 465L 8, 540S -3, 645L -3, 805S 2, 930S 0" },
+    miet: [210, 495], chay: "495L 0, 575L 1", ve: "645L 0, 815G -6.45, 925S -5.88, 1000S -6",
+    ca: { tx: "175S -.3, 285S 0, 465S .8, 655L .8, 825S -.3, 960S 0", ty: "315L 0, 535S .8, 655L .8, 825S -.2, 960S 0" },
   })),
 };

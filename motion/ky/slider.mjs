@@ -1,33 +1,37 @@
 import { spec, net, mang, mo, khoet, den } from "./_dung.mjs";
+import { doc, ghi } from "../ky-td/_td.mjs";
+import { nhe } from "./download-2.mjs";
 import { gon } from "./layout-move-to-bottom.mjs";
 const dia = (x, y, r) => `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0 ${r} ${r} 0 1 0 ${-2 * r} 0Z`;
-// Rơi và bay viết bằng bốn đoạn thẳng theo đường ném. Hai núm giống hệt nhau và hình xoay nửa vòng quanh tâm vẫn trùng, nên hết lượt hai núm nằm ở chỗ của nhau mà hình nghỉ không đổi.
-// Thanh vẽ liền hết chiều dài; núm khoét chỗ mình đứng trên cả hai thanh, đi tới đâu khoét tới đó. Bản tô đặt tâm núm lệch ra 1/3 mỗi bên nên có bộ phận con bù dần khi trượt.
-const A = [17, 7.6667], B = [7, 16.3333], thanh = (y) => `M3.6667 ${y}H20.3333`, lech = (k, [x, y]) => [+(x + k / 3).toFixed(4), y];
-/** a, b: { tx, ty } núm trên và núm dưới; sang: [từ, tới] lúc hai núm trượt; khe: cỡ khoảng khoét quanh hai núm ở bản tô, hẹp lại lúc núm băng qua thanh để thanh không vỡ vụn; tren, duoi: kênh của hai thanh (xoay quanh giữa thanh); ca: cả icon. */
-export const phongBi = (dur, { a, b, sang: [t1, t2], khe, tren, duoi, ca: { o = "12 12", ...ca } }) => {
-  const bu = (up, v) => ({ o: "12 12", up, tx: `${t1}L 0, ${t2}S ${v}` }), num = (ve) => ve("a", A) + ve("b", B), numT = (ve) => ve("at", lech(1, A)) + ve("bt", lech(-1, B));
-  const ray = (c, n, r) => khoet((n === numT ? (ve) => ve("ak", lech(1, A)) + ve("bk", lech(-1, B)) : num)((p, [x, y]) => den(p, dia(x, y, r))), net("rt", thanh(7.6667), c) + net("rd", thanh(16.3333), c));
+// Núm là bộ phận con của thanh nên lúc nào cũng nằm đúng trên thanh, thanh nghiêng bao nhiêu cũng vậy. Thanh vẽ liền hết chiều dài, núm khoét chỗ mình đứng.
+// Bản tô đặt tâm núm lệch ra 1/3 mỗi bên nên có bộ phận riêng (at, bt) đi dài hơn một chút.
+const Y = [7.6667, 16.3333], A = [17, Y[0]], B = [7, Y[1]], AT = [17.3333, Y[0]], BT = [6.6667, Y[1]], thanh = (y) => `M3.6667 ${y}H20.3333`, MAU = 1.3;
+/** tren, duoi: kênh của hai thanh (r quanh giữa thanh; tx, ty); a, b: mốc núm trên, núm dưới lăn dọc thanh; ca: cả icon. */
+export const mangNghieng = (dur, { tren, duoi, a, b, ca: { o = "12 12", ...ca } = {} }) => {
+  const S = { a: doc("tx", a, dur), b: doc("tx", b, dur) }, lon = (k) => ghi((t) => S[k](t) * 16 / 15, dur), X = { a: (t) => AT[0] + S.a(t) * 16 / 15, b: (t) => BT[0] + S.b(t) * 16 / 15 };
+  // Mẩu thanh thừa ở đầu ngắn dưới 1,3 thì che hẳn, đủ dài mới hiện. Miếng che lúc nghỉ nằm thấp hơn 20 đơn vị, ngoài hình.
+  const che = (k, phai) => { const can = (t) => { const du = phai ? 21.3333 - X[k](t) - 6 : X[k](t) - 6 - 2.6667; return du > 0 && du < MAU; }; let c = can(0), ra = ["0L 0"]; for (let t = 1; t <= dur; t++) if (can(t) !== c) { ra.push(`${t}L ${c ? -20 : 0}`, `${t + 0.6}L ${c ? 0 : -20}`); c = !c; } return { o: "12 12", up: k === "a" ? "rt" : "rd", ty: ra.join(", ") }; };
+  const num = (ve, kin) => (kin ? ve("at", AT) + ve("bt", BT) : ve("a", A) + ve("b", B)), dau = Y.map((y, i) => den(i ? "ct" : "at1", `M${21.3333 - MAU} ${y + 18}h6v4h-6Z`) + den(i ? "ct1" : "at2", `M${2.6667 + MAU} ${y + 18}h-6v4h6Z`)).join("");
+  const ray = (c, kin, r) => khoet(num((p, [x, y]) => den(p, dia(x, y, r)), kin) + (kin ? dau : ""), net("rt", thanh(Y[0]), c) + net("rd", thanh(Y[1]), c));
   return {
     spec: spec(dur, {
-      root: { o, ...ca }, a: { o: A.join(" "), ...a }, b: { o: B.join(" "), ...b }, at: bu("a", -0.6667), bt: bu("b", 0.6667), ak: { o: lech(1, A).join(" "), up: "a", tx: bu("a", -0.6667).tx, s: khe[0] }, bk: { o: lech(-1, B).join(" "), up: "b", tx: bu("b", 0.6667).tx, s: khe[1] },
-      rt: { o: "12 7.6667", ...tren }, rd: { o: "12 16.3333", ...duoi },
+      ...(Object.keys(ca).length ? { root: { o, ...ca } } : {}), rt: { o: `12 ${Y[0]}`, ...tren }, rd: { o: `12 ${Y[1]}`, ...duoi },
+      a: { o: A.join(" "), up: "rt", tx: a }, b: { o: B.join(" "), up: "rd", tx: b }, ...nhe({ at: { o: AT.join(" "), up: "rt", tx: lon("a") }, bt: { o: BT.join(" "), up: "rd", tx: lon("b") } }),
+      at1: che("a", true), at2: che("a", false), ct: che("b", true), ct1: che("b", false),
     }, { tron: true }),
     ve: {
-      outline: ray(2, num, 3) + num((p, [x, y]) => net(p, dia(x, y, 3.3333))),
-      "outline-duo": num((p, [x, y]) => mang(p, dia(x, y, 3.3333), 2, 'opacity=".3"')) + ray(1, num, 3) + num((p, [x, y]) => net(p, dia(x, y, 3.3333))),
-      fill: ray(2, numT, 6) + numT((p, [x, y]) => mang(p, dia(x, y, 4))),
-      "fill-duo": mo(0.4, net("rt", thanh(7.6667), 2), net("rd", thanh(16.3333), 2)) + numT((p, [x, y]) => mang(p, dia(x, y, 4))),
+      outline: ray(2, false, 3) + num((p, [x, y]) => net(p, dia(x, y, 3.3333))),
+      "outline-duo": num((p, [x, y]) => mang(p, dia(x, y, 3.3333), 2, 'opacity=".3"')) + ray(1, false, 3) + num((p, [x, y]) => net(p, dia(x, y, 3.3333))),
+      fill: ray(2, true, 6) + num((p, [x, y]) => mang(p, dia(x, y, 4)), true),
+      "fill-duo": mo(0.4, net("rt", thanh(Y[0]), 2), net("rd", thanh(Y[1]), 2)) + num((p, [x, y]) => mang(p, dia(x, y, 4)), true),
     },
   };
 };
 export default {
-  y: "Bập bênh phóng bi: hai núm lùi lấy đà rồi trượt qua mặt nhau sang đầu kia của thanh, núm trên rơi khỏi thanh xuống đầu trái thanh dưới, thanh dưới bập một cái hất núm bên phải bắn vọt lên thanh trên, hai núm đổi tầng cho nhau rồi yên",
-  ...gon(phongBi(960, {
-    sang: [135, 310], khe: ["312L 1, 350S .78, 410L .78, 445S 1", "450L 1, 490S .78, 670L .78, 785S 1"],
-    a: { tx: "120S 1, 135L 1, 310S -10", ty: "125S -.45, 312L -.45, 345L .12, 378L 1.83, 412L 4.68, 445L 8.6667, 515O 10.1, 675S 8.3667, 795S 8.7667, 880S 8.6667" },
-    b: { tx: "120S -1, 135L -1, 320S 10", ty: "125S .45, 445L .45, 477F -1.3, 524L -5.5, 571L -8.5, 618L -10.3, 665L -10.9, 785S -8.1667, 880S -8.6667" },
-    tren: { ty: "125S -.45, 312L -.45, 420S 0, 515L 0, 585O -.7, 700S 0, 785S .5, 880S 0" }, duoi: { ty: "125S .45, 335L .45, 445S .2, 515O .3, 660S 0", r: "445L 0, 515O -16, 665S 4, 770S -1.5, 870S 0" },
-    ca: { ty: "445L 0, 515O .5, 660S -.2, 800S 0" },
+  y: "Lăn theo dốc: hai thanh nghiêng trước, thanh trên chúc đầu trái, thanh dưới chúc đầu phải, hai núm theo dốc lăn nhanh dần qua mặt nhau sang đầu kia rồi khựng lại, thanh lật dốc ngược lại, hai núm lăn về chỗ cũ, thanh bập bênh nhẹ rồi nằm ngang",
+  ...gon(mangNghieng(980, {
+    tren: { r: "115S 3, 130L 3, 245S -8.5, 455L -8.5, 575S 7, 690L 7, 830S -1.5, 930S 0", ty: "150L 0, 260S -.45, 420L -.45, 490S 0, 560L 0, 620S -.45, 720L -.45, 830S 0" },
+    duoi: { r: "125S -3, 145L -3, 260S 8.5, 475L 8.5, 595S -7, 710L -7, 850S 1.5, 945S 0", ty: "150L 0, 260S .45, 420L .45, 490S 0, 560L 0, 620S .45, 720L .45, 830S 0" },
+    a: "115S 1, 185L 1, 238L .31, 290L -1.75, 343L -5.19, 395L -10, 440O -9.4, 490S -10, 525L -10, 570L -9.4, 615L -7.5, 660L -4.4, 705L -.9, 740O .35, 840S 0", b: "125S -1, 200L -1, 253L -.31, 305L 1.75, 358L 5.19, 410L 10, 455O 9.4, 505S 10, 545L 10, 590L 9.4, 635L 7.5, 680L 4.4, 725L .9, 760O -.35, 860S 0",
   })),
 };

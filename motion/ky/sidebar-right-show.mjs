@@ -21,7 +21,7 @@ export const khiengTu = (dur, { dau, chan, mui, ca: { o = "12 12", ...ca } }) =>
 export default {
   y: "Khiêng tủ: mũi V giật sang trái ra hiệu, vách như cái tủ nặng bước theo, đầu vách ngả sang trái trước, rồi chân vách lê theo vượt lên, rồi cả vách đứng thẳng, thanh bên rộng gần gấp đôi, giữ một nhịp rồi vách trượt về",
   ...gon(khiengTu(900, {
-    dau: "120S .7, 165L .7, 275S -3.1, 330L -3.1, 450S -4.4, 560L -4.4, 730G .4, 860S 0", chan: "120S .7, 245L .7, 385S -4.75, 460S -4.4, 585L -4.4, 755G .3, 870S 0",
+    dau: "120S .7, 165L .7, 275S -2.1, 320L -2.1, 440S -4.3, 560L -4.3, 730G .4, 860S 0", chan: "120S .7, 205L .7, 385S -4.5, 460S -4.3, 568L -4.3, 738G .4, 864S 0",
     mui: { tx: "120S .9, 135L .9, 215O -1.1, 275S -.9, 280L -.9, 360O -2, 570L -2, 750G .3, 870S 0", cup: "135L 0, 205O 9, 275S 0, 365O 9, 470S 0" },
     ca: { tx: "165L 0, 275S -.4, 320L -.4, 430S -1, 560L -1, 740G .3, 860S 0" },
   })),

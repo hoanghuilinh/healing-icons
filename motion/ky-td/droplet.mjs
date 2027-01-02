@@ -5,9 +5,9 @@ import { dangNe } from "../ky/merge.mjs";
 import { lopDang } from "../ky/import.mjs";
 // Viền là một đường vẽ lại theo từng dáng nên bẹp dài mấy nét vẫn dày 2. Dáng tính từ đáy giọt lên: nửa bề ngang w, bụng cao b, chóp cao c; root đưa đáy lên xuống.
 const DUR = 1080, W = 7.3333, B = 7.356, C = 11.9774, DAY = 21.6667, n3 = (x) => +x.toFixed(2);
-const RONG = "110S .7, 300S .4, 450S -.7, 590S -1.1, 640L 1.4, 715O 3.9, 742S 3.8, 890S -.5, 1005S 0";
-const BUNG = "110S -.8, 300S -.2, 450S .5, 590S .6, 640L -1.4, 715O -2.7, 742S -2.6, 890S .4, 1005S 0";
-const CHOP = "110S -1.8, 300S -1, 450S 1.8, 590S 2.2, 650L -1.5, 728O -4, 752S -3.9, 905S .9, 1025S 0";
+const RONG = "110S .7, 300S .4, 450S -.7, 590S -1.1, 640L 1.4, 715O 2.9, 742S 2.8, 890S -.5, 1005S 0";
+const BUNG = "110S -.8, 300S -.2, 450S .5, 590S .6, 640L -1.4, 715O -2.1, 742S -2, 890S .4, 1005S 0";
+const CHOP = "110S -1.5, 300S -1, 450S 1.8, 590S 2.2, 650L -1.5, 728O -2.7, 752S -2.6, 905S .9, 1025S 0";
 const DI = "110S .1, 300S -4.7, 450S -2.7, 592F 2.6, 742L 2.6, 900S -.5, 1025S 0";
 const giot = ([w0, b0, c0]) => {
   const w = W + w0, b = B + b0, c = C + c0, m = DAY - b, t = m - c, ben = (k) => [n3(12 + k * w * 0.43946), n3(12 + k * w), n3(12 + k * w * 0.55237)], [p, q, r] = ben(1), [p2, q2, r2] = ben(-1);

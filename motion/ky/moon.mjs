@@ -3,7 +3,7 @@ import { spec, track, net, mang, mo, khoet, AN } from "./_dung.mjs";
 // hai vòng cắt nhau, vẽ bằng d từ giữa cung ra hai đầu, nên nét luôn giữ độ dày. Mọi thứ tính từ một số: bóng lùi ra bao xa.
 const DUR = 920, so = (n) => +n.toFixed(4), C = [12.3333, 12], B = [17.3333, 7.3333], R = 9.6667, r = 8.3333, L0 = Math.hypot(B[0] - C[0], B[1] - C[1]), U = [(B[0] - C[0]) / L0, (B[1] - C[1]) / L0], G = Math.atan2(U[1], U[0]);
 const cong = (e, x) => { const [x1, y1, x2, y2] = e.split(",").map(Number); let a = 0, b = 1; for (let i = 0; i < 30; i++) { const m = (a + b) / 2; if (3 * (1 - m) ** 2 * m * x1 + 3 * (1 - m) * m * m * x2 + m ** 3 < x) a = m; else b = m; } return 3 * (1 - a) ** 2 * a * y1 + 3 * (1 - a) * a * a * y2 + a ** 3; };
-const LUI = track("lui", "170S -.9333, 182G -.9333, 440G 4, 490G 4, 690G -.3333, 830G 0", DUR);
+const LUI = track("lui", "170S -.9333, 430S 4, 680S -.3333, 830S 0", DUR);
 const lui = (t) => { if (t <= 0) return 0; const i = LUI.findIndex((m) => t <= m[0]), [a, u, e] = LUI[i - 1], [b, v] = LUI[i]; return u + (v - u) * (e ? cong(e, (t - a) / (b - a)) : 1); };
 // Góc nửa cung: ngoài đo từ phía lưng trăng, trong đo từ đáy bóng.
 const goc = (l) => { const D = L0 + l; return [Math.PI - Math.acos((D * D + R * R - r * r) / (2 * D * R)), Math.acos((D * D + r * r - R * R) / (2 * D * r))]; };
@@ -22,7 +22,7 @@ const ngoai = { o: TAM, op: HIEN, d: ghi((l) => 1 - goc(l)[0] / NG) }, trong = {
 export default {
   y: "Trăng ngả mình cho khuyết mảnh lại, rồi đu sang bên kia trong lúc bóng tối lùi ra làm trăng đầy lên, sau đó bóng phủ về và trăng nằm yên",
   spec: spec(DUR, {
-    root: { o: TAM, r: "170S -8, 182G -8, 440G 26, 490G 26, 690G -3, 830G 0" },
+    root: { o: TAM, r: "170S -8, 430S 26, 680S -3, 830S 0" },
     yen: { o: TAM, op: `0L 0, ${DUR - 1.2}L 0, ${DUR - 0.6}L 1` },
     dia: { o: TAM, op: HIEN }, ngA: ngoai, ngB: ngoai, trA: trong, trB: trong,
     bong: { o: TAM, tx: trong.tx, ty: trong.ty },

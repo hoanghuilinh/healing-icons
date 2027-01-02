@@ -8,7 +8,7 @@ const DOC = [0, 3], CHEO = [1, 2, 4, 5], bong = (c2) => nhanh(c2, DOC) + nan(c2)
 export default {
   y: "Bông tuyết xoay ngược lấy đà, các nhánh thu vào, rồi xoay lướt nửa vòng làm nhánh văng ra dọc sáu cánh, quá một chút rồi khớp lại",
   spec: spec(960, {
-    root: { o: "12 12", deu: 180, r: "170O -16, 600S 187, 740G 178, 900G 180" },
+    root: { o: "12 12", deu: 180, r: "150S -16, 600S 187, 740G 178, 900G 180" },
     nan: { o: "12 12" },
     ...Object.fromEntries(NHANH.map(([, x, y], i) => [`n${i}`, { o: "12 12", ...(x ? { tx: truot(x) } : {}), ty: truot(y) }])),
   }),

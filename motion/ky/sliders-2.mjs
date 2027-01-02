@@ -47,7 +47,7 @@ export const may = (RAY, { dung = false, vach = false, goc } = {}) => {
 export const HAI = [{ k: "t", q: 5, a: 2.3333, b: 21.6667, c: 9, khe: 6 }, { k: "g", q: 12, a: 2.3333, b: 21.6667, c: 14.6667, khe: 5.6667, kheD: 6, phu: true, rong: true }, { k: "d", q: 19, a: 2.3333, b: 21.6667, c: 9, khe: 6 }];
 export const BOI = may(HAI), am = (m) => tuyen(m, -1);
 // ===== sliders-2: ba làn bơi =====
-const BEN = (m) => ({ di: "4S .8, 5L .8, 27S -4.3, 29L -4.3, 41S 1.7, 50S 0", doc: "26L 1, 28O .84, 30L .84, 35S 1.06, 42S 1", ngang: "26L 1, 28O 1.05, 30L 1.05, 35S 1", ray: { tx: "26L 0, 28O -.8, 35S .25, 42S 0", ty: m } });
+const BEN = (m) => ({ di: "4S .8, 14L .8, 29S -4.3, 31L -4.3, 42S 1.2, 50S 0", doc: "28L 1, 30O .84, 32L .84, 37S 1.06, 43S 1", ngang: "28L 1, 30O 1.05, 32L 1.05, 37S 1", ray: { tx: "28L 0, 30O -.8, 37S .25, 43S 0", ty: m } });
 const SONG = "7L 0, 13S 1.2, 31L 1.2, 43S -.2, 50S 0";
 export default {
   y: "Ba làn bơi: hai núm ngoài xuất phát trước, núm giữa ở tít phía sau bứt tốc vượt lên rẽ sóng đẩy hai làn ngoài dạt ra, chạm vách trái trước nhất, bẹp lại đạp vách làm thanh giật, rồi cả ba quay đầu bơi ngược về, núm giữa về đích trước",

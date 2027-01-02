@@ -26,7 +26,7 @@ export const gapGiay = (dur, H, { ha, ca, tich, nac = 0.125 }) => {
   };
 };
 export default {
-  y: "Trò gấp giấy đông tây nam bắc: biển tám cạnh thóp nhẹ, rồi há ra theo bốn hướng thẳng thành gần hình thoi, chập lại há ra theo bốn góc chéo thành gần ô vuông, dấu tích lắc sang trái rồi sang phải theo từng nhịp, biển khép cạch về tám cạnh và tích chốt thẳng",
+  y: "Trò gấp giấy đông tây nam bắc: bốn cạnh thẳng thụt vào cho bốn góc chéo hé ra một chút, rồi biển há ra theo bốn hướng thẳng thành gần hình thoi, chập lại há ra theo bốn góc chéo thành gần ô vuông, dấu tích lắc sang trái rồi sang phải theo từng nhịp, biển khép cạch về tám cạnh và tích chốt thẳng",
   ...gapGiay(860, { thang: [1.68, 0.15], cheo: [1.9, 0.3] }, {
     ha: "95S -.25, 120L -.25, 265G 1, 320L 1, 465G -1, 515L -1, 655S .3, 780S 0",
     ca: { r: "120L 0, 265S -4, 320L -4, 465S 5, 520L 5, 665S -1.5, 790S 0" },

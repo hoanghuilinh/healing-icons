@@ -14,7 +14,7 @@ export const lacVong = (dur, { vong, nguoi }) => {
 export default {
   y: "Lắc vòng: chữ i là người, biển tám cạnh là cái vòng quanh eo, người đẩy hông làm vòng văng sang trái, lượn phía trên sang phải, rồi lượn phía dưới về, vòng chao nghiêng theo từng bên, đầu người ngả ngược lại giữ thăng bằng, vòng chậm dần rồi đứng yên",
   ...lacVong(920, {
-    vong: { tx: "120S .4, 145L .4, 300S -1.45, 480S 1.45, 640S -.8, 780S .25, 880S 0", ty: "145L 0, 210S .8, 390S -1.35, 560S 1.3, 710S -.4, 860S 0", r: "120S -2, 145L -2, 300S 9, 480S -9, 640S 4, 780S -1, 880S 0" },
+    vong: { tx: "120S .4, 145L .4, 300S -1.4, 480S 1.4, 640S -.8, 780S .25, 880S 0", ty: "145L 0, 210S .8, 390S -1.35, 560S 1.3, 710S -.4, 860S 0", r: "120S -2, 145L -2, 300S 14, 480S -14, 640S 6, 780S -1, 880S 0" },
     nguoi: { ty: "210S 0, 390S -.4, 560S .3, 710S 0", tx: "120S -.3, 145L -.3, 265S .7, 440S -.7, 610S .3, 760S 0", r: "120S -3, 145L -3, 275S 9, 455S -9, 620S 4, 770S -1, 870S 0" },
   }),
 };

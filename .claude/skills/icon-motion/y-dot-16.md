@@ -56,5 +56,6 @@ Vật ra hẳn khỏi khung khi ý cần: hộp nhảy, tấm đổ, mũi lao ra
 | 5 | viết xong hai bản, CHỜ SOÁT ĐỘC LẬP. Hàm: `bomTay` (loading-status-2), `so`, `veVach`, `vachCong`, `dayDan`, `gay` (menu), `nhunBat` (menu-2), `doiToa` (menu-3), `laSach` (menu-4) | |
 | 6 | xong hai bản, đã soát độc lập và sửa. Hàm: `banBi` (menu-bars), `vanKe` (menu-left), `leLuoi` (menu-left-2), `quatXep` (menu-right), `duiTrong` (menu-right-2); dùng `veVach`, `so` của `menu.mjs` | menu-bars: mẩu ngắn nhỏ ở 16 px; menu-left-2 tự do 22,8 KB |
 | 7 | xong hai bản, đã soát độc lập và sửa. Hàm: `choNgoi`, `cuaSap` (move-to-bottom), `tinhDien` (move-to-left), `doNguoi` (move-to-right), `baPitTong` (move-to-top), `vanOc` (nut) | move-to-left 27,5 / 26,3 KB; trong khung quãng ô sang trái và xuống dưới ngắn (1,0) vì sát mép, hướng đọc nhờ ô bẹp và khung đứt chạy theo |
-| 8 | viết xong hai bản, CHỜ SOÁT ĐỘC LẬP. Hàm: `conQuay` (nut-2), `keoGoc` (object-selection), `gapGiay`, `VIEN`, `TAM` (octagon-check), `lacVong` (octagon-info), `mocCau` (octagon-question) | |
+| 8 | xong hai bản, đã soát độc lập và sửa. Hàm: `conQuay` (nut-2), `keoGoc` (object-selection), `gapGiay`, `VIEN`, `TAM` (octagon-check), `lacVong` (octagon-info), `mocCau` (octagon-question) | octagon-info, octagon-question trong khung nhẹ ở 16 px; octagon-check thành ô vuông giữa lượt, giống square-check vài khung; nut-2 khuất lỗ một khung mỗi lần thấy cạnh |
 | 9 | đang viết, bản nháp có thể chưa kiểm | |
+| 10 | đang viết, bản nháp có thể chưa kiểm | |

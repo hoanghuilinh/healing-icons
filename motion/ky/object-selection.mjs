@@ -11,12 +11,14 @@ export const keoGoc = (dur, { a, b, c, ...k }) => {
   const C = 2.75, K1 = doc("tx", k.k1.tx, dur); // tay nắm húc tới đâu góc k1 bị đẩy tới đó, khe giữ khoảng 1
   const f = ({ tx, ty }) => [tx, ty].map((m, i) => doc(i ? "ty" : "tx", m ?? "1L 0", dur)), [ax, ay] = f(a), [bx, by] = f(b), [cx, cy] = f(c), L = 8.6667;
   const n = (t) => [ax(t) - bx(t) - L, ay(t) - by(t)], d = (t) => [ax(t) - cx(t), ay(t) - cy(t) - L], g = (h) => ghi(h, dur);
+  // Co cả nét tính luôn hai đầu tròn (L + 2), gốc ở mép ngoài đầu tròn, để đầu nét không lồi vào ruột tay nắm.
+  const rn = (t) => { const [x, y] = n(t); return Math.atan2(-y, -x); }, rd = (t) => { const [x, y] = d(t); return Math.atan2(x, -y); }, e = (r) => 1 - 0.2 * Math.abs(Math.sin(2 * r)); // đường xếch thì rụt đầu vào thêm một chút
   const day1 = g((t) => Math.max(K1(t), ax(t) - C));
   return {
     spec: spec(dur, {
       a: { o: "5 5", ...a }, b: { o: "19 5", ...b }, c: { o: "5 19", ...c },
-      ngang: { o: "16.3333 5", ...b, r: g((t) => { const [x, y] = n(t); return Math.atan2(-y, -x) * DO; }), sx: g((t) => Math.hypot(...n(t)) / L) },
-      doc: { o: "5 16.3333", ...c, r: g((t) => { const [x, y] = d(t); return Math.atan2(x, -y) * DO; }), sy: g((t) => Math.hypot(...d(t)) / L) },
+      ngang: { o: "17.3333 5", tx: g((t) => bx(t) + Math.cos(rn(t)) * e(rn(t)) - 1), ty: g((t) => by(t) + Math.sin(rn(t)) * e(rn(t))), r: g((t) => rn(t) * DO), sx: g((t) => (Math.hypot(...n(t)) + 2 * e(rn(t))) / (L + 2)) },
+      doc: { o: "5 17.3333", tx: g((t) => cx(t) - Math.sin(rd(t)) * e(rd(t))), ty: g((t) => cy(t) + Math.cos(rd(t)) * e(rd(t)) - 1), r: g((t) => rd(t) * DO), sy: g((t) => (Math.hypot(...d(t)) + 2 * e(rd(t))) / (L + 2)) },
       ...Object.fromEntries(Object.entries(k).map(([p, v]) => [p, { o: "16.6667 16.6667", ...(p === "k1" ? { tx: day1, ty: day1 } : v) }])),
     }),
     ve: (() => {

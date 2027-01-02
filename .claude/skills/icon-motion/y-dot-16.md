@@ -49,3 +49,5 @@ Vật ra hẳn khỏi khung khi ý cần: hộp nhảy, tấm đổ, mũi lao ra
 ## Tiến độ
 | Nhóm | Trạng thái | Chỗ yếu còn lại |
 |---|---|---|
+| 1 | viết xong hai bản, CHỜ SOÁT ĐỘC LẬP. Hàm họ layout: `veHopVach`, `HOP`, `HOPT` ở `layout-bottom.mjs` (hộp có vạch rời), `nhietKe` ở `layout-left.mjs`, `PHIA`, `keoKhoang`, `veHaiKhoang`, `vienKhoang` ở `layout-footer.mjs` (hộp hai khoang; `PHIA.trai/phai` chưa icon nào thử), `napSoi` ở `layout-header.mjs`, `lan` ở `input-search.mjs` | |
+| 2 | đang viết, bản nháp có thể chưa kiểm | |
